@@ -30,9 +30,27 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (status === 'loading') return
     const root = document.documentElement
-    root.dataset.theme = theme
-    root.style.colorScheme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0B0A' : '#F7F6F2')
+    const apply = () => {
+      root.dataset.theme = theme
+      root.style.colorScheme = theme
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0B0A' : '#F7F6F2')
+    }
+    // First run: the boot script already painted this theme.
+    if (root.dataset.theme === theme) return apply()
+
+    // Switching themes. Components carry their own colour transitions
+    // (buttons, inputs…), so a plain swap repaints the page instantly while
+    // those elements fade in late. Freeze every transition for the swap and
+    // let a single view transition cross-fade the whole page at once.
+    root.setAttribute('data-theme-switching', '')
+    const release = () =>
+      requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')))
+    if (root.dataset.motion !== 'reduce' && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(apply).finished.finally(release)
+    } else {
+      apply()
+      release()
+    }
   }, [theme, status])
 
   useEffect(() => {

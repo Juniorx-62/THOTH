@@ -115,6 +115,22 @@
   }
 }
 
+/* Theme switch: every element changes colour in the same frame (see
+   PreferencesProvider). Component transitions are frozen for the swap and the
+   page cross-fades once through the View Transitions API. */
+@layer base {
+  [data-theme-switching] *,
+  [data-theme-switching] *::before,
+  [data-theme-switching] *::after {
+    transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
 /* Motion preference: [data-motion='reduce'] is set on <html> from the user's
    setting or the OS preference. Animation demos opt back in explicitly with
    [data-allow-motion] after the user presses Play. */

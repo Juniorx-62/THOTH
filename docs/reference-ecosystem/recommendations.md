@@ -1,0 +1,127 @@
+# Recomendações e proposta da Fase 2
+
+> **Status: proposta aguardando avaliação e autorização do usuário.**
+> Nada desta página foi implementado. A Fase 2 só começa com o aval explícito.
+
+## 1. Conclusões da Fase 1
+
+1. **As três fontes se complementam:**
+
+   | Fonte | Contribuição principal |
+   |---|---|
+   | **Orthos** | **amplitude**: 81 páginas, formulários avançados, feedback, movimento |
+   | **4Squad** | **padrões administrativos e disciplina de estados**: moldura, usuários, permissões, aprovações; mesma stack do THOTH |
+   | **4Selet V2** | **padrões de produto SaaS/financeiro**: KPIs com delta, LayerCard, SaveBar, filtros em sheet, dashboard personalizável |
+
+2. **Nenhuma das três tem licença declarada.** O caminho seguro é a **reconstrução independente** (estratégia B). A cópia literal (A/C) depende de uma autorização do titular, registrada por item.
+3. **O THOTH tem lacunas reais** que as fontes resolvem. São 9 componentes P1:
+   - badge;
+   - avatar;
+   - alerta inline;
+   - KPI card;
+   - confirmar/alertar;
+   - save-bar com `useDirty`;
+   - segmentado;
+   - seletor de data/intervalo;
+   - stepper.
+
+   Há ainda 19 enriquecimentos de componentes existentes, sendo o principal a **data table** responsiva com ações.
+4. **Só o Orthos roda sem alterar o repositório.** O 4Selet e o 4Squad ficam documentados pelo código; as capturas reais dependem de uma cópia descartável.
+5. **Nada do Orthos pode ser carregado no documento do THOTH.** O CSS global e a regra de movimento reduzido com `!important` quebrariam o Animation Lab. Uso direto, só em iframe.
+
+## 2. Proposta da Fase 2
+
+### 2.1 Funcionalidades
+
+| # | Funcionalidade | Descrição |
+|---|---|---|
+| F1 | **Metadata de origem** | tipo `SourceOrigin` opcional nas definições de componente, animação e layout; registro estático `src/catalog/sources.ts` |
+| F2 | **Módulo Sources** (`/sources`) | uma página por fonte (stack, licença, cobertura, decisões) + fichas de tela (estratégia D) com capturas; mapa "trazido × pendente" |
+| F3 | **Faceta "Origem"** | filtro em `/components`, `/animations` e `/layouts`; selo de origem no detalhe; busca global por fonte |
+| F4 | **Lote P1 de componentes** (B) | os 9 componentes novos + a data table com modo cartões e coluna de ações |
+| F5 | **Lote P2 de enriquecimentos** (B) | variantes nos componentes existentes (botão com motivo, dialog seguro, drawer inline, toast.promise, skeleton automático, tabs com overflow) |
+| F6 | **Novos layouts** (B) | App shell, Master–detail, Settings com save-bar, Permissões com árvore, Checkout, Pricing, Error pages |
+| F7 | **Animações** (B) | ~12 animações do Orthos no Animation Lab (scramble, flip-words, marquee, tilt, flip, magnético, morph, aurora, contagem…) |
+| F8 | **Guias de padrão** | hierarquia de feedback e os quatro estados de dados, como páginas de documentação com exemplos vivos |
+| F9 | *(opcional)* **Espécimes vivos do Orthos** (C) | iframe isolado com uma cópia estática e versionada; só se a cópia for autorizada |
+| F10 | *(opcional)* **Capturas do 4Selet e do 4Squad** | ambiente descartável fora dos repositórios, com dados fictícios; só com autorização |
+
+### 2.2 Módulos afetados
+
+| Módulo | Mudança |
+|---|---|
+| Component Library | novos componentes, variantes, filtro e selo de origem |
+| Animation Lab | novas animações, com a mesma `AnimationDefinition` |
+| Layout Gallery | novos layouts; upgrades em Dashboard, AdminTable, Settings, Permissions e Users |
+| Busca global / Command palette | faceta de origem, tipo "source" |
+| Inspiration Board | sem mudança estrutural; as fichas D usam um modelo parecido, mas vivem em `/sources` (são dados do catálogo, não do usuário) |
+| Dashboard | card "Fontes" com a cobertura |
+| Navegação | item "Sources" na sidebar |
+| Code Playground | sem mudança |
+
+### 2.3 Importação, preview, isolamento e cópia
+
+- **Importação:** nenhuma. Cada peça é reescrita em `src/catalog/components/<id>/` seguindo `defineComponent`, com `reference` apontando para a fonte e `origin: SourceOrigin`.
+- **Preview:** o canvas atual do Playground (grade de construção, temas, controles).
+- **Isolamento:**
+  - B não precisa de isolamento, porque é código nativo;
+  - C (opcional) usa iframe `sandbox="allow-scripts"` e tema via `postMessage` (ver [integration-strategy.md §5](integration-strategy.md#5-isolamento-técnico-se-a-estratégia-c-for-aprovada)).
+- **Copiar/adaptar:** o botão de copiar entrega o código **THOTH** reconstruído, nunca o original. A ficha mostra "adaptações" (tokens, a11y corrigida, Radix removido).
+- **Independência:**
+  - nenhum import, `fetch` ou leitura de disco dos diretórios originais;
+  - capturas e cópias autorizadas ficam versionadas dentro do THOTH;
+  - um teste de build com as pastas de origem renomeadas comprova a independência.
+
+### 2.4 Arquivos a criar ou alterar (estimativa)
+
+| Arquivo | Ação |
+|---|---|
+| `src/catalog/types.ts` | + `SourceOrigin`, campo `origin?` nas três definições |
+| `src/catalog/sources.ts` | novo: registro das 3 fontes |
+| `src/catalog/screens-reference.ts` | novo: fichas D (29 telas) |
+| `src/catalog/components/{badge,avatar,alert,stat-card,confirm,save-bar,segmented,date-picker,stepper}/` | novos (definition + componente) |
+| `src/catalog/components/data-table/*`, `button/*`, `dialog/*`, `drawer/*`, `toast/*`, `skeleton/*`, `tabs/*` | variantes |
+| `src/catalog/components/registry.ts`, `categories.ts` | registrar e criar categorias |
+| `src/catalog/animations/definitions/text-effects.tsx`, `depth.tsx` | novos grupos |
+| `src/catalog/layouts/screens/{AppShell,MasterDetail,Checkout,Pricing,ErrorPages}.tsx` + `registry.ts` | novos layouts |
+| `src/routes/sources/index.tsx`, `src/routes/sources/$sourceId.tsx` | módulo Sources |
+| `src/features/search/search-index.ts`, `src/components/app/navigation.ts` | faceta e navegação |
+| `src/lib/use-dirty.ts`, `use-delayed-visible.ts` | hooks |
+| `public/sources/screens/*` | capturas (as do Orthos já existem em `docs/reference-ecosystem/captures/`) |
+| `docs/ADDING_CONTENT.md`, `docs/ARCHITECTURE.md` | documentar origem e fontes |
+
+Não há dependências novas. A estratégia B não precisa de Radix, Bootstrap, jQuery ou Hugeicons.
+
+### 2.5 Riscos
+
+| Risco | Mitigação |
+|---|---|
+| Licença não autorizada para cópia | B por padrão; A e C só por item autorizado; registro em `origin.license` |
+| Escopo grande demais | entregar em lotes (abaixo), com deploy e validação visual por lote |
+| Perder a identidade THOTH ao reproduzir | só tokens THOTH; revisão visual contra o guia da marca |
+| CSS e JS do Orthos vazarem para o app | nunca importar no documento; só iframe sem `allow-same-origin` |
+| Regressão em componentes existentes | variantes aditivas (props novas com padrão = comportamento atual); testes reais com ponteiro em 10 resoluções |
+| Dados pessoais nas capturas | só o Orthos (dados fictícios); 4Selet e 4Squad só em ambiente descartável sem dados de produção |
+| Bundle maior | componentes por rota (já é o padrão); o iframe C carrega sob demanda |
+
+### 2.6 Ordem de implementação sugerida
+
+| Lote | Conteúdo | Resultado |
+|---|---|---|
+| **1** | F1 + F2 (sem capturas novas) + F3 | infraestrutura de origem e módulo Sources com as 3 fontes e as 4 fichas do Orthos |
+| **2** | F4: os 9 componentes P1 | maior ganho de cobertura |
+| **3** | F4: data table responsiva + F5 (enriquecimentos) | catálogo existente amadurece |
+| **4** | F6: layouts App shell, Master–detail, Settings e Permissões | padrões administrativos do 4Squad e do 4Selet |
+| **5** | F7 + F8: animações e guias de padrão | Animation Lab e documentação |
+| **6** | F6 restante (Checkout, Pricing, Error pages) + P2 restantes | completude |
+| *opcional* | F9, F10 | dependem de autorização específica |
+
+Cada lote termina com typecheck, build, verificação real no navegador (cliques de ponteiro, 10 resoluções, os dois temas) e deploy.
+
+## 3. Decisões que preciso de você
+
+1. **Aprovar a Fase 2**, no todo ou por lotes, e a ordem acima.
+2. **Licença:** autoriza que eu **copie e adapte** código literal das três fontes (você é o titular)? Ou mantemos só a **reconstrução independente**? A recomendação é reconstrução por padrão, com cópia pontual autorizada.
+3. **Módulo Sources** separado (híbrido, recomendado) ou só a faceta de origem dentro dos módulos existentes?
+4. **Opcionais:** espécimes vivos do Orthos em iframe (F9)? Capturas do 4Selet e do 4Squad em ambiente descartável (F10)?
+5. **Idioma da interface:** o THOTH está em inglês e as fontes em pt-BR. Os componentes reconstruídos seguem em inglês, como manda a convenção do THOTH?

@@ -55,6 +55,20 @@ export function Drawer({
     }
   }, [open])
 
+  const finishClose = () => {
+    if (!ref.current?.open) return
+    ref.current.close()
+    returnFocus.current?.focus?.()
+  }
+
+  // Safety net — see Dialog: never leave a modal open waiting on animation frames.
+  useEffect(() => {
+    if (open) return
+    const t = setTimeout(finishClose, 450)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
   return (
     <dialog
       ref={ref}
@@ -65,12 +79,7 @@ export function Drawer({
       }}
       className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent"
     >
-      <AnimatePresence
-        onExitComplete={() => {
-          ref.current?.close()
-          returnFocus.current?.focus?.()
-        }}
-      >
+      <AnimatePresence onExitComplete={finishClose}>
         {open && (
           <>
             <motion.div

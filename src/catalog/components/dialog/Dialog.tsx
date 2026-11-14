@@ -57,13 +57,26 @@ export function Dialog({
     if (open && dialog && !dialog.open) {
       returnFocus.current = document.activeElement as HTMLElement | null
       dialog.showModal()
+      // showModal() focuses the first focusable element; honour an explicit target.
+      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
     }
   }, [open])
 
   const finishClose = () => {
-    ref.current?.close()
+    if (!ref.current?.open) return
+    ref.current.close()
     returnFocus.current?.focus?.()
   }
+
+  // Safety net: the dialog normally closes when the exit animation ends, but
+  // animation frames can be throttled (background tabs, low-power mode). A
+  // modal left open makes the whole page inert, so never wait longer than this.
+  useEffect(() => {
+    if (open) return
+    const t = setTimeout(finishClose, 400)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   return (
     <dialog
@@ -74,7 +87,7 @@ export function Dialog({
         e.preventDefault()
         onOpenChange(false)
       }}
-      className="fixed inset-0 m-0 grid h-dvh max-h-none w-full max-w-none place-items-center overflow-y-auto bg-transparent p-4 backdrop:bg-transparent"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none place-items-center open:grid overflow-y-auto bg-transparent p-4 backdrop:bg-transparent"
     >
       <AnimatePresence onExitComplete={finishClose}>
         {open && (

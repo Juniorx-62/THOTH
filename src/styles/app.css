@@ -104,6 +104,12 @@
   dialog {
     color: inherit;
   }
+  /* A display utility on a <dialog> (grid, flex…) beats the UA rule that hides
+     closed dialogs, leaving an invisible full-screen layer that eats every
+     click. Closed dialogs are never rendered. */
+  dialog:not([open]) {
+    display: none !important;
+  }
   dialog::backdrop {
     background: transparent;
   }

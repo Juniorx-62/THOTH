@@ -162,7 +162,7 @@ export function CommandPalette() {
         <div className="flex items-center gap-3 border-b border-border px-4">
           <Search className="size-4 shrink-0 text-fg-subtle" aria-hidden />
           <input
-            autoFocus
+            data-autofocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}

@@ -1,11 +1,16 @@
 import { cn } from '~/lib/utils'
-import { formatShortcut } from '~/lib/hotkeys'
+import { formatShortcut, isMac } from '~/lib/hotkeys'
+import { useHydrated } from '~/lib/use-hydrated'
 
-/** Keyboard key chip. "mod" renders as ⌘ on Apple platforms and Ctrl elsewhere. */
+/**
+ * Keyboard key chip. "mod" renders as ⌘ on Apple platforms and Ctrl elsewhere —
+ * resolved after hydration so server and client HTML match.
+ */
 export function Kbd({ keys, className }: { keys: string; className?: string }) {
-  const parts = formatShortcut(keys)
+  const hydrated = useHydrated()
+  const parts = formatShortcut(keys, hydrated && isMac())
   return (
-    <span className={cn('inline-flex items-center gap-0.5', className)}>
+    <span translate="no" className={cn('inline-flex items-center gap-0.5', className)}>
       {parts.map((p, i) => (
         <kbd
           key={i}

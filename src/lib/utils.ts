@@ -36,8 +36,9 @@ export function formatRelativeTime(iso: string, now = Date.now()): string {
   return new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })
+/** `utc` for catalog dates rendered on the server, so SSR and client agree. */
+export function formatDate(iso: string, utc = false): string {
+  return new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: utc ? 'UTC' : undefined })
 }
 
 export function formatBytes(bytes: number): string {

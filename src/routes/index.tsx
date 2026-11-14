@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useMemo, type ReactNode } from 'react'
+import { useHydrated } from '~/lib/use-hydrated'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -53,7 +54,9 @@ function Dashboard() {
   const { data: favs, status: favStatus } = useFavorites()
   const { data: refs, status: refStatus } = useReferences()
   const lookup = useItemLookup()
-  const now = new Date()
+  // Clock-dependent output renders after hydration: the server runs in UTC, the user may not.
+  const hydrated = useHydrated()
+  const now = useMemo(() => (hydrated ? new Date() : null), [hydrated])
 
   const recent = useMemo(
     () =>
@@ -82,7 +85,7 @@ function Dashboard() {
       const c = catalog.components.find((x) => x.id === e.id)
       if (c) weight.set(c.category, (weight.get(c.category) ?? 0) + e.count)
     }
-    const seed = hashString(now.toDateString())
+    const seed = hashString(now?.toDateString() ?? '')
     const pool = catalog.components.filter((c) => !viewed.has(c.id))
     const ranked = [...pool].sort((a, b) => (weight.get(b.category) ?? 0) - (weight.get(a.category) ?? 0) || (hashString(a.id) ^ seed) - (hashString(b.id) ^ seed))
     const animViewed = new Set(history.entries.filter((e) => e.kind === 'animation').map((e) => e.id))
@@ -98,7 +101,7 @@ function Dashboard() {
       layout,
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [history.entries])
+  }, [history.entries, now])
 
   const componentCats = componentCategories.length
   const loading = historyStatus === 'loading'
@@ -116,9 +119,9 @@ function Dashboard() {
         </div>
         <div className="relative flex flex-col gap-1.5">
           <span className="inscription text-fg-subtle">
-            {now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}
+            {now ? now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) : ' '}
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{greeting(now)}.</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{now ? greeting(now) : 'Welcome back'}.</h1>
           <p className="max-w-xl text-base text-fg-muted">
             Your frontend laboratory: {catalog.components.length} components, {catalog.animations.length} animations and {catalog.layouts.length} layouts, all
             with working code.
@@ -330,7 +333,7 @@ function Dashboard() {
                   >
                     <span className="min-w-0 flex-1 truncate text-sm text-fg">{c.name}</span>
                     <Badge tone="outline">{findComponentCategory(c.category)?.name}</Badge>
-                    <span className="hidden font-mono text-[11px] text-fg-subtle sm:block">{formatDate(c.addedAt)}</span>
+                    <span className="hidden font-mono text-[11px] text-fg-subtle sm:block">{formatDate(c.addedAt, true)}</span>
                   </Link>
                 </li>
               ))}

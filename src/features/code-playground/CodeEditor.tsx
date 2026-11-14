@@ -128,5 +128,5 @@ export function CodeEditor({ fileName, value, onChange, resetKey, onRun, onSave 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fileName])
 
-  return <div ref={host} className="h-full min-h-0 overflow-hidden [&_.cm-editor]:h-full" />
+  return <div ref={host} translate="no" className="h-full min-h-0 overflow-hidden [&_.cm-editor]:h-full" />
 }

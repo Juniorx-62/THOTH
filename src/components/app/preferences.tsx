@@ -42,5 +42,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>{children}</MotionConfig>
 }
 
-/** Inline script — runs before first paint to avoid a theme flash. */
-export const themeBootScript = `(function(){try{var p=localStorage.getItem('thoth:theme-preference')||'dark';var t=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();`
+/**
+ * Inline script — runs before first paint and before hydration.
+ *
+ * 1. Applies the saved theme (no flash).
+ * 2. Guards against browser page translation (Chrome/Google Translate),
+ *    which replaces text nodes with <font> wrappers. React then calls
+ *    removeChild/insertBefore on nodes that moved, the DOM throws
+ *    NotFoundError and the whole app stops responding. The guard makes
+ *    those calls no-ops for detached nodes (facebook/react#11538).
+ */
+export const themeBootScript = `(function(){try{var p=localStorage.getItem('thoth:theme-preference')||'dark';var t=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}
+if(typeof Node==='function'&&Node.prototype&&!Node.prototype.__thothGuard){Node.prototype.__thothGuard=true;var rc=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this){return c}return rc.apply(this,arguments)};var ib=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,r){if(r&&r.parentNode!==this){return n}return ib.apply(this,arguments)}}})();`

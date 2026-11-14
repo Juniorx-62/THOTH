@@ -9,7 +9,7 @@ import { isTypingTarget } from './utils'
  */
 export type HotkeyMap = Record<string, (e: KeyboardEvent) => void>
 
-const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+export const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
 function matchesCombo(combo: string, e: KeyboardEvent): boolean {
   const parts = combo.toLowerCase().split('+')
@@ -66,8 +66,8 @@ export function useHotkeys(map: HotkeyMap, options: { enabled?: boolean; allowIn
   }, [enabled, allowInInputs.join('|')])
 }
 
-export function formatShortcut(combo: string): string[] {
-  const mac = isMac()
+/** Pass `mac` explicitly from hydrated components — the server can't know the OS. */
+export function formatShortcut(combo: string, mac = false): string[] {
   return combo.split(' ').flatMap((step) =>
     step.split('+').map((k) => {
       const key = k.toLowerCase()

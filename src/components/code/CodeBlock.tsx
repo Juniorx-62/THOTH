@@ -26,7 +26,7 @@ export const CodeBlock = memo(function CodeBlock({
 
   return (
     <div className={cn('overflow-auto', className)} style={{ maxHeight }}>
-      <pre className={cn('code-surface m-0 py-3', wrap ? 'whitespace-pre-wrap break-words' : 'w-max min-w-full')}>
+      <pre translate="no" className={cn('code-surface m-0 py-3', wrap ? 'whitespace-pre-wrap break-words' : 'w-max min-w-full')}>
         <code className="block">
           {lines.map((tokens, i) => (
             <span key={i} className="flex px-4 hover:bg-muted/40">

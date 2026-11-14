@@ -9,6 +9,7 @@ import { recordView } from '~/data/stores/history'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { ComponentCode, ComponentStage, DependencyList, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
 import { useComponentProps } from '~/features/library/use-component-props'
+import { SourceEquivalents } from '~/features/sources/SourceParts'
 
 export const Route = createFileRoute('/components/$componentId')({
   loader: ({ params }) => {
@@ -96,6 +97,10 @@ function ComponentDetail() {
           <section>
             <SectionHeader title="Reference" />
             <ReferenceLink def={def} />
+          </section>
+          <section>
+            <SectionHeader title="In the source projects" />
+            <SourceEquivalents kind="component" id={def.id} />
           </section>
           {def.a11y && (
             <section>

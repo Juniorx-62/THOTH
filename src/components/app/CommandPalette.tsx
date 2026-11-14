@@ -14,6 +14,7 @@ import {
   Plus,
   Search,
   Sun,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 import { Dialog, Kbd } from '~/components/ui'
@@ -34,6 +35,7 @@ const kindIcon: Record<SearchKind, LucideIcon> = {
   example: Code2,
   reference: Lightbulb,
   category: Folder,
+  source: Waypoints,
 }
 
 interface Command {
@@ -117,7 +119,7 @@ export function CommandPalette() {
       ]
     }
     const results = globalSearch(q, refs.items).slice(0, 40)
-    const order: SearchKind[] = ['component', 'animation', 'layout', 'reference', 'example', 'category', 'page']
+    const order: SearchKind[] = ['component', 'animation', 'layout', 'reference', 'example', 'source', 'category', 'page']
     const grouped = order.flatMap((kind) =>
       results
         .filter((r) => r.kind === kind)

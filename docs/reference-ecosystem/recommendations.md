@@ -1,7 +1,8 @@
 # Recomendações e proposta da Fase 2
 
-> **Status: proposta aguardando avaliação e autorização do usuário.**
-> Nada desta página foi implementado. A Fase 2 só começa com o aval explícito.
+> **Status:**
+> - **Lote 1: autorizado e entregue** (F1 metadata de origem, F2 módulo Sources, F3 faceta de origem). Ver §4.
+> - Lotes 2 a 6 e os opcionais aguardam autorização.
 
 ## 1. Conclusões da Fase 1
 
@@ -125,3 +126,18 @@ Cada lote termina com typecheck, build, verificação real no navegador (cliques
 3. **Módulo Sources** separado (híbrido, recomendado) ou só a faceta de origem dentro dos módulos existentes?
 4. **Opcionais:** espécimes vivos do Orthos em iframe (F9)? Capturas do 4Selet e do 4Squad em ambiente descartável (F10)?
 5. **Idioma da interface:** o THOTH está em inglês e as fontes em pt-BR. Os componentes reconstruídos seguem em inglês, como manda a convenção do THOTH?
+
+## 4. Lote 1 — entregue
+
+| Item | Onde |
+|---|---|
+| F1 · Metadata de origem | `src/catalog/sources/` com 3 fontes, 86 capacidades e 29 fichas de tela; tipos `SourceOrigin`, `SourceCapability` e `SourceScreen` |
+| F2 · Módulo Sources | `/sources`: visão geral, cobertura e lacunas P1. `/sources/:id`: fatos, licença, cobertura e as abas Capabilities (filtro por status), Screens (fichas com captura ou "documentada pelo código") e Captures (só Orthos) |
+| F3 · Faceta de origem | filtro "Equivalent in" em `/components`, `/animations` e `/layouts`; seção "In the source projects" no detalhe de componente e de layout; tipo "Sources" na busca global (Ctrl+K), com deep link `#cap-<id>` |
+
+Decisões tomadas no Lote 1:
+
+- **Relação honesta.** Nenhum item atual foi derivado das fontes, então toda ligação aparece como `equivalent` (mesmo papel, construído de forma independente). `derived` fica para os itens reconstruídos nos lotes seguintes.
+- **Sem campo nas definições.** A origem é calculada a partir do registro de capacidades, para não tocar nos arquivos de definição (que outra sessão estava editando) e manter um único ponto de verdade.
+- **Detalhe de animação.** A seção "In the source projects" só aparece quando a animação tem equivalente. Ela foi adicionada depois que a auditoria 02 terminou de editar esse arquivo.
+- **Capturas.** As 15 do Orthos foram copiadas para `public/sources/orthos/`. Nenhuma captura nova foi feita.

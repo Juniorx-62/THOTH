@@ -111,6 +111,13 @@ No modo React, `App.tsx` precisa ter `export default`. Imports bare são resolvi
 - **Pela UI:** Inspiration → **New reference** (ou `n`). Aceita upload, colagem (Ctrl/⌘ V) e URL de imagem.
 - **Como conteúdo inicial:** edite `src/data/seed/references.ts`. Ele só é usado em instalações novas ou após um reset. Os itens recebem `seeded: true` e podem ser removidos em Settings.
 
+## Fontes de referência
+
+- **Nova capacidade observada numa fonte:** adicione um item em `src/catalog/sources/capabilities.ts`, com `sources` (o nome e o caminho em cada projeto), `status`, `priority`, `strategy` e, se já existir algo equivalente no THOTH, `thoth: [c('id')]`.
+- **Componente novo reconstruído a partir de uma fonte:** depois de registrar o componente, aponte a capacidade para ele (`thoth`) e mude o `status` para `covered`. O detalhe do componente passa a mostrar "In the source projects".
+- **Nova ficha de tela:** adicione em `src/catalog/sources/screens.ts`. Uma captura só entra se a fonte rodar sem ser alterada e sem dados reais. Salve-a em `public/sources/<fonte>/`.
+- **Nunca** importe código, CSS ou arquivos dos diretórios de origem em tempo de execução, e nunca copie código literal sem a autorização registrada (ver `docs/reference-ecosystem/integration-strategy.md`).
+
 ## Marca e tokens
 
 Edite `brand/tokens/source.ts` ou `brand/geometry.ts` e rode:

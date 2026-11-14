@@ -6,7 +6,8 @@ import { getAnimation } from '~/catalog'
 import { easings, getEasing } from '~/catalog/animations/runtime'
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams, Control } from '~/catalog/types'
-import { Page } from '~/components/app/PageHeader'
+import { originsFor } from '~/catalog/sources'
+import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { CodePanel } from '~/components/code/CodePanel'
 import { ControlField } from '~/components/preview/ControlField'
@@ -16,6 +17,7 @@ import { recordView } from '~/data/stores/history'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import { EasingCurve } from '~/features/animations/EasingCurve'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { SourceEquivalents } from '~/features/sources/SourceParts'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 
@@ -201,6 +203,12 @@ function AnimationDetail() {
               files={[{ name: def.engine === 'css' ? 'animation.css' : 'animation.tsx', label: def.engine === 'css' ? 'CSS' : 'Motion (React)', code }]}
               maxHeight="420px"
             />
+            {originsFor('animation', def.id).length > 0 && (
+              <section className="mt-8">
+                <SectionHeader title="In the source projects" />
+                <SourceEquivalents kind="animation" id={def.id} />
+              </section>
+            )}
           </div>
 
           <aside aria-label="Animation parameters" className="flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)]">

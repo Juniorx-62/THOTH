@@ -54,7 +54,7 @@ export const selectDefinition = defineComponent<SelectDemoProps>({
     const [value, setValue] = useSyncedState<string | null>(null)
     const opts = visibility.map((o) => ({ ...o, icon: withIcons ? o.icon : undefined, description: withDescriptions ? o.description : undefined }))
     return (
-      <Field label="Visibility" error={invalid ? 'Choose who can see this project.' : undefined} className="w-72">
+      <Field label="Visibility" error={invalid ? 'Choose who can see this project.' : undefined} className="w-72 max-w-full">
         {(f) => <Select {...f} options={opts} value={value} onValueChange={setValue} size={size} disabled={disabled} invalid={invalid} placeholder={placeholder} />}
       </Field>
     )
@@ -108,7 +108,7 @@ export const comboboxDefinition = defineComponent<ComboDemoProps>({
     const [opts, setOpts] = useSyncedState(frameworks)
     const [value, setValue] = useSyncedState<string | null>('react')
     return (
-      <div className="w-72">
+      <div className="w-72 max-w-full">
         <Combobox
           aria-label="Framework"
           options={opts}

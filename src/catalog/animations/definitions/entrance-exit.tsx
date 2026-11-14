@@ -135,7 +135,7 @@ function StaggerList({ params, playing, iteration, loop }: AnimationDemoProps) {
     { playing, iteration, loop, params },
   )
   return (
-    <ul ref={scope} className="flex w-60 flex-col gap-1.5">
+    <ul ref={scope} className="flex w-60 max-w-full flex-col gap-1.5">
       {listItems.map((t) => (
         <li key={t} className="flex items-center gap-2.5 rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-fg">
           <span className="size-1.5 rounded-full bg-primary-emphasis" />
@@ -222,7 +222,7 @@ function Collapse({ params, playing, iteration, loop }: AnimationDemoProps) {
     { playing, iteration, loop, params },
   )
   return (
-    <div ref={scope} className="flex w-60 flex-col">
+    <div ref={scope} className="flex w-60 max-w-full flex-col">
       {['top', 'mid', 'bottom'].map((r) => (
         <div
           key={r}

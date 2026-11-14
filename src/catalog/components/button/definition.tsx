@@ -52,7 +52,7 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
     { name: 'Icon only', props: { size: 'icon', icon: 'left' } },
   ],
   Preview: ({ label, variant, size, icon, loading, disabled, fullWidth }) => (
-    <div className={fullWidth ? 'w-72' : ''}>
+    <div className={fullWidth ? 'w-72 max-w-full' : ''}>
       <Button
         variant={variant}
         size={size}

@@ -58,7 +58,7 @@ function Shimmer({ params, playing, iteration }: AnimationDemoProps) {
     ...cssAnimation('thoth-shimmer', params, true, playing),
   }
   return (
-    <div key={iteration} className="flex w-64 flex-col gap-3 rounded-xl border border-border bg-surface p-4" role="status" aria-label="Loading">
+    <div key={iteration} className="flex w-64 max-w-full flex-col gap-3 rounded-xl border border-border bg-surface p-4" role="status" aria-label="Loading">
       <style>{`@keyframes thoth-shimmer{from{background-position:150% 0}to{background-position:-50% 0}}`}</style>
       <div className="flex items-center gap-3">
         <span className="size-9 rounded-full" style={style} />
@@ -148,7 +148,7 @@ function SlideFade({ params }: AnimationDemoProps) {
   }
   const page = pages[index]
   return (
-    <div className="flex w-72 flex-col gap-3">
+    <div className="flex w-72 max-w-full flex-col gap-3">
       <div role="tablist" aria-label="Pages" className="flex gap-1 rounded-lg border border-border bg-background-subtle p-0.5">
         {pages.map((p, i) => (
           <button
@@ -227,7 +227,7 @@ function SharedLayout({ params }: AnimationDemoProps) {
   const items = ['Colors', 'Type', 'Space']
   return (
     <LayoutGroup>
-      <div className="relative grid h-56 w-80 grid-cols-3 gap-2">
+      <div className="relative grid h-56 w-80 max-w-full grid-cols-3 gap-2">
         {items.map((it) => (
           <motion.button
             key={it}
@@ -497,7 +497,7 @@ function ScrollReveal({ params }: AnimationDemoProps) {
   const root = useRef<HTMLDivElement>(null)
   return (
     <div className="flex flex-col items-center gap-2">
-      <div ref={root} className="h-64 w-64 overflow-y-auto rounded-xl border border-border bg-background-subtle p-3" tabIndex={0} aria-label="Scrollable demo area">
+      <div ref={root} className="h-64 w-64 max-w-full overflow-y-auto rounded-xl border border-border bg-background-subtle p-3" tabIndex={0} aria-label="Scrollable demo area">
         <p className="mb-24 text-center text-xs text-fg-subtle">Scroll inside this box ↓</p>
         <div className="flex flex-col gap-3 pb-6">
           {Array.from({ length: 8 }, (_, i) => (
@@ -544,7 +544,7 @@ function ScrollProgress({ params }: AnimationDemoProps) {
   const [pct, setPct] = useState(0)
   useMotionValueEvent(scrollYProgress, 'change', (v) => setPct(Math.round(v * 100)))
   return (
-    <div className="relative w-72 overflow-hidden rounded-xl border border-border bg-surface">
+    <div className="relative w-72 max-w-full overflow-hidden rounded-xl border border-border bg-surface">
       <div className="h-1 bg-muted">
         <motion.div className="h-full bg-primary-emphasis" style={{ width }} />
       </div>

@@ -178,7 +178,7 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
         onPaste={onPaste}
       >
         <Field label="Name" required error={errors.title} className="sm:col-span-1">
-          {(f) => <Input {...f} invalid={!!errors.title} value={values.title} onChange={(e) => set('title', e.target.value)} placeholder="Linear — issue view" />}
+          {(f) => <Input {...f} data-autofocus invalid={!!errors.title} value={values.title} onChange={(e) => set('title', e.target.value)} placeholder="Linear — issue view" />}
         </Field>
         <Field label="Source URL" required error={errors.url}>
           {(f) => <Input {...f} invalid={!!errors.url} type="url" leading={<Link2 />} value={values.url} onChange={(e) => set('url', e.target.value)} placeholder="https://" />}

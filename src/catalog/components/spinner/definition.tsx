@@ -90,7 +90,7 @@ export const progressDefinition = defineComponent<ProgressDemoProps>({
     }, [simulate])
     return (
       <Progress
-        className="w-80"
+        className="w-80 max-w-full"
         label={simulate ? 'Uploading reference.png' : 'Storage used'}
         value={indeterminate ? undefined : simulate ? sim : value}
         size={size}

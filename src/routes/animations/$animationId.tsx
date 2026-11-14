@@ -124,120 +124,122 @@ function AnimationDetail() {
         </div>
       )}
 
-      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="flex min-w-0 flex-col gap-3">
-          <PreviewToolbar
-            theme={theme ?? appTheme}
-            onThemeChange={setTheme}
-            background={settings.previewBackground}
-            onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
-          >
-            <div className="ml-auto flex items-center gap-1.5">
-              {timeline ? (
-                <>
-                  <Button
-                    size="sm"
-                    variant={playing ? 'secondary' : 'primary'}
-                    leftIcon={playing ? <Pause /> : <Play />}
-                    onClick={() => (playing ? setPlaying(false) : play())}
-                    aria-keyshortcuts="Space"
-                  >
-                    {playing ? 'Pause' : 'Play'}
-                  </Button>
-                  <Tooltip content="Restart" shortcut="R">
-                    <Button size="icon-sm" variant="secondary" aria-label="Restart" onClick={restart}>
-                      <RotateCcw />
+      <div className="@container">
+        <div className="grid min-w-0 gap-6 @4xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="flex min-w-0 flex-col gap-3">
+            <PreviewToolbar
+              theme={theme ?? appTheme}
+              onThemeChange={setTheme}
+              background={settings.previewBackground}
+              onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
+            >
+              <div className="ml-auto flex items-center gap-1.5">
+                {timeline ? (
+                  <>
+                    <Button
+                      size="sm"
+                      variant={playing ? 'secondary' : 'primary'}
+                      leftIcon={playing ? <Pause /> : <Play />}
+                      onClick={() => (playing ? setPlaying(false) : play())}
+                      aria-keyshortcuts="Space"
+                    >
+                      {playing ? 'Pause' : 'Play'}
                     </Button>
-                  </Tooltip>
-                  <Tooltip content={loop ? 'Looping' : 'Play once'}>
-                    <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Loop" aria-pressed={loop} onClick={() => setLoop(!loop)}>
-                      <Repeat className={cn(!loop && 'opacity-50')} />
-                    </Button>
-                  </Tooltip>
-                </>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 text-xs text-fg-subtle">
-                  <Hand className="size-3.5" aria-hidden /> {triggerHint[def.trigger as keyof typeof triggerHint]}
+                    <Tooltip content="Restart" shortcut="R">
+                      <Button size="icon-sm" variant="secondary" aria-label="Restart" onClick={restart}>
+                        <RotateCcw />
+                      </Button>
+                    </Tooltip>
+                    <Tooltip content={loop ? 'Looping' : 'Play once'}>
+                      <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Loop" aria-pressed={loop} onClick={() => setLoop(!loop)}>
+                        <Repeat className={cn(!loop && 'opacity-50')} />
+                      </Button>
+                    </Tooltip>
+                  </>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-xs text-fg-subtle">
+                    <Hand className="size-3.5" aria-hidden /> {triggerHint[def.trigger as keyof typeof triggerHint]}
+                  </span>
+                )}
+              </div>
+            </PreviewToolbar>
+
+            <MotionConfig reducedMotion={motionAllowed || !timeline ? 'never' : 'always'}>
+              <PreviewCanvas
+                theme={theme ?? appTheme}
+                background={settings.previewBackground}
+                minHeight="clamp(260px, 30vw + 120px, 380px)"
+                allowMotion={motionAllowed || !timeline}
+                label={`${def.name} demo`}
+              >
+                <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
+              </PreviewCanvas>
+            </MotionConfig>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle">
+              {params.duration > 0 && (
+                <span>
+                  duration <span className="text-fg">{params.duration}ms</span>
+                </span>
+              )}
+              <span>
+                delay <span className="text-fg">{params.delay}ms</span>
+              </span>
+              <span>
+                easing <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `spring(bounce ${params.bounce ?? 0.3})`}</span>
+              </span>
+              {timeline && (
+                <span className="ml-auto hidden items-center gap-1.5 lg:inline-flex">
+                  <Kbd keys="space" /> play/pause <Kbd keys="r" /> restart
                 </span>
               )}
             </div>
-          </PreviewToolbar>
 
-          <MotionConfig reducedMotion={motionAllowed || !timeline ? 'never' : 'always'}>
-            <PreviewCanvas
-              theme={theme ?? appTheme}
-              background={settings.previewBackground}
-              minHeight="clamp(260px, 30vw + 120px, 380px)"
-              allowMotion={motionAllowed || !timeline}
-              label={`${def.name} demo`}
-            >
-              <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
-            </PreviewCanvas>
-          </MotionConfig>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle">
-            {params.duration > 0 && (
-              <span>
-                duration <span className="text-fg">{params.duration}ms</span>
-              </span>
-            )}
-            <span>
-              delay <span className="text-fg">{params.delay}ms</span>
-            </span>
-            <span>
-              easing <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `spring(bounce ${params.bounce ?? 0.3})`}</span>
-            </span>
-            {timeline && (
-              <span className="ml-auto hidden items-center gap-1.5 lg:inline-flex">
-                <Kbd keys="space" /> play/pause <Kbd keys="r" /> restart
-              </span>
-            )}
+            <CodePanel
+              key={def.id}
+              className="mt-3"
+              files={[{ name: def.engine === 'css' ? 'animation.css' : 'animation.tsx', label: def.engine === 'css' ? 'CSS' : 'Motion (React)', code }]}
+              maxHeight="420px"
+            />
           </div>
 
-          <CodePanel
-            key={def.id}
-            className="mt-3"
-            files={[{ name: def.engine === 'css' ? 'animation.css' : 'animation.tsx', label: def.engine === 'css' ? 'CSS' : 'Motion (React)', code }]}
-            maxHeight="420px"
-          />
+          <aside aria-label="Animation parameters" className="flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)]">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <h2 className="text-sm font-medium text-fg">Parameters</h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                leftIcon={<RotateCcw />}
+                disabled={!changed}
+                onClick={() => {
+                  setParams(def.defaults)
+                  setIteration((i) => i + 1)
+                }}
+              >
+                Reset
+              </Button>
+            </div>
+            <div className="flex flex-col gap-4 p-4">
+              {Object.entries(baseControls).map(([k, c]) => (
+                <ControlField key={k} name={k} control={c} value={params[k]} onChange={(v) => set(k, v)} />
+              ))}
+              {def.defaults.duration > 0 || def.engine === 'css' || def.supportsSpring ? (
+                <div className="flex flex-col gap-2">
+                  <ControlField
+                    name="easing"
+                    control={{ type: 'select', label: 'Easing', options: easingOptions }}
+                    value={params.easing}
+                    onChange={(v) => set('easing', v)}
+                  />
+                  <EasingCurve easing={params.easing} bounce={Number(params.bounce ?? 0.3)} className="mx-auto size-28" />
+                </div>
+              ) : null}
+              {extra.map(([k, c]) => (
+                <ControlField key={k} name={k} control={c} value={params[k]} onChange={(v) => set(k, v)} />
+              ))}
+            </div>
+          </aside>
         </div>
-
-        <aside aria-label="Animation parameters" className="flex h-fit flex-col rounded-xl border border-border bg-background-subtle lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)]">
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <h2 className="text-sm font-medium text-fg">Parameters</h2>
-            <Button
-              variant="ghost"
-              size="sm"
-              leftIcon={<RotateCcw />}
-              disabled={!changed}
-              onClick={() => {
-                setParams(def.defaults)
-                setIteration((i) => i + 1)
-              }}
-            >
-              Reset
-            </Button>
-          </div>
-          <div className="flex flex-col gap-4 p-4">
-            {Object.entries(baseControls).map(([k, c]) => (
-              <ControlField key={k} name={k} control={c} value={params[k]} onChange={(v) => set(k, v)} />
-            ))}
-            {def.defaults.duration > 0 || def.engine === 'css' || def.supportsSpring ? (
-              <div className="flex flex-col gap-2">
-                <ControlField
-                  name="easing"
-                  control={{ type: 'select', label: 'Easing', options: easingOptions }}
-                  value={params.easing}
-                  onChange={(v) => set('easing', v)}
-                />
-                <EasingCurve easing={params.easing} bounce={Number(params.bounce ?? 0.3)} className="mx-auto size-28" />
-              </div>
-            ) : null}
-            {extra.map(([k, c]) => (
-              <ControlField key={k} name={k} control={c} value={params[k]} onChange={(v) => set(k, v)} />
-            ))}
-          </div>
-        </aside>
       </div>
     </Page>
   )

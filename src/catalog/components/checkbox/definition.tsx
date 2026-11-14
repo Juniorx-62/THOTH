@@ -124,7 +124,7 @@ export const radioDefinition = defineComponent<RadioDemoProps>({
     const [value, setValue] = useSyncedState('pro')
     return (
       <RadioGroup
-        className={orientation === 'horizontal' && variant === 'cards' ? 'w-[min(640px,100%)]' : 'w-80'}
+        className={orientation === 'horizontal' && variant === 'cards' ? 'w-[min(640px,100%)]' : 'w-80 max-w-full'}
         label="Plan"
         variant={variant}
         orientation={orientation}
@@ -181,7 +181,7 @@ export const switchDefinition = defineComponent<SwitchDemoProps>({
     const [on, setOn] = useSyncedState(true)
     return (
       <Switch
-        className={labelPosition === 'start' ? 'w-80' : ''}
+        className={labelPosition === 'start' ? 'w-80 max-w-full' : ''}
         checked={on}
         onCheckedChange={setOn}
         label={label || undefined}

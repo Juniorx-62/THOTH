@@ -99,10 +99,13 @@ export function CodePlayground({ search }: { search: { component?: string; examp
     const hasIntent = !!(search.component || search.example || search.new)
     // After we strip the intent from the URL, keep the loaded project.
     if (initialized.current && !hasIntent) return
-    initialized.current = true
     let cancelled = false
     void snippetsStore.ready().then((state) => {
       if (cancelled) return
+      // Mark as initialised only once a project is actually loaded: if the
+      // effect is cleaned up before ready() resolves (double-invoked effects in
+      // development, a fast remount), the next run must still load one.
+      initialized.current = true
       const intent =
         (search.component && fromComponent(search.component)) ||
         (search.example && fromExample(search.example)) ||

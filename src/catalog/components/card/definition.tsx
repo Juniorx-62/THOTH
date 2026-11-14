@@ -65,7 +65,7 @@ export const cardDefinition = defineComponent<CardDemoProps>({
     { name: 'Ghost', props: { variant: 'ghost', footer: false, content: 'stat' } },
   ],
   Preview: ({ variant, padding, content, footer }) => (
-    <Card variant={variant} padding={padding} className="w-80">
+    <Card variant={variant} padding={padding} className="w-80 max-w-full">
       <Body content={content} />
       {footer && (
         <CardFooter>

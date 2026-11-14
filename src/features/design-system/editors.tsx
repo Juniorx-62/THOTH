@@ -106,7 +106,7 @@ export function ColorsEditor({ set, theme, readOnly, update }: EditorProps) {
       {groups.map(([group, names]) => (
         <section key={group} aria-label={group}>
           <h3 className="inscription mb-3 text-fg-subtle">{group}</h3>
-          <div className="grid gap-1.5">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
             {names.map((name) => (
               <div key={name} className="flex items-center gap-3 rounded-lg px-1 py-1 hover:bg-muted/40">
                 <label className="relative size-8 shrink-0 cursor-pointer overflow-hidden rounded-md border border-border-strong shadow-xs">

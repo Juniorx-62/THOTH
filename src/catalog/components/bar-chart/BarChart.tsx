@@ -150,17 +150,20 @@ export function BarChart({
           </g>
         </svg>
       )}
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <tbody>
-          {data.map((d) => (
-            <tr key={d.label}>
-              <th scope="row">{d.label}</th>
-              <td>{formatValue(d.value)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* sr-only on a <table> does not clip its height; wrap it so the hidden data table cannot add scroll height. */}
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <tbody>
+            {data.map((d) => (
+              <tr key={d.label}>
+                <th scope="row">{d.label}</th>
+                <td>{formatValue(d.value)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }

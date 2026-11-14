@@ -205,7 +205,7 @@ function Ripple({ params }: AnimationDemoProps) {
     <button
       type="button"
       onPointerDown={add}
-      className="relative h-14 w-64 overflow-hidden rounded-xl border border-border-strong bg-surface-elevated text-sm font-medium text-fg"
+      className="relative h-14 w-64 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated text-sm font-medium text-fg"
     >
       Click anywhere
       <AnimatePresence>

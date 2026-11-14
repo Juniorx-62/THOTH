@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
+import { nitro } from 'nitro/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -12,5 +13,7 @@ export default defineConfig({
     },
   },
   server: { port: 3000 },
-  plugins: [tailwindcss(), tanstackStart(), viteReact()],
+  // nitro() turns the SSR build into a deployable server. It auto-detects the
+  // host (Vercel → .vercel/output, otherwise Node → .output).
+  plugins: [tailwindcss(), tanstackStart(), nitro(), viteReact()],
 })

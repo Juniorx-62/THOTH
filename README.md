@@ -36,6 +36,7 @@ Dependências adicionais, cada uma com motivo:
 | `@lezer/*` | O mesmo parser do editor faz o syntax highlighting estático de todos os blocos de código |
 | `sucrase` | Transpila TSX/JSX no navegador para executar React no sandbox (carregado sob demanda) |
 | `@fontsource-variable/geist(-mono)` | Fontes da marca empacotadas: funcionam offline |
+| `nitro` | Adaptador de deploy do TanStack Start (gera o servidor para Node, Vercel e outros) |
 
 Não há bibliotecas de componentes, de gráficos nem de estado: tudo isso foi implementado no projeto.
 
@@ -64,8 +65,16 @@ bun run preview
 | `dev` | Servidor de desenvolvimento com SSR e HMR |
 | `build` | Build de produção (client + SSR) em `dist/` |
 | `preview` | Serve o build de produção |
+| `start` | Roda o servidor Node gerado em `.output/` |
 | `typecheck` | `tsc --noEmit` |
 | `brand` | Regenera logos, ícones e tokens a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
+
+## Deploy
+
+O build usa o **Nitro**, que detecta o ambiente de hospedagem:
+
+- **Vercel:** importe o repositório e escolha a predefinição **TanStack Start**. Mantenha build, saída e instalação no padrão: a Vercel instala com Bun (por causa do `bun.lock`), roda `bun run build` e o Nitro gera `.vercel/output` automaticamente.
+- **Node (VPS, Docker):** `bun run build` e depois `bun run start` (porta definida por `PORT`).
 
 ## Estrutura
 

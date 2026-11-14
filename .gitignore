@@ -5,3 +5,4 @@ dist
 .vinxi
 *.local
 .DS_Store
+.vercel

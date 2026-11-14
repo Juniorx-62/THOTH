@@ -53,7 +53,7 @@ export function BarChart({
   showGrid = true,
   showValues = false,
   animate = true,
-  formatValue = (v) => v.toLocaleString(),
+  formatValue = (v) => v.toLocaleString('en-US'),
   className,
 }: BarChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>()

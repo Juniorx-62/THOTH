@@ -88,6 +88,13 @@ export interface SourceCapability {
   strategy?: IntegrationStrategy
   /** Equivalent entries already in the THOTH catalogue. */
   thoth?: ThothItemRef[]
+  /**
+   * derived = the THOTH entry was rebuilt natively using these pieces as the
+   * reference (no code copied); equivalent (default) = same role, built apart.
+   */
+  relation?: 'derived' | 'equivalent'
+  /** Phase 2 batch that delivered the THOTH entry. */
+  batch?: number
   sources: Partial<Record<SourceId, SourcePiece>>
   /** The source recommended as the main reference. */
   best?: SourceId

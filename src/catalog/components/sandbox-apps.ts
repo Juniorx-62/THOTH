@@ -198,4 +198,92 @@ export default function App() {
         <LineChart title="Sessions" labels={['Jan', 'Feb', 'Mar', 'Apr', 'May']} series={[{ name: 'Sessions', values: [320, 410, 380, 520, 610] }]} />
       </div>`,
   ),
+  'status-badge': wrap(
+    `import { StatusBadge } from './StatusBadge'`,
+    `      <div className="flex flex-wrap items-center gap-2">
+        <StatusBadge tone="success" dot="pulse">Live</StatusBadge>
+        <StatusBadge tone="warning" dot>Pending review</StatusBadge>
+        <StatusBadge tone="error" appearance="solid">Failed</StatusBadge>
+        <StatusBadge tone="neutral" appearance="outline">Draft</StatusBadge>
+      </div>`,
+  ),
+  avatar: wrap(
+    `import { Avatar, AvatarStack } from './Avatar'`,
+    `      <div className="flex flex-col items-center gap-6">
+        <div className="flex items-center gap-3">
+          <Avatar name="Ada Lovelace" status="online" size="lg" />
+          <Avatar name="Grace Hopper" status="away" size="lg" />
+          <Avatar name="Broken Image" src="/missing.png" status="busy" size="lg" />
+        </div>
+        <AvatarStack people={['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Barbara Liskov', 'Linus Torvalds', 'Margaret Hamilton'].map((name) => ({ name }))} max={4} label="6 collaborators" />
+      </div>`,
+  ),
+  alert: wrap(
+    `import { useState } from 'react'\nimport { Alert } from './Alert'`,
+    `      <div className="flex w-full max-w-xl flex-col gap-3">
+        {open && (
+          <Alert tone="warning" title="Your plan renews in 3 days" onDismiss={() => setOpen(false)}
+            actions={<button className="rounded-md bg-neutral-900 px-3 py-1.5 text-sm text-white">Update card</button>}>
+            The card ending in 4242 expires this month.
+          </Alert>
+        )}
+        <Alert tone="error" compact title="Couldn’t refresh — showing data from 10:42." />
+        <Alert tone="success" appearance="accent" title="Domain verified">thoth.dev now points to this workspace.</Alert>
+      </div>`,
+    `  const [open, setOpen] = useState(true)`,
+  ),
+  'segmented-control': wrap(
+    `import { useState } from 'react'\nimport { SegmentedControl } from './SegmentedControl'`,
+    `      <div className="flex flex-col items-center gap-3">
+        <SegmentedControl label="Period" value={period} onValueChange={setPeriod}
+          options={[{ value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }, { value: '90d', label: '90 days' }]} />
+        <p className="text-sm opacity-70">Showing the last {period}</p>
+      </div>`,
+    `  const [period, setPeriod] = useState('30d')`,
+  ),
+  stepper: wrap(
+    `import { useState } from 'react'\nimport { Stepper } from './Stepper'`,
+    `      <div className="flex w-full max-w-2xl flex-col gap-6">
+        <Stepper current={step} onStepClick={setStep}
+          steps={[{ title: 'Account', description: 'Name and email' }, { title: 'Workspace', description: 'Team and URL' }, { title: 'Review', description: 'Confirm and launch' }]} />
+        <div className="flex justify-end gap-2">
+          <button className="rounded-md px-3 py-1.5 text-sm" onClick={() => setStep(Math.max(0, step - 1))}>Back</button>
+          <button className="rounded-md bg-neutral-900 px-3 py-1.5 text-sm text-white" onClick={() => setStep(Math.min(3, step + 1))}>Next</button>
+        </div>
+      </div>`,
+    `  const [step, setStep] = useState(1)`,
+  ),
+  'stat-card': wrap(
+    `import { StatCard } from './StatCard'`,
+    `      <div className="grid w-full max-w-3xl gap-3 sm:grid-cols-3">
+        <StatCard label="Revenue" value="$48,320" delta={{ value: 12.4, label: 'vs last month' }} series={[12, 14, 13, 17, 16, 19, 21, 24, 27]} />
+        <StatCard label="Churn" value="2.1%" tone="success" delta={{ value: -0.8, goodWhen: 'down', label: 'vs last month' }} series={[30, 28, 27, 25, 22, 21, 19, 18]} />
+        <StatCard label="Failed payments" value="37" tone="error" delta={{ value: 18, goodWhen: 'down', label: 'vs last month' }} series={[8, 9, 12, 11, 15, 18, 21]} />
+      </div>`,
+  ),
+  confirm: wrap(
+    `import { useState } from 'react'\nimport { ConfirmProvider, useConfirm } from './Confirm'\n\nfunction DeleteButton() {\n  const { confirm } = useConfirm()\n  const [result, setResult] = useState('')\n  return (\n    <div className="flex flex-col items-center gap-3">\n      <button className="rounded-md bg-red-600 px-3 py-1.5 text-sm text-white" onClick={async () => {\n        const ok = await confirm({ title: 'Delete project?', description: 'This can’t be undone.', confirmLabel: 'Delete', tone: 'danger',\n          onConfirm: () => new Promise((r) => setTimeout(r, 1000)) })\n        setResult(ok ? 'Deleted' : 'Cancelled')\n      }}>Delete project</button>\n      <p className="text-sm opacity-70">{result}</p>\n    </div>\n  )\n}`,
+    `      <ConfirmProvider>
+        <DeleteButton />
+      </ConfirmProvider>`,
+  ),
+  'save-bar': wrap(
+    `import { useState } from 'react'\nimport { SaveBar } from './SaveBar'\nimport { useDirty } from './use-dirty'`,
+    `      <div className="w-full max-w-md rounded-xl border p-5">
+        <label className="flex flex-col gap-1.5 text-sm">Display name
+          <input className="rounded-md border px-3 py-2" value={values.name} onChange={(e) => setValues({ ...values, name: e.target.value })} />
+        </label>
+        <SaveBar open={dirty} changes={changed.length} saving={saving} onDiscard={() => setValues(baseline)}
+          onSave={() => { setSaving(true); setTimeout(() => { setSaving(false); commit() }, 800) }} />
+      </div>`,
+    `  const [values, setValues] = useState({ name: 'Ada Lovelace' })\n  const { dirty, changed, baseline, commit } = useDirty(values)\n  const [saving, setSaving] = useState(false)`,
+  ),
+  'date-picker': wrap(
+    `import { useState } from 'react'\nimport { DatePicker } from './DatePicker'`,
+    `      <div className="flex w-72 flex-col gap-4">
+        <DatePicker label="Due date" value={date} onChange={setDate} />
+        <DatePicker mode="range" label="Reporting period" value={range} onChange={setRange} />
+      </div>`,
+    `  const [date, setDate] = useState(null)\n  const [range, setRange] = useState(null)`,
+  ),
 }

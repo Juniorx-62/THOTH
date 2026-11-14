@@ -12,6 +12,11 @@ import { accordionDefinition, tabsDefinition } from './tabs/definition'
 import { dropdownDefinition, navigationDefinition } from './dropdown-menu/definition'
 import { emptyStateDefinition, progressDefinition, skeletonDefinition, spinnerDefinition } from './spinner/definition'
 import { barChartDefinition, lineChartDefinition } from './bar-chart/definition'
+import { alertDefinition, avatarDefinition, statusBadgeDefinition } from './badge/definition'
+import { segmentedDefinition, stepperDefinition } from './segmented/definition'
+import { statCardDefinition } from './stat-card/definition'
+import { confirmDefinition, saveBarDefinition } from './confirm/definition'
+import { datePickerDefinition } from './date-picker/definition'
 
 /**
  * Every component in the library, in catalogue order.
@@ -24,13 +29,21 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   copyButtonDefinition,
   inputDefinition,
   otpDefinition,
+  datePickerDefinition,
   selectDefinition,
   comboboxDefinition,
   checkboxDefinition,
   radioDefinition,
+  segmentedDefinition,
   switchDefinition,
+  saveBarDefinition,
+  statusBadgeDefinition,
+  avatarDefinition,
+  alertDefinition,
   cardDefinition,
+  statCardDefinition,
   dialogDefinition,
+  confirmDefinition,
   drawerDefinition,
   tooltipDefinition,
   popoverDefinition,
@@ -40,6 +53,7 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   accordionDefinition,
   dropdownDefinition,
   navigationDefinition,
+  stepperDefinition,
   spinnerDefinition,
   progressDefinition,
   skeletonDefinition,

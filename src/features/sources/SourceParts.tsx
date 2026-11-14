@@ -111,7 +111,11 @@ export function SourceEquivalents({ kind, id }: { kind: ThothItemKind; id: strin
           </li>
         )
       })}
-      <li className="pt-1 text-xs text-fg-subtle">Equivalent role, built independently — no source code was copied.</li>
+      <li className="pt-1 text-xs text-fg-subtle">
+        {origins.some((o) => o.relation === 'derived')
+          ? 'Rebuilt natively with these pieces as the reference — no source code was copied.'
+          : 'Equivalent role, built independently — no source code was copied.'}
+      </li>
     </ul>
   )
 }

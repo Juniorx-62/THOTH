@@ -46,8 +46,9 @@ export function coverageStats(source?: SourceId) {
 }
 
 /**
- * Source pieces related to a THOTH catalogue entry. Nothing in the current
- * catalogue was derived from the sources, so every link is an "equivalent".
+ * Source pieces related to a THOTH catalogue entry — "derived" when the entry
+ * was rebuilt with them as the reference, "equivalent" otherwise. Either way
+ * no source code was copied (licence: independent rebuild).
  */
 export function originsFor(kind: ThothItemKind, id: string): SourceOrigin[] {
   const out: SourceOrigin[] = []
@@ -58,7 +59,7 @@ export function originsFor(kind: ThothItemKind, id: string): SourceOrigin[] {
         source,
         sourceName: piece.name,
         sourceRef: piece.ref,
-        relation: 'equivalent',
+        relation: cap.relation ?? 'equivalent',
         capabilityId: cap.id,
         strategy: cap.strategy,
         license: 'independent-rebuild',

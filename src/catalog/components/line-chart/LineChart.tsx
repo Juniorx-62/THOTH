@@ -77,7 +77,7 @@ export function LineChart({
   smooth = true,
   showPoints = false,
   showLegend = true,
-  formatValue = (v) => v.toLocaleString(),
+  formatValue = (v) => v.toLocaleString('en-US'),
   className,
 }: LineChartProps) {
   const ref = useRef<HTMLDivElement>(null)

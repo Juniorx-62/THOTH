@@ -29,6 +29,10 @@ import {
   Type,
   ScrollText,
   Sparkles,
+  CalendarDays,
+  Save,
+  Tag,
+  Info,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -42,11 +46,15 @@ export interface Category {
 export const componentCategories: Category[] = [
   { id: 'buttons', name: 'Buttons', description: 'Actions, icon buttons and copy controls.', icon: RectangleHorizontal },
   { id: 'inputs', name: 'Inputs', description: 'Text fields, codes and validation states.', icon: TextCursorInput },
+  { id: 'date-pickers', name: 'Date Pickers', description: 'Calendars, single dates and ranges.', icon: CalendarDays },
+  { id: 'forms', name: 'Form Patterns', description: 'Dirty state, save bars and form-level behaviour.', icon: Save },
   { id: 'selects', name: 'Selects', description: 'Listboxes and searchable comboboxes.', icon: ChevronsUpDown },
   { id: 'checkboxes', name: 'Checkboxes', description: 'Binary and indeterminate choices.', icon: SquareCheck },
   { id: 'radio-groups', name: 'Radio Groups', description: 'Single choice from a small set.', icon: CircleDot },
   { id: 'switches', name: 'Switches', description: 'Instant on/off settings.', icon: ToggleRight },
-  { id: 'cards', name: 'Cards', description: 'Containers for grouped content.', icon: LayoutGrid },
+  { id: 'badges', name: 'Badges & Avatars', description: 'Status labels, people and presence.', icon: Tag },
+  { id: 'alerts', name: 'Alerts', description: 'Inline messages tied to part of a page.', icon: Info },
+  { id: 'cards', name: 'Cards', description: 'Containers for grouped content and KPIs.', icon: LayoutGrid },
   { id: 'modals', name: 'Modals', description: 'Blocking dialogs and confirmations.', icon: AppWindow },
   { id: 'drawers', name: 'Drawers', description: 'Edge-anchored panels.', icon: PanelRight },
   { id: 'tooltips', name: 'Tooltips', description: 'Short labels on hover and focus.', icon: MessageSquare },

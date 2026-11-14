@@ -2,7 +2,8 @@
 
 > **Status:**
 > - **Lote 1: autorizado e entregue** (F1 metadata de origem, F2 módulo Sources, F3 faceta de origem). Ver §4.
-> - Lotes 2 a 6 e os opcionais aguardam autorização.
+> - **Lote 2: autorizado e entregue** (os 9 componentes P1). Ver §5.
+> - Lotes 3 a 6 e os opcionais aguardam autorização.
 
 ## 1. Conclusões da Fase 1
 
@@ -141,3 +142,40 @@ Decisões tomadas no Lote 1:
 - **Sem campo nas definições.** A origem é calculada a partir do registro de capacidades, para não tocar nos arquivos de definição (que outra sessão estava editando) e manter um único ponto de verdade.
 - **Detalhe de animação.** A seção "In the source projects" só aparece quando a animação tem equivalente. Ela foi adicionada depois que a auditoria 02 terminou de editar esse arquivo.
 - **Capturas.** As 15 do Orthos foram copiadas para `public/sources/orthos/`. Nenhuma captura nova foi feita.
+
+## 5. Lote 2 — entregue
+
+Os 9 componentes P1, reconstruídos nativamente em React + tokens THOTH, sem código copiado das fontes (relação `derived` em `src/catalog/sources/capabilities.ts`):
+
+| Componente | Pasta | Categoria | Principais referências |
+|---|---|---|---|
+| Status Badge | `components/badge/` | Badges & Avatars (nova) | 4Selet StatusBadge, 4Squad Selo, Orthos Selo |
+| Avatar + AvatarStack | `components/avatar/` | Badges & Avatars | 4Squad Avatar/PilhaAvatares, Orthos, 4Selet |
+| Alert | `components/alert/` | Alerts (nova) | 4Selet Banner, 4Squad Aviso, Orthos Alerta |
+| Segmented Control | `components/segmented/` | Radio Groups | 4Squad Segmentado, Orthos |
+| Stepper | `components/stepper/` | Navigation | 4Squad JanelaPassos, Orthos Etapas |
+| Stat Card + Sparkline | `components/stat-card/` | Cards | 4Selet MetricCard/MetricDelta/Sparkline, 4Squad CartaoNumero, Orthos |
+| Confirm & Alert (`useConfirm`) | `components/confirm/` | Modals | Orthos `confirm()`, 4Squad Confirmar |
+| Unsaved Changes Bar + `useDirty` | `components/save-bar/` | Form Patterns (nova) | 4Selet SaveBar/form-dirty, Orthos dirty, 4Squad |
+| Date Picker + Calendar | `components/date-picker/` | Date Pickers (nova) | Orthos datepicker/daterange, 4Squad Periodo, 4Selet DatePicker |
+
+O que se manteve das fontes e o que mudou:
+
+- **Ideias de UX mantidas:**
+  - o delta colorido pelo significado (`goodWhen`);
+  - a barra que só existe com alterações pendentes;
+  - o confirm que fica aberto e mostra o erro quando a ação falha;
+  - "type to confirm";
+  - os presets de período;
+  - o stepper que, estreito, vira "Step N of M".
+- **Dívidas não replicadas:**
+  - ids fixos;
+  - erros sem anúncio;
+  - combobox sem papéis ARIA (4Selet);
+  - dependência de Radix (4Squad);
+  - CSS global (Orthos).
+
+Ajustes feitos junto:
+
+- **Troca de tema suave:** os botões mudavam de cor depois do resto da tela, por causa das próprias transições. Agora a troca congela as transições e faz um crossfade único (View Transitions API). Com movimento reduzido, a troca é instantânea.
+- **Formatação determinística:** BarChart, LineChart, StatCard e Calendar usam `en-US` como locale padrão (configurável), para o texto do servidor e do cliente ser o mesmo, evitando erro de hydration em navegadores pt-BR.

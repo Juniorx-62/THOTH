@@ -1,0 +1,144 @@
+import type { ComponentType } from 'react'
+
+/* ---------------------------------------------------------------------- */
+/* Controls — drive both the Playground props panel and the Animation Lab  */
+/* ---------------------------------------------------------------------- */
+
+export interface ControlOption {
+  label: string
+  value: string
+}
+
+export type Control =
+  | { type: 'select'; label: string; options: ControlOption[]; description?: string }
+  | { type: 'segmented'; label: string; options: ControlOption[]; description?: string }
+  | { type: 'boolean'; label: string; description?: string }
+  | { type: 'text'; label: string; placeholder?: string; description?: string }
+  | { type: 'number'; label: string; min: number; max: number; step?: number; unit?: string; description?: string }
+  | { type: 'color'; label: string; options: ControlOption[]; description?: string }
+
+export type ControlSchema<P> = { [K in keyof P]?: Control }
+
+export interface SourceFile {
+  name: string
+  source: string
+}
+
+export interface SourceReference {
+  label: string
+  url: string
+}
+
+/* ---------------------------------------------------------------------- */
+/* Components                                                              */
+/* ---------------------------------------------------------------------- */
+
+export interface ComponentVariant<P> {
+  name: string
+  description?: string
+  props: Partial<P>
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface ComponentDefinition<P extends Record<string, any> = Record<string, any>> {
+  id: string
+  name: string
+  description: string
+  category: string
+  tags: string[]
+  /** Date the entry joined the library (drives "Recently added"). */
+  addedAt: string
+  /** Implementation files — real source imported with ?raw. The first is the entry. */
+  files: SourceFile[]
+  /** Where the pattern comes from — spec, pattern library or product. */
+  reference: SourceReference
+  defaultProps: P
+  controls: ControlSchema<P>
+  variants: ComponentVariant<P>[]
+  /** Named states rendered side by side in the States view. */
+  states?: ComponentVariant<P>[]
+  Preview: ComponentType<P>
+  usage: (props: P) => string
+  /** Placement inside the preview canvas. */
+  layout?: 'center' | 'top' | 'fill'
+  /** Accessibility / keyboard notes shown on the detail page. */
+  a11y?: string[]
+}
+
+/* ---------------------------------------------------------------------- */
+/* Animations                                                              */
+/* ---------------------------------------------------------------------- */
+
+export type AnimationParamValue = number | string | boolean
+
+export interface AnimationParams {
+  duration: number
+  delay: number
+  easing: string
+  [key: string]: AnimationParamValue
+}
+
+export interface AnimationDemoProps {
+  params: AnimationParams
+  /** False when paused. */
+  playing: boolean
+  /** Increments on restart — demos re-run when it changes. */
+  iteration: number
+  loop: boolean
+}
+
+export interface AnimationDefinition {
+  id: string
+  name: string
+  description: string
+  category: string
+  tags: string[]
+  addedAt: string
+  engine: 'motion' | 'css'
+  /** How the demo is driven: timeline (play/pause/restart) or user interaction. */
+  trigger: 'timeline' | 'hover' | 'press' | 'scroll'
+  defaults: AnimationParams
+  /** Extra parameters beyond duration/delay/easing. */
+  controls?: Record<string, Control>
+  /** Whether a spring easing makes sense for this animation. */
+  supportsSpring?: boolean
+  Demo: ComponentType<AnimationDemoProps>
+  code: (params: AnimationParams) => string
+  reference?: SourceReference
+}
+
+/* ---------------------------------------------------------------------- */
+/* Layouts                                                                 */
+/* ---------------------------------------------------------------------- */
+
+export interface LayoutRegion {
+  name: string
+  detail: string
+}
+
+export interface LayoutDefinition {
+  id: string
+  name: string
+  description: string
+  category: string
+  tags: string[]
+  addedAt: string
+  structure: LayoutRegion[]
+  /** Grid recipe in one line, e.g. "240px sidebar · fluid content · 12-col grid". */
+  grid: string
+  Component: ComponentType
+  files: SourceFile[]
+}
+
+/* ---------------------------------------------------------------------- */
+/* Code examples                                                           */
+/* ---------------------------------------------------------------------- */
+
+export interface CodeExample {
+  id: string
+  title: string
+  description: string
+  mode: 'html' | 'react'
+  tags: string[]
+  files: Array<{ name: string; content: string }>
+}

@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '../../brand/tokens/tailwind.css';
+@import '../../brand/tokens/design-tokens.css';
+@import './code.css';
+
+@source '../../brand';
+
+/* Dark is the default theme; these variants exist for rare one-off tweaks. */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+@custom-variant reduced (&:where([data-motion='reduce'], [data-motion='reduce'] *));
+
+@theme {
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-standard) both;
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-emphasized) both;
+  --animate-scale-in: scale-in var(--duration-base) var(--ease-emphasized) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-spin-slow: spin 1.2s linear infinite;
+  --animate-stylus: stylus 1.4s var(--ease-emphasized) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  /* The brand loader: the stylus writes across the lunar disc. */
+  @keyframes stylus {
+    0% { transform: scaleX(0); opacity: 0; }
+    35% { opacity: 1; }
+    60%, 100% { transform: scaleX(1); opacity: 1; }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01' on, 'ss03' on;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    letter-spacing: var(--text-base--letter-spacing);
+    min-height: 100dvh;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-feature-settings: normal;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 38%, transparent);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: var(--border-focus) solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* Quiet, theme-aware scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: transparent;
+  }
+}
+
+/* Motion preference: [data-motion='reduce'] is set on <html> from the user's
+   setting or the OS preference. Animation demos opt back in explicitly with
+   [data-allow-motion] after the user presses Play. */
+@layer base {
+  [data-motion='reduce'] *:not([data-allow-motion], [data-allow-motion] *),
+  [data-motion='reduce'] *:not([data-allow-motion], [data-allow-motion] *)::before,
+  [data-motion='reduce'] *:not([data-allow-motion], [data-allow-motion] *)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Brand utilities                                                         */
+/* ---------------------------------------------------------------------- */
+
+/* Inscription label — uppercase mono eyebrow used for section labels and
+   technical metadata. The brand's "engraved" voice. */
+@utility inscription {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: var(--text-2xs--line-height);
+  letter-spacing: var(--tracking-inscription);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Construction grid: the dotted 16px grid behind every preview canvas. */
+@utility bg-construction {
+  background-color: var(--color-background);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklab, var(--color-fg) 11%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+}
+
+@utility bg-ruled {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility bg-checker {
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(45deg, var(--color-muted) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-muted) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-muted) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-muted) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+/* Elevated surface: hairline border + inset top highlight for depth. */
+@utility surface-card {
+  background-color: var(--color-surface);
+  border: var(--border-hairline) solid var(--color-border);
+  box-shadow: var(--shadow-highlight), var(--shadow-xs);
+}
+
+@utility surface-overlay {
+  background-color: var(--color-surface-overlay);
+  border: var(--border-hairline) solid var(--color-border-strong);
+  box-shadow: var(--shadow-highlight), var(--shadow-lg);
+}
+
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-muted) 0%,
+    color-mix(in oklab, var(--color-muted) 55%, var(--color-surface-elevated)) 50%,
+    var(--color-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}

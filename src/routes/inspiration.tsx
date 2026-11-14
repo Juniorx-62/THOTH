@@ -1,0 +1,379 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useEffect, useMemo, useState } from 'react'
+import { ExternalLink, LayoutGrid, Lightbulb, List, MoreHorizontal, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react'
+import { findReferenceCategory, referenceCategories } from '~/catalog/categories'
+import { Page, PageHeader } from '~/components/app/PageHeader'
+import { Badge, Button, Drawer, DropdownMenu, EmptyState, Input, Kbd, Select, Skeleton, useToast } from '~/components/ui'
+import { isFavorite, toggleFavorite, useFavorites } from '~/data/stores/favorites'
+import { recordView } from '~/data/stores/history'
+import { deleteReference, restoreReference, useReferences } from '~/data/stores/references'
+import type { Reference } from '~/data/types'
+import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { ReferenceCover } from '~/features/inspiration/ReferenceCover'
+import { ReferenceForm } from '~/features/inspiration/ReferenceForm'
+import { useHotkeys } from '~/lib/hotkeys'
+import { searchItems } from '~/lib/search'
+import { cn, copyText, formatDate, hostname } from '~/lib/utils'
+
+interface InspirationSearch {
+  ref?: string
+  new?: number
+}
+
+export const Route = createFileRoute('/inspiration')({
+  validateSearch: (s: Record<string, unknown>): InspirationSearch => ({
+    ref: typeof s.ref === 'string' ? s.ref : undefined,
+    new: s.new ? 1 : undefined,
+  }),
+  head: () => ({ meta: [{ title: 'Inspiration Board · THOTH' }] }),
+  staticData: { crumb: 'Inspiration', trail: [{ label: 'Systems' }] },
+  component: InspirationBoard,
+})
+
+type Sort = 'recent' | 'name'
+
+function InspirationBoard() {
+  const search = Route.useSearch()
+  const navigate = useNavigate({ from: '/inspiration' })
+  const { data, status } = useReferences()
+  const { data: favs } = useFavorites()
+  const { toast } = useToast()
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<string | null>('all')
+  const [tags, setTags] = useState<string[]>([])
+  const [onlyFavs, setOnlyFavs] = useState(false)
+  const [sort, setSort] = useState<Sort>('recent')
+  const [view, setView] = useState<'grid' | 'list'>('grid')
+  const [editing, setEditing] = useState<Reference | null>(null)
+  const [formOpen, setFormOpen] = useState(false)
+
+  const openNew = () => {
+    setEditing(null)
+    setFormOpen(true)
+  }
+  useHotkeys({ n: openNew })
+
+  // ?new=1 from the command palette
+  useEffect(() => {
+    if (!search.new) return
+    openNew()
+    navigate({ search: (s) => ({ ...s, new: undefined }), replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search.new])
+
+  const allTags = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const r of data.items) for (const t of r.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)
+  }, [data.items])
+
+  const results = useMemo(() => {
+    let list = data.items.filter(
+      (r) =>
+        (category === 'all' || r.category === category) &&
+        tags.every((t) => r.tags.includes(t)) &&
+        (!onlyFavs || isFavorite(favs, 'reference', r.id)),
+    )
+    list = searchItems(list, query, (r) => [
+      { value: r.title, weight: 4 },
+      { value: r.tags, weight: 2.5 },
+      { value: hostname(r.url), weight: 2 },
+      { value: findReferenceCategory(r.category)?.name ?? '', weight: 1.5 },
+      { value: `${r.description} ${r.notes}`, weight: 1 },
+    ])
+    if (!query.trim()) list = [...list].sort((a, b) => (sort === 'name' ? a.title.localeCompare(b.title) : b.createdAt.localeCompare(a.createdAt)))
+    return list
+  }, [data.items, category, tags, onlyFavs, favs, query, sort])
+
+  const selected = data.items.find((r) => r.id === search.ref) ?? null
+  const filtersActive = query || category !== 'all' || tags.length || onlyFavs
+
+  const remove = async (ref: Reference) => {
+    const wasFav = isFavorite(favs, 'reference', ref.id)
+    // Undo is offered for link-only references; uploaded screenshots are freed immediately.
+    const snapshot = { ...ref }
+    navigate({ search: {}, replace: true })
+    await deleteReference(ref.id)
+    toast({
+      title: 'Reference deleted',
+      description: ref.title,
+      action:
+        snapshot.image?.kind === 'asset'
+          ? undefined
+          : {
+              label: 'Undo',
+              onClick: () => {
+                restoreReference(snapshot)
+                if (wasFav) toggleFavorite('reference', snapshot.id)
+              },
+            },
+    })
+  }
+
+  const menuFor = (r: Reference) => [
+    { label: 'Open source', icon: <ExternalLink />, onSelect: () => window.open(r.url, '_blank', 'noopener,noreferrer') },
+    { label: 'Copy URL', icon: <ExternalLink />, onSelect: () => void copyText(r.url).then(() => toast({ title: 'URL copied', duration: 2000 })) },
+    { label: 'Edit', icon: <Pencil />, onSelect: () => (setEditing(r), setFormOpen(true)) },
+    { type: 'separator' as const },
+    { label: 'Delete', icon: <Trash2 />, destructive: true, onSelect: () => void remove(r) },
+  ]
+
+  return (
+    <Page>
+      <PageHeader
+        eyebrow="Collect"
+        title="Inspiration Board"
+        description="References you saved from around the web — screenshots, links and notes to consult while you build."
+        actions={
+          <Button leftIcon={<Plus />} onClick={openNew} aria-keyshortcuts="n">
+            New reference <Kbd keys="n" className="ml-1 opacity-80" />
+          </Button>
+        }
+      />
+
+      <div className="mb-4 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <Input
+            className="min-w-0 flex-1 sm:max-w-sm"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name, tag, site or notes…"
+            aria-label="Search references"
+            leading={<Search />}
+          />
+          <div className="w-44">
+            <Select
+              aria-label="Category"
+              value={category}
+              onValueChange={setCategory}
+              options={[{ value: 'all', label: 'All categories' }, ...referenceCategories.map((c) => ({ value: c.id, label: c.name }))]}
+            />
+          </div>
+          <Button variant={onlyFavs ? 'secondary' : 'ghost'} aria-pressed={onlyFavs} leftIcon={<Star className={onlyFavs ? 'fill-accent text-accent' : ''} />} onClick={() => setOnlyFavs(!onlyFavs)}>
+            Favorites
+          </Button>
+          <div className="ml-auto flex items-center gap-2">
+            <div className="w-32">
+              <Select
+                aria-label="Sort"
+                size="sm"
+                value={sort}
+                onValueChange={(v) => setSort(v as Sort)}
+                options={[
+                  { value: 'recent', label: 'Newest first' },
+                  { value: 'name', label: 'Name A–Z' },
+                ]}
+              />
+            </div>
+            <div role="group" aria-label="View" className="flex rounded-lg border border-border bg-background-subtle p-0.5">
+              {(['grid', 'list'] as const).map((v) => (
+                <button
+                  key={v}
+                  aria-label={`${v} view`}
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                  className={cn('grid size-7 place-items-center rounded-md', view === v ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg')}
+                >
+                  {v === 'grid' ? <LayoutGrid className="size-3.5" /> : <List className="size-3.5" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        {allTags.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by tag">
+            {allTags.slice(0, 18).map((t) => {
+              const on = tags.includes(t)
+              return (
+                <button
+                  key={t}
+                  aria-pressed={on}
+                  onClick={() => setTags((cur) => (on ? cur.filter((x) => x !== t) : [...cur, t]))}
+                  className={cn(
+                    'h-6 rounded-full border px-2.5 text-xs transition-colors',
+                    on ? 'border-primary/60 bg-primary/12 text-primary-emphasis' : 'border-border text-fg-muted hover:border-border-strong hover:text-fg',
+                  )}
+                >
+                  {t}
+                </button>
+              )
+            })}
+            {filtersActive ? (
+              <button
+                onClick={() => {
+                  setQuery('')
+                  setCategory('all')
+                  setTags([])
+                  setOnlyFavs(false)
+                }}
+                className="inline-flex h-6 items-center gap-1 px-2 text-xs text-fg-subtle hover:text-fg"
+              >
+                <X className="size-3" /> Clear filters
+              </button>
+            ) : null}
+          </div>
+        )}
+      </div>
+
+      {status === 'loading' ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Loading references">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="overflow-hidden rounded-xl border border-border bg-surface">
+              <Skeleton className="h-40 rounded-none" />
+              <div className="flex flex-col gap-2 p-4">
+                <Skeleton shape="text" width="60%" />
+                <Skeleton shape="text" width="35%" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : data.items.length === 0 ? (
+        <EmptyState
+          variant="dashed"
+          icon={<Lightbulb />}
+          title="No references yet"
+          description="Save a site, screenshot or pattern you want to come back to while you build."
+          actions={
+            <Button leftIcon={<Plus />} onClick={openNew}>
+              Save your first reference
+            </Button>
+          }
+        />
+      ) : results.length === 0 ? (
+        <EmptyState icon={<Search />} title="Nothing matches these filters" description="Try another tag or clear the filters." />
+      ) : view === 'grid' ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {results.map((r) => (
+            <article
+              key={r.id}
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a.card-link:focus-visible]:outline-2 has-[a.card-link:focus-visible]:outline-ring"
+            >
+              <ReferenceCover reference={r} className="h-40 w-full border-b border-border" />
+              <div className="flex flex-1 flex-col gap-2 p-4">
+                <div className="flex items-start gap-2">
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <h2 className="truncate text-sm font-medium text-fg">
+                      <a
+                        href={`?ref=${r.id}`}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          navigate({ search: { ref: r.id } })
+                          recordView('reference', r.id)
+                        }}
+                        className="card-link outline-none after:absolute after:inset-0"
+                      >
+                        {r.title}
+                      </a>
+                    </h2>
+                    <span className="truncate font-mono text-xs text-fg-subtle">{hostname(r.url)}</span>
+                  </div>
+                  <div className="relative z-10 flex items-center">
+                    <FavoriteButton kind="reference" id={r.id} name={r.title} />
+                    <DropdownMenu items={menuFor(r)} align="end">
+                      <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${r.title}`}>
+                        <MoreHorizontal />
+                      </Button>
+                    </DropdownMenu>
+                  </div>
+                </div>
+                {r.description && <p className="line-clamp-2 text-xs text-fg-muted">{r.description}</p>}
+                <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
+                  <Badge tone="outline">{findReferenceCategory(r.category)?.name ?? 'Other'}</Badge>
+                  {r.tags.slice(0, 3).map((t) => (
+                    <Badge key={t}>{t}</Badge>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+          {results.map((r) => (
+            <li key={r.id} className="relative flex items-center gap-4 px-3 py-2.5 hover:bg-muted/40">
+              <ReferenceCover reference={r} className="h-12 w-20 shrink-0 rounded-md border border-border [&_span:first-child]:hidden" />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <a
+                  href={`?ref=${r.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigate({ search: { ref: r.id } })
+                    recordView('reference', r.id)
+                  }}
+                  className="truncate text-sm font-medium text-fg hover:underline"
+                >
+                  {r.title}
+                </a>
+                <span className="truncate text-xs text-fg-subtle">
+                  {hostname(r.url)} · {findReferenceCategory(r.category)?.name} · {formatDate(r.createdAt)}
+                </span>
+              </div>
+              <div className="hidden gap-1 md:flex">
+                {r.tags.slice(0, 3).map((t) => (
+                  <Badge key={t}>{t}</Badge>
+                ))}
+              </div>
+              <FavoriteButton kind="reference" id={r.id} name={r.title} />
+              <DropdownMenu items={menuFor(r)} align="end">
+                <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${r.title}`}>
+                  <MoreHorizontal />
+                </Button>
+              </DropdownMenu>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <Drawer
+        open={!!selected}
+        onOpenChange={(o) => !o && navigate({ search: {}, replace: true })}
+        title={selected?.title ?? 'Reference'}
+        description={selected ? hostname(selected.url) : undefined}
+        footer={
+          selected && (
+            <>
+              <Button variant="destructive" leftIcon={<Trash2 />} onClick={() => void remove(selected)} className="mr-auto">
+                Delete
+              </Button>
+              <Button variant="secondary" leftIcon={<Pencil />} onClick={() => (setEditing(selected), setFormOpen(true))}>
+                Edit
+              </Button>
+              <a href={selected.url} target="_blank" rel="noreferrer noopener" className="inline-flex h-8 items-center gap-2 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:bg-primary-hover">
+                Open <ExternalLink className="size-3.5" />
+              </a>
+            </>
+          )
+        }
+      >
+        {selected && (
+          <div className="flex flex-col gap-5 p-5">
+            <ReferenceCover reference={selected} className="aspect-video w-full rounded-lg border border-border" />
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Badge tone="outline">{findReferenceCategory(selected.category)?.name}</Badge>
+              {selected.tags.map((t) => (
+                <Badge key={t}>{t}</Badge>
+              ))}
+              <FavoriteButton kind="reference" id={selected.id} name={selected.title} className="ml-auto" />
+            </div>
+            {selected.description && (
+              <section className="flex flex-col gap-1">
+                <h3 className="inscription text-fg-subtle">Description</h3>
+                <p className="text-sm text-fg">{selected.description}</p>
+              </section>
+            )}
+            <section className="flex flex-col gap-1">
+              <h3 className="inscription text-fg-subtle">Notes</h3>
+              <p className="text-sm whitespace-pre-wrap text-fg-muted">{selected.notes || 'No notes yet.'}</p>
+            </section>
+            <p className="text-xs text-fg-subtle">
+              Saved {formatDate(selected.createdAt)}
+              {selected.seeded && ' · starter reference'}
+            </p>
+          </div>
+        )}
+      </Drawer>
+
+      <ReferenceForm open={formOpen} onOpenChange={setFormOpen} reference={editing} />
+    </Page>
+  )
+}

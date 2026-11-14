@@ -1,0 +1,89 @@
+import { useState, type ReactNode } from 'react'
+import { Download, FileCode2, WrapText } from 'lucide-react'
+import { CopyButton, Tabs, Tooltip, useToast } from '~/components/ui'
+import { updateSettings, useSettings } from '~/data/stores/settings'
+import { languageFromFilename } from '~/lib/code/highlighter'
+import { cn, downloadFile } from '~/lib/utils'
+import { CodeBlock } from './CodeBlock'
+
+export interface CodeFile {
+  name: string
+  code: string
+  /** Optional label for the tab (defaults to the file name). */
+  label?: string
+}
+
+interface CodePanelProps {
+  files: CodeFile[]
+  className?: string
+  maxHeight?: string
+  /** Extra toolbar items (e.g. "Open in Code Playground"). */
+  actions?: ReactNode
+  ariaLabel?: string
+}
+
+/** Tabbed code viewer with copy, download and wrap toggle. */
+export function CodePanel({ files, className, maxHeight = '520px', actions, ariaLabel = 'Code files' }: CodePanelProps) {
+  const [active, setActive] = useState(files[0]?.name ?? '')
+  const { data: settings } = useSettings()
+  const { toast } = useToast()
+  const file = files.find((f) => f.name === active) ?? files[0]
+  if (!file) return null
+
+  return (
+    <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
+      <div className="flex items-center gap-2 border-b border-border bg-surface/60 pr-2 pl-1">
+        {files.length > 1 ? (
+          <Tabs
+            aria-label={ariaLabel}
+            size="sm"
+            variant="pills"
+            className="min-w-0 flex-1 py-1.5"
+            value={file.name}
+            onValueChange={setActive}
+            items={files.map((f) => ({ id: f.name, label: f.label ?? f.name, icon: <FileCode2 /> }))}
+          />
+        ) : (
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-2.5 font-mono text-xs text-fg-muted">
+            <FileCode2 className="size-3.5 shrink-0" aria-hidden />
+            <span className="truncate">{file.label ?? file.name}</span>
+          </span>
+        )}
+        <div className="flex shrink-0 items-center gap-0.5">
+          {actions}
+          <Tooltip content={settings.codeWrap ? 'Disable wrapping' : 'Wrap long lines'}>
+            <button
+              type="button"
+              aria-pressed={settings.codeWrap}
+              aria-label="Wrap lines"
+              onClick={() => updateSettings({ codeWrap: !settings.codeWrap })}
+              className={cn(
+                'grid size-7 place-items-center rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring',
+                settings.codeWrap ? 'text-fg' : 'text-fg-subtle',
+              )}
+            >
+              <WrapText className="size-3.5" aria-hidden />
+            </button>
+          </Tooltip>
+          <Tooltip content={`Download ${file.name}`}>
+            <button
+              type="button"
+              aria-label={`Download ${file.name}`}
+              onClick={() => downloadFile(file.name, file.code)}
+              className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <Download className="size-3.5" aria-hidden />
+            </button>
+          </Tooltip>
+          <CopyButton
+            size="sm"
+            value={file.code}
+            label={`Copy ${file.name}`}
+            onCopied={(ok) => !ok && toast({ title: 'Clipboard unavailable', description: 'Your browser blocked clipboard access.', variant: 'error' })}
+          />
+        </div>
+      </div>
+      <CodeBlock code={file.code} language={languageFromFilename(file.name)} wrap={settings.codeWrap} maxHeight={maxHeight} />
+    </div>
+  )
+}

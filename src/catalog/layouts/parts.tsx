@@ -1,0 +1,108 @@
+/**
+ * Shared building blocks for the layout gallery. Layouts use container
+ * queries (@container / @md: / @3xl:) so they respond to the preview frame,
+ * not the browser window.
+ */
+import type { ReactNode } from 'react'
+import { Bell, Search } from 'lucide-react'
+
+const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
+
+export function Avatar({ name, size = 28, tone = 0 }: { name: string; size?: number; tone?: number }) {
+  const tones = ['bg-chart-1/25 text-chart-1', 'bg-chart-2/25 text-chart-2', 'bg-chart-3/25 text-chart-3', 'bg-chart-4/25 text-chart-4']
+  return (
+    <span
+      aria-hidden
+      className={cx('grid shrink-0 place-items-center rounded-full font-medium', tones[tone % tones.length])}
+      style={{ width: size, height: size, fontSize: size * 0.38 }}
+    >
+      {name
+        .split(' ')
+        .map((p) => p[0])
+        .slice(0, 2)
+        .join('')}
+    </span>
+  )
+}
+
+export interface NavEntry {
+  label: string
+  icon: ReactNode
+  active?: boolean
+}
+
+/** Sidebar + topbar application frame. Sidebar collapses to a top strip below @3xl. */
+export function AppFrame({ nav, title, actions, children }: { nav: NavEntry[]; title: string; actions?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="@container min-h-full bg-background text-fg">
+      <div className="flex min-h-[560px] flex-col @3xl:flex-row">
+        <aside className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-border bg-background-subtle px-3 py-2 @3xl:w-52 @3xl:flex-col @3xl:items-stretch @3xl:border-r @3xl:border-b-0 @3xl:px-3 @3xl:py-4">
+          <div className="mr-2 flex items-center gap-2 px-2 pb-0 @3xl:mr-0 @3xl:pb-4">
+            <span className="size-5 rounded-md bg-primary" />
+            <span className="text-sm font-semibold whitespace-nowrap">Northwind</span>
+          </div>
+          {nav.map((n) => (
+            <span
+              key={n.label}
+              className={cx(
+                'flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-sm whitespace-nowrap [&_svg]:size-4',
+                n.active ? 'bg-muted text-fg' : 'text-fg-muted',
+              )}
+            >
+              {n.icon}
+              {n.label}
+            </span>
+          ))}
+        </aside>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="flex h-14 items-center gap-3 border-b border-border px-4 @3xl:px-6">
+            <h1 className="min-w-0 flex-1 truncate text-md font-semibold tracking-tight">{title}</h1>
+            <span className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-fg-subtle @2xl:flex">
+              <Search className="size-3.5" /> Search…
+            </span>
+            <span className="grid size-8 place-items-center rounded-md text-fg-muted">
+              <Bell className="size-4" />
+            </span>
+            {actions}
+            <Avatar name="Ada Okafor" />
+          </header>
+          <main className="min-w-0 flex-1 p-4 @3xl:p-6">{children}</main>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function Panel({ title, action, children, className }: { title?: string; action?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <section className={cx('rounded-xl border border-border bg-surface', className)}>
+      {title && (
+        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+          <h2 className="text-sm font-medium">{title}</h2>
+          {action}
+        </div>
+      )}
+      <div className="p-4">{children}</div>
+    </section>
+  )
+}
+
+export function Stat({ label, value, delta, positive = true }: { label: string; value: string; delta: string; positive?: boolean }) {
+  return (
+    <div className="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4">
+      <span className="font-mono text-[11px] tracking-[0.08em] text-fg-subtle uppercase">{label}</span>
+      <span className="text-xl font-semibold tracking-tight tabular-nums">{value}</span>
+      <span className={cx('text-xs', positive ? 'text-success' : 'text-error')}>{delta}</span>
+    </div>
+  )
+}
+
+export function StatusPill({ status }: { status: 'Active' | 'Invited' | 'Suspended' | 'Paid' | 'Overdue' | 'Draft' }) {
+  const tone =
+    status === 'Active' || status === 'Paid'
+      ? 'bg-success/14 text-success'
+      : status === 'Invited' || status === 'Draft'
+        ? 'bg-info/14 text-info'
+        : 'bg-error/14 text-error'
+  return <span className={cx('inline-flex h-5 items-center rounded-md px-1.5 text-xs font-medium', tone)}>{status}</span>
+}

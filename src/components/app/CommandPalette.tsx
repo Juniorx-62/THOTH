@@ -1,0 +1,236 @@
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useRouter } from '@tanstack/react-router'
+import {
+  ArrowRight,
+  Blocks,
+  Code2,
+  CornerDownLeft,
+  FlaskConical,
+  Folder,
+  History,
+  Lightbulb,
+  Moon,
+  PanelsTopLeft,
+  Plus,
+  Search,
+  Sun,
+  type LucideIcon,
+} from 'lucide-react'
+import { Dialog, Kbd } from '~/components/ui'
+import { useShell } from './shell-context'
+import { allNavItems } from './navigation'
+import { useResolvedTheme } from './preferences'
+import { updateSettings } from '~/data/stores/settings'
+import { useHistory } from '~/data/stores/history'
+import { useReferences } from '~/data/stores/references'
+import { catalogEntries, globalSearch, kindLabels, referenceEntries, type SearchEntry, type SearchKind } from '~/features/search/search-index'
+import { cn } from '~/lib/utils'
+
+const kindIcon: Record<SearchKind, LucideIcon> = {
+  page: ArrowRight,
+  component: Blocks,
+  animation: FlaskConical,
+  layout: PanelsTopLeft,
+  example: Code2,
+  reference: Lightbulb,
+  category: Folder,
+}
+
+interface Command {
+  key: string
+  title: string
+  icon: LucideIcon
+  run: () => void
+  hint?: string
+}
+
+type Row = { type: 'entry'; entry: SearchEntry; group: string } | { type: 'command'; command: Command; group: string }
+
+export function CommandPalette() {
+  const { paletteOpen, setPaletteOpen, setShortcutsOpen } = useShell()
+  const router = useRouter()
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(0)
+  const listRef = useRef<HTMLDivElement>(null)
+  const { data: refs } = useReferences()
+  const { data: history } = useHistory()
+  const theme = useResolvedTheme()
+
+  useEffect(() => {
+    if (paletteOpen) {
+      setQuery('')
+      setActive(0)
+    }
+  }, [paletteOpen])
+
+  const close = () => setPaletteOpen(false)
+  const go = (to: string) => {
+    close()
+    router.history.push(to)
+  }
+
+  const commands: Command[] = useMemo(
+    () => [
+      {
+        key: 'theme',
+        title: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+        icon: theme === 'dark' ? Sun : Moon,
+        hint: 'T',
+        run: () => {
+          updateSettings({ theme: theme === 'dark' ? 'light' : 'dark' })
+          close()
+        },
+      },
+      { key: 'new-ref', title: 'Save a new reference', icon: Plus, run: () => go('/inspiration?new=1') },
+      { key: 'new-snippet', title: 'New code snippet', icon: Code2, run: () => go('/code?new=1') },
+      {
+        key: 'shortcuts',
+        title: 'Show keyboard shortcuts',
+        icon: CornerDownLeft,
+        hint: '?',
+        run: () => {
+          close()
+          setShortcutsOpen(true)
+        },
+      },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [theme],
+  )
+
+  const rows: Row[] = useMemo(() => {
+    const q = query.trim()
+    if (!q) {
+      const all = [...catalogEntries(), ...referenceEntries(refs.items)]
+      const recent = history.entries
+        .slice(0, 5)
+        .map((h) => all.find((e) => e.key === `${h.kind}:${h.id}`))
+        .filter((e): e is SearchEntry => !!e)
+      return [
+        ...recent.map((entry) => ({ type: 'entry' as const, entry, group: 'Recent' })),
+        ...allNavItems.map((n) => ({
+          type: 'entry' as const,
+          entry: all.find((e) => e.key === `page:${n.id}`)!,
+          group: 'Go to',
+        })),
+        ...commands.map((command) => ({ type: 'command' as const, command, group: 'Actions' })),
+      ]
+    }
+    const results = globalSearch(q, refs.items).slice(0, 40)
+    const order: SearchKind[] = ['component', 'animation', 'layout', 'reference', 'example', 'category', 'page']
+    const grouped = order.flatMap((kind) =>
+      results
+        .filter((r) => r.kind === kind)
+        .slice(0, 7)
+        .map((entry) => ({ type: 'entry' as const, entry, group: kindLabels[kind] })),
+    )
+    const cmd = commands
+      .filter((c) => c.title.toLowerCase().includes(q.toLowerCase()))
+      .map((command) => ({ type: 'command' as const, command, group: 'Actions' }))
+    return [...grouped, ...cmd]
+  }, [query, refs.items, history.entries, commands])
+
+  useEffect(() => setActive(0), [query])
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+
+  const runRow = (row: Row | undefined) => {
+    if (!row) return
+    if (row.type === 'command') row.command.run()
+    else go(row.entry.to)
+  }
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActive((a) => Math.min(rows.length - 1, a + 1))
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActive((a) => Math.max(0, a - 1))
+    } else if (e.key === 'Enter') {
+      e.preventDefault()
+      runRow(rows[active])
+    }
+  }
+
+  let lastGroup = ''
+
+  return (
+    <Dialog open={paletteOpen} onOpenChange={setPaletteOpen} title="Search THOTH" hideHeader size="lg" className="self-start mt-[12dvh]">
+      <div className="-mx-5 -my-4 flex max-h-[min(560px,70dvh)] flex-col">
+        <div className="flex items-center gap-3 border-b border-border px-4">
+          <Search className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+          <input
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder="Search components, animations, layouts, references…"
+            aria-label="Search"
+            role="combobox"
+            aria-expanded
+            aria-controls="palette-results"
+            aria-activedescendant={rows[active] ? `palette-row-${active}` : undefined}
+            className="h-13 min-w-0 flex-1 bg-transparent text-md text-fg outline-none placeholder:text-fg-subtle"
+          />
+          <Kbd keys="Esc" />
+        </div>
+        <div ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto p-2">
+          {rows.length === 0 && (
+            <div className="flex flex-col items-center gap-1 px-4 py-12 text-center">
+              <p className="text-sm text-fg">No results for “{query}”</p>
+              <p className="text-xs text-fg-subtle">Try a category (“tables”), a tag (“keyboard”) or part of a name.</p>
+            </div>
+          )}
+          {rows.map((row, i) => {
+            const showGroup = row.group !== lastGroup
+            lastGroup = row.group
+            const Icon = row.type === 'command' ? row.command.icon : row.group === 'Recent' ? History : kindIcon[row.entry.kind]
+            const title = row.type === 'command' ? row.command.title : row.entry.title
+            const subtitle = row.type === 'command' ? null : row.entry.subtitle
+            return (
+              <div key={row.type === 'command' ? row.command.key : `${row.group}-${row.entry.key}`}>
+                {showGroup && <div className="inscription px-2 pt-3 pb-1.5 text-fg-subtle first:pt-1">{row.group}</div>}
+                <div
+                  id={`palette-row-${i}`}
+                  data-index={i}
+                  role="option"
+                  aria-selected={i === active}
+                  onPointerMove={() => setActive(i)}
+                  onClick={() => runRow(row)}
+                  className={cn(
+                    'flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm',
+                    i === active ? 'bg-muted text-fg' : 'text-fg-muted',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'grid size-7 shrink-0 place-items-center rounded-md border border-border bg-surface',
+                      i === active && 'border-border-strong text-fg',
+                    )}
+                  >
+                    <Icon className="size-3.5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-fg">{title}</span>
+                  {subtitle && <span className="hidden shrink-0 truncate text-xs text-fg-subtle sm:block">{subtitle}</span>}
+                  {row.type === 'command' && row.command.hint && <Kbd keys={row.command.hint} />}
+                  {i === active && <CornerDownLeft className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <div className="flex items-center gap-4 border-t border-border bg-background-subtle/60 px-4 py-2 text-xs text-fg-subtle">
+          <span className="inline-flex items-center gap-1.5">
+            <Kbd keys="↑" /> <Kbd keys="↓" /> navigate
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Kbd keys="enter" /> open
+          </span>
+          <span className="ml-auto hidden sm:inline">Searches name, category, description and tags</span>
+        </div>
+      </div>
+    </Dialog>
+  )
+}

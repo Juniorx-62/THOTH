@@ -1,0 +1,55 @@
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { catalog } from '~/catalog'
+import { Page, PageHeader } from '~/components/app/PageHeader'
+import { useResolvedTheme } from '~/components/app/preferences'
+import { Badge } from '~/components/ui'
+import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { LayoutFrame } from '~/features/layouts/LayoutFrame'
+
+export const Route = createFileRoute('/layouts/')({
+  head: () => ({ meta: [{ title: 'Layout Gallery · THOTH' }] }),
+  staticData: { crumb: 'Layouts', trail: [{ label: 'Library' }] },
+  component: LayoutGallery,
+})
+
+function LayoutGallery() {
+  const theme = useResolvedTheme()
+  return (
+    <Page>
+      <PageHeader
+        eyebrow="Library"
+        title="Layout Gallery"
+        description="Page structures for SaaS and admin products. Each one is a working React screen that adapts to desktop, tablet and mobile widths."
+      />
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {catalog.layouts.map((l) => (
+          <article
+            key={l.id}
+            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+          >
+            <div className="border-b border-border bg-construction p-4">
+              <LayoutFrame Component={l.Component} theme={theme} height={640} interactive={false} className="pointer-events-none" />
+            </div>
+            <div className="flex items-start gap-2 p-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-sm font-medium text-fg">
+                    <Link to="/layouts/$layoutId" params={{ layoutId: l.id }} className="outline-none after:absolute after:inset-0">
+                      {l.name}
+                    </Link>
+                  </h2>
+                  <Badge tone="outline">{l.category}</Badge>
+                </div>
+                <p className="text-xs text-fg-muted">{l.description}</p>
+                <p className="mt-1 font-mono text-[11px] text-fg-subtle">{l.grid}</p>
+              </div>
+              <div className="relative z-10">
+                <FavoriteButton kind="layout" id={l.id} name={l.name} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Page>
+  )
+}

@@ -1,0 +1,27 @@
+/**
+ * Persistence contract. Stores never talk to IndexedDB/localStorage directly —
+ * they go through a driver, so a remote (HTTP) driver can replace the local one
+ * without touching the stores or the UI.
+ */
+export interface PersistenceDriver {
+  readonly name: 'indexeddb' | 'localstorage' | 'memory'
+  get<T>(key: string): Promise<T | undefined>
+  set<T>(key: string, value: T): Promise<void>
+  delete(key: string): Promise<void>
+  keys(): Promise<string[]>
+}
+
+/** Binary assets (reference screenshots). */
+export interface AssetStore {
+  put(id: string, blob: Blob): Promise<void>
+  get(id: string): Promise<Blob | undefined>
+  delete(id: string): Promise<void>
+  keys(): Promise<string[]>
+}
+
+export interface PersistenceBackend {
+  driver: PersistenceDriver
+  assets: AssetStore
+  /** True when we had to fall back to a non-durable or size-limited backend. */
+  degraded: boolean
+}

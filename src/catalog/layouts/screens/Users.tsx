@@ -1,0 +1,113 @@
+import { useMemo, useState } from 'react'
+import { Download, Search, UserPlus } from 'lucide-react'
+import { Button } from '../../components/button/Button'
+import { Input } from '../../components/input/Input'
+import { Select } from '../../components/select/Select'
+import { DataTable, type Column } from '../../components/data-table/DataTable'
+import { Pagination } from '../../components/pagination/Pagination'
+import { Avatar, StatusPill } from '../parts'
+
+interface Member {
+  id: string
+  name: string
+  email: string
+  role: string
+  status: 'Active' | 'Invited' | 'Suspended'
+  joined: string
+}
+
+const people: Member[] = [
+  ['Ada Okafor', 'Owner', 'Active', '2024-02-11'],
+  ['Bruno Lima', 'Admin', 'Active', '2024-05-02'],
+  ['Chen Wei', 'Editor', 'Invited', '2026-11-10'],
+  ['Dana Novak', 'Viewer', 'Active', '2025-01-21'],
+  ['Elif Kaya', 'Editor', 'Suspended', '2024-09-30'],
+  ['Farah Haddad', 'Admin', 'Active', '2025-06-14'],
+  ['Goran Petrov', 'Viewer', 'Active', '2025-08-03'],
+].map(([name, role, status, joined], i) => ({
+  id: String(i),
+  name,
+  email: `${name.split(' ')[0].toLowerCase()}@northwind.dev`,
+  role,
+  status: status as Member['status'],
+  joined,
+}))
+
+/** User management: filter toolbar, selectable table, bulk actions, pagination. */
+export default function UsersLayout() {
+  const [q, setQ] = useState('')
+  const [role, setRole] = useState<string | null>('all')
+  const [selected, setSelected] = useState<string[]>([])
+  const [page, setPage] = useState(1)
+  const rows = useMemo(
+    () => people.filter((p) => (role === 'all' || p.role === role) && `${p.name} ${p.email}`.toLowerCase().includes(q.toLowerCase())),
+    [q, role],
+  )
+  const columns: Column<Member>[] = [
+    {
+      key: 'name',
+      header: 'Name',
+      sortable: true,
+      render: (r) => (
+        <div className="flex items-center gap-2.5">
+          <Avatar name={r.name} tone={Number(r.id)} />
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-medium">{r.name}</span>
+            <span className="truncate text-xs text-fg-subtle">{r.email}</span>
+          </div>
+        </div>
+      ),
+    },
+    { key: 'role', header: 'Role', sortable: true },
+    { key: 'status', header: 'Status', sortable: true, render: (r) => <StatusPill status={r.status} /> },
+    { key: 'joined', header: 'Joined', sortable: true, align: 'right' },
+  ]
+  return (
+    <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4">
+        <header className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">Members</h1>
+            <p className="text-sm text-fg-muted">{people.length} people in Northwind</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="secondary" leftIcon={<Download />}>
+              Export
+            </Button>
+            <Button leftIcon={<UserPlus />}>Invite</Button>
+          </div>
+        </header>
+        <div className="flex flex-col gap-2 @xl:flex-row">
+          <Input className="flex-1" leading={<Search />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or email" aria-label="Search members" />
+          <div className="@xl:w-44">
+            <Select
+              aria-label="Role"
+              value={role}
+              onValueChange={setRole}
+              options={[{ value: 'all', label: 'All roles' }, ...['Owner', 'Admin', 'Editor', 'Viewer'].map((r) => ({ value: r, label: r }))]}
+            />
+          </div>
+        </div>
+        {selected.length > 0 && (
+          <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/8 px-3 py-2 text-sm">
+            <span className="font-medium">{selected.length} selected</span>
+            <Button size="sm" variant="secondary">
+              Change role
+            </Button>
+            <Button size="sm" variant="destructive">
+              Remove
+            </Button>
+            <button className="ml-auto text-xs text-fg-muted hover:text-fg" onClick={() => setSelected([])}>
+              Clear
+            </button>
+          </div>
+        )}
+        <DataTable caption="Members" columns={columns} rows={rows} selectable selected={selected} onSelectedChange={setSelected} emptyMessage="No members match these filters." />
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-fg-subtle">Showing {rows.length} of {people.length}</span>
+          <Pagination page={page} pageCount={3} onPageChange={setPage} size="sm" />
+        </div>
+      </div>
+    </div>
+  )
+}

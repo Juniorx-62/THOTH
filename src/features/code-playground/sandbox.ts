@@ -1,0 +1,194 @@
+/**
+ * Builds the sandboxed document for the Code Playground.
+ *
+ * Isolation: the iframe uses sandbox="allow-scripts" WITHOUT allow-same-origin,
+ * so it runs in an opaque origin — no access to THOTH's DOM, cookies,
+ * localStorage or IndexedDB. Output reaches the app only via postMessage,
+ * and the app only accepts messages whose source is that iframe.
+ */
+import type { SnippetFile } from '~/data/types'
+import { KNOWN_VERSIONS, packageName } from '~/lib/code/dependencies'
+import brandTailwind from '@brand/tokens/tailwind.css?raw'
+import brandColors from '@brand/tokens/colors.css?raw'
+import brandType from '@brand/tokens/typography.css?raw'
+import brandTokens from '@brand/tokens/design-tokens.css?raw'
+import appCss from '~/styles/app.css?raw'
+
+export const TAILWIND_BROWSER = 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5'
+const REACT = KNOWN_VERSIONS.react
+
+const stripImports = (css: string) => css.replace(/^@import[^;]+;\s*$/gm, '').replace(/^@source[^;]+;\s*$/gm, '')
+
+/** Plain CSS variables (works without Tailwind — HTML mode). */
+const tokenCss = [brandColors, brandType, stripImports(brandTokens)].join('\n')
+
+/** Tailwind source for the browser build: brand @theme + THOTH utilities. */
+const tailwindSource = [stripImports(brandTailwind), tokenCss, stripImports(appCss)].join('\n')
+
+export interface ResolvedDependency {
+  specifier: string
+  url: string
+  version?: string
+}
+
+/** esm.sh URL for a bare specifier, pinned to THOTH's versions when known. */
+export function cdnUrl(specifier: string): string {
+  const pkg = packageName(specifier)
+  const sub = specifier.slice(pkg.length)
+  const version = KNOWN_VERSIONS[pkg]
+  const at = version ? `${pkg}@${version}` : pkg
+  const deps = pkg === 'react' ? '' : `?deps=react@${REACT},react-dom@${REACT}`
+  return `https://esm.sh/${at}${sub}${deps}`
+}
+
+const REQUIRE_RE = /require\(\s*["']([^"']+)["']\s*\)/g
+
+export interface CompileResult {
+  ok: boolean
+  modules: Record<string, string>
+  dependencies: ResolvedDependency[]
+  error?: string
+}
+
+/** Transpile TS/JSX files to CommonJS with sucrase (loaded on demand). */
+export async function compileReact(files: SnippetFile[]): Promise<CompileResult> {
+  const { transform } = await import('sucrase')
+  const modules: Record<string, string> = {}
+  const bare = new Set<string>(['react', 'react/jsx-runtime', 'react-dom/client'])
+  for (const f of files) {
+    if (!/\.(t|j)sx?$/.test(f.name)) continue
+    try {
+      const isTs = /\.tsx?$/.test(f.name)
+      const out = transform(f.content, {
+        transforms: isTs ? ['typescript', 'jsx', 'imports'] : ['jsx', 'imports'],
+        jsxRuntime: 'automatic',
+        production: true,
+        filePath: f.name,
+      }).code
+      modules[f.name] = out
+      for (const m of out.matchAll(REQUIRE_RE)) {
+        const spec = m[1]
+        if (!spec.startsWith('.') && !spec.startsWith('/')) bare.add(spec)
+      }
+    } catch (e) {
+      const err = e as Error & { loc?: { line: number; column: number } }
+      return {
+        ok: false,
+        modules: {},
+        dependencies: [],
+        error: `${f.name}${err.loc ? `:${err.loc.line}:${err.loc.column}` : ''} — ${err.message.replace(/\s*\(\d+:\d+\)$/, '')}`,
+      }
+    }
+  }
+  const dependencies = [...bare].sort().map((s) => ({ specifier: s, url: cdnUrl(s), version: KNOWN_VERSIONS[packageName(s)] }))
+  return { ok: true, modules, dependencies }
+}
+
+const consoleBridge = `(() => {
+  const seen = new WeakSet();
+  const fmt = (v) => {
+    if (typeof v === 'string') return v;
+    if (v instanceof Error) return v.stack || v.message;
+    if (typeof v === 'function') return 'ƒ ' + (v.name || 'anonymous') + '()';
+    if (v instanceof Element) return '<' + v.tagName.toLowerCase() + '>';
+    try {
+      return JSON.stringify(v, (k, x) => {
+        if (typeof x === 'object' && x !== null) { if (seen.has(x)) return '[Circular]'; seen.add(x); }
+        if (typeof x === 'bigint') return x.toString() + 'n';
+        return x;
+      }, 2) ?? String(v);
+    } catch { return String(v); }
+  };
+  const send = (level, args) => { try { parent.postMessage({ __thoth: true, level, text: args.map(fmt).join(' ') }, '*'); } catch {} };
+  for (const level of ['log', 'info', 'warn', 'error', 'debug']) {
+    const original = console[level].bind(console);
+    console[level] = (...args) => { send(level, args); original(...args); };
+  }
+  window.__thothSend = send;
+  addEventListener('error', (e) => send('error', [e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')]));
+  addEventListener('unhandledrejection', (e) => send('error', ['Unhandled rejection: ' + fmt(e.reason)]));
+})();`
+
+const head = (theme: string, extra = '') => `<!doctype html>
+<html lang="en" data-theme="${theme}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<script>${consoleBridge}</script>
+${extra}
+</head>`
+
+export function buildHtmlDocument(files: SnippetFile[], theme: string): string {
+  const html = files.find((f) => f.name.endsWith('.html'))?.content ?? ''
+  const css = files.filter((f) => f.name.endsWith('.css')).map((f) => f.content).join('\n')
+  const js = files.filter((f) => /\.m?js$/.test(f.name)).map((f) => f.content).join('\n;\n')
+  const body = html.replace(/<!doctype[^>]*>|<\/?html[^>]*>|<head>[\s\S]*?<\/head>|<\/?body[^>]*>/gi, '')
+  return `${head(theme, `<style>${tokenCss}\nhtml,body{margin:0;font-family:var(--font-sans);background:var(--color-background);color:var(--color-fg)}\n${css}</style>`)}
+<body>
+${body}
+<script type="module">
+try {
+${js}
+} catch (e) { console.error(e); }
+</script>
+</body>
+</html>`
+}
+
+export function buildReactDocument(compiled: CompileResult, entry: string, css: string, theme: string): string {
+  const deps = Object.fromEntries(compiled.dependencies.map((d) => [d.specifier, d.url]))
+  return `${head(
+    theme,
+    `<script src="${TAILWIND_BROWSER}"></script>
+<style type="text/tailwindcss">${tailwindSource}</style>
+<style>html,body{margin:0;min-height:100%}#root{min-height:100vh}${css}</style>`,
+  )}
+<body class="bg-background text-fg font-sans">
+<div id="root"></div>
+<script type="module">
+const modules = ${JSON.stringify(compiled.modules)};
+const deps = ${JSON.stringify(deps)};
+const entry = ${JSON.stringify(entry)};
+const external = {};
+try {
+  await Promise.all(Object.entries(deps).map(async ([name, url]) => { external[name] = await import(url); }));
+} catch (e) {
+  console.error('Could not load dependencies from esm.sh — check your connection.\\n' + (e && e.message));
+  throw e;
+}
+const interop = (ns) => ({ __esModule: true, ...ns, default: ns.default ?? ns });
+const names = Object.keys(modules);
+const base = (s) => s.split('/').pop().replace(/\\.(t|j)sx?$/, '');
+function resolveFile(spec) {
+  const clean = spec.replace(/^\\.\\/?/, '');
+  return names.find((n) => n === clean) || names.find((n) => base(n) === base(spec));
+}
+const cache = {};
+function load(file) {
+  if (cache[file]) return cache[file].exports;
+  const module = { exports: {} };
+  cache[file] = module;
+  const require = (spec) => {
+    if (external[spec]) return interop(external[spec]);
+    const target = resolveFile(spec);
+    if (!target) throw new Error('Cannot resolve "' + spec + '" from ' + file + '. Add the file or use a bare npm specifier.');
+    return load(target);
+  };
+  new Function('require', 'module', 'exports', modules[file] + '\\n//# sourceURL=' + file)(require, module, module.exports);
+  return module.exports;
+}
+try {
+  const App = load(entry).default;
+  if (typeof App !== 'function') throw new Error(entry + ' must export a default React component.');
+  const React = external['react'];
+  external['react-dom/client'].createRoot(document.getElementById('root')).render(React.createElement(App));
+  window.__thothSend('system', ['Rendered ' + entry]);
+} catch (e) {
+  console.error(e);
+}
+</script>
+</body>
+</html>`
+}

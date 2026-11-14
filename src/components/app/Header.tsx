@@ -1,0 +1,85 @@
+import { Link, useMatches } from '@tanstack/react-router'
+import { House, Keyboard, Menu, Search } from 'lucide-react'
+import { Breadcrumbs, Tooltip } from '~/components/ui'
+import { ThothSymbol } from '~/components/brand/Logo'
+import { useShell } from './shell-context'
+
+export interface CrumbData {
+  label: string
+  to?: string
+}
+
+declare module '@tanstack/react-router' {
+  interface StaticDataRouteOption {
+    /** Parent trail shown before the page title. */
+    trail?: CrumbData[]
+    /** Page title in the breadcrumb (static routes). */
+    crumb?: string
+    /** Hide the global header breadcrumb (full-bleed tools manage their own). */
+    fullBleed?: boolean
+  }
+}
+
+function useBreadcrumbs(): CrumbData[] {
+  const matches = useMatches()
+  const leaf = matches[matches.length - 1]
+  if (!leaf) return []
+  const data = leaf.loaderData as { crumb?: string } | undefined
+  const title = data?.crumb ?? leaf.staticData?.crumb
+  const trail = leaf.staticData?.trail ?? []
+  return [...trail, ...(title ? [{ label: title }] : [])]
+}
+
+export function Header() {
+  const { setPaletteOpen, setShortcutsOpen, setMobileNavOpen } = useShell()
+  const crumbs = useBreadcrumbs()
+
+  return (
+    <header className="sticky top-0 z-30 flex h-(--layout-header) shrink-0 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6">
+      <button
+        type="button"
+        onClick={() => setMobileNavOpen(true)}
+        aria-label="Open navigation"
+        className="-ml-1.5 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
+      >
+        <Menu className="size-4" aria-hidden />
+      </button>
+      <Link to="/" aria-label="THOTH — dashboard" className="rounded-md lg:hidden">
+        <ThothSymbol size={20} />
+      </Link>
+
+      <Breadcrumbs
+        className="min-w-0 flex-1"
+        maxItems={3}
+        items={[{ label: 'Home', href: '/', icon: <House aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
+        renderLink={(crumb, className) => (
+          <Link to={crumb.href!} className={className} aria-label={crumb.label === 'Home' ? 'Home' : undefined}>
+            {crumb.icon}
+            {crumb.label !== 'Home' && crumb.label}
+          </Link>
+        )}
+      />
+
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => setPaletteOpen(true)}
+          aria-label="Search"
+          className="grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
+        >
+          <Search className="size-4" aria-hidden />
+        </button>
+        <Tooltip content="Keyboard shortcuts" shortcut="?" side="bottom">
+          <button
+            type="button"
+            onClick={() => setShortcutsOpen(true)}
+            aria-label="Keyboard shortcuts"
+            className="hidden size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring sm:grid"
+          >
+            <Keyboard className="size-4" aria-hidden />
+          </button>
+        </Tooltip>
+      </div>
+    </header>
+  )
+}

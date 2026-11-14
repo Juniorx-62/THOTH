@@ -1,0 +1,26 @@
+/* Syntax highlighting — shared by static code blocks and the CodeMirror editor.
+   Class names come from src/lib/code/highlighter.ts; colours from --syntax-* tokens. */
+
+.code-surface {
+  color: var(--syntax-fg);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+  font-variant-ligatures: none;
+}
+
+.tok-keyword { color: var(--syntax-keyword); }
+.tok-string { color: var(--syntax-string); }
+.tok-number { color: var(--syntax-number); }
+.tok-function { color: var(--syntax-function); }
+.tok-type { color: var(--syntax-type); }
+.tok-tag { color: var(--syntax-tag); }
+.tok-property { color: var(--syntax-property); }
+.tok-comment { color: var(--syntax-comment); font-style: italic; }
+.tok-punctuation { color: var(--syntax-punctuation); }
+.tok-operator { color: var(--syntax-operator); }
+.tok-variable { color: var(--syntax-variable); }
+.tok-definition { color: var(--syntax-function); }
+.tok-heading { color: var(--syntax-keyword); font-weight: 600; }
+.tok-invalid { color: var(--color-error); }

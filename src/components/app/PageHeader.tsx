@@ -36,14 +36,16 @@ export function Page({ children, className, wide }: { children: ReactNode; class
   )
 }
 
-/** Section title with inscription label and optional action. */
-export function SectionHeader({ label, title, action }: { label?: string; title: string; action?: ReactNode }) {
+/**
+ * Section title. Sections carry a single heading — the inscription label is
+ * reserved for page eyebrows and technical metadata, so it keeps its weight.
+ */
+export function SectionHeader({ title, action, id }: { title: string; action?: ReactNode; id?: string }) {
   return (
-    <div className="mb-3 flex items-end justify-between gap-4">
-      <div className="flex flex-col gap-1">
-        {label && <span className="inscription text-fg-subtle">{label}</span>}
-        <h2 className="text-md font-medium tracking-tight text-fg">{title}</h2>
-      </div>
+    <div className="mb-3 flex min-h-control-sm items-center justify-between gap-4">
+      <h2 id={id} className="text-md font-medium tracking-tight text-fg">
+        {title}
+      </h2>
       {action}
     </div>
   )

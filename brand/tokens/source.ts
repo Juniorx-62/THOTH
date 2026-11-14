@@ -245,6 +245,7 @@ export interface TypeStep {
 }
 
 export const typeScale: Record<string, TypeStep> = {
+  '3xs': { size: '0.625rem', lineHeight: '0.875rem', tracking: '0.02em', usage: 'Kbd keys, micro counters (never body text)' },
   '2xs': { size: '0.6875rem', lineHeight: '1rem', tracking: '0.01em', usage: 'Inscription labels, kbd hints' },
   xs: { size: '0.75rem', lineHeight: '1rem', tracking: '0em', usage: 'Metadata, badges, captions' },
   sm: { size: '0.8125rem', lineHeight: '1.25rem', tracking: '-0.003em', usage: 'Dense UI: navigation, tables, controls' },
@@ -275,6 +276,13 @@ export const leading = { none: '1', tight: '1.15', snug: '1.3', normal: '1.5', r
 
 /** Base spacing unit. Tailwind's `p-4` = 4 × unit. */
 export const spaceUnit = '0.25rem'
+
+/**
+ * Control heights — buttons, inputs, selects, tabs share these so a
+ * button never looks taller than the field beside it.
+ * Tailwind: h-control-md, size-control-sm …
+ */
+export const controlSizes = { sm: '1.75rem', md: '2rem', lg: '2.5rem' } as const
 export const spaceScale = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24] as const
 
 export const radius = {

@@ -13,7 +13,9 @@
 - **Só tokens.** Use `bg-surface`, `text-fg-muted`, `border-border`, `bg-primary`… A paleta padrão do Tailwind foi removida, então uma cor fixa nem compila como utilitário.
 - Quando um token não serve, crie um em `brand/tokens/source.ts` e rode `bun run brand`.
 - Espaçamento múltiplo de 4 px (`--spacing`). Raio `md` para controles, `xl` para cards e dialogs.
-- Texto: `text-sm` (13 px) na UI densa, `text-base` (14 px) no corpo, `inscription` em rótulos técnicos.
+- Texto: `text-sm` (13 px) na UI densa e descrições de card, `text-base` (14 px) no corpo, `text-2xs` + `tracking-inscription` (ou `.inscription`) em rótulos técnicos, `text-3xs` só em kbd e micro-contadores. **Nada de tamanhos arbitrários** (`text-[11px]`, `tracking-[0.08em]`).
+- Alturas de controle: `h-control-sm/md/lg` (28/32/40 px). Controles lado a lado usam a mesma altura.
+- Cards: `p-4`. Seções: um só título (`SectionHeader`); a eyebrow fica reservada ao cabeçalho da página.
 - Movimento: curva `ease-emphasized` na entrada, `ease-exit` na saída; nada acima de 400 ms na interface.
 
 ## Componentes do catálogo

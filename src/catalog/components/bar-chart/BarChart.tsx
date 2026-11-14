@@ -93,7 +93,7 @@ export function BarChart({
                     y={vertical ? pos : h + 14}
                     textAnchor={vertical ? 'end' : 'middle'}
                     dominantBaseline={vertical ? 'middle' : 'auto'}
-                    className="fill-fg-subtle font-mono text-[10px]"
+                    className="fill-fg-subtle font-mono text-3xs"
                   >
                     {formatValue(t)}
                   </text>
@@ -129,7 +129,7 @@ export function BarChart({
                     y={vertical ? h + 16 : i * band + band / 2}
                     textAnchor={vertical ? 'middle' : 'end'}
                     dominantBaseline={vertical ? 'auto' : 'middle'}
-                    className={cx('text-[11px]', hover === i ? 'fill-fg' : 'fill-fg-muted')}
+                    className={cx('text-2xs', hover === i ? 'fill-fg' : 'fill-fg-muted')}
                   >
                     {d.label}
                   </text>
@@ -139,7 +139,7 @@ export function BarChart({
                       y={vertical ? h - size - 6 : offset + barSize / 2}
                       textAnchor={vertical ? 'middle' : 'start'}
                       dominantBaseline={vertical ? 'auto' : 'middle'}
-                      className="fill-fg font-mono text-[10px] font-medium"
+                      className="fill-fg font-mono text-3xs font-medium"
                     >
                       {formatValue(d.value)}
                     </text>

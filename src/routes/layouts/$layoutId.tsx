@@ -69,12 +69,12 @@ function LayoutDetail() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <section>
-          <SectionHeader label="Anatomy" title="Structure" />
+          <SectionHeader title="Structure" />
           <p className="mb-4 font-mono text-xs text-fg-muted">{def.grid}</p>
           <ol className="flex flex-col gap-3">
             {def.structure.map((r, i) => (
               <li key={r.name} className="flex gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-md border border-border-strong font-mono text-[11px] text-fg-muted">{i + 1}</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-md border border-border-strong font-mono text-2xs text-fg-muted">{i + 1}</span>
                 <div className="flex flex-col gap-0.5">
                   <span className="text-sm font-medium text-fg">{r.name}</span>
                   <span className="text-sm text-fg-muted">{r.detail}</span>
@@ -84,7 +84,7 @@ function LayoutDetail() {
           </ol>
         </section>
         <section className="min-w-0">
-          <SectionHeader label="Source" title="Implementation" />
+          <SectionHeader title="Implementation" />
           <CodePanel files={def.files.map((f) => ({ name: f.name, code: f.source }))} maxHeight="560px" />
         </section>
       </div>

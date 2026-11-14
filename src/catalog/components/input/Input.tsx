@@ -13,9 +13,9 @@ const control =
   'aria-invalid:border-error aria-invalid:focus-visible:ring-error/20'
 
 const sizes: Record<InputSize, string> = {
-  sm: 'h-7 px-2 text-sm',
-  md: 'h-8 px-2.5 text-sm',
-  lg: 'h-10 px-3 text-base',
+  sm: 'h-control-sm px-2 text-sm',
+  md: 'h-control-md px-2.5 text-sm',
+  lg: 'h-control-lg px-3 text-base',
 }
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {

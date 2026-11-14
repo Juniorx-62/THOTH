@@ -7,6 +7,11 @@
   /* Space — 4px unit. Spacing step n = n × unit. */
   --spacing: 0.25rem;
 
+  /* Control heights */
+  --spacing-control-sm: 1.75rem;
+  --spacing-control-md: 2rem;
+  --spacing-control-lg: 2.5rem;
+
   /* Shape */
   --radius-xs: 4px;
   --radius-sm: 6px;

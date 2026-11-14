@@ -106,7 +106,7 @@ export const copyButtonDefinition = defineComponent<CopyDemoProps>({
   addedAt: '2026-11-14T10:05:00Z',
   files: [{ name: 'CopyButton.tsx', source: copySource }],
   reference: { label: 'MDN — Clipboard.writeText()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText' },
-  defaultProps: { value: 'bun add motion lucide-react', showLabel: true, variant: 'secondary', size: 'md' },
+  defaultProps: { value: 'bun add motion', showLabel: true, variant: 'secondary', size: 'md' },
   controls: {
     value: { type: 'text', label: 'Text to copy' },
     showLabel: { type: 'boolean', label: 'Show label' },

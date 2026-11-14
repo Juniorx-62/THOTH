@@ -93,7 +93,7 @@ export function Tooltip({ content, shortcut, side = 'top', delay = 350, disabled
           >
             <span>{content}</span>
             {shortcut && (
-              <kbd className="rounded border border-border bg-muted px-1 font-mono text-[10px] leading-4 text-fg-muted">
+              <kbd className="rounded border border-border bg-muted px-1 font-mono text-3xs leading-4 text-fg-muted">
                 {shortcut}
               </kbd>
             )}

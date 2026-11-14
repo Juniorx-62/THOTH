@@ -39,7 +39,7 @@ export function Pagination({
   const cell = cx(
     'inline-grid place-items-center rounded-md font-medium tabular-nums transition-colors',
     'outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40',
-    size === 'sm' ? 'h-7 min-w-7 px-1.5 text-xs' : 'h-8 min-w-8 px-2 text-sm',
+    size === 'sm' ? 'h-control-sm min-w-control-sm px-1.5 text-xs' : 'h-control-md min-w-control-md px-2 text-sm',
   )
   const go = (p: number) => onPageChange(Math.min(pageCount, Math.max(1, p)))
 

@@ -116,7 +116,7 @@ export function Dialog({
                   type="button"
                   onClick={() => onOpenChange(false)}
                   aria-label="Close dialog"
-                  className="-mt-1 -mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                  className="-mt-0.5 -mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <X className="size-4" aria-hidden />
                 </button>

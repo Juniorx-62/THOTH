@@ -8,7 +8,6 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference } from '~/components/app/preferences'
 import { Badge, EmptyState, Tabs } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { cn } from '~/lib/utils'
 
 export const Route = createFileRoute('/animations/')({
   validateSearch: (s: Record<string, unknown>): { category?: string } => ({
@@ -83,35 +82,39 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
         setHover(true)
         setIteration((i) => i + 1)
       }}
-      onPointerLeave={() => setHover(false)}
+      onPointerLeave={() => {
+        setHover(false)
+        setIteration((i) => i + 1) // return to the poster frame
+      }}
       className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
       <div inert aria-hidden className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction">
         <div className="pointer-events-none scale-[0.8]">
-          <Demo params={def.defaults} playing={def.trigger === 'timeline' ? hover && !reduced : false} iteration={iteration} loop />
+          <Demo params={def.defaults} playing={def.trigger === 'timeline' ? hover && !reduced : false} iteration={iteration} loop={hover} />
         </div>
         {def.trigger === 'timeline' && !hover && (
-          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-[10px] text-fg-subtle backdrop-blur">
+          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-3xs text-fg-subtle backdrop-blur">
             <Play className="size-2.5" /> hover to play
           </span>
         )}
       </div>
-      <div className="flex items-start gap-2 p-3.5">
+      <div className="flex items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h3 className="text-sm font-medium text-fg">
             <Link to="/animations/$animationId" params={{ animationId: def.id }} className="outline-none after:absolute after:inset-0">
               {def.name}
             </Link>
           </h3>
-          <p className="line-clamp-2 text-xs text-fg-muted">{def.description}</p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-            <span className="inscription text-fg-subtle">{findAnimationCategory(def.category)?.name}</span>
-            <span className="text-fg-disabled">·</span>
-            <Badge mono className={cn('h-4.5')}>
+          <p className="line-clamp-2 text-sm text-fg-muted">{def.description}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="inscription mr-0.5 text-fg-subtle">{findAnimationCategory(def.category)?.name}</span>
+            <Badge mono>
               <trig.icon /> {trig.label}
             </Badge>
-            <Badge mono>{def.engine === 'css' ? 'CSS' : 'Motion'}</Badge>
-            {def.defaults.duration > 0 && <Badge mono>{def.defaults.duration}ms</Badge>}
+            <Badge mono>
+              {def.engine === 'css' ? 'CSS' : 'Motion'}
+              {def.defaults.duration > 0 && ` · ${def.defaults.duration}ms`}
+            </Badge>
           </div>
         </div>
         <div className="relative z-10">

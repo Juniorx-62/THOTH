@@ -33,7 +33,7 @@ export function ComponentCard({ def, className }: { def: ComponentDefinition<any
           <Preview {...def.defaultProps} />
         </div>
       </div>
-      <div className="flex items-start gap-2 p-3.5">
+      <div className="flex items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex items-center gap-2">
             <h3 className="truncate text-sm font-medium text-fg">
@@ -42,8 +42,8 @@ export function ComponentCard({ def, className }: { def: ComponentDefinition<any
               </Link>
             </h3>
           </div>
-          <p className="line-clamp-2 text-xs text-fg-muted">{def.description}</p>
-          <span className="inscription mt-1 text-fg-subtle">{category?.name}</span>
+          <p className="line-clamp-2 text-sm text-fg-muted">{def.description}</p>
+          <span className="inscription mt-1.5 text-fg-subtle">{category?.name}</span>
         </div>
         <div className="relative z-10">
           <FavoriteButton kind="component" id={def.id} name={def.name} />

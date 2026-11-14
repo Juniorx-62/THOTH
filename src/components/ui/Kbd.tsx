@@ -14,7 +14,7 @@ export function Kbd({ keys, className }: { keys: string; className?: string }) {
       {parts.map((p, i) => (
         <kbd
           key={i}
-          className="inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] border border-border-strong bg-surface-elevated px-1 font-mono text-[10px] leading-none font-medium text-fg-muted shadow-[0_1px_0_var(--color-border-strong)]"
+          className="inline-grid h-[18px] min-w-[18px] place-items-center rounded-[4px] border border-border-strong bg-surface-elevated px-1 font-mono text-3xs leading-none font-medium text-fg-muted shadow-[0_1px_0_var(--color-border-strong)]"
         >
           {p}
         </kbd>

@@ -57,8 +57,8 @@ export function CopyButton({
       className={cx(
         'inline-flex items-center justify-center gap-1.5 rounded-md font-medium transition-colors duration-150',
         'outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring',
-        size === 'sm' ? 'h-7 text-xs' : 'h-8 text-sm',
-        showLabel ? (size === 'sm' ? 'px-2' : 'px-2.5') : size === 'sm' ? 'w-7' : 'w-8',
+        size === 'sm' ? 'h-control-sm text-xs' : 'h-control-md text-sm',
+        showLabel ? (size === 'sm' ? 'px-2' : 'px-2.5') : size === 'sm' ? 'w-control-sm' : 'w-control-md',
         variant === 'ghost'
           ? 'text-fg-muted hover:bg-muted hover:text-fg'
           : 'border border-border bg-secondary text-secondary-fg hover:bg-secondary-hover',

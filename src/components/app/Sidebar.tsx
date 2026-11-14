@@ -106,7 +106,7 @@ function NavLink({
       {!collapsed && (
         <>
           <span className="flex-1 truncate">{item.label}</span>
-          {count !== undefined && <span className="font-mono text-[11px] text-fg-subtle tabular-nums">{count}</span>}
+          {count !== undefined && <span className="font-mono text-2xs leading-none text-fg-subtle tabular-nums">{count}</span>}
         </>
       )}
     </Link>

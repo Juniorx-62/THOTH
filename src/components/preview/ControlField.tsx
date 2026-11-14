@@ -33,7 +33,7 @@ export function ControlField({ name, control, value, onChange }: ControlFieldPro
       <label htmlFor={id} className="text-sm text-fg">
         {control.label}
       </label>
-      <code className="font-mono text-[11px] text-fg-subtle">{name}</code>
+      <code className="font-mono text-2xs text-fg-subtle">{name}</code>
     </div>
   )
 

@@ -167,11 +167,11 @@ function AnimationDetail() {
             <PreviewCanvas
               theme={theme ?? appTheme}
               background={settings.previewBackground}
-              minHeight={380}
+              minHeight="clamp(260px, 30vw + 120px, 380px)"
               allowMotion={motionAllowed || !timeline}
               label={`${def.name} demo`}
             >
-              <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop} />
+              <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
             </PreviewCanvas>
           </MotionConfig>
 
@@ -188,7 +188,7 @@ function AnimationDetail() {
               easing <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `spring(bounce ${params.bounce ?? 0.3})`}</span>
             </span>
             {timeline && (
-              <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
+              <span className="ml-auto hidden items-center gap-1.5 lg:inline-flex">
                 <Kbd keys="space" /> play/pause <Kbd keys="r" /> restart
               </span>
             )}

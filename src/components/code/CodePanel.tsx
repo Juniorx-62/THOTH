@@ -83,7 +83,7 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
           />
         </div>
       </div>
-      <CodeBlock code={file.code} language={languageFromFilename(file.name)} wrap={settings.codeWrap} maxHeight={maxHeight} />
+      <CodeBlock code={file.code} language={languageFromFilename(file.name)} wrap={settings.codeWrap} maxHeight={maxHeight} className="min-h-0 flex-1" />
     </div>
   )
 }

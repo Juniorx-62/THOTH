@@ -23,11 +23,11 @@ const variants: Record<ButtonVariant, string> = {
 }
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-7 rounded-md px-2.5 text-sm [&_svg]:size-3.5',
-  md: 'h-8 rounded-md px-3 text-sm [&_svg]:size-4',
-  lg: 'h-10 rounded-lg px-4 text-base [&_svg]:size-4',
-  icon: 'size-8 rounded-md [&_svg]:size-4',
-  'icon-sm': 'size-7 rounded-md [&_svg]:size-3.5',
+  sm: 'h-control-sm rounded-md px-2.5 text-sm [&_svg]:size-3.5',
+  md: 'h-control-md rounded-md px-3 text-sm [&_svg]:size-4',
+  lg: 'h-control-lg rounded-lg px-4 text-base [&_svg]:size-4',
+  icon: 'size-control-md rounded-md [&_svg]:size-4',
+  'icon-sm': 'size-control-sm rounded-md [&_svg]:size-3.5',
 }
 
 /** Class recipe — use it to style links or other elements as buttons. */

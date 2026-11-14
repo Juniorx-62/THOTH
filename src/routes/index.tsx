@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import { catalog, recentlyAdded } from '~/catalog'
 import { animationCategories, componentCategories, findComponentCategory } from '~/catalog/categories'
-import { Page, SectionHeader } from '~/components/app/PageHeader'
+import { Page, PageHeader, SectionHeader } from '~/components/app/PageHeader'
 import { ThothSymbol } from '~/components/brand/Logo'
 import { Badge, EmptyState, Kbd, Skeleton } from '~/components/ui'
 import { useFavorites } from '~/data/stores/favorites'
@@ -108,35 +108,24 @@ function Dashboard() {
 
   return (
     <Page>
-      {/* Header */}
-      <header className="relative mb-8 flex flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-surface px-6 py-7 sm:px-8">
-        <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 hidden size-80 text-border sm:block">
-          <svg viewBox="0 0 28 28" className="size-full opacity-60">
-            <circle cx="14" cy="14" r="13.5" fill="none" stroke="currentColor" strokeWidth="0.06" strokeDasharray="0.3 0.5" />
-            <circle cx="14" cy="14" r="10.25" fill="none" stroke="currentColor" strokeWidth="0.06" />
-            <line x1="0" y1="14" x2="28" y2="14" stroke="currentColor" strokeWidth="0.06" />
-          </svg>
-        </div>
-        <div className="relative flex flex-col gap-1.5">
-          <span className="inscription text-fg-subtle">
-            {now ? now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) : ' '}
+      {/* Same PageHeader as every other module — the dashboard is a workspace, not a landing page. */}
+      <PageHeader
+        eyebrow={now ? now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) : ' '}
+        title={`${now ? greeting(now) : 'Welcome back'}.`}
+        description={`Your frontend laboratory: ${catalog.components.length} components, ${catalog.animations.length} animations and ${catalog.layouts.length} layouts, all with working code.`}
+        actions={
+          <span className="hidden items-center gap-1.5 text-xs text-fg-subtle md:inline-flex">
+            Jump anywhere <Kbd keys="mod+k" />
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-fg">{now ? greeting(now) : 'Welcome back'}.</h1>
-          <p className="max-w-xl text-base text-fg-muted">
-            Your frontend laboratory: {catalog.components.length} components, {catalog.animations.length} animations and {catalog.layouts.length} layouts, all
-            with working code.
-          </p>
-        </div>
-        <div className="relative flex flex-wrap gap-2">
+        }
+      >
+        <div className="flex flex-wrap gap-2">
           <QuickAction to="/inspiration?new=1" icon={Plus} label="Save a reference" />
           <QuickAction to="/playground" icon={SlidersHorizontal} label="Open Playground" />
           <QuickAction to="/code" icon={Code2} label="Code Playground" />
           <QuickAction to="/design-system" icon={Palette} label="Edit tokens" />
-          <span className="ml-auto hidden items-center gap-1.5 self-center text-xs text-fg-subtle md:inline-flex">
-            Jump anywhere <Kbd keys="mod+k" />
-          </span>
         </div>
-      </header>
+      </PageHeader>
 
       {/* Library overview — counts come from the registries and your local data */}
       <section aria-label="Library overview" className="mb-10 grid grid-cols-2 gap-3 lg:grid-cols-5">
@@ -150,7 +139,7 @@ function Dashboard() {
       <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-10">
           <section>
-            <SectionHeader label="History" title="Continue where you left off" />
+            <SectionHeader title="Continue where you left off" />
             {loading ? (
               <div className="flex flex-col gap-2">
                 {[0, 1, 2].map((i) => (
@@ -183,7 +172,7 @@ function Dashboard() {
                           <span className="truncate text-sm font-medium text-fg">{item.title}</span>
                           <span className="truncate text-xs text-fg-subtle">{item.subtitle}</span>
                         </span>
-                        <span className="hidden font-mono text-[11px] text-fg-subtle sm:block">
+                        <span className="hidden font-mono text-2xs text-fg-subtle sm:block">
                           {entry.count > 1 && `${entry.count}× · `}
                           {formatRelativeTime(entry.viewedAt)}
                         </span>
@@ -198,7 +187,6 @@ function Dashboard() {
 
           <section>
             <SectionHeader
-              label="Discover"
               title="Suggested for you"
               action={<span className="text-xs text-fg-subtle">Based on what you open</span>}
             />
@@ -210,7 +198,7 @@ function Dashboard() {
                   params={{ componentId: def.id }}
                   className="group flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-primary-emphasis">
+                  <span className="inline-flex items-center gap-1.5 text-2xs text-primary-emphasis">
                     <Sparkles className="size-3" aria-hidden /> {reason}
                   </span>
                   <span className="text-sm font-medium text-fg">{def.name}</span>
@@ -249,7 +237,7 @@ function Dashboard() {
           </section>
 
           <section>
-            <SectionHeader label="Library" title="Browse by category" />
+            <SectionHeader title="Browse by category" />
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {componentCategories.map((c) => {
                 const count = catalog.components.filter((x) => x.category === c.id).length
@@ -262,7 +250,7 @@ function Dashboard() {
                   >
                     <c.icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
                     <span className="min-w-0 flex-1 truncate text-fg">{c.name}</span>
-                    <span className="font-mono text-[11px] text-fg-subtle">{count}</span>
+                    <span className="font-mono text-2xs text-fg-subtle">{count}</span>
                   </Link>
                 )
               })}
@@ -273,7 +261,6 @@ function Dashboard() {
         <div className="flex min-w-0 flex-col gap-10">
           <section>
             <SectionHeader
-              label="Favorites"
               title="Starred references"
               action={
                 <Link to="/inspiration" className="text-xs text-fg-subtle hover:text-fg">
@@ -322,7 +309,7 @@ function Dashboard() {
           </section>
 
           <section>
-            <SectionHeader label="Catalogue" title="Recently added" />
+            <SectionHeader title="Recently added" />
             <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
               {recentlyAdded(6).map((c) => (
                 <li key={c.id}>
@@ -333,7 +320,7 @@ function Dashboard() {
                   >
                     <span className="min-w-0 flex-1 truncate text-sm text-fg">{c.name}</span>
                     <Badge tone="outline">{findComponentCategory(c.category)?.name}</Badge>
-                    <span className="hidden font-mono text-[11px] text-fg-subtle sm:block">{formatDate(c.addedAt, true)}</span>
+                    <span className="hidden font-mono text-2xs text-fg-subtle sm:block">{formatDate(c.addedAt, true)}</span>
                   </Link>
                 </li>
               ))}

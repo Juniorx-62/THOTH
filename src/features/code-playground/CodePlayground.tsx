@@ -440,7 +440,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             </span>
             <span
               className={cn(
-                'ml-auto inline-flex items-center gap-1.5 font-mono text-[11px]',
+                'ml-auto inline-flex items-center gap-1.5 font-mono text-2xs',
                 status === 'error' ? 'text-error' : status === 'compiling' ? 'text-warning' : 'text-fg-subtle',
               )}
               aria-live="polite"

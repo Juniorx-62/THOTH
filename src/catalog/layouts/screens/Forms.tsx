@@ -73,7 +73,7 @@ export default function FormLayout() {
           </div>
         </div>
         <aside className="flex h-fit flex-col gap-3 rounded-xl border border-border bg-background-subtle p-4">
-          <span className="font-mono text-[11px] tracking-[0.1em] text-fg-subtle uppercase">Summary</span>
+          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Summary</span>
           <dl className="flex flex-col gap-2 text-sm">
             <div className="flex justify-between gap-3">
               <dt className="text-fg-muted">Name</dt>

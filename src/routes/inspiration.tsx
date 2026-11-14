@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, LayoutGrid, Lightbulb, List, MoreHorizontal, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react'
 import { findReferenceCategory, referenceCategories } from '~/catalog/categories'
 import { Page, PageHeader } from '~/components/app/PageHeader'
-import { Badge, Button, Drawer, DropdownMenu, EmptyState, Input, Kbd, Select, Skeleton, useToast } from '~/components/ui'
+import { Badge, Button, Drawer, DropdownMenu, EmptyState, Input, Select, Skeleton, Tooltip, useToast } from '~/components/ui'
 import { isFavorite, toggleFavorite, useFavorites } from '~/data/stores/favorites'
 import { recordView } from '~/data/stores/history'
 import { deleteReference, restoreReference, useReferences } from '~/data/stores/references'
@@ -32,6 +32,9 @@ export const Route = createFileRoute('/inspiration')({
 
 type Sort = 'recent' | 'name'
 
+/** Tags shown before “+N more” — keeps the filter row to one line on desktop. */
+const TAG_LIMIT = 10
+
 function InspirationBoard() {
   const search = Route.useSearch()
   const navigate = useNavigate({ from: '/inspiration' })
@@ -44,6 +47,7 @@ function InspirationBoard() {
   const [onlyFavs, setOnlyFavs] = useState(false)
   const [sort, setSort] = useState<Sort>('recent')
   const [view, setView] = useState<'grid' | 'list'>('grid')
+  const [showAllTags, setShowAllTags] = useState(false)
   const [editing, setEditing] = useState<Reference | null>(null)
   const [formOpen, setFormOpen] = useState(false)
 
@@ -125,23 +129,25 @@ function InspirationBoard() {
         title="Inspiration Board"
         description="References you saved from around the web — screenshots, links and notes to consult while you build."
         actions={
-          <Button leftIcon={<Plus />} onClick={openNew} aria-keyshortcuts="n">
-            New reference <Kbd keys="n" className="ml-1 opacity-80" />
-          </Button>
+          <Tooltip content="New reference" shortcut="N">
+            <Button leftIcon={<Plus />} onClick={openNew} aria-keyshortcuts="n">
+              New reference
+            </Button>
+          </Tooltip>
         }
       />
 
       <div className="mb-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <Input
-            className="min-w-0 flex-1 sm:max-w-sm"
+            className="w-full sm:w-auto sm:max-w-sm sm:flex-1"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search name, tag, site or notes…"
             aria-label="Search references"
             leading={<Search />}
           />
-          <div className="w-44">
+          <div className="min-w-0 flex-1 sm:w-44 sm:flex-none">
             <Select
               aria-label="Category"
               value={category}
@@ -152,11 +158,10 @@ function InspirationBoard() {
           <Button variant={onlyFavs ? 'secondary' : 'ghost'} aria-pressed={onlyFavs} leftIcon={<Star className={onlyFavs ? 'fill-accent text-accent' : ''} />} onClick={() => setOnlyFavs(!onlyFavs)}>
             Favorites
           </Button>
-          <div className="ml-auto flex items-center gap-2">
-            <div className="w-32">
+          <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-start">
+            <div className="w-36">
               <Select
                 aria-label="Sort"
-                size="sm"
                 value={sort}
                 onValueChange={(v) => setSort(v as Sort)}
                 options={[
@@ -165,14 +170,14 @@ function InspirationBoard() {
                 ]}
               />
             </div>
-            <div role="group" aria-label="View" className="flex rounded-lg border border-border bg-background-subtle p-0.5">
+            <div role="group" aria-label="View" className="flex h-control-md rounded-lg border border-border bg-background-subtle p-0.5">
               {(['grid', 'list'] as const).map((v) => (
                 <button
                   key={v}
                   aria-label={`${v} view`}
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
-                  className={cn('grid size-7 place-items-center rounded-md', view === v ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg')}
+                  className={cn('grid aspect-square h-full place-items-center rounded-md', view === v ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg')}
                 >
                   {v === 'grid' ? <LayoutGrid className="size-3.5" /> : <List className="size-3.5" />}
                 </button>
@@ -181,8 +186,12 @@ function InspirationBoard() {
           </div>
         </div>
         {allTags.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by tag">
-            {allTags.slice(0, 18).map((t) => {
+          <div
+            className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            role="group"
+            aria-label="Filter by tag"
+          >
+            {(showAllTags ? allTags : allTags.slice(0, TAG_LIMIT)).map((t) => {
               const on = tags.includes(t)
               return (
                 <button
@@ -190,7 +199,7 @@ function InspirationBoard() {
                   aria-pressed={on}
                   onClick={() => setTags((cur) => (on ? cur.filter((x) => x !== t) : [...cur, t]))}
                   className={cn(
-                    'h-6 rounded-full border px-2.5 text-xs transition-colors',
+                    'h-6 shrink-0 rounded-full border px-2.5 text-xs whitespace-nowrap transition-colors',
                     on ? 'border-primary/60 bg-primary/12 text-primary-emphasis' : 'border-border text-fg-muted hover:border-border-strong hover:text-fg',
                   )}
                 >
@@ -198,6 +207,15 @@ function InspirationBoard() {
                 </button>
               )
             })}
+            {allTags.length > TAG_LIMIT && (
+              <button
+                onClick={() => setShowAllTags((v) => !v)}
+                aria-expanded={showAllTags}
+                className="h-6 shrink-0 rounded-full px-2 text-xs whitespace-nowrap text-fg-subtle hover:text-fg"
+              >
+                {showAllTags ? 'Show fewer' : `+${allTags.length - TAG_LIMIT} more`}
+              </button>
+            )}
             {filtersActive ? (
               <button
                 onClick={() => {
@@ -206,7 +224,7 @@ function InspirationBoard() {
                   setTags([])
                   setOnlyFavs(false)
                 }}
-                className="inline-flex h-6 items-center gap-1 px-2 text-xs text-fg-subtle hover:text-fg"
+                className="inline-flex h-6 shrink-0 items-center gap-1 px-2 text-xs whitespace-nowrap text-fg-subtle hover:text-fg"
               >
                 <X className="size-3" /> Clear filters
               </button>
@@ -265,7 +283,8 @@ function InspirationBoard() {
                         {r.title}
                       </a>
                     </h2>
-                    <span className="truncate font-mono text-xs text-fg-subtle">{hostname(r.url)}</span>
+                    {/* The typographic cover already shows the host; repeat it only under screenshots. */}
+                    {r.image && <span className="truncate font-mono text-xs text-fg-subtle">{hostname(r.url)}</span>}
                   </div>
                   <div className="relative z-10 flex items-center">
                     <FavoriteButton kind="reference" id={r.id} name={r.title} />
@@ -276,7 +295,7 @@ function InspirationBoard() {
                     </DropdownMenu>
                   </div>
                 </div>
-                {r.description && <p className="line-clamp-2 text-xs text-fg-muted">{r.description}</p>}
+                {r.description && <p className="line-clamp-2 text-sm text-fg-muted">{r.description}</p>}
                 <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
                   <Badge tone="outline">{findReferenceCategory(r.category)?.name ?? 'Other'}</Badge>
                   {r.tags.slice(0, 3).map((t) => (

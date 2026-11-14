@@ -441,7 +441,7 @@ function BadgeBump({ params }: AnimationDemoProps) {
         initial={{ scale: Number(params.scale), y: -2 }}
         animate={{ scale: 1, y: 0 }}
         transition={toTransition({ ...params, delay: 0 })}
-        className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-error px-1 font-mono text-[11px] font-medium text-white"
+        className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-error px-1 font-mono text-2xs font-medium text-white"
       >
         {count}
       </motion.span>

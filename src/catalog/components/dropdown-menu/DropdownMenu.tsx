@@ -150,7 +150,7 @@ export function DropdownMenu({ children, items, side = 'bottom', align = 'start'
               if (entry.type === 'separator') return <div key={i} role="separator" className="-mx-1 my-1 h-px bg-border" />
               if (entry.type === 'label')
                 return (
-                  <div key={i} className="px-2 pt-1.5 pb-1 font-mono text-[10px] tracking-[0.1em] text-fg-subtle uppercase">
+                  <div key={i} className="px-2 pt-1.5 pb-1 font-mono text-3xs tracking-inscription text-fg-subtle uppercase">
                     {entry.label}
                   </div>
                 )
@@ -180,7 +180,7 @@ export function DropdownMenu({ children, items, side = 'bottom', align = 'start'
                   )}
                   <span className="flex-1 truncate">{entry.label}</span>
                   {!isCheck && entry.shortcut && (
-                    <kbd className="font-mono text-[11px] tracking-wide text-fg-subtle">{entry.shortcut}</kbd>
+                    <kbd className="font-mono text-2xs tracking-wide text-fg-subtle">{entry.shortcut}</kbd>
                   )}
                 </div>
               )

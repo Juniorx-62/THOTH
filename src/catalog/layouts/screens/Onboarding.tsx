@@ -18,7 +18,7 @@ export default function OnboardingLayout() {
     <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-10">
       <div className="mx-auto flex max-w-2xl flex-col gap-6">
         <header className="flex flex-col gap-2">
-          <span className="font-mono text-[11px] tracking-[0.12em] text-fg-subtle uppercase">Getting started</span>
+          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Getting started</span>
           <h1 className="text-2xl font-semibold tracking-tight">Welcome to Northwind, Ada</h1>
           <p className="text-sm text-fg-muted">Four steps to a working workspace. You can come back to this list anytime.</p>
         </header>

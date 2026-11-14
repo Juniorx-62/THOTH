@@ -108,7 +108,7 @@ export function Combobox({
         onClick={() => setOpen(true)}
         onKeyDown={onKeyDown}
         className={cx(
-          'h-8 w-full rounded-md border border-border-strong bg-surface pr-8 pl-8 text-sm text-fg shadow-xs placeholder:text-fg-subtle',
+          'h-control-md w-full rounded-md border border-border-strong bg-surface pr-8 pl-8 text-sm text-fg shadow-xs placeholder:text-fg-subtle',
           'transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none',
           'disabled:cursor-not-allowed disabled:opacity-50',
         )}

@@ -42,7 +42,7 @@ export default function PermissionsLayout() {
             <caption className="sr-only">Permissions by role</caption>
             <thead>
               <tr className="border-b border-border bg-background-subtle">
-                <th scope="col" className="px-4 py-3 text-left font-mono text-[11px] font-medium tracking-[0.08em] text-fg-subtle uppercase">
+                <th scope="col" className="px-4 py-3 text-left font-mono text-2xs font-medium tracking-inscription text-fg-subtle uppercase">
                   Capability
                 </th>
                 {roles.map((r) => (
@@ -55,7 +55,7 @@ export default function PermissionsLayout() {
             {groups.map((g) => (
               <tbody key={g.name}>
                 <tr>
-                  <th colSpan={roles.length + 1} scope="colgroup" className="bg-muted/40 px-4 py-1.5 text-left font-mono text-[11px] font-medium tracking-[0.08em] text-fg-subtle uppercase">
+                  <th colSpan={roles.length + 1} scope="colgroup" className="bg-muted/40 px-4 py-1.5 text-left font-mono text-2xs font-medium tracking-inscription text-fg-subtle uppercase">
                     {g.name}
                   </th>
                 </tr>

@@ -53,7 +53,7 @@ function GradeBadge({ ratio }: { ratio: number }) {
   return (
     <span
       className={cn(
-        'inline-flex h-5 w-16 items-center justify-center rounded-md font-mono text-[11px] font-medium',
+        'inline-flex h-5 w-16 items-center justify-center rounded-md font-mono text-2xs font-medium',
         grade === 'AAA' || grade === 'AA' ? 'bg-success/14 text-success' : grade === 'AA Large' ? 'bg-warning/14 text-warning' : 'bg-error/14 text-error',
       )}
     >
@@ -122,7 +122,7 @@ export function ColorsEditor({ set, theme, readOnly, update }: EditorProps) {
                 </label>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-sm text-fg">{colorTokenMeta[name].label}</span>
-                  <code className="truncate font-mono text-[11px] text-fg-subtle">--color-{name}</code>
+                  <code className="truncate font-mono text-2xs text-fg-subtle">--color-{name}</code>
                 </div>
                 <HexInput value={scale[name]} disabled={readOnly} label={colorTokenMeta[name].label} onCommit={(hex) => setColor(name, hex)} />
                 <CopyButton size="sm" value={scale[name]} label={`Copy ${name} value`} />
@@ -154,7 +154,7 @@ function NumberCell({ value, onChange, step, min, max, disabled, label, suffix }
         }}
         className="h-7 w-14 bg-transparent px-1.5 text-right font-mono text-xs text-fg tabular-nums outline-none disabled:opacity-60"
       />
-      <span className="font-mono text-[10px] text-fg-subtle">{suffix}</span>
+      <span className="font-mono text-3xs text-fg-subtle">{suffix}</span>
     </label>
   )
 }
@@ -317,7 +317,7 @@ export function AppearanceEditor({ set, theme, readOnly, update }: EditorProps) 
                 disabled={readOnly}
                 aria-label={`Shadow ${k}`}
                 onChange={(e) => update((s) => ({ ...s, shadows: { ...s.shadows, [theme]: { ...s.shadows[theme], [k]: e.target.value } } }))}
-                className="h-7 w-full rounded-md border border-border bg-surface px-2 font-mono text-[11px] text-fg-muted focus-visible:border-primary focus-visible:outline-none disabled:opacity-60"
+                className="h-7 w-full rounded-md border border-border bg-surface px-2 font-mono text-2xs text-fg-muted focus-visible:border-primary focus-visible:outline-none disabled:opacity-60"
               />
             </div>
           </div>
@@ -378,7 +378,7 @@ export function AppearanceEditor({ set, theme, readOnly, update }: EditorProps) 
                 boxShadow: i === 0 ? 'none' : set.shadows[theme][(['xs', 'sm', 'lg'] as const)[i - 1]],
               }}
             >
-              <span className="font-mono text-[10px]" style={{ color: set.colors[theme]['fg-muted'] }}>
+              <span className="font-mono text-3xs" style={{ color: set.colors[theme]['fg-muted'] }}>
                 {i} · {s}
               </span>
             </div>

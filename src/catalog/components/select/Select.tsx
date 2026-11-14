@@ -27,7 +27,7 @@ export interface SelectProps {
   'aria-describedby'?: string
 }
 
-const heights = { sm: 'h-7 text-sm', md: 'h-8 text-sm', lg: 'h-10 text-base' }
+const heights = { sm: 'h-control-sm text-sm', md: 'h-control-md text-sm', lg: 'h-control-lg text-base' }
 
 /**
  * Single-select listbox (WAI-ARIA "select-only combobox" pattern).

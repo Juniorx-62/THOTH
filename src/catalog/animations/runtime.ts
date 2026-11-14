@@ -53,6 +53,12 @@ type AnimateFn = ReturnType<typeof useAnimate>[1]
 /**
  * Drives a Motion timeline from the lab's playback state:
  * re-runs on restart/param change, pauses and resumes on toggle.
+ *
+ * Until playback starts (cards at rest, reduced motion) no animation is
+ * created: every demo subject's natural markup is its resting frame —
+ * visible, like the end of an entrance or the start of an exit. Parking
+ * again restores the original inline styles, so a demo never freezes on
+ * an invisible frame.
  */
 export function useTimeline(
   build: (animate: AnimateFn) => AnimationPlaybackControls | undefined,
@@ -62,19 +68,47 @@ export function useTimeline(
   const controls = useRef<AnimationPlaybackControls | undefined>(undefined)
   const playingRef = useRef(playing)
   playingRef.current = playing
+  /** True while showing the resting frame instead of a live timeline. */
+  const parked = useRef(true)
+  const natural = useRef<Map<Element, string | null> | null>(null)
+
+  const snapshot = () => {
+    const root = scope.current as Element | null
+    if (!root || natural.current) return
+    natural.current = new Map([root, ...root.querySelectorAll('*')].map((el) => [el, el.getAttribute('style')]))
+  }
+  const restore = () =>
+    natural.current?.forEach((style, el) => (style == null ? el.removeAttribute('style') : el.setAttribute('style', style)))
+  const stop = () => {
+    controls.current?.cancel()
+    controls.current = undefined
+  }
+  const start = () => {
+    stop()
+    parked.current = false
+    controls.current = build(animate)
+  }
 
   useEffect(() => {
-    const c = build(animate)
-    controls.current = c
-    if (!playingRef.current) c?.pause()
-    return () => c?.stop()
+    snapshot()
+    if (playingRef.current) start()
+    else {
+      stop()
+      parked.current = true
+      restore()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [iteration, loop, JSON.stringify(params)])
 
   useEffect(() => {
-    if (playing) controls.current?.play()
+    if (playing && parked.current) start()
+    else if (playing) controls.current?.play()
     else controls.current?.pause()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing])
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => () => controls.current?.stop(), [])
 
   return scope
 }

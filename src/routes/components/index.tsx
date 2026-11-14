@@ -164,7 +164,7 @@ function CategoryButton({
     >
       {icon && <span className={active ? 'text-fg' : 'text-fg-subtle'}>{icon}</span>}
       <span className="flex-1">{label}</span>
-      <span className="font-mono text-[11px] text-fg-subtle tabular-nums">{count}</span>
+      <span className="font-mono text-2xs text-fg-subtle tabular-nums">{count}</span>
     </button>
   )
 }

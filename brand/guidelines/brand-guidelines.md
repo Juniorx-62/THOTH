@@ -165,7 +165,8 @@ Duas famílias da mesma superfamília: coerência sem esforço, e as duas funcio
 
 | Token | Tamanho / altura de linha | Tracking | Uso |
 | --- | --- | --- | --- |
-| `text-2xs` | 11 / 16 | +0,01em | Inscrições, kbd |
+| `text-3xs` | 10 / 14 | +0,02em | Teclas kbd, micro-contadores (nunca texto corrido) |
+| `text-2xs` | 11 / 16 | +0,01em | Inscrições, metadados técnicos |
 | `text-xs` | 12 / 16 | 0 | Metadados, badges |
 | `text-sm` | 13 / 20 | −0,003em | UI densa: navegação, tabelas, controles |
 | `text-base` | 14 / 22 | −0,006em | Corpo de texto |

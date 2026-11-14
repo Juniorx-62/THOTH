@@ -101,7 +101,7 @@ export function Tabs({
               'outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-40',
               '[&_svg]:size-3.5 [&_svg]:shrink-0',
               fullWidth && 'flex-1',
-              size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-sm',
+              size === 'sm' ? 'h-control-sm px-2.5 text-xs' : 'h-control-md px-3 text-sm',
               variant === 'underline' && 'mb-[-1px] rounded-t-md',
               variant !== 'underline' && 'rounded-md',
               selected ? 'text-fg' : 'text-fg-muted hover:text-fg',
@@ -131,7 +131,7 @@ export function Tabs({
               {tab.icon}
               {tab.label}
               {tab.badge != null && (
-                <span className="rounded-full bg-muted px-1.5 text-[10px] leading-4 text-fg-muted tabular-nums">
+                <span className="rounded-full bg-muted px-1.5 text-3xs leading-4 text-fg-muted tabular-nums">
                   {tab.badge}
                 </span>
               )}

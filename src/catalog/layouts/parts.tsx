@@ -90,7 +90,7 @@ export function Panel({ title, action, children, className }: { title?: string; 
 export function Stat({ label, value, delta, positive = true }: { label: string; value: string; delta: string; positive?: boolean }) {
   return (
     <div className="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4">
-      <span className="font-mono text-[11px] tracking-[0.08em] text-fg-subtle uppercase">{label}</span>
+      <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">{label}</span>
       <span className="text-xl font-semibold tracking-tight tabular-nums">{value}</span>
       <span className={cx('text-xs', positive ? 'text-success' : 'text-error')}>{delta}</span>
     </div>

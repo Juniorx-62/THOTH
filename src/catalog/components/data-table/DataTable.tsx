@@ -105,7 +105,7 @@ export function DataTable<T extends { id: string }>({
                   style={{ width: col.width }}
                   className={cx(
                     pad,
-                    'font-mono text-[11px] font-medium tracking-[0.06em] whitespace-nowrap text-fg-subtle uppercase',
+                    'font-mono text-2xs font-medium tracking-inscription whitespace-nowrap text-fg-subtle uppercase',
                     col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
                   )}
                 >

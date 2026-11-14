@@ -65,20 +65,24 @@ function ComponentDetail() {
         </div>
       </header>
 
-      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-4">
+      {/* Preview and code share one row: the code panel stretches to the
+          stage height so both columns start and end on the same lines. */}
+      {/* Desktop: stage | code, variants below both. Mobile: stage → variants → code,
+          so variant chips stay next to the preview they change. */}
+      <div className="grid min-w-0 gap-x-6 gap-y-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="order-1 min-w-0">
           <ComponentStage def={def} props={state.props} revision={state.revision} />
-          <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} />
         </div>
-        <div className="min-w-0 xl:sticky xl:top-[calc(var(--layout-header)+1rem)] xl:self-start">
-          <ComponentCode def={def} props={state.props} maxHeight="min(560px, 70dvh)" />
+        {/* On xl the panel is absolutely filled, so only the stage sets the row height. */}
+        <div className="relative order-3 min-w-0 xl:order-2">
+          <ComponentCode def={def} props={state.props} maxHeight="min(560px, 70dvh)" className="xl:absolute xl:inset-0" />
         </div>
+        <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} className="order-2 xl:order-3 xl:col-span-2" />
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section aria-labelledby="props-h" className="min-w-0">
-          <SectionHeader label="Reference" title="Configurable props" />
-          <span id="props-h" className="sr-only">Configurable props</span>
+          <SectionHeader id="props-h" title="Configurable props" />
           <PropsTable def={def} />
           <p className="mt-2 text-xs text-fg-subtle">
             Demo props drive the preview; see the source tab for the component’s full TypeScript API.
@@ -86,16 +90,16 @@ function ComponentDetail() {
         </section>
         <div className="flex min-w-0 flex-col gap-8">
           <section>
-            <SectionHeader label="Install" title="Dependencies" />
+            <SectionHeader title="Dependencies" />
             <DependencyList def={def} />
           </section>
           <section>
-            <SectionHeader label="Origin" title="Reference" />
+            <SectionHeader title="Reference" />
             <ReferenceLink def={def} />
           </section>
           {def.a11y && (
             <section>
-              <SectionHeader label="Accessibility" title="Keyboard & screen readers" />
+              <SectionHeader title="Keyboard & screen readers" />
               <ul className="flex flex-col gap-2">
                 {def.a11y.map((note) => (
                   <li key={note} className="flex gap-2.5 text-sm text-fg-muted">

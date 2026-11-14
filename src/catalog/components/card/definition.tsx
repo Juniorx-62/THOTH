@@ -16,7 +16,7 @@ function Body({ content }: { content: CardDemoProps['content'] }) {
   if (content === 'stat')
     return (
       <div className="flex flex-col gap-1">
-        <span className="font-mono text-[11px] tracking-[0.1em] text-fg-subtle uppercase">Build time · p95</span>
+        <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Build time · p95</span>
         <span className="text-2xl font-semibold tracking-tight text-fg tabular-nums">1m 42s</span>
         <span className="text-xs text-success">−18% vs last week</span>
       </div>

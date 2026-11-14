@@ -78,7 +78,7 @@ function Playground() {
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-6">
-          <ComponentStage def={def} props={state.props} revision={state.revision} minHeight={420} />
+          <ComponentStage def={def} props={state.props} revision={state.revision} minHeight="clamp(260px, 30vw + 140px, 420px)" />
           <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} />
           {codeDock === 'bottom' && (
             <div className="hidden lg:block">

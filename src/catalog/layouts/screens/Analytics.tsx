@@ -24,7 +24,7 @@ function Kpi({ label, value, delta, spark }: { label: string; value: string; del
   const pts = spark.map((v, i) => `${(i / (spark.length - 1)) * 100},${30 - (v / max) * 26}`).join(' ')
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
-      <span className="font-mono text-[11px] tracking-[0.08em] text-fg-subtle uppercase">{label}</span>
+      <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">{label}</span>
       <div className="flex items-end justify-between gap-3">
         <div className="flex flex-col">
           <span className="text-xl font-semibold tracking-tight tabular-nums">{value}</span>

@@ -146,14 +146,14 @@ export function LineChart({
             {[0, 0.5, 1].map((t) => (
               <g key={t}>
                 <line x1={0} x2={w} y1={y(t * max)} y2={y(t * max)} className="stroke-border" strokeDasharray={t ? '2 3' : undefined} />
-                <text x={-8} y={y(t * max)} textAnchor="end" dominantBaseline="middle" className="fill-fg-subtle font-mono text-[10px]">
+                <text x={-8} y={y(t * max)} textAnchor="end" dominantBaseline="middle" className="fill-fg-subtle font-mono text-3xs">
                   {formatValue(t * max)}
                 </text>
               </g>
             ))}
             {labels.map((l, i) =>
               i % labelStep === 0 ? (
-                <text key={l + i} x={x(i)} y={h + 17} textAnchor="middle" className="fill-fg-subtle text-[10px]">
+                <text key={l + i} x={x(i)} y={h + 17} textAnchor="middle" className="fill-fg-subtle text-3xs">
                   {l}
                 </text>
               ) : null,

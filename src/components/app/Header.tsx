@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { Link, useMatches } from '@tanstack/react-router'
+import { cn } from '~/lib/utils'
 import { House, Keyboard, Menu, Search } from 'lucide-react'
 import { Breadcrumbs, Tooltip } from '~/components/ui'
 import { ThothSymbol } from '~/components/brand/Logo'
@@ -33,9 +35,22 @@ function useBreadcrumbs(): CrumbData[] {
 export function Header() {
   const { setPaletteOpen, setShortcutsOpen, setMobileNavOpen } = useShell()
   const crumbs = useBreadcrumbs()
+  // Separate the sticky header from content only once something scrolls under it.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 4)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-30 flex h-(--layout-header) shrink-0 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6">
+    <header
+      className={cn(
+        'sticky top-0 z-30 flex h-(--layout-header) shrink-0 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md transition-shadow duration-200 sm:px-6',
+        scrolled && 'shadow-sm',
+      )}
+    >
       <button
         type="button"
         onClick={() => setMobileNavOpen(true)}

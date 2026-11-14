@@ -353,9 +353,16 @@ export const wordReveal = defineAnimation({
 function Typewriter({ params, playing, iteration, loop }: AnimationDemoProps) {
   const text = String(params.text)
   const [count, setCount] = useState(0)
+  // Poster: show the full line until playback starts (cards, reduced motion).
   useEffect(() => {
-    setCount(0)
+    setCount(playing ? 0 : text.length)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [iteration, text])
+  const started = useRef(playing)
+  useEffect(() => {
+    if (playing && !started.current) setCount(0)
+    started.current = started.current || playing
+  }, [playing])
   useEffect(() => {
     if (!playing) return
     if (count >= text.length) {
@@ -407,20 +414,30 @@ function Counter({ params, playing, iteration }: AnimationDemoProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const target = Number(params.to)
   const controls = useRef<ReturnType<typeof animate> | null>(null)
-  useEffect(() => {
-    controls.current = animate(0, target, {
+  const parked = useRef(false)
+  const start = () =>
+    animate(0, target, {
       ...toTransition(params),
       onUpdate: (v) => {
         if (ref.current) ref.current.textContent = Math.round(v).toLocaleString('en')
       },
     })
-    if (!playing) controls.current.pause()
+  useEffect(() => {
+    controls.current = start()
+    // Poster: show the final value until playback starts.
+    parked.current = !playing
+    if (parked.current) controls.current.complete()
     return () => controls.current?.stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [iteration, JSON.stringify(params)])
   useEffect(() => {
-    if (playing) controls.current?.play()
+    if (playing && parked.current) {
+      parked.current = false
+      controls.current?.stop()
+      controls.current = start()
+    } else if (playing) controls.current?.play()
     else controls.current?.pause()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing])
   return (
     <div className="flex flex-col items-center gap-1">

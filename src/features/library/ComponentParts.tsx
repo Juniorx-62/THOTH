@@ -19,7 +19,7 @@ export function ComponentStage({
   def,
   props,
   revision,
-  minHeight = 360,
+  minHeight = "clamp(240px, 30vw + 120px, 360px)",
   viewportControls = true,
   extraTools,
   vars,
@@ -27,7 +27,7 @@ export function ComponentStage({
   def: AnyDef
   props: Record<string, unknown>
   revision: number
-  minHeight?: number
+  minHeight?: number | string
   viewportControls?: boolean
   extraTools?: ReactNode
   vars?: Record<string, string>
@@ -69,20 +69,23 @@ export function VariantStrip({
   def,
   active,
   onApply,
+  className,
 }: {
   def: AnyDef
   active: string | null
   onApply: (name: string) => void
+  className?: string
 }) {
   const groups = [
     { label: 'Variants', items: def.variants },
     ...(def.states?.length ? [{ label: 'States', items: def.states }] : []),
   ]
   return (
-    <div className="flex flex-col gap-3">
+    <div className={cn('flex flex-col gap-3', className)}>
       {groups.map((g) => (
-        <div key={g.label} className="flex flex-wrap items-center gap-1.5">
-          <span className="inscription mr-1 w-16 text-fg-subtle">{g.label}</span>
+        <div key={g.label} className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
+          <span className="inscription w-16 shrink-0 text-fg-subtle">{g.label}</span>
+          <div className="flex flex-wrap gap-1.5">
           {g.items.map((v) => (
             <button
               key={v.name}
@@ -99,6 +102,7 @@ export function VariantStrip({
               {v.name}
             </button>
           ))}
+          </div>
         </div>
       ))}
     </div>

@@ -5,7 +5,7 @@ import { jsx } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
 import { Spinner, type SpinnerTone, type SpinnerVariant } from './Spinner'
 import { Progress, type ProgressTone } from '../progress/Progress'
-import { SkeletonPreset, type SkeletonAnimation } from '../skeleton/Skeleton'
+import { SkeletonFrom, SkeletonPreset, type SkeletonAnimation } from '../skeleton/Skeleton'
 import { EmptyState } from '../empty-state/EmptyState'
 import source from './Spinner.tsx?raw'
 import progressSource from '../progress/Progress.tsx?raw'
@@ -106,6 +106,7 @@ export const progressDefinition = defineComponent<ProgressDemoProps>({
 })
 
 interface SkeletonDemoProps {
+  mode: 'auto' | 'presets'
   preset: 'card' | 'list' | 'profile' | 'table'
   animation: SkeletonAnimation
   rows: number
@@ -114,32 +115,79 @@ interface SkeletonDemoProps {
 export const skeletonDefinition = defineComponent<SkeletonDemoProps>({
   id: 'skeleton',
   name: 'Skeleton',
-  description: 'Placeholder primitives (rect, circle, text) and four composed presets with shimmer, pulse or static fill.',
+  description: 'Automatic skeletons generated from the real content, plus placeholder primitives (rect, circle, text) and four presets — shimmer, pulse or static.',
   category: 'skeletons',
   tags: ['loading', 'placeholder', 'shimmer', 'perceived performance'],
   addedAt: '2026-11-14T10:54:00Z',
   files: [{ name: 'Skeleton.tsx', source: skeletonSource }],
   reference: { label: 'Nielsen Norman Group — Skeleton screens', url: 'https://www.nngroup.com/articles/skeleton-screens/' },
-  defaultProps: { preset: 'card', animation: 'shimmer', rows: 4 },
+  defaultProps: { mode: 'auto', preset: 'card', animation: 'shimmer', rows: 4 },
   controls: {
+    mode: { type: 'segmented', label: 'Mode', options: options('auto', 'presets'), description: 'Auto: the real card becomes its own skeleton' },
     preset: { type: 'segmented', label: 'Preset', options: options('card', 'list', 'profile', 'table') },
     animation: { type: 'segmented', label: 'Animation', options: options('shimmer', 'pulse', 'none') },
     rows: { type: 'number', label: 'Rows', min: 1, max: 8, description: 'List and table presets' },
   },
   variants: [
-    { name: 'Card', props: { preset: 'card' } },
-    { name: 'List', props: { preset: 'list' } },
-    { name: 'Profile', props: { preset: 'profile' } },
-    { name: 'Table', props: { preset: 'table', animation: 'pulse' } },
+    { name: 'Automatic', props: { mode: 'auto' } },
+    { name: 'Card', props: { mode: 'presets', preset: 'card' } },
+    { name: 'List', props: { mode: 'presets', preset: 'list' } },
+    { name: 'Profile', props: { mode: 'presets', preset: 'profile' } },
+    { name: 'Table', props: { mode: 'presets', preset: 'table', animation: 'pulse' } },
   ],
-  Preview: ({ preset, animation, rows }) => (
-    <div className="w-[min(420px,100%)]">
-      <SkeletonPreset preset={preset} animation={animation} rows={rows} />
-    </div>
-  ),
-  usage: (p) => `import { SkeletonPreset, Skeleton } from './Skeleton'\n\n` + jsx('SkeletonPreset', { preset: p.preset, animation: p.animation, rows: p.rows }, { defaults: { animation: 'shimmer', rows: 4 } }),
-  a11y: ['Placeholders are aria-hidden; each preset is a role="status" container with a label.'],
+  Preview: ({ mode, preset, animation, rows }) =>
+    mode === 'auto' ? (
+      <AutoSkeletonDemo animation={animation} />
+    ) : (
+      <div className="w-[min(420px,100%)]">
+        <SkeletonPreset preset={preset} animation={animation} rows={rows} />
+      </div>
+    ),
+  usage: (p) =>
+    p.mode === 'auto'
+      ? `import { SkeletonFrom } from './Skeleton'\n\n<SkeletonFrom loading={isLoading}${p.animation !== 'shimmer' ? ` animation="${p.animation}"` : ''}>\n  <ProfileCard user={user ?? placeholderUser} />\n</SkeletonFrom>`
+      : `import { SkeletonPreset, Skeleton } from './Skeleton'\n\n` + jsx('SkeletonPreset', { preset: p.preset, animation: p.animation, rows: p.rows }, { defaults: { animation: 'shimmer', rows: 4 } }),
+  a11y: [
+    'Placeholders are aria-hidden; each preset is a role="status" container with a label.',
+    'SkeletonFrom marks the content aria-busy and inert while loading (nothing focusable inside) and announces a status label.',
+  ],
 })
+
+function AutoSkeletonDemo({ animation }: { animation: SkeletonAnimation }) {
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    if (!loading) return
+    const t = setTimeout(() => setLoading(false), 2200)
+    return () => clearTimeout(t)
+  }, [loading])
+  return (
+    <div className="flex w-[min(400px,100%)] flex-col items-center gap-4">
+      <SkeletonFrom loading={loading} animation={animation} label="Loading profile" className="w-full">
+        <article className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4">
+          <div className="flex items-center gap-3">
+            <span role="img" aria-label="Ada Okafor" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/14 text-sm font-semibold text-primary-emphasis">
+              AO
+            </span>
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="text-sm font-medium text-fg">Ada Okafor</span>
+              <span className="text-xs text-fg-muted">Design lead · Lisbon</span>
+            </div>
+          </div>
+          <p className="text-sm text-fg-muted">Builds the component library and runs the weekly design critique.</p>
+          <div className="flex gap-2">
+            <Button size="sm">Message</Button>
+            <Button size="sm" variant="secondary">
+              View profile
+            </Button>
+          </div>
+        </article>
+      </SkeletonFrom>
+      <Button size="sm" variant="ghost" onClick={() => setLoading(true)} disabled={loading}>
+        {loading ? 'Loading…' : 'Reload'}
+      </Button>
+    </div>
+  )
+}
 
 interface EmptyDemoProps {
   variant: 'default' | 'dashed' | 'compact'

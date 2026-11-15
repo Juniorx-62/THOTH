@@ -1,5 +1,6 @@
-import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { motion } from 'motion/react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -46,6 +47,43 @@ export function Tabs({
   const base = idBase ?? auto
   const listRef = useRef<HTMLDivElement>(null)
   const indicatorId = `${base}-indicator`
+  const [overflow, setOverflow] = useState({ start: false, end: false })
+
+  // Edge arrows appear only while tabs overflow in that direction.
+  useEffect(() => {
+    const el = listRef.current
+    if (!el) return
+    const measure = () => {
+      const max = el.scrollWidth - el.clientWidth
+      // A few px of slack: zoomed or high-DPI screens stop scrolling at fractional offsets.
+      const start = el.scrollLeft > 4
+      const end = el.scrollLeft < max - 4
+      setOverflow((o) => (o.start === start && o.end === end ? o : { start, end }))
+    }
+    measure()
+    el.addEventListener('scroll', measure, { passive: true })
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => {
+      el.removeEventListener('scroll', measure)
+      ro.disconnect()
+    }
+  }, [items.length])
+
+  // Keep the selected tab in view (keyboard, deep links, programmatic changes).
+  useEffect(() => {
+    const el = listRef.current
+    const tab = el?.querySelector<HTMLElement>(`[data-tab="${CSS.escape(value)}"]`)
+    if (!el || !tab) return
+    const left = tab.offsetLeft - el.offsetLeft
+    if (left < el.scrollLeft + 24) el.scrollTo({ left: left - 32, behavior: 'smooth' })
+    else if (left + tab.offsetWidth > el.scrollLeft + el.clientWidth - 24)
+      el.scrollTo({ left: left + tab.offsetWidth - el.clientWidth + 32, behavior: 'smooth' })
+  }, [value])
+
+  const scrollBy = (dir: 1 | -1) => listRef.current?.scrollBy({ left: dir * listRef.current.clientWidth * 0.6, behavior: 'smooth' })
+  const edgeButton =
+    'absolute top-1/2 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-md border border-border-strong bg-surface-elevated text-fg-muted shadow-sm transition-colors hover:text-fg'
 
   const focusTab = (index: number) => {
     const enabled = items.filter((t) => !t.disabled)
@@ -82,6 +120,14 @@ export function Tabs({
         className,
       )}
     >
+      {overflow.start && (
+        // Zero-width sticky slot pinned to the left edge of the scrolling list.
+        <span aria-hidden className="sticky left-0 z-10 -mr-1 w-0 shrink-0 self-stretch">
+          <button type="button" tabIndex={-1} onClick={() => scrollBy(-1)} className={cx(edgeButton, 'left-0.5')}>
+            <ChevronLeft className="size-3.5" />
+          </button>
+        </span>
+      )}
       {items.map((tab) => {
         const selected = tab.id === value
         return (
@@ -139,6 +185,13 @@ export function Tabs({
           </button>
         )
       })}
+      {overflow.end && (
+        <span aria-hidden className="sticky right-0 z-10 -ml-1 w-0 shrink-0 self-stretch">
+          <button type="button" tabIndex={-1} onClick={() => scrollBy(1)} className={cx(edgeButton, 'right-0.5')}>
+            <ChevronRight className="size-3.5" />
+          </button>
+        </span>
+      )}
     </div>
   )
 }

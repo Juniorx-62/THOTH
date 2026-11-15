@@ -12,6 +12,7 @@ interface TabsDemoProps {
   icons: boolean
   badges: boolean
   fullWidth: boolean
+  many: boolean
 }
 
 const items = [
@@ -20,6 +21,10 @@ const items = [
   { id: 'activity', label: 'Activity', icon: <Activity />, badge: 3 },
   { id: 'settings', label: 'Settings', icon: <Settings /> },
 ]
+
+const manyItems = ['Overview', 'Members', 'Roles', 'Billing', 'Invoices', 'Usage', 'Integrations', 'Webhooks', 'API keys', 'Audit log', 'Security', 'Advanced'].map(
+  (label, i) => ({ id: label.toLowerCase().replace(/\s+/g, '-'), label, badge: i === 1 ? 12 : i === 9 ? 3 : undefined }),
+)
 
 const panels: Record<string, string> = {
   preview: 'The rendered component in a scoped theme.',
@@ -31,27 +36,47 @@ const panels: Record<string, string> = {
 export const tabsDefinition = defineComponent<TabsDemoProps>({
   id: 'tabs',
   name: 'Tabs',
-  description: 'Tab list with roving focus and a spring-animated indicator in underline, pills and segmented styles.',
+  description: 'Tab list with roving focus, a spring-animated indicator in underline, pills and segmented styles, count badges and edge arrows when the tabs overflow.',
   category: 'tabs',
-  tags: ['navigation', 'segmented control', 'switcher', 'keyboard'],
+  tags: ['navigation', 'segmented control', 'switcher', 'keyboard', 'overflow'],
   addedAt: '2026-11-14T10:42:00Z',
   files: [{ name: 'Tabs.tsx', source }],
   reference: { label: 'WAI-ARIA APG — Tabs (automatic activation)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/' },
-  defaultProps: { variant: 'underline', size: 'md', icons: true, badges: true, fullWidth: false },
+  defaultProps: { variant: 'underline', size: 'md', icons: true, badges: true, fullWidth: false, many: false },
   controls: {
     variant: { type: 'segmented', label: 'Variant', options: options('underline', 'pills', 'segmented') },
     size: { type: 'segmented', label: 'Size', options: options('sm', 'md') },
     icons: { type: 'boolean', label: 'Icons' },
     badges: { type: 'boolean', label: 'Count badge' },
     fullWidth: { type: 'boolean', label: 'Full width' },
+    many: { type: 'boolean', label: 'Many tabs', description: 'Twelve tabs in a narrow column — arrows appear at the edges' },
   },
   variants: [
     { name: 'Underline', props: { variant: 'underline' } },
     { name: 'Pills', props: { variant: 'pills' } },
     { name: 'Segmented', props: { variant: 'segmented', icons: false, badges: false } },
+    { name: 'Overflowing', props: { many: true } },
   ],
-  Preview: ({ variant, size, icons, badges, fullWidth }) => {
-    const [tab, setTab] = useSyncedState('preview')
+  Preview: ({ variant, size, icons, badges, fullWidth, many }) => {
+    const [tab, setTab] = useSyncedState(many ? 'overview' : 'preview')
+    if (many) {
+      return (
+        <div className="flex w-[min(420px,100%)] flex-col gap-4">
+          <Tabs
+            aria-label="Workspace settings"
+            idBase="demo-many"
+            variant={variant}
+            size={size}
+            value={tab}
+            onValueChange={setTab}
+            items={manyItems.map((i) => ({ ...i, badge: badges ? i.badge : undefined }))}
+          />
+          <p className="rounded-lg border border-dashed border-border-strong p-4 text-sm text-fg-muted">
+            {manyItems.find((i) => i.id === tab)?.label} — use ← → or the edge arrows; the selected tab always scrolls into view.
+          </p>
+        </div>
+      )
+    }
     return (
       <div className="flex w-[min(520px,100%)] flex-col gap-4">
         <Tabs

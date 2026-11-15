@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { useEffect, useId, useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react'
+import { LoaderCircle, Lock } from 'lucide-react'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'
@@ -42,6 +42,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   leftIcon?: ReactNode
   rightIcon?: ReactNode
   fullWidth?: boolean
+  /**
+   * Instead of a silent disabled button: keep it focusable, explain what is
+   * missing on hover, focus or click, and never run onClick.
+   */
+  disabledReason?: string
   ref?: Ref<HTMLButtonElement>
 }
 
@@ -56,19 +61,56 @@ export function Button({
   className,
   children,
   type = 'button',
+  disabledReason,
+  onClick,
   ...props
 }: ButtonProps) {
+  const reasonId = useId()
+  const [explain, setExplain] = useState(false)
+  const blocked = !!disabledReason && !disabled && !loading
+
+  useEffect(() => {
+    if (!explain) return
+    const t = setTimeout(() => setExplain(false), 2600)
+    return () => clearTimeout(t)
+  }, [explain])
+
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    if (blocked) {
+      e.preventDefault()
+      setExplain(true)
+      return
+    }
+    onClick?.(e)
+  }
+
   return (
     <button
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={buttonClasses(variant, size, cx(fullWidth && 'w-full', className))}
+      aria-disabled={blocked || undefined}
+      aria-describedby={blocked ? reasonId : undefined}
+      onClick={handleClick}
+      onBlur={() => setExplain(false)}
+      className={buttonClasses(variant, size, cx('group/btn', fullWidth && 'w-full', blocked && 'cursor-not-allowed opacity-60 active:translate-y-0', className))}
       {...props}
     >
-      {loading ? <LoaderCircle className="animate-spin" aria-hidden /> : leftIcon}
+      {loading ? <LoaderCircle className="animate-spin" aria-hidden /> : blocked ? <Lock aria-hidden /> : leftIcon}
       {children}
       {rightIcon}
+      {blocked && (
+        <span
+          id={reasonId}
+          role="tooltip"
+          className={cx(
+            'pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-max max-w-60 -translate-x-1/2 rounded-md border border-border-strong bg-surface-overlay px-2.5 py-1.5 text-left text-xs font-normal whitespace-normal text-fg shadow-lg transition-opacity duration-150',
+            explain ? 'opacity-100' : 'opacity-0 group-hover/btn:opacity-100 group-focus-visible/btn:opacity-100',
+          )}
+        >
+          {disabledReason}
+        </span>
+      )}
     </button>
   )
 }

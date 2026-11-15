@@ -3,7 +3,8 @@
 > **Status:**
 > - **Lote 1: autorizado e entregue** (F1 metadata de origem, F2 módulo Sources, F3 faceta de origem). Ver §4.
 > - **Lote 2: autorizado e entregue** (os 9 componentes P1). Ver §5.
-> - Lotes 3 a 6 e os opcionais aguardam autorização.
+> - **Lote 3: autorizado e entregue** (tabela de dados e 6 enriquecimentos). Ver §6.
+> - Lotes 4 a 6 e os opcionais aguardam autorização.
 
 ## 1. Conclusões da Fase 1
 
@@ -179,3 +180,22 @@ Ajustes feitos junto:
 
 - **Troca de tema suave:** os botões mudavam de cor depois do resto da tela, por causa das próprias transições. Agora a troca congela as transições e faz um crossfade único (View Transitions API). Com movimento reduzido, a troca é instantânea.
 - **Formatação determinística:** BarChart, LineChart, StatCard e Calendar usam `en-US` como locale padrão (configurável), para o texto do servidor e do cliente ser o mesmo, evitando erro de hydration em navegadores pt-BR.
+
+## 6. Lote 3 — entregue
+
+São melhorias aditivas em componentes que também formam o kit de interface do próprio THOTH. Sem as props novas, cada componente se comporta exatamente como antes.
+
+| Componente | O que ganhou | Props novas | Referências |
+|---|---|---|---|
+| Data Table | ações de linha (ícones inline + menu "…") numa coluna fixa à direita; modo cartões abaixo de 36rem de container, com rótulo por valor e papéis ARIA explícitos; demo de remover com "Desfazer" no toast | `rowActions`, `layout: 'scroll' \| 'cards'`, `Column.primary` | 4Selet Table, 4Squad `.b-tabela`, Orthos tabela + stack |
+| Button | estado bloqueado que explica o motivo (focável, `aria-disabled`, motivo em `aria-describedby`, balão no hover, foco ou clique) | `disabledReason` | 4Squad Botao (`motivo` / `aoFaltar`) |
+| Dialog | se não pode fechar pelo fundo (ex.: formulário editado), o clique fora dá um "pulso" no painel | — (comportamento de `dismissible={false}`) | 4Squad Janela segura |
+| Drawer | modo não modal (sem véu, página utilizável) para detalhe ao lado de uma lista; navegação anterior/próximo com posição | `modal`, `onPrevious`, `onNext`, `position` | 4Squad PainelLateral, 4Selet DetailSheet |
+| Toast | `promise()` (carregando → sucesso/erro no mesmo toast), `update()`, variante `loading`, arrastar para dispensar | API `promise`, `update` | Orthos `toast.promise` e swipe |
+| Skeleton | `SkeletonFrom`: o conteúdo real vira o próprio esqueleto (`aria-busy` + `inert`) | componente `SkeletonFrom` | Orthos esqueleto automático |
+| Tabs | setas nas bordas quando as abas transbordam; a aba selecionada sempre rola para a vista | — (automático) | Orthos abas com rolagem, 4Selet tabs-overflow, 4Squad Abas |
+
+Correções feitas junto (encontradas nos testes do lote):
+
+- **Toasts no canto errado (bug anterior):** a região de toasts é um `[popover]`, e o estilo padrão do navegador dá `inset: 0` a popovers. Com só `bottom`/`right` definidos, `top`/`left` venciam e todo toast do app aparecia colado no canto superior esquerdo, sobre o cabeçalho. Agora as posições resetam o `inset`.
+- **Drawer não modal sob o cabeçalho:** um `<dialog>` não modal não vai para a top layer, então ficava preso no contexto de empilhamento do palco. Agora ele é renderizado via portal no `<body>`.

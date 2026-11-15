@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { X } from 'lucide-react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -22,7 +22,11 @@ export interface DialogProps {
   /** Action row, right-aligned at the bottom. */
   footer?: ReactNode
   size?: DialogSize
-  /** Close when clicking the backdrop. Escape always closes. */
+  /**
+   * Close when clicking the backdrop. Escape always closes. When false (e.g.
+   * a form with unsaved edits) a backdrop click nudges the panel instead,
+   * so the click visibly did something without losing work.
+   */
   dismissible?: boolean
   /** Hide the visible header (title is still announced). */
   hideHeader?: boolean
@@ -51,6 +55,10 @@ export function Dialog({
   const returnFocus = useRef<HTMLElement | null>(null)
   const titleId = useId()
   const descId = useId()
+  const [panelRef, animate] = useAnimate<HTMLDivElement>()
+  const nudge = () => {
+    if (panelRef.current) animate(panelRef.current, { scale: [1, 1.018, 1] }, { duration: 0.26, ease: 'easeOut' })
+  }
 
   useIsoLayoutEffect(() => {
     const dialog = ref.current
@@ -100,10 +108,11 @@ export function Dialog({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              onClick={() => dismissible && onOpenChange(false)}
+              onClick={() => (dismissible ? onOpenChange(false) : nudge())}
             />
             <motion.div
               key="panel"
+              ref={panelRef}
               initial={{ opacity: 0, scale: 0.97, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 4 }}

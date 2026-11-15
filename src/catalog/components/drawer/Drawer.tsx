@@ -1,6 +1,7 @@
-import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { X } from 'lucide-react'
+import { ChevronDown, ChevronUp, X } from 'lucide-react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -27,11 +28,22 @@ export interface DrawerProps {
   side?: DrawerSide
   footer?: ReactNode
   hideHeader?: boolean
+  /**
+   * true (default): blocks the page behind a scrim, focus is trapped.
+   * false: a side panel next to the page — no scrim, the page stays usable
+   * (e.g. a detail panel beside a list). Escape still closes it.
+   */
+  modal?: boolean
+  /** Step through a list without closing — shows ↑/↓ buttons in the header. */
+  onPrevious?: () => void
+  onNext?: () => void
+  /** Where we are in that list, e.g. "3 of 12". */
+  position?: ReactNode
   className?: string
   children?: ReactNode
 }
 
-/** Edge-anchored modal panel, built on <dialog> like Dialog. */
+/** Edge-anchored panel, built on <dialog> like Dialog. */
 export function Drawer({
   open,
   onOpenChange,
@@ -40,20 +52,37 @@ export function Drawer({
   side = 'right',
   footer,
   hideHeader,
+  modal = true,
+  onPrevious,
+  onNext,
+  position,
   className,
   children,
 }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
   const titleId = useId()
+  // Non-modal dialogs are not in the top layer: portal them to <body> so no
+  // ancestor stacking context or transform can trap them under page chrome.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   useIsoLayoutEffect(() => {
     const dialog = ref.current
     if (open && dialog && !dialog.open) {
       returnFocus.current = document.activeElement as HTMLElement | null
-      dialog.showModal()
+      if (modal) dialog.showModal()
+      else {
+        dialog.show()
+        // show() does not move focus reliably; put it on the panel's first enabled
+        // control. preventScroll: the panel is still sliding in from off-screen,
+        // and a scrolling focus would shift the dialog's content.
+        dialog
+          .querySelector<HTMLElement>('[data-autofocus], button:not(:disabled), [href], input:not(:disabled), select, textarea')
+          ?.focus({ preventScroll: true })
+      }
     }
-  }, [open])
+  }, [open, mounted])
 
   const finishClose = () => {
     if (!ref.current?.open) return
@@ -69,7 +98,18 @@ export function Drawer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
-  return (
+  // Non-modal dialogs get no "cancel" event, so Escape is handled here.
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!modal && e.key === 'Escape') {
+      e.stopPropagation()
+      onOpenChange(false)
+    }
+  }
+
+  const stepButton =
+    'grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-35'
+
+  const element = (
     <dialog
       ref={ref}
       aria-labelledby={titleId}
@@ -77,21 +117,28 @@ export function Drawer({
         e.preventDefault()
         onOpenChange(false)
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent"
+      onKeyDown={onKeyDown}
+      className={cx(
+        'fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent',
+        // A non-modal panel must not swallow clicks meant for the page around it.
+        !modal && 'pointer-events-none z-40',
+      )}
     >
       <AnimatePresence onExitComplete={finishClose}>
         {open && (
           <>
-            <motion.div
-              key="backdrop"
-              aria-hidden
-              className="fixed inset-0 bg-black/50"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => onOpenChange(false)}
-            />
+            {modal && (
+              <motion.div
+                key="backdrop"
+                aria-hidden
+                className="fixed inset-0 bg-black/50"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => onOpenChange(false)}
+              />
+            )}
             <motion.div
               key="panel"
               initial={offscreen[side]}
@@ -99,19 +146,31 @@ export function Drawer({
               exit={offscreen[side]}
               transition={{ type: 'spring', bounce: 0, duration: 0.36 }}
               className={cx(
-                'fixed flex flex-col border-border-strong bg-surface-overlay shadow-xl',
+                'pointer-events-auto fixed flex flex-col border-border-strong bg-surface-overlay shadow-xl',
                 panel[side],
                 className,
               )}
             >
               {side === 'bottom' && <span aria-hidden className="mx-auto mt-2 h-1 w-10 rounded-full bg-border-strong" />}
-              <header className={cx('flex items-start gap-4 border-b border-border px-5 py-4', hideHeader && 'sr-only')}>
+              <header className={cx('flex items-start gap-3 border-b border-border px-5 py-4', hideHeader && 'sr-only')}>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <h2 id={titleId} className="text-md font-semibold tracking-tight text-fg">
                     {title}
                   </h2>
                   {description && <p className="text-sm text-fg-muted">{description}</p>}
                 </div>
+                {(onPrevious || onNext) && (
+                  <div className="-my-0.5 flex shrink-0 items-center gap-0.5">
+                    {position && <span className="mr-1 font-mono text-2xs text-fg-subtle tabular-nums">{position}</span>}
+                    <button type="button" aria-label="Previous item" disabled={!onPrevious} onClick={onPrevious} className={stepButton}>
+                      <ChevronUp className="size-4" aria-hidden />
+                    </button>
+                    <button type="button" aria-label="Next item" disabled={!onNext} onClick={onNext} className={stepButton}>
+                      <ChevronDown className="size-4" aria-hidden />
+                    </button>
+                    <span aria-hidden className="mx-1 h-4 w-px bg-border" />
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
@@ -131,4 +190,7 @@ export function Drawer({
       </AnimatePresence>
     </dialog>
   )
+
+  if (modal) return element
+  return mounted ? createPortal(element, document.body) : null
 }

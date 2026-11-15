@@ -9,11 +9,11 @@ import {
   type ReactNode,
 } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react'
+import { CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
-export type ToastVariant = 'neutral' | 'success' | 'error' | 'warning' | 'info'
+export type ToastVariant = 'neutral' | 'success' | 'error' | 'warning' | 'info' | 'loading'
 export type ToastPosition = 'bottom-right' | 'bottom-center' | 'top-right' | 'top-center'
 
 export interface ToastOptions {
@@ -27,14 +27,31 @@ export interface ToastOptions {
 
 interface ToastItem extends Required<Pick<ToastOptions, 'title' | 'variant' | 'duration'>> {
   id: number
+  /** Bumps on update so the auto-dismiss timer restarts. */
+  version: number
   description?: string
   action?: ToastOptions['action']
 }
 
+export interface PromiseMessages<T> {
+  loading: string | Omit<ToastOptions, 'variant'>
+  success: string | ((value: T) => string | Omit<ToastOptions, 'variant'>)
+  error: string | ((error: unknown) => string | Omit<ToastOptions, 'variant'>)
+}
+
 interface ToastApi {
   toast: (options: ToastOptions) => number
+  /** Change a toast in place (title, variant, duration…) — its timer restarts. */
+  update: (id: number, options: Partial<ToastOptions>) => void
   dismiss: (id: number) => void
+  /**
+   * One toast that follows a promise: a spinner while pending, then success
+   * or error in the same place. Returns the original promise.
+   */
+  promise: <T>(promise: Promise<T>, messages: PromiseMessages<T>) => Promise<T>
 }
+
+const asOptions = (m: string | Omit<ToastOptions, 'variant'>) => (typeof m === 'string' ? { title: m } : m)
 
 const ToastContext = createContext<ToastApi | null>(null)
 
@@ -46,17 +63,21 @@ export function useToast(): ToastApi {
 
 const icons: Record<ToastVariant, ReactNode> = {
   neutral: null,
+  loading: <LoaderCircle className="animate-spin text-fg-muted" aria-hidden />,
   success: <CircleCheck className="text-success" aria-hidden />,
   error: <CircleAlert className="text-error" aria-hidden />,
   warning: <TriangleAlert className="text-warning" aria-hidden />,
   info: <Info className="text-info" aria-hidden />,
 }
 
+/* The region is a [popover]; the UA stylesheet gives popovers `inset: 0`,
+   so the unused sides must be reset or top/left win and every toast lands
+   in the top-left corner. */
 const positions: Record<ToastPosition, string> = {
-  'bottom-right': 'bottom-4 right-4 items-end',
-  'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2 items-center',
-  'top-right': 'top-4 right-4 items-end',
-  'top-center': 'top-4 left-1/2 -translate-x-1/2 items-center',
+  'bottom-right': 'inset-auto bottom-4 right-4 items-end',
+  'bottom-center': 'inset-auto bottom-4 left-1/2 -translate-x-1/2 items-center',
+  'top-right': 'inset-auto top-4 right-4 items-end',
+  'top-center': 'inset-auto top-4 left-1/2 -translate-x-1/2 items-center',
 }
 
 export interface ToastProviderProps {
@@ -82,10 +103,11 @@ export function ToastProvider({ children, position = 'bottom-right', limit = 4 }
       const id = ++seq.current
       const item: ToastItem = {
         id,
+        version: 0,
         title: o.title,
         description: o.description,
         variant: o.variant ?? 'neutral',
-        duration: o.duration ?? (o.variant === 'error' ? 7000 : 4000),
+        duration: o.duration ?? (o.variant === 'loading' ? 0 : o.variant === 'error' ? 7000 : 4000),
         action: o.action,
       }
       setItems((all) => [...all, item].slice(-limit))
@@ -106,7 +128,30 @@ export function ToastProvider({ children, position = 'bottom-right', limit = 4 }
     }
   }, [items])
 
-  const api = useMemo(() => ({ toast, dismiss }), [toast, dismiss])
+  const update = useCallback((id: number, o: Partial<ToastOptions>) => {
+    setItems((all) =>
+      all.map((t) => {
+        if (t.id !== id) return t
+        const variant = o.variant ?? t.variant
+        const duration = o.duration ?? (o.variant && o.variant !== t.variant ? (variant === 'error' ? 7000 : variant === 'loading' ? 0 : 4000) : t.duration)
+        return { ...t, ...o, variant, duration, version: t.version + 1 }
+      }),
+    )
+  }, [])
+
+  const promise = useCallback(
+    <T,>(p: Promise<T>, m: PromiseMessages<T>) => {
+      const id = toast({ ...asOptions(m.loading), variant: 'loading' })
+      p.then(
+        (value) => update(id, { ...asOptions(typeof m.success === 'function' ? m.success(value) : m.success), variant: 'success' }),
+        (error) => update(id, { ...asOptions(typeof m.error === 'function' ? m.error(error) : m.error), variant: 'error' }),
+      )
+      return p
+    },
+    [toast, update],
+  )
+
+  const api = useMemo(() => ({ toast, update, dismiss, promise }), [toast, update, dismiss, promise])
   const fromTop = position.startsWith('top')
 
   return (
@@ -138,12 +183,13 @@ function ToastCard({ item, onDismiss, fromTop }: { item: ToastItem; onDismiss: (
     if (!item.duration || paused) return
     const t = setTimeout(onDismiss, item.duration)
     return () => clearTimeout(t)
-  }, [item.duration, paused, onDismiss])
+  }, [item.duration, item.version, paused, onDismiss])
 
   return (
     <motion.li
       layout
       role={item.variant === 'error' ? 'alert' : 'status'}
+      aria-busy={item.variant === 'loading' || undefined}
       aria-live={item.variant === 'error' ? 'assertive' : 'polite'}
       initial={{ opacity: 0, y: fromTop ? -12 : 12, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -153,7 +199,16 @@ function ToastCard({ item, onDismiss, fromTop }: { item: ToastItem; onDismiss: (
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="surface-overlay pointer-events-auto flex w-full items-start gap-3 rounded-lg py-3 pr-2.5 pl-3.5"
+      // Swipe sideways to dismiss (touch and mouse); a short drag snaps back.
+      drag="x"
+      dragSnapToOrigin
+      dragElastic={0.6}
+      onDragStart={() => setPaused(true)}
+      onDragEnd={(_, info) => {
+        if (Math.abs(info.offset.x) > 90 || Math.abs(info.velocity.x) > 600) onDismiss()
+        else setPaused(false)
+      }}
+      className="surface-overlay pointer-events-auto flex w-full cursor-grab touch-pan-y items-start gap-3 rounded-lg py-3 pr-2.5 pl-3.5 active:cursor-grabbing"
     >
       {icons[item.variant] && <span className="mt-0.5 [&_svg]:size-4">{icons[item.variant]}</span>}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">

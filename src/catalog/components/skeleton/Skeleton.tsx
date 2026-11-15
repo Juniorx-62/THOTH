@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -109,6 +109,69 @@ export function SkeletonPreset({ preset, animation = 'shimmer', rows = 4 }: Skel
         <Skeleton width={72} height={28} animation={a} />
         <Skeleton width={72} height={28} animation={a} />
       </div>
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------------- */
+/* Automatic skeleton                                                      */
+/* ---------------------------------------------------------------------- */
+
+const bones =
+  ':where(:not(:has(*)):not(:empty), img, svg, video, canvas, input, textarea, select, button, [role="img"], [data-bone])'
+
+// Scoped to [data-skeleton]; specificity stays at one attribute so the rules
+// win over utilities only through !important on the properties they touch.
+const autoCss = `
+[data-skeleton] * { color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important; caret-color: transparent; }
+[data-skeleton] ${bones} {
+  background: var(--color-muted, #8883) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Layered, so elements that already have a shape (rounded-full avatars,
+   pill buttons) keep it; everything else gets a soft corner. */
+@layer base { [data-skeleton] ${bones} { border-radius: 0.375rem; } }
+[data-skeleton] :where(img, video) { object-position: -9999px 0; }
+[data-skeleton] :where(svg *) { visibility: hidden; }
+[data-skeleton] :where(input, textarea)::placeholder { color: transparent; }
+[data-skeleton='shimmer'] ${bones} {
+  background: linear-gradient(90deg, var(--color-muted, #8883) 0%, color-mix(in oklab, var(--color-muted, #8883) 50%, var(--color-surface-elevated, #fff3)) 50%, var(--color-muted, #8883) 100%) !important;
+  background-size: 200% 100% !important;
+  animation: skeleton-from-shimmer 1.6s linear infinite;
+}
+[data-skeleton='pulse'] ${bones} { animation: skeleton-from-pulse 1.4s ease-in-out infinite; }
+@keyframes skeleton-from-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes skeleton-from-pulse { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { [data-skeleton] * { animation: none !important; } }
+`
+
+export interface SkeletonFromProps {
+  loading: boolean
+  animation?: SkeletonAnimation
+  /** Announced to screen readers while loading. */
+  label?: string
+  className?: string
+  children: ReactNode
+}
+
+/**
+ * Turns real content into its own skeleton: while `loading`, text is hidden
+ * and every leaf element (text, images, icons, inputs, buttons) becomes a
+ * bone of exactly its size — no separate placeholder layout to keep in sync.
+ * Render it with placeholder data of realistic length. Mark extra shapes
+ * with `data-bone`.
+ */
+export function SkeletonFrom({ loading, animation = 'shimmer', label = 'Loading', className, children }: SkeletonFromProps) {
+  return (
+    <div data-skeleton={loading ? animation : undefined} aria-busy={loading || undefined} inert={loading || undefined} className={className}>
+      <style>{autoCss}</style>
+      {loading && (
+        <span role="status" className="sr-only">
+          {label}
+        </span>
+      )}
+      {children}
     </div>
   )
 }

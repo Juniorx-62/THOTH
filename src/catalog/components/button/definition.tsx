@@ -13,6 +13,7 @@ interface ButtonDemoProps {
   icon: 'none' | 'left' | 'right'
   loading: boolean
   disabled: boolean
+  reason: string
   fullWidth: boolean
 }
 
@@ -21,13 +22,13 @@ const iconFor = (variant: ButtonVariant) => (variant === 'destructive' ? <Trash2
 export const buttonDefinition = defineComponent<ButtonDemoProps>({
   id: 'button',
   name: 'Button',
-  description: 'The primary action primitive: six variants, five sizes, icons and a loading state that keeps width stable.',
+  description: 'The primary action primitive: six variants, five sizes, icons, a loading state that keeps width stable and a blocked state that explains what is missing.',
   category: 'buttons',
-  tags: ['action', 'cta', 'loading', 'icon', 'submit'],
+  tags: ['action', 'cta', 'loading', 'icon', 'submit', 'disabled reason'],
   addedAt: '2026-11-14T10:00:00Z',
   files: [{ name: 'Button.tsx', source }],
   reference: { label: 'WAI-ARIA APG — Button pattern', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/' },
-  defaultProps: { label: 'Create project', variant: 'primary', size: 'md', icon: 'left', loading: false, disabled: false, fullWidth: false },
+  defaultProps: { label: 'Create project', variant: 'primary', size: 'md', icon: 'left', loading: false, disabled: false, reason: '', fullWidth: false },
   controls: {
     label: { type: 'text', label: 'Label' },
     variant: { type: 'select', label: 'Variant', options: options('primary', 'secondary', 'outline', 'ghost', 'destructive', 'link') },
@@ -35,6 +36,7 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
     icon: { type: 'segmented', label: 'Icon', options: options('none', 'left', 'right') },
     loading: { type: 'boolean', label: 'Loading', description: 'Disables and shows a spinner' },
     disabled: { type: 'boolean', label: 'Disabled' },
+    reason: { type: 'text', label: 'Disabled reason', placeholder: 'e.g. Add a project name first', description: 'Blocked but focusable; explains on hover, focus or click' },
     fullWidth: { type: 'boolean', label: 'Full width' },
   },
   variants: [
@@ -49,15 +51,17 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
     { name: 'Default', props: {} },
     { name: 'Loading', props: { loading: true, label: 'Saving' } },
     { name: 'Disabled', props: { disabled: true } },
+    { name: 'Blocked with reason', props: { reason: 'Add a project name first' } },
     { name: 'Icon only', props: { size: 'icon', icon: 'left' } },
   ],
-  Preview: ({ label, variant, size, icon, loading, disabled, fullWidth }) => (
+  Preview: ({ label, variant, size, icon, loading, disabled, reason, fullWidth }) => (
     <div className={fullWidth ? 'w-72 max-w-full' : ''}>
       <Button
         variant={variant}
         size={size}
         loading={loading}
         disabled={disabled}
+        disabledReason={reason || undefined}
         fullWidth={fullWidth}
         aria-label={size === 'icon' ? label : undefined}
         leftIcon={icon === 'left' || size === 'icon' ? iconFor(variant) : undefined}
@@ -76,6 +80,7 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
         size: p.size,
         loading: p.loading,
         disabled: p.disabled,
+        disabledReason: p.reason || undefined,
         fullWidth: p.fullWidth,
         leftIcon: p.icon === 'left' || p.size === 'icon' ? raw('<Plus />') : undefined,
         rightIcon: p.icon === 'right' ? raw('<ArrowRight />') : undefined,
@@ -87,6 +92,7 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
     'Native <button> — Enter and Space activate it; type="button" by default so it never submits forms by accident.',
     'Loading sets aria-busy and disables the button so double submits are impossible.',
     'Icon-only buttons must receive an aria-label.',
+    'disabledReason keeps the button focusable with aria-disabled and links the reason through aria-describedby, so keyboard and screen-reader users learn why — a native disabled button is skipped silently.',
   ],
 })
 

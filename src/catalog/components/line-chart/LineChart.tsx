@@ -21,6 +21,10 @@ export interface LineChartProps {
   showPoints?: boolean
   showLegend?: boolean
   formatValue?: (v: number) => string
+  /** The same measure for the previous period, drawn as a dashed line; the tooltip shows the change. */
+  compare?: { name?: string; values: number[] }
+  /** Add a Chart / Table switch; the table is the same data, readable and copyable. */
+  tableToggle?: boolean
   className?: string
 }
 
@@ -78,10 +82,14 @@ export function LineChart({
   showPoints = false,
   showLegend = true,
   formatValue = (v) => v.toLocaleString('en-US'),
+  compare,
+  tableToggle = false,
   className,
 }: LineChartProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
+  const [view, setView] = useState<'chart' | 'table'>('chart')
+  const compareName = compare?.name ?? 'Previous period'
   const [hover, setHover] = useState<number | null>(null)
   const id = useId()
   useEffect(() => {
@@ -94,7 +102,7 @@ export function LineChart({
   const pad = { top: 12, right: 12, bottom: 26, left: 40 }
   const w = Math.max(0, width - pad.left - pad.right)
   const h = Math.max(0, height - pad.top - pad.bottom)
-  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values)))
+  const max = niceMax(Math.max(0, ...series.flatMap((s) => s.values), ...(compare?.values ?? [])))
   const x = (i: number) => (labels.length <= 1 ? w / 2 : (i / (labels.length - 1)) * w)
   const y = (v: number) => h - (v / max) * h
 
@@ -108,6 +116,18 @@ export function LineChart({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [series, w, h, smooth, max],
   )
+  const comparePath = useMemo(() => {
+    if (!compare) return ''
+    const pts: Pt[] = compare.values.map((v, i) => [x(i), y(v)])
+    return smooth ? monotonePath(pts) : pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join('')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compare, w, h, smooth, max])
+  const change = (now: number, before: number | undefined) => {
+    if (!before) return null
+    const pct = ((now - before) / before) * 100
+    return `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%`
+  }
+  const legend = (showLegend && series.length > 1) || !!compare
 
   const onMove = (e: PointerEvent<SVGRectElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -122,17 +142,39 @@ export function LineChart({
       <figcaption id={id} className="sr-only">
         {title}
       </figcaption>
-      {showLegend && series.length > 1 && (
-        <div className="mb-3 flex flex-wrap gap-4" aria-hidden>
-          {series.map((s) => (
-            <span key={s.name} className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
-              <span className="size-2 rounded-full" style={{ background: `var(--color-${s.tone ?? 'chart-1'})` }} />
-              {s.name}
+      {(legend || tableToggle) && (
+        <div className="mb-3 flex flex-wrap items-center gap-4">
+          {legend &&
+            series.map((s) => (
+              <span key={s.name} aria-hidden className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
+                <span className="size-2 rounded-full" style={{ background: `var(--color-${s.tone ?? 'chart-1'})` }} />
+                {s.name}
+              </span>
+            ))}
+          {compare && (
+            <span aria-hidden className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
+              <span className="w-3 border-t-2 border-dashed border-fg-subtle" />
+              {compareName}
             </span>
-          ))}
+          )}
+          {tableToggle && (
+            <div role="group" aria-label="View as" className="ml-auto flex rounded-md border border-border p-0.5 text-2xs">
+              {(['chart', 'table'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                  className={cx('rounded px-2 py-0.5', view === v ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg')}
+                >
+                  {v === 'chart' ? 'Chart' : 'Table'}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
-      {width > 0 && (
+      {width > 0 && view === 'chart' && (
         <svg width={width} height={height} role="img" aria-labelledby={id} className="block overflow-visible">
           <defs>
             {series.map((s, i) => (
@@ -157,6 +199,18 @@ export function LineChart({
                   {l}
                 </text>
               ) : null,
+            )}
+            {compare && (
+              <motion.path
+                d={comparePath}
+                fill="none"
+                className="stroke-fg-subtle"
+                strokeWidth={1.5}
+                strokeDasharray="4 4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.8 }}
+                transition={{ duration: 0.5 }}
+              />
             )}
             {series.map((s, i) => {
               const c = `var(--color-${s.tone ?? 'chart-1'})`
@@ -196,12 +250,12 @@ export function LineChart({
           </g>
         </svg>
       )}
-      {hover !== null && width > 0 && (
+      {hover !== null && width > 0 && view === 'chart' && (
         <div
           className="surface-overlay pointer-events-none absolute z-10 min-w-32 rounded-lg px-3 py-2 text-xs"
           style={{
             left: Math.min(pad.left + x(hover) + 12, width - 150),
-            top: (showLegend && series.length > 1 ? 28 : 0) + 8,
+            top: (legend || tableToggle ? 28 : 0) + 8,
           }}
         >
           <div className="mb-1 font-medium text-fg">{labels[hover]}</div>
@@ -214,12 +268,23 @@ export function LineChart({
               <span className="font-mono text-fg tabular-nums">{formatValue(s.values[hover] ?? 0)}</span>
             </div>
           ))}
+          {compare && (
+            <div className="mt-1 flex items-center justify-between gap-4 border-t border-border pt-1 text-fg-muted">
+              <span>{compareName}</span>
+              <span className="font-mono tabular-nums">
+                {formatValue(compare.values[hover] ?? 0)}
+                {change(series[0]?.values[hover] ?? 0, compare.values[hover]) && (
+                  <span className="ml-1.5 text-fg">{change(series[0]?.values[hover] ?? 0, compare.values[hover])}</span>
+                )}
+              </span>
+            </div>
+          )}
         </div>
       )}
       {/* sr-only on a <table> does not clip its height; wrap it so the hidden data table cannot add scroll height. */}
-      <div className="sr-only">
-        <table>
-          <caption>{title}</caption>
+      <div className={view === 'table' ? 'max-h-80 overflow-auto' : 'sr-only'}>
+        <table className={view === 'table' ? 'w-full text-left text-xs tabular-nums [&_td]:border-t [&_td]:border-border [&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5 [&_th]:font-medium [&_thead_th]:text-fg-subtle [&_tbody_th]:font-normal [&_tbody_th]:text-fg-muted [&_tbody_th]:border-t [&_tbody_th]:border-border' : undefined}>
+          <caption className={view === 'table' ? 'sr-only' : undefined}>{title}</caption>
           <thead>
             <tr>
               <th scope="col">Label</th>
@@ -228,6 +293,7 @@ export function LineChart({
                   {s.name}
                 </th>
               ))}
+              {compare && <th scope="col">{compareName}</th>}
             </tr>
           </thead>
           <tbody>
@@ -237,6 +303,7 @@ export function LineChart({
                 {series.map((s) => (
                   <td key={s.name}>{formatValue(s.values[i] ?? 0)}</td>
                 ))}
+                {compare && <td>{formatValue(compare.values[i] ?? 0)}</td>}
               </tr>
             ))}
           </tbody>

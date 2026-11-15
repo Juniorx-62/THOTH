@@ -1,12 +1,12 @@
 import { ArrowUpRight, GitBranch, MoreHorizontal } from 'lucide-react'
 import { defineComponent, options } from '../../define'
-import { jsx } from '~/lib/code/jsx'
+import { jsx, raw } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
-import { Card, CardFooter, CardHeader, type CardPadding, type CardVariant } from './Card'
+import { Card, CardFooter, CardHeader, LayerCard, type CardPadding, type CardVariant } from './Card'
 import source from './Card.tsx?raw'
 
 interface CardDemoProps {
-  variant: CardVariant
+  variant: CardVariant | 'two-layer'
   padding: CardPadding
   content: 'project' | 'stat' | 'media'
   footer: boolean
@@ -44,15 +44,15 @@ function Body({ content }: { content: CardDemoProps['content'] }) {
 export const cardDefinition = defineComponent<CardDemoProps>({
   id: 'card',
   name: 'Card',
-  description: 'Composable container with five surface treatments, header with action slot and a divided footer.',
+  description: 'Composable container with five surface treatments, header with action slot and a divided footer — plus a two-layer shell that carries the title bar outside the content.',
   category: 'cards',
-  tags: ['container', 'surface', 'panel', 'elevation'],
+  tags: ['container', 'surface', 'panel', 'elevation', 'layer card'],
   addedAt: '2026-11-14T10:26:00Z',
   files: [{ name: 'Card.tsx', source }],
   reference: { label: 'Material Design 3 — Cards', url: 'https://m3.material.io/components/cards/overview' },
   defaultProps: { variant: 'default', padding: 'md', content: 'project', footer: true },
   controls: {
-    variant: { type: 'select', label: 'Variant', options: options('default', 'elevated', 'outline', 'interactive', 'ghost') },
+    variant: { type: 'select', label: 'Variant', options: options('default', 'elevated', 'outline', 'interactive', 'ghost', 'two-layer') },
     padding: { type: 'segmented', label: 'Padding', options: options('sm', 'md', 'lg') },
     content: { type: 'segmented', label: 'Content', options: options('project', 'stat', 'media') },
     footer: { type: 'boolean', label: 'Footer' },
@@ -63,9 +63,25 @@ export const cardDefinition = defineComponent<CardDemoProps>({
     { name: 'Outline', props: { variant: 'outline' } },
     { name: 'Interactive', props: { variant: 'interactive', footer: false } },
     { name: 'Ghost', props: { variant: 'ghost', footer: false, content: 'stat' } },
+    { name: 'Two-layer', props: { variant: 'two-layer', content: 'stat' } },
   ],
-  Preview: ({ variant, padding, content, footer }) => (
-    <Card variant={variant} padding={padding} className="w-80 max-w-full">
+  Preview: ({ variant, padding, content, footer }) =>
+    variant === 'two-layer' ? (
+      <LayerCard
+        className="w-80 max-w-full"
+        padding={padding}
+        title="Build health"
+        action={
+          <a href="#builds" onClick={(e) => e.preventDefault()} className="inline-flex items-center gap-0.5 rounded hover:text-fg">
+            View all <ArrowUpRight className="size-3" aria-hidden />
+          </a>
+        }
+        footer={footer ? 'Sample data · updated 2 minutes ago' : undefined}
+      >
+        <Body content={content} />
+      </LayerCard>
+    ) : (
+    <Card variant={variant as CardVariant} padding={padding} className="w-80 max-w-full">
       <Body content={content} />
       {footer && (
         <CardFooter>
@@ -80,10 +96,20 @@ export const cardDefinition = defineComponent<CardDemoProps>({
     </Card>
   ),
   usage: (p) =>
-    `import { Card, CardHeader, CardFooter } from './Card'\n\n` +
+    p.variant === 'two-layer'
+      ? `import { LayerCard } from './Card'\n\n` +
+        jsx('LayerCard', { title: 'Build health', action: raw('<a href="/builds">View all</a>'), footer: p.footer ? 'Updated 2 minutes ago' : undefined, padding: p.padding }, {
+          defaults: { padding: 'md' },
+          children: '<Stat />',
+          multiline: true,
+        })
+      : `import { Card, CardHeader, CardFooter } from './Card'\n\n` +
     jsx('Card', { variant: p.variant, padding: p.padding }, {
       defaults: { variant: 'default', padding: 'md' },
       children: `<CardHeader title="thoth-web" description="Production" />${p.footer ? '\n<CardFooter>…</CardFooter>' : ''}`,
     }),
-  a11y: ['Interactive cards should contain a real link or button; the card shows its focus ring via :has(:focus-visible).'],
+  a11y: [
+    'Interactive cards should contain a real link or button; the card shows its focus ring via :has(:focus-visible).',
+    'Two-layer cards are a <section> named by their title heading, so they show up in the landmarks/headings list.',
+  ],
 })

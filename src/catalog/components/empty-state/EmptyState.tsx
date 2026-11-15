@@ -9,20 +9,32 @@ export interface EmptyStateProps {
   icon?: ReactNode
   /** Primary and secondary actions. */
   actions?: ReactNode
-  variant?: 'default' | 'dashed' | 'compact'
+  /**
+   * How much space the emptiness owns:
+   * - inline: one line inside a table row or list ("No invoices yet · Create one")
+   * - compact: inside a chart or small card
+   * - default / dashed: a section or panel
+   * - page: the whole screen, with a larger motif and heading
+   */
+  variant?: 'inline' | 'compact' | 'default' | 'dashed' | 'page'
   className?: string
 }
 
 /** Concentric construction rings — THOTH's empty-state motif. */
-function DiscMotif({ children }: { children?: ReactNode }) {
+function DiscMotif({ children, large }: { children?: ReactNode; large?: boolean }) {
   return (
-    <div className="relative grid size-20 place-items-center" aria-hidden>
+    <div className={cx('relative grid place-items-center', large ? 'size-32' : 'size-20')} aria-hidden>
       <svg viewBox="0 0 80 80" className="absolute inset-0 size-full text-border-strong">
         <circle cx="40" cy="40" r="39" fill="none" stroke="currentColor" strokeDasharray="2 4" />
         <circle cx="40" cy="40" r="28" fill="none" stroke="currentColor" opacity="0.7" />
         <line x1="0" y1="40" x2="80" y2="40" stroke="currentColor" opacity="0.35" />
       </svg>
-      <span className="relative grid size-10 place-items-center rounded-xl border border-border-strong bg-surface-elevated text-fg-muted shadow-sm [&_svg]:size-5">
+      <span
+        className={cx(
+          'relative grid place-items-center border border-border-strong bg-surface-elevated text-fg-muted shadow-sm',
+          large ? 'size-14 rounded-2xl [&_svg]:size-7' : 'size-10 rounded-xl [&_svg]:size-5',
+        )}
+      >
         {children}
       </span>
     </div>
@@ -31,11 +43,23 @@ function DiscMotif({ children }: { children?: ReactNode }) {
 
 export function EmptyState({ title, description, icon, actions, variant = 'default', className }: EmptyStateProps) {
   const compact = variant === 'compact'
+  if (variant === 'inline') {
+    return (
+      <div role="status" className={cx('flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 py-4 text-sm', className)}>
+        {icon && <span className="text-fg-subtle [&_svg]:size-4" aria-hidden>{icon}</span>}
+        <span className="font-medium text-fg">{title}</span>
+        {description && <span className="text-fg-muted">{description}</span>}
+        {actions && <span className="flex items-center gap-2">{actions}</span>}
+      </div>
+    )
+  }
+  const page = variant === 'page'
+  const Heading = page ? 'h1' : 'h3'
   return (
     <div
       className={cx(
         'flex flex-col items-center justify-center text-center',
-        compact ? 'gap-2 px-4 py-6' : 'gap-4 px-6 py-12',
+        compact ? 'gap-2 px-4 py-6' : page ? 'min-h-[60vh] gap-6 px-6 py-16' : 'gap-4 px-6 py-12',
         variant === 'dashed' && 'rounded-xl border border-dashed border-border-strong',
         className,
       )}
@@ -43,11 +67,11 @@ export function EmptyState({ title, description, icon, actions, variant = 'defau
       {compact ? (
         icon && <span className="text-fg-subtle [&_svg]:size-5">{icon}</span>
       ) : (
-        <DiscMotif>{icon}</DiscMotif>
+        <DiscMotif large={page}>{icon}</DiscMotif>
       )}
-      <div className="flex max-w-sm flex-col gap-1">
-        <h3 className={cx('font-medium text-fg', compact ? 'text-sm' : 'text-md')}>{title}</h3>
-        {description && <p className="text-sm text-fg-muted text-balance">{description}</p>}
+      <div className={cx('flex flex-col', page ? 'max-w-md gap-2' : 'max-w-sm gap-1')}>
+        <Heading className={cx('font-medium text-fg', compact ? 'text-sm' : page ? 'text-2xl tracking-tight' : 'text-md')}>{title}</Heading>
+        {description && <p className={cx('text-fg-muted text-balance', page ? 'text-base' : 'text-sm')}>{description}</p>}
       </div>
       {actions && <div className="mt-1 flex flex-wrap items-center justify-center gap-2">{actions}</div>}
     </div>

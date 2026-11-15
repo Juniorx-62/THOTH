@@ -50,3 +50,31 @@ export function CardHeader({
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx('mt-4 flex items-center gap-2 border-t border-border pt-4', className)} {...props} />
 }
+
+export interface LayerCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  title: ReactNode
+  /** Small control in the title bar (link, menu, filter). */
+  action?: ReactNode
+  /** Quiet line under the inner card (source, last update). */
+  footer?: ReactNode
+  /** Padding of the inner card. */
+  padding?: CardPadding
+}
+
+/**
+ * Two-layer card: a tinted shell carries the title bar and footer, and the
+ * content sits on an inner raised card. Groups related widgets without a
+ * heavy border around each one.
+ */
+export function LayerCard({ title, action, footer, padding = 'md', className, children, ...props }: LayerCardProps) {
+  return (
+    <section className={cx('flex flex-col rounded-2xl border border-border bg-background-subtle p-1', className)} {...props}>
+      <header className="flex min-h-9 items-center justify-between gap-3 px-3 py-1.5">
+        <h3 className="truncate text-sm font-medium text-fg">{title}</h3>
+        {action && <div className="flex shrink-0 items-center gap-1 text-xs text-fg-muted">{action}</div>}
+      </header>
+      <div className={cx('rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)]', paddings[padding])}>{children}</div>
+      {footer && <footer className="px-3 pt-2 pb-1.5 text-xs text-fg-subtle">{footer}</footer>}
+    </section>
+  )
+}

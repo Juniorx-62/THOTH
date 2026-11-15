@@ -4,7 +4,7 @@ import { defineComponent, options, toneOptions } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
 import { Spinner, type SpinnerTone, type SpinnerVariant } from './Spinner'
-import { Progress, type ProgressTone } from '../progress/Progress'
+import { Meter, Progress, type ProgressTone } from '../progress/Progress'
 import { SkeletonFrom, SkeletonPreset, type SkeletonAnimation } from '../skeleton/Skeleton'
 import { EmptyState } from '../empty-state/EmptyState'
 import source from './Spinner.tsx?raw'
@@ -56,32 +56,38 @@ interface ProgressDemoProps {
   tone: ProgressTone
   showValue: boolean
   simulate: boolean
+  delay: number
+  kind: 'progress' | 'meter'
 }
 
 export const progressDefinition = defineComponent<ProgressDemoProps>({
   id: 'progress',
   name: 'Progress Bar',
-  description: 'Determinate and indeterminate progress with label, percentage readout and semantic tones.',
+  description: 'Determinate and indeterminate progress with label, percentage readout, semantic tones and a delayed start — plus a Meter for quotas and capacity.',
   category: 'loaders',
   tags: ['upload', 'percentage', 'progressbar', 'meter'],
   addedAt: '2026-11-14T10:52:00Z',
   files: [{ name: 'Progress.tsx', source: progressSource }],
   reference: { label: 'MDN — ARIA progressbar role', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role' },
-  defaultProps: { value: 64, indeterminate: false, size: 'md', tone: 'primary', showValue: true, simulate: false },
+  defaultProps: { value: 64, indeterminate: false, size: 'md', tone: 'primary', showValue: true, simulate: false, delay: 0, kind: 'progress' },
   controls: {
+    kind: { type: 'segmented', label: 'Kind', options: options('progress', 'meter'), description: 'Progress = a task finishing; Meter = an amount in a range' },
     value: { type: 'number', label: 'Value', min: 0, max: 100, unit: '%' },
     indeterminate: { type: 'boolean', label: 'Indeterminate' },
     simulate: { type: 'boolean', label: 'Simulate upload', description: 'Animates 0 → 100%' },
     size: { type: 'segmented', label: 'Size', options: options('sm', 'md', 'lg') },
     tone: { type: 'color', label: 'Tone', options: toneOptions('primary', 'success', 'warning', 'error', 'accent') },
     showValue: { type: 'boolean', label: 'Show value' },
+    delay: { type: 'number', label: 'Delay (indeterminate)', min: 0, max: 1000, step: 50, unit: 'ms', description: 'Hidden until the wait passes this' },
   },
   variants: [
     { name: 'Upload', props: { simulate: true } },
     { name: 'Indeterminate', props: { indeterminate: true } },
-    { name: 'Quota warning', props: { value: 92, tone: 'warning' } },
+    { name: 'Delayed (250 ms)', props: { indeterminate: true, delay: 250 } },
+    { name: 'Storage meter', props: { kind: 'meter', value: 92 } },
   ],
-  Preview: ({ value, indeterminate, size, tone, showValue, simulate }) => {
+  Preview: ({ value, indeterminate, size, tone, showValue, simulate, delay, kind }) => {
+    const [run, setRun] = useState(0)
     const [sim, setSim] = useState(0)
     useEffect(() => {
       if (!simulate) return
@@ -89,21 +95,41 @@ export const progressDefinition = defineComponent<ProgressDemoProps>({
       const id = setInterval(() => setSim((v) => (v >= 100 ? 0 : v + 4)), 160)
       return () => clearInterval(id)
     }, [simulate])
+    if (kind === 'meter')
+      return (
+        <Meter className="w-80 max-w-full" label="Storage" value={(value / 100) * 50} max={50} high={40} valueText={`${((value / 100) * 50).toFixed(1)} of 50 GB`} />
+      )
     return (
-      <Progress
-        className="w-80 max-w-full"
-        label={simulate ? 'Uploading reference.png' : 'Storage used'}
-        value={indeterminate ? undefined : simulate ? sim : value}
-        size={size}
-        tone={tone}
-        showValue={showValue}
-      />
+      <div className="flex w-80 max-w-full flex-col items-center gap-3">
+        <div className="h-8 w-full">
+          <Progress
+            key={run}
+            label={simulate ? 'Uploading reference.png' : indeterminate ? 'Loading projects' : 'Storage used'}
+            value={indeterminate ? undefined : simulate ? sim : value}
+            size={size}
+            tone={tone}
+            showValue={showValue}
+            delay={delay}
+          />
+        </div>
+        {indeterminate && delay > 0 && (
+          <button type="button" onClick={() => setRun((r) => r + 1)} className="text-xs text-fg-muted underline underline-offset-2 hover:text-fg">
+            Replay the wait
+          </button>
+        )}
+      </div>
     )
   },
   usage: (p) =>
-    `import { Progress } from './Progress'\n\n` +
-    jsx('Progress', { label: 'Storage used', value: p.indeterminate ? undefined : p.value, size: p.size, tone: p.tone, showValue: p.showValue }, { defaults: { size: 'md', tone: 'primary' } }),
-  a11y: ['role="progressbar" with aria-valuenow/min/max; omitted value means indeterminate.'],
+    p.kind === 'meter'
+      ? `import { Meter } from './Progress'\n\n` + jsx('Meter', { label: 'Storage', value: 46, max: 50, high: 40, valueText: '46 of 50 GB' })
+      : `import { Progress } from './Progress'\n\n` +
+        jsx('Progress', { label: 'Storage used', value: p.indeterminate ? undefined : p.value, size: p.size, tone: p.tone, showValue: p.showValue, delay: p.indeterminate && p.delay ? p.delay : undefined }, { defaults: { size: 'md', tone: 'primary' } }),
+  a11y: [
+    'role="progressbar" with aria-valuenow/min/max; omitted value means indeterminate.',
+    'With a delay, quick loads render nothing at all — no flash of a loader that is gone before it can be read.',
+    'Meter wraps a native <meter> (min, max, high, optimum) under the visible bar, so assistive tech reports it as a gauge, not a task.',
+  ],
 })
 
 interface SkeletonDemoProps {
@@ -191,7 +217,7 @@ function AutoSkeletonDemo({ animation }: { animation: SkeletonAnimation }) {
 }
 
 interface EmptyDemoProps {
-  variant: 'default' | 'dashed' | 'compact'
+  variant: 'inline' | 'compact' | 'default' | 'dashed' | 'page'
   title: string
   description: string
   actions: boolean
@@ -200,7 +226,7 @@ interface EmptyDemoProps {
 export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
   id: 'empty-state',
   name: 'Empty State',
-  description: 'Explains why a view is empty and offers the next step, drawn with THOTH’s concentric “disc” motif.',
+  description: 'Explains why a view is empty and offers the next step, drawn with THOTH’s concentric “disc” motif — at the scale of a table row, a panel or a whole page.',
   category: 'empty-states',
   tags: ['zero state', 'onboarding', 'no results', 'brand'],
   addedAt: '2026-11-14T10:56:00Z',
@@ -208,7 +234,7 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
   reference: { label: 'Nielsen Norman Group — Designing empty states', url: 'https://www.nngroup.com/articles/empty-state-interface-design/' },
   defaultProps: { variant: 'dashed', title: 'No references yet', description: 'Save a site, screenshot or pattern you want to come back to while you build.', actions: true },
   controls: {
-    variant: { type: 'segmented', label: 'Variant', options: options('default', 'dashed', 'compact') },
+    variant: { type: 'select', label: 'Level', options: options('inline', 'compact', 'default', 'dashed', 'page') },
     title: { type: 'text', label: 'Title' },
     description: { type: 'text', label: 'Description' },
     actions: { type: 'boolean', label: 'Actions' },
@@ -217,10 +243,12 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
     { name: 'First run', props: { variant: 'dashed' } },
     { name: 'No results', props: { variant: 'default', title: 'No components match “carosel”', description: 'Check the spelling or clear the category filter.', actions: false } },
     { name: 'Compact', props: { variant: 'compact', title: 'Nothing favourited', description: 'Star items to pin them here.', actions: false } },
+    { name: 'Table row', props: { variant: 'inline', title: 'No invoices yet.', description: 'They appear here after the first sale.', actions: false } },
+    { name: 'Whole page', props: { variant: 'page', title: 'Start your first project', description: 'Projects hold your components, tokens and references. Create one from scratch or from a template.' } },
   ],
   Preview: ({ variant, title, description, actions }) => (
     <EmptyState
-      className="w-[min(480px,100%)]"
+      className={variant === 'page' ? 'w-full' : 'w-[min(480px,100%)]'}
       variant={variant}
       icon={<FolderSearch />}
       title={title}
@@ -238,5 +266,8 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
   usage: (p) =>
     `import { EmptyState } from './EmptyState'\n\n` +
     jsx('EmptyState', { variant: p.variant, title: p.title, description: p.description, icon: { __raw: '<FolderSearch />' }, actions: p.actions ? { __raw: '<Button>New reference</Button>' } : undefined }, { defaults: { variant: 'default' }, multiline: true }),
-  a11y: ['Uses a real heading for the title so the state is discoverable with heading navigation.'],
+  a11y: [
+    'Uses a real heading for the title so the state is discoverable with heading navigation (h1 at page level).',
+    'The inline level is a role="status" line, so a table that empties after filtering is announced.',
+  ],
 })

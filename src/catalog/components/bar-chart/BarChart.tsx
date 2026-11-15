@@ -21,6 +21,11 @@ export interface BarChartProps {
   showValues?: boolean
   animate?: boolean
   formatValue?: (v: number) => string
+  /** Target value drawn as a dashed line; bars that reach it are marked in the table and readout. */
+  goal?: number
+  goalLabel?: string
+  /** Add a Chart / Table switch; the table is the same data, readable and copyable. */
+  tableToggle?: boolean
   className?: string
 }
 
@@ -54,12 +59,16 @@ export function BarChart({
   showValues = false,
   animate = true,
   formatValue = (v) => v.toLocaleString('en-US'),
+  goal,
+  goalLabel = 'Goal',
+  tableToggle = false,
   className,
 }: BarChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>()
   const [hover, setHover] = useState<number | null>(null)
+  const [view, setView] = useState<'chart' | 'table'>('chart')
   const titleId = useId()
-  const max = niceMax(Math.max(0, ...data.map((d) => d.value)))
+  const max = niceMax(Math.max(0, goal ?? 0, ...data.map((d) => d.value)))
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => t * max)
   const color = `var(--color-${tone})`
   const vertical = orientation === 'vertical'
@@ -75,7 +84,32 @@ export function BarChart({
       <figcaption id={titleId} className="sr-only">
         {title}
       </figcaption>
-      {width > 0 && (
+      {(tableToggle || goal !== undefined) && (
+        <div className="mb-3 flex flex-wrap items-center gap-4">
+          {goal !== undefined && (
+            <span aria-hidden className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
+              <span className="w-3 border-t-2 border-dashed border-fg" />
+              {goalLabel}: {formatValue(goal)}
+            </span>
+          )}
+          {tableToggle && (
+            <div role="group" aria-label="View as" className="ml-auto flex rounded-md border border-border p-0.5 text-2xs">
+              {(['chart', 'table'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                  className={cx('rounded px-2 py-0.5', view === v ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg')}
+                >
+                  {v === 'chart' ? 'Chart' : 'Table'}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {width > 0 && view === 'chart' && (
         <svg width={width} height={height} role="img" aria-labelledby={titleId} className="block overflow-visible">
           <g transform={`translate(${pad.left},${pad.top})`}>
             {ticks.map((t) => {
@@ -147,18 +181,35 @@ export function BarChart({
                 </g>
               )
             })}
+            {goal !== undefined &&
+              (() => {
+                const pos = vertical ? h - (goal / max) * h : (goal / max) * w
+                return vertical ? (
+                  <line x1={0} x2={w} y1={pos} y2={pos} className="pointer-events-none stroke-fg" strokeWidth={1.5} strokeDasharray="5 4" />
+                ) : (
+                  <line y1={0} y2={h} x1={pos} x2={pos} className="pointer-events-none stroke-fg" strokeWidth={1.5} strokeDasharray="5 4" />
+                )
+              })()}
           </g>
         </svg>
       )}
       {/* sr-only on a <table> does not clip its height; wrap it so the hidden data table cannot add scroll height. */}
-      <div className="sr-only">
-        <table>
-          <caption>{title}</caption>
+      <div className={view === 'table' ? 'max-h-80 overflow-auto' : 'sr-only'}>
+        <table className={view === 'table' ? 'w-full text-left text-xs tabular-nums [&_td]:border-t [&_td]:border-border [&_td]:px-2 [&_td]:py-1.5 [&_th]:px-2 [&_th]:py-1.5 [&_th]:font-medium [&_thead_th]:text-fg-subtle [&_tbody_th]:font-normal [&_tbody_th]:text-fg-muted [&_tbody_th]:border-t [&_tbody_th]:border-border' : undefined}>
+          <caption className={view === 'table' ? 'sr-only' : undefined}>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
+              <th scope="col">Value</th>
+              {goal !== undefined && <th scope="col">{goalLabel}</th>}
+            </tr>
+          </thead>
           <tbody>
             {data.map((d) => (
               <tr key={d.label}>
                 <th scope="row">{d.label}</th>
                 <td>{formatValue(d.value)}</td>
+                {goal !== undefined && <td>{d.value >= goal ? 'Reached' : `${formatValue(goal - d.value)} to go`}</td>}
               </tr>
             ))}
           </tbody>

@@ -6,7 +6,7 @@
 > - **Lote 3: autorizado e entregue** (tabela de dados e 6 enriquecimentos). Ver §6.
 > - **Lote 4: autorizado e entregue** (layouts administrativos). Ver §7.
 > - **Lote 5: autorizado e entregue** (animações e guias). Ver §8.
-> - **Lote 6: autorizado.** 6a entregue (layouts de comércio e estados, 13 componentes, hooks). Ver §9. 6b (padrões de filtro e as 11 melhorias P2) em seguida.
+> - **Lote 6: autorizado e entregue.** 6a: layouts de comércio e estados, 13 componentes e hooks. 6b: tela de gestão com padrões de filtro e as melhorias P2. Ver §9 e §10.
 > - Os itens P3 seguem como backlog.
 
 ## 1. Conclusões da Fase 1
@@ -251,7 +251,7 @@ Correções feitas junto:
 - **Hydration no EasingCurve (bug anterior):** o caminho da curva de mola era gerado com dígitos completos, e `Math.exp`/`cos` divergem nas últimas casas entre o Node e o navegador. Isso dava erro de hydration em toda animação com mola. As coordenadas agora são arredondadas para duas casas.
 - **SkeletonFrom:** selos e avatares coloridos mantinham a cor no esqueleto. Agora wrappers inline perdem o fundo, e `role="img"`/`data-bone` viram um osso único.
 
-## 9. Lote 6 — 6a entregue
+## 9. Lote 6a — entregue
 
 **Layouts:** a galeria passou de 12 para 15 telas, com as categorias novas "Commerce" e "States".
 
@@ -293,3 +293,39 @@ Correções feitas junto:
 - **Contraste:** Banner Queue e Timeline tinham texto ilegível no tema claro. Agora usam cores fixas sobre os fundos de tom.
 - **Tag Input:** o avatar repetia o nome no nome acessível do chip. Agora está em `aria-hidden`.
 - **Context Menu:** duas instâncias na mesma página geravam ids repetidos. Agora usam `useId`.
+
+## 10. Lote 6b — entregue
+
+**Management Table** (`admin-table`, antes "Admin Data Table"): a tela de faturas virou a composição completa de gestão e cobre os três padrões que faltavam.
+
+| Padrão | O que a tela faz | Referências |
+|---|---|---|
+| KPIs que filtram (`filter-counts`) | quatro blocos (todas, atrasadas, rascunhos, pagas) com total e quantidade; pressionar um filtra a tabela (`aria-pressed`) e pressionar de novo limpa; os números seguem os outros filtros | 4Squad FiltroNumeros |
+| Filtros com contagens (`filter-counts`) | cliente (multi-seleção) e período mostram quantas faturas cada opção deixaria; cada contagem ignora o próprio filtro e respeita os demais, inclusive o status | 4Squad FiltroMenu |
+| Barra que vira sheet (`filter-sheet`) | abaixo de 768px de moldura, só a busca fica na barra e o resto vai para um bottom sheet com caixas e rádios com contagens; as escolhas são um rascunho, o rodapé diz "Show N invoices" e só aplica ao pressionar; Esc ou o fundo fecham e o foco volta ao botão "Filters (n)" | 4Selet TableFilter + filter-offcanvas |
+| Tela de gestão (`management-table`) | busca, chips removíveis com "Clear all", ordenação, ações por linha (lembrete só quando atrasada, excluir desabilitado quando paga), paginação real com "Showing 1–8 of 24", cartões abaixo de 36rem e estado vazio inline com "Clear filters" | 4Selet Minhas vendas, 4Squad Equipe |
+
+**Melhorias P2** (todas reconstruídas sem cópia de código):
+
+| Capacidade | Componente | O que entrou |
+|---|---|---|
+| Text field | Text Field | `prefix`/`suffix` como texto fixo ligado ao campo (entram na descrição acessível) e contador `showCount` com `maxLength`, que só anuncia quando falta pouco |
+| Select | Select | grupos de opções (`group`, com `role="group"` rotulado) e typeahead também com a lista fechada, como no `<select>` nativo; repetir a letra alterna entre as opções |
+| Combobox | Combobox | novo `MultiCombobox`: caixas de seleção, Enter alterna e mantém a lista aberta, contagem no campo e "Clear" |
+| One-time code | One-time Code | `status` verifying/error/success: células somente leitura e `aria-busy` ao verificar, tremida única no erro (sem ela com movimento reduzido) com foco de volta à primeira célula, mensagens numa região `polite` |
+| Dropdown menu | Dropdown Menu | submenus (→/Enter abre, ←/Esc volta um nível, abertura por hover com atraso) e typeahead de várias letras |
+| Tooltip & popover | Tooltip, Popover | janela de aquecimento compartilhada (`skipDelay`): depois de um tooltip, o vizinho abre sem atraso; Popover com `sheetBelow` vira bottom sheet modal em telas estreitas |
+| Empty state | Empty State | níveis `inline` (linha de tabela, `role="status"`) e `page` (tela inteira, `h1`), além dos existentes |
+| Two-layer card | Card | novo `LayerCard`: casca com barra de título e rodapé em volta de um cartão interno |
+| Progress & loading | Progress | `delay` no indeterminado (nada aparece em respostas rápidas) e novo `Meter` sobre um `<meter>` nativo para cotas e capacidade |
+| Charts | Line Chart, Bar Chart | comparação com o período anterior (linha tracejada e variação no tooltip), linha de meta com "N to go" por barra, e alternância Chart/Table que mostra os mesmos dados como tabela |
+
+Com isso, todas as capacidades P1 e P2 do inventário estão cobertas. Ficam 17 itens P3 (14 lacunas e 3 melhorias), como backlog.
+
+Correções feitas junto:
+
+- **Dropdown Menu:** o Escape fechava o menu sem devolver o foco ao botão, ao contrário do que a documentação dizia. O `useDismiss` agora informa o motivo (`pointer` ou `escape`), e só o Escape devolve o foco.
+- **Dropdown Menu e Select:** o typeahead continuava a palavra anterior depois de uma seta (por exemplo, "m", ↓, "s" procurava "ms"). Qualquer tecla de navegação agora reinicia a busca.
+- **Dropdown Menu:** o painel nasce invisível até ser posicionado, e o foco às vezes não entrava. O foco agora vai no quadro seguinte.
+- **One-time Code (bug anterior):** redigitar o mesmo caractere numa célula preenchida não avançava, porque o valor não mudava e o `onChange` não disparava. Agora avança, e na última célula reenvia o código (útil para tentar de novo depois de um erro).
+

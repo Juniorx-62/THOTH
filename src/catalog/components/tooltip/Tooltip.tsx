@@ -11,16 +11,24 @@ export interface TooltipProps {
   side?: Side
   /** Hover delay in ms. Focus shows immediately. */
   delay?: number
+  /**
+   * Warm-up window in ms: after a tooltip closes, the next one opens without
+   * the hover delay, so scanning a toolbar reads label after label. 0 turns it off.
+   */
+  skipDelay?: number
   disabled?: boolean
   /** A single focusable element (button, link). */
   children: ReactElement<Record<string, unknown>>
 }
 
+/** Shared by every tooltip: until this time, hovering opens instantly. */
+let warmUntil = 0
+
 /**
  * Hover/focus label for an existing control. Dismiss with Escape.
  * The trigger keeps its own accessible name; the tooltip is a description.
  */
-export function Tooltip({ content, shortcut, side = 'top', delay = 350, disabled, children }: TooltipProps) {
+export function Tooltip({ content, shortcut, side = 'top', delay = 350, skipDelay = 400, disabled, children }: TooltipProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -37,11 +45,12 @@ export function Tooltip({ content, shortcut, side = 'top', delay = 350, disabled
   const show = (immediate: boolean) => {
     if (disabled) return
     clearTimeout(timer.current)
-    if (immediate) setOpen(true)
+    if (immediate || Date.now() < warmUntil) setOpen(true)
     else timer.current = setTimeout(() => setOpen(true), delay)
   }
   const hide = () => {
     clearTimeout(timer.current)
+    if (open && skipDelay > 0) warmUntil = Date.now() + skipDelay
     setOpen(false)
   }
 

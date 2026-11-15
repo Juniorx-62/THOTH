@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, ChevronsUpDown } from 'lucide-react'
 import { portalTarget, useDismiss, useFloating } from '../_shared/floating'
@@ -11,6 +11,8 @@ export interface SelectOption {
   description?: string
   icon?: ReactNode
   disabled?: boolean
+  /** Options sharing a group are listed together under its heading. */
+  group?: string
 }
 
 export interface SelectProps {
@@ -31,7 +33,10 @@ const heights = { sm: 'h-control-sm text-sm', md: 'h-control-md text-sm', lg: 'h
 
 /**
  * Single-select listbox (WAI-ARIA "select-only combobox" pattern).
- * Keys: ↑ ↓ Home End to move, Enter/Space to choose, Esc to close, type to jump.
+ * Keys: ↑ ↓ Home End to move, Enter/Space to choose, Esc to close.
+ * Typing jumps by label — while open it moves the highlight, while closed it
+ * changes the value directly, like a native <select>. Repeating one letter
+ * cycles through the options that start with it.
  */
 export function Select({
   options,
@@ -56,6 +61,31 @@ export function Select({
   })
   const typeahead = useRef({ text: '', at: 0 })
   const selected = options.find((o) => o.value === value)
+
+  // Consecutive options with the same group render under one heading.
+  const sections: Array<{ group?: string; items: Array<{ opt: SelectOption; i: number }> }> = []
+  options.forEach((opt, i) => {
+    const last = sections[sections.length - 1]
+    if (last && last.group === opt.group) last.items.push({ opt, i })
+    else sections.push({ group: opt.group, items: [{ opt, i }] })
+  })
+
+  /** Next enabled option whose label starts with the buffered text, searching after `from`. */
+  const findByText = (key: string, from: number) => {
+    const now = Date.now()
+    const t = typeahead.current
+    t.text = now - t.at > 600 ? key.toLowerCase() : t.text + key.toLowerCase()
+    t.at = now
+    // "aaa" means cycle through the "a" options rather than search for "aaa".
+    const cycling = t.text.length > 1 && t.text.split('').every((c) => c === t.text[0])
+    const needle = cycling ? t.text[0] : t.text
+    const start = cycling || t.text.length === 1 ? from + 1 : from
+    for (let k = 0; k < options.length; k++) {
+      const i = (start + k + options.length) % options.length
+      if (!options[i].disabled && options[i].label.toLowerCase().startsWith(needle)) return i
+    }
+    return -1
+  }
 
   useDismiss(open, () => setOpen(false), [anchorRef, floatingRef])
 
@@ -88,6 +118,13 @@ export function Select({
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (disabled) return
+    const printable = e.key.length === 1 && /\S/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey
+    if (e.key.length !== 1) typeahead.current.text = ''
+    if (!open && printable) {
+      const i = findByText(e.key, options.findIndex((o) => o.value === value))
+      if (i >= 0) onValueChange(options[i].value)
+      return
+    }
     if (!open && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
       e.preventDefault()
       setOpen(true)
@@ -120,12 +157,8 @@ export function Select({
         setOpen(false)
         break
       default:
-        if (e.key.length === 1 && /\S/.test(e.key)) {
-          const now = Date.now()
-          const t = typeahead.current
-          t.text = now - t.at > 600 ? e.key.toLowerCase() : t.text + e.key.toLowerCase()
-          t.at = now
-          const i = options.findIndex((o) => !o.disabled && o.label.toLowerCase().startsWith(t.text))
+        if (printable) {
+          const i = findByText(e.key, active)
           if (i >= 0) setActive(i)
         }
     }
@@ -176,30 +209,43 @@ export function Select({
             style={style}
             className="surface-overlay z-60 max-h-72 animate-scale-in overflow-y-auto rounded-lg p-1 outline-none"
           >
-            {options.map((opt, i) => {
-              const isSelected = opt.value === value
+            {sections.map((section, si) => {
+              const rows = section.items.map(({ opt, i }) => {
+                const isSelected = opt.value === value
+                return (
+                  <li
+                    key={opt.value}
+                    id={`${listId}-${i}`}
+                    role="option"
+                    aria-selected={isSelected}
+                    aria-disabled={opt.disabled || undefined}
+                    onPointerMove={() => !opt.disabled && setActive(i)}
+                    onPointerDown={(e) => e.preventDefault()}
+                    onClick={() => choose(i)}
+                    className={cx(
+                      'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm text-fg select-none',
+                      i === active && 'bg-muted',
+                      opt.disabled && 'opacity-40',
+                    )}
+                  >
+                    {opt.icon && <span className="shrink-0 text-fg-muted [&_svg]:size-4">{opt.icon}</span>}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate">{opt.label}</span>
+                      {opt.description && <span className="truncate text-xs text-fg-subtle">{opt.description}</span>}
+                    </span>
+                    <Check className={cx('size-3.5 shrink-0 text-primary-emphasis', !isSelected && 'invisible')} aria-hidden />
+                  </li>
+                )
+              })
+              if (!section.group) return <Fragment key={si}>{rows}</Fragment>
               return (
-                <li
-                  key={opt.value}
-                  id={`${listId}-${i}`}
-                  role="option"
-                  aria-selected={isSelected}
-                  aria-disabled={opt.disabled || undefined}
-                  onPointerMove={() => !opt.disabled && setActive(i)}
-                  onPointerDown={(e) => e.preventDefault()}
-                  onClick={() => choose(i)}
-                  className={cx(
-                    'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm text-fg select-none',
-                    i === active && 'bg-muted',
-                    opt.disabled && 'opacity-40',
-                  )}
-                >
-                  {opt.icon && <span className="shrink-0 text-fg-muted [&_svg]:size-4">{opt.icon}</span>}
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate">{opt.label}</span>
-                    {opt.description && <span className="truncate text-xs text-fg-subtle">{opt.description}</span>}
-                  </span>
-                  <Check className={cx('size-3.5 shrink-0 text-primary-emphasis', !isSelected && 'invisible')} aria-hidden />
+                <li key={si} role="presentation">
+                  <ul role="group" aria-labelledby={`${listId}-g${si}`}>
+                    <li id={`${listId}-g${si}`} role="presentation" className="px-2 pt-2 pb-1 font-mono text-3xs tracking-inscription text-fg-subtle uppercase">
+                      {section.group}
+                    </li>
+                    {rows}
+                  </ul>
                 </li>
               )
             })}

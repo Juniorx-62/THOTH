@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -20,14 +20,27 @@ export interface ProgressProps {
   showValue?: boolean
   size?: 'sm' | 'md' | 'lg'
   tone?: ProgressTone
+  /**
+   * Indeterminate only: render nothing for this many ms, so fast responses
+   * never flash a loader. 250 ms is a good default for area loads.
+   */
+  delay?: number
   className?: string
 }
 
 const heights = { sm: 'h-1', md: 'h-1.5', lg: 'h-2.5' }
 
-export function Progress({ value, max = 100, label, showValue, size = 'md', tone = 'primary', className }: ProgressProps) {
+export function Progress({ value, max = 100, label, showValue, size = 'md', tone = 'primary', delay = 0, className }: ProgressProps) {
   const id = useId()
   const indeterminate = value === undefined
+  const [visible, setVisible] = useState(!indeterminate || delay <= 0)
+  useEffect(() => {
+    if (!indeterminate || delay <= 0) return setVisible(true)
+    setVisible(false)
+    const t = setTimeout(() => setVisible(true), delay)
+    return () => clearTimeout(t)
+  }, [indeterminate, delay])
+  if (!visible) return null
   const pct = indeterminate ? 0 : Math.min(100, Math.max(0, (value / max) * 100))
   return (
     <div className={cx('flex w-full flex-col gap-1.5', className)}>
@@ -62,6 +75,47 @@ export function Progress({ value, max = 100, label, showValue, size = 'md', tone
           />
         )}
         <style>{`@keyframes progress-indeterminate{0%{left:-35%}100%{left:100%}}`}</style>
+      </div>
+    </div>
+  )
+}
+
+export interface MeterProps {
+  /** Current amount, e.g. storage used. */
+  value: number
+  min?: number
+  max?: number
+  label: string
+  /** Shown on the right; defaults to the percentage. */
+  valueText?: string
+  /** Above `high` turns warning; reaching `max` (or above `critical`) turns error. */
+  high?: number
+  critical?: number
+  className?: string
+}
+
+/**
+ * A measurement within a known range (storage, seats, quota) — not task
+ * progress. A native <meter> carries the semantics; the visible bar is drawn
+ * on top of it so it looks the same in every browser.
+ */
+export function Meter({ value, min = 0, max = 100, label, valueText, high, critical, className }: MeterProps) {
+  const id = useId()
+  const pct = Math.min(100, Math.max(0, ((value - min) / Math.max(1, max - min)) * 100))
+  const tone: ProgressTone = value >= (critical ?? max) ? 'error' : high !== undefined && value > high ? 'warning' : 'primary'
+  return (
+    <div className={cx('flex w-full flex-col gap-1.5', className)}>
+      <div className="flex items-baseline justify-between gap-2 text-xs">
+        <label htmlFor={id} className="font-medium text-fg">
+          {label}
+        </label>
+        <span className="font-mono text-fg-muted tabular-nums">{valueText ?? `${Math.round(pct)}%`}</span>
+      </div>
+      <div className="relative">
+        <meter id={id} min={min} max={max} value={value} high={high} optimum={min} aria-valuetext={valueText} className="absolute inset-0 size-full opacity-0" />
+        <div aria-hidden className={cx('w-full overflow-hidden rounded-full bg-muted', heights.md)}>
+          <span className={cx('block h-full rounded-full transition-[width] duration-500 ease-emphasized', fills[tone])} style={{ width: `${pct}%` }} />
+        </div>
       </div>
     </div>
   )

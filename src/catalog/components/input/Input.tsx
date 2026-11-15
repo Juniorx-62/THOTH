@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes } from 'react'
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes } from 'react'
 import { CircleAlert } from 'lucide-react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -107,17 +107,79 @@ export function Field({ label, hint, error, required, aside, className, children
   )
 }
 
-export interface TextFieldProps extends Omit<InputProps, 'children'> {
+export interface TextFieldProps extends Omit<InputProps, 'children' | 'prefix'> {
   label: ReactNode
   hint?: ReactNode
   error?: ReactNode
+  /** Fixed text joined to the start of the field, e.g. "https://" or "R$". Part of the label, not the value. */
+  prefix?: ReactNode
+  /** Fixed text joined to the end of the field, e.g. ".com" or "kg". */
+  suffix?: ReactNode
+  /** Show "n / maxLength" beside the label; announces what is left once it gets close. */
+  showCount?: boolean
 }
 
-/** Convenience: Field + Input in one component. */
-export function TextField({ label, hint, error, required, className, ...props }: TextFieldProps) {
+const addon = 'flex shrink-0 items-center border-border-strong bg-background-subtle px-2.5 text-sm text-fg-muted select-none'
+
+/** Convenience: Field + Input in one component, with optional prefix/suffix and character counter. */
+export function TextField({ label, hint, error, required, className, prefix, suffix, showCount, maxLength, onChange, ...props }: TextFieldProps) {
+  const id = useId()
+  const [typed, setTyped] = useState(String(props.defaultValue ?? '').length)
+  const length = props.value !== undefined ? String(props.value).length : typed
+  const left = maxLength !== undefined ? maxLength - length : undefined
+  // Announce only near the limit, so every keystroke is not read aloud.
+  const near = left !== undefined && left <= Math.max(5, Math.round((maxLength ?? 0) * 0.1))
+  const counter =
+    showCount && maxLength !== undefined ? (
+      <span className={cx(near && 'text-warning')}>
+        {length} / {maxLength}
+      </span>
+    ) : undefined
+
   return (
-    <Field label={label} hint={hint} error={error} required={required} className={className}>
-      {(field) => <Input {...props} {...field} invalid={!!error} />}
+    <Field label={label} hint={hint} error={error} required={required} className={className} aside={counter}>
+      {(field) => {
+        const input = (
+          <Input
+            {...props}
+            {...field}
+            aria-describedby={[field['aria-describedby'], prefix ? `${id}-pre` : '', suffix ? `${id}-suf` : ''].filter(Boolean).join(' ') || undefined}
+            maxLength={maxLength}
+            onChange={(e) => {
+              setTyped(e.target.value.length)
+              onChange?.(e)
+            }}
+            invalid={!!error}
+            className={cx(!!prefix && 'rounded-l-none', !!suffix && 'rounded-r-none', !!(prefix || suffix) && 'flex-1')}
+          />
+        )
+        return (
+          <>
+            {prefix || suffix ? (
+              <div className="flex min-w-0 items-stretch">
+                {prefix && (
+                  <span id={`${id}-pre`} className={cx(addon, 'rounded-l-md border border-r-0')}>
+                    {prefix}
+                  </span>
+                )}
+                {input}
+                {suffix && (
+                  <span id={`${id}-suf`} className={cx(addon, 'rounded-r-md border border-l-0')}>
+                    {suffix}
+                  </span>
+                )}
+              </div>
+            ) : (
+              input
+            )}
+            {showCount && left !== undefined && (
+              <span className="sr-only" aria-live="polite">
+                {near ? (left === 0 ? 'Character limit reached' : left === 1 ? '1 character left' : `${left} characters left`) : ''}
+              </span>
+            )}
+          </>
+        )
+      }}
     </Field>
   )
 }

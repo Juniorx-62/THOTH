@@ -87,8 +87,12 @@ export function useFloating<A extends HTMLElement = HTMLElement, F extends HTMLE
   return { anchorRef, floatingRef, style: placement.style, side: placement.side, update }
 }
 
-/** Closes on outside pointer down and on Escape. */
-export function useDismiss(open: boolean, onDismiss: () => void, refs: Array<RefObject<HTMLElement | null>>) {
+/** Closes on outside pointer down and on Escape; the callback learns which one. */
+export function useDismiss(
+  open: boolean,
+  onDismiss: (reason: 'pointer' | 'escape') => void,
+  refs: Array<RefObject<HTMLElement | null>>,
+) {
   const latest = useRef(onDismiss)
   latest.current = onDismiss
   useEffect(() => {
@@ -96,12 +100,12 @@ export function useDismiss(open: boolean, onDismiss: () => void, refs: Array<Ref
     const onPointer = (e: PointerEvent) => {
       const target = e.target as Node
       if (refs.some((r) => r.current?.contains(target))) return
-      latest.current()
+      latest.current('pointer')
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
-        latest.current()
+        latest.current('escape')
       }
     }
     document.addEventListener('pointerdown', onPointer, true)

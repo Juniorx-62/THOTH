@@ -5,7 +5,8 @@
 > - **Lote 2: autorizado e entregue** (os 9 componentes P1). Ver §5.
 > - **Lote 3: autorizado e entregue** (tabela de dados e 6 enriquecimentos). Ver §6.
 > - **Lote 4: autorizado e entregue** (layouts administrativos). Ver §7.
-> - Lotes 5 e 6 e os opcionais aguardam autorização.
+> - **Lote 5: autorizado e entregue** (animações e guias). Ver §8.
+> - Lote 6 e os opcionais aguardam autorização.
 
 ## 1. Conclusões da Fase 1
 
@@ -216,3 +217,35 @@ Correções feitas junto:
 
 - **Página de detalhe de layout transbordando a 375px:** a coluna "Structure" não tinha `min-w-0`, e os caminhos em mono do painel "In the source projects" alargavam a grade. Afetava os layouts com equivalentes nas fontes.
 - **Estado misto na árvore de permissões:** uma área parcial agora fica desmarcada com o traço de "misto", então clicar nela concede a área inteira (a convenção), em vez de limpá-la.
+
+## 8. Lote 5 — entregue
+
+**Animation Lab:** passou de 26 para 37 animações, com a nova categoria "Ambient". Todas foram reconstruídas em React + Motion ou CSS, tomando o Orthos (e o 4Selet, na grade cintilante) como referência, sem cópia de código.
+
+| Animação | Categoria | Disparo | Engine |
+|---|---|---|---|
+| Text Scramble | Text | timeline | JS (rAF) |
+| Text Shimmer | Text | timeline | CSS |
+| 3D Flip Words | Text | timeline | Motion |
+| 3D Tilt Card | Hover | hover | Motion (springs) |
+| Cursor Spotlight | Hover | hover | CSS (variáveis) |
+| Flip Card | Click | press | Motion |
+| Menu ↔ Close Morph | Micro | press | Motion |
+| Marquee | Ambient | timeline | CSS |
+| Aurora Background | Ambient | timeline | CSS |
+| Retro Perspective Grid | Ambient | timeline | CSS |
+| Flickering Grid | Ambient | timeline | Canvas |
+
+Cada animação traz controles, um quadro estático quando parada, código copiável com `prefers-reduced-motion` e acessibilidade: o texto real como nome acessível, `aria-pressed`/`aria-expanded` nos alternadores e as decorações em `aria-hidden`.
+
+**Guias (`/guides`):** um módulo novo em Library, com atalho `g u`.
+
+- **Feedback Hierarchy:** seis níveis, da conta inteira até a ação destrutiva, cada um com um exemplo ao vivo (banner, alerta, selo, toast, alert dialog e confirm), quando usar, quando não usar, e as regras gerais.
+- **Four Data States:** um mesmo cartão em Loading, Empty, Error, Error + data e Ready, com "Try again" que passa por Loading. Inclui um roteiro para escolher o estado.
+
+As duas fichas de padrão do 4Squad ("hierarquia de feedback" e "quatro estados") agora apontam para esses guias, pelo novo tipo `guide` no registro de fontes.
+
+Correções feitas junto:
+
+- **Hydration no EasingCurve (bug anterior):** o caminho da curva de mola era gerado com dígitos completos, e `Math.exp`/`cos` divergem nas últimas casas entre o Node e o navegador. Isso dava erro de hydration em toda animação com mola. As coordenadas agora são arredondadas para duas casas.
+- **SkeletonFrom:** selos e avatares coloridos mantinham a cor no esqueleto. Agora wrappers inline perdem o fundo, e `role="img"`/`data-bone` viram um osso único.

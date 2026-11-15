@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, useLocation, useNavigate } from '@tans
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowUpRight, FileCode2, Images } from 'lucide-react'
 import { getAnimation, getComponent, getLayout } from '~/catalog'
+import { getGuide } from '~/catalog/guides'
 import {
   capabilitiesForSource,
   capabilityGroups,
@@ -319,6 +320,16 @@ function ThothLink({ item }: { item: ThothItemRef }) {
     return (
       <Link to="/animations/$animationId" params={{ animationId: def.id }} className={cls}>
         {def.name}
+        <ArrowUpRight className="size-3 text-fg-subtle" aria-hidden />
+      </Link>
+    )
+  }
+  if (item.kind === 'guide') {
+    const guide = getGuide(item.id)
+    if (!guide) return null
+    return (
+      <Link to="/guides/$guideId" params={{ guideId: guide.id }} className={cls}>
+        {guide.title}
         <ArrowUpRight className="size-3 text-fg-subtle" aria-hidden />
       </Link>
     )

@@ -124,6 +124,10 @@ const bones =
 // win over utilities only through !important on the properties they touch.
 const autoCss = `
 [data-skeleton] * { color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important; caret-color: transparent; }
+/* Coloured inline wrappers (badges, pills) drop their fill so only the text bone shows. */
+[data-skeleton] :where(span, a, small, strong, em, code, kbd, mark, label) { background: transparent !important; border-color: transparent !important; }
+/* Atomic shapes (avatars, [data-bone]) become one bone: hide what is inside. */
+[data-skeleton] :where([role="img"], [data-bone]) > * { visibility: hidden; }
 [data-skeleton] ${bones} {
   background: var(--color-muted, #8883) !important;
   border-color: transparent !important;

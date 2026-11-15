@@ -1,0 +1,56 @@
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { ArrowRight, Layers3, ListChecks } from 'lucide-react'
+import { guides } from '~/catalog/guides'
+import { Page, PageHeader } from '~/components/app/PageHeader'
+import { Badge } from '~/components/ui'
+
+export const Route = createFileRoute('/guides/')({
+  head: () => ({ meta: [{ title: 'Guides · THOTH' }] }),
+  staticData: { crumb: 'Guides', trail: [{ label: 'Library' }] },
+  component: GuidesPage,
+})
+
+const icons = { 'feedback-hierarchy': Layers3, 'data-states': ListChecks }
+
+function GuidesPage() {
+  return (
+    <Page>
+      <PageHeader
+        eyebrow="Library"
+        title="Guides"
+        description="Patterns that span several components — when to use which, with live examples built from the library."
+      />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {guides.map((g) => {
+          const Icon = icons[g.id]
+          return (
+            <article
+              key={g.id}
+              className="surface-card relative flex flex-col gap-3 rounded-xl p-5 transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+            >
+              <div className="flex items-center gap-3">
+                <span className="grid size-9 place-items-center rounded-lg bg-primary/14 text-primary-emphasis">
+                  <Icon className="size-4" aria-hidden />
+                </span>
+                <h2 className="min-w-0 flex-1 text-md font-semibold tracking-tight">
+                  <Link to="/guides/$guideId" params={{ guideId: g.id }} className="outline-none after:absolute after:inset-0">
+                    {g.title}
+                  </Link>
+                </h2>
+                <ArrowRight className="size-4 text-fg-subtle" aria-hidden />
+              </div>
+              <p className="text-sm text-fg-muted">{g.summary}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {g.tags.map((t) => (
+                  <Badge key={t} tone="outline">
+                    {t}
+                  </Badge>
+                ))}
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </Page>
+  )
+}

@@ -3,6 +3,7 @@ import {
   Code2,
   FlaskConical,
   Gauge,
+  BookOpenCheck,
   Lightbulb,
   PanelsTopLeft,
   Palette,
@@ -43,6 +44,7 @@ export const navGroups: NavGroup[] = [
       { id: 'playground', label: 'Playground', to: '/playground', icon: SlidersHorizontal, shortcut: 'g p', description: 'Tweak props, states and themes' },
       { id: 'animations', label: 'Animation Lab', to: '/animations', icon: FlaskConical, shortcut: 'g a', description: 'Motion recipes with live controls' },
       { id: 'layouts', label: 'Layouts', to: '/layouts', icon: PanelsTopLeft, shortcut: 'g l', description: 'SaaS and admin page structures' },
+      { id: 'guides', label: 'Guides', to: '/guides', icon: BookOpenCheck, shortcut: 'g u', description: 'Cross-component patterns with live examples' },
     ],
   },
   {

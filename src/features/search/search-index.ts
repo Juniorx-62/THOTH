@@ -1,4 +1,5 @@
 import { catalog } from '~/catalog'
+import { guides } from '~/catalog/guides'
 import { animationCategories, componentCategories, findReferenceCategory } from '~/catalog/categories'
 import { coverageLabels, getSourceProject, sourceCapabilities, sourceProjects, sourceScreens, type SourceId } from '~/catalog/sources'
 import { allNavItems } from '~/components/app/navigation'
@@ -106,7 +107,16 @@ function buildCatalogEntries(): SearchEntry[] {
       to: `/animations?category=${c.id}`,
     })),
   ]
-  return [...pages, ...components, ...animations, ...layouts, ...examples, ...categories, ...sourceEntries()]
+  const guideEntries: SearchEntry[] = guides.map((g) => ({
+    key: `page:guide:${g.id}`,
+    kind: 'page',
+    title: g.title,
+    subtitle: 'Guide',
+    tags: g.tags,
+    description: g.summary,
+    to: `/guides/${g.id}`,
+  }))
+  return [...pages, ...guideEntries, ...components, ...animations, ...layouts, ...examples, ...categories, ...sourceEntries()]
 }
 
 /** Reference sources: the projects, their screen sheets and the capabilities THOTH lacks or can enrich. */

@@ -6,7 +6,10 @@ export function EasingCurve({ easing, bounce = 0.3, className }: { easing: strin
   const size = 120
   const pad = 14
   const s = size - pad * 2
-  const map = (x: number, y: number) => `${pad + x * s},${pad + (1 - y) * s}`
+  // Two decimals: Math.exp/cos differ in the last digits between the server
+  // (Node) and browsers, and full-precision paths fail hydration.
+  const r = (n: number) => Math.round(n * 100) / 100
+  const map = (x: number, y: number) => `${r(pad + x * s)},${r(pad + (1 - y) * s)}`
 
   let path: string
   if (e.bezier) {

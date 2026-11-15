@@ -13,6 +13,8 @@ import {
   typewriter,
   wordReveal,
 } from './definitions/sequences'
+import { flipCard, flipWords, morphMenu, spotlight, textScramble, textShimmer, tilt } from './definitions/expressive'
+import { aurora, flickeringGrid, marquee, retroGrid } from './definitions/ambient'
 
 /** Every animation in the lab. Add new ones in ./definitions and list them here. */
 export const animationRegistry: AnimationDefinition[] = [
@@ -25,10 +27,13 @@ export const animationRegistry: AnimationDefinition[] = [
   swipeDismiss,
   hoverLift,
   magnetic,
+  tilt,
+  spotlight,
   underline,
   pressScale,
   ripple,
   likeBurst,
+  flipCard,
   dotsWave,
   shimmer,
   stylusLoader,
@@ -36,10 +41,18 @@ export const animationRegistry: AnimationDefinition[] = [
   sharedLayout,
   wordReveal,
   typewriter,
+  textScramble,
+  textShimmer,
+  flipWords,
   counter,
   scrollReveal,
   scrollProgress,
   checkDraw,
   iconSwap,
+  morphMenu,
   badgeBump,
+  marquee,
+  aurora,
+  retroGrid,
+  flickeringGrid,
 ]

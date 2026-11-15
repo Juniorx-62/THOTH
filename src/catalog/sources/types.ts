@@ -63,7 +63,7 @@ export type CoverageStatus = 'covered' | 'enrich' | 'gap' | 'excluded'
 
 export type Priority = 'P1' | 'P2' | 'P3'
 
-export type ThothItemKind = 'component' | 'animation' | 'layout'
+export type ThothItemKind = 'component' | 'animation' | 'layout' | 'guide'
 
 export interface ThothItemRef {
   kind: ThothItemKind

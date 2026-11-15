@@ -19,6 +19,8 @@ import { Route as AnimationsIndexRouteImport } from './routes/animations/index'
 import { Route as AnimationsAnimationIdRouteImport } from './routes/animations/$animationId'
 import { Route as ComponentsIndexRouteImport } from './routes/components/index'
 import { Route as ComponentsComponentIdRouteImport } from './routes/components/$componentId'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesGuideIdRouteImport } from './routes/guides/$guideId'
 import { Route as LayoutsIndexRouteImport } from './routes/layouts/index'
 import { Route as LayoutsLayoutIdRouteImport } from './routes/layouts/$layoutId'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
@@ -76,6 +78,16 @@ const ComponentsComponentIdRoute = ComponentsComponentIdRouteImport.update({
   path: '/components/$componentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesGuideIdRoute = GuidesGuideIdRouteImport.update({
+  id: '/guides/$guideId',
+  path: '/guides/$guideId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayoutsIndexRoute = LayoutsIndexRouteImport.update({
   id: '/layouts/',
   path: '/layouts/',
@@ -116,11 +128,13 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
+  '/guides/$guideId': typeof GuidesGuideIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/sources/': typeof SourcesIndexRoute
@@ -134,11 +148,13 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
+  '/guides/$guideId': typeof GuidesGuideIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/animations': typeof AnimationsIndexRoute
   '/components': typeof ComponentsIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/layouts': typeof LayoutsIndexRoute
   '/playground': typeof PlaygroundIndexRoute
   '/sources': typeof SourcesIndexRoute
@@ -153,11 +169,13 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
+  '/guides/$guideId': typeof GuidesGuideIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/sources/': typeof SourcesIndexRoute
@@ -173,11 +191,13 @@ export interface FileRouteTypes {
     | '/settings'
     | '/animations/$animationId'
     | '/components/$componentId'
+    | '/guides/$guideId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
     | '/sources/$sourceId'
     | '/animations/'
     | '/components/'
+    | '/guides/'
     | '/layouts/'
     | '/playground/'
     | '/sources/'
@@ -191,11 +211,13 @@ export interface FileRouteTypes {
     | '/settings'
     | '/animations/$animationId'
     | '/components/$componentId'
+    | '/guides/$guideId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
     | '/sources/$sourceId'
     | '/animations'
     | '/components'
+    | '/guides'
     | '/layouts'
     | '/playground'
     | '/sources'
@@ -209,11 +231,13 @@ export interface FileRouteTypes {
     | '/settings'
     | '/animations/$animationId'
     | '/components/$componentId'
+    | '/guides/$guideId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
     | '/sources/$sourceId'
     | '/animations/'
     | '/components/'
+    | '/guides/'
     | '/layouts/'
     | '/playground/'
     | '/sources/'
@@ -228,11 +252,13 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   AnimationsAnimationIdRoute: typeof AnimationsAnimationIdRoute
   ComponentsComponentIdRoute: typeof ComponentsComponentIdRoute
+  GuidesGuideIdRoute: typeof GuidesGuideIdRoute
   LayoutsLayoutIdRoute: typeof LayoutsLayoutIdRoute
   PlaygroundComponentIdRoute: typeof PlaygroundComponentIdRoute
   SourcesSourceIdRoute: typeof SourcesSourceIdRoute
   AnimationsIndexRoute: typeof AnimationsIndexRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   LayoutsIndexRoute: typeof LayoutsIndexRoute
   PlaygroundIndexRoute: typeof PlaygroundIndexRoute
   SourcesIndexRoute: typeof SourcesIndexRoute
@@ -310,6 +336,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsComponentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$guideId': {
+      id: '/guides/$guideId'
+      path: '/guides/$guideId'
+      fullPath: '/guides/$guideId'
+      preLoaderRoute: typeof GuidesGuideIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/layouts/': {
       id: '/layouts/'
       path: '/layouts'
@@ -364,11 +404,13 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   AnimationsAnimationIdRoute: AnimationsAnimationIdRoute,
   ComponentsComponentIdRoute: ComponentsComponentIdRoute,
+  GuidesGuideIdRoute: GuidesGuideIdRoute,
   LayoutsLayoutIdRoute: LayoutsLayoutIdRoute,
   PlaygroundComponentIdRoute: PlaygroundComponentIdRoute,
   SourcesSourceIdRoute: SourcesSourceIdRoute,
   AnimationsIndexRoute: AnimationsIndexRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   LayoutsIndexRoute: LayoutsIndexRoute,
   PlaygroundIndexRoute: PlaygroundIndexRoute,
   SourcesIndexRoute: SourcesIndexRoute,

@@ -33,6 +33,7 @@ import {
   Save,
   Tag,
   Info,
+  Waves,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -81,6 +82,7 @@ export const animationCategories: Category[] = [
   { id: 'text', name: 'Text', description: 'Typography in motion.', icon: Type },
   { id: 'scroll', name: 'Scroll', description: 'Scroll-linked and in-view reveals.', icon: ScrollText },
   { id: 'micro', name: 'Microinteractions', description: 'Small moments of feedback.', icon: Sparkles },
+  { id: 'ambient', name: 'Ambient', description: 'Continuous, decorative motion: strips and backgrounds.', icon: Waves },
 ]
 
 export const layoutCategories = [

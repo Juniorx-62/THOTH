@@ -44,6 +44,7 @@ export const sourceScreens: SourceScreen[] = [
     type: 'Commerce',
     ref: 'site/demos-modelos.js · tpl-checkout',
     patterns: ['Short form beside an order summary', 'Card brand detected while typing', 'Single column below 760 px'],
+    thothLayout: 'checkout',
     capture: shot('tpl-checkout', 'Checkout template'),
   },
   {
@@ -54,6 +55,7 @@ export const sourceScreens: SourceScreen[] = [
     type: 'Commerce',
     ref: 'site/demos-modelos.js · tpl-pricing',
     patterns: ['Monthly / yearly segmented toggle', 'Three plans with one featured', 'FAQ accordion'],
+    thothLayout: 'pricing',
     capture: shot('tpl-pricing', 'Pricing template'),
   },
 
@@ -308,5 +310,6 @@ export const sourceScreens: SourceScreen[] = [
     type: 'States',
     ref: 'frontend/src/components/base/Erro.tsx',
     patterns: ['404, 403, 401, 500, 503, offline and new-version states', 'Automatic retry every 10 s'],
+    thothLayout: 'error-pages',
   },
 ]

@@ -6,7 +6,8 @@
 > - **Lote 3: autorizado e entregue** (tabela de dados e 6 enriquecimentos). Ver §6.
 > - **Lote 4: autorizado e entregue** (layouts administrativos). Ver §7.
 > - **Lote 5: autorizado e entregue** (animações e guias). Ver §8.
-> - Lote 6 e os opcionais aguardam autorização.
+> - **Lote 6: autorizado.** 6a entregue (layouts de comércio e estados, 13 componentes, hooks). Ver §9. 6b (padrões de filtro e as 11 melhorias P2) em seguida.
+> - Os itens P3 seguem como backlog.
 
 ## 1. Conclusões da Fase 1
 
@@ -249,3 +250,46 @@ Correções feitas junto:
 
 - **Hydration no EasingCurve (bug anterior):** o caminho da curva de mola era gerado com dígitos completos, e `Math.exp`/`cos` divergem nas últimas casas entre o Node e o navegador. Isso dava erro de hydration em toda animação com mola. As coordenadas agora são arredondadas para duas casas.
 - **SkeletonFrom:** selos e avatares coloridos mantinham a cor no esqueleto. Agora wrappers inline perdem o fundo, e `role="img"`/`data-bone` viram um osso único.
+
+## 9. Lote 6 — 6a entregue
+
+**Layouts:** a galeria passou de 12 para 15 telas, com as categorias novas "Commerce" e "States".
+
+| Layout | Categoria | O que traz | Referências |
+|---|---|---|---|
+| **Checkout** (`checkout`) | Commerce | bandeira do cartão detectada enquanto se digita, máscaras de número, validade e CVC, cupom (`THOTH20`), resumo do pedido; a validação acontece ao enviar, lista os erros e leva o foco ao primeiro campo inválido; estado de sucesso com o final do cartão | Orthos checkout |
+| **Pricing** (`pricing`) | Commerce | mensal/anual em `SegmentedControl` com a economia anual, três planos com destaque, tabela comparativa e FAQ em `Accordion` | Orthos pricing |
+| **Error pages** (`error-pages`) | States | 404, 403, 401, 500, 503 e offline num mesmo shell, cada um com o que aconteceu, de quem é a culpa e uma única ação útil; o 503 conta os segundos até tentar de novo, o 500 traz um ID de erro copiável | 4Squad páginas de erro |
+
+**Componentes:** a biblioteca passou de 35 para 48 componentes, todos nas categorias existentes.
+
+| Componente | Categoria | O que traz |
+|---|---|---|
+| Number Field | Inputs | `role="spinbutton"`, botões com repetição ao segurar, ↑ ↓, Shift ×10, Home/End, valor limitado ao sair do campo |
+| Slider | Inputs | `input range` nativo, preenchimento por variável CSS, marcas e valor formatado |
+| Password Field | Inputs | mostrar/ocultar com `aria-pressed`, regras com estado e medidor de força ("N of M requirements met") |
+| Money Input | Inputs | valor em centavos digitado como numa caixa registradora, colar valores, taxa, mínimo e máximo com mensagens |
+| File Dropzone | Inputs | arrastar ou escolher, `accept` e tamanho máximo, arquivos recusados com o motivo |
+| Choice Cards | Radio Groups | `fieldset` com rádios reais, selo, descrição e opção indisponível com o motivo |
+| Tag & People Input | Selects | combobox com chips, sugestões com avatar, tags livres, limite, Backspace remove a última |
+| Toggle Group & Toolbar | Buttons | seleção única ou múltipla; toolbar com um único ponto de tabulação (roving tabindex) e separadores |
+| Context Menu | Dropdowns | clique direito ou Shift+F10, abre no ponteiro, navegação por setas, item destrutivo |
+| Hover Card | Popovers | atrasos de entrada e saída, Esc fecha, conteúdo ligado por `aria-describedby` |
+| Guided Tour | Popovers | destaque do alvo, cartão com "Step N of M", ← →, Esc pula e devolve o foco |
+| Timeline | Navigation | estados feito, atual, falhou e futuro; variante de progresso |
+| Banner Queue | Alerts | fila por prioridade, "1 of N", dispensar |
+
+**Hooks e melhorias:**
+
+- **Spinner:** nova prop `delay`, para o indicador só aparecer se a espera passar do atraso (sem piscar em respostas rápidas). Cobre o "delayed visible" do 4Selet.
+- **Drawer (bottom sheet):** fecha ao arrastar a alça para baixo além de um quarto da altura, ou com um gesto rápido. Cobre o "touch" do 4Squad.
+
+**Fontes:** as 16 capacidades correspondentes foram marcadas como cobertas (relação "derived", lote 6). As telas de checkout e pricing do Orthos e de erros do 4Squad agora apontam para os novos layouts.
+
+Correções feitas junto:
+
+- **Guided Tour:** ao fechar, o foco voltava ao próprio cartão em vez do botão que abriu o tour. A posição do foco agora é guardada antes de o cartão recebê-lo.
+- **Money Input:** dependia de `keydown`, que teclados virtuais não enviam. Agora interpreta os dígitos no `onChange`.
+- **Contraste:** Banner Queue e Timeline tinham texto ilegível no tema claro. Agora usam cores fixas sobre os fundos de tom.
+- **Tag Input:** o avatar repetia o nome no nome acessível do chip. Agora está em `aria-hidden`.
+- **Context Menu:** duas instâncias na mesma página geravam ids repetidos. Agora usam `useId`.

@@ -1,0 +1,265 @@
+import { useState } from 'react'
+import { AlignCenter, AlignLeft, AlignRight, Bold, FileText, Italic, Link2, Underline, X } from 'lucide-react'
+import { defineComponent, options, useSyncedState } from '../../define'
+import { jsx, raw } from '~/lib/code/jsx'
+import { TagInput } from './TagInput'
+import { Dropzone, type RejectedFile } from '../dropzone/Dropzone'
+import { ToggleGroup, Toolbar, ToolbarSeparator } from '../toggle-group/ToggleGroup'
+import { Avatar } from '../avatar/Avatar'
+import { Progress } from '../progress/Progress'
+import source from './TagInput.tsx?raw'
+import dropzoneSource from '../dropzone/Dropzone.tsx?raw'
+import toggleSource from '../toggle-group/ToggleGroup.tsx?raw'
+
+const ADDED = '2026-11-15T19:00:00Z'
+
+/* ---------------------------------------------------------------------- */
+
+interface TagDemoProps {
+  kind: 'people' | 'tags'
+  max: number
+  allowCustom: boolean
+}
+
+const people = ['Ada Okafor', 'Bruno Lima', 'Chen Wei', 'Dana Novak', 'Elif Kaya', 'Farah Haddad', 'Grace Hopper'].map((name) => ({
+  value: name.toLowerCase().replace(/\s+/g, '.'),
+  label: name,
+  description: `${name.split(' ')[0].toLowerCase()}@studio.dev`,
+  media: <Avatar name={name} size="xs" />,
+}))
+const topics = ['design-system', 'accessibility', 'motion', 'performance', 'research', 'tokens'].map((t) => ({ value: t, label: t }))
+
+export const tagInputDefinition = defineComponent<TagDemoProps>({
+  id: 'tag-input',
+  name: 'Tag & People Input',
+  description: 'Chips with suggestions: filter as you type, ↑/↓ and Enter to pick, comma for free tags, Backspace removes the last chip, optional limit.',
+  category: 'selects',
+  tags: ['chips', 'multi-select', 'mentions', 'assignees', 'combobox'],
+  addedAt: ADDED,
+  files: [{ name: 'TagInput.tsx', source }],
+  reference: { label: 'WAI-ARIA APG — Combobox', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/combobox/' },
+  defaultProps: { kind: 'people', max: 4, allowCustom: false },
+  controls: {
+    kind: { type: 'segmented', label: 'Content', options: options('people', 'tags') },
+    max: { type: 'number', label: 'Max', min: 0, max: 10, description: '0 = no limit' },
+    allowCustom: { type: 'boolean', label: 'Free tags' },
+  },
+  variants: [
+    { name: 'Assignees', props: {} },
+    { name: 'Free tags', props: { kind: 'tags', allowCustom: true, max: 0 } },
+  ],
+  layout: 'top',
+  Preview: ({ kind, max, allowCustom }) => {
+    const [v, setV] = useSyncedState<string[]>(kind === 'people' ? ['ada.okafor'] : ['motion'])
+    return (
+      <div className="w-[min(380px,100%)] pt-6 pb-48">
+        <TagInput
+          label={kind === 'people' ? 'Assignees' : 'Topics'}
+          value={v}
+          onValueChange={setV}
+          options={kind === 'people' ? people : topics}
+          allowCustom={allowCustom}
+          max={max || undefined}
+          placeholder={kind === 'people' ? 'Add people…' : 'Add a topic…'}
+          hint={allowCustom ? 'Press Enter or comma to add your own' : undefined}
+        />
+      </div>
+    )
+  },
+  usage: (p) =>
+    `import { TagInput } from './TagInput'\n\n` +
+    jsx('TagInput', { label: 'Assignees', value: raw('assignees'), onValueChange: raw('setAssignees'), options: raw('members'), allowCustom: p.allowCustom, max: p.max || undefined }, { defaults: { allowCustom: true }, multiline: true }),
+  a11y: [
+    'The input is a combobox with a listbox of suggestions and aria-activedescendant for the highlighted one.',
+    'Each chip has a labelled remove button (“Remove Ada Okafor”); the list reports how many are selected.',
+    'When the limit is reached the input says so instead of silently ignoring typing.',
+  ],
+})
+
+/* ---------------------------------------------------------------------- */
+
+interface DropDemoProps {
+  accept: string
+  maxMb: number
+  multiple: boolean
+}
+
+interface Upload {
+  id: string
+  name: string
+  size: number
+  progress: number
+  error?: string
+}
+
+function DropDemo({ accept, maxMb, multiple }: DropDemoProps) {
+  const [uploads, setUploads] = useState<Upload[]>([])
+  const onFiles = (accepted: File[], rejected: RejectedFile[]) => {
+    const next: Upload[] = [
+      ...accepted.map((f) => ({ id: `${f.name}-${Math.random()}`, name: f.name, size: f.size, progress: 0 })),
+      ...rejected.map((r) => ({ id: `${r.file.name}-${Math.random()}`, name: r.file.name, size: r.file.size, progress: 0, error: r.reason })),
+    ]
+    setUploads((u) => [...next, ...u].slice(0, 6))
+    // Simulated upload progress for the accepted files.
+    next
+      .filter((u) => !u.error)
+      .forEach((u) => {
+        const t = setInterval(() => {
+          setUploads((all) => all.map((x) => (x.id === u.id ? { ...x, progress: Math.min(100, x.progress + 12) } : x)))
+        }, 180)
+        setTimeout(() => clearInterval(t), 180 * 10)
+      })
+  }
+  return (
+    <div className="flex w-[min(420px,100%)] flex-col gap-3">
+      <Dropzone
+        onFiles={onFiles}
+        accept={accept || undefined}
+        maxSize={maxMb * 1e6}
+        multiple={multiple}
+        hint={`${accept || 'Any file'} · up to ${maxMb} MB${multiple ? ' each' : ''}`}
+      />
+      {uploads.length > 0 && (
+        <ul className="flex flex-col gap-2" aria-label="Uploads">
+          {uploads.map((u) => (
+            <li key={u.id} className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2">
+              <FileText className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="truncate text-sm text-fg">{u.name}</span>
+                {u.error ? (
+                  <span className="text-xs text-error">{u.error}</span>
+                ) : (
+                  <Progress value={u.progress} size="sm" tone={u.progress >= 100 ? 'success' : 'primary'} label={u.progress >= 100 ? 'Uploaded' : undefined} />
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label={`Remove ${u.name}`}
+                onClick={() => setUploads((all) => all.filter((x) => x.id !== u.id))}
+                className="grid size-6 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
+              >
+                <X className="size-3.5" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+export const dropzoneDefinition = defineComponent<DropDemoProps>({
+  id: 'dropzone',
+  name: 'File Dropzone',
+  description: 'Drop area backed by a real file input — click, keyboard or drag — with type and size checks that return a reason for every rejected file.',
+  category: 'inputs',
+  tags: ['upload', 'drag and drop', 'files', 'attachments'],
+  addedAt: ADDED,
+  files: [{ name: 'Dropzone.tsx', source: dropzoneSource }],
+  reference: { label: 'MDN — HTML Drag and Drop API (files)', url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop' },
+  defaultProps: { accept: 'image/*,.pdf', maxMb: 5, multiple: true },
+  controls: {
+    accept: { type: 'text', label: 'Accept', placeholder: 'image/*,.pdf' },
+    maxMb: { type: 'number', label: 'Max size', min: 1, max: 50, unit: 'MB' },
+    multiple: { type: 'boolean', label: 'Multiple files' },
+  },
+  variants: [
+    { name: 'Images and PDFs', props: {} },
+    { name: 'Single CSV', props: { accept: '.csv', maxMb: 10, multiple: false } },
+  ],
+  Preview: (p) => <DropDemo {...p} />,
+  usage: (p) =>
+    `import { Dropzone } from './Dropzone'\n\n` +
+    jsx('Dropzone', { onFiles: raw('(accepted, rejected) => upload(accepted, rejected)'), accept: p.accept || undefined, maxSize: p.maxMb * 1e6, multiple: p.multiple }, { defaults: { multiple: true }, multiline: true }),
+  a11y: [
+    'The whole area is the label of a real file input — it is focusable, and Enter/Space open the file picker.',
+    'Dragging changes the text (“Release to upload”), not only the colour.',
+    'Rejections carry a reason the page can show next to the file.',
+  ],
+})
+
+/* ---------------------------------------------------------------------- */
+
+interface ToolbarDemoProps {
+  size: 'sm' | 'md'
+  iconOnly: boolean
+}
+
+export const toggleGroupDefinition = defineComponent<ToolbarDemoProps>({
+  id: 'toggle-group',
+  name: 'Toggle Group & Toolbar',
+  description: 'Pressable buttons in single (clearable radio) or multiple (checkboxes) mode, inside a toolbar with roving focus — one Tab stop, arrows to move.',
+  category: 'buttons',
+  tags: ['toolbar', 'aria-pressed', 'formatting', 'roving tabindex', 'editor'],
+  addedAt: ADDED,
+  files: [{ name: 'ToggleGroup.tsx', source: toggleSource }],
+  reference: { label: 'WAI-ARIA APG — Toolbar', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/' },
+  defaultProps: { size: 'md', iconOnly: true },
+  controls: {
+    size: { type: 'segmented', label: 'Size', options: options('sm', 'md') },
+    iconOnly: { type: 'boolean', label: 'Icons only' },
+  },
+  variants: [
+    { name: 'Formatting toolbar', props: {} },
+    { name: 'With labels', props: { iconOnly: false, size: 'sm' } },
+  ],
+  Preview: ({ size, iconOnly }) => {
+    const [marks, setMarks] = useState<string[]>(['bold'])
+    const [align, setAlign] = useState<string | null>('left')
+    return (
+      <div className="flex flex-col items-center gap-3">
+        <Toolbar label="Text formatting">
+          <ToggleGroup
+            type="multiple"
+            label="Style"
+            size={size}
+            iconOnly={iconOnly}
+            value={marks}
+            onValueChange={setMarks}
+            items={[
+              { value: 'bold', label: 'Bold', icon: <Bold /> },
+              { value: 'italic', label: 'Italic', icon: <Italic /> },
+              { value: 'underline', label: 'Underline', icon: <Underline /> },
+            ]}
+          />
+          <ToolbarSeparator />
+          <ToggleGroup
+            type="single"
+            label="Alignment"
+            size={size}
+            iconOnly={iconOnly}
+            value={align}
+            onValueChange={setAlign}
+            items={[
+              { value: 'left', label: 'Align left', icon: <AlignLeft /> },
+              { value: 'center', label: 'Align center', icon: <AlignCenter /> },
+              { value: 'right', label: 'Align right', icon: <AlignRight /> },
+            ]}
+          />
+          <ToolbarSeparator />
+          <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+            <Link2 className="size-4" aria-hidden /> Link
+          </button>
+        </Toolbar>
+        <p
+          className="max-w-xs text-sm text-fg-muted"
+          style={{
+            fontWeight: marks.includes('bold') ? 600 : undefined,
+            fontStyle: marks.includes('italic') ? 'italic' : undefined,
+            textDecoration: marks.includes('underline') ? 'underline' : undefined,
+            textAlign: (align ?? 'left') as 'left',
+          }}
+        >
+          The quick brown stylus writes across the lunar disc.
+        </p>
+      </div>
+    )
+  },
+  usage: () =>
+    `import { Toolbar, ToolbarSeparator, ToggleGroup } from './ToggleGroup'\n\n<Toolbar label="Text formatting">\n  <ToggleGroup type="multiple" label="Style" value={marks} onValueChange={setMarks} items={styleItems} iconOnly />\n  <ToolbarSeparator />\n  <ToggleGroup type="single" label="Alignment" value={align} onValueChange={setAlign} items={alignItems} iconOnly />\n</Toolbar>`,
+  a11y: [
+    'Each toggle is a button with aria-pressed; icon-only toggles keep their text as the accessible name.',
+    'role="toolbar": one Tab stop, ←/→ move between all controls, Home/End jump to the ends.',
+    'Groups inside the toolbar are labelled (“Style”, “Alignment”); separators are announced as such.',
+  ],
+})

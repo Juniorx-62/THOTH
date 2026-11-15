@@ -17,6 +17,9 @@ import { segmentedDefinition, stepperDefinition } from './segmented/definition'
 import { statCardDefinition } from './stat-card/definition'
 import { confirmDefinition, saveBarDefinition } from './confirm/definition'
 import { datePickerDefinition } from './date-picker/definition'
+import { choiceCardsDefinition, moneyInputDefinition, numberFieldDefinition, passwordFieldDefinition, sliderDefinition } from './number-field/definition'
+import { dropzoneDefinition, tagInputDefinition, toggleGroupDefinition } from './tag-input/definition'
+import { bannerQueueDefinition, contextMenuDefinition, hoverCardDefinition, timelineDefinition, tourDefinition } from './context-menu/definition'
 
 /**
  * Every component in the library, in catalogue order.
@@ -27,19 +30,28 @@ import { datePickerDefinition } from './date-picker/definition'
 export const componentRegistry: ComponentDefinition<any>[] = [
   buttonDefinition,
   copyButtonDefinition,
+  toggleGroupDefinition,
   inputDefinition,
   otpDefinition,
+  numberFieldDefinition,
+  passwordFieldDefinition,
+  moneyInputDefinition,
+  sliderDefinition,
+  dropzoneDefinition,
   datePickerDefinition,
   selectDefinition,
   comboboxDefinition,
+  tagInputDefinition,
   checkboxDefinition,
   radioDefinition,
   segmentedDefinition,
+  choiceCardsDefinition,
   switchDefinition,
   saveBarDefinition,
   statusBadgeDefinition,
   avatarDefinition,
   alertDefinition,
+  bannerQueueDefinition,
   cardDefinition,
   statCardDefinition,
   dialogDefinition,
@@ -47,13 +59,17 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   drawerDefinition,
   tooltipDefinition,
   popoverDefinition,
+  hoverCardDefinition,
+  tourDefinition,
   toastDefinition,
   dataTableDefinition,
   tabsDefinition,
   accordionDefinition,
   dropdownDefinition,
+  contextMenuDefinition,
   navigationDefinition,
   stepperDefinition,
+  timelineDefinition,
   spinnerDefinition,
   progressDefinition,
   skeletonDefinition,

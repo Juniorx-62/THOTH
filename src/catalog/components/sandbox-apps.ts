@@ -286,4 +286,92 @@ export default function App() {
       </div>`,
     `  const [date, setDate] = useState(null)\n  const [range, setRange] = useState(null)`,
   ),
+  'number-field': wrap(
+    `import { useState } from 'react'\nimport { NumberField } from './NumberField'`,
+    `      <NumberField className="w-56" label="Seats" value={seats} onValueChange={setSeats} min={1} max={50} suffix="seats" />`,
+    `  const [seats, setSeats] = useState(5)`,
+  ),
+  slider: wrap(
+    `import { useState } from 'react'\nimport { Slider } from './Slider'`,
+    `      <Slider className="w-72" label="Volume" value={v} onValueChange={setV} format={(n) => n + '%'} />`,
+    `  const [v, setV] = useState(40)`,
+  ),
+  'password-field': wrap(
+    `import { useState } from 'react'\nimport { PasswordField } from './PasswordField'`,
+    `      <PasswordField className="w-72" value={pw} onValueChange={setPw} />`,
+    `  const [pw, setPw] = useState('')`,
+  ),
+  'money-input': wrap(
+    `import { useState } from 'react'\nimport { MoneyInput } from './MoneyInput'`,
+    `      <MoneyInput className="w-80" label="Withdraw" cents={cents} onCentsChange={setCents} min={1000} max={248000} fee={50} />`,
+    `  const [cents, setCents] = useState(15000)`,
+  ),
+  'choice-cards': wrap(
+    `import { useState } from 'react'\nimport { ChoiceCards } from './ChoiceCards'`,
+    `      <ChoiceCards className="w-full max-w-2xl" label="Plan" value={plan} onValueChange={setPlan} columns={3} options={[
+        { value: 'starter', title: 'Starter', description: 'For one person.' },
+        { value: 'team', title: 'Team', description: 'Shared projects.', badge: 'Popular' },
+        { value: 'scale', title: 'Scale', description: 'SSO and SLA.', disabledReason: 'Talk to sales.' },
+      ]} />`,
+    `  const [plan, setPlan] = useState('team')`,
+  ),
+  'tag-input': wrap(
+    `import { useState } from 'react'\nimport { TagInput } from './TagInput'`,
+    `      <div className="w-80 pb-40"><TagInput label="Topics" value={tags} onValueChange={setTags} options={['design', 'motion', 'tokens', 'research'].map((t) => ({ value: t, label: t }))} /></div>`,
+    `  const [tags, setTags] = useState(['motion'])`,
+  ),
+  dropzone: wrap(
+    `import { Dropzone } from './Dropzone'`,
+    `      <Dropzone className="w-96" accept="image/*" maxSize={5e6} onFiles={(ok, rejected) => console.log('accepted', ok.map((f) => f.name), 'rejected', rejected)} hint="Images up to 5 MB" />`,
+  ),
+  'toggle-group': wrap(
+    `import { useState } from 'react'\nimport { ToggleGroup, Toolbar } from './ToggleGroup'`,
+    `      <Toolbar label="Formatting">
+        <ToggleGroup type="multiple" label="Style" value={marks} onValueChange={setMarks}
+          items={[{ value: 'b', label: 'Bold' }, { value: 'i', label: 'Italic' }, { value: 'u', label: 'Underline' }]} />
+      </Toolbar>`,
+    `  const [marks, setMarks] = useState(['b'])`,
+  ),
+  'context-menu': wrap(
+    `import { ContextMenu } from './ContextMenu'`,
+    `      <ContextMenu label="File: report.pdf" items={[
+        { label: 'Rename', onSelect: () => console.log('rename') },
+        { type: 'separator' },
+        { label: 'Delete', destructive: true, onSelect: () => console.log('delete') },
+      ]}>
+        <div className="rounded-xl border border-dashed p-10 text-sm">Right-click me (or Shift+F10)</div>
+      </ContextMenu>`,
+  ),
+  'hover-card': wrap(
+    `import { HoverCard } from './HoverCard'`,
+    `      <p>Reviewed by <HoverCard content={<div><b>Grace Hopper</b><p>Staff engineer</p></div>}><a href="#">@grace</a></HoverCard>.</p>`,
+  ),
+  'guided-tour': wrap(
+    `import { useState } from 'react'\nimport { Tour } from './Tour'`,
+    `      <div className="flex flex-col items-center gap-4">
+        <span id="step-a" className="rounded-md border px-3 py-2">Search</span>
+        <span id="step-b" className="rounded-md bg-neutral-900 px-3 py-2 text-white">New project</span>
+        <button onClick={() => setOpen(true)}>Start tour</button>
+        <Tour open={open} onClose={() => setOpen(false)} steps={[
+          { target: '#step-a', title: 'Find anything', body: 'Search by name or tag.' },
+          { target: '#step-b', title: 'Start a project', body: 'From scratch or a template.' },
+        ]} />
+      </div>`,
+    `  const [open, setOpen] = useState(false)`,
+  ),
+  timeline: wrap(
+    `import { Timeline } from './Timeline'`,
+    `      <Timeline className="w-80" label="Deploy" variant="progress" events={[
+        { id: '1', title: 'Build', state: 'done', time: '14:02' },
+        { id: '2', title: 'Tests', state: 'current', time: '14:03' },
+        { id: '3', title: 'Deploy', state: 'upcoming' },
+      ]} />`,
+  ),
+  'banner-queue': wrap(
+    `import { BannerQueue } from './BannerQueue'`,
+    `      <div className="w-full max-w-2xl"><BannerQueue banners={[
+        { id: 'a', tone: 'critical', message: 'Payment failed — update your card.' },
+        { id: 'b', tone: 'info', message: 'New: CSV export.', dismissible: true },
+      ]} onDismiss={(id) => console.log('dismiss', id)} /></div>`,
+  ),
 }

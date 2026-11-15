@@ -17,6 +17,7 @@ interface SpinnerDemoProps {
   size: 'sm' | 'md' | 'lg'
   tone: SpinnerTone
   label: string
+  delay: number
 }
 
 export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
@@ -28,23 +29,23 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
   addedAt: '2026-11-14T10:50:00Z',
   files: [{ name: 'Spinner.tsx', source }],
   reference: { label: 'MDN — ARIA status role', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/status_role' },
-  defaultProps: { variant: 'ring', size: 'md', tone: 'primary', label: 'Loading' },
+  defaultProps: { variant: 'ring', size: 'md', tone: 'primary', label: 'Loading', delay: 0 },
   controls: {
     variant: { type: 'segmented', label: 'Variant', options: options('ring', 'dots', 'bars', 'stylus') },
     size: { type: 'segmented', label: 'Size', options: options('sm', 'md', 'lg') },
     tone: { type: 'color', label: 'Tone', options: toneOptions('primary', 'success', 'warning', 'error') },
     label: { type: 'text', label: 'Accessible label' },
+    delay: { type: 'number', label: 'Appear after', min: 0, max: 1000, step: 50, unit: 'ms', description: 'Fast responses never flash a spinner' },
   },
   variants: [
     { name: 'Ring', props: { variant: 'ring' } },
     { name: 'Dots', props: { variant: 'dots' } },
     { name: 'Bars', props: { variant: 'bars', tone: 'success' } },
     { name: 'Stylus (brand)', props: { variant: 'stylus', size: 'lg' } },
+    { name: 'Delayed (250 ms)', props: { delay: 250 } },
   ],
-  Preview: ({ variant, size, tone, label }) => (
-    <Spinner variant={variant} size={size} tone={tone} label={label} />
-  ),
-  usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Loading' } }),
+  Preview: ({ variant, size, tone, label, delay }) => <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} />,
+  usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label, delay: p.delay }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Loading', delay: 0 } }),
   a11y: ['role="status" with an aria-label; decorative SVG is hidden.', 'Animations stop under prefers-reduced-motion (the spinner stays visible).'],
 })
 

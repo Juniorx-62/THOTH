@@ -13,11 +13,11 @@ THOTH é um laboratório pessoal de frontend, local-first. Tudo o que aparece ne
 | Área | Rota | O que faz |
 | --- | --- | --- |
 | **Dashboard** | `/` | Contagens reais da biblioteca, histórico recente, favoritos, adicionados recentemente e sugestões baseadas no que você abre |
-| **Component Library** | `/components` | 35 componentes em 25 categorias, com preview vivo, variantes, estados, props, código, dependências, referência e favoritos |
+| **Component Library** | `/components` | 48 componentes em 25 categorias, com preview vivo, variantes, estados, props, código, dependências, referência e favoritos |
 | **Playground** | `/playground/:id` | Preview em destaque, painel de propriedades gerado por schema, tema claro/escuro, fundos, larguras de viewport e código ao vivo |
 | **Animation Lab** | `/animations` | 37 receitas em 10 categorias, com play/pause/restart, duração, delay, easing (com curva), parâmetros extras e código ao vivo; respeita `prefers-reduced-motion` |
 | **Design System Studio** | `/design-system` | Edição de cores (com checagem de contraste WCAG), tipografia, espaçamento, raios, sombras, bordas e opacidade; preview em componentes reais; exporta CSS ou JSON |
-| **Layout Gallery** | `/layouts` | 12 telas SaaS/admin responsivas (via container queries), com anatomia e código |
+| **Layout Gallery** | `/layouts` | 15 telas SaaS/admin responsivas (via container queries), com anatomia e código |
 | **Guides** | `/guides` | Padrões que atravessam componentes, com exemplos ao vivo: hierarquia de feedback e os quatro estados de dados |
 | **Code Playground** | `/code` | CodeMirror, vários arquivos, execução real em sandbox (HTML/CSS/JS offline; React/TSX via sucrase + esm.sh), console e dependências detectadas, snippets salvos |
 | **Inspiration Board** | `/inspiration` | Referências com URL, screenshot (upload, colagem ou URL), categoria, tags, descrição e notas, além de busca, filtros e favoritos |

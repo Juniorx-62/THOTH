@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { ChevronDown, ChevronUp, X } from 'lucide-react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -62,6 +62,8 @@ export function Drawer({
   const ref = useRef<HTMLDialogElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
   const titleId = useId()
+  // Bottom sheets close by dragging the handle down past a quarter of their height.
+  const dragControls = useDragControls()
   // Non-modal dialogs are not in the top layer: portal them to <body> so no
   // ancestor stacking context or transform can trap them under page chrome.
   const [mounted, setMounted] = useState(false)
@@ -145,13 +147,31 @@ export function Drawer({
               animate={{ x: 0, y: 0 }}
               exit={offscreen[side]}
               transition={{ type: 'spring', bounce: 0, duration: 0.36 }}
+              drag={side === 'bottom' ? 'y' : false}
+              dragControls={dragControls}
+              dragListener={false}
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0, bottom: 0.9 }}
+              onDragEnd={(e, info) => {
+                const height = (e.target as HTMLElement | null)?.closest?.('[data-sheet]')?.getBoundingClientRect().height ?? 400
+                if (info.offset.y > height * 0.25 || info.velocity.y > 600) onOpenChange(false)
+              }}
+              data-sheet
               className={cx(
                 'pointer-events-auto fixed flex flex-col border-border-strong bg-surface-overlay shadow-xl',
                 panel[side],
                 className,
               )}
             >
-              {side === 'bottom' && <span aria-hidden className="mx-auto mt-2 h-1 w-10 rounded-full bg-border-strong" />}
+              {side === 'bottom' && (
+                <span
+                  aria-hidden
+                  onPointerDown={(e) => dragControls.start(e)}
+                  className="flex h-5 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+                >
+                  <span className="h-1 w-10 rounded-full bg-border-strong" />
+                </span>
+              )}
               <header className={cx('flex items-start gap-3 border-b border-border px-5 py-4', hideHeader && 'sr-only')}>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <h2 id={titleId} className="text-md font-semibold tracking-tight text-fg">

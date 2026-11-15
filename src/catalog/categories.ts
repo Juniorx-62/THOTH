@@ -98,6 +98,8 @@ export const layoutCategories = [
   'Analytics',
   'App Shell',
   'Master–Detail',
+  'Commerce',
+  'States',
 ] as const
 
 export interface ReferenceCategory {

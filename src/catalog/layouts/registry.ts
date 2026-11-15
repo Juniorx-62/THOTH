@@ -25,9 +25,16 @@ import AppShell from './screens/AppShell'
 import appShellSrc from './screens/AppShell.tsx?raw'
 import MasterDetail from './screens/MasterDetail'
 import masterDetailSrc from './screens/MasterDetail.tsx?raw'
+import Checkout from './screens/Checkout'
+import checkoutSrc from './screens/Checkout.tsx?raw'
+import Pricing from './screens/Pricing'
+import pricingSrc from './screens/Pricing.tsx?raw'
+import ErrorPages from './screens/ErrorPages'
+import errorPagesSrc from './screens/ErrorPages.tsx?raw'
 
 const ADDED = '2026-11-14T14:00:00Z'
 const ADDED_BATCH_4 = '2026-11-15T12:00:00Z'
+const ADDED_BATCH_6 = '2026-11-15T18:00:00Z'
 const withParts = (name: string, source: string) => [
   { name, source },
   { name: 'parts.tsx', source: parts },
@@ -235,5 +242,56 @@ export const layoutRegistry: LayoutDefinition[] = [
     ],
     Component: Analytics,
     files: withParts('Analytics.tsx', analyticsSrc),
+  }),
+  defineLayout({
+    id: 'checkout',
+    name: 'Checkout',
+    description:
+      'Short payment form beside the order summary: card brand detected while typing, input masks, a discount code, errors on submit with focus on the first one, and a success state.',
+    category: 'Commerce',
+    tags: ['payment', 'form', 'validation', 'order summary', 'coupon'],
+    addedAt: ADDED_BATCH_6,
+    grid: 'Fluid form · 340px summary · summary folds into a toggle below 768px of frame width',
+    structure: [
+      { name: 'Order summary', detail: 'Items, discount code, subtotal, tax and total; a “Show order summary · $X” toggle on narrow frames.' },
+      { name: 'Contact', detail: 'Email for the receipt with autocomplete.' },
+      { name: 'Payment', detail: 'Name, card number (grouped, brand detected), expiry MM/YY, CVC and postal code with cc-* autocomplete.' },
+      { name: 'Submit', detail: 'Validation on submit only; each error sits under its field and focus moves to the first; Pay shows the total and a loading state.' },
+    ],
+    Component: Checkout,
+    files: [{ name: 'Checkout.tsx', source: checkoutSrc }],
+  }),
+  defineLayout({
+    id: 'pricing',
+    name: 'Pricing',
+    description: 'Monthly/yearly switch that updates every price, three plans with one featured, a comparison table and an FAQ.',
+    category: 'Commerce',
+    tags: ['plans', 'marketing', 'billing period', 'comparison', 'faq'],
+    addedAt: ADDED_BATCH_6,
+    grid: 'Centered header · 3-col plans (stacked below 768px) · scrollable comparison table · 672px FAQ',
+    structure: [
+      { name: 'Header', detail: 'Headline, pricing note and a segmented monthly/yearly switch with the saving spelled out.' },
+      { name: 'Plans', detail: 'Name, audience, price per seat, primary action and features; the featured plan is outlined and labelled.' },
+      { name: 'Comparison', detail: 'Feature × plan table with labelled check/minus icons; scrolls inside its own box on narrow frames.' },
+      { name: 'FAQ', detail: 'Accordion of billing questions.' },
+    ],
+    Component: Pricing,
+    files: [{ name: 'Pricing.tsx', source: pricingSrc }],
+  }),
+  defineLayout({
+    id: 'error-pages',
+    name: 'Error Pages',
+    description: '404, 403, 401, 500, 503 and offline in one shell — what happened, whose fault it is and the single useful next step.',
+    category: 'States',
+    tags: ['404', 'errors', 'maintenance', 'offline', 'empty states'],
+    addedAt: ADDED_BATCH_6,
+    grid: 'Centered column · max 448px',
+    structure: [
+      { name: 'Code + icon', detail: 'Large muted code (decorative) and an icon for the situation.' },
+      { name: 'Message', detail: 'A plain title and one sentence on cause and safety (“your data is safe”).' },
+      { name: 'Actions', detail: 'Go home / request access / sign in / retry; 503 counts down to an automatic retry; 500 offers a copyable error ID.' },
+    ],
+    Component: ErrorPages,
+    files: [{ name: 'ErrorPages.tsx', source: errorPagesSrc }],
   }),
 ]

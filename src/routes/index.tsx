@@ -128,12 +128,12 @@ function Dashboard() {
       </PageHeader>
 
       {/* Library overview — counts come from the registries and your local data */}
-      <section aria-label="Library overview" className="mb-10 grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <section aria-label="Library overview" className="mb-10 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
         <Overview to="/components" icon={Blocks} label="Components" value={catalog.components.length} detail={`${componentCats} categories`} />
         <Overview to="/animations" icon={FlaskConical} label="Animations" value={catalog.animations.length} detail={`${animationCategories.length} categories`} />
         <Overview to="/layouts" icon={PanelsTopLeft} label="Layouts" value={catalog.layouts.length} detail="SaaS & admin" />
         <Overview to="/inspiration" icon={Lightbulb} label="References" value={refStatus === 'loading' ? null : refs.items.length} detail="on your board" />
-        <Overview to="/favorites" icon={Star} label="Favorites" value={favStatus === 'loading' ? null : favs.items.length} detail="starred items" />
+        <Overview to="/favorites" icon={Star} label="Favorites" value={favStatus === 'loading' ? null : favs.items.length} detail="starred items" className="col-span-2 lg:col-span-1" />
       </section>
 
       <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
@@ -355,12 +355,13 @@ function QuickAction({ to, icon: Icon, label }: { to: string; icon: LucideIcon; 
   )
 }
 
-function Overview({ to, icon: Icon, label, value, detail }: { to: string; icon: LucideIcon; label: string; value: number | null; detail: ReactNode }) {
+function Overview({ to, icon: Icon, label, value, detail, className }: { to: string; icon: LucideIcon; label: string; value: number | null; detail: ReactNode; className?: string }) {
   return (
     <Link
       to={to}
       className={cn(
-        'group flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-[var(--shadow-highlight)] transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring',
+        'group flex flex-col gap-2 rounded-xl border border-border bg-surface p-3 shadow-[var(--shadow-highlight)] transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring sm:gap-3 sm:p-4',
+        className,
       )}
     >
       <span className="flex items-center justify-between">

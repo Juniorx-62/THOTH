@@ -191,6 +191,7 @@ export function Drawer({
                     <span aria-hidden className="mx-1 h-4 w-px bg-border" />
                   </div>
                 )}
+                {!hideHeader && (
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
@@ -199,6 +200,7 @@ export function Drawer({
                 >
                   <X className="size-4" aria-hidden />
                 </button>
+                )}
               </header>
               <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
               {footer && (

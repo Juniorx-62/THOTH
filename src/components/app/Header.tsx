@@ -33,7 +33,7 @@ function useBreadcrumbs(): CrumbData[] {
 }
 
 export function Header() {
-  const { setPaletteOpen, setShortcutsOpen, setMobileNavOpen } = useShell()
+  const { setPaletteOpen, setShortcutsOpen, mobileNavOpen, setMobileNavOpen } = useShell()
   const crumbs = useBreadcrumbs()
   // Separate the sticky header from content only once something scrolls under it.
   const [scrolled, setScrolled] = useState(false)
@@ -55,11 +55,12 @@ export function Header() {
         type="button"
         onClick={() => setMobileNavOpen(true)}
         aria-label="Open navigation"
+        aria-expanded={mobileNavOpen}
         className="-ml-1.5 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
       >
         <Menu className="size-4" aria-hidden />
       </button>
-      <Link to="/" aria-label="THOTH — dashboard" className="rounded-md lg:hidden">
+      <Link to="/" aria-label="THOTH — dashboard" className="grid size-8 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
         <ThothSymbol size={20} />
       </Link>
 
@@ -68,7 +69,11 @@ export function Header() {
         maxItems={3}
         items={[{ label: 'Home', href: '/', icon: <House aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
         renderLink={(crumb, className) => (
-          <Link to={crumb.href!} className={className} aria-label={crumb.label === 'Home' ? 'Home' : undefined}>
+          <Link
+            to={crumb.href!}
+            className={cn(className, 'relative after:absolute after:-inset-x-1.5 after:-inset-y-2')}
+            aria-label={crumb.label === 'Home' ? 'Home' : undefined}
+          >
             {crumb.icon}
             {crumb.label !== 'Home' && crumb.label}
           </Link>
@@ -89,7 +94,7 @@ export function Header() {
             type="button"
             onClick={() => setShortcutsOpen(true)}
             aria-label="Keyboard shortcuts"
-            className="hidden size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring sm:grid"
+            className="hidden size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring sm:pointer-fine:grid"
           >
             <Keyboard className="size-4" aria-hidden />
           </button>

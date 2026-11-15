@@ -14,6 +14,7 @@ import {
   Plus,
   Search,
   Sun,
+  X,
   type LucideIcon,
 } from 'lucide-react'
 import { Dialog, Kbd } from '~/components/ui'
@@ -166,7 +167,7 @@ export function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Search components, animations, layouts, references…"
+            placeholder="Search everything…"
             aria-label="Search"
             role="combobox"
             aria-expanded
@@ -174,7 +175,15 @@ export function CommandPalette() {
             aria-activedescendant={rows[active] ? `palette-row-${active}` : undefined}
             className="h-13 min-w-0 flex-1 bg-transparent text-md text-fg outline-none placeholder:text-fg-subtle"
           />
-          <Kbd keys="Esc" />
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(false)}
+            aria-label="Close search"
+            className="-mr-1.5 grid min-h-8 min-w-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <Kbd keys="Esc" className="pointer-coarse:hidden" />
+            <X className="hidden size-4 pointer-coarse:block" aria-hidden />
+          </button>
         </div>
         <div ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto p-2">
           {rows.length === 0 && (
@@ -221,7 +230,7 @@ export function CommandPalette() {
             )
           })}
         </div>
-        <div className="flex items-center gap-4 border-t border-border bg-background-subtle/60 px-4 py-2 text-xs text-fg-subtle">
+        <div className="flex items-center gap-4 border-t border-border bg-background-subtle/60 px-4 py-2 text-xs text-fg-subtle pointer-coarse:hidden">
           <span className="inline-flex items-center gap-1.5">
             <Kbd keys="↑" /> <Kbd keys="↓" /> navigate
           </span>

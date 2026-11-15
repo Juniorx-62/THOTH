@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { Moon, PanelLeftClose, PanelLeftOpen, Search, Sun } from 'lucide-react'
+import { Moon, PanelLeftClose, PanelLeftOpen, Search, Sun, X } from 'lucide-react'
 import { ThothLogo, ThothSymbol } from '~/components/brand/Logo'
 import { Kbd, Tooltip } from '~/components/ui'
 import { catalog } from '~/catalog'
@@ -123,7 +123,16 @@ function NavLink({
   )
 }
 
-export function SidebarContent({ collapsed = false, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
+export function SidebarContent({
+  collapsed = false,
+  onNavigate,
+  onClose,
+}: {
+  collapsed?: boolean
+  onNavigate?: () => void
+  /** Drawer mode: shows a close button beside the logo. */
+  onClose?: () => void
+}) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const counts = useCounts()
   const { setPaletteOpen } = useShell()
@@ -141,6 +150,16 @@ export function SidebarContent({ collapsed = false, onNavigate }: { collapsed?: 
         >
           {collapsed ? <ThothSymbol size={22} /> : <ThothLogo size={20} />}
         </Link>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close navigation"
+            className="-mr-1.5 ml-auto grid size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        )}
       </div>
 
       <div className={cn('pb-2', collapsed ? 'flex justify-center' : 'px-3')}>
@@ -166,7 +185,7 @@ export function SidebarContent({ collapsed = false, onNavigate }: { collapsed?: 
           >
             <Search className="size-3.5" aria-hidden />
             <span className="flex-1 text-left">Search…</span>
-            <Kbd keys="mod+k" />
+            <Kbd keys="mod+k" className="pointer-coarse:hidden" />
           </button>
         )}
       </div>

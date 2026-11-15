@@ -59,7 +59,7 @@ function MobileNav() {
   useEffect(() => setMobileNavOpen(false), [pathname, setMobileNavOpen])
   return (
     <Drawer open={mobileNavOpen} onOpenChange={setMobileNavOpen} side="left" title="Navigation" hideHeader className="w-[min(288px,86vw)]">
-      <SidebarContent onNavigate={() => setMobileNavOpen(false)} />
+      <SidebarContent onNavigate={() => setMobileNavOpen(false)} onClose={() => setMobileNavOpen(false)} />
     </Drawer>
   )
 }

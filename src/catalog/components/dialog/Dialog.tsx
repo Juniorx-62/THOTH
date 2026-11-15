@@ -28,7 +28,7 @@ export interface DialogProps {
    * so the click visibly did something without losing work.
    */
   dismissible?: boolean
-  /** Hide the visible header (title is still announced). */
+  /** Hide the visible header (title is still announced). The close button goes too: render a visible one of your own. */
   hideHeader?: boolean
   className?: string
   children?: ReactNode
@@ -134,6 +134,7 @@ export function Dialog({
                     </p>
                   )}
                 </div>
+                {!hideHeader && (
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
@@ -142,6 +143,7 @@ export function Dialog({
                 >
                   <X className="size-4" aria-hidden />
                 </button>
+                )}
               </header>
               {children && <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>}
               {footer && (

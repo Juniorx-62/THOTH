@@ -60,9 +60,13 @@ function StorageStatus({ collapsed }: { collapsed: boolean }) {
       </Tooltip>
     )
   return (
-    <div className="flex items-center gap-2 px-2.5 py-1 text-xs text-fg-subtle" aria-live="polite">
+    // min-w-0 + flex-1 let the label give up space (truncating) instead of pushing
+    // the theme and collapse buttons past the sidebar edge — e.g. when translated.
+    <div className="flex min-w-0 flex-1 items-center gap-2 py-1 pl-2.5 text-xs text-fg-subtle" aria-live="polite">
       {dot}
-      <span className="truncate">{label}</span>
+      <span className="truncate" title={label}>
+        {label}
+      </span>
     </div>
   )
 }
@@ -201,7 +205,7 @@ export function SidebarContent({ collapsed = false, onNavigate }: { collapsed?: 
         />
         <div className={cn('flex items-center gap-1', collapsed ? 'flex-col' : 'justify-between')}>
           <StorageStatus collapsed={collapsed} />
-          <div className={cn('flex items-center gap-0.5', collapsed && 'flex-col')}>
+          <div className={cn('flex shrink-0 items-center gap-0.5', collapsed && 'flex-col')}>
             <Tooltip content={theme === 'dark' ? 'Light theme' : 'Dark theme'} shortcut="T" side={collapsed ? 'right' : 'top'}>
               <button
                 type="button"

@@ -10,7 +10,6 @@ import { recordView } from '~/data/stores/history'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
-import { SourceEquivalents } from '~/features/sources/SourceParts'
 import { cn } from '~/lib/utils'
 
 export const Route = createFileRoute('/layouts/$layoutId')({
@@ -83,10 +82,6 @@ function LayoutDetail() {
               </li>
             ))}
           </ol>
-          <div className="mt-8">
-            <SectionHeader title="In the source projects" />
-            <SourceEquivalents kind="layout" id={def.id} />
-          </div>
         </section>
         <section className="min-w-0">
           <SectionHeader title="Implementation" />

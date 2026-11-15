@@ -10,7 +10,6 @@ import {
   Settings,
   SlidersHorizontal,
   Star,
-  Waypoints,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -53,7 +52,6 @@ export const navGroups: NavGroup[] = [
       { id: 'design-system', label: 'Design System', to: '/design-system', icon: Palette, shortcut: 'g s', description: 'Tokens: colour, type, space, shape' },
       { id: 'code', label: 'Code Playground', to: '/code', icon: Code2, shortcut: 'g e', description: 'Sandboxed editor with live preview' },
       { id: 'inspiration', label: 'Inspiration', to: '/inspiration', icon: Lightbulb, shortcut: 'g i', description: 'Your saved references' },
-      { id: 'sources', label: 'Sources', to: '/sources', icon: Waypoints, shortcut: 'g o', description: 'Reference projects and coverage' },
     ],
   },
 ]

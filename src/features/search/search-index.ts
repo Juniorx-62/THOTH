@@ -1,12 +1,11 @@
 import { catalog } from '~/catalog'
 import { guides } from '~/catalog/guides'
 import { animationCategories, componentCategories, findReferenceCategory } from '~/catalog/categories'
-import { coverageLabels, getSourceProject, sourceCapabilities, sourceProjects, sourceScreens, type SourceId } from '~/catalog/sources'
 import { allNavItems } from '~/components/app/navigation'
 import type { ItemKind, Reference } from '~/data/types'
 import { searchItems, type SearchField } from '~/lib/search'
 
-export type SearchKind = ItemKind | 'page' | 'category' | 'source'
+export type SearchKind = ItemKind | 'page' | 'category'
 
 export interface SearchEntry {
   key: string
@@ -28,7 +27,6 @@ export const kindLabels: Record<SearchKind, string> = {
   example: 'Code examples',
   reference: 'Inspiration',
   category: 'Categories',
-  source: 'Sources',
 }
 
 /** Static entries — built once from the catalog registries. */
@@ -116,44 +114,7 @@ function buildCatalogEntries(): SearchEntry[] {
     description: g.summary,
     to: `/guides/${g.id}`,
   }))
-  return [...pages, ...guideEntries, ...components, ...animations, ...layouts, ...examples, ...categories, ...sourceEntries()]
-}
-
-/** Reference sources: the projects, their screen sheets and the capabilities THOTH lacks or can enrich. */
-function sourceEntries(): SearchEntry[] {
-  const projects: SearchEntry[] = sourceProjects.map((s) => ({
-    key: `source:${s.id}`,
-    kind: 'source',
-    title: s.name,
-    subtitle: `Source · ${s.kind}`,
-    tags: s.stack,
-    description: s.summary,
-    to: `/sources/${s.id}`,
-  }))
-  const screens: SearchEntry[] = sourceScreens.map((sc) => ({
-    key: `source:screen:${sc.id}`,
-    kind: 'source',
-    title: sc.title,
-    subtitle: `${getSourceProject(sc.source)?.name} screen · ${sc.type}`,
-    tags: [sc.sourceTitle, sc.type],
-    description: sc.patterns.join(' '),
-    to: `/sources/${sc.source}?tab=screens`,
-  }))
-  const capabilities: SearchEntry[] = sourceCapabilities
-    .filter((c) => c.status === 'gap' || c.status === 'enrich')
-    .map((c) => {
-      const source = c.best ?? (Object.keys(c.sources)[0] as SourceId)
-      return {
-        key: `source:cap:${c.id}`,
-        kind: 'source',
-        title: c.name,
-        subtitle: `${coverageLabels[c.status].label} · ${getSourceProject(source)?.name}`,
-        tags: Object.values(c.sources).map((p) => p.name),
-        description: c.note ?? '',
-        to: `/sources/${source}#cap-${c.id}`,
-      }
-    })
-  return [...projects, ...screens, ...capabilities]
+  return [...pages, ...guideEntries, ...components, ...animations, ...layouts, ...examples, ...categories]
 }
 
 let cached: SearchEntry[] | null = null

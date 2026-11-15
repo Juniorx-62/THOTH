@@ -93,10 +93,7 @@ TanStack Start, com file routes em `src/routes` (`routeTree.gen.ts` é gerado au
 | `layouts/index.tsx`, `layouts/$layoutId.tsx` | `/layouts` | |
 | `code.tsx` + `code.lazy.tsx` | `/code` | `?component=` / `?example=` / `?new=1`; o editor fica no chunk lazy |
 | `inspiration.tsx` | `/inspiration` | `?ref=` abre o drawer; `?new=1` abre o formulário |
-| `sources/index.tsx`, `sources/$sourceId.tsx` | `/sources`, `/sources/:id` | `?tab=capabilities\|screens\|captures&status=`; `#cap-<id>` rola até a capacidade |
 | `favorites.tsx`, `settings.tsx` | | |
-
-`/components`, `/animations` e `/layouts` aceitam `?source=orthos|4selet-v2|4squad` (filtro "Equivalent in").
 
 Rotas dinâmicas usam `loader` (404 real via `notFound()` para ids inexistentes) e devolvem `crumb`. O breadcrumb do header combina `staticData.trail` com o `crumb`.
 
@@ -109,22 +106,6 @@ Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio
 - as dependências mostradas são detectadas lendo os imports reais (`lib/code/dependencies.ts`).
 
 `definition.tsx` contém apenas os metadados do catálogo: descrição, categoria, tags, schema de controles, variantes, estados, gerador de snippet, referência e notas de acessibilidade.
-
-## Fontes de referência (`src/catalog/sources`)
-
-Registro declarativo dos projetos estudados como referência (Orthos UI, 4Selet V2, 4Squad). A análise completa está em `docs/reference-ecosystem/`.
-
-| Arquivo | Conteúdo |
-| --- | --- |
-| `types.ts` | `SourceProject`, `SourceCapability`, `SourceScreen`, `SourceOrigin`, estratégias A–D, status de cobertura |
-| `projects.ts` | as 3 fontes: stack real, licença, se roda sem alterar o repositório, pontos fortes e cuidados |
-| `capabilities.ts` | o inventário consolidado como dado: cada capacidade com o nome em cada fonte, o status no THOTH (covered / enrich / gap / excluded), a prioridade e os itens equivalentes do catálogo |
-| `screens.ts` | fichas de tela (estratégia D), com captura quando a fonte roda estática |
-| `index.ts` | helpers: `originsFor`, `sourcesFor`, `coverageStats`, `countBySource` |
-
-**Independência.** Os caminhos (`ref`, `entryPoints`) são texto informativo. Nada no app importa, lê ou observa os diretórios de origem, então renomear, mover ou apagar essas pastas não afeta o THOTH. As capturas ficam versionadas em `public/sources/`.
-
-**Origem.** A ligação de um item do catálogo com uma fonte é calculada a partir de `capabilities.ts` (`thoth: [...]`), sem campo nas definições. Hoje toda ligação é `equivalent` (mesmo papel, construído de forma independente). Itens reconstruídos a partir de uma fonte nos próximos lotes passam a `derived`, com a licença registrada em `SourceOrigin.license`.
 
 ## Tokens e temas
 

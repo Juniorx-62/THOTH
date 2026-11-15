@@ -6,22 +6,18 @@ import { componentCategories } from '~/catalog/categories'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Button, EmptyState, Input, Kbd, buttonClasses } from '~/components/ui'
 import { ComponentCard } from '~/features/library/ComponentCard'
-import { SourceFilter } from '~/features/sources/SourceParts'
-import { countBySource, isSourceId, sourcesFor, type SourceId } from '~/catalog/sources'
 import { searchItems } from '~/lib/search'
 import { cn } from '~/lib/utils'
 
 interface LibrarySearch {
   category?: string
   q?: string
-  source?: SourceId
 }
 
 export const Route = createFileRoute('/components/')({
   validateSearch: (s: Record<string, unknown>): LibrarySearch => ({
     category: typeof s.category === 'string' ? s.category : undefined,
     q: typeof s.q === 'string' && s.q ? s.q : undefined,
-    source: isSourceId(s.source) ? s.source : undefined,
   }),
   head: () => ({ meta: [{ title: 'Components · THOTH' }] }),
   staticData: { crumb: 'Components', trail: [{ label: 'Library' }] },
@@ -29,23 +25,19 @@ export const Route = createFileRoute('/components/')({
 })
 
 function LibraryPage() {
-  const { category, q = '', source } = Route.useSearch()
+  const { category, q = '' } = Route.useSearch()
   const navigate = useNavigate({ from: '/components/' })
   const setSearch = (patch: LibrarySearch) => navigate({ search: (s) => ({ ...s, ...patch }), replace: true })
 
-  const sourceCounts = useMemo(() => countBySource(catalog.components.map((c) => sourcesFor('component', c.id))), [])
-
   const results = useMemo(() => {
-    const scoped = catalog.components.filter(
-      (c) => (!category || c.category === category) && (!source || sourcesFor('component', c.id).has(source)),
-    )
+    const scoped = category ? catalog.components.filter((c) => c.category === category) : catalog.components
     return searchItems(scoped, q, (c) => [
       { value: c.name, weight: 4 },
       { value: c.tags, weight: 2.5 },
       { value: componentCategories.find((x) => x.id === c.category)?.name ?? '', weight: 2 },
       { value: c.description, weight: 1 },
     ])
-  }, [category, q, source])
+  }, [category, q])
 
   const counts = useMemo(() => {
     const m = new Map<string, number>()
@@ -119,8 +111,6 @@ function LibraryPage() {
             </span>
           </div>
 
-          <SourceFilter value={source} onChange={(s) => setSearch({ source: s })} counts={sourceCounts} />
-
           {activeCategory && <p className="-mt-1 text-sm text-fg-muted">{activeCategory.description}</p>}
 
           {results.length === 0 ? (
@@ -130,7 +120,7 @@ function LibraryPage() {
               title={q ? `No components match “${q}”` : 'No components in this category yet'}
               description={q ? 'Try a tag like “keyboard” or “form”, or clear the category filter.' : 'Add one in src/catalog/components — see docs/ADDING_CONTENT.md.'}
               actions={
-                <Button variant="secondary" onClick={() => setSearch({ q: undefined, category: undefined, source: undefined })}>
+                <Button variant="secondary" onClick={() => setSearch({ q: undefined, category: undefined })}>
                   Clear filters
                 </Button>
               }

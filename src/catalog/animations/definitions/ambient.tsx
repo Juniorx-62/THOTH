@@ -4,10 +4,9 @@ import { cssAnimation } from '../runtime'
 import type { AnimationDemoProps } from '../../types'
 
 /*
- * Ambient motion — continuous, decorative backgrounds and strips. Rebuilt for
- * THOTH from the Orthos UI movement family (marquee, aurora, retro grid) and
- * the 4Selet V2 flickering grid; no code copied. Every demo pauses with the
- * lab, and real pages must stop them under prefers-reduced-motion.
+ * Ambient motion — continuous, decorative backgrounds and strips (marquee,
+ * aurora, retro grid, flickering grid). Every demo pauses with the lab, and
+ * real pages must stop them under prefers-reduced-motion.
  */
 
 const ADDED = '2026-11-15T15:30:00Z'

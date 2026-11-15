@@ -8,13 +8,10 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference } from '~/components/app/preferences'
 import { Badge, EmptyState, Tabs } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { SourceFilter } from '~/features/sources/SourceParts'
-import { countBySource, isSourceId, sourcesFor, type SourceId } from '~/catalog/sources'
 
 export const Route = createFileRoute('/animations/')({
-  validateSearch: (s: Record<string, unknown>): { category?: string; source?: SourceId } => ({
+  validateSearch: (s: Record<string, unknown>): { category?: string } => ({
     category: typeof s.category === 'string' ? s.category : undefined,
-    source: isSourceId(s.source) ? s.source : undefined,
   }),
   head: () => ({ meta: [{ title: 'Animation Lab · THOTH' }] }),
   staticData: { crumb: 'Animation Lab', trail: [{ label: 'Library' }] },
@@ -29,17 +26,10 @@ const triggerInfo = {
 }
 
 function AnimationLab() {
-  const { category, source } = Route.useSearch()
+  const { category } = Route.useSearch()
   const navigate = useNavigate({ from: '/animations/' })
   const reduced = useReducedMotionPreference()
-  const list = useMemo(
-    () =>
-      catalog.animations.filter(
-        (a) => (!category || a.category === category) && (!source || sourcesFor('animation', a.id).has(source)),
-      ),
-    [category, source],
-  )
-  const sourceCounts = useMemo(() => countBySource(catalog.animations.map((a) => sourcesFor('animation', a.id))), [])
+  const list = useMemo(() => (category ? catalog.animations.filter((a) => a.category === category) : catalog.animations), [category])
 
   return (
     <Page>
@@ -56,9 +46,9 @@ function AnimationLab() {
       <Tabs
         aria-label="Animation categories"
         variant="pills"
-        className="mb-3"
+        className="mb-6"
         value={category ?? 'all'}
-        onValueChange={(v) => navigate({ search: (s) => ({ ...s, category: v === 'all' ? undefined : v }), replace: true })}
+        onValueChange={(v) => navigate({ search: { category: v === 'all' ? undefined : v }, replace: true })}
         items={[
           { id: 'all', label: 'All', badge: catalog.animations.length },
           ...animationCategories.map((c) => ({
@@ -68,18 +58,8 @@ function AnimationLab() {
           })),
         ]}
       />
-      <SourceFilter
-        className="mb-6"
-        value={source}
-        onChange={(s) => navigate({ search: (prev) => ({ ...prev, source: s }), replace: true })}
-        counts={sourceCounts}
-      />
       {list.length === 0 ? (
-        <EmptyState
-          variant="dashed"
-          title={source ? 'No animations here have an equivalent in that source' : 'No animations in this category yet'}
-          description={source ? 'Clear the source filter or pick another category.' : 'Add one in src/catalog/animations/definitions.'}
-        />
+        <EmptyState variant="dashed" title="No animations in this category yet" description="Add one in src/catalog/animations/definitions." />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((a) => (

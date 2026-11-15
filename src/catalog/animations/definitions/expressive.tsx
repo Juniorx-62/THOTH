@@ -5,9 +5,8 @@ import { cssAnimation, toTransition, transitionCode } from '../runtime'
 import type { AnimationDemoProps } from '../../types'
 
 /*
- * Expressive motion — rebuilt for THOTH from the Orthos UI movement family
- * (text effects, 3D cards, spotlight, morphing icons). Native React + Motion,
- * no code copied; see /sources/orthos.
+ * Expressive motion — text effects, 3D cards, spotlight and morphing icons.
+ * Native React + Motion.
  */
 
 const ADDED = '2026-11-15T15:00:00Z'

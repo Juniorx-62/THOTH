@@ -130,4 +130,3 @@ Varredura com o detector depois das correções. “Limpo” significa: sem rola
 - Os testes rodaram no Chromium do navegador integrado, com viewport emulado. Safari e Firefox não foram testados.
 - A medição do LayoutFrame depende de JavaScript: sem JS, a moldura fica oculta, em vez de aparecer cortada como antes.
 - O limite de duas colunas (896px de conteúdo) foi escolhido para manter a prévia com pelo menos ~550px ao lado de um painel de 320–340px. Com a sidebar recolhida a 1024, o conteúdo tem 889px e continua em uma coluna.
-- Outra sessão trabalhava ao mesmo tempo no repositório: `src/routes/sources`, `src/features/sources`, `src/catalog/sources`, `public/sources`, a navegação e `routeTree.gen.ts`. Esses arquivos **não** fazem parte desta auditoria nem deste commit. O typecheck do diretório compartilhado acusa um erro em `src/catalog/sources/index.ts`, que pertence a esse trabalho em andamento.

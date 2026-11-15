@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="brand/logo/thoth-horizontal-inverse.svg" alt="THOTH" width="260">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/thoth-horizontal-inverse.svg">
+    <img src="brand/logo/thoth-horizontal.svg" alt="THOTH" width="260">
+  </picture>
 </p>
 
 <p align="center"><strong>Frontend Design Laboratory</strong> · componentes, animações, layouts, design tokens, código e referências num só lugar.</p>

@@ -21,14 +21,57 @@ import Settings from './screens/Settings'
 import settingsSrc from './screens/Settings.tsx?raw'
 import Users from './screens/Users'
 import usersSrc from './screens/Users.tsx?raw'
+import AppShell from './screens/AppShell'
+import appShellSrc from './screens/AppShell.tsx?raw'
+import MasterDetail from './screens/MasterDetail'
+import masterDetailSrc from './screens/MasterDetail.tsx?raw'
 
 const ADDED = '2026-11-14T14:00:00Z'
+const ADDED_BATCH_4 = '2026-11-15T12:00:00Z'
 const withParts = (name: string, source: string) => [
   { name, source },
   { name: 'parts.tsx', source: parts },
 ]
 
 export const layoutRegistry: LayoutDefinition[] = [
+  defineLayout({
+    id: 'app-shell',
+    name: 'App Shell',
+    description:
+      'Application frame whose sidebar collapses to an icon rail that peeks open on hover, resizes by dragging (or arrow keys) and turns into an off-canvas drawer on narrow frames.',
+    category: 'App Shell',
+    tags: ['sidebar', 'collapsible', 'resizable', 'navigation', 'drawer', 'workspace switcher'],
+    addedAt: ADDED_BATCH_4,
+    grid: '56px rail ↔ 200–360px sidebar · fluid main · drawer below 768px of frame width',
+    structure: [
+      { name: 'Workspace switcher', detail: 'Logo, workspace name and plan; just the logo in the rail.' },
+      { name: 'Grouped navigation', detail: 'Counts and attention dots; in the rail, labels become tooltips and dots stay visible.' },
+      { name: 'Collapse + resize', detail: 'Collapse to a 56px rail that peeks open after a short hover; drag the edge or use ← → (Shift for bigger steps), double-click resets.' },
+      { name: 'Top bar', detail: 'Hamburger (narrow only), breadcrumb, search, notifications, account.' },
+      { name: 'Drawer', detail: 'Below 768px the same navigation opens as a modal drawer with a scrim; Escape closes it.' },
+    ],
+    Component: AppShell,
+    files: withParts('AppShell.tsx', appShellSrc),
+  }),
+  defineLayout({
+    id: 'master-detail',
+    name: 'Master–Detail',
+    description:
+      'Filterable list beside the selected item: search, status filter with counts, arrow-key navigation, previous/next in the detail — and one pane at a time on narrow frames.',
+    category: 'Master–Detail',
+    tags: ['list', 'detail', 'inbox', 'split view', 'keyboard', 'filters'],
+    addedAt: ADDED_BATCH_4,
+    grid: '340px list · fluid detail · single pane below 768px of frame width',
+    structure: [
+      { name: 'List header', detail: 'Title with the visible count, search and a segmented status filter with counts.' },
+      { name: 'List', detail: 'Unread dot, subject, requester, age and status; ↑ ↓ move the selection.' },
+      { name: 'Detail header', detail: 'ID, subject and status beside “3 of 6” with previous/next buttons.' },
+      { name: 'Conversation + reply', detail: 'Message thread and a reply box with secondary and primary actions.' },
+      { name: 'Narrow frames', detail: 'The list fills the frame; choosing an item shows the detail with a Back button.' },
+    ],
+    Component: MasterDetail,
+    files: [{ name: 'MasterDetail.tsx', source: masterDetailSrc }],
+  }),
   defineLayout({
     id: 'dashboard-overview',
     name: 'Dashboard Overview',
@@ -49,15 +92,16 @@ export const layoutRegistry: LayoutDefinition[] = [
   defineLayout({
     id: 'settings',
     name: 'Settings Page',
-    description: 'Section navigation with label/field rows and a sticky save bar that only activates when something changed.',
+    description:
+      'Section navigation with label/field rows and a save bar that exists only while values differ from what was saved — reverting by hand hides it again; ⌘/Ctrl+S saves.',
     category: 'Settings',
-    tags: ['form', 'preferences', 'sticky footer', 'sections'],
+    tags: ['form', 'preferences', 'save bar', 'sections', 'dirty state'],
     addedAt: ADDED,
     grid: '192px section nav · 200px label column · fluid fields',
     structure: [
-      { name: 'Section nav', detail: 'Vertical list on wide frames, horizontal scroller on narrow ones.' },
+      { name: 'Section nav', detail: 'Vertical list on wide frames, horizontal scroller on narrow ones; a dot marks sections with unsaved edits.' },
       { name: 'Setting groups', detail: 'Two-column rows: description on the left, controls on the right.' },
-      { name: 'Save bar', detail: 'Sticky at the bottom; shows “Unsaved changes” and enables actions.' },
+      { name: 'Save bar', detail: 'useDirty compares with the saved snapshot; the bar shows the change count, Discard restores, Save commits.' },
     ],
     Component: Settings,
     files: [{ name: 'Settings.tsx', source: settingsSrc }],
@@ -128,16 +172,18 @@ export const layoutRegistry: LayoutDefinition[] = [
   }),
   defineLayout({
     id: 'permissions-matrix',
-    name: 'Permissions Matrix',
-    description: 'Roles × capabilities grid grouped by area, with a locked owner column and dirty-state save.',
+    name: 'Roles & Permissions',
+    description:
+      'Permission tree per role — checking a permission grants its area, clearing an area clears its children, partial areas show a mixed state, locks state their reason — plus the roles × capabilities matrix, sharing one draft and save bar.',
     category: 'Permissions',
-    tags: ['rbac', 'roles', 'matrix', 'checkbox'],
+    tags: ['rbac', 'roles', 'tree', 'matrix', 'checkbox', 'save bar'],
     addedAt: ADDED,
-    grid: 'Capability column · one 96px column per role · horizontal scroll under 560px',
+    grid: '220px role list · fluid permission tree — or capability column · one 96px column per role',
     structure: [
-      { name: 'Column headers', detail: 'One per role; owner is always granted.' },
-      { name: 'Row groups', detail: 'colgroup headings split capabilities by area.' },
-      { name: 'Cells', detail: 'Labelled checkboxes (“Editor: Roll back”).' },
+      { name: 'View switch', detail: '“By role” (tree) or “Matrix” (all roles side by side).' },
+      { name: 'Role list', detail: 'Live “N of M permissions” per role; a dot marks roles with unsaved changes; the owner is locked.' },
+      { name: 'Permission tree', detail: 'Area checkbox with mixed state above indented permissions; owner-only permissions are locked with the reason beside them.' },
+      { name: 'Reset + save bar', detail: 'Reset a role to its defaults; the save bar counts changed roles and discards back to the saved state.' },
     ],
     Component: Permissions,
     files: [{ name: 'Permissions.tsx', source: permissionsSrc }],

@@ -69,7 +69,7 @@ function LayoutDetail() {
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
-        <section>
+        <section className="min-w-0">
           <SectionHeader title="Structure" />
           <p className="mb-4 font-mono text-xs text-fg-muted">{def.grid}</p>
           <ol className="flex flex-col gap-3">

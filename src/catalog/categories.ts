@@ -94,6 +94,8 @@ export const layoutCategories = [
   'Onboarding',
   'Profile',
   'Analytics',
+  'App Shell',
+  'Master–Detail',
 ] as const
 
 export interface ReferenceCategory {

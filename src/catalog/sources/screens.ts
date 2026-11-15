@@ -99,7 +99,7 @@ export const sourceScreens: SourceScreen[] = [
     type: 'Management',
     ref: 'resources/views/account/support-tickets/index.blade.php',
     patterns: ['KPIs, filter bar, table and detail sheet', 'Attachment previews', 'Generous empty state'],
-    thothLayout: 'admin-table',
+    thothLayout: 'master-detail',
   },
   {
     id: '4selet-webhooks',
@@ -212,6 +212,7 @@ export const sourceScreens: SourceScreen[] = [
     type: 'Workflow',
     ref: 'frontend/src/components/console/PainelConta.tsx',
     patterns: ['“Approve and next”', 'A / R keyboard shortcuts', 'Reserved side panel; send back with a note'],
+    thothLayout: 'master-detail',
   },
   {
     id: '4squad-agenda',

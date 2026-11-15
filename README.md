@@ -17,7 +17,7 @@ THOTH é um laboratório pessoal de frontend, local-first. Tudo o que aparece ne
 | **Playground** | `/playground/:id` | Preview em destaque, painel de propriedades gerado por schema, tema claro/escuro, fundos, larguras de viewport e código ao vivo |
 | **Animation Lab** | `/animations` | 26 receitas em 9 categorias, com play/pause/restart, duração, delay, easing (com curva), parâmetros extras e código ao vivo; respeita `prefers-reduced-motion` |
 | **Design System Studio** | `/design-system` | Edição de cores (com checagem de contraste WCAG), tipografia, espaçamento, raios, sombras, bordas e opacidade; preview em componentes reais; exporta CSS ou JSON |
-| **Layout Gallery** | `/layouts` | 10 telas SaaS/admin responsivas (via container queries), com anatomia e código |
+| **Layout Gallery** | `/layouts` | 12 telas SaaS/admin responsivas (via container queries), com anatomia e código |
 | **Code Playground** | `/code` | CodeMirror, vários arquivos, execução real em sandbox (HTML/CSS/JS offline; React/TSX via sucrase + esm.sh), console e dependências detectadas, snippets salvos |
 | **Inspiration Board** | `/inspiration` | Referências com URL, screenshot (upload, colagem ou URL), categoria, tags, descrição e notas, além de busca, filtros e favoritos |
 | **Favorites** · **Settings** | `/favorites` · `/settings` | Favoritos de tudo; tema, movimento, backup/restauração, reset |

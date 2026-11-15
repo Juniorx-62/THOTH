@@ -4,7 +4,8 @@
 > - **Lote 1: autorizado e entregue** (F1 metadata de origem, F2 módulo Sources, F3 faceta de origem). Ver §4.
 > - **Lote 2: autorizado e entregue** (os 9 componentes P1). Ver §5.
 > - **Lote 3: autorizado e entregue** (tabela de dados e 6 enriquecimentos). Ver §6.
-> - Lotes 4 a 6 e os opcionais aguardam autorização.
+> - **Lote 4: autorizado e entregue** (layouts administrativos). Ver §7.
+> - Lotes 5 e 6 e os opcionais aguardam autorização.
 
 ## 1. Conclusões da Fase 1
 
@@ -199,3 +200,19 @@ Correções feitas junto (encontradas nos testes do lote):
 
 - **Toasts no canto errado (bug anterior):** a região de toasts é um `[popover]`, e o estilo padrão do navegador dá `inset: 0` a popovers. Com só `bottom`/`right` definidos, `top`/`left` venciam e todo toast do app aparecia colado no canto superior esquerdo, sobre o cabeçalho. Agora as posições resetam o `inset`.
 - **Drawer não modal sob o cabeçalho:** um `<dialog>` não modal não vai para a top layer, então ficava preso no contexto de empilhamento do palco. Agora ele é renderizado via portal no `<body>`.
+
+## 7. Lote 4 — entregue
+
+| Layout | Tipo | O que traz | Referências |
+|---|---|---|---|
+| **App Shell** (`app-shell`) | novo | menu lateral que recolhe para um trilho de ícones de 56px e se abre ao passar o mouse (com atraso, para não disparar de passagem); largura redimensionável de 200 a 360px, arrastando ou com ← → (`role="separator"`); contadores e pontos de atenção; seletor de workspace; abaixo de 768px de moldura vira uma gaveta modal com véu e Esc | 4Squad MenuLateral/GavetaMenu, 4Selet Sidebar + sidebar-resize, Orthos menu lateral |
+| **Master–Detail** (`master-detail`) | novo | lista com busca, filtro segmentado com contagens, ↑ ↓ para navegar; detalhe com "3 of 6" e anterior/próximo; conversa e resposta; em molduras estreitas, um painel por vez com "Voltar" | 4Selet detail sheet, 4Squad Aprovações/PainelLateral |
+| **Settings** (`settings`) | refeito | valores controlados com `useDirty` e `SaveBar`: a barra só existe enquanto algo difere do salvo, mostra quantas alterações, Descartar restaura, ⌘/Ctrl+S salva; um ponto marca as seções com edições pendentes; navegação de seções funcional | 4Selet Section + SaveBar, Orthos dirty |
+| **Roles & Permissions** (`permissions-matrix`) | ampliado | nova visão "By role" com árvore: marcar uma permissão concede a área, desmarcar a área limpa as filhas, estado misto, permissões só do owner travadas com o motivo, "N of M" por papel, "Reset to default"; a matriz original continua como segunda visão; uma única barra de salvar para as duas | 4Squad PermissoesPessoa/Papeis |
+
+As telas ficam dentro da moldura escalada da galeria, então gavetas e sobreposições usam posicionamento absoluto dentro da própria tela (sem `fixed` nem portais), e respondem à largura da moldura por container queries.
+
+Correções feitas junto:
+
+- **Página de detalhe de layout transbordando a 375px:** a coluna "Structure" não tinha `min-w-0`, e os caminhos em mono do painel "In the source projects" alargavam a grade. Afetava os layouts com equivalentes nas fontes.
+- **Estado misto na árvore de permissões:** uma área parcial agora fica desmarcada com o traço de "misto", então clicar nela concede a área inteira (a convenção), em vez de limpá-la.

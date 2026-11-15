@@ -21,8 +21,10 @@ Percurso completo do site em desktop (1280–1440), tablet (768) e celular (375,
 - Nenhum controle sem nome acessível.
 - Desktop inalterado: "Esc" e as dicas de teclado continuam na busca, e o botão de atalhos continua no cabeçalho.
 
-## Observações para depois (não alteradas)
+## Ajustes finos (segunda passada)
 
-- Na página de detalhe do Data Table, a prévia usa o modo de cartões por padrão; em telas largas o modo de tabela mostraria melhor o componente.
-- No Playground do celular, a linha com favorito e documentação ocupa uma faixa quase vazia.
-- O menu do celular abre com 320 px de largura, porque a largura padrão do Drawer prevalece sobre a classe `w-[min(288px,86vw)]`.
+| # | Onde | Problema | Correção |
+|---|---|---|---|
+| 9 | Detalhe de componentes largos (Data Table, Bar Chart, Line Chart, Banner Queue) | A prévia dividia a largura com o código, e o Data Table caía no modo de cartões mesmo em telas largas. | Componentes  empilham prévia, variantes e código, com a prévia ocupando a largura toda. |
+| 10 | Playground no celular | O seletor de componente ocupava a linha inteira e empurrava favorito e documentação para uma faixa quase vazia. | O seletor encolhe e os ícones ficam na mesma linha. |
+| 11 | Menu no celular | Abria com 320 px porque a largura padrão do Drawer vencia a classe do menu. | A largura do menu tem prioridade: 288 px (ou 86% da tela). |

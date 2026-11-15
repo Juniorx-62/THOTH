@@ -1,3 +1,4 @@
+import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight, SlidersHorizontal } from 'lucide-react'
@@ -25,6 +26,7 @@ function ComponentDetail() {
   const { id } = Route.useLoaderData()
   const def = getComponent(id)!
   const state = useComponentProps(def)
+  const wide = def.layout === 'fill'
   const category = findComponentCategory(def.category)
   const index = catalog.components.findIndex((c) => c.id === def.id)
   const prev = catalog.components[index - 1]
@@ -69,15 +71,17 @@ function ComponentDetail() {
           stage height so both columns start and end on the same lines. */}
       {/* Desktop: stage | code, variants below both. Mobile: stage → variants → code,
           so variant chips stay next to the preview they change. */}
-      <div className="grid min-w-0 gap-x-6 gap-y-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      {/* Wide components (tables, charts, banners) need the full width to show their
+          desktop form, so they stack: stage → variants → code at every size. */}
+      <div className={cn('grid min-w-0 gap-x-6 gap-y-4', !wide && 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]')}>
         <div className="order-1 min-w-0">
           <ComponentStage def={def} props={state.props} revision={state.revision} />
         </div>
         {/* On xl the panel is absolutely filled, so only the stage sets the row height. */}
-        <div className="relative order-3 min-w-0 xl:order-2">
-          <ComponentCode def={def} props={state.props} maxHeight="min(560px, 70dvh)" className="xl:absolute xl:inset-0" />
+        <div className={cn('relative order-3 min-w-0', !wide && 'xl:order-2')}>
+          <ComponentCode def={def} props={state.props} maxHeight="min(560px, 70dvh)" className={wide ? undefined : 'xl:absolute xl:inset-0'} />
         </div>
-        <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} className="order-2 xl:order-3 xl:col-span-2" />
+        <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} className={cn('order-2', !wide && 'xl:order-3 xl:col-span-2')} />
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">

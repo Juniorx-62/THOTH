@@ -46,7 +46,7 @@ function Playground() {
   return (
     <div ref={root} className="@container flex min-h-[calc(100dvh-var(--layout-header))] flex-col">
       <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
-        <div className="w-full sm:w-64">
+        <div className="min-w-0 flex-1 sm:w-64 sm:flex-none">
           <Select
             aria-label="Component"
             options={componentOptions}
@@ -55,7 +55,7 @@ function Playground() {
           />
         </div>
         <p className="hidden min-w-0 flex-1 truncate text-sm text-fg-muted md:block">{def.description}</p>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           <FavoriteButton kind="component" id={def.id} name={def.name} hotkey />
           <Tooltip content="Documentation">
             <Link

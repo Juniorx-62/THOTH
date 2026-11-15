@@ -25,6 +25,6 @@ Percurso completo do site em desktop (1280–1440), tablet (768) e celular (375,
 
 | # | Onde | Problema | Correção |
 |---|---|---|---|
-| 9 | Detalhe de componentes largos (Data Table, Bar Chart, Line Chart, Banner Queue) | A prévia dividia a largura com o código, e o Data Table caía no modo de cartões mesmo em telas largas. | Componentes  empilham prévia, variantes e código, com a prévia ocupando a largura toda. |
+| 9 | Detalhe de componentes largos (Data Table, Bar Chart, Line Chart, Banner Queue) | A prévia dividia a largura com o código, e o Data Table caía no modo de cartões mesmo em telas largas. | Componentes com `layout: 'fill'` empilham prévia, variantes e código, com a prévia ocupando a largura toda. |
 | 10 | Playground no celular | O seletor de componente ocupava a linha inteira e empurrava favorito e documentação para uma faixa quase vazia. | O seletor encolhe e os ícones ficam na mesma linha. |
 | 11 | Menu no celular | Abria com 320 px porque a largura padrão do Drawer vencia a classe do menu. | A largura do menu tem prioridade: 288 px (ou 86% da tela). |

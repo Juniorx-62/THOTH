@@ -4,8 +4,6 @@ import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Field, TextField, type InputSize } from './Input'
 import { OtpInput } from '../otp-input/OtpInput'
-import source from './Input.tsx?raw'
-import otpSource from '../otp-input/OtpInput.tsx?raw'
 
 interface InputDemoProps {
   label: string
@@ -23,17 +21,17 @@ interface InputDemoProps {
 
 export const inputDefinition = defineComponent<InputDemoProps>({
   id: 'text-field',
-  name: 'Text Field',
-  description: 'Labelled input with hint, inline error, leading icon, prefix/suffix text, live character counter and three sizes — fully wired for screen readers.',
+  name: 'Campo de texto',
+  description: 'Campo para digitar texto, com rótulo, texto de ajuda, mensagem de erro, ícone, texto fixo antes ou depois e contador de caracteres. Já vem preparado para leitores de tela.',
   category: 'inputs',
-  tags: ['form', 'input', 'validation', 'label', 'textarea', 'counter', 'prefix', 'suffix'],
+  tags: ['formulário', 'validação', 'rótulo', 'contador', 'prefixo', 'sufixo', 'input', 'textarea'],
   addedAt: '2026-11-14T10:10:00Z',
-  files: [{ name: 'Input.tsx', source }],
-  reference: { label: 'GOV.UK Design System — Text input', url: 'https://design-system.service.gov.uk/components/text-input/' },
+  files: [{ name: 'Input.tsx', path: 'components/input/Input.tsx' }],
+  reference: { label: 'GOV.UK Design System: campo de texto', url: 'https://design-system.service.gov.uk/components/text-input/' },
   defaultProps: {
-    label: 'Email address',
-    placeholder: 'you@company.com',
-    hint: 'We only use it for sign-in links.',
+    label: 'E-mail',
+    placeholder: 'voce@empresa.com.br',
+    hint: 'Usamos só para enviar links de acesso.',
     error: '',
     size: 'md',
     leading: 'icon',
@@ -44,33 +42,33 @@ export const inputDefinition = defineComponent<InputDemoProps>({
     readOnly: false,
   },
   controls: {
-    label: { type: 'text', label: 'Label' },
-    placeholder: { type: 'text', label: 'Placeholder' },
-    hint: { type: 'text', label: 'Hint' },
-    error: { type: 'text', label: 'Error message', placeholder: 'Leave empty for valid state' },
-    size: { type: 'segmented', label: 'Size', options: options('sm', 'md', 'lg') },
-    leading: { type: 'segmented', label: 'Leading icon', options: options('none', 'icon') },
-    affix: { type: 'segmented', label: 'Prefix / suffix', options: options('none', 'prefix', 'suffix', 'both') },
-    maxLength: { type: 'number', label: 'Max length', min: 0, max: 200, step: 5, description: '0 = no counter' },
-    required: { type: 'boolean', label: 'Required' },
-    disabled: { type: 'boolean', label: 'Disabled' },
-    readOnly: { type: 'boolean', label: 'Read only' },
+    label: { type: 'text', label: 'Rótulo' },
+    placeholder: { type: 'text', label: 'Texto de exemplo' },
+    hint: { type: 'text', label: 'Texto de ajuda' },
+    error: { type: 'text', label: 'Mensagem de erro', placeholder: 'Deixe vazio para o campo ficar válido' },
+    size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md', 'lg') },
+    leading: { type: 'segmented', label: 'Ícone no início', options: options('none', 'icon') },
+    affix: { type: 'segmented', label: 'Prefixo / sufixo', options: options('none', 'prefix', 'suffix', 'both'), description: 'Texto fixo antes ou depois do valor' },
+    maxLength: { type: 'number', label: 'Limite de caracteres', min: 0, max: 200, step: 5, description: '0 = sem contador' },
+    required: { type: 'boolean', label: 'Obrigatório' },
+    disabled: { type: 'boolean', label: 'Desativado' },
+    readOnly: { type: 'boolean', label: 'Somente leitura' },
   },
   variants: [
-    { name: 'Default', props: {} },
-    { name: 'Error', props: { error: 'Enter an email address like name@example.com' } },
-    { name: 'Search', props: { label: 'Search', placeholder: 'Search components…', hint: '', leading: 'icon', required: false } },
-    { name: 'Prefix & suffix', props: { label: 'Workspace URL', placeholder: 'acme', leading: 'none', affix: 'both', hint: 'Letters, numbers and dashes.', required: false } },
-    { name: 'Character counter', props: { label: 'Display name', placeholder: 'How others see you', leading: 'none', maxLength: 30, hint: 'Shown on comments and reviews.', required: false } },
+    { name: 'Padrão', props: {} },
+    { name: 'Erro', props: { error: 'Digite um e-mail no formato nome@exemplo.com.br' } },
+    { name: 'Busca', props: { label: 'Busca', placeholder: 'Buscar componentes…', hint: '', leading: 'icon', required: false } },
+    { name: 'Prefixo e sufixo', props: { label: 'Endereço do espaço de trabalho', placeholder: 'minha-loja', leading: 'none', affix: 'both', hint: 'Letras, números e hífens.', required: false } },
+    { name: 'Contador de caracteres', props: { label: 'Nome de exibição', placeholder: 'Como os outros veem você', leading: 'none', maxLength: 30, hint: 'Aparece nos comentários e nas avaliações.', required: false } },
   ],
   states: [
-    { name: 'Default', props: {} },
-    { name: 'Invalid', props: { error: 'This field is required' } },
-    { name: 'Disabled', props: { disabled: true } },
-    { name: 'Read only', props: { readOnly: true } },
+    { name: 'Padrão', props: {} },
+    { name: 'Inválido', props: { error: 'Este campo é obrigatório' } },
+    { name: 'Desativado', props: { disabled: true } },
+    { name: 'Somente leitura', props: { readOnly: true } },
   ],
   Preview: ({ label, placeholder, hint, error, size, leading, affix, maxLength, required, disabled, readOnly }) => {
-    const [value, setValue] = useSyncedState(readOnly ? 'ada@thoth.dev' : '')
+    const [value, setValue] = useSyncedState(readOnly ? 'ana@thoth.dev' : '')
     return (
       <TextField
         className="w-80 max-w-full"
@@ -84,7 +82,7 @@ export const inputDefinition = defineComponent<InputDemoProps>({
         readOnly={readOnly}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        leading={leading === 'icon' ? label.toLowerCase().includes('search') ? <Search /> : <AtSign /> : undefined}
+        leading={leading === 'icon' ? label.toLowerCase().includes('busca') ? <Search /> : <AtSign /> : undefined}
         prefix={affix === 'prefix' || affix === 'both' ? 'https://' : undefined}
         suffix={affix === 'suffix' || affix === 'both' ? '.thoth.dev' : undefined}
         maxLength={maxLength > 0 ? maxLength : undefined}
@@ -116,10 +114,10 @@ export const inputDefinition = defineComponent<InputDemoProps>({
       { defaults: { inputSize: 'md' }, multiline: true },
     ),
   a11y: [
-    'Label is a real <label for>; hint and error are linked with aria-describedby.',
-    'Errors set aria-invalid and are shown with an icon, not colour alone.',
-    'Prefix and suffix are fixed text outside the value, added to the field description so "https:// … .thoth.dev" is read with it.',
-    'The counter is visual; a polite live region speaks "n characters left" only once the limit is close.',
+    'O rótulo é um <label for> de verdade; o texto de ajuda e o erro ficam ligados ao campo por aria-describedby.',
+    'Erros ativam aria-invalid e aparecem com ícone, não só com cor.',
+    'Prefixo e sufixo são textos fixos, fora do valor, e entram na descrição do campo: "https:// … .thoth.dev" é lido junto.',
+    'O contador é visual; um aviso discreto (aria-live="polite") só fala "Restam n caracteres" quando o limite está perto.',
   ],
 })
 
@@ -133,25 +131,25 @@ interface OtpDemoProps {
 
 export const otpDefinition = defineComponent<OtpDemoProps>({
   id: 'otp-input',
-  name: 'One-time Code',
-  description: 'Segmented verification-code input with auto-advance, backspace navigation, full-code paste and verifying, error and success states.',
+  name: 'Código de verificação',
+  description: 'Campo para digitar um código de verificação, uma casa por caractere. Avança sozinho, volta com Backspace, aceita colar o código inteiro e mostra verificação, erro e sucesso.',
   category: 'inputs',
-  tags: ['otp', '2fa', 'verification', 'auth', 'paste'],
+  tags: ['código', 'verificação', 'autenticação', 'colar', 'otp', '2fa'],
   addedAt: '2026-11-14T10:12:00Z',
-  files: [{ name: 'OtpInput.tsx', source: otpSource }],
-  reference: { label: 'web.dev — SMS OTP form best practices', url: 'https://web.dev/articles/sms-otp-form' },
+  files: [{ name: 'OtpInput.tsx', path: 'components/otp-input/OtpInput.tsx' }],
+  reference: { label: 'web.dev: boas práticas para códigos enviados por SMS', url: 'https://web.dev/articles/sms-otp-form' },
   defaultProps: { length: 6, groupSize: 3, mode: 'numeric', invalid: false, verify: true },
   controls: {
-    length: { type: 'number', label: 'Length', min: 4, max: 8 },
-    groupSize: { type: 'number', label: 'Group size', min: 0, max: 4, description: '0 removes the divider' },
-    mode: { type: 'segmented', label: 'Characters', options: options('numeric', 'alphanumeric') },
-    invalid: { type: 'boolean', label: 'Invalid' },
-    verify: { type: 'boolean', label: 'Simulate verification', description: 'On complete: verifying → success for 123456, error otherwise' },
+    length: { type: 'number', label: 'Tamanho do código', min: 4, max: 8 },
+    groupSize: { type: 'number', label: 'Casas por grupo', min: 0, max: 4, description: '0 remove o separador' },
+    mode: { type: 'segmented', label: 'Caracteres', options: options('numeric', 'alphanumeric') },
+    invalid: { type: 'boolean', label: 'Inválido' },
+    verify: { type: 'boolean', label: 'Simular verificação', description: 'Ao completar, verifica: sucesso com o código de exemplo, erro com qualquer outro' },
   },
   variants: [
-    { name: 'Six digits', props: { length: 6, groupSize: 3 } },
-    { name: 'Four digits', props: { length: 4, groupSize: 0 } },
-    { name: 'Recovery code', props: { length: 8, groupSize: 4, mode: 'alphanumeric' } },
+    { name: 'Seis dígitos', props: { length: 6, groupSize: 3 } },
+    { name: 'Quatro dígitos', props: { length: 4, groupSize: 0 } },
+    { name: 'Código de recuperação', props: { length: 8, groupSize: 4, mode: 'alphanumeric' } },
   ],
   Preview: ({ length, groupSize, mode, invalid, verify }) => {
     const [value, setValue] = useSyncedState('')
@@ -161,7 +159,7 @@ export const otpDefinition = defineComponent<OtpDemoProps>({
     useEffect(() => () => clearTimeout(timer.current), [])
     const expected = '123456'.slice(0, length).padEnd(length, '7')
     return (
-      <Field label="Verification code" hint={verify ? `Sample code: ${expected}` : done ? `Complete: ${value}` : 'Paste the whole code or type it.'} error={invalid ? 'That code has expired.' : undefined}>
+      <Field label="Código de verificação" hint={verify ? `Código de exemplo: ${expected}` : done ? `Completo: ${value}` : 'Cole o código inteiro ou digite.'} error={invalid ? 'Esse código expirou.' : undefined}>
         {() => (
           <OtpInput
             length={length}
@@ -195,9 +193,9 @@ export const otpDefinition = defineComponent<OtpDemoProps>({
       { defaults: { length: 6, groupSize: 3, mode: 'numeric' } },
     ),
   a11y: [
-    'Grouped with role="group" and a label; each cell announces "Character n of N".',
-    'First cell sets autocomplete="one-time-code" for SMS autofill.',
-    'Status changes are spoken from a polite live region; while verifying the group is aria-busy and the cells are read-only. On error, focus returns to the first cell and the shake is skipped with reduced motion.',
+    'As casas ficam num role="group" com rótulo, e cada uma é anunciada como "Caractere n de N".',
+    'A primeira casa usa autocomplete="one-time-code", para o celular preencher sozinho o código recebido por SMS.',
+    'As mudanças de status são lidas por um aviso discreto (aria-live="polite"). Durante a verificação, o grupo fica aria-busy e as casas, somente leitura. No erro, o foco volta para a primeira casa, e o tremor não acontece com movimento reduzido.',
   ],
 })
 

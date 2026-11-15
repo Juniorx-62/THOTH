@@ -54,14 +54,14 @@ export interface FontOption {
 /** Only fonts that are bundled or guaranteed by the OS — previews stay truthful offline. */
 export const sansFonts: FontOption[] = [
   { id: 'geist', label: 'Geist', stack: fonts.sans },
-  { id: 'system', label: 'System UI', stack: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" },
-  { id: 'humanist', label: 'Humanist', stack: "Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif" },
-  { id: 'serif', label: 'Transitional serif', stack: "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif" },
+  { id: 'system', label: 'Fonte do sistema', stack: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" },
+  { id: 'humanist', label: 'Humanista', stack: "Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif" },
+  { id: 'serif', label: 'Serifada transicional', stack: "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif" },
 ]
 
 export const monoFonts: FontOption[] = [
   { id: 'geist-mono', label: 'Geist Mono', stack: fonts.mono },
-  { id: 'system-mono', label: 'System Mono', stack: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace" },
+  { id: 'system-mono', label: 'Monoespaçada do sistema', stack: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace" },
 ]
 
 const remToPx = (v: string) => (v.endsWith('rem') ? parseFloat(v) * 16 : parseFloat(v))
@@ -72,7 +72,7 @@ export function createBrandTokenSet(): TokenSet {
   return {
     id: BRAND_TOKEN_SET_ID,
     name: 'THOTH',
-    description: 'The brand system — Carbon, Papyrus, Egyptian Blue and Ochre.',
+    description: 'O sistema da marca: Carbon, Papyrus, Egyptian Blue e Ochre.',
     builtIn: true,
     colors: { dark: { ...colors.dark }, light: { ...colors.light } },
     typography: {
@@ -132,7 +132,7 @@ export function tokenSetToCss(set: TokenSet): string {
   const darkOnly = Object.fromEntries(Object.entries(dark).filter(([k]) => themeKeys(k)))
   const lightOnly = Object.fromEntries(Object.entries(light).filter(([k]) => themeKeys(k)))
   return [
-    `/* ${set.name} — design tokens exported from THOTH Design System Studio */`,
+    `/* ${set.name}: tokens de design exportados do Sistema de design do THOTH */`,
     block(':root', shared),
     block(":root,\n[data-theme='dark']", { 'color-scheme': 'dark', ...darkOnly }),
     block("[data-theme='light']", { 'color-scheme': 'light', ...lightOnly }),

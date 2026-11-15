@@ -65,11 +65,17 @@ function monotonePath(pts: Pt[]): string {
   return d
 }
 
+/**
+ * Smallest round axis maximum at or above the data. The steps keep the four
+ * quarter ticks round too (246 → 320: 80, 160, 240), instead of jumping to
+ * the next 1-2-5 step and leaving half the chart empty (246 → 500).
+ */
 function niceMax(max: number) {
   if (max <= 0) return 1
   const exp = 10 ** Math.floor(Math.log10(max))
   const f = max / exp
-  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * exp
+  const step = [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 4.8, 6, 8, 10].find((s) => f <= s + 1e-9) ?? 10
+  return Math.round(step * exp * 1e6) / 1e6
 }
 
 export function LineChart({
@@ -81,7 +87,7 @@ export function LineChart({
   smooth = true,
   showPoints = false,
   showLegend = true,
-  formatValue = (v) => v.toLocaleString('en-US'),
+  formatValue = (v) => v.toLocaleString('pt-BR'),
   compare,
   tableToggle = false,
   className,
@@ -89,7 +95,7 @@ export function LineChart({
   const ref = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const [view, setView] = useState<'chart' | 'table'>('chart')
-  const compareName = compare?.name ?? 'Previous period'
+  const compareName = compare?.name ?? 'Período anterior'
   const [hover, setHover] = useState<number | null>(null)
   const id = useId()
   useEffect(() => {
@@ -125,7 +131,7 @@ export function LineChart({
   const change = (now: number, before: number | undefined) => {
     if (!before) return null
     const pct = ((now - before) / before) * 100
-    return `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%`
+    return `${pct >= 0 ? '+' : '−'}${Math.abs(pct).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
   }
   const legend = (showLegend && series.length > 1) || !!compare
 
@@ -158,7 +164,7 @@ export function LineChart({
             </span>
           )}
           {tableToggle && (
-            <div role="group" aria-label="View as" className="ml-auto flex rounded-md border border-border p-0.5 text-2xs">
+            <div role="group" aria-label="Ver como" className="ml-auto flex rounded-md border border-border p-0.5 text-2xs">
               {(['chart', 'table'] as const).map((v) => (
                 <button
                   key={v}
@@ -167,7 +173,7 @@ export function LineChart({
                   onClick={() => setView(v)}
                   className={cx('rounded px-2 py-0.5', view === v ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg')}
                 >
-                  {v === 'chart' ? 'Chart' : 'Table'}
+                  {v === 'chart' ? 'Gráfico' : 'Tabela'}
                 </button>
               ))}
             </div>
@@ -287,7 +293,7 @@ export function LineChart({
           <caption className={view === 'table' ? 'sr-only' : undefined}>{title}</caption>
           <thead>
             <tr>
-              <th scope="col">Label</th>
+              <th scope="col">Rótulo</th>
               {series.map((s) => (
                 <th key={s.name} scope="col">
                   {s.name}

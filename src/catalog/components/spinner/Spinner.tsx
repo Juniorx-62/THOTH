@@ -34,7 +34,7 @@ export interface SpinnerProps {
  * Indeterminate loader in four styles. "stylus" is THOTH's brand loader:
  * the stylus writes across the lunar disc.
  */
-export function Spinner({ variant = 'ring', size = 'md', tone = 'primary', label = 'Loading', delay = 0, className }: SpinnerProps) {
+export function Spinner({ variant = 'ring', size = 'md', tone = 'primary', label = 'Carregando', delay = 0, className }: SpinnerProps) {
   const px = sizes[size]
   const [shown, setShown] = useState(delay <= 0)
   useEffect(() => {

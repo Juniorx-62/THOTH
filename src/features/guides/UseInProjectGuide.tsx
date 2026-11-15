@@ -1,0 +1,199 @@
+import { Link } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
+import { ArrowRight, Blocks, Code2, FileCode2, Palette, Sparkles, SlidersHorizontal } from 'lucide-react'
+import { SectionHeader } from '~/components/app/PageHeader'
+import { CodeBlock } from '~/components/code/CodeBlock'
+import { Accordion, CopyButton } from '~/components/ui'
+import { KitDownloads, KitInstallSnippet } from '~/features/kit/KitParts'
+
+const install = 'npm install lucide-react motion'
+const tokens = `@import "tailwindcss";
+
+/* Cole aqui o CSS exportado em Sistema de design → Exportar tokens.
+   Ele define as cores que os componentes usam, por exemplo: */
+@theme {
+  --color-background: #0b0b0a;
+  --color-surface: #131312;
+  --color-fg: #f2efe8;
+  --color-primary: #3d5ce0;
+  /* … */
+}`
+const usage = `import { Button } from './components/Button'
+
+export function Salvar() {
+  return <Button onClick={() => console.log('salvo')}>Salvar alterações</Button>
+}`
+
+/** Step-by-step: taking a piece from THOTH into your own project. */
+export function UseInProjectGuide() {
+  return (
+    <div className="flex flex-col gap-12">
+      <section aria-labelledby="g-which">
+        <SectionHeader id="g-which" title="Primeiro: que tipo de projeto é o seu?" />
+        <div className="grid gap-3 md:grid-cols-2">
+          <Choice
+            icon={<FileCode2 />}
+            title="Site em HTML, WordPress, Laravel/Blade ou sem framework"
+            text="Use o Kit HTML. Funciona em qualquer página: dois arquivos da biblioteca e o HTML do componente, sem instalar nada."
+            to="/kit"
+            cta="Abrir o Kit HTML"
+          />
+          <Choice
+            icon={<Blocks />}
+            title="Projeto em React (Next.js, Vite, TanStack…)"
+            text="Use os Componentes. Cada um é um arquivo único em React e Tailwind CSS, pronto para copiar para o seu projeto."
+            to="/components"
+            cta="Abrir os Componentes"
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="g-kit">
+        <SectionHeader id="g-kit" title="Kit HTML em três passos" />
+        <ol className="flex flex-col gap-5">
+          <Step n={1} title="Baixe os dois arquivos da biblioteca e coloque-os na pasta do site">
+            <KitDownloads />
+          </Step>
+          <Step n={2} title="Ligue os arquivos na sua página">
+            <p className="text-sm text-fg-muted">
+              O <code className="font-mono text-xs text-fg">&lt;link&gt;</code> vai dentro do <code className="font-mono text-xs text-fg">&lt;head&gt;</code>, o{' '}
+              <code className="font-mono text-xs text-fg">&lt;script&gt;</code> no fim do <code className="font-mono text-xs text-fg">&lt;body&gt;</code>, e o{' '}
+              <code className="font-mono text-xs text-fg">&lt;body&gt;</code> ganha <code className="font-mono text-xs text-fg">class="ac"</code>.
+            </p>
+            <KitInstallSnippet />
+          </Step>
+          <Step n={3} title="Abra o componente, copie a aba HTML e cole onde ele deve aparecer">
+            <p className="text-sm text-fg-muted">
+              Troque os textos e as imagens pelos seus. Se precisar de um só componente, sem a biblioteca, use a aba <em>Arquivo único</em>: é uma página que funciona sozinha.
+            </p>
+          </Step>
+        </ol>
+      </section>
+
+      <section aria-labelledby="g-react">
+        <SectionHeader id="g-react" title="Componente React em quatro passos" />
+        <ol className="flex flex-col gap-5">
+          <Step n={1} title="Copie o arquivo do componente">
+            <p className="text-sm text-fg-muted">
+              Na página do componente, abra a aba com o nome do arquivo (por exemplo, <code className="font-mono text-xs text-fg">Button.tsx</code>), clique em copiar e salve com o mesmo nome no seu projeto.
+            </p>
+          </Step>
+          <Step n={2} title="Instale as dependências que a página mostra">
+            <p className="text-sm text-fg-muted">A seção Dependências lista os pacotes que o código usa. Quase sempre são estes:</p>
+            <Snippet code={install} file="terminal" language="text" />
+          </Step>
+          <Step n={3} title="Traga as cores (tokens) para o Tailwind CSS 4">
+            <p className="text-sm text-fg-muted">
+              Os componentes usam classes como <code className="font-mono text-xs text-fg">bg-surface</code> e <code className="font-mono text-xs text-fg">text-fg</code>. Em{' '}
+              <Link to="/design-system" className="text-primary-emphasis hover:underline">
+                Sistema de design
+              </Link>
+              , exporte os tokens em CSS e cole no CSS principal do projeto, ou troque essas classes pelas cores que você já usa.
+            </p>
+            <Snippet code={tokens} file="app.css" language="css" />
+          </Step>
+          <Step n={4} title="Use no seu código">
+            <Snippet code={usage} file="Salvar.tsx" language="tsx" />
+          </Step>
+        </ol>
+      </section>
+
+      <section aria-labelledby="g-shortcuts">
+        <SectionHeader id="g-shortcuts" title="Atalhos que ajudam" />
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Tip icon={<SlidersHorizontal />} title="Área de testes" text="Ajuste as propriedades até ficar do seu jeito: o código muda junto e o link guarda a configuração." to="/playground" />
+          <Tip icon={<Sparkles />} title="Copiar para IA" text="Na página de qualquer componente, copia descrição, uso e código para colar num assistente de IA e adaptar." to="/components" />
+          <Tip icon={<Code2 />} title="Editor de código" text="Teste o componente fora do THOTH antes de levar, mexendo no código à vontade." to="/code" />
+          <Tip icon={<Palette />} title="Sistema de design" text="Mude cores e fontes, confira o contraste e exporte os tokens para o seu projeto." to="/design-system" />
+        </div>
+      </section>
+
+      <section aria-labelledby="g-faq">
+        <SectionHeader id="g-faq" title="Dúvidas comuns" />
+        <Accordion
+          items={[
+            {
+              id: 'colors',
+              title: 'O componente apareceu sem cores no meu projeto. O que houve?',
+              content: 'Faltam os tokens de cor. Siga o passo 3 do React (exportar os tokens no Sistema de design) ou troque as classes como bg-surface pelas cores do seu projeto.',
+            },
+            {
+              id: 'icons',
+              title: 'Os ícones não aparecem.',
+              content: 'Instale o pacote lucide-react (passo 2). No Kit HTML os ícones já vêm desenhados dentro do próprio HTML.',
+            },
+            {
+              id: 'mix',
+              title: 'Posso usar o Kit HTML num projeto React?',
+              content: 'Pode, mas prefira os Componentes React: eles seguem o jeito do React de lidar com estado. O Kit HTML brilha em sites sem framework.',
+            },
+            {
+              id: 'many',
+              title: 'Quero vários componentes do Kit HTML na mesma página.',
+              content: 'Use os dois arquivos da biblioteca inteira (passo 1 do Kit HTML). Os recortes "CSS isolado" e "JS isolado" são para quem quer um único componente.',
+            },
+            {
+              id: 'data',
+              title: 'O que eu salvo no THOTH vai para algum servidor?',
+              content: 'Não. Favoritos, histórico, inspirações e trechos salvos ficam neste navegador. Para levar a outro computador, use a cópia de segurança em Configurações.',
+            },
+          ]}
+        />
+      </section>
+    </div>
+  )
+}
+
+function Choice({ icon, title, text, to, cta }: { icon: ReactNode; title: string; text: string; to: string; cta: string }) {
+  return (
+    <Link
+      to={to}
+      className="group flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <span className="grid size-9 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted [&_svg]:size-4">{icon}</span>
+      <span className="text-md font-medium text-fg">{title}</span>
+      <span className="text-sm text-fg-muted">{text}</span>
+      <span className="mt-auto inline-flex items-center gap-1 text-sm text-primary-emphasis">
+        {cta} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+      </span>
+    </Link>
+  )
+}
+
+function Step({ n, title, children }: { n: number; title: string; children?: ReactNode }) {
+  return (
+    <li className="flex gap-4">
+      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/15 font-mono text-xs font-semibold text-primary-emphasis">{n}</span>
+      <div className="flex min-w-0 flex-1 flex-col gap-2.5 pt-0.5">
+        <h3 className="text-sm font-medium text-fg">{title}</h3>
+        {children}
+      </div>
+    </li>
+  )
+}
+
+function Snippet({ code, file, language }: { code: string; file: string; language: 'css' | 'tsx' | 'text' }) {
+  return (
+    <div className="overflow-hidden rounded-lg border border-border bg-background-subtle">
+      <div className="flex items-center justify-between border-b border-border bg-surface/60 py-1 pr-1.5 pl-3">
+        <span className="font-mono text-2xs text-fg-subtle">{file}</span>
+        <CopyButton size="sm" value={code} label={`Copiar ${file}`} />
+      </div>
+      <CodeBlock code={code} language={language} lineNumbers={language !== 'text'} />
+    </div>
+  )
+}
+
+function Tip({ icon, title, text, to }: { icon: ReactNode; title: string; text: string; to: string }) {
+  return (
+    <Link
+      to={to}
+      className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <span className="flex items-center gap-2 text-sm font-medium text-fg [&_svg]:size-4 [&_svg]:text-fg-subtle">
+        {icon} {title}
+      </span>
+      <span className="text-sm text-fg-muted">{text}</span>
+    </Link>
+  )
+}

@@ -17,16 +17,16 @@ export default function AuthLayout() {
             <span className="size-5 rounded-md bg-primary" /> Northwind
           </span>
           <blockquote className="relative flex max-w-sm flex-col gap-3">
-            <p className="text-lg leading-snug font-medium tracking-tight">“We moved our whole release process here in a week. Nobody asks where the dashboards are anymore.”</p>
-            <footer className="text-sm text-fg-muted">— Platform lead, sample testimonial</footer>
+            <p className="text-lg leading-snug font-medium tracking-tight">“Trouxemos todo o nosso processo de lançamento para cá em uma semana. Ninguém mais pergunta onde estão os painéis.”</p>
+            <footer className="text-sm text-fg-muted">Líder de plataforma, depoimento de exemplo</footer>
           </blockquote>
         </div>
         <div className="flex items-center justify-center p-6">
           <div className="flex w-full max-w-sm flex-col gap-6">
             <div className="flex flex-col gap-1.5">
-              <h1 className="text-xl font-semibold tracking-tight">{sent ? 'Check your inbox' : 'Sign in'}</h1>
+              <h1 className="text-xl font-semibold tracking-tight">{sent ? 'Confira seu e-mail' : 'Entrar'}</h1>
               <p className="text-sm text-fg-muted">
-                {sent ? `We sent a sign-in link to ${email}. It expires in 15 minutes.` : 'Use your work email — we will send you a magic link.'}
+                {sent ? `Enviamos um link de acesso para ${email}. Ele expira em 15 minutos.` : 'Use seu e-mail de trabalho e enviaremos um link para você entrar sem senha.'}
               </p>
             </div>
             {!sent ? (
@@ -38,31 +38,31 @@ export default function AuthLayout() {
                 }}
               >
                 <TextField
-                  label="Work email"
+                  label="E-mail de trabalho"
                   type="email"
                   leading={<Mail />}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
+                  placeholder="voce@empresa.com.br"
                   autoComplete="email"
-                  error={email && !valid ? 'Enter a valid email address.' : undefined}
+                  error={email && !valid ? 'Digite um e-mail válido, como nome@empresa.com.br.' : undefined}
                 />
                 <Button type="submit" fullWidth disabled={!valid} rightIcon={<ArrowRight />}>
-                  Continue with email
+                  Continuar com e-mail
                 </Button>
                 <div className="flex items-center gap-3 text-xs text-fg-subtle">
-                  <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+                  <span className="h-px flex-1 bg-border" /> ou <span className="h-px flex-1 bg-border" />
                 </div>
                 <Button variant="secondary" fullWidth>
-                  Continue with SSO
+                  Continuar com SSO
                 </Button>
               </form>
             ) : (
               <Button variant="secondary" onClick={() => setSent(false)}>
-                Use a different email
+                Usar outro e-mail
               </Button>
             )}
-            <p className="text-xs text-fg-subtle">By continuing you agree to the Terms and Privacy Policy.</p>
+            <p className="text-xs text-fg-subtle">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p>
           </div>
         </div>
       </div>

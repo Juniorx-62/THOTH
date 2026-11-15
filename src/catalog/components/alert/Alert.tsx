@@ -104,7 +104,7 @@ export function Alert({
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Dismiss"
+          aria-label="Fechar"
           className={cx(
             '-mr-1 grid size-6 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring',
             !compact && '-mt-0.5',

@@ -19,9 +19,11 @@ export type Control =
 
 export type ControlSchema<P> = { [K in keyof P]?: Control }
 
+/** A file shown as code. The text loads on demand (see src/catalog/sources.ts). */
 export interface SourceFile {
   name: string
-  source: string
+  /** Path inside src/catalog, e.g. components/button/Button.tsx. */
+  path: string
 }
 
 export interface SourceReference {
@@ -102,6 +104,10 @@ export interface AnimationDefinition {
   controls?: Record<string, Control>
   /** Whether a spring easing makes sense for this animation. */
   supportsSpring?: boolean
+  /** Length of one run in ms, when it is longer than delay + duration (staggers, typing). */
+  cycle?: (params: AnimationParams) => number
+  /** Runs non-stop by nature (loaders, backgrounds); cards loop it while visible. */
+  continuous?: boolean
   Demo: ComponentType<AnimationDemoProps>
   code: (params: AnimationParams) => string
   reference?: SourceReference

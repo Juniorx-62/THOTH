@@ -68,11 +68,11 @@ const MAX_DIMENSION = 1600
  * asset store. Returns the asset id.
  */
 export async function storeReferenceImage(file: File): Promise<string> {
-  if (!file.type.startsWith('image/')) throw new Error('That file is not an image.')
-  if (file.size > MAX_IMAGE_BYTES) throw new Error('Images must be smaller than 15 MB.')
+  if (!file.type.startsWith('image/')) throw new Error('Esse arquivo não é uma imagem. Escolha um arquivo PNG, JPG, WebP, GIF ou SVG.')
+  if (file.size > MAX_IMAGE_BYTES) throw new Error('A imagem precisa ter menos de 15 MB. Reduza o tamanho ou escolha outra.')
   const blob = await downscale(file)
   const { assets, degraded } = await getBackend()
-  if (degraded) throw new Error('Image storage needs IndexedDB, which is unavailable in this browser session.')
+  if (degraded) throw new Error('Este navegador não permite guardar imagens agora (o IndexedDB não está disponível). Use a opção Link da imagem.')
   const id = createId('img')
   await assets.put(id, blob)
   return id
@@ -81,7 +81,7 @@ export async function storeReferenceImage(file: File): Promise<string> {
 async function downscale(file: File): Promise<Blob> {
   if (file.type === 'image/svg+xml' || file.type === 'image/gif') return file
   const bitmap = await createImageBitmap(file).catch(() => {
-    throw new Error('This image could not be decoded.')
+    throw new Error('Não foi possível ler esta imagem. Tente outro arquivo.')
   })
   const scale = Math.min(1, MAX_DIMENSION / Math.max(bitmap.width, bitmap.height))
   if (scale === 1 && file.size < 600 * 1024) {

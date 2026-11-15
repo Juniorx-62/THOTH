@@ -35,9 +35,9 @@ export function SaveBar({
   onDiscard,
   saving,
   changes,
-  message = 'You have unsaved changes',
-  saveLabel = 'Save changes',
-  discardLabel = 'Discard',
+  message = 'Você tem alterações não salvas',
+  saveLabel = 'Salvar alterações',
+  discardLabel = 'Descartar',
   placement = 'sticky',
   saveShortcut = true,
   className,
@@ -64,13 +64,13 @@ export function SaveBar({
     >
       {/* Announce appearance once; the region itself stays quiet afterwards. */}
       <p className="sr-only" aria-live="polite">
-        {open ? `${typeof message === 'string' ? message : 'Unsaved changes'}${changes ? ` (${changes})` : ''}` : ''}
+        {open ? `${typeof message === 'string' ? message : 'Alterações não salvas'}${changes ? ` (${changes})` : ''}` : ''}
       </p>
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
             role="region"
-            aria-label="Unsaved changes"
+            aria-label="Alterações não salvas"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}

@@ -58,13 +58,13 @@ export function AppFrame({ nav, title, actions, children }: { nav: NavEntry[]; t
           <header className="flex h-14 items-center gap-3 border-b border-border px-4 @3xl:px-6">
             <h1 className="min-w-0 flex-1 truncate text-md font-semibold tracking-tight">{title}</h1>
             <span className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-fg-subtle @2xl:flex">
-              <Search className="size-3.5" /> Search…
+              <Search className="size-3.5" /> Buscar…
             </span>
             <span className="grid size-8 place-items-center rounded-md text-fg-muted">
               <Bell className="size-4" />
             </span>
             {actions}
-            <Avatar name="Ada Okafor" />
+            <Avatar name="Ana Souza" />
           </header>
           <main className="min-w-0 flex-1 p-4 @3xl:p-6">{children}</main>
         </div>
@@ -97,6 +97,9 @@ export function Stat({ label, value, delta, positive = true }: { label: string; 
   )
 }
 
+/** Rótulo em português de cada situação; os valores continuam em inglês, como no código. */
+const statusLabels = { Active: 'Ativo', Invited: 'Convidado', Suspended: 'Suspenso', Paid: 'Paga', Overdue: 'Vencida', Draft: 'Rascunho' } as const
+
 export function StatusPill({ status }: { status: 'Active' | 'Invited' | 'Suspended' | 'Paid' | 'Overdue' | 'Draft' }) {
   const tone =
     status === 'Active' || status === 'Paid'
@@ -104,5 +107,5 @@ export function StatusPill({ status }: { status: 'Active' | 'Invited' | 'Suspend
       : status === 'Invited' || status === 'Draft'
         ? 'bg-info/14 text-info'
         : 'bg-error/14 text-error'
-  return <span className={cx('inline-flex h-5 items-center rounded-md px-1.5 text-xs font-medium', tone)}>{status}</span>
+  return <span className={cx('inline-flex h-5 items-center rounded-md px-1.5 text-xs font-medium', tone)}>{statusLabels[status]}</span>
 }

@@ -57,7 +57,7 @@ export function Progress({ value, max = 100, label, showValue, size = 'md', tone
       <div
         role="progressbar"
         aria-labelledby={label ? id : undefined}
-        aria-label={label ? undefined : 'Progress'}
+        aria-label={label ? undefined : 'Progresso'}
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={indeterminate ? undefined : value}

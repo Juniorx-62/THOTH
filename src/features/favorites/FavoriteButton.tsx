@@ -21,17 +21,17 @@ export function FavoriteButton({ kind, id, name, withLabel, hotkey, className }:
   const { toast } = useToast()
   const toggle = () => {
     const now = toggleFavorite(kind, id)
-    toast({ title: now ? 'Added to favorites' : 'Removed from favorites', description: name, variant: now ? 'success' : 'neutral', duration: 2500 })
+    toast({ title: now ? 'Adicionado aos favoritos' : 'Removido dos favoritos', description: name, variant: now ? 'success' : 'neutral', duration: 2500 })
   }
   useHotkeys({ f: toggle }, { enabled: !!hotkey })
 
   const icon = <Star className={cn('transition-colors', active && 'fill-accent text-accent')} />
-  const label = active ? 'Remove from favorites' : 'Add to favorites'
+  const label = active ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
 
   if (withLabel)
     return (
       <Button variant="secondary" aria-pressed={active} onClick={toggle} leftIcon={icon} className={className}>
-        {active ? 'Favorited' : 'Favorite'}
+        {active ? 'Nos favoritos' : 'Favoritar'}
       </Button>
     )
   return (

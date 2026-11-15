@@ -20,7 +20,7 @@
 
 Há duas fontes de dados, e elas não se misturam:
 
-1. **Catálogo** (`src/catalog`): conteúdo que é *código*. São componentes, animações, layouts e exemplos, versionados no repositório e organizados em *registries* tipados. Nada fica espalhado pelas páginas: as páginas acessam o catálogo por `src/catalog/index.ts` (`getComponent`, `componentsInCategory`, `recentlyAdded` …).
+1. **Catálogo** (`src/catalog`): conteúdo que é *código*. São componentes, Kit HTML, animações, modelos de tela e exemplos, versionados no repositório e organizados em *registries* tipados. Nada fica espalhado pelas páginas: as páginas acessam o catálogo por `src/catalog/index.ts` (`getComponent`, `componentsInCategory`, `recentlyAdded` …).
 2. **Dados do usuário** (`src/data`): favoritos, histórico, referências, imagens, snippets, token sets e preferências. Ficam persistidos localmente.
 
 ## Camada de dados
@@ -85,13 +85,14 @@ TanStack Start, com file routes em `src/routes` (`routeTree.gen.ts` é gerado au
 | Arquivo | Rota | Detalhes |
 | --- | --- | --- |
 | `__root.tsx` | — | Documento HTML, `<head>`, script de tema sem flash, `AppShell` |
-| `index.tsx` | `/` | Dashboard |
+| `index.tsx` | `/` | Início: o que é o THOTH, como funciona, vitrine ao vivo e o espaço pessoal |
 | `components/index.tsx`, `components/$componentId.tsx` | `/components`, `/components/:id` | `?category=&q=` validados |
-| `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | |
+| `kit/index.tsx`, `kit/$kitId.tsx` | `/kit`, `/kit/:id` | Kit HTML; `?group=&q=` |
+| `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | Área de testes; `?props=` guarda as propriedades alteradas, então o link reabre a mesma configuração |
 | `animations/index.tsx`, `animations/$animationId.tsx` | `/animations` | `?category=` |
 | `design-system.tsx` | `/design-system` | `?tab=colors\|typography\|spacing\|appearance` |
 | `layouts/index.tsx`, `layouts/$layoutId.tsx` | `/layouts` | |
-| `code.tsx` + `code.lazy.tsx` | `/code` | `?component=` / `?example=` / `?new=1`; o editor fica no chunk lazy |
+| `code.tsx` + `code.lazy.tsx` | `/code` | `?component=` / `?kit=` / `?example=` / `?new=1`; o editor fica no chunk lazy |
 | `inspiration.tsx` | `/inspiration` | `?ref=` abre o drawer; `?new=1` abre o formulário |
 | `favorites.tsx`, `settings.tsx` | | |
 
@@ -107,6 +108,25 @@ Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio
 
 `definition.tsx` contém apenas os metadados do catálogo: descrição, categoria, tags, schema de controles, variantes, estados, gerador de snippet, referência e notas de acessibilidade.
 
+## Kit HTML
+
+Componentes em HTML, CSS e JavaScript puro (biblioteca Orthos UI), trazidos por `scripts/import-orthos.mjs`:
+
+```
+orthos-ui (só leitura) ──kit:import──► public/kit/orthos.{css,js} + fotos      (servidos como arquivos)
+                                     └► src/catalog/kit/items.json            (lista leve, no bundle)
+                                     └► src/catalog/kit/data/<id>.json        (detalhe, carregado sob demanda)
+```
+
+- O detalhe guarda o Markdown que o próprio site do Orthos UI gera para cada componente. `loadKitDetail` separa dele o HTML, o CSS e o JS recortados, o script da demo e a moldura do site; nada é duplicado no repositório.
+- A prévia (`features/kit/KitFrame.tsx`) é um `<iframe srcdoc>` com a biblioteca inteira, para que os estilos e scripts globais do kit nunca toquem o THOTH. A altura acompanha o conteúdo e o tema muda sem recarregar. As URLs da biblioteca e das fotos são absolutas a partir da raiz (`/kit/…`), porque o leitor antecipado do Chrome resolve URLs de `srcdoc` pela página pai e ignora o `<base>`.
+- As miniaturas (`public/kit/thumbs`) são fotos reais das demos, nos dois temas, geradas por `kit:thumbs`. Itens animados (grupo Movimento e carregadores) trocam a foto pela demo ao vivo enquanto o cartão está na tela.
+
+## Verificação automática
+
+- **Acessibilidade na prévia** (`features/library/a11y-check.ts`): a cada mudança no DOM da prévia, confere nomes de controles, rótulos de campos, `alt`, foco escondido em `aria-hidden`, `tabindex` positivo e ids repetidos. Não substitui um teste com leitor de tela.
+- **Varredura de páginas** (`scripts/check-pages.mjs`): abre todas as rotas num Chrome sem janela (`scripts/lib/chrome.mjs`, cliente CDP sem dependências), no desktop e no celular, e aponta erros no console e conteúdo mais largo que a tela.
+
 ## Tokens e temas
 
 ```
@@ -117,10 +137,10 @@ brand/tokens/source.ts ──(bun run brand)──► colors.css · typography.c
 
 - Os nomes seguem os namespaces do Tailwind 4 (`--color-*`, `--text-*`, `--radius-*`, `--shadow-*`, `--spacing`). Os utilitários referenciam variáveis, então **sobrescrever uma variável numa subárvore muda tudo dentro dela**. É assim que:
   - `[data-theme='light']` cria um preview claro dentro do app escuro;
-  - o Design System Studio aplica um token set inteiro como `style` inline no canvas.
+  - o Sistema de design aplica um token set inteiro como `style` inline no canvas.
 - A paleta padrão do Tailwind é removida (`--color-*: initial`): só existem cores da marca.
 
-## Code Playground: isolamento
+## Editor de código: isolamento
 
 - `<iframe sandbox="allow-scripts allow-modals" srcdoc=…>` **sem** `allow-same-origin`: o código roda numa origem opaca, sem acesso ao DOM, cookies, localStorage ou IndexedDB do THOTH.
 - A saída volta só via `postMessage`. O app aceita mensagens apenas se `event.source === iframe.contentWindow` e se tiverem a marca `__thoth`.
@@ -130,7 +150,8 @@ brand/tokens/source.ts ──(bun run brand)──► colors.css · typography.c
 ## Movimento e acessibilidade
 
 - `PreferencesProvider` resolve tema e movimento (`system` / `reduce` / `full`), define `data-theme` e `data-motion` no `<html>` e configura `MotionConfig`.
-- Com `data-motion="reduce"`, um bloco CSS zera transições e animações, **exceto** em `[data-allow-motion]`. O Animation Lab só liga essa exceção depois que o usuário aperta Play.
+- Com `data-motion="reduce"`, um bloco CSS zera transições e animações, **exceto** em `[data-allow-motion]`. A página de cada animação só liga essa exceção depois que o usuário aperta Reproduzir.
+- Na lista de animações, cada cartão toca a demo quando entra na tela (`IntersectionObserver`) e repete enquanto o mouse está em cima; demos de mouse, clique e rolagem ficam interativas sob o cursor. Com movimento reduzido, nada toca sozinho.
 - Overlays usam `<dialog>` nativo (foco preso, fundo inerte, Esc). Menus, listbox, tabs e combobox seguem os padrões WAI-ARIA APG.
 
 ## Performance

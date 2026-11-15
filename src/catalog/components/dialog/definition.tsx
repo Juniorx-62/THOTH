@@ -7,8 +7,6 @@ import { TextField } from '../input/Input'
 import { Dialog, type DialogSize } from './Dialog'
 import { Drawer, type DrawerSide } from '../drawer/Drawer'
 import { Switch } from '../switch/Switch'
-import source from './Dialog.tsx?raw'
-import drawerSource from '../drawer/Drawer.tsx?raw'
 
 interface DialogDemoProps {
   kind: 'form' | 'confirm' | 'info'
@@ -20,26 +18,26 @@ interface DialogDemoProps {
 
 export const dialogDefinition = defineComponent<DialogDemoProps>({
   id: 'dialog',
-  name: 'Dialog',
+  name: 'Diálogo',
   description:
-    'Modal on the native <dialog> element — real focus trap, inert background, Escape — with exit animations, and a guard that keeps edited forms from closing on a stray click.',
+    'Janela que abre por cima da página e prende o foco até ser fechada, para formulários curtos, confirmações e avisos. Tem animação de saída e, depois que o formulário foi editado, não fecha com um clique acidental fora dela.',
   category: 'modals',
-  tags: ['modal', 'confirm', 'overlay', 'form', 'focus trap'],
+  tags: ['janela', 'modal', 'confirmação', 'sobreposição', 'formulário', 'foco', 'dialog'],
   addedAt: '2026-11-14T10:30:00Z',
-  files: [{ name: 'Dialog.tsx', source }],
-  reference: { label: 'WAI-ARIA APG — Dialog (Modal)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/' },
-  defaultProps: { kind: 'form', size: 'md', dismissible: true, guardEdits: true, title: 'Invite teammate' },
+  files: [{ name: 'Dialog.tsx', path: 'components/dialog/Dialog.tsx' }],
+  reference: { label: 'WAI-ARIA APG: diálogo (modal)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/' },
+  defaultProps: { kind: 'form', size: 'md', dismissible: true, guardEdits: true, title: 'Convidar para a equipe' },
   controls: {
-    kind: { type: 'segmented', label: 'Content', options: options('form', 'confirm', 'info') },
-    title: { type: 'text', label: 'Title' },
-    size: { type: 'segmented', label: 'Size', options: options('sm', 'md', 'lg', 'xl') },
-    dismissible: { type: 'boolean', label: 'Close on backdrop', description: 'Escape always closes' },
-    guardEdits: { type: 'boolean', label: 'Guard after editing', description: 'Form: a backdrop click nudges instead of closing once you type' },
+    kind: { type: 'segmented', label: 'Conteúdo', options: options('form', 'confirm', 'info') },
+    title: { type: 'text', label: 'Título' },
+    size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md', 'lg', 'xl') },
+    dismissible: { type: 'boolean', label: 'Fechar ao clicar fora', description: 'Esc sempre fecha' },
+    guardEdits: { type: 'boolean', label: 'Proteger depois de editar', description: 'No formulário: depois que você digita, clicar fora só balança a janela, sem fechar' },
   },
   variants: [
-    { name: 'Form', props: { kind: 'form', title: 'Invite teammate', size: 'md' } },
-    { name: 'Destructive confirm', props: { kind: 'confirm', title: 'Delete project?', size: 'sm', dismissible: false } },
-    { name: 'Information', props: { kind: 'info', title: 'What’s new in THOTH', size: 'lg' } },
+    { name: 'Formulário', props: { kind: 'form', title: 'Convidar para a equipe', size: 'md' } },
+    { name: 'Confirmação destrutiva', props: { kind: 'confirm', title: 'Excluir projeto?', size: 'sm', dismissible: false } },
+    { name: 'Informação', props: { kind: 'info', title: 'Novidades do THOTH', size: 'lg' } },
   ],
   Preview: ({ kind, size, dismissible, guardEdits, title }) => {
     const [open, setOpen] = useState(false)
@@ -51,7 +49,7 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
           setEdited(false)
           setOpen(true)
         }}>
-          {kind === 'confirm' ? 'Delete project' : 'Open dialog'}
+          {kind === 'confirm' ? 'Excluir projeto' : 'Abrir diálogo'}
         </Button>
         <Dialog
           open={open}
@@ -61,21 +59,21 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
           dismissible={dismissible && !(guardEdits && kind === 'form' && edited)}
           description={
             kind === 'form'
-              ? 'They will get an email with a link to join this workspace.'
+              ? 'A pessoa vai receber um e-mail com um link para entrar neste espaço de trabalho.'
               : kind === 'confirm'
-                ? 'This permanently removes thoth-web, its deployments and environment variables.'
+                ? 'Isso exclui para sempre o projeto loja-aurora, com todas as publicações e configurações.'
                 : undefined
           }
           footer={
             kind === 'info' ? (
-              <Button onClick={close}>Got it</Button>
+              <Button onClick={close}>Entendi</Button>
             ) : (
               <>
                 <Button variant="ghost" onClick={close}>
-                  Cancel
+                  Cancelar
                 </Button>
                 <Button variant={kind === 'confirm' ? 'destructive' : 'primary'} onClick={close}>
-                  {kind === 'confirm' ? 'Delete project' : 'Send invite'}
+                  {kind === 'confirm' ? 'Excluir projeto' : 'Enviar convite'}
                 </Button>
               </>
             )
@@ -83,15 +81,15 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
         >
           {kind === 'form' && (
             <div className="flex flex-col gap-4" onInput={() => setEdited(true)}>
-              <TextField label="Email" type="email" placeholder="name@company.com" required />
-              <TextField label="Message" placeholder="Optional note" />
+              <TextField label="E-mail" type="email" placeholder="nome@empresa.com.br" required />
+              <TextField label="Mensagem" placeholder="Recado opcional" />
             </div>
           )}
           {kind === 'info' && (
             <ul className="flex list-disc flex-col gap-2 pl-4 text-sm text-fg-muted">
-              <li>Design System Studio exports CSS variables and JSON.</li>
-              <li>Animation Lab respects prefers-reduced-motion.</li>
-              <li>Code Playground runs in a sandboxed iframe.</li>
+              <li>O Sistema de design exporta as variáveis CSS e um arquivo JSON.</li>
+              <li>As Animações respeitam a preferência de movimento reduzido.</li>
+              <li>O Editor de código roda isolado, num iframe protegido.</li>
             </ul>
           )}
         </Dialog>
@@ -108,14 +106,14 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
         title: p.title,
         size: p.size,
         dismissible: p.dismissible,
-        footer: raw('<Button onClick={() => setOpen(false)}>Done</Button>'),
+        footer: raw('<Button onClick={() => setOpen(false)}>Pronto</Button>'),
       },
       { defaults: { size: 'md', dismissible: true }, children: '…', multiline: true },
     ),
   a11y: [
-    'showModal() makes the rest of the page inert; focus moves inside and returns to the trigger on close.',
-    'Labelled by its title (aria-labelledby) and described by the description.',
-    'Destructive confirmations and edited forms should not close on a backdrop click — the panel nudges instead, and Escape or Cancel still close it.',
+    'showModal() deixa o resto da página inativo; o foco entra na janela e, ao fechar, volta para o botão que a abriu.',
+    'O título dá nome à janela (aria-labelledby) e a descrição a descreve (aria-describedby).',
+    'Confirmações destrutivas e formulários editados não devem fechar com um clique fora: a janela balança e continua aberta, e Esc ou Cancelar ainda fecham.',
   ],
 })
 
@@ -128,11 +126,13 @@ interface DrawerDemoProps {
 }
 
 const people = [
-  { name: 'Ada Okafor', role: 'Owner', email: 'ada@studio.dev', joined: 'Mar 2024' },
-  { name: 'Bruno Lima', role: 'Admin', email: 'bruno@studio.dev', joined: 'Jun 2024' },
-  { name: 'Chen Wei', role: 'Editor', email: 'chen@studio.dev', joined: 'Sep 2025' },
-  { name: 'Dana Novak', role: 'Viewer', email: 'dana@studio.dev', joined: 'Jan 2026' },
+  { name: 'Ana Souza', role: 'Proprietário', email: 'ana@estudio.com.br', joined: 'março de 2024' },
+  { name: 'Bruno Lima', role: 'Administrador', email: 'bruno@estudio.com.br', joined: 'junho de 2024' },
+  { name: 'Carla Mendes', role: 'Editor', email: 'carla@estudio.com.br', joined: 'setembro de 2025' },
+  { name: 'Diego Ferreira', role: 'Leitor', email: 'diego@estudio.com.br', joined: 'janeiro de 2026' },
 ]
+
+const sideLabel: Record<DrawerSide, string> = { left: 'à esquerda', right: 'à direita', bottom: 'de baixo' }
 
 function DetailDemo({ side, modal }: Pick<DrawerDemoProps, 'side' | 'modal'>) {
   const [index, setIndex] = useState<number | null>(null)
@@ -155,7 +155,7 @@ function DetailDemo({ side, modal }: Pick<DrawerDemoProps, 'side' | 'modal'>) {
         ))}
       </ul>
       <p className="mt-2 text-xs text-fg-subtle">
-        {modal ? 'Modal: the list is blocked while the panel is open.' : 'Non-modal: keep clicking the list while the panel stays open.'}
+        {modal ? 'Modal: a lista fica bloqueada enquanto o painel está aberto.' : 'Não modal: você continua clicando na lista com o painel aberto.'}
       </p>
       <Drawer
         open={person !== null}
@@ -164,16 +164,16 @@ function DetailDemo({ side, modal }: Pick<DrawerDemoProps, 'side' | 'modal'>) {
         modal={modal}
         title={person?.name ?? ''}
         description={person?.role}
-        position={index !== null ? `${index + 1} of ${people.length}` : undefined}
+        position={index !== null ? `${index + 1} de ${people.length}` : undefined}
         onPrevious={index !== null && index > 0 ? () => setIndex(index - 1) : undefined}
         onNext={index !== null && index < people.length - 1 ? () => setIndex(index + 1) : undefined}
       >
         {person && (
           <dl className="flex flex-col divide-y divide-border px-5">
             {[
-              ['Email', person.email],
-              ['Role', person.role],
-              ['Joined', person.joined],
+              ['E-mail', person.email],
+              ['Função', person.role],
+              ['Entrou em', person.joined],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center justify-between gap-4 py-3 text-sm">
                 <dt className="text-fg-subtle">{k}</dt>
@@ -194,7 +194,7 @@ function FiltersDemo({ side, modal, footer, title }: Omit<DrawerDemoProps, 'mode
   return (
     <>
       <Button variant="secondary" onClick={() => setOpen(true)}>
-        Open {side} drawer
+        Abrir painel {sideLabel[side]}
       </Button>
       <Drawer
         open={open}
@@ -202,22 +202,22 @@ function FiltersDemo({ side, modal, footer, title }: Omit<DrawerDemoProps, 'mode
         side={side}
         modal={modal}
         title={title}
-        description="Changes apply when you press Apply."
+        description="As mudanças valem quando você clica em Aplicar."
         footer={
           footer ? (
             <>
               <Button variant="ghost" onClick={() => setOpen(false)}>
-                Reset
+                Limpar
               </Button>
-              <Button onClick={() => setOpen(false)}>Apply</Button>
+              <Button onClick={() => setOpen(false)}>Aplicar</Button>
             </>
           ) : undefined
         }
       >
         <div className="flex flex-col gap-4 p-5">
-          <Switch checked={a} onCheckedChange={setA} label="Only my projects" />
-          <Switch checked={b} onCheckedChange={setB} label="Include archived" />
-          <TextField label="Owner" placeholder="Anyone" />
+          <Switch checked={a} onCheckedChange={setA} label="Só os meus projetos" />
+          <Switch checked={b} onCheckedChange={setB} label="Incluir arquivados" />
+          <TextField label="Responsável" placeholder="Qualquer pessoa" />
         </div>
       </Drawer>
     </>
@@ -226,27 +226,27 @@ function FiltersDemo({ side, modal, footer, title }: Omit<DrawerDemoProps, 'mode
 
 export const drawerDefinition = defineComponent<DrawerDemoProps>({
   id: 'drawer',
-  name: 'Drawer',
+  name: 'Painel lateral',
   description:
-    'Edge-anchored panel (left, right or bottom sheet) with spring motion — modal for filters and navigation, or non-modal beside a list with previous/next stepping.',
+    'Painel que desliza de uma borda da tela (esquerda, direita ou de baixo) para filtros, navegação ou detalhes de um item. Pode bloquear a página (modal) ou ficar ao lado de uma lista, com botões de anterior e próximo.',
   category: 'drawers',
-  tags: ['sheet', 'side panel', 'mobile', 'navigation', 'filters', 'master-detail'],
+  tags: ['painel', 'gaveta', 'lateral', 'celular', 'navegação', 'filtros', 'lista e detalhe', 'drawer', 'sheet'],
   addedAt: '2026-11-14T10:32:00Z',
-  files: [{ name: 'Drawer.tsx', source: drawerSource }],
-  reference: { label: 'Material Design 3 — Side sheets', url: 'https://m3.material.io/components/side-sheets/overview' },
-  defaultProps: { mode: 'filters', side: 'right', modal: true, footer: true, title: 'Filters' },
+  files: [{ name: 'Drawer.tsx', path: 'components/drawer/Drawer.tsx' }],
+  reference: { label: 'Material Design 3: painéis laterais', url: 'https://m3.material.io/components/side-sheets/overview' },
+  defaultProps: { mode: 'filters', side: 'right', modal: true, footer: true, title: 'Filtros' },
   controls: {
-    mode: { type: 'segmented', label: 'Demo', options: options('filters', 'detail') },
-    side: { type: 'segmented', label: 'Side', options: options('left', 'right', 'bottom') },
-    modal: { type: 'boolean', label: 'Modal', description: 'Off: no scrim, the page stays usable' },
-    title: { type: 'text', label: 'Title' },
-    footer: { type: 'boolean', label: 'Footer actions' },
+    mode: { type: 'segmented', label: 'Demonstração', options: options('filters', 'detail') },
+    side: { type: 'segmented', label: 'Lado', options: options('left', 'right', 'bottom') },
+    modal: { type: 'boolean', label: 'Modal', description: 'Desligado: o fundo não escurece e a página continua utilizável' },
+    title: { type: 'text', label: 'Título' },
+    footer: { type: 'boolean', label: 'Ações no rodapé' },
   },
   variants: [
-    { name: 'Right panel', props: { side: 'right' } },
-    { name: 'Detail beside a list', props: { mode: 'detail', modal: false } },
-    { name: 'Left navigation', props: { side: 'left', title: 'Navigation', footer: false } },
-    { name: 'Bottom sheet', props: { side: 'bottom', title: 'Share' } },
+    { name: 'Painel à direita', props: { side: 'right' } },
+    { name: 'Detalhe ao lado da lista', props: { mode: 'detail', modal: false } },
+    { name: 'Navegação à esquerda', props: { side: 'left', title: 'Navegação', footer: false } },
+    { name: 'Painel de baixo', props: { side: 'bottom', title: 'Compartilhar' } },
   ],
   Preview: ({ mode, side, modal, footer, title }) =>
     mode === 'detail' ? <DetailDemo side={side} modal={modal} /> : <FiltersDemo side={side} modal={modal} footer={footer} title={title} />,
@@ -260,15 +260,15 @@ export const drawerDefinition = defineComponent<DrawerDemoProps>({
         side: p.side,
         modal: p.modal,
         title: p.mode === 'detail' ? raw('person.name') : p.title,
-        position: p.mode === 'detail' ? raw('`${index + 1} of ${people.length}`') : undefined,
+        position: p.mode === 'detail' ? raw('`${index + 1} de ${people.length}`') : undefined,
         onPrevious: p.mode === 'detail' ? raw('previous') : undefined,
         onNext: p.mode === 'detail' ? raw('next') : undefined,
       },
       { defaults: { side: 'right', modal: true }, children: '…', multiline: true },
     ),
   a11y: [
-    'Modal drawers have the same platform guarantees as Dialog (native <dialog>): inert page, focus trap; the backdrop and Escape close them.',
-    'Non-modal drawers leave the page usable — no scrim, focus moves into the panel, Escape still closes and focus returns.',
-    'Previous/next buttons are labelled and disabled at the ends of the list; the position (“3 of 12”) is shown beside them.',
+    'O painel modal tem as mesmas garantias do Diálogo (<dialog> nativo): página inativa e foco preso; clicar fora ou Esc fecham.',
+    'O painel não modal deixa a página utilizável: o fundo não escurece, o foco entra no painel, Esc ainda fecha e o foco volta.',
+    'Os botões de anterior e próximo têm nome e ficam desativados nas pontas da lista; a posição (“3 de 12”) aparece ao lado deles.',
   ],
 })

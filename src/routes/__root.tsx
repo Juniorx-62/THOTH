@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { AppShell } from '~/components/app/AppShell'
 import { themeBootScript } from '~/components/app/preferences'
@@ -11,10 +11,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { title: 'THOTH — Frontend Design Laboratory' },
+      { title: 'THOTH · Laboratório de design de interfaces' },
       {
         name: 'description',
-        content: 'A personal frontend lab: components, animations, layouts, design tokens, code and references.',
+        content:
+          'Um laboratório pessoal de design de interfaces: componentes, animações, modelos de tela, tokens de design, editor de código e inspirações, tudo com prévia ao vivo e código pronto para copiar.',
       },
       { name: 'theme-color', content: '#0B0B0A' },
       { name: 'color-scheme', content: 'dark light' },
@@ -42,9 +43,10 @@ function RootLayout() {
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        {/* Server-only: paints the saved theme before the first frame, then removes itself. */}
+        <ScriptOnce>{themeBootScript}</ScriptOnce>
         <HeadContent />
       </head>
       <body>

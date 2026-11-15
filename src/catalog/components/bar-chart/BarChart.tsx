@@ -29,11 +29,17 @@ export interface BarChartProps {
   className?: string
 }
 
+/**
+ * Smallest round axis maximum at or above the data. The steps keep the four
+ * quarter ticks round too (246 → 320: 80, 160, 240), instead of jumping to
+ * the next 1-2-5 step and leaving half the chart empty (246 → 500).
+ */
 function niceMax(max: number) {
   if (max <= 0) return 1
   const exp = 10 ** Math.floor(Math.log10(max))
   const f = max / exp
-  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * exp
+  const step = [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 4.8, 6, 8, 10].find((s) => f <= s + 1e-9) ?? 10
+  return Math.round(step * exp * 1e6) / 1e6
 }
 
 function useWidth<T extends HTMLElement>() {
@@ -58,9 +64,9 @@ export function BarChart({
   showGrid = true,
   showValues = false,
   animate = true,
-  formatValue = (v) => v.toLocaleString('en-US'),
+  formatValue = (v) => v.toLocaleString('pt-BR'),
   goal,
-  goalLabel = 'Goal',
+  goalLabel = 'Meta',
   tableToggle = false,
   className,
 }: BarChartProps) {
@@ -93,7 +99,7 @@ export function BarChart({
             </span>
           )}
           {tableToggle && (
-            <div role="group" aria-label="View as" className="ml-auto flex rounded-md border border-border p-0.5 text-2xs">
+            <div role="group" aria-label="Ver como" className="ml-auto flex rounded-md border border-border p-0.5 text-2xs">
               {(['chart', 'table'] as const).map((v) => (
                 <button
                   key={v}
@@ -102,7 +108,7 @@ export function BarChart({
                   onClick={() => setView(v)}
                   className={cx('rounded px-2 py-0.5', view === v ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg')}
                 >
-                  {v === 'chart' ? 'Chart' : 'Table'}
+                  {v === 'chart' ? 'Gráfico' : 'Tabela'}
                 </button>
               ))}
             </div>
@@ -199,8 +205,8 @@ export function BarChart({
           <caption className={view === 'table' ? 'sr-only' : undefined}>{title}</caption>
           <thead>
             <tr>
-              <th scope="col">Label</th>
-              <th scope="col">Value</th>
+              <th scope="col">Item</th>
+              <th scope="col">Valor</th>
               {goal !== undefined && <th scope="col">{goalLabel}</th>}
             </tr>
           </thead>
@@ -209,7 +215,7 @@ export function BarChart({
               <tr key={d.label}>
                 <th scope="row">{d.label}</th>
                 <td>{formatValue(d.value)}</td>
-                {goal !== undefined && <td>{d.value >= goal ? 'Reached' : `${formatValue(goal - d.value)} to go`}</td>}
+                {goal !== undefined && <td>{d.value >= goal ? 'Atingiu' : `${goal - d.value === 1 ? 'Falta' : 'Faltam'} ${formatValue(goal - d.value)}`}</td>}
               </tr>
             ))}
           </tbody>

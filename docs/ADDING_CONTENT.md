@@ -1,20 +1,22 @@
 # Adicionando conteúdo
 
-O catálogo é código versionado. Cada tipo de item tem um *registry*; adicionar algo é criar o arquivo e listá-lo. Busca global, contagens, dashboard, favoritos e histórico passam a reconhecer o item automaticamente.
+O catálogo é código versionado. Cada tipo de item tem um *registry*: adicionar algo é criar o arquivo e listá-lo. A busca global, as contagens, a tela inicial, os favoritos e o histórico passam a reconhecer o item sozinhos.
+
+Todo texto que aparece na tela (nome, descrição, rótulos dos controles, conteúdo das demonstrações) é escrito em português do Brasil, para quem não é da área. Siga o guia [TEXTOS.md](TEXTOS.md) antes de escrever.
 
 ## Novo componente
 
-1. Crie a pasta `src/catalog/components/<nome>/`.
-2. **`Nome.tsx`**: a implementação real. Regras:
+1. Crie a pasta `src/catalog/components/<id>/`.
+2. **`Nome.tsx`**: a implementação real, que é o código que as pessoas copiam. Regras:
    - importe só `react`, `lucide-react`, `motion/react` (e `../_shared/floating` se for flutuante);
    - use tokens (`bg-surface`, `text-fg-muted`, `border-border`…), nunca cores fixas;
    - declare um `cx` local em vez de importar helpers do app, para o arquivo continuar copiável;
-   - siga o padrão WAI-ARIA correspondente.
+   - siga o padrão WAI-ARIA correspondente e escreva os textos padrão em português (`aria-label="Fechar"`, "Carregando…").
 3. **`definition.tsx`**:
 
 ```tsx
-import { defineComponent, options, useSyncedState } from '../../define'
-import { jsx, raw } from '~/lib/code/jsx'
+import { defineComponent, options } from '../../define'
+import { jsx } from '~/lib/code/jsx'
 import { Badge } from './Badge'
 import source from './Badge.tsx?raw'
 
@@ -25,41 +27,43 @@ interface DemoProps {
 
 export const badgeDefinition = defineComponent<DemoProps>({
   id: 'badge',                                 // usado na URL
-  name: 'Badge',
-  description: 'Rótulo compacto de status.',
-  category: 'buttons',                         // id de componentCategories
-  tags: ['status', 'label'],
-  addedAt: '2026-11-20T10:00:00Z',             // ordena “Recently added”
+  name: 'Selo',                                // nome em português; o nome no código vem do arquivo
+  description: 'Rótulo curto de situação.',
+  category: 'badges',                          // id de componentCategories
+  tags: ['situação', 'rótulo', 'badge'],
+  addedAt: '2026-11-20T10:00:00Z',             // ordena "Adicionados recentemente"
   files: [{ name: 'Badge.tsx', source }],      // fonte REAL via ?raw
   reference: { label: 'Origem do padrão', url: 'https://…' },
-  defaultProps: { label: 'New', tone: 'primary' },
+  defaultProps: { label: 'Novo', tone: 'primary' },
   controls: {                                  // gera o painel de propriedades
-    label: { type: 'text', label: 'Label' },
-    tone: { type: 'segmented', label: 'Tone', options: options('neutral', 'primary') },
+    label: { type: 'text', label: 'Texto' },
+    tone: { type: 'segmented', label: 'Cor', options: options('neutral', 'primary') },
   },
-  variants: [{ name: 'Neutral', props: { tone: 'neutral' } }],
-  states: [{ name: 'Long text', props: { label: 'Waiting for review' } }],
+  variants: [{ name: 'Neutro', props: { tone: 'neutral' } }],
+  states: [{ name: 'Texto longo', props: { label: 'Aguardando revisão' } }],
   Preview: ({ label, tone }) => <Badge tone={tone}>{label}</Badge>,
   usage: (p) => `import { Badge } from './Badge'\n\n` + jsx('Badge', { tone: p.tone }, { defaults: { tone: 'neutral' }, children: p.label }),
-  a11y: ['Não use cor como único indicador de status.'],
+  a11y: ['Não use a cor como único indicador da situação.'],
 })
 ```
 
-4. Registre em `src/catalog/components/registry.ts`.
-5. *(Opcional)* Adicione um `App.tsx` executável em `src/catalog/components/sandbox-apps.ts` para o botão **Open in Code Playground**.
+4. Registre em `src/catalog/components/registry.ts` (ou num dos arquivos de lote `registry-extra-*.ts`, que entram no mesmo registry).
+5. *(Opcional)* Adicione um `App.tsx` executável em `sandbox-apps.ts` (ou no `…Sandbox` do lote) para o botão **Abrir no editor de código**.
 6. Se o componente também for usado pelo app, reexporte-o em `src/components/ui/index.ts`.
 
-Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `select`, `segmented` e `color` (opções de token renderizadas como amostras).
+Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `select`, `segmented` e `color` (opções de token mostradas como amostras).
 
-> Use `useSyncedState(prop)` dentro de `Preview` para estados internos da demo (ex.: `checked`) que devem reiniciar quando o controle muda.
+- `options('sm', 'md')` gera os rótulos em português a partir de um dicionário em `src/catalog/define.ts` ("Pequeno", "Médio"). Para um valor fora do dicionário, passe `{ value, label }` direto.
+- Use `useSyncedState(prop)` dentro de `Preview` para estados internos da demo (ex.: `checked`) que devem reiniciar quando o controle muda.
+- Cada página de componente roda uma **verificação automática de acessibilidade** na prévia (nomes de botões, rótulos de campos, `alt`, foco, ids repetidos). Um componente novo deve sair sem pontos para revisar.
 
 ## Nova categoria
 
-Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/categories.ts`, com `id`, `name`, `description` e um ícone Lucide. Os filtros, o dashboard e a busca já a incluem.
+Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/categories.ts`, com `id`, `name`, `description` e um ícone Lucide. Os filtros, a tela inicial e a busca já a incluem. Categorias de modelos de tela são os textos de `layoutCategories`.
 
 ## Nova animação
 
-Crie ou edite um arquivo em `src/catalog/animations/definitions/` e registre em `src/catalog/animations/registry.ts`.
+Crie ou edite um arquivo em `src/catalog/animations/definitions/` e registre em `src/catalog/animations/registry.ts` (ou em `registry-extra.ts`).
 
 ```tsx
 function Pop({ params, playing, iteration, loop }: AnimationDemoProps) {
@@ -72,31 +76,32 @@ function Pop({ params, playing, iteration, loop }: AnimationDemoProps) {
 
 export const pop = defineAnimation({
   id: 'pop',
-  name: 'Pop',
+  name: 'Surgir com pulo',
   description: '…',
   category: 'entrance',
-  tags: ['scale'],
+  tags: ['escala', 'scale'],
   addedAt: '2026-11-20T10:00:00Z',
   engine: 'motion',              // ou 'css'
   trigger: 'timeline',           // 'hover' | 'press' | 'scroll' para demos interativas
   supportsSpring: true,
   defaults: { duration: 300, delay: 0, easing: 'emphasized', bounce: 0.3 },
-  controls: { bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 } },
+  controls: { bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 } },
   Demo: Pop,
   code: (p) => `<motion.div animate={{ scale: 1 }} transition={${transitionCode(p)}} />`,
 })
 ```
 
-- `useTimeline` liga a demo ao Play/Pause/Restart/Loop do laboratório.
+- `useTimeline` liga a demo aos botões Reproduzir, Pausar, Reiniciar e Repetir.
 - Para CSS, use `cssAnimation(name, params, loop, playing)` e `key={iteration}`.
-- `code(params)` precisa refletir os parâmetros atuais, porque é isso que o usuário copia.
+- `code(params)` precisa refletir os parâmetros atuais, porque é isso que a pessoa copia.
+- Na lista de animações, cada cartão toca a demo uma vez quando aparece na tela e repete enquanto o mouse estiver em cima. Se uma execução dura mais que `delay + duration` (listas em cascata, digitação), informe `cycle: (p) => …` em milissegundos. Se a animação é contínua por natureza (fundos, carregamento), use `continuous: true`.
 
-## Novo layout
+## Novo modelo de tela
 
-1. Crie `src/catalog/layouts/screens/Nome.tsx` com `export default`. Use `@container` e as variantes `@md:` / `@3xl:` (não `md:`) para responder à largura do frame. Peças compartilhadas estão em `layouts/parts.tsx`.
-2. Registre em `src/catalog/layouts/registry.ts` com `defineLayout({ …, structure, grid, Component, files })`, importando a fonte com `?raw`.
+1. Crie `src/catalog/layouts/screens/Nome.tsx` com `export default`. Use `@container` e as variantes `@md:` / `@3xl:` (não `md:`) para responder à largura da moldura. Peças compartilhadas estão em `layouts/parts.tsx`.
+2. Registre em `src/catalog/layouts/registry.ts` (ou `registry-extra.ts`) com `defineLayout({ …, structure, grid, Component, files })`, importando a fonte com `?raw`.
 
-## Exemplo do Code Playground
+## Exemplo do Editor de código
 
 Adicione um objeto em `src/catalog/examples/registry.ts`:
 
@@ -104,12 +109,29 @@ Adicione um objeto em `src/catalog/examples/registry.ts`:
 { id: 'meu-exemplo', title: '…', description: '…', mode: 'react' | 'html', tags: [], files: [{ name: 'App.tsx', content: '…' }] }
 ```
 
-No modo React, `App.tsx` precisa ter `export default`. Imports bare são resolvidos no esm.sh.
+No modo React, `App.tsx` precisa ter `export default`. Imports sem caminho (`motion/react`) são resolvidos no esm.sh.
+
+## Kit HTML (componentes em HTML, CSS e JS puro)
+
+O Kit HTML vem da biblioteca Orthos UI e é importado, não escrito à mão. Para trazer uma versão nova:
+
+```bash
+bun run kit:import C:/caminho/para/orthos-ui
+```
+
+```bash
+bun run kit:thumbs
+```
+
+- `kit:import` abre o site de documentação do Orthos UI num Chrome sem janela e grava `public/kit/orthos.{css,js}`, as fotos usadas pelas demos, `src/catalog/kit/items.json` (lista) e `src/catalog/kit/data/<id>.json` (detalhe de cada componente). A pasta de origem só é lida.
+- `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro. Passe ids para gerar só alguns (`bun run kit:thumbs menu dialog`).
+- O vídeo da demo do player é grande demais para o repositório. `bun run kit:video C:/caminho/para/orthos-ui` grava uma versão leve de 20 segundos; `bun run kit:video --fix` só corrige a duração do arquivo já gravado.
+- Os scripts usam o Chrome (ou o Edge) instalado; se ele estiver em outro lugar, defina `CHROME_PATH`.
 
 ## Referências
 
-- **Pela UI:** Inspiration → **New reference** (ou `n`). Aceita upload, colagem (Ctrl/⌘ V) e URL de imagem.
-- **Como conteúdo inicial:** edite `src/data/seed/references.ts`. Ele só é usado em instalações novas ou após um reset. Os itens recebem `seeded: true` e podem ser removidos em Settings.
+- **Pela interface:** Inspirações → **Nova referência** (ou a tecla `n`). Aceita envio de arquivo, colagem (Ctrl/⌘ V) e URL de imagem.
+- **Como conteúdo inicial:** edite `src/data/seed/references.ts`. Ele só é usado em instalações novas ou depois de voltar o THOTH ao padrão. Os itens recebem `seeded: true` e podem ser removidos em Configurações.
 
 ## Marca e tokens
 
@@ -118,3 +140,15 @@ Edite `brand/tokens/source.ts` ou `brand/geometry.ts` e rode:
 ```bash
 bun run brand
 ```
+
+## Conferir antes de publicar
+
+```bash
+bun run typecheck
+```
+
+```bash
+bun run check:pages
+```
+
+`check:pages` abre todas as páginas (com o servidor de desenvolvimento ou o `preview` rodando) no desktop e no celular e aponta erros no console e conteúdo que passa da largura da tela.

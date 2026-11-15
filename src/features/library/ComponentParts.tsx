@@ -1,15 +1,17 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Box, ExternalLink, FileCode2, Package, Palette, RotateCcw, SquareTerminal } from 'lucide-react'
+import { useSources } from '~/catalog/sources'
 import type { ComponentDefinition, ControlSchema } from '~/catalog/types'
 import { CodePanel } from '~/components/code/CodePanel'
 import { ControlField } from '~/components/preview/ControlField'
 import { PreviewCanvas, PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
-import { Badge, Button, CopyButton, Tooltip } from '~/components/ui'
+import { Badge, Button, CopyButton, Skeleton, Tooltip } from '~/components/ui'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { detectDependencies } from '~/lib/code/dependencies'
 import { cn } from '~/lib/utils'
+import { A11yReport } from './A11yReport'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyDef = ComponentDefinition<any>
@@ -36,6 +38,7 @@ export function ComponentStage({
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [viewport, setViewport] = useState<PreviewViewport>('full')
   const { data: settings } = useSettings()
+  const previewRoot = useRef<HTMLDivElement>(null)
   const Preview = def.Preview
   return (
     <div className="flex min-w-0 flex-col gap-3">
@@ -46,6 +49,8 @@ export function ComponentStage({
         onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
         viewport={viewportControls ? viewport : undefined}
         onViewportChange={viewportControls ? setViewport : undefined}
+        outline={settings.previewOutline}
+        onOutlineChange={(on) => updateSettings({ previewOutline: on })}
       >
         {extraTools}
       </PreviewToolbar>
@@ -56,10 +61,14 @@ export function ComponentStage({
         layout={def.layout ?? 'center'}
         minHeight={minHeight}
         vars={vars}
-        label={`${def.name} preview`}
+        label={`Prévia: ${def.name}`}
+        outline={settings.previewOutline}
       >
-        <Preview key={revision} {...props} />
+        <div ref={previewRoot} className="contents">
+          <Preview key={revision} {...props} />
+        </div>
       </PreviewCanvas>
+      <A11yReport root={previewRoot} />
     </div>
   )
 }
@@ -77,14 +86,14 @@ export function VariantStrip({
   className?: string
 }) {
   const groups = [
-    { label: 'Variants', items: def.variants },
-    ...(def.states?.length ? [{ label: 'States', items: def.states }] : []),
+    { label: 'Variações', items: def.variants },
+    ...(def.states?.length ? [{ label: 'Estados', items: def.states }] : []),
   ]
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       {groups.map((g) => (
         <div key={g.label} className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
-          <span className="inscription w-16 shrink-0 text-fg-subtle">{g.label}</span>
+          <span className="inscription w-20 shrink-0 text-fg-subtle">{g.label}</span>
           <div className="flex flex-wrap gap-1.5">
           {g.items.map((v) => (
             <button
@@ -129,11 +138,11 @@ export function PropsPanel({
     <div className={cn('flex flex-col', className)}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-medium text-fg">Properties</h2>
-          {changedCount > 0 && <Badge tone="primary">{changedCount} changed</Badge>}
+          <h2 className="text-sm font-medium text-fg">Propriedades</h2>
+          {changedCount > 0 && <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterada' : 'alteradas'}</Badge>}
         </div>
         <Button variant="ghost" size="sm" leftIcon={<RotateCcw />} onClick={onReset} disabled={changedCount === 0}>
-          Reset
+          Voltar ao padrão
         </Button>
       </div>
       <div className="flex flex-col gap-4 p-4">
@@ -158,20 +167,25 @@ export function ComponentCode({
   className?: string
 }) {
   const usage = useMemo(() => def.usage(props), [def, props])
-  const files = [{ name: 'usage.tsx', label: 'Usage', code: usage }, ...def.files.map((f) => ({ name: f.name, code: f.source }))]
+  // Source text loads on demand; the tabs exist from the start.
+  const sources = useSources(def.files)
+  const files = [
+    { name: 'usage.tsx', label: 'Como usar', code: usage },
+    ...(sources ?? def.files.map((f) => ({ name: f.name, source: '// Carregando o código…' }))).map((f) => ({ name: f.name, code: f.source })),
+  ]
   return (
     <CodePanel
       key={def.id}
       className={className}
       files={files}
       maxHeight={maxHeight}
-      ariaLabel={`${def.name} code`}
+      ariaLabel={`Código: ${def.name}`}
       actions={
-        <Tooltip content="Open in Code Playground">
+        <Tooltip content="Abrir no editor de código">
           <Link
             to="/code"
             search={{ component: def.id }}
-            aria-label="Open in Code Playground"
+            aria-label="Abrir no editor de código"
             className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
             <SquareTerminal className="size-3.5" aria-hidden />
@@ -184,18 +198,27 @@ export function ComponentCode({
 
 /** Dependencies derived from the real source files. */
 export function DependencyList({ def }: { def: AnyDef }) {
+  const sources = useSources(def.files)
   const deps = useMemo(() => {
-    const all = def.files.flatMap((f) => detectDependencies(f.source))
+    const all = (sources ?? []).flatMap((f) => detectDependencies(f.source))
     const map = new Map<string, (typeof all)[number]>()
     for (const d of all) {
       const existing = map.get(d.name)
       map.set(d.name, existing ? { ...existing, imported: [...new Set([...existing.imported, ...d.imported])] } : d)
     }
     return [...map.values()]
-  }, [def])
+  }, [sources])
   const packages = deps.filter((d) => d.kind === 'package')
   const local = deps.filter((d) => d.kind === 'local')
   const install = `bun add ${packages.filter((p) => !['react', 'react-dom'].includes(p.name)).map((p) => p.name).join(' ')}`.trim()
+
+  if (!sources)
+    return (
+      <div className="flex flex-col gap-2" role="status" aria-label="Carregando as dependências">
+        <Skeleton height={44} />
+        <Skeleton height={44} />
+      </div>
+    )
 
   return (
     <div className="flex flex-col gap-3">
@@ -223,17 +246,17 @@ export function DependencyList({ def }: { def: AnyDef }) {
           <li key={d.name} className="flex items-center gap-3 px-3 py-2.5">
             <FileCode2 className="size-4 shrink-0 text-fg-subtle" aria-hidden />
             <span className="font-mono text-sm text-fg-muted">{d.name}</span>
-            <Badge className="ml-auto">included</Badge>
+            <Badge className="ml-auto">incluído</Badge>
           </li>
         ))}
         <li className="flex items-start gap-3 px-3 py-2.5">
           <Palette className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
           <div className="flex flex-col gap-0.5">
-            <span className="text-sm text-fg">THOTH design tokens</span>
+            <span className="text-sm text-fg">Tokens de design do THOTH (cores, fontes e espaçamentos)</span>
             <span className="text-xs text-fg-subtle">
-              Tailwind CSS 4 + <code className="font-mono">brand/tokens/tailwind.css</code> (export from{' '}
+              Tailwind CSS 4 + <code className="font-mono">brand/tokens/tailwind.css</code> (exporte o arquivo no{' '}
               <Link to="/design-system" className="text-primary-emphasis hover:underline">
-                Design System
+                Sistema de design
               </Link>
               )
             </span>
@@ -243,7 +266,7 @@ export function DependencyList({ def }: { def: AnyDef }) {
       {install !== 'bun add' && (
         <div className="flex items-center gap-2 rounded-lg border border-border bg-background-subtle py-1 pr-1 pl-3">
           <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg-muted">{install}</code>
-          <CopyButton size="sm" value={install} label="Copy install command" />
+          <CopyButton size="sm" value={install} label="Copiar o comando de instalação" />
         </div>
       )}
     </div>
@@ -266,7 +289,7 @@ export function PropsTable({ def }: { def: AnyDef }) {
       <table className="w-full text-sm">
         <thead className="bg-background-subtle">
           <tr className="border-b border-border text-left">
-            {['Demo prop', 'Type', 'Default'].map((h) => (
+            {['Propriedade', 'Tipo', 'Padrão'].map((h) => (
               <th key={h} scope="col" className="inscription px-3 py-2 font-medium text-fg-subtle">
                 {h}
               </th>

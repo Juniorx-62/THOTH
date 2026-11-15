@@ -4,10 +4,10 @@ import { Button } from '../../components/button/Button'
 import { Progress } from '../../components/progress/Progress'
 
 const tasks = [
-  { id: 'repo', title: 'Connect a repository', desc: 'Import from GitHub or GitLab to enable previews.', icon: GitBranch },
-  { id: 'brand', title: 'Set your brand colours', desc: 'Tokens flow into every generated page.', icon: Palette },
-  { id: 'team', title: 'Invite your team', desc: 'Editors can deploy; viewers can comment.', icon: UserPlus },
-  { id: 'deploy', title: 'Ship your first deploy', desc: 'Push to main and watch it build.', icon: Rocket },
+  { id: 'repo', title: 'Conectar um repositório', desc: 'Importe do GitHub ou do GitLab para ativar as prévias.', icon: GitBranch },
+  { id: 'brand', title: 'Definir as cores da marca', desc: 'Os tokens chegam a todas as páginas geradas.', icon: Palette },
+  { id: 'team', title: 'Convidar a equipe', desc: 'Editores podem publicar; leitores podem comentar.', icon: UserPlus },
+  { id: 'deploy', title: 'Fazer a primeira publicação', desc: 'Envie para a branch main e acompanhe o build.', icon: Rocket },
 ]
 
 /** Onboarding checklist: welcome header, progress, actionable steps. */
@@ -18,11 +18,11 @@ export default function OnboardingLayout() {
     <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-10">
       <div className="mx-auto flex max-w-2xl flex-col gap-6">
         <header className="flex flex-col gap-2">
-          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Getting started</span>
-          <h1 className="text-2xl font-semibold tracking-tight">Welcome to Northwind, Ada</h1>
-          <p className="text-sm text-fg-muted">Four steps to a working workspace. You can come back to this list anytime.</p>
+          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Primeiros passos</span>
+          <h1 className="text-2xl font-semibold tracking-tight">Boas-vindas à Northwind, Ana</h1>
+          <p className="text-sm text-fg-muted">Quatro passos para deixar seu espaço de trabalho pronto. Você pode voltar a esta lista quando quiser.</p>
         </header>
-        <Progress label={`${done.length} of ${tasks.length} complete`} value={pct} showValue />
+        <Progress label={`${done.length} de ${tasks.length} concluídos`} value={pct} showValue />
         <ol className="flex flex-col gap-2">
           {tasks.map((t, i) => {
             const complete = done.includes(t.id)
@@ -41,18 +41,18 @@ export default function OnboardingLayout() {
                 </div>
                 {complete ? (
                   <button className="text-xs text-fg-subtle hover:text-fg" onClick={() => setDone((d) => d.filter((x) => x !== t.id))}>
-                    Undo
+                    Desfazer
                   </button>
                 ) : (
                   <Button size="sm" variant={next ? 'primary' : 'secondary'} rightIcon={<ArrowRight />} onClick={() => setDone((d) => [...d, t.id])}>
-                    {next ? 'Start' : 'Do it'}
+                    {next ? 'Começar' : 'Fazer'}
                   </Button>
                 )}
               </li>
             )
           })}
         </ol>
-        {pct === 100 && <p className="rounded-lg border border-success/30 bg-success/8 px-3 py-2 text-sm text-success">All set — your workspace is ready.</p>}
+        {pct === 100 && <p className="rounded-lg border border-success/30 bg-success/8 px-3 py-2 text-sm text-success">Tudo certo! Seu espaço de trabalho está pronto.</p>}
       </div>
     </div>
   )

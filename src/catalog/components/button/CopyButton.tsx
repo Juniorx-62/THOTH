@@ -20,7 +20,7 @@ type Status = 'idle' | 'copied' | 'failed'
 
 export function CopyButton({
   value,
-  label = 'Copy',
+  label = 'Copiar',
   showLabel = false,
   size = 'md',
   variant = 'ghost',
@@ -47,7 +47,7 @@ export function CopyButton({
   }
 
   const Icon = status === 'copied' ? Check : status === 'failed' ? X : Copy
-  const text = status === 'copied' ? 'Copied' : status === 'failed' ? 'Failed' : label
+  const text = status === 'copied' ? 'Copiado' : status === 'failed' ? 'Falhou' : label
 
   return (
     <button
@@ -83,7 +83,7 @@ export function CopyButton({
       </span>
       {showLabel && <span>{text}</span>}
       <span className="sr-only" aria-live="polite">
-        {status === 'copied' ? 'Copied to clipboard' : status === 'failed' ? 'Copy failed' : ''}
+        {status === 'copied' ? 'Copiado para a área de transferência' : status === 'failed' ? 'Não foi possível copiar' : ''}
       </span>
     </button>
   )

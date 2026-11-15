@@ -6,7 +6,7 @@ import { html } from '@codemirror/lang-html'
 import { javascript } from '@codemirror/lang-javascript'
 import { bracketMatching, foldGutter, indentOnInput, syntaxHighlighting } from '@codemirror/language'
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
-import { EditorState, type Extension } from '@codemirror/state'
+import { Compartment, EditorState, type Extension } from '@codemirror/state'
 import {
   EditorView,
   crosshairCursor,
@@ -17,7 +17,12 @@ import {
   lineNumbers,
   rectangularSelection,
 } from '@codemirror/view'
+import { useSettings } from '~/data/stores/settings'
 import { thothHighlighter } from '~/lib/code/highlighter'
+
+/** Line wrapping follows the shared code-wrap setting. */
+const wrapping = new Compartment()
+const wrapExt = (on: boolean) => (on ? EditorView.lineWrapping : [])
 
 function languageFor(name: string): Extension {
   if (name.endsWith('.css')) return css()
@@ -47,7 +52,7 @@ const thothTheme = EditorView.theme({
   '&.cm-focused': { outline: 'none' },
 })
 
-function createState(doc: string, name: string, onChange: (value: string) => void, extraKeys: Extension): EditorState {
+function createState(doc: string, name: string, onChange: (value: string) => void, extraKeys: Extension, wrap: boolean): EditorState {
   return EditorState.create({
     doc,
     extensions: [
@@ -70,8 +75,9 @@ function createState(doc: string, name: string, onChange: (value: string) => voi
       syntaxHighlighting(thothHighlighter),
       thothTheme,
       EditorState.tabSize.of(2),
+      wrapping.of(wrapExt(wrap)),
       EditorView.updateListener.of((u) => u.docChanged && onChange(u.state.doc.toString())),
-      EditorView.contentAttributes.of({ 'aria-label': `Code editor — ${name}` }),
+      EditorView.contentAttributes.of({ 'aria-label': `Editor de código: ${name}` }),
     ],
   })
 }
@@ -92,6 +98,9 @@ export function CodeEditor({ fileName, value, onChange, resetKey, onRun, onSave 
   const view = useRef<EditorView | null>(null)
   const states = useRef(new Map<string, EditorState>())
   const current = useRef(fileName)
+  const { data: settings } = useSettings()
+  const wrapRef = useRef(settings.codeWrap)
+  wrapRef.current = settings.codeWrap
   const handlers = useRef({ onChange, onRun, onSave })
   handlers.current = { onChange, onRun, onSave }
 
@@ -102,7 +111,13 @@ export function CodeEditor({ fileName, value, onChange, resetKey, onRun, onSave 
     ]),
   )
 
-  const make = (doc: string, name: string) => createState(doc, name, (v) => handlers.current.onChange(v), keys.current)
+  const make = (doc: string, name: string) => createState(doc, name, (v) => handlers.current.onChange(v), keys.current, wrapRef.current)
+
+  useEffect(() => {
+    view.current?.dispatch({ effects: wrapping.reconfigure(wrapExt(settings.codeWrap)) })
+    // Cached per-file states keep their own config; drop them so they pick the new one.
+    states.current.clear()
+  }, [settings.codeWrap])
 
   useEffect(() => {
     if (!host.current) return

@@ -1,0 +1,75 @@
+/**
+ * Varredura de páginas: abre cada rota num Chrome sem janela, no desktop e no
+ * celular, e aponta erros no console, falhas de carregamento e conteúdo que
+ * passa da largura da tela.
+ *
+ *   node scripts/check-pages.mjs [origem=http://localhost:3000] [--only=/kit,/components] [--shots=pasta]
+ *
+ * Sem --only, verifica todas as rotas do catálogo (componentes, Kit HTML,
+ * animações, modelos de tela e guias) e as páginas principais.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { launch } from './lib/chrome.mjs'
+
+const args = process.argv.slice(2)
+const origin = args.find((a) => /^https?:/.test(a)) ?? 'http://localhost:3000'
+const only = args.find((a) => a.startsWith('--only='))?.slice(7).split(',')
+const shots = args.find((a) => a.startsWith('--shots='))?.slice(8)
+if (shots) mkdirSync(shots, { recursive: true })
+
+const viewports = [
+  { name: 'desktop', width: 1366, height: 900, mobile: false },
+  { name: 'celular', width: 375, height: 812, mobile: true },
+]
+
+const chrome = await launch()
+const results = []
+try {
+  // Route list comes from the app itself: the main pages plus every link on the catalogue indexes.
+  const boot = await chrome.newPage()
+  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/guides', '/playground/button', '/code', '/design-system', '/inspiration', '/settings']
+  for (const index of ['/components', '/kit', '/animations', '/layouts', '/guides']) {
+    await boot.goto(origin + index, { waitMs: 1200 })
+    const links = await boot.eval(`[...document.querySelectorAll('main a[href], a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('${index}/'))`)
+    paths = paths.concat(links)
+  }
+  await boot.close()
+  paths = [...new Set(paths.map((p) => p.split('#')[0].split('?')[0]))].filter((p) => !/\.[a-z0-9]+$/i.test(p))
+  if (only) paths = paths.filter((p) => only.some((o) => p === o || p.startsWith(o + '/') || p.startsWith(o + '?')))
+  console.log(`${paths.length} páginas × ${viewports.length} larguras`)
+
+  for (const vp of viewports) {
+    const page = await chrome.newPage(vp)
+    for (const path of paths) {
+      page.clearEvents()
+      await page.goto(origin + path, { waitMs: 1800 })
+      const m = await page
+        .eval(`(() => {
+          const cw = document.documentElement.clientWidth;
+          const over = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const r = el.getBoundingClientRect();
+            if (r.width && r.right > cw + 1 && getComputedStyle(el).position !== 'fixed') {
+              const p = el.parentElement && el.parentElement.getBoundingClientRect();
+              if (!p || p.right <= cw + 1) over.push(el.tagName.toLowerCase() + '.' + String(el.className).split(' ').slice(0, 3).join('.'));
+            }
+          }
+          return { sw: document.documentElement.scrollWidth, cw, over: over.slice(0, 4), title: document.title, notFound: /não encontrad|not found/i.test(document.body.innerText.slice(0, 400)) };
+        })()`)
+        .catch((e) => ({ error: String(e) }))
+      const errors = page.errors().filter((e) => !/favicon/.test(e))
+      const res = { vp: vp.name, path, ...m, errors }
+      results.push(res)
+      const bad = errors.length || m.sw > m.cw || m.notFound || m.error
+      if (bad) console.log(`✗ ${vp.name} ${path}`, JSON.stringify({ overflow: m.sw > m.cw ? m.over : undefined, errors: errors.slice(0, 3), notFound: m.notFound || undefined }))
+      if (shots) writeFileSync(join(shots, `${vp.name}${path.replace(/[/?=&]+/g, '_') || '_home'}.png`), await page.screenshot())
+    }
+    await page.close()
+  }
+} finally {
+  await chrome.close()
+}
+const bad = results.filter((r) => r.errors.length || r.sw > r.cw || r.notFound || r.error)
+console.log(`\n${results.length} verificações, ${bad.length} com problema.`)
+process.exitCode = bad.length ? 1 : 0

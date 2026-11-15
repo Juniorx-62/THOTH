@@ -3,7 +3,7 @@
  * catalogue. Metadata only; the pages live in src/features/guides.
  */
 export interface Guide {
-  id: 'feedback-hierarchy' | 'data-states'
+  id: 'use-in-project' | 'feedback-hierarchy' | 'data-states'
   title: string
   summary: string
   tags: string[]
@@ -12,19 +12,27 @@ export interface Guide {
 
 export const guides: Guide[] = [
   {
-    id: 'feedback-hierarchy',
-    title: 'Feedback Hierarchy',
+    id: 'use-in-project',
+    title: 'Como levar uma peça para o seu projeto',
     summary:
-      'Which message for which situation — from an account-wide banner down to a status badge — so every piece of feedback uses the smallest level that still reaches the person.',
-    tags: ['alerts', 'toasts', 'banners', 'confirm', 'badges', 'ux writing'],
+      'O passo a passo para usar um componente no seu site, seja em HTML puro (Kit HTML) ou em React: o que copiar, o que instalar e como trazer as cores.',
+    tags: ['primeiros passos', 'copiar código', 'Kit HTML', 'React', 'tokens'],
+    addedAt: '2026-11-15T21:00:00Z',
+  },
+  {
+    id: 'feedback-hierarchy',
+    title: 'Hierarquia de mensagens',
+    summary:
+      'Qual mensagem usar em cada situação, da faixa que vale para a conta inteira até o selo de status, para que cada aviso use o menor nível que ainda chega até a pessoa.',
+    tags: ['alertas', 'avisos rápidos', 'faixas', 'confirmação', 'selos', 'textos de interface'],
     addedAt: '2026-11-15T16:00:00Z',
   },
   {
     id: 'data-states',
-    title: 'Four Data States',
+    title: 'Os quatro estados dos dados',
     summary:
-      'Loading, empty, error and error-with-data — one card in every state, with the rules that keep a failure from ever looking like an empty list.',
-    tags: ['loading', 'empty state', 'errors', 'skeleton', 'retry'],
+      'Carregando, vazio, erro e erro com dados: o mesmo cartão em cada estado, com as regras que impedem uma falha de parecer uma lista vazia.',
+    tags: ['carregamento', 'estado vazio', 'erros', 'esqueleto', 'tentar de novo'],
     addedAt: '2026-11-15T16:10:00Z',
   },
 ]

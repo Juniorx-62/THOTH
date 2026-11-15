@@ -6,11 +6,6 @@ import { Slider } from '../slider/Slider'
 import { PasswordField } from '../password-field/PasswordField'
 import { MoneyInput } from '../money-input/MoneyInput'
 import { ChoiceCards } from '../choice-cards/ChoiceCards'
-import source from './NumberField.tsx?raw'
-import sliderSource from '../slider/Slider.tsx?raw'
-import passwordSource from '../password-field/PasswordField.tsx?raw'
-import moneySource from '../money-input/MoneyInput.tsx?raw'
-import choiceSource from '../choice-cards/ChoiceCards.tsx?raw'
 
 const ADDED = '2026-11-15T18:30:00Z'
 
@@ -27,33 +22,33 @@ interface NumberDemoProps {
 
 export const numberFieldDefinition = defineComponent<NumberDemoProps>({
   id: 'number-field',
-  name: 'Number Field',
-  description: 'A spinbutton: type freely, step with ↑/↓ (Shift ×10), jump with Home/End, and hold −/+ to repeat. Clamped and formatted on commit.',
+  name: 'Campo numérico',
+  description: 'Campo para números: digite à vontade, ajuste com as setas ↑/↓ (com Shift, de 10 em 10), vá aos limites com Home/End ou segure − e + para repetir. Ao confirmar, o valor é ajustado aos limites e formatado.',
   category: 'inputs',
-  tags: ['stepper', 'spinbutton', 'quantity', 'numeric', 'keyboard'],
+  tags: ['quantidade', 'números', 'teclado', 'contador', 'spinbutton'],
   addedAt: ADDED,
-  files: [{ name: 'NumberField.tsx', source }],
-  reference: { label: 'WAI-ARIA APG — Spinbutton', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/' },
-  defaultProps: { value: 10, min: 1, max: 500, step: 1, decimals: 0, suffix: 'seats' },
+  files: [{ name: 'NumberField.tsx', path: 'components/number-field/NumberField.tsx' }],
+  reference: { label: 'WAI-ARIA APG: spinbutton', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/' },
+  defaultProps: { value: 10, min: 1, max: 500, step: 1, decimals: 0, suffix: 'licenças' },
   controls: {
-    value: { type: 'number', label: 'Value', min: 0, max: 500 },
-    min: { type: 'number', label: 'Min', min: 0, max: 100 },
-    max: { type: 'number', label: 'Max', min: 10, max: 1000, step: 10 },
-    step: { type: 'number', label: 'Step', min: 0.1, max: 50, step: 0.1 },
-    decimals: { type: 'number', label: 'Decimals', min: 0, max: 3 },
-    suffix: { type: 'text', label: 'Suffix' },
+    value: { type: 'number', label: 'Valor', min: 0, max: 500 },
+    min: { type: 'number', label: 'Mínimo', min: 0, max: 100 },
+    max: { type: 'number', label: 'Máximo', min: 10, max: 1000, step: 10 },
+    step: { type: 'number', label: 'Incremento', min: 0.1, max: 50, step: 0.1 },
+    decimals: { type: 'number', label: 'Casas decimais', min: 0, max: 3 },
+    suffix: { type: 'text', label: 'Unidade' },
   },
   variants: [
-    { name: 'Seats', props: {} },
-    { name: 'Storage (decimals)', props: { value: 2.5, min: 0.5, max: 64, step: 0.5, decimals: 1, suffix: 'TB' } },
-    { name: 'Percentage', props: { value: 20, min: 0, max: 100, step: 5, suffix: '%' } },
+    { name: 'Licenças', props: {} },
+    { name: 'Armazenamento (decimais)', props: { value: 2.5, min: 0.5, max: 64, step: 0.5, decimals: 1, suffix: 'TB' } },
+    { name: 'Porcentagem', props: { value: 20, min: 0, max: 100, step: 5, suffix: '%' } },
   ],
   Preview: ({ value, min, max, step, decimals, suffix }) => {
     const [v, setV] = useSyncedState(value)
     return (
       <NumberField
         className="w-56"
-        label="Quantity"
+        label="Quantidade"
         value={v}
         onValueChange={setV}
         min={min}
@@ -61,17 +56,17 @@ export const numberFieldDefinition = defineComponent<NumberDemoProps>({
         step={step}
         decimals={decimals}
         suffix={suffix || undefined}
-        hint={`Between ${min} and ${max}`}
+        hint={`Entre ${min.toLocaleString('pt-BR')} e ${max.toLocaleString('pt-BR')}`}
       />
     )
   },
   usage: (p) =>
     `import { NumberField } from './NumberField'\n\n` +
-    jsx('NumberField', { label: 'Seats', value: raw('seats'), onValueChange: raw('setSeats'), min: p.min, max: p.max, step: p.step, decimals: p.decimals, suffix: p.suffix || undefined }, { defaults: { step: 1, decimals: 0 }, multiline: true }),
+    jsx('NumberField', { label: 'Licenças', value: raw('seats'), onValueChange: raw('setSeats'), min: p.min, max: p.max, step: p.step, decimals: p.decimals, suffix: p.suffix || undefined }, { defaults: { step: 1, decimals: 0 }, multiline: true }),
   a11y: [
-    'role="spinbutton" with aria-valuenow/min/max and a valuetext that includes the unit.',
-    '↑/↓ step, Shift+↑/↓ and PageUp/PageDown ×10, Home/End to the limits, Enter commits typed text.',
-    'The −/+ buttons are pointer helpers outside the tab order; the keyboard path is the input itself.',
+    'Usa role="spinbutton" com aria-valuenow, aria-valuemin e aria-valuemax, e um aria-valuetext que inclui a unidade.',
+    '↑/↓ ajustam o valor; Shift+↑/↓ e PageUp/PageDown, de 10 em 10; Home/End vão aos limites; Enter confirma o que foi digitado.',
+    'Os botões − e + são atalhos para mouse e toque, fora da ordem do Tab; pelo teclado, tudo se faz no próprio campo.',
   ],
 })
 
@@ -88,44 +83,47 @@ interface SliderDemoProps {
 
 export const sliderDefinition = defineComponent<SliderDemoProps>({
   id: 'slider',
-  name: 'Slider',
-  description: 'Native range input with a filled track, a live readout and labelled marks — keyboard, touch and screen readers work out of the box.',
+  name: 'Controle deslizante',
+  description: 'Escolha um valor arrastando o controle ao longo de uma faixa, com o número sempre à vista e marcas com nome. Usa o controle nativo do navegador, então teclado, toque e leitores de tela já funcionam.',
   category: 'inputs',
-  tags: ['range', 'volume', 'threshold', 'native'],
+  tags: ['faixa', 'volume', 'limite', 'nativo', 'slider', 'range'],
   addedAt: ADDED,
-  files: [{ name: 'Slider.tsx', source: sliderSource }],
-  reference: { label: 'MDN — <input type="range">', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range' },
+  files: [{ name: 'Slider.tsx', path: 'components/slider/Slider.tsx' }],
+  reference: { label: 'MDN: <input type="range">', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range' },
   defaultProps: { value: 60, min: 0, max: 100, step: 5, unit: '%', marks: true },
   controls: {
-    value: { type: 'number', label: 'Value', min: 0, max: 100 },
-    step: { type: 'number', label: 'Step', min: 1, max: 25 },
-    unit: { type: 'text', label: 'Unit' },
-    marks: { type: 'boolean', label: 'Marks' },
+    value: { type: 'number', label: 'Valor', min: 0, max: 100 },
+    step: { type: 'number', label: 'Incremento', min: 1, max: 25 },
+    unit: { type: 'text', label: 'Unidade' },
+    marks: { type: 'boolean', label: 'Marcas' },
   },
   variants: [
-    { name: 'Percentage', props: {} },
-    { name: 'Fine (step 1)', props: { step: 1, marks: false } },
+    { name: 'Porcentagem', props: {} },
+    { name: 'Ajuste fino (de 1 em 1)', props: { step: 1, marks: false } },
   ],
   Preview: ({ value, min, max, step, unit, marks }) => {
     const [v, setV] = useSyncedState(value)
     return (
       <Slider
         className="w-[min(320px,100%)]"
-        label="Alert threshold"
+        label="Limite para alerta"
         value={v}
         onValueChange={setV}
         min={min}
         max={max}
         step={step}
         format={(n) => `${n}${unit}`}
-        marks={marks ? [{ value: min, label: `${min}${unit}` }, { value: (min + max) / 2, label: 'Default' }, { value: max, label: `${max}${unit}` }] : undefined}
+        marks={marks ? [{ value: min, label: `${min}${unit}` }, { value: (min + max) / 2, label: 'Padrão' }, { value: max, label: `${max}${unit}` }] : undefined}
       />
     )
   },
   usage: (p) =>
     `import { Slider } from './Slider'\n\n` +
-    jsx('Slider', { label: 'Alert threshold', value: raw('value'), onValueChange: raw('setValue'), step: p.step, format: raw(`(n) => \`\${n}${p.unit}\``) }, { defaults: { step: 1 }, multiline: true }),
-  a11y: ['A real <input type="range">: arrows, PageUp/PageDown, Home/End and touch dragging are native.', 'aria-valuetext reads the formatted value (“60%”), and the readout is an <output> tied to the input.'],
+    jsx('Slider', { label: 'Limite para alerta', value: raw('value'), onValueChange: raw('setValue'), step: p.step, format: raw(`(n) => \`\${n}${p.unit}\``) }, { defaults: { step: 1 }, multiline: true }),
+  a11y: [
+    'É um <input type="range"> de verdade: setas, PageUp/PageDown, Home/End e arrastar com o dedo funcionam sem código extra.',
+    'O aria-valuetext lê o valor formatado (“60%”), e o número exibido é um <output> ligado ao controle.',
+  ],
 })
 
 /* ---------------------------------------------------------------------- */
@@ -137,28 +135,36 @@ interface PasswordDemoProps {
 
 export const passwordFieldDefinition = defineComponent<PasswordDemoProps>({
   id: 'password-field',
-  name: 'Password Field',
-  description: 'Show/hide toggle, rules that tick off as you type and a strength meter — with the right autocomplete for sign-up versus sign-in.',
+  name: 'Campo de senha',
+  description: 'Campo de senha com botão para mostrar ou ocultar, regras que vão sendo marcadas enquanto você digita e medidor de força. Usa o preenchimento automático certo para cadastro e para entrada.',
   category: 'inputs',
-  tags: ['password', 'security', 'validation', 'sign up', 'autocomplete'],
+  tags: ['senha', 'segurança', 'validação', 'cadastro', 'password', 'autocomplete'],
   addedAt: ADDED,
-  files: [{ name: 'PasswordField.tsx', source: passwordSource }],
-  reference: { label: 'web.dev — Sign-up form best practices', url: 'https://web.dev/articles/sign-up-form-best-practices' },
+  files: [{ name: 'PasswordField.tsx', path: 'components/password-field/PasswordField.tsx' }],
+  reference: { label: 'web.dev: boas práticas para formulários de cadastro', url: 'https://web.dev/articles/sign-up-form-best-practices' },
   defaultProps: { mode: 'new', meter: true },
   controls: {
-    mode: { type: 'segmented', label: 'Context', options: options('new', 'current'), description: 'Sign-in hides the rules' },
-    meter: { type: 'boolean', label: 'Strength meter' },
+    mode: {
+      type: 'segmented',
+      label: 'Situação',
+      options: [
+        { value: 'new', label: 'Criar senha' },
+        { value: 'current', label: 'Entrar' },
+      ],
+      description: 'Ao entrar, as regras ficam ocultas',
+    },
+    meter: { type: 'boolean', label: 'Medidor de força' },
   },
   variants: [
-    { name: 'Create password', props: { mode: 'new' } },
-    { name: 'Sign in', props: { mode: 'current' } },
+    { name: 'Criar senha', props: { mode: 'new' } },
+    { name: 'Entrar', props: { mode: 'current' } },
   ],
   Preview: ({ mode, meter }) => {
     const [v, setV] = useSyncedState('')
     return (
       <PasswordField
         className="w-[min(320px,100%)]"
-        label={mode === 'new' ? 'New password' : 'Password'}
+        label={mode === 'new' ? 'Nova senha' : 'Senha'}
         value={v}
         onValueChange={setV}
         autoComplete={mode === 'new' ? 'new-password' : 'current-password'}
@@ -175,9 +181,9 @@ export const passwordFieldDefinition = defineComponent<PasswordDemoProps>({
       { defaults: { autoComplete: 'new-password', meter: true }, multiline: true },
     ),
   a11y: [
-    'The toggle is a button with aria-pressed and a label that says what it will do.',
-    'Rules are linked with aria-describedby and each one says “met” or “not met”; progress is announced politely.',
-    'autocomplete="new-password" lets password managers generate one; sign-in uses current-password.',
+    'O botão de mostrar e ocultar usa aria-pressed e um rótulo que diz o que ele vai fazer.',
+    'As regras ficam ligadas ao campo por aria-describedby, e cada uma diz se foi atendida ou não; o progresso é anunciado sem interromper.',
+    'Com autocomplete="new-password", os gerenciadores de senha podem sugerir uma senha forte; na entrada, o campo usa current-password.',
   ],
 })
 
@@ -191,26 +197,26 @@ interface MoneyDemoProps {
 
 export const moneyInputDefinition = defineComponent<MoneyDemoProps>({
   id: 'money-input',
-  name: 'Money Input',
-  description: 'Large amount field that types like a cash register (no decimal separator to get wrong), stores cents, and spells out limits and fees live.',
+  name: 'Campo de dinheiro',
+  description: 'Campo grande para valores que funciona como uma máquina registradora: os dígitos entram pela direita, sem vírgula para errar. Guarda o valor em centavos e mostra limites e tarifas enquanto você digita.',
   category: 'inputs',
-  tags: ['currency', 'amount', 'withdrawal', 'payment', 'cents'],
+  tags: ['moeda', 'valor', 'saque', 'pagamento', 'centavos', 'reais'],
   addedAt: ADDED,
-  files: [{ name: 'MoneyInput.tsx', source: moneySource }],
-  reference: { label: 'MDN — Intl.NumberFormat (currency)', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat' },
-  defaultProps: { currency: 'USD', max: 2480, fee: 0.5 },
+  files: [{ name: 'MoneyInput.tsx', path: 'components/money-input/MoneyInput.tsx' }],
+  reference: { label: 'MDN: Intl.NumberFormat (moedas)', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat' },
+  defaultProps: { currency: 'BRL', max: 5000, fee: 3.5 },
   controls: {
-    currency: { type: 'select', label: 'Currency', options: [
-      { value: 'USD', label: 'USD — en-US' },
-      { value: 'BRL', label: 'BRL — pt-BR' },
-      { value: 'EUR', label: 'EUR — de-DE' },
+    currency: { type: 'select', label: 'Moeda', options: [
+      { value: 'BRL', label: 'Real (BRL)' },
+      { value: 'USD', label: 'Dólar (USD)' },
+      { value: 'EUR', label: 'Euro (EUR)' },
     ] },
-    max: { type: 'number', label: 'Available', min: 10, max: 10000, step: 10 },
-    fee: { type: 'number', label: 'Fee', min: 0, max: 10, step: 0.5 },
+    max: { type: 'number', label: 'Saldo disponível', min: 10, max: 10000, step: 10 },
+    fee: { type: 'number', label: 'Tarifa', min: 0, max: 10, step: 0.5 },
   },
   variants: [
-    { name: 'Withdrawal', props: {} },
-    { name: 'Real (BRL)', props: { currency: 'BRL', max: 5000, fee: 3.5 } },
+    { name: 'Saque', props: {} },
+    { name: 'Dólar (USD)', props: { currency: 'USD', max: 2480, fee: 0.5 } },
   ],
   Preview: ({ currency, max, fee }) => {
     const [cents, setCents] = useSyncedState(15000)
@@ -218,7 +224,7 @@ export const moneyInputDefinition = defineComponent<MoneyDemoProps>({
     return (
       <MoneyInput
         className="w-[min(340px,100%)]"
-        label="Withdraw"
+        label="Valor do saque"
         cents={cents}
         onCentsChange={setCents}
         currency={currency}
@@ -231,11 +237,11 @@ export const moneyInputDefinition = defineComponent<MoneyDemoProps>({
   },
   usage: (p) =>
     `import { MoneyInput } from './MoneyInput'\n\n` +
-    jsx('MoneyInput', { label: 'Withdraw', cents: raw('cents'), onCentsChange: raw('setCents'), currency: p.currency, min: 1000, max: Math.round(p.max * 100), fee: Math.round(p.fee * 100) }, { defaults: { currency: 'USD' }, multiline: true }),
+    jsx('MoneyInput', { label: 'Valor do saque', cents: raw('cents'), onCentsChange: raw('setCents'), currency: p.currency, min: 1000, max: Math.round(p.max * 100), fee: Math.round(p.fee * 100) }, { defaults: { currency: 'BRL' }, multiline: true }),
   a11y: [
-    'The input is named with its currency (“Withdraw in USD”); limits and fees are linked and announced politely.',
-    'Delete or Escape clears the amount; pasting “1,234.56” or “1234” both work.',
-    'Amounts are integers in cents — never floats.',
+    'O campo é anunciado com a moeda (“Valor do saque em BRL”); limites e tarifas ficam ligados a ele e são anunciados sem interromper.',
+    'Delete ou Esc zeram o valor; colar “1.234,56” ou “1234” funciona.',
+    'Os valores são guardados em centavos, como números inteiros, para evitar erros de arredondamento.',
   ],
 })
 
@@ -249,23 +255,23 @@ interface ChoiceDemoProps {
 
 export const choiceCardsDefinition = defineComponent<ChoiceDemoProps>({
   id: 'choice-cards',
-  name: 'Choice Cards',
-  description: 'Radio group as cards for choices that need context — icon, description, a badge, and disabled options that explain why.',
+  name: 'Escolha em cartões',
+  description: 'Botões de opção em forma de cartão, para escolhas que precisam de contexto: ícone, descrição e selo. Opções desativadas explicam o motivo.',
   category: 'radio-groups',
-  tags: ['radio', 'plans', 'cards', 'selection', 'onboarding'],
+  tags: ['opções', 'planos', 'cartões', 'seleção', 'primeiros passos', 'radio'],
   addedAt: ADDED,
-  files: [{ name: 'ChoiceCards.tsx', source: choiceSource }],
-  reference: { label: 'WAI-ARIA APG — Radio group', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
+  files: [{ name: 'ChoiceCards.tsx', path: 'components/choice-cards/ChoiceCards.tsx' }],
+  reference: { label: 'WAI-ARIA APG: grupo de botões de opção', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
   defaultProps: { set: 'plan', columns: 3, disabled: true },
   controls: {
-    set: { type: 'segmented', label: 'Content', options: options('plan', 'region') },
-    columns: { type: 'segmented', label: 'Columns', options: [{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }] },
-    disabled: { type: 'boolean', label: 'One disabled option' },
+    set: { type: 'segmented', label: 'Conteúdo', options: options('plan', 'region') },
+    columns: { type: 'segmented', label: 'Colunas', options: [{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }] },
+    disabled: { type: 'boolean', label: 'Uma opção desativada' },
   },
   variants: [
-    { name: 'Workspace type', props: {} },
-    { name: 'Region (2 columns)', props: { set: 'region', columns: 2 } },
-    { name: 'Stacked', props: { columns: 1 } },
+    { name: 'Tipo de espaço', props: {} },
+    { name: 'Região (2 colunas)', props: { set: 'region', columns: 2 } },
+    { name: 'Empilhado', props: { columns: 1 } },
   ],
   layout: 'center',
   Preview: ({ set, columns, disabled }) => {
@@ -273,26 +279,26 @@ export const choiceCardsDefinition = defineComponent<ChoiceDemoProps>({
     const opts =
       set === 'plan'
         ? [
-            { value: 'personal', title: 'Personal', description: 'Just you, for side projects.', icon: <Users /> },
-            { value: 'team', title: 'Team', description: 'Shared projects and roles.', icon: <Building2 />, badge: 'Recommended' },
-            { value: 'enterprise', title: 'Enterprise', description: 'SSO, audit log and SLA.', icon: <Server />, disabledReason: disabled ? 'Talk to sales to enable.' : undefined },
+            { value: 'personal', title: 'Pessoal', description: 'Só você, para projetos paralelos.', icon: <Users /> },
+            { value: 'team', title: 'Equipe', description: 'Projetos compartilhados e permissões por pessoa.', icon: <Building2 />, badge: 'Recomendado' },
+            { value: 'enterprise', title: 'Empresa', description: 'SSO, registro de auditoria e SLA.', icon: <Server />, disabledReason: disabled ? 'Fale com a equipe de vendas para ativar.' : undefined },
           ]
         : [
-            { value: 'us', title: 'United States', description: 'Virginia · lowest latency for the Americas.', icon: <Cloud /> },
-            { value: 'eu', title: 'European Union', description: 'Frankfurt · data stays in the EU.', icon: <Cloud />, badge: 'GDPR' },
-            { value: 'sa', title: 'South America', description: 'São Paulo.', icon: <Cloud />, disabledReason: disabled ? 'Available from January.' : undefined },
+            { value: 'us', title: 'Estados Unidos', description: 'Virgínia · menor latência para as Américas.', icon: <Cloud /> },
+            { value: 'eu', title: 'União Europeia', description: 'Frankfurt · os dados ficam na UE.', icon: <Cloud />, badge: 'GDPR' },
+            { value: 'sa', title: 'América do Sul', description: 'São Paulo.', icon: <Cloud />, disabledReason: disabled ? 'Disponível a partir de janeiro.' : undefined },
           ]
     return (
       <div className="w-[min(720px,100%)]">
-        <ChoiceCards label={set === 'plan' ? 'Workspace type' : 'Data region'} options={opts} value={v} onValueChange={setV} columns={Number(columns) as 1 | 2 | 3} />
+        <ChoiceCards label={set === 'plan' ? 'Tipo de espaço de trabalho' : 'Região dos dados'} options={opts} value={v} onValueChange={setV} columns={Number(columns) as 1 | 2 | 3} />
       </div>
     )
   },
   usage: (p) =>
     `import { ChoiceCards } from './ChoiceCards'\n\n` +
-    jsx('ChoiceCards', { label: 'Workspace type', options: raw('options'), value: raw('type'), onValueChange: raw('setType'), columns: Number(p.columns) }, { defaults: { columns: 2 }, multiline: true }),
+    jsx('ChoiceCards', { label: 'Tipo de espaço de trabalho', options: raw('options'), value: raw('type'), onValueChange: raw('setType'), columns: Number(p.columns) }, { defaults: { columns: 2 }, multiline: true }),
   a11y: [
-    'A <fieldset> with a <legend> around real radio inputs — arrow keys move and select natively.',
-    'The focus ring is drawn on the whole card; disabled options keep their reason linked with aria-describedby.',
+    'Um <fieldset> com <legend> envolve botões de opção de verdade: as setas movem e selecionam, como em qualquer grupo nativo.',
+    'O contorno de foco aparece no cartão inteiro; opções desativadas mantêm o motivo ligado por aria-describedby.',
   ],
 })

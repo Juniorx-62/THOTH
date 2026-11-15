@@ -1,62 +1,64 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useMemo, type ReactNode } from 'react'
-import { useHydrated } from '~/lib/use-hydrated'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Blocks,
-  Code2,
-  FlaskConical,
-  History,
-  Lightbulb,
-  PanelsTopLeft,
-  Palette,
-  Plus,
-  SlidersHorizontal,
-  Sparkles,
-  Star,
-  type LucideIcon,
-} from 'lucide-react'
+import { useMemo, useRef } from 'react'
+import { ArrowRight, ArrowUpRight, Blocks, Code2, FileCode2, FlaskConical, History, Lightbulb, PanelsTopLeft, Sparkles, Star, type LucideIcon } from 'lucide-react'
 import { catalog, recentlyAdded } from '~/catalog'
-import { animationCategories, componentCategories, findComponentCategory } from '~/catalog/categories'
-import { Page, PageHeader, SectionHeader } from '~/components/app/PageHeader'
+import { componentCategories, findComponentCategory } from '~/catalog/categories'
+import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { ThothSymbol } from '~/components/brand/Logo'
 import { Badge, EmptyState, Kbd, Skeleton } from '~/components/ui'
 import { useFavorites } from '~/data/stores/favorites'
 import { useHistory } from '~/data/stores/history'
-import { useReferences } from '~/data/stores/references'
 import type { ItemKind } from '~/data/types'
+import { HomeHero } from '~/features/dashboard/HomeHero'
+import { HowItWorks } from '~/features/dashboard/HowItWorks'
+import { Reveal } from '~/features/dashboard/Reveal'
+import { Areas, Showcase } from '~/features/dashboard/Showcase'
 import { useItemLookup } from '~/features/dashboard/use-item-lookup'
-import { ReferenceCover } from '~/features/inspiration/ReferenceCover'
-import { cn, formatDate, formatRelativeTime, hashString, hostname } from '~/lib/utils'
+import { useHydrated } from '~/lib/use-hydrated'
+import { formatDate, formatRelativeTime, hashString } from '~/lib/utils'
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: 'Dashboard · THOTH' }] }),
-  staticData: { crumb: 'Dashboard' },
-  component: Dashboard,
+  head: () => ({ meta: [{ title: 'THOTH · Laboratório de front-end' }] }),
+  staticData: { crumb: 'Início' },
+  component: Home,
 })
 
 const kindIcon: Record<ItemKind, LucideIcon> = {
   component: Blocks,
+  kit: FileCode2,
   animation: FlaskConical,
   layout: PanelsTopLeft,
   reference: Lightbulb,
   example: Code2,
 }
 
-function greeting(date: Date) {
-  const h = date.getHours()
-  return h < 5 ? 'Working late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
+function Home() {
+  const howTo = useRef<HTMLDivElement>(null)
+  return (
+    <Page>
+      <HomeHero onHowTo={() => howTo.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+      <div className="flex flex-col gap-16 lg:gap-20">
+        <div ref={howTo} className="scroll-mt-20">
+          <HowItWorks />
+        </div>
+        <Areas />
+        <Showcase />
+        <YourSpace />
+        <Tips />
+      </div>
+    </Page>
+  )
 }
 
-function Dashboard() {
+/* ------------------------------------------------------------ seu espaço */
+
+function YourSpace() {
   const { data: history, status: historyStatus } = useHistory()
   const { data: favs, status: favStatus } = useFavorites()
-  const { data: refs, status: refStatus } = useReferences()
   const lookup = useItemLookup()
-  // Clock-dependent output renders after hydration: the server runs in UTC, the user may not.
+  // Day-dependent output renders after hydration: the server runs in UTC, the user may not.
   const hydrated = useHydrated()
-  const now = useMemo(() => (hydrated ? new Date() : null), [hydrated])
+  const today = hydrated ? new Date().toDateString() : ''
 
   const recent = useMemo(
     () =>
@@ -66,18 +68,10 @@ function Dashboard() {
         .slice(0, 6),
     [history.entries, lookup],
   )
+  const starred = useMemo(() => favs.items.map((f) => lookup(f.kind, f.id)).filter((x) => !!x).slice(0, 10), [favs.items, lookup])
 
-  const favoriteRefs = useMemo(
-    () => favs.items.filter((f) => f.kind === 'reference').map((f) => refs.items.find((r) => r.id === f.id)).filter((r) => !!r).slice(0, 3),
-    [favs.items, refs.items],
-  )
-  const otherFavs = useMemo(
-    () => favs.items.filter((f) => f.kind !== 'reference').map((f) => lookup(f.kind, f.id)).filter((x) => !!x).slice(0, 6),
-    [favs.items, lookup],
-  )
-
-  /** Suggestions: unviewed components from the categories you browse most; daily rotation otherwise. */
-  const discover = useMemo(() => {
+  /** Suggestions: unopened components from the categories you browse most; a daily rotation otherwise. */
+  const suggestions = useMemo(() => {
     const viewed = new Set(history.entries.filter((e) => e.kind === 'component').map((e) => e.id))
     const weight = new Map<string, number>()
     for (const e of history.entries) {
@@ -85,63 +79,40 @@ function Dashboard() {
       const c = catalog.components.find((x) => x.id === e.id)
       if (c) weight.set(c.category, (weight.get(c.category) ?? 0) + e.count)
     }
-    const seed = hashString(now?.toDateString() ?? '')
-    const pool = catalog.components.filter((c) => !viewed.has(c.id))
-    const ranked = [...pool].sort((a, b) => (weight.get(b.category) ?? 0) - (weight.get(a.category) ?? 0) || (hashString(a.id) ^ seed) - (hashString(b.id) ^ seed))
-    const animViewed = new Set(history.entries.filter((e) => e.kind === 'animation').map((e) => e.id))
-    const anim = catalog.animations.filter((a) => !animViewed.has(a.id))
-    const pickAnim = anim[seed % Math.max(1, anim.length)]
+    const seed = hashString(today)
+    const ranked = catalog.components
+      .filter((c) => !viewed.has(c.id))
+      .sort((a, b) => (weight.get(b.category) ?? 0) - (weight.get(a.category) ?? 0) || (hashString(a.id) ^ seed) - (hashString(b.id) ^ seed))
+    const kitPick = catalog.kit[seed % catalog.kit.length]
     const layout = catalog.layouts[seed % catalog.layouts.length]
     return {
       components: ranked.slice(0, 3).map((c) => ({
         def: c,
-        reason: weight.get(c.category) ? `Because you explore ${findComponentCategory(c.category)?.name}` : 'Not opened yet',
+        reason: weight.get(c.category) ? `Porque você vê ${findComponentCategory(c.category)?.name ?? 'esta categoria'}` : 'Você ainda não abriu',
       })),
-      animation: pickAnim,
+      kitPick,
       layout,
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [history.entries, now])
+  }, [history.entries, today])
 
-  const componentCats = componentCategories.length
   const loading = historyStatus === 'loading'
 
   return (
-    <Page>
-      {/* Same PageHeader as every other module — the dashboard is a workspace, not a landing page. */}
-      <PageHeader
-        eyebrow={now ? now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) : ' '}
-        title={`${now ? greeting(now) : 'Welcome back'}.`}
-        description={`Your frontend laboratory: ${catalog.components.length} components, ${catalog.animations.length} animations and ${catalog.layouts.length} layouts, all with working code.`}
-        actions={
-          <span className="hidden items-center gap-1.5 text-xs text-fg-subtle md:inline-flex">
-            Jump anywhere <Kbd keys="mod+k" />
-          </span>
-        }
-      >
-        <div className="flex flex-wrap gap-2">
-          <QuickAction to="/inspiration?new=1" icon={Plus} label="Save a reference" />
-          <QuickAction to="/playground" icon={SlidersHorizontal} label="Open Playground" />
-          <QuickAction to="/code" icon={Code2} label="Code Playground" />
-          <QuickAction to="/design-system" icon={Palette} label="Edit tokens" />
-        </div>
-      </PageHeader>
-
-      {/* Library overview — counts come from the registries and your local data */}
-      <section aria-label="Library overview" className="mb-10 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
-        <Overview to="/components" icon={Blocks} label="Components" value={catalog.components.length} detail={`${componentCats} categories`} />
-        <Overview to="/animations" icon={FlaskConical} label="Animations" value={catalog.animations.length} detail={`${animationCategories.length} categories`} />
-        <Overview to="/layouts" icon={PanelsTopLeft} label="Layouts" value={catalog.layouts.length} detail="SaaS & admin" />
-        <Overview to="/inspiration" icon={Lightbulb} label="References" value={refStatus === 'loading' ? null : refs.items.length} detail="on your board" />
-        <Overview to="/favorites" icon={Star} label="Favorites" value={favStatus === 'loading' ? null : favs.items.length} detail="starred items" className="col-span-2 lg:col-span-1" />
-      </section>
+    <section aria-labelledby="space-title">
+      <div className="mb-6 flex max-w-2xl flex-col gap-2">
+        <span className="inscription text-fg-subtle">Seu espaço</span>
+        <h2 id="space-title" className="text-xl font-semibold tracking-tight text-fg">
+          Continue de onde parou
+        </h2>
+        <p className="text-base text-fg-muted">O que você abre e marca com estrela fica guardado neste navegador.</p>
+      </div>
 
       <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-10">
-          <section>
-            <SectionHeader title="Continue where you left off" />
+          <Reveal>
+            <SectionHeader title="Vistos por último" />
             {loading ? (
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2" role="status" aria-label="Carregando o histórico">
                 {[0, 1, 2].map((i) => (
                   <Skeleton key={i} height={52} />
                 ))}
@@ -150,11 +121,11 @@ function Dashboard() {
               <EmptyState
                 variant="dashed"
                 icon={<History />}
-                title="Nothing viewed yet"
-                description="Components, animations and layouts you open will show up here."
+                title="Nada visto ainda"
+                description="Os componentes, animações e telas que você abrir aparecem aqui, para voltar com um clique."
                 actions={
                   <Link to="/components" className="text-sm text-primary-emphasis hover:underline">
-                    Browse components →
+                    Ver os componentes →
                   </Link>
                 }
               />
@@ -164,7 +135,10 @@ function Dashboard() {
                   const Icon = kindIcon[item.kind]
                   return (
                     <li key={`${item.kind}-${item.id}`}>
-                      <Link to={item.to} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
+                      <Link
+                        to={item.to}
+                        className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+                      >
                         <span className="grid size-8 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted">
                           <Icon className="size-4" aria-hidden />
                         </span>
@@ -183,15 +157,12 @@ function Dashboard() {
                 })}
               </ul>
             )}
-          </section>
+          </Reveal>
 
-          <section>
-            <SectionHeader
-              title="Suggested for you"
-              action={<span className="text-xs text-fg-subtle">Based on what you open</span>}
-            />
+          <Reveal>
+            <SectionHeader title="Sugestões para você" action={<span className="text-xs text-fg-subtle">Com base no que você abre</span>} />
             <div className="grid gap-3 sm:grid-cols-3">
-              {discover.components.map(({ def, reason }) => (
+              {suggestions.components.map(({ def, reason }) => (
                 <Link
                   key={def.id}
                   to="/components/$componentId"
@@ -207,111 +178,53 @@ function Dashboard() {
               ))}
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {discover.animation && (
-                <Link
-                  to="/animations/$animationId"
-                  params={{ animationId: discover.animation.id }}
-                  className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <FlaskConical className="size-4 shrink-0 text-fg-subtle" aria-hidden />
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-xs text-fg-subtle">Try an animation</span>
-                    <span className="truncate text-sm font-medium text-fg">{discover.animation.name}</span>
-                  </span>
-                  <ArrowUpRight className="size-4 text-fg-subtle" aria-hidden />
-                </Link>
+              {suggestions.kitPick && (
+                <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={FileCode2} label="Do Kit HTML" title={suggestions.kitPick.name} />
               )}
-              <Link
-                to="/layouts/$layoutId"
-                params={{ layoutId: discover.layout.id }}
-                className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                <PanelsTopLeft className="size-4 shrink-0 text-fg-subtle" aria-hidden />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-xs text-fg-subtle">Layout of the day</span>
-                  <span className="truncate text-sm font-medium text-fg">{discover.layout.name}</span>
-                </span>
-                <ArrowUpRight className="size-4 text-fg-subtle" aria-hidden />
-              </Link>
+              <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={PanelsTopLeft} label="Tela do dia" title={suggestions.layout.name} />
             </div>
-          </section>
-
-          <section>
-            <SectionHeader title="Browse by category" />
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-              {componentCategories.map((c) => {
-                const count = catalog.components.filter((x) => x.category === c.id).length
-                return (
-                  <Link
-                    key={c.id}
-                    to="/components"
-                    search={{ category: c.id }}
-                    className="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    <c.icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
-                    <span className="min-w-0 flex-1 truncate text-fg">{c.name}</span>
-                    <span className="font-mono text-2xs text-fg-subtle">{count}</span>
-                  </Link>
-                )
-              })}
-            </div>
-          </section>
+          </Reveal>
         </div>
 
         <div className="flex min-w-0 flex-col gap-10">
-          <section>
+          <Reveal>
             <SectionHeader
-              title="Starred references"
+              title="Favoritos"
               action={
-                <Link to="/inspiration" className="text-xs text-fg-subtle hover:text-fg">
-                  All references →
+                <Link to="/favorites" className="text-xs text-fg-subtle hover:text-fg">
+                  Ver todos →
                 </Link>
               }
             />
-            {favStatus === 'loading' || refStatus === 'loading' ? (
-              <Skeleton height={120} />
-            ) : favoriteRefs.length === 0 ? (
+            {favStatus === 'loading' ? (
+              <Skeleton height={96} />
+            ) : starred.length === 0 ? (
               <EmptyState
                 variant="compact"
                 icon={<Star />}
-                title="No starred references"
-                description="Star a reference on the Inspiration Board to pin it here."
+                title="Nenhum favorito ainda"
+                description="Toque na estrela de qualquer item para guardá-lo aqui."
                 className="rounded-xl border border-dashed border-border-strong"
               />
             ) : (
-              <ul className="flex flex-col gap-2">
-                {favoriteRefs.map((r) => (
-                  <li key={r!.id}>
-                    <Link
-                      to="/inspiration"
-                      search={{ ref: r!.id }}
-                      className="flex items-center gap-3 rounded-xl border border-border bg-surface p-2 pr-4 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-                    >
-                      <ReferenceCover reference={r!} className="h-12 w-20 shrink-0 rounded-md border border-border [&>span:first-child]:hidden" />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate text-sm font-medium text-fg">{r!.title}</span>
-                        <span className="truncate font-mono text-xs text-fg-subtle">{hostname(r!.url)}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {otherFavs.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {otherFavs.map((f) => (
-                  <Link key={`${f!.kind}-${f!.id}`} to={f!.to} className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong">
+              <div className="flex flex-wrap gap-1.5">
+                {starred.map((f) => (
+                  <Link
+                    key={`${f!.kind}-${f!.id}`}
+                    to={f!.to}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+                  >
                     <Star className="size-3 fill-accent text-accent" aria-hidden /> {f!.title}
                   </Link>
                 ))}
               </div>
             )}
-          </section>
+          </Reveal>
 
-          <section>
-            <SectionHeader title="Recently added" />
+          <Reveal>
+            <SectionHeader title="Adicionados recentemente" />
             <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
-              {recentlyAdded(6).map((c) => (
+              {recentlyAdded(5).map((c) => (
                 <li key={c.id}>
                   <Link
                     to="/components/$componentId"
@@ -325,53 +238,86 @@ function Dashboard() {
                 </li>
               ))}
             </ul>
-          </section>
+          </Reveal>
 
-          <section className="flex items-center gap-4 rounded-xl border border-border bg-background-subtle p-4">
-            <ThothSymbol size={36} />
-            <p className="text-xs text-fg-muted">
-              Everything you save lives in this browser (IndexedDB). Back it up from{' '}
+          <Reveal>
+            <SectionHeader title="Categorias de componentes" />
+            <div className="grid grid-cols-2 gap-2">
+              {componentCategories.map((c) => {
+                const count = catalog.components.filter((x) => x.category === c.id).length
+                return (
+                  <Link
+                    key={c.id}
+                    to="/components"
+                    search={{ category: c.id }}
+                    className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <c.icon className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+                    <span className="min-w-0 flex-1 truncate text-fg">{c.name}</span>
+                    <span className="font-mono text-2xs text-fg-subtle">{count}</span>
+                  </Link>
+                )
+              })}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Suggestion({ to, icon: Icon, label, title }: { to: string; icon: LucideIcon; label: string; title: string }) {
+  return (
+    <Link
+      to={to}
+      className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-xs text-fg-subtle">{label}</span>
+        <span className="truncate text-sm font-medium text-fg">{title}</span>
+      </span>
+      <ArrowUpRight className="size-4 text-fg-subtle" aria-hidden />
+    </Link>
+  )
+}
+
+/* ------------------------------------------------------------ dicas */
+
+function Tips() {
+  const tips = [
+    { keys: 'mod+k', text: 'Busca qualquer coisa: componentes, animações, telas e páginas.' },
+    { keys: '?', text: 'Mostra todos os atalhos de teclado.' },
+    { keys: 't', text: 'Troca entre o tema claro e o escuro.' },
+    { keys: 'f', text: 'Marca como favorito o item aberto.' },
+  ]
+  return (
+    <Reveal>
+      <section aria-labelledby="tips-title" className="grid gap-6 rounded-xl border border-border bg-background-subtle p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="flex items-start gap-4">
+          <ThothSymbol size={40} />
+          <div className="flex flex-col gap-1.5">
+            <h2 id="tips-title" className="text-md font-medium text-fg">
+              Dicas para ir mais rápido
+            </h2>
+            <p className="text-sm text-fg-muted">
+              Tudo o que você salva fica neste navegador, sem conta e sem nuvem. Para não perder nada, faça uma cópia de segurança em{' '}
               <Link to="/settings" className="text-primary-emphasis hover:underline">
-                Settings → Data
+                Configurações
               </Link>
               .
             </p>
-          </section>
+          </div>
         </div>
-      </div>
-    </Page>
-  )
-}
-
-function QuickAction({ to, icon: Icon, label }: { to: string; icon: LucideIcon; label: string }) {
-  return (
-    <Link
-      to={to}
-      className="inline-flex h-8 items-center gap-2 rounded-md border border-border bg-background-subtle px-3 text-sm text-fg shadow-highlight transition-colors hover:border-border-strong hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-    >
-      <Icon className="size-3.5 text-fg-muted" aria-hidden />
-      {label}
-    </Link>
-  )
-}
-
-function Overview({ to, icon: Icon, label, value, detail, className }: { to: string; icon: LucideIcon; label: string; value: number | null; detail: ReactNode; className?: string }) {
-  return (
-    <Link
-      to={to}
-      className={cn(
-        'group flex flex-col gap-2 rounded-xl border border-border bg-surface p-3 shadow-[var(--shadow-highlight)] transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring sm:gap-3 sm:p-4',
-        className,
-      )}
-    >
-      <span className="flex items-center justify-between">
-        <span className="inscription text-fg-subtle">{label}</span>
-        <Icon className="size-4 text-fg-subtle transition-colors group-hover:text-fg" aria-hidden />
-      </span>
-      <span className="flex items-baseline gap-2">
-        {value === null ? <Skeleton width={36} height={28} /> : <span className="text-2xl font-semibold tracking-tight text-fg tabular-nums">{value}</span>}
-        <span className="text-xs text-fg-subtle">{detail}</span>
-      </span>
-    </Link>
+        <ul className="grid gap-2 pointer-coarse:hidden sm:grid-cols-2">
+          {tips.map((t) => (
+            <li key={t.keys} className="flex items-start gap-3 text-sm text-fg-muted">
+              <Kbd keys={t.keys} className="mt-0.5 shrink-0" />
+              <span>{t.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </Reveal>
   )
 }

@@ -29,8 +29,8 @@ export function Combobox({
   options,
   value,
   onValueChange,
-  placeholder = 'Search…',
-  emptyMessage = 'No matches',
+  placeholder = 'Buscar…',
+  emptyMessage = 'Nada encontrado',
   onCreate,
   disabled,
   className,
@@ -116,7 +116,7 @@ export function Combobox({
       {selected && !disabled && (
         <button
           type="button"
-          aria-label="Clear selection"
+          aria-label="Limpar seleção"
           onClick={() => {
             onValueChange(null)
             setQuery('')
@@ -168,7 +168,7 @@ export function Combobox({
                   active === filtered.length && 'bg-muted',
                 )}
               >
-                Create “<span className="text-fg">{query.trim()}</span>”
+                Criar “<span className="text-fg">{query.trim()}</span>”
               </li>
             )}
             {count === 0 && <li className="px-2 py-6 text-center text-sm text-fg-subtle">{emptyMessage}</li>}
@@ -199,8 +199,8 @@ export function MultiCombobox({
   options,
   values,
   onValuesChange,
-  placeholder = 'Filter…',
-  emptyMessage = 'No matches',
+  placeholder = 'Filtrar…',
+  emptyMessage = 'Nada encontrado',
   disabled,
   className,
   'aria-label': ariaLabel,
@@ -227,7 +227,7 @@ export function MultiCombobox({
       ? ''
       : values.length === 1
         ? (options.find((o) => o.value === values[0])?.label ?? values[0])
-        : `${values.length} selected`
+        : `${values.length} selecionados`
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
@@ -278,7 +278,7 @@ export function MultiCombobox({
         )}
       />
       <span id={`${listId}-count`} className="sr-only">
-        {values.length} selected
+        {values.length} {values.length === 1 ? 'selecionado' : 'selecionados'}
       </span>
       {values.length > 0 && (
         <span aria-hidden className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-primary px-1.5 font-mono text-3xs leading-4 text-primary-fg tabular-nums">
@@ -320,7 +320,7 @@ export function MultiCombobox({
               {filtered.length === 0 && <li className="px-2 py-6 text-center text-sm text-fg-subtle">{emptyMessage}</li>}
             </ul>
             <div className="flex items-center justify-between gap-2 border-t border-border px-2 py-1.5 text-xs text-fg-muted">
-              <span className="tabular-nums">{values.length} selected</span>
+              <span className="tabular-nums">{values.length} {values.length === 1 ? 'selecionado' : 'selecionados'}</span>
               <button
                 type="button"
                 disabled={values.length === 0}
@@ -328,7 +328,7 @@ export function MultiCombobox({
                 onClick={() => onValuesChange([])}
                 className="rounded px-1.5 py-0.5 font-medium text-fg hover:bg-muted disabled:opacity-40"
               >
-                Clear
+                Limpar
               </button>
             </div>
           </div>,

@@ -4,10 +4,10 @@ import type { CodeExample } from '../types'
 export const exampleRegistry: CodeExample[] = [
   {
     id: 'react-motion-list',
-    title: 'Animated todo list',
-    description: 'React state, AnimatePresence enter/exit and layout animation — runs Motion from esm.sh.',
+    title: 'Lista de tarefas animada',
+    description: 'Estado do React, entrada e saída com AnimatePresence e animação de layout. Carrega o Motion pelo esm.sh.',
     mode: 'react',
-    tags: ['react', 'motion', 'list', 'AnimatePresence'],
+    tags: ['react', 'motion', 'lista', 'AnimatePresence'],
     files: [
       {
         name: 'App.tsx',
@@ -16,24 +16,24 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Plus, X } from 'lucide-react'
 
 export default function App() {
-  const [items, setItems] = useState(['Tune easing', 'Export tokens', 'Ship it'])
+  const [items, setItems] = useState(['Ajustar a curva', 'Exportar os tokens', 'Publicar'])
   const [text, setText] = useState('')
 
   const add = () => {
     if (!text.trim()) return
     setItems((list) => [text.trim(), ...list])
     setText('')
-    console.log('added', text)
+    console.log('adicionada', text)
   }
 
   return (
     <main className="mx-auto flex max-w-sm flex-col gap-4 p-8">
-      <h1 className="text-xl font-semibold tracking-tight">Tasks</h1>
+      <h1 className="text-xl font-semibold tracking-tight">Tarefas</h1>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); add() }}>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="New task"
+          placeholder="Nova tarefa"
           className="h-9 flex-1 rounded-md border border-border-strong bg-surface px-3 text-sm outline-none focus:border-primary"
         />
         <button className="grid size-9 place-items-center rounded-md bg-primary text-primary-fg">
@@ -68,10 +68,10 @@ export default function App() {
   },
   {
     id: 'react-multi-file',
-    title: 'Multi-file component',
-    description: 'App imports a typed component from a second file — shows local module resolution in the sandbox.',
+    title: 'Componente em vários arquivos',
+    description: 'O App importa um componente tipado de um segundo arquivo. Mostra como o editor de código encontra os arquivos locais.',
     mode: 'react',
-    tags: ['react', 'typescript', 'modules', 'props'],
+    tags: ['react', 'typescript', 'módulos', 'propriedades'],
     files: [
       {
         name: 'App.tsx',
@@ -82,8 +82,8 @@ export default function App() {
     <main className="grid min-h-screen place-items-center p-8">
       <div className="flex w-72 flex-col gap-5 rounded-xl border border-border bg-surface p-5">
         <Meter label="CPU" value={42} />
-        <Meter label="Memory" value={78} tone="warning" />
-        <Meter label="Disk" value={93} tone="error" />
+        <Meter label="Memória" value={78} tone="warning" />
+        <Meter label="Disco" value={93} tone="error" />
       </div>
     </main>
   )
@@ -119,19 +119,19 @@ export function Meter({ label, value, tone = 'primary' }: MeterProps) {
   },
   {
     id: 'html-stylus-loader',
-    title: 'Stylus loader (pure CSS)',
-    description: 'THOTH’s brand loader in plain HTML + CSS. Runs fully offline — no dependencies.',
+    title: 'Indicador do estilete (só CSS)',
+    description: 'O indicador de carregamento da marca THOTH em HTML e CSS puros. Funciona totalmente offline, sem dependências.',
     mode: 'html',
     tags: ['css', 'svg', 'keyframes', 'offline'],
     files: [
       {
         name: 'index.html',
         content: `<main class="stage">
-  <svg viewBox="0 0 28 28" class="logo" role="img" aria-label="Loading">
+  <svg viewBox="0 0 28 28" class="logo" role="img" aria-label="Carregando">
     <path class="stylus" d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z" />
     <path class="ring" fill-rule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z" />
   </svg>
-  <p>Writing…</p>
+  <p>Escrevendo…</p>
 </main>
 `,
       },
@@ -167,25 +167,25 @@ p {
 }
 `,
       },
-      { name: 'script.js', content: `console.log('Loader mounted at', new Date().toLocaleTimeString())\n` },
+      { name: 'script.js', content: `console.log('Indicador montado às', new Date().toLocaleTimeString('pt-BR'))\n` },
     ],
   },
   {
     id: 'html-contrast-checker',
-    title: 'Contrast checker',
-    description: 'Vanilla JS computing WCAG contrast between two colour inputs, with live grading.',
+    title: 'Verificador de contraste',
+    description: 'JavaScript puro que calcula o contraste WCAG entre duas cores escolhidas e mostra a nota na hora.',
     mode: 'html',
-    tags: ['javascript', 'accessibility', 'wcag', 'color'],
+    tags: ['javascript', 'acessibilidade', 'wcag', 'cor'],
     files: [
       {
         name: 'index.html',
         content: `<main class="card">
-  <h1>Contrast checker</h1>
+  <h1>Verificador de contraste</h1>
   <div class="row">
-    <label>Text <input type="color" id="fg" value="#edebe5"></label>
-    <label>Background <input type="color" id="bg" value="#2b4fd8"></label>
+    <label>Texto <input type="color" id="fg" value="#edebe5"></label>
+    <label>Fundo <input type="color" id="bg" value="#2b4fd8"></label>
   </div>
-  <div id="sample" class="sample">The quick brown fox</div>
+  <div id="sample" class="sample">Um jabuti xereta viu dez cegonhas</div>
   <output id="result"></output>
 </main>
 `,
@@ -216,10 +216,10 @@ function update() {
   const fg = $('fg').value, bg = $('bg').value
   const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x)
   const ratio = (a + 0.05) / (b + 0.05)
-  const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA Large' : 'Fail'
+  const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA só para texto grande' : 'Reprovado'
   $('sample').style.cssText = 'color:' + fg + ';background:' + bg
-  $('result').textContent = ratio.toFixed(2) + ':1 — ' + grade
-  console.info('contrast', ratio.toFixed(2), grade)
+  $('result').textContent = ratio.toFixed(2) + ':1 · ' + grade
+  console.info('contraste', ratio.toFixed(2), grade)
 }
 
 $('fg').addEventListener('input', update)
@@ -231,17 +231,17 @@ update()
   },
   {
     id: 'react-blank',
-    title: 'Blank React project',
-    description: 'A single App.tsx with Tailwind and THOTH tokens available.',
+    title: 'Projeto React em branco',
+    description: 'Um único App.tsx com o Tailwind e os tokens do THOTH prontos para usar.',
     mode: 'react',
-    tags: ['react', 'starter'],
+    tags: ['react', 'ponto de partida'],
     files: [
       {
         name: 'App.tsx',
         content: `export default function App() {
   return (
     <main className="grid min-h-screen place-items-center p-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Hello, THOTH</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Olá, THOTH</h1>
     </main>
   )
 }
@@ -251,14 +251,14 @@ update()
   },
   {
     id: 'html-blank',
-    title: 'Blank HTML project',
-    description: 'index.html, styles.css and script.js with THOTH CSS variables. Works offline.',
+    title: 'Projeto HTML em branco',
+    description: 'index.html, styles.css e script.js com as variáveis CSS do THOTH. Funciona offline.',
     mode: 'html',
-    tags: ['html', 'css', 'javascript', 'starter'],
+    tags: ['html', 'css', 'javascript', 'ponto de partida'],
     files: [
-      { name: 'index.html', content: `<main>\n  <h1>Hello, THOTH</h1>\n</main>\n` },
+      { name: 'index.html', content: `<main>\n  <h1>Olá, THOTH</h1>\n</main>\n` },
       { name: 'styles.css', content: `main {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n` },
-      { name: 'script.js', content: `console.log('ready')\n` },
+      { name: 'script.js', content: `console.log('pronto')\n` },
     ],
   },
 ]

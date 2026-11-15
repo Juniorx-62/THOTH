@@ -1,0 +1,140 @@
+import type { ComponentDefinition } from '../types'
+import { maskInputDefinition } from './mask-input/definition'
+import { ratingDefinition } from './rating/definition'
+import { checkboxGroupDefinition } from './checkbox-group/definition'
+import { inputGroupDefinition } from './input-group/definition'
+import { buttonGroupDefinition, splitButtonDefinition } from './button-group/definition'
+import { editableDefinition } from './editable/definition'
+import { colorPickerDefinition } from './color-picker/definition'
+import { timeFieldDefinition } from './time-field/definition'
+
+/**
+ * New components (batch "forms"). Each one lives in its own folder,
+ * src/catalog/components/<id>/, like the rest of the library.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const extraForms: ComponentDefinition<any>[] = [
+  maskInputDefinition,
+  inputGroupDefinition,
+  editableDefinition,
+  ratingDefinition,
+  colorPickerDefinition,
+  timeFieldDefinition,
+  checkboxGroupDefinition,
+  buttonGroupDefinition,
+  splitButtonDefinition,
+]
+
+/** Same shape as sandbox-apps.ts: imports, JSX body and optional hooks inside App(). */
+const wrap = (imports: string, body: string, hooks = '') => `${imports}
+
+export default function App() {${hooks ? `\n${hooks}\n` : ''}
+  return (
+    <main className="grid min-h-screen place-items-center p-8">
+${body}
+    </main>
+  )
+}
+`
+
+/** Runnable App.tsx per component id for "Abrir no editor de código" (optional). */
+export const extraFormsSandbox: Record<string, string> = {
+  'mask-input': wrap(
+    `import { useState } from 'react'\nimport { MaskInput } from './MaskInput'`,
+    `      <div className="flex w-80 flex-col gap-4">
+        <MaskInput label="CPF" mask="cpf" value={cpf} onValueChange={(semMascara) => setCpf(semMascara)} validate />
+        <MaskInput label="Celular ou telefone fixo" mask="phone" value={phone} onValueChange={(semMascara) => setPhone(semMascara)} />
+        <MaskInput label="CEP" mask="cep" value={cep} onValueChange={(semMascara) => setCep(semMascara)} onComplete={(c) => console.log('buscar endereço do CEP', c)} />
+        <p className="text-sm opacity-70">Valores sem máscara: {[cpf, phone, cep].filter(Boolean).join(' · ') || '(vazio)'}</p>
+      </div>`,
+    `  const [cpf, setCpf] = useState('')\n  const [phone, setPhone] = useState('')\n  const [cep, setCep] = useState('')`,
+  ),
+  rating: wrap(
+    `import { useState } from 'react'\nimport { Rating } from './Rating'`,
+    `      <div className="flex flex-col gap-6">
+        <Rating label="Como foi a sua entrega?" showLabel value={nota} onValueChange={setNota} clearable
+          labels={['Péssima', 'Ruim', 'Regular', 'Boa', 'Ótima']} />
+        <Rating label="Nota média da loja" showLabel value={4.3} readOnly showValue size="sm" />
+      </div>`,
+    `  const [nota, setNota] = useState(0)`,
+  ),
+  'checkbox-group': wrap(
+    `import { useState } from 'react'\nimport { CheckboxGroup } from './CheckboxGroup'`,
+    `      <CheckboxGroup className="w-80" label="Quais e-mails você quer receber?" selectAll value={emails} onValueChange={setEmails}
+        options={[
+          { value: 'pedidos', label: 'Pedidos e entregas', description: 'Confirmação, envio e entrega.' },
+          { value: 'ofertas', label: 'Ofertas e promoções', description: 'No máximo um por semana.' },
+          { value: 'novidades', label: 'Novidades do aplicativo' },
+        ]} />`,
+    `  const [emails, setEmails] = useState<string[]>(['pedidos'])`,
+  ),
+  'input-group': wrap(
+    `import { useState } from 'react'\nimport { Search } from 'lucide-react'\nimport { InputCopyButton, InputGroup, InputGroupButton } from './InputGroup'`,
+    `      <div className="flex w-96 max-w-full flex-col gap-5">
+        <InputGroup label="Endereço da loja" prefix="https://" suffix=".com.br" value={slug} onChange={(e) => setSlug(e.target.value)} />
+        <InputGroup label="Orçamento mensal" prefix="R$" suffix="por mês" inputMode="decimal" placeholder="0,00" />
+        <InputGroup label="Buscar pedidos" hideLabel type="search" placeholder="Número do pedido" startIcon={<Search />}
+          endAction={<InputGroupButton variant="primary" label="Buscar" onClick={() => console.log('buscar')} />} />
+        <InputGroup label="Link de convite" readOnly value={link} endAction={<InputCopyButton value={link} label="Copiar link" />} />
+      </div>`,
+    `  const [slug, setSlug] = useState('minha-loja')\n  const link = 'https://thoth.app/convite/7KQ2-M9XA'`,
+  ),
+  'button-group': wrap(
+    `import { useState } from 'react'\nimport { Archive, ChevronLeft, ChevronRight, Copy, Pencil } from 'lucide-react'\nimport { ButtonGroup, ButtonGroupItem } from './ButtonGroup'`,
+    `      <div className="flex flex-col items-center gap-6">
+        <ButtonGroup label="Navegar pelo calendário">
+          <ButtonGroupItem icon={<ChevronLeft />} onClick={() => setMes((m) => m - 1)}>Anterior</ButtonGroupItem>
+          <ButtonGroupItem onClick={() => setMes(0)}>Hoje</ButtonGroupItem>
+          <ButtonGroupItem endIcon={<ChevronRight />} onClick={() => setMes((m) => m + 1)}>Próximo</ButtonGroupItem>
+        </ButtonGroup>
+        <p className="text-sm opacity-70">Meses a partir de hoje: {mes}</p>
+        <ButtonGroup label="Ações do arquivo" orientation="vertical" variant="secondary">
+          <ButtonGroupItem icon={<Pencil />}>Editar</ButtonGroupItem>
+          <ButtonGroupItem icon={<Copy />}>Duplicar</ButtonGroupItem>
+          <ButtonGroupItem icon={<Archive />}>Arquivar</ButtonGroupItem>
+        </ButtonGroup>
+      </div>`,
+    `  const [mes, setMes] = useState(0)`,
+  ),
+  'split-button': wrap(
+    `import { useState } from 'react'\nimport { CalendarClock, FileText, Send, Trash2 } from 'lucide-react'\nimport { SplitButton } from './SplitButton'`,
+    `      <div className="flex flex-col items-center gap-3">
+        <SplitButton label="Publicar" icon={<Send />} onClick={() => setUltima('Publicado agora')} menuLabel="Mais opções de publicação"
+          actions={[
+            { label: 'Agendar publicação', icon: <CalendarClock />, description: 'Escolha o dia e a hora', onSelect: () => setUltima('Agendado') },
+            { label: 'Salvar como rascunho', icon: <FileText />, onSelect: () => setUltima('Rascunho salvo') },
+            null,
+            { label: 'Descartar alterações', icon: <Trash2 />, destructive: true, onSelect: () => setUltima('Alterações descartadas') },
+          ]} />
+        <p className="text-sm opacity-70">{ultima || 'Nenhuma ação ainda'}</p>
+      </div>`,
+    `  const [ultima, setUltima] = useState('')`,
+  ),
+  editable: wrap(
+    `import { useState } from 'react'\nimport { Editable } from './Editable'`,
+    `      <div className="flex w-96 max-w-full flex-col gap-3 rounded-xl border p-5">
+        <Editable label="Nome do projeto" size="lg" value={nome} onValueChange={setNome}
+          validate={(v) => (v.length < 3 ? 'Use pelo menos 3 letras no nome.' : undefined)} />
+        <Editable label="Descrição" showLabel multiline size="sm" value={descricao} onValueChange={setDescricao} placeholder="Adicionar uma descrição" />
+      </div>`,
+    `  const [nome, setNome] = useState('Campanha de Dia dos Pais')\n  const [descricao, setDescricao] = useState('')`,
+  ),
+  'color-picker': wrap(
+    `import { useState } from 'react'\nimport { ColorPicker } from './ColorPicker'`,
+    `      <div className="flex flex-col items-center gap-4">
+        <ColorPicker label="Cor da marca" value={cor} onValueChange={setCor} alpha
+          presets={['#3F63E6', '#45B97C', '#D4AA5E', '#F2555A', { value: '#1D1D1B', label: 'Grafite' }]} />
+        <p className="text-sm opacity-70">Cor escolhida: {cor}</p>
+      </div>`,
+    `  const [cor, setCor] = useState('#3F63E6')`,
+  ),
+  'time-field': wrap(
+    `import { useState } from 'react'\nimport { TimeField } from './TimeField'`,
+    `      <div className="flex w-72 flex-col gap-3">
+        <TimeField label="Horário de chegada" value={hora} onValueChange={setHora} minuteStep={15} min="08:00" max="18:00"
+          hint="Recebemos das 08:00 às 18:00." />
+        <p className="text-sm opacity-70">Valor: {hora ?? 'null'}</p>
+      </div>`,
+    `  const [hora, setHora] = useState<string | null>('09:00')`,
+  ),
+}

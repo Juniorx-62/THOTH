@@ -13,12 +13,12 @@ interface ErrorCopy {
 }
 
 const copy: Record<Code, ErrorCopy> = {
-  '404': { label: '404', title: 'This page doesn’t exist', body: 'The link may be old or mistyped. Nothing is wrong with your account.', icon: Home },
-  '403': { label: '403', title: 'You don’t have access to this', body: 'It belongs to a workspace or role you’re not part of. An admin can invite you.', icon: ShieldOff },
-  '401': { label: '401', title: 'Your session ended', body: 'For your security you were signed out. Sign in again to pick up where you left off.', icon: KeyRound },
-  '500': { label: '500', title: 'Something broke on our side', body: 'The error was logged and the team was notified. Trying again usually works.', icon: Wrench },
-  '503': { label: '503', title: 'Down for maintenance', body: 'We’re upgrading the database. Your data is safe; this page retries on its own.', icon: Wrench },
-  offline: { label: 'Offline', title: 'You’re offline', body: 'Changes you make are kept on this device and sync once the connection is back.', icon: WifiOff },
+  '404': { label: '404', title: 'Esta página não existe', body: 'O link pode estar desatualizado ou ter um erro de digitação. Não há nenhum problema com a sua conta.', icon: Home },
+  '403': { label: '403', title: 'Você não tem acesso a esta página', body: 'Ela pertence a um espaço de trabalho ou a uma função de que você não faz parte. Um administrador pode convidar você.', icon: ShieldOff },
+  '401': { label: '401', title: 'Sua sessão terminou', body: 'Por segurança, você foi desconectado. Entre de novo para continuar de onde parou.', icon: KeyRound },
+  '500': { label: '500', title: 'Algo deu errado do nosso lado', body: 'O erro foi registrado e a equipe já foi avisada. Tentar de novo costuma resolver.', icon: Wrench },
+  '503': { label: '503', title: 'Em manutenção', body: 'Estamos atualizando o banco de dados. Seus dados estão seguros, e esta página tenta de novo sozinha.', icon: Wrench },
+  offline: { label: 'Offline', title: 'Você está sem conexão', body: 'O que você alterar fica guardado neste dispositivo e é sincronizado quando a conexão voltar.', icon: WifiOff },
 }
 
 const ERROR_ID = 'err_7f3c2a91'
@@ -47,40 +47,40 @@ export default function ErrorPagesLayout() {
   const actions = {
     '404': (
       <>
-        <Button leftIcon={<Home />}>Go to dashboard</Button>
+        <Button leftIcon={<Home />}>Ir para o início</Button>
         <Button variant="ghost" leftIcon={<ArrowLeft />}>
-          Go back
+          Voltar
         </Button>
       </>
     ),
     '403': (
       <>
-        <Button>Request access</Button>
+        <Button>Pedir acesso</Button>
         <Button variant="ghost" leftIcon={<LogIn />}>
-          Switch account
+          Trocar de conta
         </Button>
       </>
     ),
-    '401': <Button leftIcon={<LogIn />}>Sign in again</Button>,
+    '401': <Button leftIcon={<LogIn />}>Entrar de novo</Button>,
     '500': (
       <>
-        <Button leftIcon={<RotateCw />}>Try again</Button>
-        <Button variant="ghost">Contact support</Button>
+        <Button leftIcon={<RotateCw />}>Tentar de novo</Button>
+        <Button variant="ghost">Falar com o suporte</Button>
       </>
     ),
     '503': (
       <>
         <Button variant="secondary" leftIcon={<RotateCw />}>
-          Retry now
+          Tentar agora
         </Button>
         <span className="text-sm text-fg-subtle tabular-nums" aria-live="off">
-          Retrying in {seconds}s
+          Nova tentativa em {seconds} s
         </span>
       </>
     ),
     offline: (
       <Button variant="secondary" leftIcon={<RotateCw />}>
-        Check connection
+        Verificar conexão
       </Button>
     ),
   }[code]
@@ -89,7 +89,7 @@ export default function ErrorPagesLayout() {
     <div className="@container flex min-h-[640px] flex-col bg-background text-fg">
       <div className="flex justify-center border-b border-border p-3">
         <SegmentedControl<Code>
-          label="Error page"
+          label="Página de erro"
           size="sm"
           value={code}
           onValueChange={setCode}
@@ -117,10 +117,10 @@ export default function ErrorPagesLayout() {
               }}
               className="inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1 font-mono text-xs text-fg-subtle transition-colors hover:text-fg"
             >
-              Error ID {ERROR_ID}
+              ID do erro {ERROR_ID}
               {copied ? <Check className="size-3 text-success" aria-hidden /> : <Copy className="size-3" aria-hidden />}
               <span className="sr-only" aria-live="polite">
-                {copied ? 'Copied' : ''}
+                {copied ? 'Copiado' : ''}
               </span>
             </button>
           )}

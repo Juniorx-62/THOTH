@@ -229,3 +229,9 @@
 @utility text-balance {
   text-wrap: balance;
 }
+
+/* Preview tool: dashed outline on every element, to check spacing and alignment. */
+.preview-outline * {
+  outline: 1px dashed color-mix(in oklab, var(--color-primary-emphasis) 60%, transparent) !important;
+  outline-offset: -1px;
+}

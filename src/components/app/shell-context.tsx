@@ -24,6 +24,6 @@ export function ShellProvider({ children }: { children: ReactNode }) {
 
 export function useShell(): ShellState {
   const ctx = useContext(ShellContext)
-  if (!ctx) throw new Error('useShell must be used inside <ShellProvider>')
+  if (!ctx) throw new Error('useShell precisa ser usado dentro de <ShellProvider>')
   return ctx
 }

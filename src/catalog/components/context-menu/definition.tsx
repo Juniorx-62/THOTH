@@ -9,12 +9,6 @@ import { Timeline, type TimelineEvent } from '../timeline/Timeline'
 import { BannerQueue, type SystemBanner } from '../banner-queue/BannerQueue'
 import { Avatar } from '../avatar/Avatar'
 import { Button } from '../button/Button'
-import source from './ContextMenu.tsx?raw'
-import hoverSource from '../hover-card/HoverCard.tsx?raw'
-import tourSource from '../tour/Tour.tsx?raw'
-import timelineSource from '../timeline/Timeline.tsx?raw'
-import bannerSource from '../banner-queue/BannerQueue.tsx?raw'
-import floating from '../_shared/floating.ts?raw'
 
 const ADDED = '2026-11-15T19:30:00Z'
 
@@ -25,21 +19,21 @@ function ContextDemo({ destructive }: { destructive: boolean }) {
   return (
     <div className="flex flex-col items-center gap-3">
       <ContextMenu
-        label="File: design-review.fig"
+        label="Arquivo: proposta-do-site.fig"
         items={[
-          { label: 'Open', icon: <FileText />, shortcut: 'Enter', onSelect: () => setLast('Open') },
-          { label: 'Rename', icon: <Pencil />, shortcut: 'F2', onSelect: () => setLast('Rename') },
-          { label: 'Duplicate', icon: <Copy />, shortcut: 'Ctrl D', onSelect: () => setLast('Duplicate') },
-          { label: 'Share…', icon: <Share2 />, onSelect: () => setLast('Share') },
-          { label: 'Download', icon: <Download />, disabled: true, onSelect: () => setLast('Download') },
-          ...(destructive ? [{ type: 'separator' as const }, { label: 'Move to trash', icon: <Trash2 />, destructive: true, onSelect: () => setLast('Move to trash') }] : []),
+          { label: 'Abrir', icon: <FileText />, shortcut: 'Enter', onSelect: () => setLast('Abrir') },
+          { label: 'Renomear', icon: <Pencil />, shortcut: 'F2', onSelect: () => setLast('Renomear') },
+          { label: 'Duplicar', icon: <Copy />, shortcut: 'Ctrl D', onSelect: () => setLast('Duplicar') },
+          { label: 'Compartilhar…', icon: <Share2 />, onSelect: () => setLast('Compartilhar') },
+          { label: 'Baixar', icon: <Download />, disabled: true, onSelect: () => setLast('Baixar') },
+          ...(destructive ? [{ type: 'separator' as const }, { label: 'Mover para a lixeira', icon: <Trash2 />, destructive: true, onSelect: () => setLast('Mover para a lixeira') }] : []),
         ]}
         className="rounded-xl"
       >
         <div className="flex w-64 flex-col items-center gap-2 rounded-xl border border-dashed border-border-strong bg-surface px-6 py-8 text-center">
           <FileText className="size-6 text-fg-subtle" aria-hidden />
-          <span className="text-sm font-medium text-fg">design-review.fig</span>
-          <span className="text-xs text-fg-subtle">Right-click, or focus and press Shift+F10</span>
+          <span className="text-sm font-medium text-fg">proposta-do-site.fig</span>
+          <span className="text-xs text-fg-subtle">Clique com o botão direito, ou chegue aqui com Tab e pressione Shift+F10</span>
         </div>
       </ContextMenu>
       <p className="h-4 font-mono text-xs text-fg-subtle" aria-live="polite">
@@ -51,26 +45,26 @@ function ContextDemo({ destructive }: { destructive: boolean }) {
 
 export const contextMenuDefinition = defineComponent<{ destructive: boolean }>({
   id: 'context-menu',
-  name: 'Context Menu',
-  description: 'Right-click menu that opens at the pointer — or from the keyboard with Shift+F10 — with shortcuts, disabled and destructive items, kept inside the viewport.',
+  name: 'Menu de contexto',
+  description: 'Menu que abre com o botão direito do mouse, no ponto do clique, ou pelo teclado com Shift+F10. Tem atalhos, itens desativados e destrutivos e nunca sai da tela.',
   category: 'dropdowns',
-  tags: ['right click', 'menu', 'shift+f10', 'keyboard', 'files'],
+  tags: ['botão direito', 'menu', 'shift+f10', 'teclado', 'arquivos', 'context menu'],
   addedAt: ADDED,
-  files: [{ name: 'ContextMenu.tsx', source }],
-  reference: { label: 'WAI-ARIA APG — Menu', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/menubar/' },
+  files: [{ name: 'ContextMenu.tsx', path: 'components/context-menu/ContextMenu.tsx' }],
+  reference: { label: 'WAI-ARIA APG: menu', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/menubar/' },
   defaultProps: { destructive: true },
-  controls: { destructive: { type: 'boolean', label: 'Destructive item' } },
+  controls: { destructive: { type: 'boolean', label: 'Item destrutivo' } },
   variants: [
-    { name: 'File actions', props: {} },
-    { name: 'Without destructive item', props: { destructive: false } },
+    { name: 'Ações de arquivo', props: {} },
+    { name: 'Sem item destrutivo', props: { destructive: false } },
   ],
   Preview: (p) => <ContextDemo {...p} />,
   usage: () =>
-    `import { ContextMenu } from './ContextMenu'\n\n<ContextMenu\n  label="File: design-review.fig"\n  items={[\n    { label: 'Rename', icon: <Pencil />, shortcut: 'F2', onSelect: rename },\n    { type: 'separator' },\n    { label: 'Move to trash', icon: <Trash2 />, destructive: true, onSelect: trash },\n  ]}\n>\n  <FileCard file={file} />\n</ContextMenu>`,
+    `import { ContextMenu } from './ContextMenu'\n\n<ContextMenu\n  label="Arquivo: proposta-do-site.fig"\n  items={[\n    { label: 'Renomear', icon: <Pencil />, shortcut: 'F2', onSelect: rename },\n    { type: 'separator' },\n    { label: 'Mover para a lixeira', icon: <Trash2 />, destructive: true, onSelect: trash },\n  ]}\n>\n  <FileCard file={file} />\n</ContextMenu>`,
   a11y: [
-    'The area is focusable and announces that it has a menu; Shift+F10 or the Menu key opens it without a mouse.',
-    'role="menu" with aria-activedescendant: ↑/↓/Home/End move, letters jump, Enter selects, Escape/Tab close and return focus.',
-    'Never put the only way to do something in a context menu — mirror its actions in visible UI.',
+    'A área recebe foco e avisa que tem um menu; Shift+F10 ou a tecla Menu abrem o menu sem mouse.',
+    'Usa role="menu" com aria-activedescendant: ↑/↓/Home/End movem, uma letra pula para o item, Enter escolhe e Esc ou Tab fecham e devolvem o foco.',
+    'Nunca deixe uma ação disponível só no menu de contexto: repita as ações em botões ou menus visíveis.',
   ],
 })
 
@@ -78,59 +72,59 @@ export const contextMenuDefinition = defineComponent<{ destructive: boolean }>({
 
 export const hoverCardDefinition = defineComponent<{ side: 'bottom' | 'top' | 'right'; delay: number }>({
   id: 'hover-card',
-  name: 'Hover Card',
-  description: 'Preview card for links to people or records — opens after a short hover or on focus, stays while the pointer is over it, never on touch.',
+  name: 'Cartão de prévia',
+  description: 'Cartão com a prévia de uma pessoa ou de um registro, que abre ao passar o mouse sobre um link ou ao focá-lo pelo teclado. Continua aberto enquanto o ponteiro está em cima e não abre em telas de toque.',
   category: 'popovers',
-  tags: ['preview', 'profile', 'mention', 'hover', 'popover'],
+  tags: ['prévia', 'perfil', 'menção', 'passar o mouse', 'hover', 'popover'],
   addedAt: ADDED,
   files: [
-    { name: 'HoverCard.tsx', source: hoverSource },
-    { name: 'floating.ts', source: floating },
+    { name: 'HoverCard.tsx', path: 'components/hover-card/HoverCard.tsx' },
+    { name: 'floating.ts', path: 'components/_shared/floating.ts' },
   ],
-  reference: { label: 'WCAG 1.4.13 — Content on hover or focus', url: 'https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html' },
+  reference: { label: 'WCAG 1.4.13: conteúdo ao passar o mouse ou focar', url: 'https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html' },
   defaultProps: { side: 'bottom', delay: 450 },
   controls: {
-    side: { type: 'segmented', label: 'Side', options: options('bottom', 'top', 'right') },
-    delay: { type: 'number', label: 'Open delay', min: 0, max: 1200, step: 50, unit: 'ms' },
+    side: { type: 'segmented', label: 'Lado', options: options('bottom', 'top', 'right') },
+    delay: { type: 'number', label: 'Atraso para abrir', min: 0, max: 1200, step: 50, unit: 'ms' },
   },
   variants: [
-    { name: 'Profile preview', props: {} },
-    { name: 'Instant', props: { delay: 0 } },
+    { name: 'Prévia de perfil', props: {} },
+    { name: 'Imediato', props: { delay: 0 } },
   ],
   Preview: ({ side, delay }) => (
     <p className="max-w-sm text-sm text-fg-muted">
-      Reviewed by{' '}
+      Revisado por{' '}
       <HoverCard
         side={side}
         openDelay={delay}
         content={
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <Avatar name="Grace Hopper" size="md" status="online" />
+              <Avatar name="Beatriz Costa" size="md" status="online" />
               <div className="flex flex-col">
-                <span className="text-sm font-semibold text-fg">Grace Hopper</span>
-                <span className="text-xs text-fg-subtle">Staff engineer · Compilers</span>
+                <span className="text-sm font-semibold text-fg">Beatriz Costa</span>
+                <span className="text-xs text-fg-subtle">Engenheira sênior · Pagamentos</span>
               </div>
             </div>
-            <p className="text-sm text-fg-muted">Owns the build pipeline. Usually replies within an hour.</p>
-            <span className="font-mono text-2xs text-fg-subtle">Local time 14:20 · Arlington</span>
+            <p className="text-sm text-fg-muted">Cuida do sistema de pagamentos. Costuma responder em até uma hora.</p>
+            <span className="font-mono text-2xs text-fg-subtle">Horário local 14:20 · Recife</span>
           </div>
         }
       >
-        <a href="#grace" onClick={(e) => e.preventDefault()} className="font-medium text-primary-emphasis underline-offset-2 hover:underline">
-          @grace
+        <a href="#beatriz" onClick={(e) => e.preventDefault()} className="font-medium text-primary-emphasis underline-offset-2 hover:underline">
+          @beatriz
         </a>
       </HoverCard>{' '}
-      before the release went out.
+      antes de a nova versão ir ao ar.
     </p>
   ),
   usage: (p) =>
     `import { HoverCard } from './HoverCard'\n\n` +
-    jsx('HoverCard', { content: raw('<ProfilePreview user={grace} />'), side: p.side, openDelay: p.delay }, { defaults: { side: 'bottom', openDelay: 450 }, children: '<a href="/people/grace">@grace</a>', multiline: true }),
+    jsx('HoverCard', { content: raw('<ProfilePreview user={beatriz} />'), side: p.side, openDelay: p.delay }, { defaults: { side: 'bottom', openDelay: 450 }, children: '<a href="/pessoas/beatriz">@beatriz</a>', multiline: true }),
   a11y: [
-    'Opens on keyboard focus too, and Escape dismisses it (WCAG 1.4.13: dismissible, hoverable, persistent).',
-    'The card describes the trigger (aria-describedby); the link itself still works and goes to the full page.',
-    'Touch is ignored on purpose — a tap simply follows the link.',
+    'Também abre com o foco do teclado, e Esc fecha (WCAG 1.4.13: dá para fechar, passar o mouse por cima e ele não some sozinho).',
+    'O cartão descreve o link (aria-describedby); o link continua funcionando e leva à página completa.',
+    'O toque é ignorado de propósito: tocar simplesmente abre o link.',
   ],
 })
 
@@ -143,14 +137,14 @@ function TourDemo() {
     <div className="flex w-[min(460px,100%)] flex-col gap-4">
       <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3">
         <span id="tour-demo-search" className="flex h-8 flex-1 items-center rounded-md border border-border px-2.5 text-sm text-fg-subtle">
-          Search projects…
+          Buscar projetos…
         </span>
         <span id="tour-demo-new" className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-fg">
-          New project
+          Novo projeto
         </span>
       </div>
       <div id="tour-demo-list" className="grid grid-cols-2 gap-2">
-        {['Marketing site', 'Billing service'].map((p) => (
+        {['Site institucional', 'Loja virtual'].map((p) => (
           <div key={p} className="rounded-lg border border-border bg-surface p-3 text-sm">
             {p}
           </div>
@@ -163,7 +157,7 @@ function TourDemo() {
             setOpen(true)
           }}
         >
-          Start tour
+          Iniciar tour
         </Button>
         <span className="font-mono text-xs text-fg-subtle" aria-live="polite">
           {result}
@@ -173,12 +167,12 @@ function TourDemo() {
         open={open}
         onClose={(done) => {
           setOpen(false)
-          setResult(done ? '→ Tour completed' : '→ Tour skipped')
+          setResult(done ? '→ Tour concluído' : '→ Tour pulado')
         }}
         steps={[
-          { target: '#tour-demo-search', title: 'Find anything', body: 'Search projects by name, owner or tag. Ctrl+K works from any page.' },
-          { target: '#tour-demo-new', title: 'Start a project', body: 'Create one from scratch or from a template — you can rename it later.' },
-          { target: '#tour-demo-list', title: 'Your projects', body: 'Everything you own or were invited to. Hover a card for its last deploy.' },
+          { target: '#tour-demo-search', title: 'Encontre qualquer coisa', body: 'Busque projetos por nome, responsável ou etiqueta. Ctrl+K funciona em qualquer página.' },
+          { target: '#tour-demo-new', title: 'Comece um projeto', body: 'Crie do zero ou a partir de um modelo; dá para mudar o nome depois.' },
+          { target: '#tour-demo-list', title: 'Seus projetos', body: 'Tudo o que é seu ou que compartilharam com você. Passe o mouse num cartão para ver a última publicação.' },
         ]}
       />
     </div>
@@ -187,63 +181,63 @@ function TourDemo() {
 
 export const tourDefinition = defineComponent<Record<string, never>>({
   id: 'guided-tour',
-  name: 'Guided Tour',
-  description: 'Step-by-step product tour: a spotlight on the current element, a small dialog beside it, Back/Next with ←/→, and Skip that never traps anyone.',
+  name: 'Tour guiado',
+  description: 'Apresenta o produto passo a passo, destacando um elemento por vez com uma pequena janela ao lado. Tem Voltar e Próximo (ou as setas ←/→) e Pular, para sair a qualquer momento.',
   category: 'popovers',
-  tags: ['onboarding', 'walkthrough', 'coach marks', 'spotlight'],
+  tags: ['primeiros passos', 'onboarding', 'passo a passo', 'destaque', 'tour'],
   addedAt: ADDED,
-  files: [{ name: 'Tour.tsx', source: tourSource }],
-  reference: { label: 'Nielsen Norman Group — Onboarding tutorials', url: 'https://www.nngroup.com/articles/onboarding-tutorials/' },
+  files: [{ name: 'Tour.tsx', path: 'components/tour/Tour.tsx' }],
+  reference: { label: 'Nielsen Norman Group: tutoriais de primeiros passos', url: 'https://www.nngroup.com/articles/onboarding-tutorials/' },
   defaultProps: {},
   controls: {},
   variants: [],
   Preview: () => <TourDemo />,
   usage: () =>
-    `import { Tour } from './Tour'\n\n<Tour\n  open={open}\n  onClose={(completed) => { setOpen(false); markSeen(completed) }}\n  steps={[\n    { target: '#search', title: 'Find anything', body: 'Search by name, owner or tag.' },\n    { target: '#new-project', title: 'Start a project', body: 'From scratch or a template.' },\n  ]}\n/>`,
+    `import { Tour } from './Tour'\n\n<Tour\n  open={open}\n  onClose={(completed) => { setOpen(false); markSeen(completed) }}\n  steps={[\n    { target: '#search', title: 'Encontre qualquer coisa', body: 'Busque por nome, responsável ou etiqueta.' },\n    { target: '#new-project', title: 'Comece um projeto', body: 'Do zero ou a partir de um modelo.' },\n  ]}\n/>`,
   a11y: [
-    'Each step is a labelled, non-modal dialog that receives focus; “Step 2 of 3” is announced politely.',
-    '←/→ step, Escape or Skip ends the tour at any point, and focus returns to where the person was.',
-    'Offer tours, don’t force them — and never put information only inside a tour.',
+    'Cada passo é uma janela não modal, com nome, que recebe o foco; a posição (“2 de 3”) é anunciada sem interromper.',
+    '←/→ mudam de passo; Esc ou Pular encerram o tour a qualquer momento, e o foco volta para onde a pessoa estava.',
+    'Ofereça o tour, não o imponha. E nunca deixe uma informação só dentro dele.',
   ],
 })
 
 /* ---------------------------------------------------------------------- */
 
 const deploy: TimelineEvent[] = [
-  { id: '1', title: 'Build queued', time: '14:02', state: 'done' },
-  { id: '2', title: 'Dependencies installed', description: '1,284 packages in 18 s', time: '14:02', state: 'done' },
-  { id: '3', title: 'Running tests', description: '412 of 530 passed so far', time: '14:03', state: 'current' },
-  { id: '4', title: 'Deploy to production', state: 'upcoming' },
+  { id: '1', title: 'Pedido recebido', time: '14:02', state: 'done' },
+  { id: '2', title: 'Pagamento aprovado', description: 'Pix de R$ 1.284,00 confirmado em 18 s', time: '14:02', state: 'done' },
+  { id: '3', title: 'Separando os produtos', description: '3 de 5 itens já embalados', time: '14:03', state: 'current' },
+  { id: '4', title: 'Enviar para entrega', state: 'upcoming' },
 ]
 const failed: TimelineEvent[] = deploy.map((e) =>
-  e.id === '3' ? { ...e, state: 'failed', description: '2 tests failed in billing/invoice.test.ts' } : e,
+  e.id === '3' ? { ...e, state: 'failed', description: '2 itens estão sem estoque' } : e,
 )
 const activity: TimelineEvent[] = [
-  { id: 'a', title: 'Grace approved the design review', time: '2h ago', marker: <Avatar name="Grace Hopper" size="xs" /> },
-  { id: 'b', title: 'Alan commented on “Pricing page”', description: '“Can we show the yearly saving in money, not %?”', time: '4h ago', marker: <Avatar name="Alan Turing" size="xs" /> },
-  { id: 'c', title: 'Ada created the project', time: 'Yesterday', marker: <Avatar name="Ada Okafor" size="xs" /> },
+  { id: 'a', title: 'Beatriz aprovou a revisão do layout', time: 'há 2 h', marker: <Avatar name="Beatriz Costa" size="xs" /> },
+  { id: 'b', title: 'Rafael comentou em “Página de preços”', description: '“Dá para mostrar a economia anual em reais, e não em %?”', time: 'há 4 h', marker: <Avatar name="Rafael Lima" size="xs" /> },
+  { id: 'c', title: 'Ana criou o projeto', time: 'Ontem', marker: <Avatar name="Ana Souza" size="xs" /> },
 ]
 
 export const timelineDefinition = defineComponent<{ kind: 'progress' | 'failed' | 'activity' }>({
   id: 'timeline',
-  name: 'Timeline',
-  description: 'Vertical sequence for processes (deploys, orders, onboarding) and activity feeds — each step states its status in words, not just colour.',
+  name: 'Linha do tempo',
+  description: 'Sequência vertical com as etapas de um processo (um pedido, uma publicação, um cadastro) ou com as atividades recentes. Cada etapa diz sua situação em palavras, não só pela cor.',
   category: 'navigation',
-  tags: ['activity', 'feed', 'history', 'status', 'process'],
+  tags: ['atividade', 'feed', 'histórico', 'status', 'processo', 'etapas', 'timeline'],
   addedAt: ADDED,
-  files: [{ name: 'Timeline.tsx', source: timelineSource }],
-  reference: { label: 'MDN — <ol> (ordered list)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol' },
+  files: [{ name: 'Timeline.tsx', path: 'components/timeline/Timeline.tsx' }],
+  reference: { label: 'MDN: <ol> (lista ordenada)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol' },
   defaultProps: { kind: 'progress' },
-  controls: { kind: { type: 'segmented', label: 'Content', options: options('progress', 'failed', 'activity') } },
+  controls: { kind: { type: 'segmented', label: 'Conteúdo', options: [{ value: 'progress', label: 'Em andamento' }, { value: 'failed', label: 'Com falha' }, { value: 'activity', label: 'Atividades' }] } },
   variants: [
-    { name: 'Deploy in progress', props: { kind: 'progress' } },
-    { name: 'Failed step', props: { kind: 'failed' } },
-    { name: 'Activity feed', props: { kind: 'activity' } },
+    { name: 'Pedido em andamento', props: { kind: 'progress' } },
+    { name: 'Etapa com falha', props: { kind: 'failed' } },
+    { name: 'Atividades recentes', props: { kind: 'activity' } },
   ],
   Preview: ({ kind }) => (
     <div className="w-[min(380px,100%)]">
       <Timeline
-        label={kind === 'activity' ? 'Recent activity' : 'Deploy progress'}
+        label={kind === 'activity' ? 'Atividade recente' : 'Andamento do pedido'}
         variant={kind === 'activity' ? 'activity' : 'progress'}
         events={kind === 'activity' ? activity : kind === 'failed' ? failed : deploy}
       />
@@ -251,20 +245,20 @@ export const timelineDefinition = defineComponent<{ kind: 'progress' | 'failed' 
   ),
   usage: (p) =>
     `import { Timeline } from './Timeline'\n\n` +
-    jsx('Timeline', { label: p.kind === 'activity' ? 'Recent activity' : 'Deploy progress', variant: p.kind === 'activity' ? 'activity' : 'progress', events: raw('events') }, { defaults: { variant: 'activity' } }),
+    jsx('Timeline', { label: p.kind === 'activity' ? 'Atividade recente' : 'Andamento do pedido', variant: p.kind === 'activity' ? 'activity' : 'progress', events: raw('events') }, { defaults: { variant: 'activity' } }),
   a11y: [
-    'A labelled ordered list; the current step has aria-current="step".',
-    'Every event says its state in words for screen readers (“— failed”), colour and icons are extra.',
+    'É uma lista ordenada com nome; a etapa atual tem aria-current="step".',
+    'Cada evento diz sua situação em palavras para leitores de tela (por exemplo, “falhou”); a cor e os ícones são um reforço.',
   ],
 })
 
 /* ---------------------------------------------------------------------- */
 
 const initialBanners: SystemBanner[] = [
-  { id: 'card', tone: 'critical', message: 'Your last payment failed — update the card to keep projects online.', short: 'Payment failed', action: { label: 'Update card', onClick: () => {} } },
-  { id: 'maint', tone: 'maintenance', message: 'Scheduled maintenance Sunday 02:00–03:00 UTC. Deploys pause during the window.', short: 'Maintenance Sunday 02:00 UTC', dismissible: true },
-  { id: 'seats', tone: 'warning', message: 'You are using 9 of 10 seats.', action: { label: 'Add seats', onClick: () => {} }, dismissible: true },
-  { id: 'new', tone: 'info', message: 'New: export any table to CSV from its menu.', dismissible: true },
+  { id: 'card', tone: 'critical', message: 'Seu último pagamento não foi aprovado. Atualize o cartão para manter os projetos no ar.', short: 'Pagamento recusado', action: { label: 'Atualizar cartão', onClick: () => {} } },
+  { id: 'maint', tone: 'maintenance', message: 'Manutenção programada no domingo, das 2h às 3h (horário de Brasília). As publicações ficam pausadas nesse período.', short: 'Manutenção domingo, às 2h', dismissible: true },
+  { id: 'seats', tone: 'warning', message: 'Você está usando 9 das 10 vagas de usuário do seu plano.', action: { label: 'Adicionar vagas', onClick: () => {} }, dismissible: true },
+  { id: 'new', tone: 'info', message: 'Novidade: exporte qualquer tabela para CSV pelo menu dela.', dismissible: true },
 ]
 
 function BannerDemo() {
@@ -273,10 +267,10 @@ function BannerDemo() {
     <div className="flex w-full max-w-3xl flex-col gap-3">
       <div className="overflow-hidden rounded-xl border border-border bg-background">
         <BannerQueue banners={banners} onDismiss={(id) => setBanners((b) => b.filter((x) => x.id !== id))} />
-        <div className="flex h-24 items-center justify-center text-sm text-fg-subtle">App content</div>
+        <div className="flex h-24 items-center justify-center text-sm text-fg-subtle">Conteúdo do aplicativo</div>
       </div>
       <Button size="sm" variant="ghost" className="self-start" onClick={() => setBanners(initialBanners)}>
-        Reset banners
+        Mostrar as faixas de novo
       </Button>
     </div>
   )
@@ -284,23 +278,23 @@ function BannerDemo() {
 
 export const bannerQueueDefinition = defineComponent<Record<string, never>>({
   id: 'banner-queue',
-  name: 'Banner Queue',
-  description: 'Account-wide banners in one slot: the most urgent first, the rest behind “1 of 4” arrows, shorter text on narrow screens and critical ones not dismissible.',
+  name: 'Faixas de aviso em fila',
+  description: 'Avisos da conta inteira numa única faixa no topo: o mais urgente aparece primeiro e os outros esperam atrás das setas “1 de 4”. Em telas estreitas o texto encurta, e os avisos críticos não podem ser fechados.',
   category: 'alerts',
-  tags: ['system banner', 'announcement', 'maintenance', 'billing', 'queue'],
+  tags: ['faixa do sistema', 'aviso', 'anúncio', 'manutenção', 'cobrança', 'fila', 'banner'],
   addedAt: ADDED,
-  files: [{ name: 'BannerQueue.tsx', source: bannerSource }],
-  reference: { label: 'WAI-ARIA APG — Alert', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/' },
+  files: [{ name: 'BannerQueue.tsx', path: 'components/banner-queue/BannerQueue.tsx' }],
+  reference: { label: 'WAI-ARIA APG: alerta', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/' },
   defaultProps: {},
   controls: {},
   variants: [],
   layout: 'fill',
   Preview: () => <BannerDemo />,
   usage: () =>
-    `import { BannerQueue } from './BannerQueue'\n\n<BannerQueue\n  banners={[\n    { id: 'card', tone: 'critical', message: 'Your last payment failed.', action: { label: 'Update card', onClick: openBilling } },\n    { id: 'maint', tone: 'maintenance', message: 'Maintenance Sunday 02:00 UTC.', dismissible: true },\n  ]}\n  onDismiss={dismiss}\n/>`,
+    `import { BannerQueue } from './BannerQueue'\n\n<BannerQueue\n  banners={[\n    { id: 'card', tone: 'critical', message: 'Seu último pagamento não foi aprovado.', action: { label: 'Atualizar cartão', onClick: openBilling } },\n    { id: 'maint', tone: 'maintenance', message: 'Manutenção no domingo, às 2h.', dismissible: true },\n  ]}\n  onDismiss={dismiss}\n/>`,
   a11y: [
-    'Critical messages use role="alert", the others role="status", inside a labelled region.',
-    'Only one banner is visible at a time; the arrows are labelled buttons and the position reads “2 of 4”.',
-    'Tone is also announced in words (“Critical:”) before the message.',
+    'Mensagens críticas usam role="alert"; as outras, role="status", dentro de uma região com nome.',
+    'Só uma faixa aparece por vez; as setas são botões com nome e a posição é lida como “2 de 4”.',
+    'O tipo do aviso também é anunciado em palavras (“Crítico:”) antes da mensagem.',
   ],
 })

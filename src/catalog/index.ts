@@ -6,10 +6,13 @@
 import { animationRegistry } from './animations/registry'
 import { componentRegistry } from './components/registry'
 import { exampleRegistry } from './examples/registry'
+import { kitItems } from './kit'
 import { layoutRegistry } from './layouts/registry'
 
 export const catalog = {
   components: componentRegistry,
+  /** Kit HTML: componentes em HTML, CSS e JS puro. */
+  kit: kitItems,
   animations: animationRegistry,
   layouts: layoutRegistry,
   examples: exampleRegistry,

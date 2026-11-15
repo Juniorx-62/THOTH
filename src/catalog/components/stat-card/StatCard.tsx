@@ -54,7 +54,7 @@ export interface StatCardProps {
  * trend line. The change is always written out — colour only reinforces it —
  * and its colour follows whether the movement is good, not its direction.
  */
-export function StatCard({ label, value, delta, series, icon, tone = 'primary', caption, loading, locale = 'en-US', className }: StatCardProps) {
+export function StatCard({ label, value, delta, series, icon, tone = 'primary', caption, loading, locale = 'pt-BR', className }: StatCardProps) {
   return (
     <article
       aria-busy={loading || undefined}
@@ -73,7 +73,7 @@ export function StatCard({ label, value, delta, series, icon, tone = 'primary', 
       </header>
 
       {loading ? (
-        <div aria-label="Loading" className="flex flex-col gap-2">
+        <div aria-label="Carregando" className="flex flex-col gap-2">
           <span className="h-7 w-28 animate-pulse rounded-md bg-muted" />
           <span className="h-4 w-36 animate-pulse rounded bg-muted" />
         </div>
@@ -98,7 +98,7 @@ function DeltaText({ delta, locale }: { delta: StatDelta; locale: string }) {
   const good = flat ? null : up === (goodWhen === 'up')
   const Icon = flat ? ArrowRight : up ? ArrowUpRight : ArrowDownRight
   const formatted = `${up ? '+' : flat ? '±' : '−'}${Math.abs(value).toLocaleString(locale, { maximumFractionDigits: 1 })}%`
-  const spoken = flat ? 'No change' : `${up ? 'Up' : 'Down'} ${Math.abs(value).toLocaleString(locale, { maximumFractionDigits: 1 })}%`
+  const spoken = flat ? 'Sem variação' : `${up ? 'Alta de' : 'Queda de'} ${Math.abs(value).toLocaleString(locale, { maximumFractionDigits: 1 })}%`
   return (
     <p className="flex flex-wrap items-center gap-x-1.5 text-xs">
       <span

@@ -5,16 +5,25 @@ export const defaultSettings: Settings = {
   theme: 'dark',
   motion: 'system',
   previewBackground: 'grid',
-  codeWrap: false,
+  codeWrap: true,
+  previewOutline: false,
   sidebarCollapsed: false,
   autoRunCode: true,
 }
 
 export const settingsStore = createPersistentStore<Settings>({
   key: 'settings',
-  version: 1,
+  version: 2,
   initial: () => ({ ...defaultSettings }),
-  migrate: (data) => (data && typeof data === 'object' ? { ...defaultSettings, ...(data as Partial<Settings>) } : undefined),
+  migrate: (data, from) =>
+    data && typeof data === 'object'
+      ? {
+          ...defaultSettings,
+          ...(data as Partial<Settings>),
+          // v2: long lines wrap by default instead of scrolling sideways.
+          ...(from < 2 ? { codeWrap: true } : {}),
+        }
+      : undefined,
 })
 
 /** Mirrors the theme to localStorage so the inline boot script can paint without a flash. */

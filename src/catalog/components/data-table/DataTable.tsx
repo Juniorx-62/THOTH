@@ -59,7 +59,7 @@ function HeaderCheckbox({ checked, mixed, onChange }: { checked: boolean; mixed:
   return (
     <input
       type="checkbox"
-      aria-label="Select all rows"
+      aria-label="Selecionar todas as linhas"
       checked={checked}
       ref={(el) => {
         if (el) el.indeterminate = mixed
@@ -80,7 +80,7 @@ export function DataTable<T extends { id: string }>({
   density = 'comfortable',
   striped,
   stickyHeader,
-  emptyMessage = 'No results.',
+  emptyMessage = 'Nada encontrado.',
   rowActions,
   layout = 'scroll',
   className,
@@ -164,7 +164,7 @@ export function DataTable<T extends { id: string }>({
             })}
             {rowActions && (
               <th role={role('columnheader')} scope="col" className={cx(pad, 'w-px bg-background-subtle', pinned)}>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">Ações</span>
               </th>
             )}
           </tr>
@@ -198,7 +198,7 @@ export function DataTable<T extends { id: string }>({
                   >
                     <input
                       type="checkbox"
-                      aria-label={`Select row ${i + 1}`}
+                      aria-label={`Selecionar linha ${i + 1}`}
                       checked={isSel}
                       onChange={() => toggleRow(row.id)}
                       className="size-4 cursor-pointer accent-primary"
@@ -271,7 +271,7 @@ function RowActions({ actions, label }: { actions: RowAction[]; label: string })
           align="end"
           items={menu.map((a) => ({ label: a.label, icon: a.icon, onSelect: a.onSelect, destructive: a.destructive, disabled: a.disabled }))}
         >
-          <button type="button" aria-label={`More actions: ${label}`} className={iconButton}>
+          <button type="button" aria-label={`Mais ações: ${label}`} className={iconButton}>
             <Ellipsis />
           </button>
         </DropdownMenu>

@@ -21,13 +21,13 @@ interface Invoice {
   status: Status
 }
 
-const customers = ['Acme Corp', 'Globex', 'Initech', 'Umbrella', 'Hooli', 'Stark Labs']
+const customers = ['Café Aurora', 'Ipê Digital', 'Lumiar Tech', 'Casa Verde', 'Mar Azul', 'Ateliê Sol']
 const amounts = [1290, 480, 7200, 349, 2210, 990, 15400, 120, 3300, 640, 870, 4100]
 
 /** Sample data — 24 invoices due between October and December 2026. */
 const invoices: Invoice[] = Array.from({ length: 24 }, (_, i) => ({
   id: String(i),
-  number: `INV-${2041 + i}`,
+  number: `FAT-${2041 + i}`,
   customer: customers[(i * 5 + Math.floor(i / 6)) % customers.length],
   amount: amounts[i % amounts.length] + (i > 11 ? 150 : 0),
   due: `2026-${['10', '11', '12'][Math.floor(i / 8)]}-${String(2 + ((i * 7) % 27)).padStart(2, '0')}`,
@@ -35,20 +35,20 @@ const invoices: Invoice[] = Array.from({ length: 24 }, (_, i) => ({
 }))
 
 const periods = [
-  { value: 'all', label: 'All time' },
-  { value: '10', label: 'October 2026' },
-  { value: '11', label: 'November 2026' },
-  { value: '12', label: 'December 2026' },
+  { value: 'all', label: 'Todo o período' },
+  { value: '10', label: 'Outubro de 2026' },
+  { value: '11', label: 'Novembro de 2026' },
+  { value: '12', label: 'Dezembro de 2026' },
 ]
 const sorts = [
-  { value: 'due', label: 'Due date' },
-  { value: 'amount', label: 'Amount, high to low' },
-  { value: 'customer', label: 'Customer, A–Z' },
+  { value: 'due', label: 'Vencimento' },
+  { value: 'amount', label: 'Maior valor primeiro' },
+  { value: 'customer', label: 'Cliente, de A a Z' },
 ]
 
-const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+const money = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 const PAGE = 8
-const plural = (n: number) => `${n} ${n === 1 ? 'invoice' : 'invoices'}`
+const plural = (n: number) => `${n} ${n === 1 ? 'fatura' : 'faturas'}`
 
 interface Filters {
   query: string
@@ -101,10 +101,10 @@ export default function AdminTableLayout() {
   const visible = rows.slice((page - 1) * PAGE, page * PAGE)
 
   const kpis: Array<{ id: Status | 'all'; label: string; tone: string }> = [
-    { id: 'all', label: 'All invoices', tone: 'bg-fg-subtle' },
-    { id: 'Overdue', label: 'Overdue', tone: 'bg-error' },
-    { id: 'Draft', label: 'Drafts', tone: 'bg-info' },
-    { id: 'Paid', label: 'Paid', tone: 'bg-success' },
+    { id: 'all', label: 'Todas as faturas', tone: 'bg-fg-subtle' },
+    { id: 'Overdue', label: 'Vencidas', tone: 'bg-error' },
+    { id: 'Draft', label: 'Rascunhos', tone: 'bg-info' },
+    { id: 'Paid', label: 'Pagas', tone: 'bg-success' },
   ]
 
   const chips = [
@@ -117,17 +117,17 @@ export default function AdminTableLayout() {
   const activeCount = filters.customers.length + (filters.period !== 'all' ? 1 : 0)
 
   const columns: Column<Invoice>[] = [
-    { key: 'number', header: 'Invoice', primary: true, render: (r) => <span className="font-mono text-xs">{r.number}</span> },
-    { key: 'customer', header: 'Customer' },
-    { key: 'status', header: 'Status', render: (r) => <StatusPill status={r.status} /> },
-    { key: 'due', header: 'Due', render: (r) => <span className="tabular-nums">{r.due}</span> },
-    { key: 'amount', header: 'Amount', align: 'right', render: (r) => <span className="tabular-nums">{money(r.amount)}</span> },
+    { key: 'number', header: 'Fatura', primary: true, render: (r) => <span className="font-mono text-xs">{r.number}</span> },
+    { key: 'customer', header: 'Cliente' },
+    { key: 'status', header: 'Situação', render: (r) => <StatusPill status={r.status} /> },
+    { key: 'due', header: 'Vencimento', render: (r) => <span className="tabular-nums">{r.due.split('-').reverse().join('/')}</span> },
+    { key: 'amount', header: 'Valor', align: 'right', render: (r) => <span className="tabular-nums">{money(r.amount)}</span> },
   ]
   const actions = (r: Invoice): RowAction[] => [
-    { label: `Open ${r.number}`, icon: <Eye />, inline: true, onSelect: () => setNotice(`Opened ${r.number}`) },
-    ...(r.status === 'Overdue' ? [{ label: 'Send reminder', icon: <Bell />, onSelect: () => setNotice(`Reminder sent for ${r.number}`) }] : []),
-    { label: 'Duplicate', icon: <Copy />, onSelect: () => setNotice(`Duplicated ${r.number}`) },
-    { label: 'Delete', icon: <Trash2 />, destructive: true, disabled: r.status === 'Paid', onSelect: () => setNotice(`Deleted ${r.number}`) },
+    { label: `Abrir ${r.number}`, icon: <Eye />, inline: true, onSelect: () => setNotice(`Fatura ${r.number} aberta`) },
+    ...(r.status === 'Overdue' ? [{ label: 'Enviar lembrete', icon: <Bell />, onSelect: () => setNotice(`Lembrete enviado para ${r.number}`) }] : []),
+    { label: 'Duplicar', icon: <Copy />, onSelect: () => setNotice(`Fatura ${r.number} duplicada`) },
+    { label: 'Excluir', icon: <Trash2 />, destructive: true, disabled: r.status === 'Paid', onSelect: () => setNotice(`Fatura ${r.number} excluída`) },
   ]
 
   // Facet counts respect the status tile too, so they always match what the table would show.
@@ -147,14 +147,14 @@ export default function AdminTableLayout() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Invoices</h1>
-            <p className="text-sm text-fg-muted">Sample data · 24 invoices, October to December 2026</p>
+            <h1 className="text-xl font-semibold tracking-tight">Faturas</h1>
+            <p className="text-sm text-fg-muted">Dados de exemplo · 24 faturas, de outubro a dezembro de 2026</p>
           </div>
-          <Button leftIcon={<Plus />}>New invoice</Button>
+          <Button leftIcon={<Plus />}>Nova fatura</Button>
         </header>
 
         {/* KPI tiles are the status filter: each shows what it would select, given the other filters. */}
-        <div role="group" aria-label="Filter by status" className="grid grid-cols-2 gap-2 @3xl:grid-cols-4">
+        <div role="group" aria-label="Filtrar por situação" className="grid grid-cols-2 gap-2 @3xl:grid-cols-4">
           {kpis.map((k) => {
             const list = k.id === 'all' ? base : base.filter((r) => r.status === k.id)
             const on = status === k.id
@@ -186,54 +186,54 @@ export default function AdminTableLayout() {
         {/* Filter bar: inline from 768px; below that, search stays and the rest move into a sheet. */}
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative min-w-0 flex-1 @3xl:max-w-64">
-            <span className="sr-only">Search invoices</span>
+            <span className="sr-only">Buscar faturas</span>
             <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" />
             <input
               type="search"
               value={filters.query}
               onChange={(e) => update({ query: e.target.value })}
-              placeholder="Search number or customer"
+              placeholder="Buscar número ou cliente"
               className="h-control-md w-full rounded-md border border-border-strong bg-surface pr-2 pl-8 text-sm shadow-xs placeholder:text-fg-subtle focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none"
             />
           </label>
           <div className="hidden items-center gap-2 @3xl:flex">
             <div className="w-52 shrink-0">
-              <MultiCombobox aria-label="Customers" options={customerOptions} values={filters.customers} onValuesChange={(v) => update({ customers: v })} placeholder="All customers" />
+              <MultiCombobox aria-label="Clientes" options={customerOptions} values={filters.customers} onValuesChange={(v) => update({ customers: v })} placeholder="Todos os clientes" />
             </div>
             <div className="w-44 shrink-0">
-              <Select aria-label="Due period" options={periodOptions} value={filters.period} onValueChange={(v) => update({ period: v })} />
+              <Select aria-label="Período de vencimento" options={periodOptions} value={filters.period} onValueChange={(v) => update({ period: v })} />
             </div>
             <div className="w-48 shrink-0">
-              <Select aria-label="Sort by" options={sorts} value={sort} onValueChange={setSort} />
+              <Select aria-label="Ordenar por" options={sorts} value={sort} onValueChange={setSort} />
             </div>
           </div>
           <Button variant="secondary" className="@3xl:hidden" leftIcon={<SlidersHorizontal />} onClick={() => setSheet(true)} aria-haspopup="dialog">
-            Filters{activeCount ? ` (${activeCount})` : ''}
+            Filtros{activeCount ? ` (${activeCount})` : ''}
           </Button>
         </div>
 
         {chips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5" aria-label="Active filters" role="group">
+          <div className="flex flex-wrap items-center gap-1.5" aria-label="Filtros ativos" role="group">
             {chips.map((c) => (
               <span key={c.key} className="inline-flex h-6 items-center gap-1 rounded-md bg-muted pr-0.5 pl-2 text-xs">
                 {c.label}
-                <button type="button" onClick={c.remove} aria-label={`Remove filter ${c.label}`} className="grid size-5 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg">
+                <button type="button" onClick={c.remove} aria-label={`Remover filtro ${c.label}`} className="grid size-5 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg">
                   <X className="size-3" aria-hidden />
                 </button>
               </span>
             ))}
             <button type="button" onClick={clearAll} className="ml-1 text-xs font-medium text-fg-muted underline-offset-2 hover:text-fg hover:underline">
-              Clear all
+              Limpar tudo
             </button>
           </div>
         )}
 
         <p className="sr-only" aria-live="polite">
-          {plural(rows.length)} {rows.length === 1 ? 'matches' : 'match'}
+          {plural(rows.length)} {rows.length === 1 ? 'encontrada' : 'encontradas'}
         </p>
 
         <DataTable
-          caption="Invoices"
+          caption="Faturas"
           columns={columns}
           rows={visible}
           density="compact"
@@ -244,10 +244,10 @@ export default function AdminTableLayout() {
           emptyMessage={
             <EmptyState
               variant="inline"
-              title="No invoices match these filters."
+              title="Nenhuma fatura encontrada com esses filtros."
               actions={
                 <Button size="sm" variant="ghost" onClick={clearAll}>
-                  Clear filters
+                  Limpar filtros
                 </Button>
               }
             />
@@ -256,7 +256,7 @@ export default function AdminTableLayout() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-fg-muted tabular-nums">
-            {rows.length ? `Showing ${(page - 1) * PAGE + 1}–${Math.min(page * PAGE, rows.length)} of ${rows.length}` : 'No results'}
+            {rows.length ? `Mostrando ${(page - 1) * PAGE + 1}–${Math.min(page * PAGE, rows.length)} de ${rows.length}` : 'Nenhum resultado'}
             {notice && <span className="ml-3 text-fg">· {notice}</span>}
           </span>
           {pageCount > 1 && <Pagination page={page} pageCount={pageCount} onPageChange={setPage} size="sm" />}
@@ -328,15 +328,15 @@ function FilterSheet({
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 id={titleId} className="text-md font-semibold">
-            Filters
+            Filtros
           </h2>
-          <button type="button" onClick={onClose} aria-label="Close filters" className="grid size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+          <button type="button" onClick={onClose} aria-label="Fechar filtros" className="grid size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
             <X className="size-4" aria-hidden />
           </button>
         </div>
         <div className="flex flex-col gap-5 overflow-y-auto px-4 py-4">
           <fieldset className="flex flex-col gap-1">
-            <legend className="mb-1 text-sm font-medium">Customer</legend>
+            <legend className="mb-1 text-sm font-medium">Cliente</legend>
             {customers.map((c) => {
               const n = invoices.filter((r) => r.customer === c && inStatus(r) && matches(r, draft, 'customers')).length
               return (
@@ -349,7 +349,7 @@ function FilterSheet({
             })}
           </fieldset>
           <fieldset className="flex flex-col gap-1">
-            <legend className="mb-1 text-sm font-medium">Due period</legend>
+            <legend className="mb-1 text-sm font-medium">Período de vencimento</legend>
             {periods.map((p) => {
               const n = invoices.filter((r) => inStatus(r) && matches(r, { ...draft, period: p.value })).length
               return (
@@ -362,7 +362,7 @@ function FilterSheet({
             })}
           </fieldset>
           <fieldset className="flex flex-col gap-1">
-            <legend className="mb-1 text-sm font-medium">Sort by</legend>
+            <legend className="mb-1 text-sm font-medium">Ordenar por</legend>
             {sorts.map((s) => (
               <label key={s.value} className="flex items-center gap-2.5 rounded-md px-1 py-1.5 text-sm hover:bg-muted">
                 <input type="radio" name={`${titleId}-sort`} checked={sort === s.value} onChange={() => setSort(s.value)} className="size-4 accent-primary" />
@@ -373,10 +373,10 @@ function FilterSheet({
         </div>
         <div className="flex items-center gap-2 border-t border-border px-4 py-3">
           <Button variant="ghost" onClick={() => setDraft({ ...empty, query: draft.query })}>
-            Clear all
+            Limpar tudo
           </Button>
           <Button className="flex-1" onClick={() => onApply(draft, sort)}>
-            Show {plural(count)}
+            Mostrar {plural(count)}
           </Button>
         </div>
       </div>

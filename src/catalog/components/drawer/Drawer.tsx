@@ -182,10 +182,10 @@ export function Drawer({
                 {(onPrevious || onNext) && (
                   <div className="-my-0.5 flex shrink-0 items-center gap-0.5">
                     {position && <span className="mr-1 font-mono text-2xs text-fg-subtle tabular-nums">{position}</span>}
-                    <button type="button" aria-label="Previous item" disabled={!onPrevious} onClick={onPrevious} className={stepButton}>
+                    <button type="button" aria-label="Item anterior" disabled={!onPrevious} onClick={onPrevious} className={stepButton}>
                       <ChevronUp className="size-4" aria-hidden />
                     </button>
-                    <button type="button" aria-label="Next item" disabled={!onNext} onClick={onNext} className={stepButton}>
+                    <button type="button" aria-label="Próximo item" disabled={!onNext} onClick={onNext} className={stepButton}>
                       <ChevronDown className="size-4" aria-hidden />
                     </button>
                     <span aria-hidden className="mx-1 h-4 w-px bg-border" />
@@ -195,7 +195,7 @@ export function Drawer({
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
-                  aria-label="Close panel"
+                  aria-label="Fechar"
                   className="-mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <X className="size-4" aria-hidden />

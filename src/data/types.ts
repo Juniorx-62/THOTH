@@ -1,5 +1,5 @@
 /** Kinds of things the user can favourite, view and search. */
-export type ItemKind = 'component' | 'animation' | 'layout' | 'reference' | 'example'
+export type ItemKind = 'component' | 'kit' | 'animation' | 'layout' | 'reference' | 'example'
 
 export interface FavoriteEntry {
   kind: ItemKind
@@ -40,6 +40,8 @@ export interface Settings {
   motion: MotionPreference
   previewBackground: PreviewBackground
   codeWrap: boolean
+  /** Dashed outline around every element in previews (spacing check). */
+  previewOutline: boolean
   sidebarCollapsed: boolean
   autoRunCode: boolean
 }

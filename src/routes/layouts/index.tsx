@@ -7,8 +7,8 @@ import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 
 export const Route = createFileRoute('/layouts/')({
-  head: () => ({ meta: [{ title: 'Layout Gallery · THOTH' }] }),
-  staticData: { crumb: 'Layouts', trail: [{ label: 'Library' }] },
+  head: () => ({ meta: [{ title: 'Modelos de tela · THOTH' }] }),
+  staticData: { crumb: 'Modelos de tela', trail: [{ label: 'Biblioteca' }] },
   component: LayoutGallery,
 })
 
@@ -17,9 +17,9 @@ function LayoutGallery() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
-        title="Layout Gallery"
-        description="Page structures for SaaS and admin products. Each one is a working React screen that adapts to desktop, tablet and mobile widths."
+        eyebrow="Biblioteca"
+        title="Modelos de tela"
+        description="Telas completas de sistemas, painéis administrativos e lojas, para usar como ponto de partida. Cada uma funciona de verdade (é feita em React) e se adapta ao computador, ao tablet e ao celular. Abra um modelo para ver a estrutura e o código-fonte."
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {catalog.layouts.map((l) => (

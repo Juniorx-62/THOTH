@@ -76,6 +76,7 @@ export function formatShortcut(combo: string, mac = false): string[] {
       if (key === 'alt') return mac ? '⌥' : 'Alt'
       if (key === 'enter') return '↵'
       if (key === 'escape') return 'Esc'
+      if (key === 'space') return 'Espaço'
       return k.length === 1 ? k.toUpperCase() : k
     }),
   )

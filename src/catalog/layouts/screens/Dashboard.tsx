@@ -4,42 +4,42 @@ import { LineChart } from '../../components/line-chart/LineChart'
 import { AppFrame, Avatar, Panel, Stat, StatusPill } from '../parts'
 
 const nav = [
-  { label: 'Overview', icon: <Gauge />, active: true },
-  { label: 'Projects', icon: <FolderKanban /> },
-  { label: 'Team', icon: <Users /> },
-  { label: 'Reports', icon: <BarChart3 /> },
-  { label: 'Settings', icon: <Settings /> },
+  { label: 'Visão geral', icon: <Gauge />, active: true },
+  { label: 'Projetos', icon: <FolderKanban /> },
+  { label: 'Equipe', icon: <Users /> },
+  { label: 'Relatórios', icon: <BarChart3 /> },
+  { label: 'Configurações', icon: <Settings /> },
 ]
 
 const deploys = [
-  { name: 'web-app', who: 'Ada Okafor', when: '4m ago', status: 'Active' as const },
-  { name: 'api-gateway', who: 'Bruno Lima', when: '22m ago', status: 'Active' as const },
-  { name: 'docs', who: 'Chen Wei', when: '1h ago', status: 'Draft' as const },
-  { name: 'billing', who: 'Dana Novak', when: '3h ago', status: 'Suspended' as const },
+  { name: 'web-app', who: 'Ana Souza', when: 'há 4 min', status: 'Active' as const },
+  { name: 'api-gateway', who: 'Rafael Lima', when: 'há 22 min', status: 'Active' as const },
+  { name: 'docs', who: 'Carla Mendes', when: 'há 1 h', status: 'Draft' as const },
+  { name: 'billing', who: 'Diego Martins', when: 'há 3 h', status: 'Suspended' as const },
 ]
 
 /** Overview dashboard: KPI row, trend chart, activity list. */
 export default function DashboardLayout() {
   return (
-    <AppFrame nav={nav} title="Overview" actions={<Button size="sm" leftIcon={<Plus />}>New project</Button>}>
+    <AppFrame nav={nav} title="Visão geral" actions={<Button size="sm" leftIcon={<Plus />}>Novo projeto</Button>}>
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3 @4xl:grid-cols-4">
-          <Stat label="Deploys" value="1,284" delta="+12% vs last week" />
-          <Stat label="Build p95" value="1m 42s" delta="−18%" />
-          <Stat label="Error rate" value="0.42%" delta="+0.05 pts" positive={false} />
-          <Stat label="Active users" value="8,912" delta="+4.1%" />
+          <Stat label="Publicações" value="1.284" delta="+12% vs. semana passada" />
+          <Stat label="Tempo de build p95" value="1 min 42 s" delta="−18%" />
+          <Stat label="Taxa de erro" value="0,42%" delta="+0,05 p.p." positive={false} />
+          <Stat label="Usuários ativos" value="8.912" delta="+4,1%" />
         </div>
         <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <Panel title="Requests">
+          <Panel title="Requisições">
             <LineChart
-              title="Requests per month (sample)"
-              labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug']}
-              series={[{ name: 'Requests', values: [42, 51, 48, 63, 71, 69, 82, 90] }]}
+              title="Requisições por mês (exemplo)"
+              labels={['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago']}
+              series={[{ name: 'Requisições', values: [42, 51, 48, 63, 71, 69, 82, 90] }]}
               height={200}
               showLegend={false}
             />
           </Panel>
-          <Panel title="Recent deploys">
+          <Panel title="Publicações recentes">
             <ul className="flex flex-col divide-y divide-border">
               {deploys.map((d, i) => (
                 <li key={d.name} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">

@@ -19,26 +19,39 @@ export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }
 
+/**
+ * "1 componente", "3 componentes". The default plural adds "s"; pass `many`
+ * for irregular words: pluralize(n, 'animação', 'animações').
+ */
 export function pluralize(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`
 }
 
-const rtf = typeof Intl !== 'undefined' ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' }) : null
-
+/**
+ * "agora mesmo", "há 5 min", "há 2 horas", "ontem", "há 3 dias"; from a week
+ * on, the date (15/11/2026). Future dates read "em 5 min", "amanhã".
+ */
 export function formatRelativeTime(iso: string, now = Date.now()): string {
   const diff = (new Date(iso).getTime() - now) / 1000
   const abs = Math.abs(diff)
-  if (!rtf) return new Date(iso).toLocaleDateString()
-  if (abs < 45) return 'just now'
-  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute')
-  if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour')
-  if (abs < 86400 * 7) return rtf.format(Math.round(diff / 86400), 'day')
-  return new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })
+  const relative = (text: string) => (diff < 0 ? `há ${text}` : `em ${text}`)
+  if (abs < 45) return 'agora mesmo'
+  if (abs < 3600) return relative(`${Math.max(1, Math.round(abs / 60))} min`)
+  if (abs < 86400) {
+    const hours = Math.round(abs / 3600)
+    return relative(hours === 1 ? '1 hora' : `${hours} horas`)
+  }
+  if (abs < 86400 * 7) {
+    const days = Math.round(abs / 86400)
+    if (days === 1) return diff < 0 ? 'ontem' : 'amanhã'
+    return relative(`${days} dias`)
+  }
+  return formatDate(iso)
 }
 
-/** `utc` for catalog dates rendered on the server, so SSR and client agree. */
+/** 15/11/2026. `utc` for catalog dates rendered on the server, so SSR and client agree. */
 export function formatDate(iso: string, utc = false): string {
-  return new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: utc ? 'UTC' : undefined })
+  return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: utc ? 'UTC' : undefined })
 }
 
 export function formatBytes(bytes: number): string {
@@ -50,7 +63,8 @@ export function formatBytes(bytes: number): string {
     value /= 1024
     i++
   }
-  return `${value.toFixed(value < 10 ? 1 : 0)} ${units[i]}`
+  // Brazilian decimal comma: "1,2 MB".
+  return `${value.toFixed(value < 10 ? 1 : 0).replace('.', ',')} ${units[i]}`
 }
 
 export function hostname(url: string): string {
@@ -106,7 +120,7 @@ export async function copyText(text: string): Promise<void> {
   ta.select()
   const ok = document.execCommand('copy')
   ta.remove()
-  if (!ok) throw new Error('Clipboard unavailable')
+  if (!ok) throw new Error('Não foi possível copiar: o navegador bloqueou a área de transferência.')
 }
 
 export function isTypingTarget(target: EventTarget | null): boolean {

@@ -3,9 +3,9 @@
 ## Geral
 
 - TypeScript estrito. Sem `any`, exceto nos *registries* heterogêneos, e mesmo ali com comentário.
-- Comentários e identificadores em inglês; documentação em português.
+- Comentários e identificadores em inglês. A documentação e **toda a interface** ficam em português do Brasil, escritas para quem não é da área: siga o guia [TEXTOS.md](TEXTOS.md).
 - Páginas (`src/routes`) ficam finas e compõem `features/` e `components/`.
-- Nada de dados de demonstração apresentados como métricas do usuário. Dados de exemplo nos previews são marcados como *sample*.
+- Nada de dados de demonstração apresentados como métricas do usuário. Dados de exemplo nas prévias são identificados como tal ("dados de exemplo").
 - Nenhum botão sem ação, nenhum controle decorativo.
 
 ## Estilo
@@ -30,7 +30,7 @@
 - Todo controle tem nome acessível. Botões só de ícone usam `aria-label` e, no desktop, `Tooltip`.
 - Navegação por teclado segue o WAI-ARIA APG (setas em tabs, menus e listbox; Esc fecha overlays e devolve o foco).
 - Erros: texto + ícone + `aria-invalid`/`aria-describedby`, nunca só cor.
-- Contraste mínimo AA (verifique no Design System Studio).
+- Contraste mínimo AA (verifique no Sistema de design).
 - Movimento: nada essencial depende de animação; respeite `data-motion="reduce"`.
 - Gráficos SVG têm título e uma tabela oculta com os dados.
 

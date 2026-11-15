@@ -31,21 +31,21 @@ interface Item {
 
 const groups: Array<{ label: string; items: Item[] }> = [
   {
-    label: 'Workspace',
+    label: 'Espaço de trabalho',
     items: [
-      { id: 'overview', label: 'Overview', icon: <Gauge /> },
-      { id: 'inbox', label: 'Inbox', icon: <Inbox />, count: 4, alert: true },
-      { id: 'projects', label: 'Projects', icon: <FolderKanban />, count: 12 },
-      { id: 'deploys', label: 'Deployments', icon: <Rocket /> },
+      { id: 'overview', label: 'Visão geral', icon: <Gauge /> },
+      { id: 'inbox', label: 'Caixa de entrada', icon: <Inbox />, count: 4, alert: true },
+      { id: 'projects', label: 'Projetos', icon: <FolderKanban />, count: 12 },
+      { id: 'deploys', label: 'Publicações', icon: <Rocket /> },
     ],
   },
   {
-    label: 'Organisation',
+    label: 'Organização',
     items: [
-      { id: 'members', label: 'Members', icon: <Users /> },
-      { id: 'billing', label: 'Billing', icon: <CreditCard />, alert: true },
-      { id: 'docs', label: 'Docs', icon: <BookOpen /> },
-      { id: 'settings', label: 'Settings', icon: <Settings /> },
+      { id: 'members', label: 'Membros', icon: <Users /> },
+      { id: 'billing', label: 'Cobrança', icon: <CreditCard />, alert: true },
+      { id: 'docs', label: 'Documentação', icon: <BookOpen /> },
+      { id: 'settings', label: 'Configurações', icon: <Settings /> },
     ],
   },
 ]
@@ -119,7 +119,7 @@ export default function AppShellLayout() {
   const current = groups.flatMap((g) => g.items).find((i) => i.id === active)!
 
   const nav = (mode: 'rail' | 'full') => (
-    <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-3 [scrollbar-width:none]">
+    <nav aria-label="Principal" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-3 [scrollbar-width:none]">
       {groups.map((g) => (
         <div key={g.label} className="flex flex-col gap-0.5">
           <span className={cx('px-2 pb-1 font-mono text-2xs tracking-inscription whitespace-nowrap text-fg-subtle uppercase', mode === 'rail' && 'sr-only')}>
@@ -145,7 +145,7 @@ export default function AppShellLayout() {
               )}
               {item.alert && (
                 <span
-                  aria-label="Needs attention"
+                  aria-label="Precisa de atenção"
                   className={cx('size-1.5 shrink-0 rounded-full bg-warning', mode === 'rail' && 'absolute top-1.5 right-1.5')}
                 />
               )}
@@ -160,14 +160,14 @@ export default function AppShellLayout() {
     <button
       type="button"
       className="flex h-11 shrink-0 items-center gap-2.5 border-b border-border px-3 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-      aria-label="Switch workspace (Northwind)"
+      aria-label="Trocar de espaço de trabalho (Northwind)"
     >
       <span className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-2xs font-semibold text-primary-fg">N</span>
       {mode === 'full' && (
         <>
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
             <span className="truncate text-sm font-semibold">Northwind</span>
-            <span className="truncate text-2xs text-fg-subtle">Pro · 14 members</span>
+            <span className="truncate text-2xs text-fg-subtle">Pro · 14 membros</span>
           </span>
           <ChevronsUpDown className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
         </>
@@ -180,7 +180,7 @@ export default function AppShellLayout() {
       <div className="flex h-[640px]">
         {/* Desktop sidebar: a fixed-width slot; the panel inside may overlay the content while peeking. */}
         <aside
-          aria-label="Sidebar"
+          aria-label="Barra lateral"
           className="relative hidden shrink-0 transition-[width] duration-200 ease-out @3xl:block"
           style={{ width: collapsed ? COLLAPSED : width }}
           onPointerEnter={onEnter}
@@ -202,20 +202,20 @@ export default function AppShellLayout() {
                   setCollapsed(!collapsed)
                   setPeek(false)
                 }}
-                aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                aria-label={collapsed ? 'Expandir barra lateral' : 'Recolher barra lateral'}
                 aria-expanded={!collapsed}
                 className="grid size-8 shrink-0 place-items-center rounded-md text-fg-muted transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
               </button>
-              {expanded && <span className="truncate text-xs text-fg-subtle">{collapsed ? 'Peeking — click to pin' : 'Drag the edge to resize'}</span>}
+              {expanded && <span className="truncate text-xs text-fg-subtle">{collapsed ? 'Clique para manter aberta' : 'Arraste a borda para ajustar'}</span>}
             </div>
           </div>
           {!collapsed && (
             <div
               role="separator"
               aria-orientation="vertical"
-              aria-label="Resize sidebar"
+              aria-label="Redimensionar barra lateral"
               aria-valuemin={MIN}
               aria-valuemax={MAX}
               aria-valuenow={Math.round(width)}
@@ -236,13 +236,13 @@ export default function AppShellLayout() {
               ref={menuButton}
               type="button"
               onClick={() => setDrawer(true)}
-              aria-label="Open navigation"
+              aria-label="Abrir navegação"
               aria-expanded={drawer}
               className="-ml-1 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg @3xl:hidden"
             >
               <Menu className="size-4" />
             </button>
-            <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
+            <nav aria-label="Trilha de navegação" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
               <span className="hidden text-fg-subtle @md:inline">Northwind</span>
               <span className="hidden text-fg-subtle @md:inline" aria-hidden>
                 /
@@ -252,14 +252,14 @@ export default function AppShellLayout() {
               </span>
             </nav>
             <span className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-fg-subtle @2xl:flex">
-              <Search className="size-3.5" /> Search
+              <Search className="size-3.5" /> Buscar
               <kbd className="ml-auto font-mono text-2xs">Ctrl K</kbd>
             </span>
             <span className="relative grid size-8 place-items-center rounded-md text-fg-muted">
               <Bell className="size-4" />
               <span aria-hidden className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-warning" />
             </span>
-            <Avatar name="Ada Okafor" />
+            <Avatar name="Ana Souza" />
           </header>
 
           <main className="min-h-0 flex-1 overflow-y-auto p-4 @3xl:p-6">
@@ -267,18 +267,18 @@ export default function AppShellLayout() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <h1 className="text-xl font-semibold tracking-tight">{current.label}</h1>
-                  <p className="text-sm text-fg-muted">The shell stays put; only this area changes between pages.</p>
+                  <p className="text-sm text-fg-muted">A estrutura fica parada; só esta área muda de uma página para outra.</p>
                 </div>
-                <span className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-fg">New project</span>
+                <span className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-fg">Novo projeto</span>
               </div>
               <div className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @5xl:grid-cols-3">
-                {['Marketing site', 'Billing service', 'Mobile app', 'Design tokens', 'Docs portal', 'Status page'].map((p, i) => (
+                {['Site institucional', 'Serviço de cobrança', 'App para celular', 'Tokens de design', 'Portal de documentação', 'Página de status'].map((p, i) => (
                   <div key={p} className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-medium">{p}</span>
                       <span className={cx('size-2 rounded-full', i % 4 === 2 ? 'bg-warning' : 'bg-success')} aria-hidden />
                     </div>
-                    <span className="text-xs text-fg-subtle">Deployed {i + 2}h ago · main</span>
+                    <span className="text-xs text-fg-subtle">Publicado há {i + 2} h · main</span>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
                       <span className="block h-full rounded-full bg-primary/70" style={{ width: `${40 + ((i * 17) % 55)}%` }} />
                     </div>
@@ -293,11 +293,11 @@ export default function AppShellLayout() {
       {/* Narrow frames: the same navigation as an off-canvas drawer inside the frame. */}
       {drawer && (
         <div className="absolute inset-0 z-40 @3xl:hidden">
-          <button type="button" aria-label="Close navigation" className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
+          <button type="button" aria-label="Fechar navegação" className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Navigation"
+            aria-label="Navegação"
             onKeyDown={(e) => e.key === 'Escape' && setDrawer(false)}
             className="absolute inset-y-0 left-0 flex w-[min(280px,85%)] flex-col border-r border-border-strong bg-background-subtle shadow-xl">
             <div className="flex items-center">
@@ -305,7 +305,7 @@ export default function AppShellLayout() {
               <button
                 type="button"
                 onClick={() => setDrawer(false)}
-                aria-label="Close navigation"
+                aria-label="Fechar navegação"
                 className="mr-2 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg"
                 autoFocus
               >

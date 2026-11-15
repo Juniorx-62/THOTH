@@ -6,17 +6,17 @@ import { Tabs } from '../../components/tabs/Tabs'
 import { Panel } from '../parts'
 
 const ranges = {
-  '7d': { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], a: [820, 932, 901, 1134, 1290, 610, 540], b: [700, 820, 790, 950, 1010, 580, 500] },
-  '30d': { labels: ['W1', 'W2', 'W3', 'W4'], a: [5400, 6120, 5980, 7340], b: [4900, 5300, 5600, 6100] },
+  '7d': { labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], a: [820, 932, 901, 1134, 1290, 610, 540], b: [700, 820, 790, 950, 1010, 580, 500] },
+  '30d': { labels: ['S1', 'S2', 'S3', 'S4'], a: [5400, 6120, 5980, 7340], b: [4900, 5300, 5600, 6100] },
   '12m': { labels: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], a: [18, 21, 24, 23, 27, 30, 29, 33, 35, 34, 38, 41], b: [15, 17, 19, 21, 22, 24, 25, 26, 28, 29, 31, 32] },
 }
 
 const sources = [
-  { label: 'Direct', value: 4210 },
-  { label: 'Search', value: 3120 },
-  { label: 'Referral', value: 1840 },
-  { label: 'Social', value: 920 },
-  { label: 'Email', value: 610 },
+  { label: 'Direto', value: 4210 },
+  { label: 'Busca', value: 3120 },
+  { label: 'Indicação', value: 1840 },
+  { label: 'Redes sociais', value: 920 },
+  { label: 'E-mail', value: 610 },
 ]
 
 function Kpi({ label, value, delta, spark }: { label: string; value: string; delta: string; spark: number[] }) {
@@ -47,44 +47,44 @@ export default function AnalyticsLayout() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Traffic</h1>
+            <h1 className="text-xl font-semibold tracking-tight">Tráfego</h1>
             <p className="inline-flex items-center gap-1.5 text-sm text-fg-muted">
-              <Calendar className="size-3.5" /> Compared with the previous period · sample data
+              <Calendar className="size-3.5" /> Comparado com o período anterior · dados de exemplo
             </p>
           </div>
           <Tabs
-            aria-label="Range"
+            aria-label="Período"
             variant="segmented"
             size="sm"
             value={range}
             onValueChange={(v) => setRange(v as keyof typeof ranges)}
             items={[
-              { id: '7d', label: '7 days' },
-              { id: '30d', label: '30 days' },
-              { id: '12m', label: '12 months' },
+              { id: '7d', label: '7 dias' },
+              { id: '30d', label: '30 dias' },
+              { id: '12m', label: '12 meses' },
             ]}
           />
         </header>
         <div className="grid gap-3 @2xl:grid-cols-3">
-          <Kpi label="Visitors" value="10,700" delta="+14.2%" spark={r.a} />
-          <Kpi label="Conversion" value="3.84%" delta="+0.4 pts" spark={[3, 4, 3.6, 4.1, 4.4, 4.2, 4.8]} />
-          <Kpi label="Avg. session" value="4m 12s" delta="+22s" spark={[3.1, 3.4, 3.2, 3.9, 4.0, 4.3, 4.2]} />
+          <Kpi label="Visitantes" value="10.700" delta="+14,2%" spark={r.a} />
+          <Kpi label="Conversão" value="3,84%" delta="+0,4 p.p." spark={[3, 4, 3.6, 4.1, 4.4, 4.2, 4.8]} />
+          <Kpi label="Sessão média" value="4 min 12 s" delta="+22 s" spark={[3.1, 3.4, 3.2, 3.9, 4.0, 4.3, 4.2]} />
         </div>
         <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-          <Panel title="Visitors">
+          <Panel title="Visitantes">
             <LineChart
               key={range}
-              title="Visitors, current vs previous period (sample)"
+              title="Visitantes, período atual e anterior (exemplo)"
               labels={r.labels}
               series={[
-                { name: 'Current', values: r.a, tone: 'chart-1' },
-                { name: 'Previous', values: r.b, tone: 'chart-5' },
+                { name: 'Atual', values: r.a, tone: 'chart-1' },
+                { name: 'Anterior', values: r.b, tone: 'chart-5' },
               ]}
               height={220}
             />
           </Panel>
-          <Panel title="Top sources">
-            <BarChart title="Visitors by source (sample)" data={sources} orientation="horizontal" height={220} showValues showGrid={false} tone="chart-2" />
+          <Panel title="Principais origens">
+            <BarChart title="Visitantes por origem (exemplo)" data={sources} orientation="horizontal" height={220} showValues showGrid={false} tone="chart-2" />
           </Panel>
         </div>
       </div>

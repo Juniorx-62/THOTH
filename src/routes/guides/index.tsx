@@ -1,26 +1,26 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, Layers3, ListChecks } from 'lucide-react'
+import { ArrowRight, Layers3, ListChecks, Rocket } from 'lucide-react'
 import { guides } from '~/catalog/guides'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
 
 export const Route = createFileRoute('/guides/')({
-  head: () => ({ meta: [{ title: 'Guides · THOTH' }] }),
-  staticData: { crumb: 'Guides', trail: [{ label: 'Library' }] },
+  head: () => ({ meta: [{ title: 'Guias · THOTH' }] }),
+  staticData: { crumb: 'Guias', trail: [{ label: 'Biblioteca' }] },
   component: GuidesPage,
 })
 
-const icons = { 'feedback-hierarchy': Layers3, 'data-states': ListChecks }
+const icons = { 'use-in-project': Rocket, 'feedback-hierarchy': Layers3, 'data-states': ListChecks }
 
 function GuidesPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
-        title="Guides"
-        description="Patterns that span several components — when to use which, with live examples built from the library."
+        eyebrow="Biblioteca"
+        title="Guias"
+        description="Explicações sobre como combinar vários componentes numa tela: quando usar cada um e por quê, com exemplos ao vivo montados com as peças da biblioteca."
       />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {guides.map((g) => {
           const Icon = icons[g.id]
           return (

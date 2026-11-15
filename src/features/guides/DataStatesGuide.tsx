@@ -12,42 +12,42 @@ import { SectionHeader } from '~/components/app/PageHeader'
 type State = 'loading' | 'empty' | 'error' | 'stale' | 'ready'
 
 const members = [
-  { name: 'Ada Okafor', role: 'Owner', status: 'Active' },
-  { name: 'Bruno Lima', role: 'Admin', status: 'Active' },
-  { name: 'Chen Wei', role: 'Editor', status: 'Invited' },
-  { name: 'Dana Novak', role: 'Viewer', status: 'Active' },
+  { name: 'Ana Souza', role: 'Proprietário', status: 'Ativo' },
+  { name: 'Rafael Lima', role: 'Administrador', status: 'Ativo' },
+  { name: 'Carla Mendes', role: 'Editor', status: 'Convidado' },
+  { name: 'Diego Martins', role: 'Leitor', status: 'Ativo' },
 ]
 
 const states: Array<{ id: State; label: string; title: string; rule: string }> = [
   {
     id: 'loading',
-    label: 'Loading',
-    title: 'First load — no data yet',
-    rule: 'Show the real layout as a skeleton, mark it aria-busy, and only show a spinner if the wait passes ~250 ms so fast responses never flash.',
+    label: 'Carregando',
+    title: 'Primeiro carregamento, ainda sem dados',
+    rule: 'Mostre o layout real como esqueleto, marque a área com aria-busy e só exiba o indicador de carregamento se a espera passar de uns 250 ms, para que respostas rápidas não pisquem na tela.',
   },
   {
     id: 'empty',
-    label: 'Empty',
-    title: 'Loaded, and there is nothing',
-    rule: 'Say why it is empty and offer the next action. Empty is a real answer — it is never what a failure looks like.',
+    label: 'Vazio',
+    title: 'Carregou, e não há nada',
+    rule: 'Diga por que está vazio e ofereça a próxima ação. Vazio é uma resposta de verdade; nunca é assim que uma falha aparece.',
   },
   {
     id: 'error',
-    label: 'Error',
-    title: 'Failed, and nothing to show',
-    rule: 'Replace the content with the failure and a retry — never with an empty list, which would claim there is no data.',
+    label: 'Erro',
+    title: 'Falhou, e não há nada para mostrar',
+    rule: 'Troque o conteúdo pela falha e por um botão de tentar de novo. Nunca por uma lista vazia, que daria a entender que não há dados.',
   },
   {
     id: 'stale',
-    label: 'Error + data',
-    title: 'Failed to refresh, older data available',
-    rule: 'Keep the data on screen and add one compact alert above it with the time of the last good copy and a retry.',
+    label: 'Erro + dados',
+    title: 'Não atualizou, mas há dados anteriores',
+    rule: 'Mantenha os dados na tela e coloque acima deles um alerta compacto com o horário da última versão boa e um botão de tentar de novo.',
   },
   {
     id: 'ready',
-    label: 'Ready',
-    title: 'Data loaded',
-    rule: 'The normal view. Refreshes in the background keep the content in place instead of swapping back to a skeleton.',
+    label: 'Pronto',
+    title: 'Dados carregados',
+    rule: 'A visão normal. As atualizações em segundo plano mantêm o conteúdo no lugar, sem voltar para o esqueleto.',
   },
 ]
 
@@ -61,7 +61,7 @@ function MemberList() {
             <span className="truncate text-sm font-medium">{m.name}</span>
             <span className="truncate text-xs text-fg-subtle">{m.role}</span>
           </span>
-          <StatusBadge tone={m.status === 'Active' ? 'success' : 'info'} dot>
+          <StatusBadge tone={m.status === 'Ativo' ? 'success' : 'info'} dot>
             {m.status}
           </StatusBadge>
         </li>
@@ -94,11 +94,11 @@ export function DataStatesGuide() {
   return (
     <div className="flex flex-col gap-10">
       <section aria-labelledby="demo-h">
-        <SectionHeader id="demo-h" title="One card, every state" />
+        <SectionHeader id="demo-h" title="Um cartão, todos os estados" />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
           <div className="flex min-w-0 flex-col gap-3">
             <SegmentedControl<State>
-              label="Data state"
+              label="Estado dos dados"
               size="sm"
               value={state}
               onValueChange={(s) => {
@@ -110,15 +110,15 @@ export function DataStatesGuide() {
             <section aria-labelledby="members-h" className="overflow-hidden rounded-xl border border-border bg-surface">
               <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
                 <h3 id="members-h" className="flex items-center gap-2 text-sm font-medium">
-                  <Users className="size-4 text-fg-subtle" aria-hidden /> Members
+                  <Users className="size-4 text-fg-subtle" aria-hidden /> Membros
                 </h3>
                 <Button size="sm" variant="secondary" leftIcon={<UserPlus />}>
-                  Invite
+                  Convidar
                 </Button>
               </header>
 
               {state === 'loading' && (
-                <SkeletonFrom loading label="Loading members">
+                <SkeletonFrom loading label="Carregando membros">
                   <MemberList />
                 </SkeletonFrom>
               )}
@@ -127,11 +127,11 @@ export function DataStatesGuide() {
                 <EmptyState
                   variant="compact"
                   icon={<Users />}
-                  title="No members yet"
-                  description="Invite teammates to work on projects together."
+                  title="Ainda não há membros"
+                  description="Convide pessoas da equipe para trabalhar nos projetos com você."
                   actions={
                     <Button size="sm" leftIcon={<UserPlus />}>
-                      Invite members
+                      Convidar membros
                     </Button>
                   }
                 />
@@ -142,11 +142,11 @@ export function DataStatesGuide() {
                   <EmptyState
                     variant="compact"
                     icon={<CloudOff />}
-                    title="Couldn’t load members"
-                    description="The server didn’t answer. Nothing was changed."
+                    title="Não foi possível carregar os membros"
+                    description="O servidor não respondeu. Nada foi alterado."
                     actions={
                       <Button size="sm" variant="secondary" leftIcon={<RotateCw />} onClick={retry}>
-                        Try again
+                        Tentar de novo
                       </Button>
                     }
                   />
@@ -160,10 +160,10 @@ export function DataStatesGuide() {
                       tone="error"
                       compact
                       live
-                      title="Couldn’t refresh — showing members from 10:42."
+                      title="Não foi possível atualizar. Mostrando os membros das 10:42."
                       actions={
                         <Button size="sm" variant="secondary" leftIcon={<RotateCw />} onClick={retry}>
-                          Retry
+                          Tentar de novo
                         </Button>
                       }
                     />
@@ -176,22 +176,22 @@ export function DataStatesGuide() {
             </section>
           </div>
 
-          <aside aria-label="What this state means" className="flex flex-col gap-3 lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:self-start">
+          <aside aria-label="O que este estado significa" className="flex flex-col gap-3 lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:self-start">
             <h3 className="text-md font-semibold tracking-tight">{info.title}</h3>
             <p className="text-sm text-fg-muted">{info.rule}</p>
-            {retrying && <p className="font-mono text-xs text-fg-subtle">Retrying… resolves to Ready in a moment.</p>}
+            {retrying && <p className="font-mono text-xs text-fg-subtle">Tentando de novo… em instantes, vira Pronto.</p>}
           </aside>
         </div>
       </section>
 
       <section aria-labelledby="decide-h">
-        <SectionHeader id="decide-h" title="Choosing the state" />
+        <SectionHeader id="decide-h" title="Como escolher o estado" />
         <ol className="flex flex-col gap-2">
           {[
-            ['Request pending and no data yet?', 'Loading — skeleton of the real layout.'],
-            ['Request failed?', 'If you still hold data: Error + data. If not: Error. Never Empty.'],
-            ['Request succeeded with zero items?', 'Empty — with the reason and the next action.'],
-            ['Otherwise', 'Ready. Background refreshes do not go back to Loading.'],
+            ['Os dados ainda estão a caminho e não há nada na tela?', 'Carregando: esqueleto do layout real.'],
+            ['O pedido de dados falhou?', 'Se ainda há dados na tela: Erro + dados. Se não há: Erro. Nunca Vazio.'],
+            ['O pedido deu certo, mas sem nenhum item?', 'Vazio: com o motivo e a próxima ação.'],
+            ['Nos outros casos', 'Pronto. As atualizações em segundo plano não voltam para Carregando.'],
           ].map(([q, a], i) => (
             <li key={q} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 rounded-lg border border-border bg-surface px-3 py-2.5">
               <span className="grid size-7 place-items-center rounded-md border border-border-strong font-mono text-xs text-fg-muted">{i + 1}</span>

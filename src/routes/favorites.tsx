@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
-import { ArrowRight, Blocks, Code2, FlaskConical, Lightbulb, PanelsTopLeft, Star, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Blocks, Code2, FileCode2, FlaskConical, Lightbulb, PanelsTopLeft, Star, type LucideIcon } from 'lucide-react'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { EmptyState, Skeleton, Tabs } from '~/components/ui'
 import { useFavorites } from '~/data/stores/favorites'
@@ -10,19 +10,26 @@ import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { formatRelativeTime } from '~/lib/utils'
 
 export const Route = createFileRoute('/favorites')({
-  head: () => ({ meta: [{ title: 'Favorites · THOTH' }] }),
-  staticData: { crumb: 'Favorites', trail: [{ label: 'Workspace' }] },
+  head: () => ({ meta: [{ title: 'Favoritos · THOTH' }] }),
+  staticData: { crumb: 'Favoritos', trail: [{ label: 'Geral' }] },
   component: FavoritesPage,
 })
 
-const kinds: Array<{ id: ItemKind | 'all'; label: string; icon?: LucideIcon }> = [
-  { id: 'all', label: 'All' },
-  { id: 'component', label: 'Components', icon: Blocks },
-  { id: 'animation', label: 'Animations', icon: FlaskConical },
-  { id: 'layout', label: 'Layouts', icon: PanelsTopLeft },
-  { id: 'reference', label: 'References', icon: Lightbulb },
-  { id: 'example', label: 'Examples', icon: Code2 },
+const kinds: Array<{ id: ItemKind | 'all'; label: string; empty: string; icon?: LucideIcon }> = [
+  { id: 'all', label: 'Todos', empty: 'itens' },
+  { id: 'component', label: 'Componentes', empty: 'componentes', icon: Blocks },
+  { id: 'kit', label: 'Kit HTML', empty: 'itens do Kit HTML', icon: FileCode2 },
+  { id: 'animation', label: 'Animações', empty: 'animações', icon: FlaskConical },
+  { id: 'layout', label: 'Modelos de tela', empty: 'modelos de tela', icon: PanelsTopLeft },
+  { id: 'reference', label: 'Inspirações', empty: 'inspirações', icon: Lightbulb },
+  { id: 'example', label: 'Exemplos', empty: 'exemplos', icon: Code2 },
 ]
+
+/** "marcado há 2 dias", or "marcado em 05/11/2026" once it is older than a week. */
+function markedWhen(iso: string) {
+  const when = formatRelativeTime(iso)
+  return /\d+\/\d+\/\d+/.test(when) ? `marcado em ${when}` : `marcado ${when}`
+}
 
 function FavoritesPage() {
   const { data, status } = useFavorites()
@@ -37,12 +44,17 @@ function FavoritesPage() {
         .filter((x) => x.item !== null),
     [data.items, tab, lookup],
   )
+  const current = kinds.find((k) => k.id === tab)!
 
   return (
     <Page>
-      <PageHeader eyebrow="Workspace" title="Favorites" description="Everything you starred across the lab. Press F on any detail page to star it." />
+      <PageHeader
+        eyebrow="Geral"
+        title="Favoritos"
+        description="Tudo o que você marcou com a estrela, em um lugar só. Na página de qualquer item, a tecla F também marca e desmarca."
+      />
       <Tabs
-        aria-label="Favorite types"
+        aria-label="Tipos de favorito"
         className="mb-6"
         value={tab}
         onValueChange={(v) => setTab(v as ItemKind | 'all')}
@@ -53,7 +65,7 @@ function FavoritesPage() {
         }))}
       />
       {status === 'loading' ? (
-        <div className="flex flex-col gap-2" role="status" aria-label="Loading favorites">
+        <div className="flex flex-col gap-2" role="status" aria-label="Carregando os favoritos">
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} height={56} />
           ))}
@@ -62,11 +74,11 @@ function FavoritesPage() {
         <EmptyState
           variant="dashed"
           icon={<Star />}
-          title={tab === 'all' ? 'No favorites yet' : `No starred ${kinds.find((k) => k.id === tab)?.label.toLowerCase()}`}
-          description="Use the star on any component, animation, layout or reference to keep it one click away."
+          title={tab === 'all' ? 'Você ainda não tem favoritos' : `Nenhum favorito em ${current.label}`}
+          description={`Toque na estrela de qualquer componente, animação, modelo de tela ou inspiração para guardar ${tab === 'all' ? 'os seus preferidos' : current.empty} aqui.`}
           actions={
             <Link to="/components" className="text-sm text-primary-emphasis hover:underline">
-              Browse components →
+              Ver os componentes →
             </Link>
           }
         />
@@ -82,11 +94,11 @@ function FavoritesPage() {
                 <Link to={item!.to} className="flex min-w-0 flex-1 flex-col hover:underline">
                   <span className="truncate text-sm font-medium text-fg">{item!.title}</span>
                   <span className="truncate text-xs text-fg-subtle">
-                    {item!.subtitle} · starred {formatRelativeTime(fav.createdAt)}
+                    {item!.subtitle} · {markedWhen(fav.createdAt)}
                   </span>
                 </Link>
                 <FavoriteButton kind={fav.kind} id={fav.id} name={item!.title} />
-                <Link to={item!.to} aria-label={`Open ${item!.title}`} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+                <Link to={item!.to} aria-label={`Abrir ${item!.title}`} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
                   <ArrowRight className="size-4" />
                 </Link>
               </li>

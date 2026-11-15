@@ -13,12 +13,12 @@ export interface RangePreset {
 
 /** Common reporting periods, relative to today. */
 export const defaultPresets: RangePreset[] = [
-  { label: 'Today', range: (t) => ({ start: t, end: t }) },
-  { label: 'Last 7 days', range: (t) => ({ start: addDays(t, -6), end: t }) },
-  { label: 'Last 30 days', range: (t) => ({ start: addDays(t, -29), end: t }) },
-  { label: 'This month', range: (t) => ({ start: new Date(t.getFullYear(), t.getMonth(), 1), end: t }) },
+  { label: 'Hoje', range: (t) => ({ start: t, end: t }) },
+  { label: 'Últimos 7 dias', range: (t) => ({ start: addDays(t, -6), end: t }) },
+  { label: 'Últimos 30 dias', range: (t) => ({ start: addDays(t, -29), end: t }) },
+  { label: 'Este mês', range: (t) => ({ start: new Date(t.getFullYear(), t.getMonth(), 1), end: t }) },
   {
-    label: 'Last month',
+    label: 'Mês passado',
     range: (t) => {
       const first = addMonths(new Date(t.getFullYear(), t.getMonth(), 1), -1)
       return { start: first, end: new Date(first.getFullYear(), first.getMonth() + 1, 0) }
@@ -53,7 +53,7 @@ export type DatePickerProps = CommonProps &
  * returning focus to the field.
  */
 export function DatePicker(props: DatePickerProps) {
-  const { label, placeholder, min, max, isDisabled, weekStartsOn, locale = 'en-US', clearable = true, hideLabel, className } = props
+  const { label, placeholder, min, max, isDisabled, weekStartsOn, locale = 'pt-BR', clearable = true, hideLabel, className } = props
   const [open, setOpen] = useState(false)
   const labelId = useId()
   const panelId = useId()
@@ -65,7 +65,7 @@ export function DatePicker(props: DatePickerProps) {
   }
   useDismiss(open, close, [anchorRef, floatingRef])
 
-  const format = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }), [locale])
+  const format = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'short' }), [locale])
   const text =
     props.mode === 'range'
       ? props.value
@@ -101,13 +101,13 @@ export function DatePicker(props: DatePickerProps) {
         >
           <CalendarDays className="size-4 shrink-0 text-fg-subtle" aria-hidden />
           <span id={`${labelId}-value`} className={cx('min-w-0 flex-1 truncate tabular-nums', text ? 'text-fg' : 'text-fg-subtle')}>
-            {text ?? placeholder ?? (props.mode === 'range' ? 'Pick a period' : 'Pick a date')}
+            {text ?? placeholder ?? (props.mode === 'range' ? 'Escolha um período' : 'Escolha uma data')}
           </span>
         </button>
         {clearable && props.value && (
           <button
             type="button"
-            aria-label={`Clear ${label}`}
+            aria-label={`Limpar ${label}`}
             onClick={() => props.onChange(null)}
             className="absolute top-1/2 right-1.5 grid size-6 -translate-y-1/2 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
@@ -129,7 +129,7 @@ export function DatePicker(props: DatePickerProps) {
           >
             {presets.length > 0 && props.mode === 'range' && (
               <ul
-                aria-label="Presets"
+                aria-label="Atalhos de período"
                 className="flex w-36 shrink-0 flex-col gap-0.5 border-r border-border p-2 max-sm:w-auto max-sm:flex-row max-sm:overflow-x-auto max-sm:border-r-0 max-sm:border-b max-sm:[scrollbar-width:none] max-sm:[&_button]:whitespace-nowrap"
               >
                 {presets.map((p) => (

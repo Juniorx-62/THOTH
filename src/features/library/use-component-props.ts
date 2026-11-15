@@ -1,19 +1,45 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ComponentDefinition } from '~/catalog/types'
 
-/** Live props for a component preview, with variant application and reset. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function useComponentProps(def: ComponentDefinition<any>) {
-  const [props, setProps] = useState<Record<string, unknown>>(def.defaultProps)
+type AnyDef = ComponentDefinition<any>
+
+/** Keeps only known props whose type matches the default (URL input is untrusted). */
+export function sanitizeProps(def: AnyDef, input?: Record<string, unknown>): Record<string, unknown> {
+  if (!input || typeof input !== 'object') return {}
+  return Object.fromEntries(
+    Object.entries(input).filter(([k, v]) => {
+      if (!(k in def.defaultProps)) return false
+      const d = def.defaultProps[k]
+      return ['string', 'number', 'boolean'].includes(typeof v) && (d === undefined || d === null || typeof d === typeof v)
+    }),
+  )
+}
+
+/** Props that differ from the defaults (primitives only), e.g. for a shareable URL. */
+export function changedProps(def: AnyDef, props: Record<string, unknown>): Record<string, unknown> | undefined {
+  const entries = Object.entries(props).filter(
+    ([k, v]) => ['string', 'number', 'boolean'].includes(typeof v) && JSON.stringify(v) !== JSON.stringify(def.defaultProps[k]),
+  )
+  return entries.length ? Object.fromEntries(entries) : undefined
+}
+
+/** Live props for a component preview, with variant application and reset. */
+export function useComponentProps(def: AnyDef, initial?: Record<string, unknown>) {
+  const [props, setProps] = useState<Record<string, unknown>>(() => ({ ...def.defaultProps, ...sanitizeProps(def, initial) }))
   const [activeVariant, setActiveVariant] = useState<string | null>(null)
   /** Bumps to remount the preview (clears internal demo state). */
   const [revision, setRevision] = useState(0)
+  const [loadedFor, setLoadedFor] = useState(def)
 
+  // Switching to another component starts from its defaults.
   useEffect(() => {
+    if (loadedFor === def) return
+    setLoadedFor(def)
     setProps(def.defaultProps)
     setActiveVariant(null)
     setRevision((r) => r + 1)
-  }, [def])
+  }, [def, loadedFor])
 
   const setProp = useCallback((key: string, value: unknown) => {
     setProps((p) => ({ ...p, [key]: value }))

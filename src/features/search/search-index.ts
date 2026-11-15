@@ -2,6 +2,8 @@ import { catalog } from '~/catalog'
 import { guides } from '~/catalog/guides'
 import { animationCategories, componentCategories, findReferenceCategory } from '~/catalog/categories'
 import { allNavItems } from '~/components/app/navigation'
+import { techName } from '~/catalog/define'
+import { findKitGroup, kitItems } from '~/catalog/kit'
 import type { ItemKind, Reference } from '~/data/types'
 import { searchItems, type SearchField } from '~/lib/search'
 
@@ -20,13 +22,14 @@ export interface SearchEntry {
 }
 
 export const kindLabels: Record<SearchKind, string> = {
-  page: 'Pages',
-  component: 'Components',
-  animation: 'Animations',
-  layout: 'Layouts',
-  example: 'Code examples',
-  reference: 'Inspiration',
-  category: 'Categories',
+  page: 'Páginas',
+  component: 'Componentes',
+  kit: 'Kit HTML',
+  animation: 'Animações',
+  layout: 'Modelos de tela',
+  example: 'Exemplos de código',
+  reference: 'Inspirações',
+  category: 'Categorias',
 }
 
 /** Static entries — built once from the catalog registries. */
@@ -48,11 +51,22 @@ function buildCatalogEntries(): SearchEntry[] {
       title: c.name,
       subtitle: cat?.name ?? c.category,
       category: cat?.name,
-      tags: c.tags,
+      // The code name (Button) finds the Portuguese entry (Botão).
+      tags: [techName(c), ...c.tags],
       description: c.description,
       to: `/components/${c.id}`,
     }
   })
+  const kit: SearchEntry[] = kitItems.map((k) => ({
+    key: `kit:${k.id}`,
+    kind: 'kit',
+    title: k.name,
+    subtitle: `Kit HTML · ${findKitGroup(k.group)?.name ?? k.group}`,
+    category: findKitGroup(k.group)?.name,
+    tags: [...(k.aka ? k.aka.split(/,\s*/) : []), ...k.keywords.slice(0, 6)],
+    description: k.description,
+    to: `/kit/${k.id}`,
+  }))
   const animations: SearchEntry[] = catalog.animations.map((a) => {
     const cat = animationCategories.find((x) => x.id === a.category)
     return {
@@ -80,7 +94,7 @@ function buildCatalogEntries(): SearchEntry[] {
     key: `example:${e.id}`,
     kind: 'example',
     title: e.title,
-    subtitle: e.mode === 'react' ? 'React example' : 'HTML / CSS / JS example',
+    subtitle: e.mode === 'react' ? 'Exemplo em React' : 'Exemplo em HTML, CSS e JS',
     tags: e.tags,
     description: e.description,
     to: `/code?example=${e.id}`,
@@ -90,7 +104,7 @@ function buildCatalogEntries(): SearchEntry[] {
       key: `category:c:${c.id}`,
       kind: 'category' as const,
       title: c.name,
-      subtitle: 'Component category',
+      subtitle: 'Categoria de componentes',
       tags: [],
       description: c.description,
       to: `/components?category=${c.id}`,
@@ -99,7 +113,7 @@ function buildCatalogEntries(): SearchEntry[] {
       key: `category:a:${c.id}`,
       kind: 'category' as const,
       title: c.name,
-      subtitle: 'Animation category',
+      subtitle: 'Categoria de animações',
       tags: [],
       description: c.description,
       to: `/animations?category=${c.id}`,
@@ -109,12 +123,12 @@ function buildCatalogEntries(): SearchEntry[] {
     key: `page:guide:${g.id}`,
     kind: 'page',
     title: g.title,
-    subtitle: 'Guide',
+    subtitle: 'Guia',
     tags: g.tags,
     description: g.summary,
     to: `/guides/${g.id}`,
   }))
-  return [...pages, ...guideEntries, ...components, ...animations, ...layouts, ...examples, ...categories]
+  return [...pages, ...guideEntries, ...components, ...kit, ...animations, ...layouts, ...examples, ...categories]
 }
 
 let cached: SearchEntry[] | null = null
@@ -127,7 +141,7 @@ export function referenceEntries(refs: Reference[]): SearchEntry[] {
     key: `reference:${r.id}`,
     kind: 'reference',
     title: r.title,
-    subtitle: findReferenceCategory(r.category)?.name ?? 'Reference',
+    subtitle: findReferenceCategory(r.category)?.name ?? 'Referência',
     category: findReferenceCategory(r.category)?.name,
     tags: r.tags,
     description: `${r.description} ${r.notes}`,

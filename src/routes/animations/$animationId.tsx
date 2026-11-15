@@ -25,15 +25,15 @@ export const Route = createFileRoute('/animations/$animationId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Animation'} · Animation Lab · THOTH` }] }),
-  staticData: { trail: [{ label: 'Animation Lab', to: '/animations' }] },
+  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Animação'} · Animações · THOTH` }] }),
+  staticData: { trail: [{ label: 'Animações', to: '/animations' }] },
   component: AnimationDetail,
 })
 
 const triggerHint = {
-  hover: 'Hover the subject in the canvas to trigger it.',
-  press: 'Click or tap the subject in the canvas to trigger it.',
-  scroll: 'Scroll inside the demo to drive it.',
+  hover: 'Passe o mouse sobre o elemento da prévia para ver o efeito.',
+  press: 'Clique ou toque no elemento da prévia para ver o efeito.',
+  scroll: 'Role dentro da prévia para controlar o efeito.',
 }
 
 function AnimationDetail() {
@@ -85,8 +85,8 @@ function AnimationDetail() {
     .map((e) => ({ value: e.id, label: e.label }))
 
   const baseControls: Record<string, Control> = {
-    ...(def.defaults.duration > 0 ? { duration: { type: 'number', label: 'Duration', min: 50, max: 3000, step: 10, unit: 'ms' } as Control } : {}),
-    ...(def.trigger !== 'hover' || def.engine === 'css' ? { delay: { type: 'number', label: 'Delay', min: 0, max: 2000, step: 10, unit: 'ms' } as Control } : {}),
+    ...(def.defaults.duration > 0 ? { duration: { type: 'number', label: 'Duração', min: 50, max: 3000, step: 10, unit: 'ms' } as Control } : {}),
+    ...(def.trigger !== 'hover' || def.engine === 'css' ? { delay: { type: 'number', label: 'Atraso', min: 0, max: 2000, step: 10, unit: 'ms' } as Control } : {}),
   }
   const extra = Object.entries(def.controls ?? {}).filter(([k]) => k !== 'bounce' || params.easing === 'spring')
 
@@ -102,7 +102,7 @@ function AnimationDetail() {
           <p className="text-base text-fg-muted">{def.description}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             <Badge mono tone="primary">
-              {def.engine === 'css' ? 'CSS keyframes' : 'Motion'}
+              {def.engine === 'css' ? 'CSS puro (keyframes)' : 'Motion (React)'}
             </Badge>
             {def.tags.map((t) => (
               <Badge key={t} tone="outline">
@@ -118,8 +118,8 @@ function AnimationDetail() {
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2.5 text-sm">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
           <p className="text-fg-muted">
-            Your {settings.motion === 'reduce' ? 'THOTH setting' : 'system'} asks for reduced motion, so this demo does not autoplay.
-            {timeline ? ' Press Play to preview it once you are ready.' : ' Interacting with the demo plays it.'}
+            {settings.motion === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema'} pede movimento reduzido, por isso esta demonstração não começa sozinha.
+            {timeline ? ' Clique em Reproduzir quando quiser ver o efeito.' : ' Interaja com a prévia para ver o efeito.'}
           </p>
         </div>
       )}
@@ -143,15 +143,15 @@ function AnimationDetail() {
                       onClick={() => (playing ? setPlaying(false) : play())}
                       aria-keyshortcuts="Space"
                     >
-                      {playing ? 'Pause' : 'Play'}
+                      {playing ? 'Pausar' : 'Reproduzir'}
                     </Button>
-                    <Tooltip content="Restart" shortcut="R">
-                      <Button size="icon-sm" variant="secondary" aria-label="Restart" onClick={restart}>
+                    <Tooltip content="Reiniciar" shortcut="R">
+                      <Button size="icon-sm" variant="secondary" aria-label="Reiniciar" onClick={restart}>
                         <RotateCcw />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={loop ? 'Looping' : 'Play once'}>
-                      <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Loop" aria-pressed={loop} onClick={() => setLoop(!loop)}>
+                    <Tooltip content={loop ? 'Repetir: ligado' : 'Repetir: desligado (toca uma vez)'}>
+                      <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Repetir" aria-pressed={loop} onClick={() => setLoop(!loop)}>
                         <Repeat className={cn(!loop && 'opacity-50')} />
                       </Button>
                     </Tooltip>
@@ -170,7 +170,7 @@ function AnimationDetail() {
                 background={settings.previewBackground}
                 minHeight="clamp(260px, 30vw + 120px, 380px)"
                 allowMotion={motionAllowed || !timeline}
-                label={`${def.name} demo`}
+                label={`Demonstração: ${def.name}`}
               >
                 <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
               </PreviewCanvas>
@@ -179,18 +179,18 @@ function AnimationDetail() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle">
               {params.duration > 0 && (
                 <span>
-                  duration <span className="text-fg">{params.duration}ms</span>
+                  duração <span className="text-fg">{params.duration} ms</span>
                 </span>
               )}
               <span>
-                delay <span className="text-fg">{params.delay}ms</span>
+                atraso <span className="text-fg">{params.delay} ms</span>
               </span>
               <span>
-                easing <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `spring(bounce ${params.bounce ?? 0.3})`}</span>
+                curva <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `mola (bounce ${params.bounce ?? 0.3})`}</span>
               </span>
               {timeline && (
                 <span className="ml-auto hidden items-center gap-1.5 lg:inline-flex">
-                  <Kbd keys="space" /> play/pause <Kbd keys="r" /> restart
+                  <Kbd keys="space" /> reproduzir/pausar <Kbd keys="r" /> reiniciar
                 </span>
               )}
             </div>
@@ -203,9 +203,9 @@ function AnimationDetail() {
             />
           </div>
 
-          <aside aria-label="Animation parameters" className="flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)]">
+          <aside aria-label="Ajustes da animação" className="flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)]">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <h2 className="text-sm font-medium text-fg">Parameters</h2>
+              <h2 className="text-sm font-medium text-fg">Ajustes</h2>
               <Button
                 variant="ghost"
                 size="sm"
@@ -216,7 +216,7 @@ function AnimationDetail() {
                   setIteration((i) => i + 1)
                 }}
               >
-                Reset
+                Voltar ao padrão
               </Button>
             </div>
             <div className="flex flex-col gap-4 p-4">
@@ -227,7 +227,7 @@ function AnimationDetail() {
                 <div className="flex flex-col gap-2">
                   <ControlField
                     name="easing"
-                    control={{ type: 'select', label: 'Easing', options: easingOptions }}
+                    control={{ type: 'select', label: 'Curva de aceleração', options: easingOptions }}
                     value={params.easing}
                     onChange={(v) => set('easing', v)}
                   />

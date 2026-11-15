@@ -37,7 +37,7 @@ export function OtpInput({
   disabled,
   status = 'idle',
   statusMessage,
-  'aria-label': ariaLabel = 'Verification code',
+  'aria-label': ariaLabel = 'Código de verificação',
 }: OtpInputProps) {
   const refs = useRef<Array<HTMLInputElement | null>>([])
   const group = useRef<HTMLDivElement>(null)
@@ -58,7 +58,7 @@ export function OtpInput({
 
   const message =
     statusMessage ??
-    { idle: '', verifying: 'Verifying code…', error: 'That code did not work. Try again.', success: 'Code verified.' }[status]
+    { idle: '', verifying: 'Verificando o código…', error: 'Esse código não funcionou. Tente de novo.', success: 'Código verificado.' }[status]
   const pattern = mode === 'numeric' ? /[^0-9]/g : /[^a-z0-9]/gi
   const chars = value.split('').slice(0, length)
 
@@ -122,7 +122,7 @@ export function OtpInput({
             readOnly={locked}
             inputMode={mode === 'numeric' ? 'numeric' : 'text'}
             autoComplete={i === 0 ? 'one-time-code' : 'off'}
-            aria-label={`Character ${i + 1} of ${length}`}
+            aria-label={`Caractere ${i + 1} de ${length}`}
             aria-invalid={isInvalid || undefined}
             maxLength={2}
             onChange={(e) => onInput(i, e.target.value)}

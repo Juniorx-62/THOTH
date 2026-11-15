@@ -76,7 +76,7 @@ export async function compileReact(files: SnippetFile[]): Promise<CompileResult>
         ok: false,
         modules: {},
         dependencies: [],
-        error: `${f.name}${err.loc ? `:${err.loc.line}:${err.loc.column}` : ''} — ${err.message.replace(/\s*\(\d+:\d+\)$/, '')}`,
+        error: `${f.name}${err.loc ? ` (linha ${err.loc.line}, coluna ${err.loc.column})` : ''}: ${err.message.replace(/\s*\(\d+:\d+\)$/, '')}`,
       }
     }
   }
@@ -105,12 +105,12 @@ const consoleBridge = `(() => {
     console[level] = (...args) => { send(level, args); original(...args); };
   }
   window.__thothSend = send;
-  addEventListener('error', (e) => send('error', [e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')]));
-  addEventListener('unhandledrejection', (e) => send('error', ['Unhandled rejection: ' + fmt(e.reason)]));
+  addEventListener('error', (e) => send('error', [e.message + (e.lineno ? ' (linha ' + e.lineno + ')' : '')]));
+  addEventListener('unhandledrejection', (e) => send('error', ['Promessa rejeitada sem tratamento: ' + fmt(e.reason)]));
 })();`
 
 const head = (theme: string, extra = '') => `<!doctype html>
-<html lang="en" data-theme="${theme}">
+<html lang="pt-BR" data-theme="${theme}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -155,7 +155,7 @@ const external = {};
 try {
   await Promise.all(Object.entries(deps).map(async ([name, url]) => { external[name] = await import(url); }));
 } catch (e) {
-  console.error('Could not load dependencies from esm.sh — check your connection.\\n' + (e && e.message));
+  console.error('Não foi possível carregar as dependências do esm.sh. Verifique sua conexão com a internet.\\n' + (e && e.message));
   throw e;
 }
 const interop = (ns) => ({ __esModule: true, ...ns, default: ns.default ?? ns });
@@ -173,7 +173,7 @@ function load(file) {
   const require = (spec) => {
     if (external[spec]) return interop(external[spec]);
     const target = resolveFile(spec);
-    if (!target) throw new Error('Cannot resolve "' + spec + '" from ' + file + '. Add the file or use a bare npm specifier.');
+    if (!target) throw new Error('Não foi possível encontrar "' + spec + '", importado em ' + file + '. Crie esse arquivo no projeto ou importe um pacote npm pelo nome.');
     return load(target);
   };
   new Function('require', 'module', 'exports', modules[file] + '\\n//# sourceURL=' + file)(require, module, module.exports);
@@ -181,10 +181,10 @@ function load(file) {
 }
 try {
   const App = load(entry).default;
-  if (typeof App !== 'function') throw new Error(entry + ' must export a default React component.');
+  if (typeof App !== 'function') throw new Error(entry + ' precisa exportar um componente React com export default.');
   const React = external['react'];
   external['react-dom/client'].createRoot(document.getElementById('root')).render(React.createElement(App));
-  window.__thothSend('system', ['Rendered ' + entry]);
+  window.__thothSend('system', ['Prévia atualizada a partir de ' + entry]);
 } catch (e) {
   console.error(e);
 }

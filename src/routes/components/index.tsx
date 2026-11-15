@@ -19,8 +19,8 @@ export const Route = createFileRoute('/components/')({
     category: typeof s.category === 'string' ? s.category : undefined,
     q: typeof s.q === 'string' && s.q ? s.q : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Components · THOTH' }] }),
-  staticData: { crumb: 'Components', trail: [{ label: 'Library' }] },
+  head: () => ({ meta: [{ title: 'Componentes · THOTH' }] }),
+  staticData: { crumb: 'Componentes', trail: [{ label: 'Biblioteca' }] },
   component: LibraryPage,
 })
 
@@ -50,21 +50,21 @@ function LibraryPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
-        title="Components"
-        description="Working components with live previews, variants, configurable props and their real source code."
+        eyebrow="Biblioteca"
+        title="Componentes"
+        description="Peças prontas de interface, como botões, campos, tabelas e janelas, feitas em React (uma ferramenta muito usada para montar telas na web). Abra uma para ver a prévia ao vivo, testar as variações e copiar o código-fonte."
         actions={
           <Link to="/playground/$componentId" params={{ componentId: results[0]?.id ?? 'button' }} className={buttonClasses('secondary', 'md')}>
-            Open Playground
+            Abrir a Área de testes
           </Link>
         }
       />
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <nav aria-label="Categories" className="lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:w-52 lg:shrink-0">
+        <nav aria-label="Categorias" className="lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:w-52 lg:shrink-0">
           <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 scrollbar-none lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
             <li>
-              <CategoryButton label="All components" count={catalog.components.length} active={!category} onClick={() => setSearch({ category: undefined })} />
+              <CategoryButton label="Todos" count={catalog.components.length} active={!category} onClick={() => setSearch({ category: undefined })} />
             </li>
             {componentCategories.map((c) => (
               <li key={c.id}>
@@ -86,14 +86,14 @@ function LibraryPage() {
               className="min-w-0 flex-1 sm:max-w-sm"
               value={q}
               onChange={(e) => setSearch({ q: e.target.value || undefined })}
-              placeholder={activeCategory ? `Search in ${activeCategory.name}…` : 'Filter by name, tag or description…'}
-              aria-label="Filter components"
+              placeholder={activeCategory ? `Buscar em ${activeCategory.name}…` : 'Buscar por nome, etiqueta ou descrição…'}
+              aria-label="Buscar componentes"
               leading={<Search />}
               trailing={
                 q ? (
                   <button
                     type="button"
-                    aria-label="Clear filter"
+                    aria-label="Limpar busca"
                     onClick={() => setSearch({ q: undefined })}
                     className="grid size-6 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
                   >
@@ -103,11 +103,11 @@ function LibraryPage() {
               }
             />
             <span className="text-sm text-fg-subtle tabular-nums" aria-live="polite">
-              {results.length} {results.length === 1 ? 'component' : 'components'}
-              {activeCategory && <> in {activeCategory.name}</>}
+              {results.length} {results.length === 1 ? 'componente' : 'componentes'}
+              {activeCategory && <> em {activeCategory.name}</>}
             </span>
             <span className="ml-auto hidden items-center gap-1.5 text-xs text-fg-subtle md:flex">
-              Search everything <Kbd keys="mod+k" />
+              Buscar em todo o THOTH <Kbd keys="mod+k" />
             </span>
           </div>
 
@@ -117,11 +117,15 @@ function LibraryPage() {
             <EmptyState
               variant="dashed"
               icon={<Search />}
-              title={q ? `No components match “${q}”` : 'No components in this category yet'}
-              description={q ? 'Try a tag like “keyboard” or “form”, or clear the category filter.' : 'Add one in src/catalog/components — see docs/ADDING_CONTENT.md.'}
+              title={q ? `Nenhum componente encontrado para “${q}”` : 'Ainda não há componentes nesta categoria'}
+              description={
+                q
+                  ? 'Tente outra palavra, como “tabela” ou “formulário”, ou limpe o filtro de categoria.'
+                  : 'Adicione um em src/catalog/components (veja docs/ADDING_CONTENT.md).'
+              }
               actions={
                 <Button variant="secondary" onClick={() => setSearch({ q: undefined, category: undefined })}>
-                  Clear filters
+                  Limpar filtros
                 </Button>
               }
             />

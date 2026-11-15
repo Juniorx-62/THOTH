@@ -25,10 +25,10 @@ export interface BannerQueueProps {
 const priority: Record<BannerTone, number> = { critical: 0, warning: 1, maintenance: 2, info: 3 }
 
 const tones: Record<BannerTone, { bar: string; icon: ReactNode; label: string }> = {
-  critical: { bar: 'bg-error text-white', icon: <CircleAlert />, label: 'Critical' },
-  warning: { bar: 'bg-warning text-black', icon: <TriangleAlert />, label: 'Warning' },
-  maintenance: { bar: 'bg-fg text-background', icon: <Wrench />, label: 'Maintenance' },
-  info: { bar: 'bg-primary text-primary-fg', icon: <Info />, label: 'Notice' },
+  critical: { bar: 'bg-error text-white', icon: <CircleAlert />, label: 'Crítico' },
+  warning: { bar: 'bg-warning text-black', icon: <TriangleAlert />, label: 'Atenção' },
+  maintenance: { bar: 'bg-fg text-background', icon: <Wrench />, label: 'Manutenção' },
+  info: { bar: 'bg-primary text-primary-fg', icon: <Info />, label: 'Aviso' },
 }
 
 /**
@@ -46,7 +46,7 @@ export function BannerQueue({ banners, onDismiss, className }: BannerQueueProps)
   const t = tones[b.tone]
 
   return (
-    <section aria-label="System messages" className={cx('@container', className)}>
+    <section aria-label="Mensagens do sistema" className={cx('@container', className)}>
       <div role={b.tone === 'critical' ? 'alert' : 'status'} className={cx('flex min-h-10 items-center gap-2 px-3 text-sm', t.bar)}>
         <span aria-hidden className="inline-flex [&_svg]:size-4">
           {t.icon}
@@ -69,19 +69,19 @@ export function BannerQueue({ banners, onDismiss, className }: BannerQueueProps)
         )}
         {sorted.length > 1 && (
           <span className="flex shrink-0 items-center">
-            <button type="button" aria-label="Previous message" onClick={() => setIndex((i) => (i - 1 + sorted.length) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
+            <button type="button" aria-label="Mensagem anterior" onClick={() => setIndex((i) => (i - 1 + sorted.length) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
               <ChevronLeft className="size-3.5" aria-hidden />
             </button>
             <span className="px-1 font-mono text-2xs tabular-nums opacity-80">
-              {index + 1} of {sorted.length}
+              {index + 1} de {sorted.length}
             </span>
-            <button type="button" aria-label="Next message" onClick={() => setIndex((i) => (i + 1) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
+            <button type="button" aria-label="Próxima mensagem" onClick={() => setIndex((i) => (i + 1) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
               <ChevronRight className="size-3.5" aria-hidden />
             </button>
           </span>
         )}
         {b.dismissible && onDismiss && (
-          <button type="button" aria-label="Dismiss message" onClick={() => onDismiss(b.id)} className="grid size-6 shrink-0 place-items-center rounded hover:bg-black/15">
+          <button type="button" aria-label="Fechar mensagem" onClick={() => onDismiss(b.id)} className="grid size-6 shrink-0 place-items-center rounded hover:bg-black/15">
             <X className="size-3.5" aria-hidden />
           </button>
         )}

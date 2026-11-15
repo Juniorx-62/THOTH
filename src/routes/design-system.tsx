@@ -28,8 +28,8 @@ export const Route = createFileRoute('/design-system')({
   validateSearch: (s: Record<string, unknown>): { tab?: StudioTab } => ({
     tab: tabs.includes(s.tab as StudioTab) ? (s.tab as StudioTab) : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Design System Studio · THOTH' }] }),
-  staticData: { crumb: 'Design System', trail: [{ label: 'Systems' }] },
+  head: () => ({ meta: [{ title: 'Sistema de design · THOTH' }] }),
+  staticData: { crumb: 'Sistema de design', trail: [{ label: 'Ferramentas' }] },
   component: Studio,
 })
 
@@ -59,11 +59,11 @@ function Studio() {
     try {
       const parsed = JSON.parse(await file.text())
       const candidate = { ...parsed, name: parsed.$name ?? parsed.name }
-      if (!isTokenSet(candidate)) throw new Error('This JSON does not contain a THOTH token set.')
+      if (!isTokenSet(candidate)) throw new Error('Este arquivo JSON não tem um conjunto de tokens do THOTH. Escolha um arquivo exportado nesta página.')
       const created = importTokenSet(candidate as TokenSet)
-      toast({ title: 'Token set imported', description: created.name, variant: 'success' })
+      toast({ title: 'Conjunto de tokens importado', description: created.name, variant: 'success' })
     } catch (e) {
-      toast({ title: 'Import failed', description: e instanceof Error ? e.message : 'Invalid file', variant: 'error' })
+      toast({ title: 'Não foi possível importar', description: e instanceof Error ? e.message : 'Arquivo inválido', variant: 'error' })
     } finally {
       if (fileRef.current) fileRef.current.value = ''
     }
@@ -74,17 +74,17 @@ function Studio() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Systems"
-        title="Design System Studio"
-        description="Edit colour, type, space and shape tokens and watch real components react. Export as CSS variables or JSON."
+        eyebrow="Ferramentas"
+        title="Sistema de design"
+        description="Tokens de design são os valores de cor, fonte, espaçamento e forma reutilizados em toda a interface. Mude qualquer um e veja os componentes reais se ajustarem na hora. Depois, exporte o resultado como variáveis CSS ou JSON."
         actions={
           <>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />
             <Button variant="ghost" leftIcon={<FileUp />} onClick={() => fileRef.current?.click()}>
-              Import
+              Importar
             </Button>
             <Button leftIcon={<Download />} onClick={() => setExportOpen(true)}>
-              Export tokens
+              Exportar tokens
             </Button>
           </>
         }
@@ -103,56 +103,56 @@ function Studio() {
               setRenaming(false)
             }}
           >
-            <Input name="name" defaultValue={set.name} autoFocus aria-label="Token set name" className="w-56" />
+            <Input name="name" defaultValue={set.name} autoFocus aria-label="Nome do conjunto de tokens" className="w-56" />
             <Button type="submit" size="sm">
-              Save
+              Salvar
             </Button>
             <Button size="sm" variant="ghost" onClick={() => setRenaming(false)}>
-              Cancel
+              Cancelar
             </Button>
           </form>
         ) : (
           <div className="w-full sm:w-64">
             <Select
-              aria-label="Token set"
+              aria-label="Conjunto de tokens"
               value={set.id}
               onValueChange={setActiveTokenSet}
-              options={allTokenSets(data).map((s) => ({ value: s.id, label: s.name, description: s.builtIn ? 'Built-in · read-only' : 'Custom' }))}
+              options={allTokenSets(data).map((s) => ({ value: s.id, label: s.name, description: s.builtIn ? 'Padrão do THOTH · só leitura' : 'Criado por você' }))}
             />
           </div>
         )}
         {readOnly ? (
           <Badge tone="outline">
-            <Lock /> Brand set — duplicate to edit
+            <Lock /> Conjunto da marca: duplique para editar
           </Badge>
         ) : (
-          <Badge tone="primary">Editable · auto-saved</Badge>
+          <Badge tone="primary">Editável · salvo automaticamente</Badge>
         )}
         <div className="ml-auto flex items-center gap-1.5">
           <Button variant={readOnly ? 'primary' : 'secondary'} size="sm" leftIcon={<Copy />} onClick={() => duplicateTokenSet(set)}>
-            Duplicate
+            Duplicar
           </Button>
           {!readOnly && (
             <DropdownMenu
               align="end"
               items={[
-                { label: 'Rename', icon: <Pencil />, onSelect: () => setRenaming(true) },
+                { label: 'Renomear', icon: <Pencil />, onSelect: () => setRenaming(true) },
                 { type: 'separator' },
-                { label: 'Delete set', icon: <Trash2 />, destructive: true, onSelect: () => setConfirmDelete(true) },
+                { label: 'Excluir conjunto', icon: <Trash2 />, destructive: true, onSelect: () => setConfirmDelete(true) },
               ]}
             >
               <Button variant="ghost" size="sm">
-                More
+                Mais
               </Button>
             </DropdownMenu>
           )}
-          <div role="group" aria-label="Edit theme" className="flex items-center gap-0.5 rounded-lg border border-border bg-background-subtle p-0.5">
+          <div role="group" aria-label="Tema em edição" className="flex items-center gap-0.5 rounded-lg border border-border bg-background-subtle p-0.5">
             {(['dark', 'light'] as const).map((t) => (
-              <Tooltip key={t} content={`Edit ${t} theme`}>
+              <Tooltip key={t} content={`Editar o tema ${t === 'dark' ? 'escuro' : 'claro'}`}>
                 <button
                   type="button"
                   aria-pressed={editTheme === t}
-                  aria-label={`Edit ${t} theme`}
+                  aria-label={`Editar o tema ${t === 'dark' ? 'escuro' : 'claro'}`}
                   onClick={() => setTheme(t)}
                   className={`grid size-7 place-items-center rounded-md ${editTheme === t ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg'}`}
                 >
@@ -167,16 +167,16 @@ function Studio() {
       <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
         <div className="min-w-0">
           <Tabs
-            aria-label="Token groups"
+            aria-label="Grupos de tokens"
             idBase="studio"
             className="mb-6"
             value={tab}
             onValueChange={(v) => navigate({ search: { tab: v as StudioTab }, replace: true })}
             items={[
-              { id: 'colors', label: 'Colors' },
-              { id: 'typography', label: 'Typography' },
-              { id: 'spacing', label: 'Spacing' },
-              { id: 'appearance', label: 'Appearance' },
+              { id: 'colors', label: 'Cores' },
+              { id: 'typography', label: 'Fontes' },
+              { id: 'spacing', label: 'Espaçamento' },
+              { id: 'appearance', label: 'Cantos e sombras' },
             ]}
           />
           <div role="tabpanel" id={`studio-panel-${tab}`} aria-labelledby={`studio-tab-${tab}`}>
@@ -186,30 +186,36 @@ function Studio() {
             {tab === 'appearance' && <AppearanceEditor {...editorProps} />}
           </div>
         </div>
-        <aside aria-label="Live token preview" className="min-w-0 xl:sticky xl:top-[calc(var(--layout-header)+1.5rem)] xl:self-start">
+        <aside aria-label="Prévia ao vivo dos tokens" className="min-w-0 xl:sticky xl:top-[calc(var(--layout-header)+1.5rem)] xl:self-start">
           <div className="mb-2 flex items-center justify-between">
-            <span className="inscription text-fg-subtle">Live preview · {editTheme}</span>
-            <span className="text-xs text-fg-subtle">Real library components</span>
+            <span className="inscription text-fg-subtle">Prévia ao vivo · tema {editTheme === 'dark' ? 'escuro' : 'claro'}</span>
+            <span className="text-xs text-fg-subtle">Componentes reais da biblioteca</span>
           </div>
           <TokenPreview set={set} theme={editTheme} />
         </aside>
       </div>
 
-      <Dialog open={exportOpen} onOpenChange={setExportOpen} title={`Export “${set.name}”`} description="Drop the CSS into any Tailwind 4 project after the brand @theme block, or keep the JSON as the source of truth." size="xl">
+      <Dialog
+        open={exportOpen}
+        onOpenChange={setExportOpen}
+        title={`Exportar “${set.name}”`}
+        description="Cole o CSS em qualquer projeto com Tailwind CSS 4, logo depois do bloco @theme da marca. Guarde o JSON como a versão principal dos valores: é ele que você importa de volta nesta página."
+        size="xl"
+      >
         <div className="flex flex-col gap-3">
           <CodePanel
             files={[
-              { name: `${slug}.css`, label: 'CSS variables', code: css },
+              { name: `${slug}.css`, label: 'Variáveis CSS', code: css },
               { name: `${slug}.tokens.json`, label: 'JSON', code: json },
             ]}
             maxHeight="50dvh"
           />
           <div className="flex flex-wrap justify-end gap-2">
             <Button variant="secondary" leftIcon={<Download />} onClick={() => downloadFile(`${slug}.tokens.json`, json, 'application/json')}>
-              Download JSON
+              Baixar JSON
             </Button>
             <Button leftIcon={<Download />} onClick={() => downloadFile(`${slug}.css`, css, 'text/css')}>
-              Download CSS
+              Baixar CSS
             </Button>
           </div>
         </div>
@@ -218,14 +224,14 @@ function Studio() {
       <Dialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
-        title={`Delete “${set.name}”?`}
-        description="This removes the token set from this browser. Export it first if you may need it again."
+        title={`Excluir “${set.name}”?`}
+        description="O conjunto de tokens será apagado deste navegador. Se puder precisar dele de novo, exporte-o antes."
         size="sm"
         dismissible={false}
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
-              Cancel
+              Cancelar
             </Button>
             <Button
               variant="destructive"
@@ -233,10 +239,10 @@ function Studio() {
                 const name = set.name
                 deleteTokenSet(set.id)
                 setConfirmDelete(false)
-                toast({ title: 'Token set deleted', description: name })
+                toast({ title: 'Conjunto de tokens excluído', description: name })
               }}
             >
-              Delete set
+              Excluir conjunto
             </Button>
           </>
         }

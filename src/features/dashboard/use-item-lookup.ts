@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { catalog } from '~/catalog'
 import { findAnimationCategory, findComponentCategory, findReferenceCategory } from '~/catalog/categories'
+import { findKitGroup, getKitItem } from '~/catalog/kit'
 import { useReferences } from '~/data/stores/references'
 import type { ItemKind } from '~/data/types'
 
@@ -20,11 +21,15 @@ export function useItemLookup() {
       switch (kind) {
         case 'component': {
           const c = catalog.components.find((x) => x.id === id)
-          return c ? { kind, id, title: c.name, subtitle: findComponentCategory(c.category)?.name ?? 'Component', to: `/components/${id}` } : null
+          return c ? { kind, id, title: c.name, subtitle: findComponentCategory(c.category)?.name ?? 'Componente', to: `/components/${id}` } : null
+        }
+        case 'kit': {
+          const k = getKitItem(id)
+          return k ? { kind, id, title: k.name, subtitle: `Kit HTML · ${findKitGroup(k.group)?.name ?? k.group}`, to: `/kit/${id}` } : null
         }
         case 'animation': {
           const a = catalog.animations.find((x) => x.id === id)
-          return a ? { kind, id, title: a.name, subtitle: findAnimationCategory(a.category)?.name ?? 'Animation', to: `/animations/${id}` } : null
+          return a ? { kind, id, title: a.name, subtitle: findAnimationCategory(a.category)?.name ?? 'Animação', to: `/animations/${id}` } : null
         }
         case 'layout': {
           const l = catalog.layouts.find((x) => x.id === id)
@@ -32,11 +37,11 @@ export function useItemLookup() {
         }
         case 'reference': {
           const r = refs.items.find((x) => x.id === id)
-          return r ? { kind, id, title: r.title, subtitle: findReferenceCategory(r.category)?.name ?? 'Reference', to: `/inspiration?ref=${id}` } : null
+          return r ? { kind, id, title: r.title, subtitle: findReferenceCategory(r.category)?.name ?? 'Referência', to: `/inspiration?ref=${id}` } : null
         }
         case 'example': {
           const e = catalog.examples.find((x) => x.id === id)
-          return e ? { kind, id, title: e.title, subtitle: 'Code example', to: `/code?example=${id}` } : null
+          return e ? { kind, id, title: e.title, subtitle: 'Exemplo de código', to: `/code?example=${id}` } : null
         }
       }
     },

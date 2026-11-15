@@ -8,9 +8,6 @@ import { Switch } from '../switch/Switch'
 import { Tooltip } from './Tooltip'
 import { Popover } from '../popover/Popover'
 import type { Side, Align } from '../_shared/floating'
-import source from './Tooltip.tsx?raw'
-import popoverSource from '../popover/Popover.tsx?raw'
-import floating from '../_shared/floating.ts?raw'
 
 interface TooltipDemoProps {
   side: Side
@@ -22,39 +19,39 @@ interface TooltipDemoProps {
 
 export const tooltipDefinition = defineComponent<TooltipDemoProps>({
   id: 'tooltip',
-  name: 'Tooltip',
-  description: 'Hover/focus label with optional shortcut hint, viewport flipping and Escape dismissal. Shows instantly on keyboard focus, and neighbours open instantly while one is warm.',
+  name: 'Dica',
+  description: 'Texto curto que explica um controle quando o mouse passa por cima ou o teclado chega nele, com atalho opcional. Muda de lado se faltar espaço, fecha com Esc e, depois da primeira, as dicas vizinhas abrem na hora.',
   category: 'tooltips',
-  tags: ['hint', 'label', 'shortcut', 'hover', 'toolbar', 'warm-up'],
+  tags: ['dica', 'rótulo', 'atalho', 'passar o mouse', 'barra de ferramentas', 'tooltip'],
   addedAt: '2026-11-14T10:34:00Z',
   files: [
-    { name: 'Tooltip.tsx', source },
-    { name: 'floating.ts', source: floating },
+    { name: 'Tooltip.tsx', path: 'components/tooltip/Tooltip.tsx' },
+    { name: 'floating.ts', path: 'components/_shared/floating.ts' },
   ],
-  reference: { label: 'WAI-ARIA APG — Tooltip', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/' },
-  defaultProps: { side: 'top', delay: 350, shortcut: true, content: 'Bold', skipDelay: 400 },
+  reference: { label: 'WAI-ARIA APG: tooltip (dica)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/' },
+  defaultProps: { side: 'top', delay: 350, shortcut: true, content: 'Negrito', skipDelay: 400 },
   controls: {
-    content: { type: 'text', label: 'Text (first button)' },
-    side: { type: 'segmented', label: 'Side', options: options('top', 'right', 'bottom', 'left') },
-    delay: { type: 'number', label: 'Hover delay', min: 0, max: 1200, step: 50, unit: 'ms' },
-    shortcut: { type: 'boolean', label: 'Shortcut hint' },
-    skipDelay: { type: 'number', label: 'Warm-up window', min: 0, max: 1500, step: 50, unit: 'ms', description: 'After one closes, the next opens instantly. 0 turns it off.' },
+    content: { type: 'text', label: 'Texto (primeiro botão)' },
+    side: { type: 'segmented', label: 'Lado', options: options('top', 'right', 'bottom', 'left') },
+    delay: { type: 'number', label: 'Atraso ao passar o mouse', min: 0, max: 1200, step: 50, unit: 'ms' },
+    shortcut: { type: 'boolean', label: 'Mostrar atalho' },
+    skipDelay: { type: 'number', label: 'Janela de abertura imediata', min: 0, max: 1500, step: 50, unit: 'ms', description: 'Depois que uma dica fecha, a próxima abre na hora durante este tempo. 0 desliga.' },
   },
   variants: [
-    { name: 'Toolbar', props: { side: 'top' } },
-    { name: 'No warm-up', props: { skipDelay: 0 } },
-    { name: 'Instant', props: { delay: 0 } },
-    { name: 'Below', props: { side: 'bottom', shortcut: false } },
+    { name: 'Barra de ferramentas', props: { side: 'top' } },
+    { name: 'Sem abertura imediata', props: { skipDelay: 0 } },
+    { name: 'Instantânea', props: { delay: 0 } },
+    { name: 'Embaixo', props: { side: 'bottom', shortcut: false } },
   ],
   Preview: ({ side, delay, shortcut, content, skipDelay }) => {
     const tools = [
-      { icon: <Bold />, label: content || 'Bold', key: 'Ctrl B' },
-      { icon: <Italic />, label: 'Italic', key: 'Ctrl I' },
-      { icon: <Underline />, label: 'Underline', key: 'Ctrl U' },
-      { icon: <Link2 />, label: 'Insert link', key: 'Ctrl K' },
+      { icon: <Bold />, label: content || 'Negrito', key: 'Ctrl B' },
+      { icon: <Italic />, label: 'Itálico', key: 'Ctrl I' },
+      { icon: <Underline />, label: 'Sublinhado', key: 'Ctrl U' },
+      { icon: <Link2 />, label: 'Inserir link', key: 'Ctrl K' },
     ]
     return (
-      <div role="toolbar" aria-label="Formatting" className="flex gap-0.5 rounded-lg border border-border bg-surface p-1 shadow-sm">
+      <div role="toolbar" aria-label="Formatação" className="flex gap-0.5 rounded-lg border border-border bg-surface p-1 shadow-sm">
         {tools.map((t) => (
           <Tooltip key={t.label} content={t.label} side={side} delay={delay} skipDelay={skipDelay} shortcut={shortcut ? t.key : undefined}>
             <Button variant="ghost" size="icon-sm" aria-label={t.label}>
@@ -69,12 +66,12 @@ export const tooltipDefinition = defineComponent<TooltipDemoProps>({
     `import { Tooltip } from './Tooltip'\n\n` +
     jsx('Tooltip', { content: p.content, side: p.side, delay: p.delay, skipDelay: p.skipDelay, shortcut: p.shortcut ? 'Ctrl B' : undefined }, {
       defaults: { side: 'top', delay: 350, skipDelay: 400 },
-      children: '<Button size="icon" aria-label="Bold"><Bold /></Button>',
+      children: '<Button size="icon" aria-label="Negrito"><Bold /></Button>',
     }),
   a11y: [
-    'Never put essential information only in a tooltip.',
-    'Linked with aria-describedby while visible; Escape hides it without moving focus.',
-    'The warm-up window is shared by every tooltip on the page: sweep the toolbar and each label appears at once.',
+    'Nunca coloque uma informação essencial só numa dica.',
+    'Enquanto aparece, a dica fica ligada ao controle por aria-describedby; Esc a esconde sem mover o foco.',
+    'A abertura imediata vale para todas as dicas da página: passe o mouse pela barra e cada dica aparece na hora.',
   ],
 })
 
@@ -87,27 +84,27 @@ interface PopoverDemoProps {
 
 export const popoverDefinition = defineComponent<PopoverDemoProps>({
   id: 'popover',
-  name: 'Popover',
-  description: 'Floating panel for quick settings and inline forms; moves focus inside, returns it on close, and can become a bottom sheet on phones.',
+  name: 'Balão',
+  description: 'Painel flutuante, preso ao botão que o abre, para ajustes rápidos e pequenos formulários. Leva o foco para dentro, devolve ao fechar e, no celular, pode virar um painel que sobe da parte de baixo da tela.',
   category: 'popovers',
-  tags: ['floating', 'panel', 'inline form', 'settings', 'bottom sheet', 'mobile'],
+  tags: ['flutuante', 'painel', 'formulário', 'configurações', 'celular', 'popover', 'bottom sheet'],
   addedAt: '2026-11-14T10:36:00Z',
   files: [
-    { name: 'Popover.tsx', source: popoverSource },
-    { name: 'floating.ts', source: floating },
+    { name: 'Popover.tsx', path: 'components/popover/Popover.tsx' },
+    { name: 'floating.ts', path: 'components/_shared/floating.ts' },
   ],
-  reference: { label: 'MDN — Popover API concepts', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Popover_API' },
-  defaultProps: { side: 'bottom', align: 'center', label: 'Preview settings', sheetBelow: 640 },
+  reference: { label: 'MDN: conceitos da API Popover', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Popover_API' },
+  defaultProps: { side: 'bottom', align: 'center', label: 'Configurações da prévia', sheetBelow: 640 },
   controls: {
-    side: { type: 'segmented', label: 'Side', options: options('top', 'right', 'bottom', 'left') },
-    align: { type: 'segmented', label: 'Align', options: options('start', 'center', 'end') },
-    label: { type: 'text', label: 'Accessible label' },
-    sheetBelow: { type: 'number', label: 'Sheet below', min: 0, max: 1200, step: 40, unit: 'px', description: 'Viewport width under which it opens as a bottom sheet. 0 = always anchored.' },
+    side: { type: 'segmented', label: 'Lado', options: options('top', 'right', 'bottom', 'left') },
+    align: { type: 'segmented', label: 'Alinhamento', options: options('start', 'center', 'end') },
+    label: { type: 'text', label: 'Nome do balão', description: 'Lido pelos leitores de tela; na prévia, aparece também como título' },
+    sheetBelow: { type: 'number', label: 'Painel inferior abaixo de', min: 0, max: 1200, step: 40, unit: 'px', description: 'Largura de tela abaixo da qual ele abre como painel na parte de baixo. 0 = sempre preso ao botão.' },
   },
   variants: [
-    { name: 'Below', props: { side: 'bottom' } },
-    { name: 'Right, start', props: { side: 'right', align: 'start' } },
-    { name: 'Always a sheet', props: { sheetBelow: 4000 } },
+    { name: 'Embaixo', props: { side: 'bottom' } },
+    { name: 'À direita, no início', props: { side: 'right', align: 'start' } },
+    { name: 'Sempre painel inferior', props: { sheetBelow: 4000 } },
   ],
   Preview: ({ side, align, label, sheetBelow }) => {
     const [grid, setGrid] = useState(true)
@@ -121,23 +118,23 @@ export const popoverDefinition = defineComponent<PopoverDemoProps>({
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-0.5">
               <h4 className="text-sm font-medium text-fg">{label}</h4>
-              <p className="text-xs text-fg-subtle">Applies to this canvas only.</p>
+              <p className="text-xs text-fg-subtle">Vale só para esta prévia.</p>
             </div>
-            <TextField label="Width" defaultValue="1280" inputSize="sm" />
-            <Switch checked={grid} onCheckedChange={setGrid} label="Show grid" size="sm" />
+            <TextField label="Largura" defaultValue="1280" inputSize="sm" />
+            <Switch checked={grid} onCheckedChange={setGrid} label="Mostrar grade" size="sm" />
             <div className="flex justify-end gap-2">
               <Button variant="ghost" size="sm" onClick={close}>
-                Cancel
+                Cancelar
               </Button>
               <Button size="sm" onClick={close}>
-                Apply
+                Aplicar
               </Button>
             </div>
           </div>
         )}
       >
         <Button variant="secondary" leftIcon={<Settings2 />}>
-          Canvas settings
+          Ajustes da prévia
         </Button>
       </Popover>
     )
@@ -146,12 +143,12 @@ export const popoverDefinition = defineComponent<PopoverDemoProps>({
     `import { Popover } from './Popover'\n\n` +
     jsx('Popover', { label: p.label, side: p.side, align: p.align, sheetBelow: p.sheetBelow, content: raw('(close) => <Settings onDone={close} />') }, {
       defaults: { side: 'bottom', align: 'center', sheetBelow: 0 },
-      children: '<Button>Canvas settings</Button>',
+      children: '<Button>Ajustes da prévia</Button>',
       multiline: true,
     }),
   a11y: [
-    'Trigger exposes aria-expanded/aria-controls; panel is role="dialog" with an accessible name.',
-    'Closes on outside click and Escape, returning focus to the trigger.',
-    'As a bottom sheet it is aria-modal, sits above a backdrop that closes it, and respects the safe-area inset.',
+    'O botão que abre o balão usa aria-expanded e aria-controls; o painel tem role="dialog" e um nome acessível.',
+    'Fecha ao clicar fora ou com Esc, e o foco volta para o botão que o abriu.',
+    'Como painel inferior, fica aria-modal, sobre um fundo escurecido que o fecha ao ser tocado, e respeita a área segura da tela (safe area).',
   ],
 })

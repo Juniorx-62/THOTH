@@ -106,13 +106,13 @@ export function Tour({ steps, open, onClose, padding = 6 }: TourProps) {
         <div className="flex items-start gap-2">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase" aria-live="polite">
-              Step {index + 1} of {steps.length}
+              Etapa {index + 1} de {steps.length}
             </span>
             <h2 id="tour-title" className="text-sm font-semibold text-fg">
               {step.title}
             </h2>
           </div>
-          <button type="button" onClick={() => finish(false)} aria-label="Skip tour" className="-mt-1 -mr-1 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+          <button type="button" onClick={() => finish(false)} aria-label="Pular tour" className="-mt-1 -mr-1 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
             <X className="size-4" aria-hidden />
           </button>
         </div>
@@ -127,11 +127,11 @@ export function Tour({ steps, open, onClose, padding = 6 }: TourProps) {
           </span>
           {index > 0 && (
             <button type="button" onClick={back} className="h-7 rounded-md px-2.5 text-sm text-fg-muted hover:bg-muted hover:text-fg">
-              Back
+              Voltar
             </button>
           )}
           <button type="button" onClick={next} className="h-7 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:bg-primary-hover">
-            {last ? 'Done' : 'Next'}
+            {last ? 'Concluir' : 'Avançar'}
           </button>
         </div>
       </div>

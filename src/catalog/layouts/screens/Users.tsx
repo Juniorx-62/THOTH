@@ -17,13 +17,13 @@ interface Member {
 }
 
 const people: Member[] = [
-  ['Ada Okafor', 'Owner', 'Active', '2024-02-11'],
-  ['Bruno Lima', 'Admin', 'Active', '2024-05-02'],
-  ['Chen Wei', 'Editor', 'Invited', '2026-11-10'],
-  ['Dana Novak', 'Viewer', 'Active', '2025-01-21'],
-  ['Elif Kaya', 'Editor', 'Suspended', '2024-09-30'],
-  ['Farah Haddad', 'Admin', 'Active', '2025-06-14'],
-  ['Goran Petrov', 'Viewer', 'Active', '2025-08-03'],
+  ['Ana Souza', 'Proprietário', 'Active', '2024-02-11'],
+  ['Rafael Lima', 'Administrador', 'Active', '2024-05-02'],
+  ['Carla Mendes', 'Editor', 'Invited', '2026-11-10'],
+  ['Diego Martins', 'Leitor', 'Active', '2025-01-21'],
+  ['Larissa Ferreira', 'Editor', 'Suspended', '2024-09-30'],
+  ['Bruno Carvalho', 'Administrador', 'Active', '2025-06-14'],
+  ['Gabriel Rocha', 'Leitor', 'Active', '2025-08-03'],
 ].map(([name, role, status, joined], i) => ({
   id: String(i),
   name,
@@ -46,7 +46,7 @@ export default function UsersLayout() {
   const columns: Column<Member>[] = [
     {
       key: 'name',
-      header: 'Name',
+      header: 'Nome',
       sortable: true,
       render: (r) => (
         <div className="flex items-center gap-2.5">
@@ -58,53 +58,53 @@ export default function UsersLayout() {
         </div>
       ),
     },
-    { key: 'role', header: 'Role', sortable: true },
-    { key: 'status', header: 'Status', sortable: true, render: (r) => <StatusPill status={r.status} /> },
-    { key: 'joined', header: 'Joined', sortable: true, align: 'right' },
+    { key: 'role', header: 'Função', sortable: true },
+    { key: 'status', header: 'Situação', sortable: true, render: (r) => <StatusPill status={r.status} /> },
+    { key: 'joined', header: 'Entrou em', sortable: true, align: 'right', render: (r) => r.joined.split('-').reverse().join('/') },
   ]
   return (
     <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-4">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Members</h1>
-            <p className="text-sm text-fg-muted">{people.length} people in Northwind</p>
+            <h1 className="text-xl font-semibold tracking-tight">Membros</h1>
+            <p className="text-sm text-fg-muted">{people.length} pessoas na Northwind</p>
           </div>
           <div className="flex gap-2">
             <Button variant="secondary" leftIcon={<Download />}>
-              Export
+              Exportar
             </Button>
-            <Button leftIcon={<UserPlus />}>Invite</Button>
+            <Button leftIcon={<UserPlus />}>Convidar</Button>
           </div>
         </header>
         <div className="flex flex-col gap-2 @xl:flex-row">
-          <Input className="flex-1" leading={<Search />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or email" aria-label="Search members" />
+          <Input className="flex-1" leading={<Search />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nome ou e-mail" aria-label="Buscar membros" />
           <div className="@xl:w-44">
             <Select
-              aria-label="Role"
+              aria-label="Função"
               value={role}
               onValueChange={setRole}
-              options={[{ value: 'all', label: 'All roles' }, ...['Owner', 'Admin', 'Editor', 'Viewer'].map((r) => ({ value: r, label: r }))]}
+              options={[{ value: 'all', label: 'Todas as funções' }, ...['Proprietário', 'Administrador', 'Editor', 'Leitor'].map((r) => ({ value: r, label: r }))]}
             />
           </div>
         </div>
         {selected.length > 0 && (
           <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/8 px-3 py-2 text-sm">
-            <span className="font-medium">{selected.length} selected</span>
+            <span className="font-medium">Selecionados: {selected.length}</span>
             <Button size="sm" variant="secondary">
-              Change role
+              Mudar função
             </Button>
             <Button size="sm" variant="destructive">
-              Remove
+              Remover
             </Button>
             <button className="ml-auto text-xs text-fg-muted hover:text-fg" onClick={() => setSelected([])}>
-              Clear
+              Limpar
             </button>
           </div>
         )}
-        <DataTable caption="Members" columns={columns} rows={rows} selectable selected={selected} onSelectedChange={setSelected} emptyMessage="No members match these filters." />
+        <DataTable caption="Membros" columns={columns} rows={rows} selectable selected={selected} onSelectedChange={setSelected} emptyMessage="Nenhum membro encontrado com esses filtros." />
         <div className="flex items-center justify-between">
-          <span className="text-xs text-fg-subtle">Showing {rows.length} of {people.length}</span>
+          <span className="text-xs text-fg-subtle">Mostrando {rows.length} de {people.length}</span>
           <Pagination page={page} pageCount={3} onPageChange={setPage} size="sm" />
         </div>
       </div>

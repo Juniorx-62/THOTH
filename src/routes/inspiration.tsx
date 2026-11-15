@@ -25,14 +25,14 @@ export const Route = createFileRoute('/inspiration')({
     ref: typeof s.ref === 'string' ? s.ref : undefined,
     new: s.new ? 1 : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Inspiration Board · THOTH' }] }),
-  staticData: { crumb: 'Inspiration', trail: [{ label: 'Systems' }] },
+  head: () => ({ meta: [{ title: 'Inspirações · THOTH' }] }),
+  staticData: { crumb: 'Inspirações', trail: [{ label: 'Ferramentas' }] },
   component: InspirationBoard,
 })
 
 type Sort = 'recent' | 'name'
 
-/** Tags shown before “+N more” — keeps the filter row to one line on desktop. */
+/** Tags shown before “Mostrar mais N” — keeps the filter row to one line on desktop. */
 const TAG_LIMIT = 10
 
 function InspirationBoard() {
@@ -99,13 +99,13 @@ function InspirationBoard() {
     navigate({ search: {}, replace: true })
     await deleteReference(ref.id)
     toast({
-      title: 'Reference deleted',
+      title: 'Referência excluída',
       description: ref.title,
       action:
         snapshot.image?.kind === 'asset'
           ? undefined
           : {
-              label: 'Undo',
+              label: 'Desfazer',
               onClick: () => {
                 restoreReference(snapshot)
                 if (wasFav) toggleFavorite('reference', snapshot.id)
@@ -115,23 +115,23 @@ function InspirationBoard() {
   }
 
   const menuFor = (r: Reference) => [
-    { label: 'Open source', icon: <ExternalLink />, onSelect: () => window.open(r.url, '_blank', 'noopener,noreferrer') },
-    { label: 'Copy URL', icon: <ExternalLink />, onSelect: () => void copyText(r.url).then(() => toast({ title: 'URL copied', duration: 2000 })) },
-    { label: 'Edit', icon: <Pencil />, onSelect: () => (setEditing(r), setFormOpen(true)) },
+    { label: 'Abrir o site', icon: <ExternalLink />, onSelect: () => window.open(r.url, '_blank', 'noopener,noreferrer') },
+    { label: 'Copiar o link', icon: <ExternalLink />, onSelect: () => void copyText(r.url).then(() => toast({ title: 'Link copiado', duration: 2000 })) },
+    { label: 'Editar', icon: <Pencil />, onSelect: () => (setEditing(r), setFormOpen(true)) },
     { type: 'separator' as const },
-    { label: 'Delete', icon: <Trash2 />, destructive: true, onSelect: () => void remove(r) },
+    { label: 'Excluir', icon: <Trash2 />, destructive: true, onSelect: () => void remove(r) },
   ]
 
   return (
     <Page>
       <PageHeader
-        eyebrow="Collect"
-        title="Inspiration Board"
-        description="References you saved from around the web — screenshots, links and notes to consult while you build."
+        eyebrow="Ferramentas"
+        title="Inspirações"
+        description="Guarde aqui sites, capturas de tela e anotações que inspiram você, para consultar enquanto cria. Filtre por categoria ou etiqueta e marque com estrela as referências que mais usa."
         actions={
-          <Tooltip content="New reference" shortcut="N">
+          <Tooltip content="Adicionar uma referência" shortcut="N">
             <Button leftIcon={<Plus />} onClick={openNew} aria-keyshortcuts="n">
-              New reference
+              Adicionar referência
             </Button>
           </Tooltip>
         }
@@ -143,38 +143,38 @@ function InspirationBoard() {
             className="w-full sm:w-auto sm:max-w-sm sm:flex-1"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search name, tag, site or notes…"
-            aria-label="Search references"
+            placeholder="Buscar por nome, etiqueta, site ou anotação…"
+            aria-label="Buscar referências"
             leading={<Search />}
           />
           <div className="min-w-0 flex-1 sm:w-44 sm:flex-none">
             <Select
-              aria-label="Category"
+              aria-label="Categoria"
               value={category}
               onValueChange={setCategory}
-              options={[{ value: 'all', label: 'All categories' }, ...referenceCategories.map((c) => ({ value: c.id, label: c.name }))]}
+              options={[{ value: 'all', label: 'Todas as categorias' }, ...referenceCategories.map((c) => ({ value: c.id, label: c.name }))]}
             />
           </div>
           <Button variant={onlyFavs ? 'secondary' : 'ghost'} aria-pressed={onlyFavs} leftIcon={<Star className={onlyFavs ? 'fill-accent text-accent' : ''} />} onClick={() => setOnlyFavs(!onlyFavs)}>
-            Favorites
+            Só favoritos
           </Button>
           <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-start">
             <div className="w-36">
               <Select
-                aria-label="Sort"
+                aria-label="Ordenar"
                 value={sort}
                 onValueChange={(v) => setSort(v as Sort)}
                 options={[
-                  { value: 'recent', label: 'Newest first' },
-                  { value: 'name', label: 'Name A–Z' },
+                  { value: 'recent', label: 'Mais recentes' },
+                  { value: 'name', label: 'Nome (A a Z)' },
                 ]}
               />
             </div>
-            <div role="group" aria-label="View" className="flex h-control-md rounded-lg border border-border bg-background-subtle p-0.5">
+            <div role="group" aria-label="Visualização" className="flex h-control-md rounded-lg border border-border bg-background-subtle p-0.5">
               {(['grid', 'list'] as const).map((v) => (
                 <button
                   key={v}
-                  aria-label={`${v} view`}
+                  aria-label={v === 'grid' ? 'Ver em grade' : 'Ver em lista'}
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
                   className={cn('grid aspect-square h-full place-items-center rounded-md', view === v ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg')}
@@ -189,7 +189,7 @@ function InspirationBoard() {
           <div
             className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
             role="group"
-            aria-label="Filter by tag"
+            aria-label="Filtrar por etiqueta"
           >
             {(showAllTags ? allTags : allTags.slice(0, TAG_LIMIT)).map((t) => {
               const on = tags.includes(t)
@@ -213,7 +213,7 @@ function InspirationBoard() {
                 aria-expanded={showAllTags}
                 className="h-6 shrink-0 rounded-full px-2 text-xs whitespace-nowrap text-fg-subtle hover:text-fg"
               >
-                {showAllTags ? 'Show fewer' : `+${allTags.length - TAG_LIMIT} more`}
+                {showAllTags ? 'Mostrar menos' : `Mostrar mais ${allTags.length - TAG_LIMIT}`}
               </button>
             )}
             {filtersActive ? (
@@ -226,7 +226,7 @@ function InspirationBoard() {
                 }}
                 className="inline-flex h-6 shrink-0 items-center gap-1 px-2 text-xs whitespace-nowrap text-fg-subtle hover:text-fg"
               >
-                <X className="size-3" /> Clear filters
+                <X className="size-3" /> Limpar filtros
               </button>
             ) : null}
           </div>
@@ -234,7 +234,7 @@ function InspirationBoard() {
       </div>
 
       {status === 'loading' ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Loading references">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Carregando as referências">
           {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className="overflow-hidden rounded-xl border border-border bg-surface">
               <Skeleton className="h-40 rounded-none" />
@@ -249,16 +249,16 @@ function InspirationBoard() {
         <EmptyState
           variant="dashed"
           icon={<Lightbulb />}
-          title="No references yet"
-          description="Save a site, screenshot or pattern you want to come back to while you build."
+          title="Você ainda não salvou nenhuma referência"
+          description="Guarde sites, capturas de tela e padrões que você quer rever enquanto cria. Eles ficam salvos neste navegador."
           actions={
             <Button leftIcon={<Plus />} onClick={openNew}>
-              Save your first reference
+              Salvar a primeira referência
             </Button>
           }
         />
       ) : results.length === 0 ? (
-        <EmptyState icon={<Search />} title="Nothing matches these filters" description="Try another tag or clear the filters." />
+        <EmptyState icon={<Search />} title="Nenhuma referência com esses filtros" description="Tente outra etiqueta ou limpe os filtros." />
       ) : view === 'grid' ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {results.map((r) => (
@@ -289,7 +289,7 @@ function InspirationBoard() {
                   <div className="relative z-10 flex items-center">
                     <FavoriteButton kind="reference" id={r.id} name={r.title} />
                     <DropdownMenu items={menuFor(r)} align="end">
-                      <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${r.title}`}>
+                      <Button variant="ghost" size="icon-sm" aria-label={`Ações para ${r.title}`}>
                         <MoreHorizontal />
                       </Button>
                     </DropdownMenu>
@@ -297,7 +297,7 @@ function InspirationBoard() {
                 </div>
                 {r.description && <p className="line-clamp-2 text-sm text-fg-muted">{r.description}</p>}
                 <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
-                  <Badge tone="outline">{findReferenceCategory(r.category)?.name ?? 'Other'}</Badge>
+                  <Badge tone="outline">{findReferenceCategory(r.category)?.name ?? 'Outra'}</Badge>
                   {r.tags.slice(0, 3).map((t) => (
                     <Badge key={t}>{t}</Badge>
                   ))}
@@ -334,7 +334,7 @@ function InspirationBoard() {
               </div>
               <FavoriteButton kind="reference" id={r.id} name={r.title} />
               <DropdownMenu items={menuFor(r)} align="end">
-                <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${r.title}`}>
+                <Button variant="ghost" size="icon-sm" aria-label={`Ações para ${r.title}`}>
                   <MoreHorizontal />
                 </Button>
               </DropdownMenu>
@@ -346,19 +346,19 @@ function InspirationBoard() {
       <Drawer
         open={!!selected}
         onOpenChange={(o) => !o && navigate({ search: {}, replace: true })}
-        title={selected?.title ?? 'Reference'}
+        title={selected?.title ?? 'Referência'}
         description={selected ? hostname(selected.url) : undefined}
         footer={
           selected && (
             <>
               <Button variant="destructive" leftIcon={<Trash2 />} onClick={() => void remove(selected)} className="mr-auto">
-                Delete
+                Excluir
               </Button>
               <Button variant="secondary" leftIcon={<Pencil />} onClick={() => (setEditing(selected), setFormOpen(true))}>
-                Edit
+                Editar
               </Button>
               <a href={selected.url} target="_blank" rel="noreferrer noopener" className="inline-flex h-8 items-center gap-2 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:bg-primary-hover">
-                Open <ExternalLink className="size-3.5" />
+                Abrir o site <ExternalLink className="size-3.5" />
               </a>
             </>
           )
@@ -376,17 +376,17 @@ function InspirationBoard() {
             </div>
             {selected.description && (
               <section className="flex flex-col gap-1">
-                <h3 className="inscription text-fg-subtle">Description</h3>
+                <h3 className="inscription text-fg-subtle">Descrição</h3>
                 <p className="text-sm text-fg">{selected.description}</p>
               </section>
             )}
             <section className="flex flex-col gap-1">
-              <h3 className="inscription text-fg-subtle">Notes</h3>
-              <p className="text-sm whitespace-pre-wrap text-fg-muted">{selected.notes || 'No notes yet.'}</p>
+              <h3 className="inscription text-fg-subtle">Anotações</h3>
+              <p className="text-sm whitespace-pre-wrap text-fg-muted">{selected.notes || 'Nenhuma anotação ainda.'}</p>
             </section>
             <p className="text-xs text-fg-subtle">
-              Saved {formatDate(selected.createdAt)}
-              {selected.seeded && ' · starter reference'}
+              Salva em {formatDate(selected.createdAt)}
+              {selected.seeded && ' · referência de exemplo'}
             </p>
           </div>
         )}

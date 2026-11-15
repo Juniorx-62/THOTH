@@ -40,7 +40,7 @@ export function NumberField({
   className,
 }: NumberFieldProps) {
   const id = useId()
-  const format = (n: number) => n.toFixed(decimals)
+  const format = (n: number) => n.toFixed(decimals).replace('.', ',')
   const [draft, setDraft] = useState(format(value))
   const repeat = useRef<{ timeout?: ReturnType<typeof setTimeout>; interval?: ReturnType<typeof setInterval> }>({})
   const latest = useRef(value)
@@ -99,7 +99,7 @@ export function NumberField({
         <button
           type="button"
           tabIndex={-1}
-          aria-label={`Decrease ${label}`}
+          aria-label={`Diminuir ${label}`}
           disabled={disabled || value <= min}
           onPointerDown={() => startRepeat(-1)}
           onPointerUp={stopRepeat}
@@ -133,7 +133,7 @@ export function NumberField({
         <button
           type="button"
           tabIndex={-1}
-          aria-label={`Increase ${label}`}
+          aria-label={`Aumentar ${label}`}
           disabled={disabled || value >= max}
           onPointerDown={() => startRepeat(1)}
           onPointerUp={stopRepeat}

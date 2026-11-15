@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
-import { MousePointerClick, Pointer, Play, ScrollText } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { MousePointerClick, Play, Pointer, Repeat, ScrollText } from 'lucide-react'
 import { catalog } from '~/catalog'
 import { animationCategories, findAnimationCategory } from '~/catalog/categories'
 import type { AnimationDefinition } from '~/catalog/types'
@@ -8,21 +8,23 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference } from '~/components/app/preferences'
 import { Badge, EmptyState, Tabs } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { useInView } from '~/lib/use-in-view'
+import { cn } from '~/lib/utils'
 
 export const Route = createFileRoute('/animations/')({
   validateSearch: (s: Record<string, unknown>): { category?: string } => ({
     category: typeof s.category === 'string' ? s.category : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Animation Lab · THOTH' }] }),
-  staticData: { crumb: 'Animation Lab', trail: [{ label: 'Library' }] },
+  head: () => ({ meta: [{ title: 'Animações · THOTH' }] }),
+  staticData: { crumb: 'Animações', trail: [{ label: 'Biblioteca' }] },
   component: AnimationLab,
 })
 
 const triggerInfo = {
-  timeline: { icon: Play, label: 'Timeline' },
-  hover: { icon: Pointer, label: 'Hover' },
-  press: { icon: MousePointerClick, label: 'Interact' },
-  scroll: { icon: ScrollText, label: 'Scroll' },
+  timeline: { icon: Play, label: 'Automática', hint: 'Passe o mouse para repetir' },
+  hover: { icon: Pointer, label: 'Ao passar o mouse', hint: 'Passe o mouse no exemplo' },
+  press: { icon: MousePointerClick, label: 'Ao clicar', hint: 'Clique no exemplo' },
+  scroll: { icon: ScrollText, label: 'Ao rolar', hint: 'Role dentro do exemplo' },
 }
 
 function AnimationLab() {
@@ -34,23 +36,24 @@ function AnimationLab() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Library"
-        title="Animation Lab"
-        description="Motion recipes you can play, pause, restart and tune — duration, delay, easing and more — with the code updating as you go."
+        eyebrow="Biblioteca"
+        title="Animações"
+        description="Cada exemplo toca sozinho quando aparece na tela e repete enquanto o mouse estiver em cima. Abra um deles para pausar, reiniciar e ajustar duração, atraso e curva, com o código mudando junto."
       />
       {reduced && (
         <p className="mb-5 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2 text-sm text-fg-muted">
-          Reduced motion is on, so previews here stay still. Open an animation and press <strong className="text-fg">Play</strong> to preview it on purpose.
+          O movimento reduzido está ligado, então os exemplos ficam parados aqui. Abra uma animação e aperte{' '}
+          <strong className="text-fg">Reproduzir</strong> para vê-la quando quiser.
         </p>
       )}
       <Tabs
-        aria-label="Animation categories"
+        aria-label="Categorias de animação"
         variant="pills"
         className="mb-6"
         value={category ?? 'all'}
         onValueChange={(v) => navigate({ search: { category: v === 'all' ? undefined : v }, replace: true })}
         items={[
-          { id: 'all', label: 'All', badge: catalog.animations.length },
+          { id: 'all', label: 'Todas', badge: catalog.animations.length },
           ...animationCategories.map((c) => ({
             id: c.id,
             label: c.name,
@@ -59,7 +62,7 @@ function AnimationLab() {
         ]}
       />
       {list.length === 0 ? (
-        <EmptyState variant="dashed" title="No animations in this category yet" description="Add one in src/catalog/animations/definitions." />
+        <EmptyState variant="dashed" title="Ainda não há animações nesta categoria" description="Adicione uma em src/catalog/animations/definitions." />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((a) => (
@@ -71,30 +74,96 @@ function AnimationLab() {
   )
 }
 
+/** How long one run takes, plus a beat to see the final frame. */
+const runLength = (def: AnimationDefinition) => (def.cycle?.(def.defaults) ?? def.defaults.delay + def.defaults.duration) + 900
+
+interface Playback {
+  playing: boolean
+  loop: boolean
+  /** Bumping it restarts the demo (or parks it on its resting frame when not playing). */
+  iteration: number
+}
+
+/**
+ * Card playback:
+ * - automatic demos play once when the card scrolls into view and loop while hovered;
+ * - continuous ones (loaders, backgrounds) run while the card is on screen;
+ * - hover, click and scroll demos become interactive under the mouse.
+ */
 function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: boolean }) {
+  const [ref, inView] = useInView<HTMLElement>({ threshold: 0.5 })
   const [hover, setHover] = useState(false)
-  const [iteration, setIteration] = useState(0)
+  const [run, setRun] = useState<Playback>({ playing: false, loop: false, iteration: 0 })
+  const parkTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const timeline = def.trigger === 'timeline'
+  const continuous = def.continuous ?? (def.category === 'loading' || def.category === 'ambient')
+  const interactive = !timeline
+  const auto = timeline && !reduced
+
+  const park = () => setRun((r) => ({ playing: false, loop: false, iteration: r.iteration + 1 }))
+  const playOnce = () => {
+    setRun((r) => ({ playing: true, loop: false, iteration: r.iteration + 1 }))
+    clearTimeout(parkTimer.current)
+    // Back to the resting frame once the run is over, so exits do not leave an empty card.
+    parkTimer.current = setTimeout(park, runLength(def))
+  }
+
+  useEffect(() => {
+    if (!auto || hover) return
+    if (continuous) setRun((r) => ({ ...r, playing: inView, loop: true }))
+    else if (inView) playOnce()
+    else {
+      clearTimeout(parkTimer.current)
+      park()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, auto])
+
+  useEffect(() => () => clearTimeout(parkTimer.current), [])
+
+  const onEnter = () => {
+    setHover(true)
+    if (!auto) return
+    clearTimeout(parkTimer.current)
+    if (continuous) setRun((r) => ({ ...r, playing: true, loop: true }))
+    else setRun((r) => ({ playing: true, loop: true, iteration: r.iteration + 1 }))
+  }
+  const onLeave = () => {
+    setHover(false)
+    if (!auto) return
+    if (continuous) setRun((r) => ({ ...r, playing: inView }))
+    else park()
+  }
+
   const Demo = def.Demo
   const trig = triggerInfo[def.trigger]
+  const live = interactive && hover
+
   return (
     <article
-      onPointerEnter={() => {
-        setHover(true)
-        setIteration((i) => i + 1)
-      }}
-      onPointerLeave={() => {
-        setHover(false)
-        setIteration((i) => i + 1) // return to the poster frame
-      }}
+      ref={ref}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && onEnter()}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave()}
       className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
-      <div inert aria-hidden className="relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction">
-        <div className="pointer-events-none scale-[0.8]">
-          <Demo params={def.defaults} playing={def.trigger === 'timeline' ? hover && !reduced : false} iteration={iteration} loop={hover} />
+      {/* Interactive demos sit above the card link while the mouse is over them, so hovering
+          and clicking reach the demo; keyboard and touch users go through the link instead. */}
+      <div
+        inert={!live}
+        aria-hidden
+        className={cn('relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
+      >
+        <div className={cn('scale-[0.8]', !live && 'pointer-events-none')}>
+          <Demo params={def.defaults} playing={timeline ? run.playing : false} iteration={run.iteration} loop={run.loop} />
         </div>
-        {def.trigger === 'timeline' && !hover && (
-          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-3xs text-fg-subtle backdrop-blur">
-            <Play className="size-2.5" /> hover to play
+        {(interactive || (timeline && !continuous)) && !reduced && (
+          <span
+            className={cn(
+              'pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-3xs text-fg-subtle backdrop-blur transition-opacity pointer-coarse:hidden',
+              hover && timeline && 'opacity-0',
+            )}
+          >
+            {timeline ? <Repeat className="size-2.5" /> : <trig.icon className="size-2.5" />} {trig.hint}
           </span>
         )}
       </div>
@@ -113,7 +182,7 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
             </Badge>
             <Badge mono>
               {def.engine === 'css' ? 'CSS' : 'Motion'}
-              {def.defaults.duration > 0 && ` · ${def.defaults.duration}ms`}
+              {def.defaults.duration > 0 && ` · ${def.defaults.duration} ms`}
             </Badge>
           </div>
         </div>

@@ -21,66 +21,66 @@ interface Level {
 const levels: Level[] = [
   {
     id: 'banner',
-    scope: 'The whole account',
-    use: 'Banner above the app',
-    component: 'Alert (accent) as a top banner',
-    when: 'Billing failed, trial ending, maintenance — something that affects every page.',
-    avoid: 'Page-level news or anything that only matters on one screen.',
+    scope: 'A conta inteira',
+    use: 'Faixa acima do aplicativo',
+    component: 'Alert (accent) como faixa no topo',
+    when: 'Falha na cobrança, fim do período de teste, manutenção: algo que afeta todas as páginas.',
+    avoid: 'Novidades de uma página só, ou qualquer coisa que importe em uma única tela.',
     demo: 'banner',
   },
   {
     id: 'alert',
-    scope: 'One area of a page',
-    use: 'Inline alert',
+    scope: 'Uma área da página',
+    use: 'Alerta na página',
     component: 'Alert',
-    when: 'A section needs action: a domain to verify, data that could not refresh.',
-    avoid: 'Decoration between sections — at most one per area, and only if someone must act.',
+    when: 'Uma seção precisa de ação: um domínio para verificar, dados que não foram atualizados.',
+    avoid: 'Enfeitar o espaço entre seções. No máximo um por área, e só se alguém precisar agir.',
     demo: 'alert',
   },
   {
     id: 'badge',
-    scope: 'The thing on screen',
-    use: 'Status badge',
+    scope: 'O item na tela',
+    use: 'Selo de status',
     component: 'StatusBadge',
-    when: 'The state of what the page shows: Published, Suspended, Waiting on customer.',
-    avoid: 'Explaining what to do — a badge names a state, nothing more.',
+    when: 'O estado do que a página mostra: Publicado, Suspenso, Aguardando o cliente.',
+    avoid: 'Explicar o que fazer. Um selo dá nome a um estado, nada mais.',
     demo: 'badge',
   },
   {
     id: 'toast',
-    scope: 'A completed action',
-    use: 'Success toast',
+    scope: 'Uma ação concluída',
+    use: 'Aviso rápido de sucesso',
     component: 'Toast (useToast)',
-    when: 'Saved, sent, copied — confirm it worked, offer Undo when it can be reversed.',
-    avoid: 'Errors that need a decision, or anything the person must read to continue.',
+    when: 'Salvo, enviado, copiado: confirme que deu certo e ofereça Desfazer quando a ação puder ser revertida.',
+    avoid: 'Erros que pedem uma decisão, ou qualquer coisa que a pessoa precise ler para continuar.',
     demo: 'toast',
   },
   {
     id: 'error',
-    scope: 'An action that failed',
-    use: 'Alert dialog',
+    scope: 'Uma ação que falhou',
+    use: 'Diálogo de alerta',
     component: 'useConfirm().alert',
-    when: 'The click did not work and the person has to know before doing anything else.',
-    avoid: 'Validation errors — those belong next to the field.',
+    when: 'O clique não funcionou e a pessoa precisa saber disso antes de fazer qualquer outra coisa.',
+    avoid: 'Erros de validação: esses ficam ao lado do campo.',
     demo: 'error',
   },
   {
     id: 'confirm',
-    scope: 'A destructive action',
-    use: 'Confirm dialog',
+    scope: 'Uma ação destrutiva',
+    use: 'Diálogo de confirmação',
     component: 'useConfirm().confirm (danger)',
-    when: 'Deleting, revoking, charging — say the consequence; focus starts on Cancel.',
-    avoid: 'Reversible actions — do them and offer Undo instead of asking first.',
+    when: 'Excluir, revogar, cobrar: diga qual é a consequência; o foco começa em Cancelar.',
+    avoid: 'Ações reversíveis: faça a ação e ofereça Desfazer, em vez de perguntar antes.',
     demo: 'confirm',
   },
 ]
 
 const rules = [
-  'Pick the smallest level that reaches the person: a badge before an alert, an alert before a banner.',
-  'Only interrupt when someone has to act or decide. Information that can wait goes inline.',
-  'One message per area. Two alerts in the same section mean one of them is not needed.',
-  'Words carry the meaning; colour and icons only reinforce it.',
-  'Errors keep whatever data is still valid on screen — a failure never turns into an empty page.',
+  'Escolha o menor nível que ainda chega até a pessoa: um selo antes de um alerta, um alerta antes de uma faixa.',
+  'Só interrompa quando alguém precisar agir ou decidir. Informação que pode esperar fica na própria página.',
+  'Uma mensagem por área. Dois alertas na mesma seção indicam que um deles sobra.',
+  'As palavras carregam o sentido; cor e ícones só reforçam.',
+  'Em caso de erro, mantenha na tela os dados que ainda valem. Uma falha nunca vira uma página vazia.',
 ]
 
 function Demo({ level }: { level: Level }) {
@@ -97,30 +97,30 @@ function Demo({ level }: { level: Level }) {
           tone="warning"
           appearance="accent"
           icon={<CreditCard />}
-          title="Your last payment failed"
+          title="Seu último pagamento não foi aprovado"
           compact
           actions={
             <Button size="sm" variant="secondary">
-              Update card
+              Atualizar cartão
             </Button>
           }
         />,
       )
     case 'alert':
       return frame(
-        <Alert tone="info" title="Verify thoth.dev to send email from it" actions={<Button size="sm">Verify domain</Button>}>
-          Add the TXT record shown in DNS settings. It can take a few minutes to propagate.
+        <Alert tone="info" title="Verifique o domínio thoth.dev para enviar e-mails por ele" actions={<Button size="sm">Verificar domínio</Button>}>
+          Adicione o registro TXT mostrado nas configurações de DNS. Pode levar alguns minutos para valer.
         </Alert>,
       )
     case 'badge':
       return frame(
         <div className="flex items-center gap-3">
-          <span className="text-md font-semibold tracking-tight">Q4 Launch</span>
+          <span className="text-md font-semibold tracking-tight">Campanha de Natal</span>
           <StatusBadge tone="success" dot="pulse">
-            Live
+            No ar
           </StatusBadge>
           <StatusBadge tone="neutral" appearance="outline">
-            Draft
+            Rascunho
           </StatusBadge>
         </div>,
       )
@@ -130,14 +130,14 @@ function Demo({ level }: { level: Level }) {
           variant="secondary"
           onClick={() =>
             toast({
-              title: 'Changes saved',
-              description: 'Your profile is up to date.',
+              title: 'Alterações salvas',
+              description: 'Seu perfil está atualizado.',
               variant: 'success',
-              action: { label: 'Undo', onClick: () => toast({ title: 'Change undone' }) },
+              action: { label: 'Desfazer', onClick: () => toast({ title: 'Alteração desfeita' }) },
             })
           }
         >
-          Save profile
+          Salvar perfil
         </Button>,
       )
     case 'error':
@@ -145,11 +145,11 @@ function Demo({ level }: { level: Level }) {
         <Button
           variant="secondary"
           onClick={async () => {
-            await alert({ title: 'Export failed', description: 'The file was larger than 50 MB. Narrow the date range and try again.' })
-            setResult('Alert acknowledged')
+            await alert({ title: 'A exportação falhou', description: 'O arquivo passou de 50 MB. Diminua o período e tente de novo.' })
+            setResult('Alerta lido')
           }}
         >
-          Export members
+          Exportar membros
         </Button>,
       )
     case 'confirm':
@@ -160,15 +160,15 @@ function Demo({ level }: { level: Level }) {
             leftIcon={<Trash2 />}
             onClick={async () => {
               const ok = await confirm({
-                title: 'Delete “Q4 Launch”?',
-                description: 'The project and its 12 screens are deleted for everyone. This can’t be undone.',
-                confirmLabel: 'Delete project',
+                title: 'Excluir “Campanha de Natal”?',
+                description: 'O projeto e as 12 telas dele serão excluídos para todos. Não dá para desfazer.',
+                confirmLabel: 'Excluir projeto',
                 tone: 'danger',
               })
-              setResult(ok ? 'Deleted' : 'Cancelled')
+              setResult(ok ? 'Excluído' : 'Cancelado')
             }}
           >
-            Delete project
+            Excluir projeto
           </Button>
           <span className="h-4 font-mono text-2xs text-fg-subtle" aria-live="polite">
             {result && `→ ${result}`}
@@ -185,7 +185,7 @@ export function FeedbackGuide() {
     <ConfirmProvider>
       <div className="flex flex-col gap-10">
         <section aria-labelledby="levels-h">
-          <SectionHeader id="levels-h" title="Six levels, from widest to narrowest" />
+          <SectionHeader id="levels-h" title="Seis níveis, do mais amplo ao mais restrito" />
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
             <ol className="flex flex-col gap-1.5">
               {levels.map((l, i) => (
@@ -213,11 +213,11 @@ export function FeedbackGuide() {
               <Demo key={level.id} level={level} />
               <dl className="flex flex-col gap-3 text-sm">
                 <div>
-                  <dt className="text-xs text-fg-subtle">Use it when</dt>
+                  <dt className="text-xs text-fg-subtle">Use quando</dt>
                   <dd className="text-fg">{level.when}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-fg-subtle">Not for</dt>
+                  <dt className="text-xs text-fg-subtle">Não use para</dt>
                   <dd className="text-fg-muted">{level.avoid}</dd>
                 </div>
               </dl>
@@ -226,7 +226,7 @@ export function FeedbackGuide() {
         </section>
 
         <section aria-labelledby="rules-h">
-          <SectionHeader id="rules-h" title="Rules" />
+          <SectionHeader id="rules-h" title="Regras" />
           <ul className="flex flex-col gap-2.5">
             {rules.map((r) => (
               <li key={r} className="flex gap-2.5 text-sm text-fg-muted">

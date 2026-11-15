@@ -4,8 +4,6 @@ import { jsx } from '~/lib/code/jsx'
 import { SegmentedControl } from './SegmentedControl'
 import { Stepper } from '../stepper/Stepper'
 import { Button } from '../button/Button'
-import source from './SegmentedControl.tsx?raw'
-import stepperSource from '../stepper/Stepper.tsx?raw'
 
 /* ---------------------------------------------------------------------- */
 /* Segmented control                                                       */
@@ -21,46 +19,46 @@ interface SegmentedDemoProps {
 
 const sets = {
   period: [
-    { value: '7d', label: '7 days' },
-    { value: '30d', label: '30 days' },
-    { value: '90d', label: '90 days' },
-    { value: '12m', label: '12 months' },
+    { value: '7d', label: '7 dias' },
+    { value: '30d', label: '30 dias' },
+    { value: '90d', label: '90 dias' },
+    { value: '12m', label: '12 meses' },
   ],
   view: [
-    { value: 'grid', label: 'Grid', icon: <LayoutGrid /> },
-    { value: 'list', label: 'List', icon: <List /> },
-    { value: 'compact', label: 'Compact', icon: <Rows3 /> },
+    { value: 'grid', label: 'Grade', icon: <LayoutGrid /> },
+    { value: 'list', label: 'Lista', icon: <List /> },
+    { value: 'compact', label: 'Compacta', icon: <Rows3 /> },
   ],
   filter: [
-    { value: 'all', label: 'All', count: 128 },
-    { value: 'open', label: 'Open', count: 24 },
-    { value: 'review', label: 'In review', count: 7 },
-    { value: 'done', label: 'Done', count: 97 },
+    { value: 'all', label: 'Todos', count: 128 },
+    { value: 'open', label: 'Abertos', count: 24 },
+    { value: 'review', label: 'Em revisão', count: 7 },
+    { value: 'done', label: 'Concluídos', count: 97 },
   ],
 }
 
 export const segmentedDefinition = defineComponent<SegmentedDemoProps>({
   id: 'segmented-control',
-  name: 'Segmented Control',
-  description: 'Single choice among a few options that apply immediately — periods, view modes, filters with counts — with a sliding thumb.',
+  name: 'Controle segmentado',
+  description: 'Escolha uma entre poucas opções que valem na hora, como período, modo de visualização ou filtro com contagem. O destaque desliza até a opção escolhida.',
   category: 'radio-groups',
-  tags: ['toggle group', 'radiogroup', 'filter', 'view switcher', 'keyboard'],
+  tags: ['alternador', 'filtro', 'período', 'modo de visualização', 'teclado', 'radiogroup'],
   addedAt: '2026-11-15T09:15:00Z',
-  files: [{ name: 'SegmentedControl.tsx', source }],
-  reference: { label: 'WAI-ARIA APG — Radio group', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
+  files: [{ name: 'SegmentedControl.tsx', path: 'components/segmented/SegmentedControl.tsx' }],
+  reference: { label: 'WAI-ARIA APG: grupo de botões de opção', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
   defaultProps: { content: 'period', size: 'md', fullWidth: false, iconOnly: false, disabledOption: false },
   controls: {
-    content: { type: 'segmented', label: 'Content', options: options('period', 'view', 'filter') },
-    size: { type: 'segmented', label: 'Size', options: options('sm', 'md') },
-    fullWidth: { type: 'boolean', label: 'Full width' },
-    iconOnly: { type: 'boolean', label: 'Icons only', description: 'View content only' },
-    disabledOption: { type: 'boolean', label: 'Disable last option' },
+    content: { type: 'segmented', label: 'Conteúdo', options: options('period', 'view', 'filter') },
+    size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md') },
+    fullWidth: { type: 'boolean', label: 'Largura total' },
+    iconOnly: { type: 'boolean', label: 'Só ícones', description: 'Vale só para o conteúdo Visualização' },
+    disabledOption: { type: 'boolean', label: 'Desativar a última opção' },
   },
   variants: [
-    { name: 'Reporting period', props: { content: 'period' } },
-    { name: 'View switcher', props: { content: 'view', iconOnly: true, size: 'sm' } },
-    { name: 'Filter with counts', props: { content: 'filter' } },
-    { name: 'Full width', props: { content: 'period', fullWidth: true } },
+    { name: 'Período do relatório', props: { content: 'period' } },
+    { name: 'Modo de visualização', props: { content: 'view', iconOnly: true, size: 'sm' } },
+    { name: 'Filtro com contagem', props: { content: 'filter' } },
+    { name: 'Largura total', props: { content: 'period', fullWidth: true } },
   ],
   Preview: ({ content, size, fullWidth, iconOnly, disabledOption }) => {
     const set = sets[content]
@@ -69,7 +67,7 @@ export const segmentedDefinition = defineComponent<SegmentedDemoProps>({
     return (
       <div className={fullWidth ? 'w-[min(520px,100%)]' : 'max-w-full'}>
         <SegmentedControl
-          label={content === 'period' ? 'Period' : content === 'view' ? 'View' : 'Status'}
+          label={content === 'period' ? 'Período' : content === 'view' ? 'Visualização' : 'Status'}
           options={opts}
           value={value}
           onValueChange={setValue}
@@ -86,8 +84,8 @@ export const segmentedDefinition = defineComponent<SegmentedDemoProps>({
     jsx(
       'SegmentedControl',
       {
-        label: 'Period',
-        options: { __raw: "[{ value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }]" },
+        label: 'Período',
+        options: { __raw: "[{ value: '7d', label: '7 dias' }, { value: '30d', label: '30 dias' }]" },
         value: { __raw: 'period' },
         onValueChange: { __raw: 'setPeriod' },
         size: p.size,
@@ -97,9 +95,9 @@ export const segmentedDefinition = defineComponent<SegmentedDemoProps>({
       { defaults: { size: 'md' }, multiline: true },
     ),
   a11y: [
-    'role="radiogroup" with role="radio" items — one Tab stop; ← → ↑ ↓ move and select, Home/End jump to the ends.',
-    'Disabled options are skipped by the arrow keys.',
-    'Icon-only items keep their text label as the accessible name.',
+    'Usa role="radiogroup" com itens role="radio": o grupo inteiro é uma só parada do Tab; ← → ↑ ↓ movem e selecionam, e Home/End vão às pontas.',
+    'As setas pulam as opções desativadas.',
+    'Itens só com ícone mantêm o texto como nome acessível, que o leitor de tela lê.',
   ],
 })
 
@@ -116,47 +114,47 @@ interface StepperDemoProps {
 }
 
 const wizard = [
-  { title: 'Account', description: 'Name and email' },
-  { title: 'Workspace', description: 'Team and URL' },
-  { title: 'Integrations', description: 'Connect your tools', optional: true },
-  { title: 'Review', description: 'Confirm and launch' },
+  { title: 'Conta', description: 'Nome e e-mail' },
+  { title: 'Espaço de trabalho', description: 'Equipe e endereço' },
+  { title: 'Integrações', description: 'Conecte suas ferramentas', optional: true },
+  { title: 'Revisão', description: 'Confirme e comece' },
 ]
 
 export const stepperDefinition = defineComponent<StepperDemoProps>({
   id: 'stepper',
-  name: 'Stepper',
-  description: 'Progress through a multi-step flow — horizontal or vertical, with completed, current, error and optional steps.',
+  name: 'Etapas',
+  description: 'Mostra em que ponto a pessoa está num processo de várias etapas, na horizontal ou na vertical. Marca as etapas concluídas, a atual, as com erro e as opcionais.',
   category: 'navigation',
-  tags: ['wizard', 'steps', 'progress', 'onboarding', 'checkout'],
+  tags: ['assistente', 'passo a passo', 'progresso', 'primeiros passos', 'finalizar compra', 'stepper', 'wizard'],
   addedAt: '2026-11-15T09:20:00Z',
-  files: [{ name: 'Stepper.tsx', source: stepperSource }],
-  reference: { label: 'MDN — aria-current="step"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current' },
+  files: [{ name: 'Stepper.tsx', path: 'components/stepper/Stepper.tsx' }],
+  reference: { label: 'MDN: aria-current="step"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current' },
   defaultProps: { orientation: 'horizontal', current: 1, descriptions: true, error: false, clickable: true },
   controls: {
-    orientation: { type: 'segmented', label: 'Orientation', options: options('horizontal', 'vertical') },
-    current: { type: 'number', label: 'Current step', min: 0, max: 4, description: '4 = all done' },
-    descriptions: { type: 'boolean', label: 'Descriptions' },
-    error: { type: 'boolean', label: 'Error on step 2' },
-    clickable: { type: 'boolean', label: 'Jump back to done steps' },
+    orientation: { type: 'segmented', label: 'Orientação', options: options('horizontal', 'vertical') },
+    current: { type: 'number', label: 'Etapa atual', min: 0, max: 4, description: '4 = tudo concluído' },
+    descriptions: { type: 'boolean', label: 'Descrições' },
+    error: { type: 'boolean', label: 'Erro na etapa 2' },
+    clickable: { type: 'boolean', label: 'Voltar a etapas concluídas' },
   },
   variants: [
-    { name: 'Onboarding', props: {} },
-    { name: 'Vertical checklist', props: { orientation: 'vertical', current: 2 } },
-    { name: 'Validation error', props: { current: 2, error: true } },
-    { name: 'Completed', props: { current: 4 } },
+    { name: 'Primeiros passos', props: {} },
+    { name: 'Lista vertical', props: { orientation: 'vertical', current: 2 } },
+    { name: 'Erro de validação', props: { current: 2, error: true } },
+    { name: 'Concluído', props: { current: 4 } },
   ],
   Preview: ({ orientation, current, descriptions, error, clickable }) => {
     const [step, setStep] = useSyncedState(current)
     const steps = wizard.map((s, i) => ({ ...s, description: descriptions ? s.description : undefined, error: error && i === 1 }))
     return (
       <div className={orientation === 'vertical' ? 'flex w-[min(560px,100%)] items-start gap-8' : 'flex w-[min(640px,100%)] flex-col gap-6'}>
-        <Stepper steps={steps} current={step} orientation={orientation} onStepClick={clickable ? setStep : undefined} label="Setup progress" />
+        <Stepper steps={steps} current={step} orientation={orientation} onStepClick={clickable ? setStep : undefined} label="Progresso da configuração" />
         <div className="flex shrink-0 justify-end gap-2">
           <Button variant="ghost" size="sm" disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))}>
-            Back
+            Voltar
           </Button>
           <Button size="sm" disabled={step >= steps.length} onClick={() => setStep(Math.min(steps.length, step + 1))}>
-            {step >= steps.length - 1 ? 'Finish' : 'Next'}
+            {step >= steps.length - 1 ? 'Concluir' : 'Avançar'}
           </Button>
         </div>
       </div>
@@ -167,7 +165,7 @@ export const stepperDefinition = defineComponent<StepperDemoProps>({
     jsx(
       'Stepper',
       {
-        steps: { __raw: "[{ title: 'Account' }, { title: 'Workspace' }, { title: 'Review' }]" },
+        steps: { __raw: "[{ title: 'Conta' }, { title: 'Espaço de trabalho' }, { title: 'Revisão' }]" },
         current: { __raw: 'step' },
         orientation: p.orientation,
         onStepClick: p.clickable ? { __raw: 'setStep' } : undefined,
@@ -175,8 +173,8 @@ export const stepperDefinition = defineComponent<StepperDemoProps>({
       { defaults: { orientation: 'horizontal' }, multiline: true },
     ),
   a11y: [
-    'A labelled <nav> with an ordered list; the current step has aria-current="step".',
-    'Each step announces its state (completed, current step, not started, needs attention).',
-    'Narrow horizontal steppers hide titles visually only — screen readers still get them — and show “Step N of M”.',
+    'Um <nav> com rótulo e uma lista numerada; a etapa atual tem aria-current="step".',
+    'Cada etapa anuncia seu estado (concluída, etapa atual, não iniciada, precisa de atenção).',
+    'Em espaços estreitos, a versão horizontal esconde os títulos só na tela (os leitores de tela continuam lendo) e mostra “Etapa N de M”.',
   ],
 })

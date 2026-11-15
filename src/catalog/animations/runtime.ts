@@ -10,13 +10,13 @@ export interface Easing {
 }
 
 export const easings: Easing[] = [
-  { id: 'standard', label: 'Standard — THOTH', bezier: [0.2, 0, 0, 1] },
-  { id: 'emphasized', label: 'Emphasized — expo out', bezier: [0.16, 1, 0.3, 1] },
-  { id: 'exit', label: 'Exit — ease in', bezier: [0.4, 0, 1, 1] },
-  { id: 'in-out', label: 'In-out', bezier: [0.65, 0, 0.35, 1] },
-  { id: 'back-out', label: 'Back out — overshoot', bezier: [0.34, 1.56, 0.64, 1] },
-  { id: 'linear', label: 'Linear', bezier: [0, 0, 1, 1] },
-  { id: 'spring', label: 'Spring (physics)' },
+  { id: 'standard', label: 'Padrão do THOTH', bezier: [0.2, 0, 0, 1] },
+  { id: 'emphasized', label: 'Enfática, freia no fim (expo out)', bezier: [0.16, 1, 0.3, 1] },
+  { id: 'exit', label: 'Saída, acelera (ease in)', bezier: [0.4, 0, 1, 1] },
+  { id: 'in-out', label: 'Suave no início e no fim (in-out)', bezier: [0.65, 0, 0.35, 1] },
+  { id: 'back-out', label: 'Passa do ponto e volta (back out)', bezier: [0.34, 1.56, 0.64, 1] },
+  { id: 'linear', label: 'Linear, velocidade constante', bezier: [0, 0, 1, 1] },
+  { id: 'spring', label: 'Mola (física)' },
 ]
 
 export const getEasing = (id: string) => easings.find((e) => e.id === id) ?? easings[0]
@@ -118,8 +118,15 @@ export const loopOptions = (loop: boolean, repeatDelay = 0.6) => (loop ? { repea
 
 /** CSS animation shorthand honouring play state. */
 export function cssAnimation(name: string, p: AnimationParams, loop: boolean, playing: boolean, iterations = loop ? 'infinite' : '1') {
+  // Longhands only: mixing the `animation` shorthand with animationPlayState makes
+  // React warn (and can drop the play state) every time playback toggles.
   return {
-    animation: `${name} ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms ${iterations} both`,
+    animationName: name,
+    animationDuration: `${p.duration}ms`,
+    animationTimingFunction: cssEasing(p.easing),
+    animationDelay: `${p.delay}ms`,
+    animationIterationCount: iterations,
+    animationFillMode: 'both',
     animationPlayState: playing ? 'running' : 'paused',
   } as const
 }

@@ -81,7 +81,7 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
     } catch (cause) {
       snapshot = { status: 'error', data: snapshot.data }
       emit()
-      dataEvents.emit('error', { message: `Could not load “${key}” from local storage.`, cause })
+      dataEvents.emit('error', { message: `Não foi possível carregar os dados salvos neste navegador (${key}). Recarregue a página para tentar de novo.`, cause })
       return snapshot.data
     }
   }
@@ -96,7 +96,9 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
     } catch (cause) {
       const quota = cause instanceof DOMException && cause.name === 'QuotaExceededError'
       dataEvents.emit('error', {
-        message: quota ? 'Storage is full — the last change was not saved.' : `Could not save “${key}”.`,
+        message: quota
+          ? 'O armazenamento do navegador está cheio e a última alteração não foi salva. Apague imagens ou trechos salvos que não usa mais.'
+          : `Não foi possível salvar a última alteração (${key}). Tente de novo em instantes.`,
         cause,
       })
     }

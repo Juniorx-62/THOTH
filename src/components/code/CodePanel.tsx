@@ -22,8 +22,8 @@ interface CodePanelProps {
   ariaLabel?: string
 }
 
-/** Tabbed code viewer with copy, download and wrap toggle. */
-export function CodePanel({ files, className, maxHeight = '520px', actions, ariaLabel = 'Code files' }: CodePanelProps) {
+/** Tabbed code viewer with copy, download and wrap toggle. Long lines wrap by default. */
+export function CodePanel({ files, className, maxHeight = '520px', actions, ariaLabel = 'Arquivos de código' }: CodePanelProps) {
   const [active, setActive] = useState(files[0]?.name ?? '')
   const { data: settings } = useSettings()
   const { toast } = useToast()
@@ -51,11 +51,11 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
         )}
         <div className="flex shrink-0 items-center gap-0.5">
           {actions}
-          <Tooltip content={settings.codeWrap ? 'Disable wrapping' : 'Wrap long lines'}>
+          <Tooltip content={settings.codeWrap ? 'Rolar para o lado em vez de quebrar as linhas' : 'Quebrar as linhas longas'}>
             <button
               type="button"
               aria-pressed={settings.codeWrap}
-              aria-label="Wrap lines"
+              aria-label="Quebrar linhas longas"
               onClick={() => updateSettings({ codeWrap: !settings.codeWrap })}
               className={cn(
                 'grid size-7 place-items-center rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring',
@@ -65,10 +65,10 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
               <WrapText className="size-3.5" aria-hidden />
             </button>
           </Tooltip>
-          <Tooltip content={`Download ${file.name}`}>
+          <Tooltip content={`Baixar ${file.name}`}>
             <button
               type="button"
-              aria-label={`Download ${file.name}`}
+              aria-label={`Baixar ${file.name}`}
               onClick={() => downloadFile(file.name, file.code)}
               className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
             >
@@ -78,8 +78,8 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
           <CopyButton
             size="sm"
             value={file.code}
-            label={`Copy ${file.name}`}
-            onCopied={(ok) => !ok && toast({ title: 'Clipboard unavailable', description: 'Your browser blocked clipboard access.', variant: 'error' })}
+            label={`Copiar ${file.name}`}
+            onCopied={(ok) => !ok && toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência. Selecione o código e copie manualmente.', variant: 'error' })}
           />
         </div>
       </div>

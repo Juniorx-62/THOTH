@@ -38,7 +38,7 @@ function TagInput({ value, onChange, id, describedBy }: { value: string[]; onCha
       {value.map((t) => (
         <span key={t} className="inline-flex h-5 items-center gap-1 rounded bg-muted pr-0.5 pl-1.5 text-xs text-fg">
           {t}
-          <button type="button" aria-label={`Remove tag ${t}`} onClick={() => onChange(value.filter((x) => x !== t))} className="grid size-4 place-items-center rounded text-fg-subtle hover:text-fg">
+          <button type="button" aria-label={`Remover a etiqueta ${t}`} onClick={() => onChange(value.filter((x) => x !== t))} className="grid size-4 place-items-center rounded text-fg-subtle hover:text-fg">
             <X className="size-3" />
           </button>
         </span>
@@ -50,7 +50,7 @@ function TagInput({ value, onChange, id, describedBy }: { value: string[]; onCha
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={onKey}
         onBlur={commit}
-        placeholder={value.length ? '' : 'motion, dashboard, typography…'}
+        placeholder={value.length ? '' : 'animação, painel, tipografia…'}
         className="h-6 min-w-24 flex-1 bg-transparent px-1 text-sm text-fg outline-none placeholder:text-fg-subtle"
       />
     </div>
@@ -97,7 +97,7 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
       pendingAssets.current.push(assetId)
       set('image', { kind: 'asset', assetId })
     } catch (err) {
-      setErrors((e) => ({ ...e, image: err instanceof Error ? err.message : 'Upload failed' }))
+      setErrors((e) => ({ ...e, image: err instanceof Error ? err.message : 'Não foi possível adicionar a imagem. Tente outro arquivo.' }))
     } finally {
       setUploading(false)
     }
@@ -126,11 +126,11 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
 
   const submit = async () => {
     const next: typeof errors = {}
-    if (!values.title.trim()) next.title = 'Give the reference a name.'
-    if (!isValidUrl(values.url.trim())) next.url = 'Enter a full URL starting with https://'
+    if (!values.title.trim()) next.title = 'Dê um nome à referência.'
+    if (!isValidUrl(values.url.trim())) next.url = 'Digite o endereço completo, começando com https://'
     let image: ReferenceImage | undefined = values.image
     if (imageMode === 'url') {
-      if (imageUrl.trim() && !isValidUrl(imageUrl.trim())) next.image = 'Image URL must start with https://'
+      if (imageUrl.trim() && !isValidUrl(imageUrl.trim())) next.image = 'O link da imagem precisa começar com https://'
       image = imageUrl.trim() ? { kind: 'url', src: imageUrl.trim() } : undefined
     }
     setErrors(next)
@@ -141,11 +141,11 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
     pendingAssets.current = pendingAssets.current.filter((id) => id !== kept)
     if (reference) {
       await updateReference(reference.id, input)
-      toast({ title: 'Reference updated', description: input.title, variant: 'success' })
+      toast({ title: 'Referência atualizada', description: input.title, variant: 'success' })
       onSaved?.(null)
     } else {
       const created = createReference(input)
-      toast({ title: 'Reference saved', description: input.title, variant: 'success' })
+      toast({ title: 'Referência salva', description: input.title, variant: 'success' })
       onSaved?.(created)
     }
     close(true)
@@ -155,16 +155,16 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
     <Dialog
       open={open}
       onOpenChange={(o) => (o ? onOpenChange(true) : close(false))}
-      title={reference ? 'Edit reference' : 'Save a reference'}
-      description="Keep the link, a screenshot and why it matters — for when you build something similar."
+      title={reference ? 'Editar referência' : 'Salvar uma referência'}
+      description="Guarde o link, uma imagem e por que essa referência é útil. Assim fica fácil consultar quando for criar algo parecido."
       size="lg"
       footer={
         <>
           <Button variant="ghost" onClick={() => close(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button onClick={() => void submit()} loading={uploading}>
-            {reference ? 'Save changes' : 'Save reference'}
+            {reference ? 'Salvar alterações' : 'Salvar referência'}
           </Button>
         </>
       }
@@ -177,16 +177,16 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
         }}
         onPaste={onPaste}
       >
-        <Field label="Name" required error={errors.title} className="sm:col-span-1">
-          {(f) => <Input {...f} data-autofocus invalid={!!errors.title} value={values.title} onChange={(e) => set('title', e.target.value)} placeholder="Linear — issue view" />}
+        <Field label="Nome" required error={errors.title} className="sm:col-span-1">
+          {(f) => <Input {...f} data-autofocus invalid={!!errors.title} value={values.title} onChange={(e) => set('title', e.target.value)} placeholder="Linear: lista de tarefas" />}
         </Field>
-        <Field label="Source URL" required error={errors.url}>
+        <Field label="Link da página" required error={errors.url}>
           {(f) => <Input {...f} invalid={!!errors.url} type="url" leading={<Link2 />} value={values.url} onChange={(e) => set('url', e.target.value)} placeholder="https://" />}
         </Field>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-fg">Image or screenshot</span>
+            <span className="text-sm font-medium text-fg">Imagem ou captura de tela</span>
             <div className="flex gap-1 text-xs">
               {(['upload', 'url'] as const).map((m) => (
                 <button
@@ -196,7 +196,7 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
                   onClick={() => setImageMode(m)}
                   className={cn('rounded px-2 py-0.5', imageMode === m ? 'bg-muted text-fg' : 'text-fg-subtle hover:text-fg')}
                 >
-                  {m === 'upload' ? 'Upload / paste' : 'Image URL'}
+                  {m === 'upload' ? 'Arquivo ou captura' : 'Link da imagem'}
                 </button>
               ))}
             </div>
@@ -221,43 +221,43 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
                     className="absolute top-2 right-2"
                     onClick={() => set('image', undefined)}
                   >
-                    Remove
+                    Remover
                   </Button>
                 </>
               ) : (
                 <button type="button" onClick={() => fileRef.current?.click()} className="flex flex-col items-center gap-1.5 p-6 text-center text-sm text-fg-muted hover:text-fg">
                   <ImagePlus className="size-5" aria-hidden />
-                  {uploading ? 'Processing…' : 'Drop an image, paste a screenshot (Ctrl/⌘ V) or browse'}
-                  <span className="text-xs text-fg-subtle">PNG, JPG, WebP, GIF, SVG · up to 15 MB · stored locally</span>
+                  {uploading ? 'Processando…' : 'Arraste uma imagem, cole uma captura de tela (Ctrl/⌘ V) ou clique para escolher um arquivo'}
+                  <span className="text-xs text-fg-subtle">PNG, JPG, WebP, GIF ou SVG · até 15 MB · fica guardada só neste navegador</span>
                 </button>
               )}
               <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => void acceptFile(e.target.files?.[0])} />
             </div>
           ) : (
-            <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="https://…/screenshot.png" aria-label="Image URL" invalid={!!errors.image} />
+            <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="https://…/captura.png" aria-label="Link da imagem" invalid={!!errors.image} />
           )}
           {errors.image && <p className="text-xs text-error">{errors.image}</p>}
         </div>
 
-        <Field label="Category">
+        <Field label="Categoria">
           {(f) => (
             <Select
               {...f}
-              aria-label="Category"
+              aria-label="Categoria"
               value={values.category}
               onValueChange={(v) => set('category', v)}
               options={referenceCategories.map((c) => ({ value: c.id, label: c.name }))}
             />
           )}
         </Field>
-        <Field label="Tags" hint="Press Enter or comma to add.">
+        <Field label="Etiquetas" hint="Tecle Enter ou vírgula para adicionar.">
           {(f) => <TagInput id={f.id} describedBy={f['aria-describedby']} value={values.tags} onChange={(t) => set('tags', t)} />}
         </Field>
-        <Field label="Description" className="sm:col-span-2">
-          {(f) => <Textarea {...f} rows={2} value={values.description} onChange={(e) => set('description', e.target.value)} placeholder="What is this?" />}
+        <Field label="Descrição" className="sm:col-span-2">
+          {(f) => <Textarea {...f} rows={2} value={values.description} onChange={(e) => set('description', e.target.value)} placeholder="O que é isto?" />}
         </Field>
-        <Field label="Personal notes" hint="What to borrow, what to avoid." className="sm:col-span-2">
-          {(f) => <Textarea {...f} rows={3} value={values.notes} onChange={(e) => set('notes', e.target.value)} placeholder="The 13px secondary text works because…" />}
+        <Field label="Anotações pessoais" hint="O que aproveitar e o que evitar." className="sm:col-span-2">
+          {(f) => <Textarea {...f} rows={3} value={values.notes} onChange={(e) => set('notes', e.target.value)} placeholder="O texto secundário de 13 px funciona porque…" />}
         </Field>
         <button type="submit" className="hidden" aria-hidden tabIndex={-1} />
       </form>

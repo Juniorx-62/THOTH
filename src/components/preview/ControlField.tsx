@@ -71,7 +71,8 @@ export function ControlField({ name, control, value, onChange }: ControlFieldPro
           />
           <span className="w-16 shrink-0 text-right font-mono text-xs text-fg-muted tabular-nums">
             {Number(value)}
-            {control.unit ?? ''}
+            {/* Unidades com letras levam espaço ("300 ms"); símbolos ficam colados ("50%", "45°"). */}
+            {control.unit ? (/^[a-z]/i.test(control.unit) ? ` ${control.unit}` : control.unit) : ''}
           </span>
         </div>
       )}

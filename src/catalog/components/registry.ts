@@ -20,6 +20,9 @@ import { datePickerDefinition } from './date-picker/definition'
 import { choiceCardsDefinition, moneyInputDefinition, numberFieldDefinition, passwordFieldDefinition, sliderDefinition } from './number-field/definition'
 import { dropzoneDefinition, tagInputDefinition, toggleGroupDefinition } from './tag-input/definition'
 import { bannerQueueDefinition, contextMenuDefinition, hoverCardDefinition, timelineDefinition, tourDefinition } from './context-menu/definition'
+import { extraForms } from './registry-extra-forms'
+import { extraStructure } from './registry-extra-structure'
+import { extraVisual } from './registry-extra-visual'
 
 /**
  * Every component in the library, in catalogue order.
@@ -76,4 +79,7 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   emptyStateDefinition,
   barChartDefinition,
   lineChartDefinition,
+  ...extraForms,
+  ...extraStructure,
+  ...extraVisual,
 ]

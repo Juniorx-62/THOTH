@@ -64,7 +64,7 @@ export type CalendarProps = CommonProps &
  * Enter or Space selects. Ranges preview under the pointer while picking.
  */
 export function Calendar(props: CalendarProps) {
-  const { min, max, isDisabled, weekStartsOn = 0, locale = 'en-US', defaultMonth, autoFocus, className } = props
+  const { min, max, isDisabled, weekStartsOn = 0, locale = 'pt-BR', defaultMonth, autoFocus, className } = props
   const today = useToday()
   const selected = props.mode === 'range' ? props.value?.start : props.value
   const [month, setMonth] = useState<Date | null>(() => (selected ?? defaultMonth ?? null))
@@ -166,13 +166,13 @@ export function Calendar(props: CalendarProps) {
   return (
     <div className={cx('w-[17.5rem] select-none', className)}>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <button type="button" aria-label="Previous month" className={navButton} onClick={() => shiftMonth(-1)}>
+        <button type="button" aria-label="Mês anterior" className={navButton} onClick={() => shiftMonth(-1)}>
           <ChevronLeft className="size-4" aria-hidden />
         </button>
         <h2 aria-live="polite" className="text-sm font-medium text-fg first-letter:uppercase">
           {fmt.caption.format(month)}
         </h2>
-        <button type="button" aria-label="Next month" className={navButton} onClick={() => shiftMonth(1)}>
+        <button type="button" aria-label="Próximo mês" className={navButton} onClick={() => shiftMonth(1)}>
           <ChevronRight className="size-4" aria-hidden />
         </button>
       </div>
@@ -181,7 +181,7 @@ export function Calendar(props: CalendarProps) {
           <tr>
             {weekdays.map((w) => (
               <th key={w.getDay()} scope="col" abbr={fmt.weekdayLong.format(w)} className="h-8 text-2xs font-medium text-fg-subtle">
-                {fmt.weekdayShort.format(w).slice(0, 2)}
+                {fmt.weekdayShort.format(w).slice(0, 3)}
               </th>
             ))}
           </tr>

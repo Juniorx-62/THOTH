@@ -64,7 +64,7 @@ export function SkeletonPreset({ preset, animation = 'shimmer', rows = 4 }: Skel
   const a = animation
   if (preset === 'profile')
     return (
-      <div role="status" aria-label="Loading profile" className="flex items-center gap-3">
+      <div role="status" aria-label="Carregando perfil" className="flex items-center gap-3">
         <Skeleton shape="circle" width={40} animation={a} />
         <div className="flex flex-1 flex-col gap-2">
           <Skeleton shape="text" width="40%" animation={a} />
@@ -74,7 +74,7 @@ export function SkeletonPreset({ preset, animation = 'shimmer', rows = 4 }: Skel
     )
   if (preset === 'list')
     return (
-      <div role="status" aria-label="Loading list" className="flex flex-col divide-y divide-border">
+      <div role="status" aria-label="Carregando lista" className="flex flex-col divide-y divide-border">
         {Array.from({ length: rows }, (_, i) => (
           <div key={i} className="flex items-center gap-3 py-3">
             <Skeleton width={32} height={32} animation={a} />
@@ -89,7 +89,7 @@ export function SkeletonPreset({ preset, animation = 'shimmer', rows = 4 }: Skel
     )
   if (preset === 'table')
     return (
-      <div role="status" aria-label="Loading table" className="flex flex-col gap-3">
+      <div role="status" aria-label="Carregando tabela" className="flex flex-col gap-3">
         <Skeleton height={28} animation={a} />
         {Array.from({ length: rows }, (_, i) => (
           <div key={i} className="grid grid-cols-[2fr_1fr_1fr_80px] gap-4">
@@ -102,7 +102,7 @@ export function SkeletonPreset({ preset, animation = 'shimmer', rows = 4 }: Skel
       </div>
     )
   return (
-    <div role="status" aria-label="Loading card" className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4">
+    <div role="status" aria-label="Carregando cartão" className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4">
       <Skeleton height={120} animation={a} className="rounded-lg" />
       <SkeletonText lines={3} animation={a} />
       <div className="flex gap-2">
@@ -166,7 +166,7 @@ export interface SkeletonFromProps {
  * Render it with placeholder data of realistic length. Mark extra shapes
  * with `data-bone`.
  */
-export function SkeletonFrom({ loading, animation = 'shimmer', label = 'Loading', className, children }: SkeletonFromProps) {
+export function SkeletonFrom({ loading, animation = 'shimmer', label = 'Carregando', className, children }: SkeletonFromProps) {
   return (
     <div data-skeleton={loading ? animation : undefined} aria-busy={loading || undefined} inert={loading || undefined} className={className}>
       <style>{autoCss}</style>

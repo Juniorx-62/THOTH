@@ -37,7 +37,7 @@ export function Breadcrumbs({ items, separator = 'chevron', maxItems = 0, render
     )
 
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label="Trilha de navegação" className={className}>
       <ol className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm">
         {visible.map((crumb, i) => {
           const last = i === visible.length - 1
@@ -48,7 +48,7 @@ export function Breadcrumbs({ items, separator = 'chevron', maxItems = 0, render
                   <button
                     type="button"
                     onClick={() => setExpanded(true)}
-                    aria-label="Show full path"
+                    aria-label="Mostrar o caminho completo"
                     className="grid size-6 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <Ellipsis className="size-4" aria-hidden />

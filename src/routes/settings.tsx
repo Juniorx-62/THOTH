@@ -10,11 +10,11 @@ import { clearHistory, useHistory } from '~/data/stores/history'
 import { clearSeededReferences, useReferences } from '~/data/stores/references'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import type { MotionPreference, PreviewBackground, ThemePreference } from '~/data/types'
-import { downloadFile, formatBytes } from '~/lib/utils'
+import { downloadFile, formatBytes, pluralize } from '~/lib/utils'
 
 export const Route = createFileRoute('/settings')({
-  head: () => ({ meta: [{ title: 'Settings · THOTH' }] }),
-  staticData: { crumb: 'Settings' },
+  head: () => ({ meta: [{ title: 'Configurações · THOTH' }] }),
+  staticData: { crumb: 'Configurações' },
   component: SettingsPage,
 })
 
@@ -44,7 +44,7 @@ function SettingsPage() {
   const refreshStorage = () => void estimateStorage().then(setStorage)
   useEffect(() => {
     refreshStorage()
-    void getBackend().then((b) => setDriver(b.driver.name === 'indexeddb' ? 'IndexedDB' : b.driver.name === 'localstorage' ? 'localStorage (no images)' : 'Memory only — nothing persists'))
+    void getBackend().then((b) => setDriver(b.driver.name === 'indexeddb' ? 'IndexedDB' : b.driver.name === 'localstorage' ? 'localStorage (sem imagens)' : 'Só na memória: nada fica salvo'))
   }, [])
 
   const exportData = async () => {
@@ -52,9 +52,9 @@ function SettingsPage() {
     try {
       const backup = await createBackup()
       downloadFile(`thoth-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), 'application/json')
-      toast({ title: 'Backup downloaded', description: `${Object.keys(backup.assets).length} images included`, variant: 'success' })
+      toast({ title: 'Cópia de segurança baixada', description: pluralize(Object.keys(backup.assets).length, 'imagem incluída', 'imagens incluídas'), variant: 'success' })
     } catch (e) {
-      toast({ title: 'Backup failed', description: e instanceof Error ? e.message : String(e), variant: 'error' })
+      toast({ title: 'Não foi possível criar a cópia de segurança', description: e instanceof Error ? e.message : String(e), variant: 'error' })
     } finally {
       setBusy(false)
     }
@@ -65,10 +65,14 @@ function SettingsPage() {
     setBusy(true)
     try {
       await restoreBackup(JSON.parse(await file.text()))
-      toast({ title: 'Backup restored', variant: 'success' })
+      toast({ title: 'Cópia de segurança restaurada', variant: 'success' })
       refreshStorage()
     } catch (e) {
-      toast({ title: 'Restore failed', description: e instanceof Error ? e.message : 'Invalid file', variant: 'error' })
+      toast({
+        title: 'Não foi possível restaurar',
+        description: e instanceof Error ? e.message : 'Arquivo inválido. Escolha uma cópia de segurança exportada pelo THOTH.',
+        variant: 'error',
+      })
     } finally {
       setBusy(false)
       if (fileRef.current) fileRef.current.value = ''
@@ -79,120 +83,132 @@ function SettingsPage() {
 
   return (
     <Page className="max-w-4xl">
-      <PageHeader eyebrow="Workspace" title="Settings" description="Preferences and your local data. Changes save automatically." />
+      <PageHeader
+        eyebrow="Espaço de trabalho"
+        title="Configurações"
+        description="Escolha o tema, o nível de movimento e o jeito de mostrar o código, e cuide dos dados guardados neste navegador. As mudanças são salvas na hora."
+      />
 
-      <Section title="Appearance" description="Dark is THOTH’s home; light is fully supported.">
+      <Section title="Aparência" description="O THOTH foi pensado para o tema escuro, mas o claro funciona em tudo.">
         <RadioGroup
-          label="Theme"
+          label="Tema"
           orientation="horizontal"
           variant="cards"
           value={settings.theme}
           onValueChange={(v) => updateSettings({ theme: v as ThemePreference })}
           options={[
-            { value: 'dark', label: 'Dark', description: 'Carbon & papyrus' },
-            { value: 'light', label: 'Light', description: 'Papyrus & ink' },
-            { value: 'system', label: 'System', description: 'Follow the OS' },
+            { value: 'dark', label: 'Escuro', description: 'Carvão e papiro' },
+            { value: 'light', label: 'Claro', description: 'Papiro e tinta' },
+            { value: 'system', label: 'Do sistema', description: 'Segue o tema do seu computador ou celular' },
           ]}
         />
         <RadioGroup
-          label="Preview canvas background"
+          label="Fundo das prévias"
           orientation="horizontal"
           value={settings.previewBackground}
           onValueChange={(v) => updateSettings({ previewBackground: v as PreviewBackground })}
           options={[
-            { value: 'grid', label: 'Construction grid' },
-            { value: 'plain', label: 'Plain' },
-            { value: 'checker', label: 'Checkerboard' },
+            { value: 'grid', label: 'Grade' },
+            { value: 'plain', label: 'Liso' },
+            { value: 'checker', label: 'Xadrez' },
           ]}
         />
       </Section>
 
-      <Section title="Motion" description="Animation Lab demos never autoplay when motion is reduced — you can still play them on purpose.">
+      <Section title="Movimento" description="Com o movimento reduzido, as demonstrações de Animações não começam sozinhas, mas você ainda pode reproduzi-las quando quiser.">
         <RadioGroup
-          label="Animation"
+          label="Movimento na interface"
           hideLabel
           value={settings.motion}
           onValueChange={(v) => updateSettings({ motion: v as MotionPreference })}
           options={[
-            { value: 'system', label: 'Follow system', description: 'Respects prefers-reduced-motion.' },
-            { value: 'reduce', label: 'Reduce motion', description: 'Interface transitions become instant.' },
-            { value: 'full', label: 'Full motion', description: 'Ignore the OS setting inside THOTH.' },
+            { value: 'system', label: 'Seguir o sistema', description: 'Usa a preferência de movimento do seu computador ou celular (prefers-reduced-motion).' },
+            { value: 'reduce', label: 'Movimento reduzido', description: 'As transições da interface ficam instantâneas.' },
+            { value: 'full', label: 'Movimento completo', description: 'Ignora a preferência do sistema dentro do THOTH.' },
           ]}
         />
       </Section>
 
-      <Section title="Code" description="Defaults for code panels and the Code Playground.">
-        <Switch checked={settings.codeWrap} onCheckedChange={(v) => updateSettings({ codeWrap: v })} label="Wrap long lines" description="Applies to every code panel." labelPosition="start" />
-        <Switch checked={settings.autoRunCode} onCheckedChange={(v) => updateSettings({ autoRunCode: v })} label="Auto-run in Code Playground" description="Re-renders the sandbox 0.7s after you stop typing." labelPosition="start" />
-        <Switch checked={settings.sidebarCollapsed} onCheckedChange={(v) => updateSettings({ sidebarCollapsed: v })} label="Collapse sidebar" description="Shortcut: [" labelPosition="start" />
+      <Section title="Código" description="Como o código aparece nos painéis e no Editor de código.">
+        <Switch checked={settings.codeWrap} onCheckedChange={(v) => updateSettings({ codeWrap: v })} label="Quebrar linhas longas" description="Vale para todos os painéis de código." labelPosition="start" />
+        <Switch
+          checked={settings.autoRunCode}
+          onCheckedChange={(v) => updateSettings({ autoRunCode: v })}
+          label="Executar ao editar, no Editor de código"
+          description="Atualiza a prévia 0,7 s depois que você para de digitar."
+          labelPosition="start"
+        />
+        <Switch checked={settings.sidebarCollapsed} onCheckedChange={(v) => updateSettings({ sidebarCollapsed: v })} label="Recolher o menu lateral" description="Atalho: [" labelPosition="start" />
       </Section>
 
-      <Section title="Data" description="THOTH is local-first: everything lives in this browser. Back it up to move it elsewhere.">
+      <Section title="Dados" description="Tudo o que você cria no THOTH fica guardado neste navegador. Para levar seus dados a outro navegador ou computador, exporte uma cópia de segurança.">
         <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
           <div className="flex items-center gap-3">
             <Database className="size-4 text-fg-subtle" aria-hidden />
-            <span className="text-sm text-fg">Storage</span>
+            <span className="text-sm text-fg">Armazenamento</span>
             <span className="ml-auto font-mono text-xs text-fg-muted">{driver}</span>
           </div>
           {storage && storage.quota > 0 ? (
             <Progress
               size="sm"
-              label={`${formatBytes(storage.usage)} used of ${formatBytes(storage.quota)} available to this site`}
+              label={`${formatBytes(storage.usage)} usados de ${formatBytes(storage.quota)} disponíveis para este site`}
               value={Math.max(0.5, (storage.usage / storage.quota) * 100)}
             />
           ) : (
-            <p className="text-xs text-fg-subtle">This browser does not report storage usage.</p>
+            <p className="text-xs text-fg-subtle">Este navegador não informa quanto espaço está em uso.</p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button leftIcon={<Download />} onClick={() => void exportData()} loading={busy}>
-            Export backup
+            Exportar cópia de segurança
           </Button>
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void importData(e.target.files?.[0])} />
           <Button variant="secondary" leftIcon={<Upload />} onClick={() => fileRef.current?.click()} disabled={busy}>
-            Restore backup
+            Restaurar cópia de segurança
           </Button>
         </div>
         <div className="flex flex-col divide-y divide-border rounded-xl border border-border">
           <div className="flex flex-wrap items-center gap-3 p-3">
             <History className="size-4 text-fg-subtle" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="text-sm text-fg">Viewing history</span>
-              <span className="text-xs text-fg-subtle">{history.entries.length} entries power “Continue” and suggestions.</span>
+              <span className="text-sm text-fg">Histórico do que você abriu</span>
+              <span className="text-xs text-fg-subtle">
+                {pluralize(history.entries.length, 'item guardado', 'itens guardados')}. O Início e a busca usam essa lista para mostrar o que você abriu por último.
+              </span>
             </div>
-            <Button variant="ghost" size="sm" disabled={!history.entries.length} onClick={() => (clearHistory(), toast({ title: 'History cleared' }))}>
-              Clear
+            <Button variant="ghost" size="sm" disabled={!history.entries.length} onClick={() => (clearHistory(), toast({ title: 'Histórico apagado' }))}>
+              Limpar
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-3 p-3">
             <HardDrive className="size-4 text-fg-subtle" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="text-sm text-fg">Starter references</span>
-              <span className="text-xs text-fg-subtle">{seeded} references shipped with THOTH.</span>
+              <span className="text-sm text-fg">Referências de exemplo</span>
+              <span className="text-xs text-fg-subtle">{pluralize(seeded, 'referência que já vem', 'referências que já vêm')} com o THOTH, em Inspirações.</span>
             </div>
-            <Button variant="ghost" size="sm" disabled={!seeded} onClick={() => (clearSeededReferences(), toast({ title: 'Starter references removed' }))}>
-              Remove
+            <Button variant="ghost" size="sm" disabled={!seeded} onClick={() => (clearSeededReferences(), toast({ title: 'Referências de exemplo removidas' }))}>
+              Remover
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-3 p-3">
             <RotateCcw className="size-4 text-error" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="text-sm text-fg">Reset THOTH</span>
-              <span className="text-xs text-fg-subtle">Deletes favourites, references, images, snippets, token sets and settings.</span>
+              <span className="text-sm text-fg">Voltar o THOTH ao padrão</span>
+              <span className="text-xs text-fg-subtle">Apaga favoritos, referências, imagens, trechos salvos, conjuntos de tokens e configurações.</span>
             </div>
             <Button variant="destructive" size="sm" leftIcon={<Trash2 />} onClick={() => setConfirmReset(true)}>
-              Reset…
+              Voltar ao padrão…
             </Button>
           </div>
         </div>
       </Section>
 
-      <Section title="About" description="Frontend Design Laboratory.">
+      <Section title="Sobre" description="Laboratório de design de interfaces.">
         <div className="flex flex-col gap-3">
           <ThothLogo size={28} />
           <p className="text-sm text-fg-muted">
-            Version 0.1.0 · React 19 · TanStack Start · Tailwind CSS 4 · Motion. Brand assets and guidelines live in <code className="font-mono text-xs">/brand</code>; project docs in{' '}
-            <code className="font-mono text-xs">README.md</code> and <code className="font-mono text-xs">/docs</code>.
+            Versão 0.1.0 · React 19 · TanStack Start · Tailwind CSS 4 · Motion. Os arquivos e as regras da marca ficam em <code className="font-mono text-xs">/brand</code>; a documentação do
+            projeto, em <code className="font-mono text-xs">README.md</code> e <code className="font-mono text-xs">/docs</code>.
           </p>
         </div>
       </Section>
@@ -200,14 +216,14 @@ function SettingsPage() {
       <Dialog
         open={confirmReset}
         onOpenChange={setConfirmReset}
-        title="Reset all THOTH data?"
-        description="This permanently deletes everything stored in this browser. Export a backup first if you might need it. This cannot be undone."
+        title="Apagar todos os dados do THOTH?"
+        description="Tudo o que está guardado neste navegador será apagado, e isso não pode ser desfeito. Se puder precisar desses dados, exporte uma cópia de segurança antes. Depois, o THOTH volta só com o conteúdo de exemplo."
         size="sm"
         dismissible={false}
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmReset(false)}>
-              Cancel
+              Cancelar
             </Button>
             <Button
               variant="destructive"
@@ -218,10 +234,10 @@ function SettingsPage() {
                 setBusy(false)
                 setConfirmReset(false)
                 refreshStorage()
-                toast({ title: 'THOTH was reset', description: 'Starter content was restored.' })
+                toast({ title: 'O THOTH voltou ao padrão', description: 'Seus dados foram apagados e o conteúdo de exemplo foi restaurado.' })
               }}
             >
-              Delete everything
+              Apagar tudo
             </Button>
           </>
         }

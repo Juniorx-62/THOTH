@@ -2,28 +2,40 @@
   <img src="brand/logo/thoth-on-color.svg" alt="THOTH" width="260">
 </p>
 
-<p align="center"><strong>Frontend Design Laboratory</strong> · componentes, animações, layouts, design tokens, código e referências num só lugar.</p>
+<p align="center"><strong>Laboratório de front-end</strong> · componentes, animações, telas, tokens de design, código e referências num só lugar.</p>
 
 ---
 
-THOTH é um laboratório pessoal de frontend, local-first. Tudo o que aparece nele funciona: os previews renderizam os componentes reais, o código exibido é o arquivo-fonte de verdade (importado com `?raw`), as animações têm controles ao vivo e o Code Playground executa código num iframe isolado.
+O THOTH é um laboratório pessoal de front-end, que guarda tudo no próprio navegador (local-first). Tudo o que aparece nele funciona de verdade:
 
-## Módulos
+- as prévias mostram os componentes reais;
+- o código exibido é o arquivo-fonte de verdade, importado com `?raw`;
+- as animações têm controles ao vivo;
+- o Editor de código roda o seu código num ambiente isolado.
+
+A interface é em português e foi escrita para que até quem não programa entenda cada tela (guia em [docs/TEXTOS.md](docs/TEXTOS.md)).
+
+## Áreas
 
 | Área | Rota | O que faz |
 | --- | --- | --- |
-| **Dashboard** | `/` | Contagens reais da biblioteca, histórico recente, favoritos, adicionados recentemente e sugestões baseadas no que você abre |
-| **Component Library** | `/components` | 48 componentes em 25 categorias, com preview vivo, variantes, estados, props, código, dependências, referência e favoritos |
-| **Playground** | `/playground/:id` | Preview em destaque, painel de propriedades gerado por schema, tema claro/escuro, fundos, larguras de viewport e código ao vivo |
-| **Animation Lab** | `/animations` | 37 receitas em 10 categorias, com play/pause/restart, duração, delay, easing (com curva), parâmetros extras e código ao vivo; respeita `prefers-reduced-motion` |
-| **Design System Studio** | `/design-system` | Edição de cores (com checagem de contraste WCAG), tipografia, espaçamento, raios, sombras, bordas e opacidade; preview em componentes reais; exporta CSS ou JSON |
-| **Layout Gallery** | `/layouts` | 15 telas SaaS/admin responsivas (via container queries), com anatomia e código |
-| **Guides** | `/guides` | Padrões que atravessam componentes, com exemplos ao vivo: hierarquia de feedback e os quatro estados de dados |
-| **Code Playground** | `/code` | CodeMirror, vários arquivos, execução real em sandbox (HTML/CSS/JS offline; React/TSX via sucrase + esm.sh), console e dependências detectadas, snippets salvos |
-| **Inspiration Board** | `/inspiration` | Referências com URL, screenshot (upload, colagem ou URL), categoria, tags, descrição e notas, além de busca, filtros e favoritos |
-| **Favorites** · **Settings** | `/favorites` · `/settings` | Favoritos de tudo; tema, movimento, backup/restauração, reset |
+| **Início** | `/` | Explica o que é o THOTH e como usar ("Encontre, Teste, Copie", com demonstrações que funcionam), mostra uma vitrine ao vivo e o seu espaço: o que você viu por último, favoritos e sugestões |
+| **Componentes** | `/components` | 73 componentes React em 27 categorias. Cada um tem prévia ao vivo, variações, estados, propriedades, código-fonte, dependências, referência e favoritos, além de verificação automática de acessibilidade e **Copiar para IA** |
+| **Kit HTML** | `/kit` | 85 componentes e telas em HTML, CSS e JavaScript puro (biblioteca Orthos UI). Cada um traz demonstração isolada, código pronto (HTML, página completa, CSS e JS só do componente, arquivo único), opções, guia de uso e acessibilidade. Serve para qualquer site, sem React |
+| **Área de testes** | `/playground/:id` | Prévia em destaque e painel de propriedades. O link guarda a configuração, para reabrir ou compartilhar. Também troca tema claro e escuro, fundos, largura de tela e contornos, e mostra o código ao vivo |
+| **Animações** | `/animations` | 51 animações em 10 categorias. Cada uma toca sozinha ao aparecer na tela e repete com o mouse em cima. Tem reproduzir, pausar e reiniciar, duração, atraso, curva de aceleração e código ao vivo, e respeita o movimento reduzido |
+| **Modelos de tela** | `/layouts` | 25 telas completas (painéis, login, loja, apresentação, calendário, caixa de entrada…), responsivas por container queries, com anatomia e código |
+| **Guias** | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
+| **Editor de código** | `/code` | CodeMirror com vários arquivos e execução isolada: HTML/CSS/JS funciona offline, React/TSX via sucrase + esm.sh. Tem console, dependências detectadas e trechos salvos. Abre componentes React e do Kit HTML |
+| **Sistema de design** | `/design-system` | Edição de cores (com verificação de contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com prévia em componentes reais. Exporta CSS ou JSON |
+| **Inspirações** | `/inspiration` | Referências com URL, imagem (envio, colagem ou URL), categoria, etiquetas, descrição e notas, com busca, filtros e favoritos |
+| **Favoritos** · **Configurações** | `/favorites` · `/settings` | Favoritos de tudo; tema, movimento, código, cópia de segurança, restauração e volta ao padrão |
 
-Também em toda a aplicação: busca global (⌘K / Ctrl+K), atalhos ao estilo Linear (`g c`, `g a`…, `?` mostra a lista), breadcrumbs, toasts, skeletons, estados vazios e navegação por teclado.
+Também em todo o THOTH:
+
+- Busca global (Ctrl K / ⌘K) e atalhos de teclado (`g c`, `g k`, `g a`…; `?` mostra a lista).
+- Trilha de navegação, avisos, esqueletos de carregamento, estados vazios e navegação por teclado.
+- Blocos de código que quebram as linhas longas em vez de rolar para o lado.
 
 ## Stack
 
@@ -33,13 +45,13 @@ Dependências adicionais, cada uma com motivo:
 
 | Pacote | Por quê |
 | --- | --- |
-| `codemirror` + `@codemirror/*` | Editor real (undo, indentação, busca, autocomplete) no Code Playground |
-| `@lezer/*` | O mesmo parser do editor faz o syntax highlighting estático de todos os blocos de código |
-| `sucrase` | Transpila TSX/JSX no navegador para executar React no sandbox (carregado sob demanda) |
+| `codemirror` + `@codemirror/*` | Editor real (desfazer, indentação, busca, autocompletar) no Editor de código |
+| `@lezer/*` | O mesmo analisador do editor colore todos os blocos de código estáticos |
+| `sucrase` | Transpila TSX/JSX no navegador para rodar React no ambiente isolado (carregado sob demanda) |
 | `@fontsource-variable/geist(-mono)` | Fontes da marca empacotadas: funcionam offline |
 | `nitro` | Adaptador de deploy do TanStack Start (gera o servidor para Node, Vercel e outros) |
 
-Não há bibliotecas de componentes, de gráficos nem de estado: tudo isso foi implementado no projeto.
+Não há bibliotecas de componentes, de gráficos nem de estado: tudo isso foi implementado no projeto. O Kit HTML é a biblioteca Orthos UI (HTML, CSS e JS puro), servida como arquivos estáticos em `public/kit/`.
 
 ## Executar
 
@@ -64,11 +76,17 @@ bun run preview
 | Script | Descrição |
 | --- | --- |
 | `dev` | Servidor de desenvolvimento com SSR e HMR |
-| `build` | Build de produção (client + SSR) em `dist/` |
+| `build` | Build de produção (cliente + SSR) |
 | `preview` | Serve o build de produção |
 | `start` | Roda o servidor Node gerado em `.output/` |
 | `typecheck` | `tsc --noEmit` |
 | `brand` | Regenera logos, ícones e tokens a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
+| `kit:import` | Importa o Kit HTML de uma pasta do Orthos UI (`bun run kit:import <pasta>`) |
+| `kit:thumbs` | Gera as miniaturas do Kit HTML nos temas claro e escuro |
+| `kit:video` | Gera (ou, com `--fix`, corrige) a versão leve do vídeo da demo do player |
+| `check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo vazando da tela |
+
+Os scripts `kit:*` e `check:pages` usam o Chrome (ou o Edge) instalado no computador. Se ele estiver em outro lugar, defina `CHROME_PATH`.
 
 ## Deploy
 
@@ -81,32 +99,38 @@ O build usa o **Nitro**, que detecta o ambiente de hospedagem:
 
 ```
 brand/                      Identidade visual (fonte de verdade da marca)
-  geometry.ts               Geometria do símbolo e wordmark (28 dígitos = 1 côvado)
+  geometry.ts               Geometria do símbolo e do logotipo
   tokens/source.ts          Tokens → gera colors.css, typography.css, design-tokens.css, tailwind.css, tokens.json
   logo/  icons/             SVGs gerados (+ concepts/ com as direções exploradas)
   guidelines/               brand-guidelines.md, logo-usage.md, visual-language.md
-scripts/generate-brand.ts   Gerador de todos os artefatos de marca
-public/                     favicon, ícones PNG/SVG, manifest
-docs/                       ARCHITECTURE.md, ADDING_CONTENT.md, CONVENTIONS.md
+scripts/
+  generate-brand.ts         Gerador de todos os artefatos de marca
+  import-orthos.mjs         Importador do Kit HTML; kit-thumbs.mjs e kit-video.mjs completam a mídia
+  check-pages.mjs           Varredura de páginas (console e largura) no desktop e no celular
+  lib/chrome.mjs            Cliente mínimo do Chrome DevTools Protocol, sem dependências
+public/                     favicon, ícones e manifest
+  kit/                      orthos.css, orthos.js, fotos e miniaturas do Kit HTML
+docs/                       ARCHITECTURE.md, ADDING_CONTENT.md, CONVENTIONS.md, TEXTOS.md
 src/
   routes/                   Rotas (TanStack file routes); code.lazy.tsx separa o editor
-  catalog/                  Conteúdo estático: registries de componentes, animações, layouts e exemplos
-    components/<nome>/      Componente.tsx (código real, copiável) + definition.tsx (metadados, controles, variantes)
-    animations/             runtime.ts (easings, playback) + definitions/
+  catalog/                  Conteúdo estático: registries de componentes, Kit HTML, animações, telas e exemplos
+    components/<id>/        Componente.tsx (código real, copiável) + definition.tsx (metadados, controles, variações)
+    kit/                    items.json (lista) + data/<id>.json (detalhe sob demanda)
+    animations/             runtime.ts (curvas, reprodução) + definitions/
     layouts/                screens/ + parts.tsx + registry.ts
-    examples/               Projetos iniciais do Code Playground
+    examples/               Projetos iniciais do Editor de código
   data/                     Camada de dados local-first
     persistence/            Drivers: IndexedDB → localStorage → memória
-    stores/                 favoritos, histórico, referências (+ imagens), settings, snippets, token sets
+    stores/                 favoritos, histórico, referências (+ imagens), configurações, trechos, token sets
     models/token-set.ts     Modelo de token set, conversão para CSS vars, exportação
-    backup.ts               Exportar, restaurar e resetar
+    backup.ts               Exportar, restaurar e voltar ao padrão
   components/
     ui/                     UI kit do app (reexporta os componentes do catálogo)
-    app/                    Shell: sidebar, header, command palette, atalhos, preferências
+    app/                    Estrutura: menu lateral, cabeçalho, busca, atalhos, preferências
     code/  preview/         CodeBlock, CodePanel, PreviewCanvas, ControlField
     brand/                  <ThothSymbol/>, <ThothLogo/>
-  features/                 Lógica e partes específicas de cada módulo
-  lib/                      Utilitários: busca, cor/contraste, hotkeys, JSX, dependências, highlighter
+  features/                 Lógica e partes de cada área (dashboard, kit, library, code-playground…)
+  lib/                      Utilitários: busca, cor/contraste, atalhos, JSX, dependências, colorização, in-view
   styles/                   app.css (Tailwind + tokens + utilitários da marca), code.css
 ```
 
@@ -114,30 +138,38 @@ A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Dados e persistência
 
-Local-first: favoritos, histórico, referências (com screenshots em IndexedDB), snippets, token sets e preferências ficam no navegador. A UI nunca acessa o storage diretamente. Ela usa *stores* com uma API de domínio, que falam com um `PersistenceDriver`. Para ter um backend no futuro, basta implementar um driver HTTP (veja [ARCHITECTURE.md](docs/ARCHITECTURE.md#backend-futuro)). O backup completo (JSON, com as imagens) fica em **Settings → Data**.
+Favoritos, histórico, referências (com imagens no IndexedDB), trechos salvos, token sets e preferências ficam no navegador. A interface nunca acessa o armazenamento diretamente: ela usa *stores* com uma API de domínio, que falam com um `PersistenceDriver`. Para ter um servidor no futuro, basta implementar um driver HTTP (veja [ARCHITECTURE.md](docs/ARCHITECTURE.md#backend-futuro)). A cópia de segurança completa (JSON, com as imagens) fica em **Configurações → Dados**.
 
 ## Como adicionar conteúdo
 
 [docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md) mostra passo a passo como adicionar:
 
-- novos componentes e categorias
-- novas animações
-- novos layouts
-- exemplos do Code Playground
-- referências (pela UI, ou como conteúdo inicial)
+- componentes e categorias
+- animações
+- modelos de tela
+- exemplos do Editor de código
+- a atualização do Kit HTML
+- referências (pela interface, ou como conteúdo inicial)
 
 ## Convenções
 
-[docs/CONVENTIONS.md](docs/CONVENTIONS.md): tokens em vez de cores fixas, componentes copiáveis, acessibilidade, nomenclatura e estrutura de arquivos.
+[docs/CONVENTIONS.md](docs/CONVENTIONS.md) trata de tokens em vez de cores fixas, componentes copiáveis, acessibilidade, nomenclatura e estrutura de arquivos. Os textos da interface seguem [docs/TEXTOS.md](docs/TEXTOS.md).
 
 ## Marca
 
 Identidade visual completa em [brand/guidelines/brand-guidelines.md](brand/guidelines/brand-guidelines.md).
 
+## Créditos
+
+- **Kit HTML:** biblioteca Orthos UI. Os ícones das demos são do Hugeicons (MIT).
+- **Fotos:** Unsplash, sob a Licença da Unsplash ([créditos](public/kit/assets/fotos/CREDITOS.md)).
+- **Vídeo:** Pexels, sob a Licença do Pexels ([crédito](public/kit/assets/video/CREDITOS.md)). O THOTH usa uma versão reduzida de 20 segundos.
+
 ## Limitações conhecidas
 
-- **Execução de React no Code Playground precisa de internet**: React, Motion, Lucide e o Tailwind do sandbox vêm de esm.sh e jsDelivr. Projetos HTML/CSS/JS rodam offline.
-- O posicionamento flutuante (tooltip, popover, menu, select) é próprio: vira de lado e se mantém dentro da viewport, mas não segue elementos dentro de containers com scroll aninhado durante transformações complexas.
-- Imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px em WebP, e o uso aparece em Settings.
-- Sem sincronização entre dispositivos (por design, nesta versão); use o backup JSON.
-- O bundle principal inclui todo o catálogo (~680 KB minificado). O editor e o transpilador são carregados só no Code Playground.
+- **Rodar React no Editor de código precisa de internet:** React, Motion, Lucide e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos HTML/CSS/JS rodam offline.
+- O posicionamento flutuante (dica, balão, menu, lista de opções) é próprio. Ele vira de lado e se mantém dentro da tela, mas não segue elementos dentro de áreas com rolagem aninhada durante transformações complexas.
+- Imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px em WebP, e o uso aparece em Configurações.
+- Sem sincronização entre dispositivos (por escolha, nesta versão): use a cópia de segurança em JSON.
+- O bundle principal inclui o catálogo React. O detalhe de cada item do Kit HTML, o editor e o transpilador só são carregados quando usados.
+- A verificação de acessibilidade das prévias é automática e cobre os erros mais comuns. Não substitui um teste com leitor de tela.

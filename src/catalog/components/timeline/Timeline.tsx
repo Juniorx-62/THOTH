@@ -26,10 +26,10 @@ export interface TimelineProps {
 }
 
 const markers: Record<TimelineState, { icon: ReactNode; style: string; spoken: string }> = {
-  done: { icon: <Check className="size-3" strokeWidth={3} />, style: 'border-success bg-success text-white', spoken: 'done' },
-  current: { icon: <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />, style: 'border-primary bg-primary/14', spoken: 'in progress' },
-  failed: { icon: <X className="size-3" strokeWidth={3} />, style: 'border-error bg-error text-white', spoken: 'failed' },
-  upcoming: { icon: <Circle className="size-2 fill-current" />, style: 'border-border-strong bg-surface text-fg-subtle', spoken: 'not started' },
+  done: { icon: <Check className="size-3" strokeWidth={3} />, style: 'border-success bg-success text-white', spoken: 'concluído' },
+  current: { icon: <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />, style: 'border-primary bg-primary/14', spoken: 'em andamento' },
+  failed: { icon: <X className="size-3" strokeWidth={3} />, style: 'border-error bg-error text-white', spoken: 'falhou' },
+  upcoming: { icon: <Circle className="size-2 fill-current" />, style: 'border-border-strong bg-surface text-fg-subtle', spoken: 'não iniciado' },
 }
 
 /**
@@ -61,7 +61,7 @@ export function Timeline({ events, label, variant = 'activity', className }: Tim
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <span className={cx('text-sm font-medium', state === 'upcoming' ? 'text-fg-muted' : state === 'failed' ? 'text-error' : 'text-fg')}>
                   {e.title}
-                  <span className="sr-only"> — {m.spoken}</span>
+                  <span className="sr-only">, {m.spoken}</span>
                 </span>
                 {e.time && <span className="shrink-0 font-mono text-2xs text-fg-subtle">{e.time}</span>}
               </div>

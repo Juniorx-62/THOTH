@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Grid3x3, Monitor, Moon, Smartphone, Square, Sun, Tablet, Grip } from 'lucide-react'
+import { Grid3x3, Monitor, Moon, Smartphone, Square, SquareDashed, Sun, Tablet, Grip } from 'lucide-react'
 import { Tooltip } from '~/components/ui'
 import type { PreviewBackground } from '~/data/types'
 import { cn } from '~/lib/utils'
@@ -22,6 +22,8 @@ interface PreviewCanvasProps {
   /** Allow motion inside even with reduced-motion preference (Animation Lab). */
   allowMotion?: boolean
   label?: string
+  /** Dashed outline around every element (spacing check). */
+  outline?: boolean
 }
 
 const bg: Record<PreviewBackground, string> = {
@@ -57,7 +59,8 @@ export function PreviewCanvas({
   vars,
   className,
   allowMotion,
-  label = 'Live preview',
+  label = 'Prévia ao vivo',
+  outline,
 }: PreviewCanvasProps) {
   const width = viewportWidth[viewport]
   return (
@@ -76,6 +79,7 @@ export function PreviewCanvas({
           layout === 'top' && 'items-start justify-center p-6 sm:p-8',
           layout === 'fill' && 'items-stretch p-4 sm:p-6',
           width !== null && 'border-x border-dashed border-border-strong/70',
+          outline && 'preview-outline',
         )}
         style={{ maxWidth: width ?? undefined }}
       >
@@ -94,6 +98,8 @@ interface ToolbarProps {
   onBackgroundChange: (b: PreviewBackground) => void
   viewport?: PreviewViewport
   onViewportChange?: (v: PreviewViewport) => void
+  outline?: boolean
+  onOutlineChange?: (on: boolean) => void
   children?: ReactNode
   className?: string
 }
@@ -143,40 +149,49 @@ export function PreviewToolbar({
   onBackgroundChange,
   viewport,
   onViewportChange,
+  outline,
+  onOutlineChange,
   children,
   className,
 }: ToolbarProps) {
   return (
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
-      <Group label="Preview theme">
-        <ToolButton label="Dark preview" pressed={theme === 'dark'} onClick={() => onThemeChange('dark')}>
+      <Group label="Tema da prévia">
+        <ToolButton label="Prévia escura" pressed={theme === 'dark'} onClick={() => onThemeChange('dark')}>
           <Moon />
         </ToolButton>
-        <ToolButton label="Light preview" pressed={theme === 'light'} onClick={() => onThemeChange('light')}>
+        <ToolButton label="Prévia clara" pressed={theme === 'light'} onClick={() => onThemeChange('light')}>
           <Sun />
         </ToolButton>
       </Group>
-      <Group label="Canvas background">
-        <ToolButton label="Construction grid" pressed={background === 'grid'} onClick={() => onBackgroundChange('grid')}>
+      <Group label="Fundo da prévia">
+        <ToolButton label="Fundo em grade" pressed={background === 'grid'} onClick={() => onBackgroundChange('grid')}>
           <Grip />
         </ToolButton>
-        <ToolButton label="Plain" pressed={background === 'plain'} onClick={() => onBackgroundChange('plain')}>
+        <ToolButton label="Fundo liso" pressed={background === 'plain'} onClick={() => onBackgroundChange('plain')}>
           <Square />
         </ToolButton>
-        <ToolButton label="Checkerboard" pressed={background === 'checker'} onClick={() => onBackgroundChange('checker')}>
+        <ToolButton label="Fundo xadrez" pressed={background === 'checker'} onClick={() => onBackgroundChange('checker')}>
           <Grid3x3 />
         </ToolButton>
       </Group>
       {viewport && onViewportChange && (
-        <Group label="Viewport width">
-          <ToolButton label="Full width" pressed={viewport === 'full'} onClick={() => onViewportChange('full')}>
+        <Group label="Largura da tela">
+          <ToolButton label="Largura total" pressed={viewport === 'full'} onClick={() => onViewportChange('full')}>
             <Monitor />
           </ToolButton>
-          <ToolButton label="Tablet · 768px" pressed={viewport === 'tablet'} onClick={() => onViewportChange('tablet')}>
+          <ToolButton label="Tablet · 768 px" pressed={viewport === 'tablet'} onClick={() => onViewportChange('tablet')}>
             <Tablet />
           </ToolButton>
-          <ToolButton label="Mobile · 375px" pressed={viewport === 'mobile'} onClick={() => onViewportChange('mobile')}>
+          <ToolButton label="Celular · 375 px" pressed={viewport === 'mobile'} onClick={() => onViewportChange('mobile')}>
             <Smartphone />
+          </ToolButton>
+        </Group>
+      )}
+      {onOutlineChange && (
+        <Group label="Contornos">
+          <ToolButton label={outline ? 'Esconder os contornos' : 'Mostrar o contorno de cada elemento (confere espaçamentos)'} pressed={!!outline} onClick={() => onOutlineChange(!outline)}>
+            <SquareDashed />
           </ToolButton>
         </Group>
       )}

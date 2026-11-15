@@ -57,7 +57,7 @@ const ToastContext = createContext<ToastApi | null>(null)
 
 export function useToast(): ToastApi {
   const ctx = useContext(ToastContext)
-  if (!ctx) throw new Error('useToast must be used inside <ToastProvider>')
+  if (!ctx) throw new Error('useToast precisa ser usado dentro de <ToastProvider>')
   return ctx
 }
 
@@ -160,7 +160,7 @@ export function ToastProvider({ children, position = 'bottom-right', limit = 4 }
       <ol
         ref={regionRef}
         popover="manual"
-        aria-label="Notifications"
+        aria-label="Avisos"
         className={cx(
           'pointer-events-none fixed m-0 flex w-[min(380px,calc(100vw-2rem))] flex-col gap-2 overflow-visible border-0 bg-transparent p-0',
           positions[position],
@@ -230,7 +230,7 @@ function ToastCard({ item, onDismiss, fromTop }: { item: ToastItem; onDismiss: (
       <button
         type="button"
         onClick={onDismiss}
-        aria-label="Dismiss notification"
+        aria-label="Fechar aviso"
         className="grid size-6 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
       >
         <X className="size-3.5" aria-hidden />

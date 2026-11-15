@@ -47,7 +47,7 @@ export async function createBackup(): Promise<BackupFile> {
 export async function restoreBackup(file: unknown): Promise<void> {
   const backup = file as BackupFile
   if (!backup || backup.app !== 'thoth' || typeof backup.stores !== 'object') {
-    throw new Error('This file is not a THOTH backup.')
+    throw new Error('Este arquivo não é uma cópia de segurança do THOTH. Escolha o arquivo thoth-backup (.json) que você baixou em Configurações.')
   }
   const { assets } = await getBackend()
   for (const [id, dataUrl] of Object.entries(backup.assets ?? {})) {

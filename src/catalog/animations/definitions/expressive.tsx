@@ -62,23 +62,23 @@ function TextScramble({ params, playing, iteration, loop }: AnimationDemoProps) 
 
 export const textScramble = defineAnimation({
   id: 'text-scramble',
-  name: 'Text Scramble',
-  description: 'Characters cycle through random glyphs and lock in from left to right — a decoding effect for headlines and reveals.',
+  name: 'Texto embaralhado',
+  description: 'Os caracteres passam por símbolos aleatórios e se fixam da esquerda para a direita. Um efeito de decifrar para títulos e revelações.',
   category: 'text',
-  tags: ['decode', 'glitch', 'headline', 'reveal'],
+  tags: ['decifrar', 'glitch', 'título', 'revelar'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
-  defaults: { duration: 1100, delay: 0, easing: 'linear', text: 'Decoding THOTH', charset: 'glyphs' },
+  defaults: { duration: 1100, delay: 0, easing: 'linear', text: 'Decifrando o THOTH', charset: 'glyphs' },
   controls: {
-    text: { type: 'text', label: 'Text' },
+    text: { type: 'text', label: 'Texto' },
     charset: {
       type: 'segmented',
-      label: 'Characters',
+      label: 'Caracteres',
       options: [
-        { value: 'glyphs', label: 'Glyphs' },
-        { value: 'binary', label: 'Binary' },
-        { value: 'letters', label: 'Letters' },
+        { value: 'glyphs', label: 'Símbolos' },
+        { value: 'binary', label: 'Binário' },
+        { value: 'letters', label: 'Letras' },
       ],
     },
   },
@@ -103,7 +103,7 @@ function useScramble(text: string, duration = ${p.duration}) {
   return shown
 }
 
-// The real text stays the accessible name; the scramble is decorative.
+// O texto real continua sendo o nome acessível; o embaralhamento é só decorativo.
 <p aria-label={text}><span aria-hidden>{useScramble(text)}</span></p>`,
 })
 
@@ -134,17 +134,18 @@ function TextShimmer({ params, playing, loop }: AnimationDemoProps) {
 
 export const textShimmer = defineAnimation({
   id: 'text-shimmer',
-  name: 'Text Shimmer',
-  description: 'A band of light sweeps across muted text — a quiet “working on it” label for AI answers, syncing and long tasks.',
+  name: 'Brilho no texto',
+  description: 'Uma faixa de luz passa sobre um texto apagado. Um aviso discreto de “trabalhando nisso” para respostas de IA, sincronização e tarefas longas.',
   category: 'text',
-  tags: ['loading', 'ai', 'gradient', 'background-clip'],
+  tags: ['carregamento', 'ia', 'degradê', 'background-clip'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
-  defaults: { duration: 2000, delay: 0, easing: 'linear', text: 'Thinking through your layout…', spread: 24 },
+  defaults: { duration: 2000, delay: 0, easing: 'linear', text: 'Pensando no seu layout…', spread: 24 },
+  continuous: true,
   controls: {
-    text: { type: 'text', label: 'Text' },
-    spread: { type: 'number', label: 'Highlight width', min: 6, max: 60, unit: '%' },
+    text: { type: 'text', label: 'Texto' },
+    spread: { type: 'number', label: 'Largura do brilho', min: 6, max: 60, unit: '%' },
   },
   Demo: TextShimmer,
   code: (p) => `@keyframes text-shimmer {
@@ -184,7 +185,7 @@ function FlipWords({ params, playing, iteration }: AnimationDemoProps) {
   const word = words[index] ?? ''
   return (
     <p className="text-2xl font-semibold tracking-tight text-fg" aria-live="off">
-      Build{' '}
+      Interfaces{' '}
       <span className="relative inline-block align-bottom [perspective:600px]">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
@@ -199,26 +200,27 @@ function FlipWords({ params, playing, iteration }: AnimationDemoProps) {
           </motion.span>
         </AnimatePresence>
       </span>{' '}
-      interfaces
+      de verdade
     </p>
   )
 }
 
 export const flipWords = defineAnimation({
   id: 'flip-words',
-  name: '3D Flip Words',
-  description: 'One word in a sentence rotates in 3D through a list — hero headlines that say several things without a carousel.',
+  name: 'Palavras que giram em 3D',
+  description: 'Uma palavra da frase gira em 3D e passa por uma lista. Títulos de destaque que dizem várias coisas sem precisar de carrossel.',
   category: 'text',
-  tags: ['hero', 'headline', 'rotate', '3d', 'perspective'],
+  tags: ['destaque', 'título', 'girar', '3d', 'perspectiva'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
   supportsSpring: true,
-  defaults: { duration: 500, delay: 0, easing: 'emphasized', interval: 1800, words: 'faster, accessible, calmer, beautiful', bounce: 0.25 },
+  defaults: { duration: 500, delay: 0, easing: 'emphasized', interval: 1800, words: 'mais rápidas, acessíveis, mais calmas, bonitas', bounce: 0.25 },
+  continuous: true,
   controls: {
-    words: { type: 'text', label: 'Words (comma separated)' },
-    interval: { type: 'number', label: 'Hold each word', min: 800, max: 4000, step: 100, unit: 'ms' },
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    words: { type: 'text', label: 'Palavras (separadas por vírgula)' },
+    interval: { type: 'number', label: 'Tempo de cada palavra', min: 800, max: 4000, step: 100, unit: 'ms' },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: FlipWords,
   code: (p) => `const words = ${JSON.stringify(String(p.words).split(',').map((w) => w.trim()))}
@@ -229,7 +231,7 @@ useEffect(() => {
 }, [])
 
 <p>
-  Build{' '}
+  Interfaces{' '}
   <span className="inline-block [perspective:600px]">
     <AnimatePresence mode="popLayout" initial={false}>
       <motion.span
@@ -244,7 +246,7 @@ useEffect(() => {
       </motion.span>
     </AnimatePresence>
   </span>{' '}
-  interfaces
+  de verdade
 </p>`,
 })
 
@@ -279,7 +281,7 @@ function Tilt({ params }: AnimationDemoProps) {
       >
         <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">THOTH · Pro</span>
         <span style={{ transform: 'translateZ(40px)' }} className="text-xl font-semibold tracking-tight text-fg">
-          Hover and tilt
+          Incline com o mouse
         </span>
         <span className="font-mono text-xs text-fg-muted">•••• 4242</span>
         <motion.span aria-hidden style={{ background: glare }} className="pointer-events-none absolute inset-0" />
@@ -290,17 +292,17 @@ function Tilt({ params }: AnimationDemoProps) {
 
 export const tilt = defineAnimation({
   id: 'tilt-3d',
-  name: '3D Tilt Card',
-  description: 'The card leans toward the pointer with a spring and a moving glare; inner layers float on translateZ. Pointer-only — touch devices keep it flat.',
+  name: 'Cartão inclinável em 3D',
+  description: 'O cartão se inclina na direção do cursor, com efeito de mola e um reflexo que acompanha o movimento; as camadas internas flutuam com translateZ. Só funciona com mouse: em telas de toque, o cartão fica reto.',
   category: 'hover',
-  tags: ['3d', 'perspective', 'card', 'glare', 'parallax'],
+  tags: ['3d', 'perspectiva', 'cartão', 'reflexo', 'paralaxe'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
   defaults: { duration: 0, delay: 0, easing: 'spring', max: 12, glare: 0.18 },
   controls: {
-    max: { type: 'number', label: 'Max tilt', min: 2, max: 25, unit: '°' },
-    glare: { type: 'number', label: 'Glare', min: 0, max: 0.5, step: 0.02 },
+    max: { type: 'number', label: 'Inclinação máxima', min: 2, max: 25, unit: '°' },
+    glare: { type: 'number', label: 'Reflexo', min: 0, max: 0.5, step: 0.02 },
   },
   Demo: Tilt,
   code: (p) => `const px = useMotionValue(0.5)
@@ -318,7 +320,7 @@ const rotateY = useSpring(useTransform(px, [0, 1], [-${p.max}, ${p.max}]), { sti
     }}
     onPointerLeave={() => { px.set(0.5); py.set(0.5) }}
   >
-    <h3 style={{ transform: 'translateZ(40px)' }}>Hover and tilt</h3>
+    <h3 style={{ transform: 'translateZ(40px)' }}>Incline com o mouse</h3>
   </motion.div>
 </div>`,
 })
@@ -333,7 +335,7 @@ function FlipCard({ params }: AnimationDemoProps) {
       <motion.button
         type="button"
         aria-pressed={flipped}
-        aria-label={flipped ? 'Show front: plan name' : 'Show back: plan details'}
+        aria-label={flipped ? 'Mostrar a frente: nome do plano' : 'Mostrar o verso: detalhes do plano'}
         onClick={() => setFlipped((f) => !f)}
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={toTransition(params)}
@@ -341,18 +343,18 @@ function FlipCard({ params }: AnimationDemoProps) {
         className="relative h-44 w-64 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <span className={`${face} bg-surface-elevated shadow-lg`}>
-          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Plan</span>
+          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Plano</span>
           <span className="text-2xl font-semibold tracking-tight text-fg">Studio</span>
-          <span className="text-xs text-fg-muted">Click to see what’s included</span>
+          <span className="text-xs text-fg-muted">Clique para ver o que está incluído</span>
         </span>
         <span className={`${face} bg-primary text-primary-fg shadow-lg [transform:rotateY(180deg)]`}>
-          <span className="font-mono text-2xs tracking-inscription uppercase opacity-80">Included</span>
+          <span className="font-mono text-2xs tracking-inscription uppercase opacity-80">Incluído</span>
           <span className="flex flex-col gap-1 text-sm">
-            <span>Unlimited projects</span>
-            <span>10 seats · SSO</span>
-            <span>Priority support</span>
+            <span>Projetos ilimitados</span>
+            <span>10 usuários · SSO</span>
+            <span>Suporte prioritário</span>
           </span>
-          <span className="text-xs opacity-80">Click to flip back</span>
+          <span className="text-xs opacity-80">Clique para voltar à frente</span>
         </span>
       </motion.button>
     </div>
@@ -361,17 +363,17 @@ function FlipCard({ params }: AnimationDemoProps) {
 
 export const flipCard = defineAnimation({
   id: 'flip-card',
-  name: 'Flip Card',
-  description: 'A card turns over on click to reveal its back — both faces are real content, and the button reports its state with aria-pressed.',
+  name: 'Cartão que vira',
+  description: 'O cartão vira ao clicar e mostra o verso. As duas faces são conteúdo real, e o botão informa o estado com aria-pressed.',
   category: 'click',
-  tags: ['3d', 'rotate', 'card', 'reveal', 'toggle'],
+  tags: ['3d', 'girar', 'cartão', 'revelar', 'alternar'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 700, delay: 0, easing: 'spring', bounce: 0.2 },
   controls: {
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: FlipCard,
   code: (p) => `const [flipped, setFlipped] = useState(false)
@@ -385,8 +387,8 @@ export const flipCard = defineAnimation({
     style={{ transformStyle: 'preserve-3d' }}
     className="relative h-44 w-64"
   >
-    <span className="absolute inset-0 [backface-visibility:hidden]">Front</span>
-    <span className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">Back</span>
+    <span className="absolute inset-0 [backface-visibility:hidden]">Frente</span>
+    <span className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">Verso</span>
   </motion.button>
 </div>`,
 })
@@ -406,10 +408,10 @@ function Spotlight({ params }: AnimationDemoProps) {
   } as CSSProperties
   return (
     <div className="grid grid-cols-2 gap-3 p-4">
-      {['Deploy previews', 'Edge functions', 'Analytics', 'Audit log'].map((title) => (
+      {['Prévias automáticas', 'Funções na nuvem', 'Análises', 'Registro de auditoria'].map((title) => (
         <div
           key={title}
-          ref={title === 'Deploy previews' ? ref : undefined}
+          ref={title === 'Prévias automáticas' ? ref : undefined}
           onPointerMove={onMove}
           style={style}
           className="group relative h-24 w-40 overflow-hidden rounded-xl border border-border-strong bg-surface-elevated p-3"
@@ -428,17 +430,17 @@ function Spotlight({ params }: AnimationDemoProps) {
 
 export const spotlight = defineAnimation({
   id: 'spotlight',
-  name: 'Cursor Spotlight',
-  description: 'A soft glow follows the pointer inside each card — CSS variables updated on pointermove, no re-render per frame.',
+  name: 'Holofote que segue o cursor',
+  description: 'Um brilho suave segue o cursor dentro de cada cartão. Variáveis CSS são atualizadas no pointermove, sem renderizar o componente a cada quadro.',
   category: 'hover',
-  tags: ['glow', 'cursor', 'card grid', 'css variables'],
+  tags: ['brilho', 'cursor', 'grade de cartões', 'variáveis css'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'hover',
   defaults: { duration: 300, delay: 0, easing: 'standard', size: 220, intensity: 28 },
   controls: {
-    size: { type: 'number', label: 'Glow size', min: 80, max: 400, step: 10, unit: 'px' },
-    intensity: { type: 'number', label: 'Intensity', min: 5, max: 60, unit: '%' },
+    size: { type: 'number', label: 'Tamanho do brilho', min: 80, max: 400, step: 10, unit: 'px' },
+    intensity: { type: 'number', label: 'Intensidade', min: 5, max: 60, unit: '%' },
   },
   Demo: Spotlight,
   code: (p) => `function onMove(e: React.PointerEvent<HTMLDivElement>) {
@@ -468,7 +470,7 @@ function MorphMenu({ params }: AnimationDemoProps) {
       <button
         type="button"
         aria-expanded={open}
-        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-label={open ? 'Fechar menu' : 'Abrir menu'}
         onClick={() => setOpen((o) => !o)}
         className="relative grid size-14 place-items-center rounded-xl border border-border-strong bg-surface-elevated shadow-sm focus-visible:outline-2 focus-visible:outline-ring"
       >
@@ -483,22 +485,22 @@ function MorphMenu({ params }: AnimationDemoProps) {
 
 export const morphMenu = defineAnimation({
   id: 'morph-menu',
-  name: 'Menu ↔ Close Morph',
-  description: 'The three menu lines fold into a close mark instead of swapping icons — the change of state stays visible and the label follows it.',
+  name: 'Ícone de menu que vira X',
+  description: 'As três linhas do menu se dobram e formam um X, em vez de trocar de ícone. A mudança de estado fica visível e o rótulo acompanha.',
   category: 'micro',
-  tags: ['hamburger', 'icon', 'morph', 'toggle', 'aria-expanded'],
+  tags: ['hambúrguer', 'ícone', 'transformação', 'alternar', 'aria-expanded'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 380, delay: 0, easing: 'spring', bounce: 0.3 },
   controls: {
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: MorphMenu,
   code: (p) => `const t = ${transitionCode(p)}
 
-<button aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)} className="relative size-14">
+<button aria-expanded={open} aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(!open)} className="relative size-14">
   <motion.span className="line" animate={open ? { top: 27, rotate: 45 } : { top: 19, rotate: 0 }} transition={t} />
   <motion.span className="line" animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.2 : 1 }} transition={t} />
   <motion.span className="line" animate={open ? { top: 27, rotate: -45 } : { top: 35, rotate: 0 }} transition={t} />

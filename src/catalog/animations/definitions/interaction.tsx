@@ -24,19 +24,19 @@ function HoverLift({ params }: AnimationDemoProps) {
 
 export const hoverLift = defineAnimation({
   id: 'hover-lift',
-  name: 'Hover Lift',
-  description: 'Raises a card a few pixels with a deeper shadow — signals that the whole surface is clickable.',
+  name: 'Elevar ao passar o mouse',
+  description: 'Levanta o cartão alguns pixels e aprofunda a sombra. Mostra que a superfície inteira é clicável.',
   category: 'hover',
-  tags: ['card', 'elevation', 'whileHover'],
+  tags: ['cartão', 'elevação', 'whileHover'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
   supportsSpring: true,
   defaults: { duration: 300, delay: 0, easing: 'spring', lift: 4, scale: 1.01, bounce: 0.3 },
   controls: {
-    lift: { type: 'number', label: 'Lift', min: 0, max: 16, unit: 'px' },
-    scale: { type: 'number', label: 'Scale', min: 1, max: 1.1, step: 0.005 },
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    lift: { type: 'number', label: 'Elevação', min: 0, max: 16, unit: 'px' },
+    scale: { type: 'number', label: 'Escala', min: 1, max: 1.1, step: 0.005 },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: HoverLift,
   code: (p) => `<motion.div
@@ -70,7 +70,7 @@ function Magnetic({ params }: AnimationDemoProps) {
         }}
         className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-fg shadow-md"
       >
-        Hover near me
+        Passe o mouse perto
       </motion.button>
     </div>
   )
@@ -78,15 +78,15 @@ function Magnetic({ params }: AnimationDemoProps) {
 
 export const magnetic = defineAnimation({
   id: 'magnetic-button',
-  name: 'Magnetic Button',
-  description: 'The button leans toward the pointer through a spring. Use sparingly — for one hero action, not every control.',
+  name: 'Botão magnético',
+  description: 'O botão se inclina na direção do cursor, como se fosse puxado por uma mola. Use com moderação: em uma ação de destaque, não em todos os controles.',
   category: 'hover',
-  tags: ['pointer', 'spring', 'cursor', 'useSpring'],
+  tags: ['ponteiro', 'mola', 'cursor', 'useSpring'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
   defaults: { duration: 0, delay: 0, easing: 'spring', strength: 0.3 },
-  controls: { strength: { type: 'number', label: 'Pull strength', min: 0, max: 0.8, step: 0.05 } },
+  controls: { strength: { type: 'number', label: 'Força de atração', min: 0, max: 0.8, step: 0.05 } },
   Demo: Magnetic,
   code: (p) => `const x = useMotionValue(0)
 const y = useMotionValue(0)
@@ -108,7 +108,7 @@ function Underline({ params }: AnimationDemoProps) {
   const origin = String(params.origin)
   return (
     <div className="flex gap-8 text-md">
-      {['Components', 'Animations', 'Tokens'].map((l) => (
+      {['Componentes', 'Animações', 'Tokens'].map((l) => (
         <a
           key={l}
           href="#"
@@ -131,15 +131,15 @@ function Underline({ params }: AnimationDemoProps) {
 
 export const underline = defineAnimation({
   id: 'underline-grow',
-  name: 'Underline Grow',
-  description: 'Pure-CSS link underline drawn with scaleX from a chosen origin. Also triggers on keyboard focus.',
+  name: 'Sublinhado que cresce',
+  description: 'Sublinhado de link feito só com CSS, desenhado com scaleX a partir do ponto escolhido. Também aparece com o foco do teclado.',
   category: 'hover',
-  tags: ['link', 'css', 'navigation', 'focus'],
+  tags: ['link', 'css', 'navegação', 'foco'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'hover',
   defaults: { duration: 280, delay: 0, easing: 'emphasized', origin: 'left' },
-  controls: { origin: { type: 'segmented', label: 'Origin', options: [{ value: 'left', label: 'Left' }, { value: 'center', label: 'Center' }, { value: 'right', label: 'Right' }] } },
+  controls: { origin: { type: 'segmented', label: 'Ponto de partida', options: [{ value: 'left', label: 'Esquerda' }, { value: 'center', label: 'Centro' }, { value: 'right', label: 'Direita' }] } },
   Demo: Underline,
   code: (p) => `.link { position: relative; }
 .link::after {
@@ -167,25 +167,25 @@ function PressScale({ params }: AnimationDemoProps) {
       transition={toTransition({ ...params, delay: 0 })}
       className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-fg shadow-md"
     >
-      Press and hold
+      Pressione e segure
     </motion.button>
   )
 }
 
 export const pressScale = defineAnimation({
   id: 'press-scale',
-  name: 'Press Scale',
-  description: 'Immediate tactile feedback on press. 0.96–0.98 reads as a physical button; lower feels toy-like.',
+  name: 'Encolher ao pressionar',
+  description: 'Resposta tátil imediata ao pressionar. Entre 0,96 e 0,98 parece um botão físico; abaixo disso, parece de brinquedo.',
   category: 'click',
-  tags: ['tap', 'button', 'whileTap', 'feedback'],
+  tags: ['toque', 'botão', 'whileTap', 'resposta'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 150, delay: 0, easing: 'spring', scale: 0.96, bounce: 0.4 },
   controls: {
-    scale: { type: 'number', label: 'Pressed scale', min: 0.8, max: 1, step: 0.01 },
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    scale: { type: 'number', label: 'Escala ao pressionar', min: 0.8, max: 1, step: 0.01 },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: PressScale,
   code: (p) => `<motion.button
@@ -207,7 +207,7 @@ function Ripple({ params }: AnimationDemoProps) {
       onPointerDown={add}
       className="relative h-14 w-64 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated text-sm font-medium text-fg"
     >
-      Click anywhere
+      Clique em qualquer lugar
       <AnimatePresence>
         {ripples.map((r) => (
           <motion.span
@@ -227,15 +227,15 @@ function Ripple({ params }: AnimationDemoProps) {
 
 export const ripple = defineAnimation({
   id: 'ripple',
-  name: 'Pointer Ripple',
-  description: 'A ring expands from the exact press point — locates the interaction for the user.',
+  name: 'Onda a partir do clique',
+  description: 'Um anel se expande a partir do ponto exato do clique e mostra à pessoa onde ela tocou.',
   category: 'click',
-  tags: ['ripple', 'material', 'pointer', 'feedback'],
+  tags: ['onda', 'material', 'ponteiro', 'resposta'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   defaults: { duration: 600, delay: 0, easing: 'standard', size: 24 },
-  controls: { size: { type: 'number', label: 'Spread', min: 4, max: 40, unit: '×' } },
+  controls: { size: { type: 'number', label: 'Alcance', min: 4, max: 40, unit: '×' } },
   Demo: Ripple,
   code: (p) => `<motion.span
   className="absolute size-4 rounded-full bg-primary/40"
@@ -255,7 +255,7 @@ function LikeBurst({ params }: AnimationDemoProps) {
     <button
       type="button"
       aria-pressed={liked}
-      aria-label={liked ? 'Unlike' : 'Like'}
+      aria-label={liked ? 'Descurtir' : 'Curtir'}
       onClick={() => {
         setLiked(!liked)
         if (!liked) setBurst((b) => b + 1)
@@ -284,18 +284,18 @@ function LikeBurst({ params }: AnimationDemoProps) {
 
 export const likeBurst = defineAnimation({
   id: 'like-burst',
-  name: 'Like Burst',
-  description: 'Icon pops with an overshoot and particles radiate out — a celebratory confirmation for low-stakes actions.',
+  name: 'Explosão de curtida',
+  description: 'O ícone salta, passa um pouco do tamanho final e solta partículas ao redor. Uma confirmação festiva para ações simples.',
   category: 'click',
-  tags: ['favourite', 'particles', 'celebration', 'toggle'],
+  tags: ['favorito', 'partículas', 'comemoração', 'alternar'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 520, delay: 0, easing: 'spring', particles: 8, bounce: 0.55 },
   controls: {
-    particles: { type: 'number', label: 'Particles', min: 0, max: 16 },
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    particles: { type: 'number', label: 'Partículas', min: 0, max: 16 },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: LikeBurst,
   code: (p) => `<motion.span
@@ -346,17 +346,17 @@ function CheckDraw({ params }: AnimationDemoProps) {
           />
         </svg>
       </span>
-      Ship to production
+      Publicar a nova versão
     </button>
   )
 }
 
 export const checkDraw = defineAnimation({
   id: 'check-draw',
-  name: 'Check Draw',
-  description: 'The checkmark is drawn with pathLength instead of appearing — completion you can see happen.',
+  name: 'Marca de seleção desenhada',
+  description: 'A marca é desenhada com pathLength em vez de simplesmente aparecer: dá para ver a tarefa sendo concluída.',
   category: 'micro',
-  tags: ['checkbox', 'svg', 'pathLength', 'task'],
+  tags: ['caixa de seleção', 'svg', 'pathLength', 'tarefa'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
@@ -397,17 +397,17 @@ function IconSwap({ params }: AnimationDemoProps) {
           </motion.span>
         </AnimatePresence>
       </span>
-      {copied ? 'Copied' : 'Copy token'}
+      {copied ? 'Copiado' : 'Copiar token'}
     </button>
   )
 }
 
 export const iconSwap = defineAnimation({
   id: 'icon-swap',
-  name: 'Icon Swap',
-  description: 'Cross-fades two icons through a blur and scale — the confirmation THOTH uses on every copy button.',
+  name: 'Troca de ícone',
+  description: 'Troca um ícone pelo outro com desfoque e mudança de escala. É a confirmação que o THOTH usa em todo botão de copiar.',
   category: 'micro',
-  tags: ['copy', 'AnimatePresence', 'state change', 'icon'],
+  tags: ['copiar', 'AnimatePresence', 'mudança de estado', 'ícone'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
@@ -432,7 +432,7 @@ function BadgeBump({ params }: AnimationDemoProps) {
     <button
       type="button"
       onClick={() => setCount((c) => c + 1)}
-      aria-label={`Notifications: ${count}`}
+      aria-label={`Notificações: ${count}`}
       className="relative grid size-12 place-items-center rounded-xl border border-border-strong bg-surface-elevated text-fg"
     >
       <Bell className="size-5" />
@@ -451,18 +451,18 @@ function BadgeBump({ params }: AnimationDemoProps) {
 
 export const badgeBump = defineAnimation({
   id: 'badge-bump',
-  name: 'Badge Bump',
-  description: 'Counter re-keys on change and springs from a larger scale — draws the eye without moving layout.',
+  name: 'Salto do contador',
+  description: 'A cada mudança, o número ganha uma nova key e volta ao tamanho normal com efeito de mola. Chama a atenção sem empurrar o resto da tela.',
   category: 'micro',
-  tags: ['notification', 'counter', 'badge', 'key'],
+  tags: ['notificação', 'contador', 'selo', 'key'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 400, delay: 0, easing: 'spring', scale: 1.5, bounce: 0.5 },
   controls: {
-    scale: { type: 'number', label: 'Start scale', min: 1, max: 2.5, step: 0.05 },
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.8, step: 0.05 },
+    scale: { type: 'number', label: 'Escala inicial', min: 1, max: 2.5, step: 0.05 },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   Demo: BadgeBump,
   code: (p) => `<motion.span

@@ -40,7 +40,7 @@ const ConfirmContext = createContext<ConfirmApi | null>(null)
 /** `const { confirm, alert } = useConfirm()` — inside a <ConfirmProvider>. */
 export function useConfirm(): ConfirmApi {
   const api = useContext(ConfirmContext)
-  if (!api) throw new Error('useConfirm() must be used inside <ConfirmProvider>.')
+  if (!api) throw new Error('useConfirm() precisa ser usado dentro de <ConfirmProvider>.')
   return api
 }
 
@@ -93,7 +93,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       await confirmRequest.onConfirm()
       finish(true)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong. Try again.')
+      setError(e instanceof Error ? e.message : 'Algo deu errado. Tente de novo.')
       setBusy(false)
     }
   }
@@ -122,7 +122,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           ) : (
             <>
               <Button variant="ghost" onClick={() => finish(false)} disabled={busy} data-autofocus={danger ? true : undefined}>
-                {confirmRequest?.cancelLabel ?? 'Cancel'}
+                {confirmRequest?.cancelLabel ?? 'Cancelar'}
               </Button>
               <Button
                 variant={danger ? 'destructive' : 'primary'}
@@ -132,7 +132,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 className={locked ? 'opacity-50' : undefined}
                 data-autofocus={!danger && !confirmRequest?.confirmText ? true : undefined}
               >
-                {confirmRequest?.confirmLabel ?? 'Confirm'}
+                {confirmRequest?.confirmLabel ?? 'Confirmar'}
               </Button>
             </>
           )
@@ -143,7 +143,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             {confirmRequest?.confirmText && (
               <label className="flex flex-col gap-1.5 text-sm text-fg-muted">
                 <span>
-                  Type <strong className="font-mono font-medium text-fg">{confirmRequest.confirmText}</strong> to confirm
+                  Digite <strong className="font-mono font-medium text-fg">{confirmRequest.confirmText}</strong> para confirmar
                 </span>
                 <input
                   data-autofocus

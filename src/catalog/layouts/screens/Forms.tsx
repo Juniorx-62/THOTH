@@ -5,7 +5,7 @@ import { Field, TextField, Textarea } from '../../components/input/Input'
 import { RadioGroup } from '../../components/radio-group/RadioGroup'
 import { Checkbox } from '../../components/checkbox/Checkbox'
 
-const steps = ['Project', 'Plan', 'Review']
+const steps = ['Projeto', 'Plano', 'Revisão']
 
 /** Multi-step form: stepper, one question group per step, live summary aside. */
 export default function FormLayout() {
@@ -33,59 +33,59 @@ export default function FormLayout() {
           <div className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5">
             {step === 0 && (
               <>
-                <TextField label="Project name" value={name} onChange={(e) => setName(e.target.value)} required />
-                <Field label="Description" hint="Optional — shown on the project card.">
-                  {(f) => <Textarea {...f} placeholder="What is this project for?" />}
+                <TextField label="Nome do projeto" value={name} onChange={(e) => setName(e.target.value)} required />
+                <Field label="Descrição" hint="Opcional. Aparece no cartão do projeto.">
+                  {(f) => <Textarea {...f} placeholder="Para que serve este projeto?" />}
                 </Field>
               </>
             )}
             {step === 1 && (
               <RadioGroup
-                label="Plan"
+                label="Plano"
                 variant="cards"
                 value={plan}
                 onValueChange={setPlan}
                 options={[
-                  { value: 'hobby', label: 'Hobby', description: '1 seat', meta: 'Free' },
-                  { value: 'pro', label: 'Pro', description: '5 seats, previews', meta: '$20/mo' },
-                  { value: 'team', label: 'Team', description: 'SSO and roles', meta: '$60/mo' },
+                  { value: 'hobby', label: 'Hobby', description: '1 usuário', meta: 'Grátis' },
+                  { value: 'pro', label: 'Pro', description: '5 usuários e prévias', meta: 'R$ 20/mês' },
+                  { value: 'team', label: 'Team', description: 'SSO e funções', meta: 'R$ 60/mês' },
                 ]}
               />
             )}
             {step === 2 && (
               <>
-                <p className="text-sm text-fg-muted">Check the summary, then create the project.</p>
-                <Checkbox checked={terms} onCheckedChange={setTerms} label="I agree to the workspace terms" />
+                <p className="text-sm text-fg-muted">Confira o resumo e crie o projeto.</p>
+                <Checkbox checked={terms} onCheckedChange={setTerms} label="Concordo com os termos do espaço de trabalho" />
               </>
             )}
           </div>
           <div className="flex justify-between">
             <Button variant="ghost" disabled={step === 0} onClick={() => setStep((s) => s - 1)}>
-              Back
+              Voltar
             </Button>
             {step < 2 ? (
               <Button onClick={() => setStep((s) => s + 1)} disabled={!name.trim()}>
-                Continue
+                Continuar
               </Button>
             ) : (
-              <Button disabled={!terms}>Create project</Button>
+              <Button disabled={!terms}>Criar projeto</Button>
             )}
           </div>
         </div>
         <aside className="flex h-fit flex-col gap-3 rounded-xl border border-border bg-background-subtle p-4">
-          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Summary</span>
+          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Resumo</span>
           <dl className="flex flex-col gap-2 text-sm">
             <div className="flex justify-between gap-3">
-              <dt className="text-fg-muted">Name</dt>
+              <dt className="text-fg-muted">Nome</dt>
               <dd className="truncate font-medium">{name || '—'}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-fg-muted">Plan</dt>
+              <dt className="text-fg-muted">Plano</dt>
               <dd className="font-medium capitalize">{plan}</dd>
             </div>
             <div className="flex justify-between gap-3 border-t border-border pt-2">
-              <dt className="text-fg-muted">Due today</dt>
-              <dd className="font-medium tabular-nums">{plan === 'hobby' ? '$0' : plan === 'pro' ? '$20' : '$60'}</dd>
+              <dt className="text-fg-muted">A pagar hoje</dt>
+              <dd className="font-medium tabular-nums">{plan === 'hobby' ? 'R$ 0' : plan === 'pro' ? 'R$ 20' : 'R$ 60'}</dd>
             </div>
           </dl>
         </aside>

@@ -174,7 +174,7 @@ export function TextField({ label, hint, error, required, className, prefix, suf
             )}
             {showCount && left !== undefined && (
               <span className="sr-only" aria-live="polite">
-                {near ? (left === 0 ? 'Character limit reached' : left === 1 ? '1 character left' : `${left} characters left`) : ''}
+                {near ? (left === 0 ? 'Limite de caracteres atingido' : left === 1 ? 'Resta 1 caractere' : `Restam ${left} caracteres`) : ''}
               </span>
             )}
           </>

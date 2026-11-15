@@ -28,6 +28,13 @@ const statusColor: Record<AvatarStatus, string> = {
   offline: 'bg-fg-subtle',
 }
 
+const statusLabel: Record<AvatarStatus, string> = {
+  online: 'online',
+  away: 'ausente',
+  busy: 'ocupado',
+  offline: 'offline',
+}
+
 /* Fallback colours come from the chart palette so they follow the theme. */
 const palette = [
   'bg-chart-1/20 text-chart-1',
@@ -74,7 +81,7 @@ export function Avatar({ name, src, size = 'md', shape = 'circle', status, ring,
   return (
     <span
       role="img"
-      aria-label={status ? `${name} (${status})` : name}
+      aria-label={status ? `${name} (${statusLabel[status]})` : name}
       className={cx('relative inline-flex shrink-0', sizes[size], className)}
     >
       <span
@@ -127,7 +134,7 @@ export function AvatarStack({ people, max = 4, size = 'sm', onMore, className, l
   )
   return (
     <div className={cx('flex items-center gap-2', className)}>
-      <ul aria-label={`${people.length} people`} className="flex items-center -space-x-2">
+      <ul aria-label={`${people.length} ${people.length === 1 ? 'pessoa' : 'pessoas'}`} className="flex items-center -space-x-2">
         {shown.map((p) => (
           <li key={p.name} className="flex">
             <Avatar name={p.name} src={p.src} size={size} ring />
@@ -136,11 +143,11 @@ export function AvatarStack({ people, max = 4, size = 'sm', onMore, className, l
         {rest > 0 && (
           <li className="flex">
             {onMore ? (
-              <button type="button" onClick={onMore} aria-label={`Show ${rest} more`} className={cx(chip, 'transition-colors hover:bg-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring')}>
+              <button type="button" onClick={onMore} aria-label={`Mostrar mais ${rest}`} className={cx(chip, 'transition-colors hover:bg-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring')}>
                 +{rest}
               </button>
             ) : (
-              <span className={chip} aria-label={`and ${rest} more`} role="img">
+              <span className={chip} aria-label={`e mais ${rest}`} role="img">
                 +{rest}
               </span>
             )}

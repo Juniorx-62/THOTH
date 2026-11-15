@@ -21,8 +21,8 @@ function DataNotifications() {
     void getBackend().then((b) => {
       if (b.driver.name === 'memory')
         toast({
-          title: 'Storage is blocked',
-          description: 'Changes will be lost when you close this tab. Check your browser’s site-data settings.',
+          title: 'O navegador está bloqueando o armazenamento',
+          description: 'O que você fizer aqui será perdido ao fechar esta aba. Nas configurações do navegador, permita que este site guarde dados.',
           variant: 'warning',
           duration: 0,
         })
@@ -58,7 +58,7 @@ function MobileNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   useEffect(() => setMobileNavOpen(false), [pathname, setMobileNavOpen])
   return (
-    <Drawer open={mobileNavOpen} onOpenChange={setMobileNavOpen} side="left" title="Navigation" hideHeader className="w-[min(288px,86vw)]!">
+    <Drawer open={mobileNavOpen} onOpenChange={setMobileNavOpen} side="left" title="Navegação" hideHeader className="w-[min(288px,86vw)]!">
       <SidebarContent onNavigate={() => setMobileNavOpen(false)} onClose={() => setMobileNavOpen(false)} />
     </Drawer>
   )
@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             href="#main"
             className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-sm text-primary-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
           >
-            Skip to content
+            Pular para o conteúdo
           </a>
           <div className="flex min-h-dvh">
             <Sidebar />

@@ -42,7 +42,7 @@ export function Select({
   options,
   value,
   onValueChange,
-  placeholder = 'Select…',
+  placeholder = 'Selecione…',
   size = 'md',
   disabled,
   invalid,

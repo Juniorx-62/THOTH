@@ -15,6 +15,7 @@ import {
 } from './definitions/sequences'
 import { flipCard, flipWords, morphMenu, spotlight, textScramble, textShimmer, tilt } from './definitions/expressive'
 import { aurora, flickeringGrid, marquee, retroGrid } from './definitions/ambient'
+import { extraAnimations } from './registry-extra'
 
 /** Every animation in the lab. Add new ones in ./definitions and list them here. */
 export const animationRegistry: AnimationDefinition[] = [
@@ -55,4 +56,5 @@ export const animationRegistry: AnimationDefinition[] = [
   aurora,
   retroGrid,
   flickeringGrid,
+  ...extraAnimations,
 ]

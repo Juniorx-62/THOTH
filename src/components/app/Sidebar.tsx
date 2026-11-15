@@ -24,6 +24,7 @@ function useCounts(): Record<string, number | undefined> {
   const { data: refs, status: refStatus } = useReferences()
   return {
     components: catalog.components.length,
+    kit: catalog.kit.length,
     animations: catalog.animations.length,
     layouts: catalog.layouts.length,
     favorites: favStatus === 'loading' ? undefined : favs.items.length,
@@ -37,12 +38,12 @@ function StorageStatus({ collapsed }: { collapsed: boolean }) {
     void getBackend().then((b) => setDriver({ name: b.driver.name, degraded: b.degraded }))
   }, [])
   const label = !driver
-    ? 'Connecting storage…'
+    ? 'Conectando o armazenamento…'
     : driver.degraded
       ? driver.name === 'memory'
-        ? 'Not persisting — storage blocked'
-        : 'Local storage (no images)'
-      : 'Saved locally · IndexedDB'
+        ? 'Sem salvar: armazenamento bloqueado'
+        : 'Salvo neste navegador (sem imagens)'
+      : 'Salvo neste navegador'
   const dot = (
     <span
       className={cn(
@@ -146,7 +147,7 @@ export function SidebarContent({
           to="/"
           onClick={onNavigate}
           className="rounded-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
-          aria-label="THOTH — dashboard"
+          aria-label="THOTH: início"
         >
           {collapsed ? <ThothSymbol size={22} /> : <ThothLogo size={20} />}
         </Link>
@@ -154,7 +155,7 @@ export function SidebarContent({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close navigation"
+            aria-label="Fechar navegação"
             className="-mr-1.5 ml-auto grid size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
             <X className="size-4" aria-hidden />
@@ -164,11 +165,11 @@ export function SidebarContent({
 
       <div className={cn('pb-2', collapsed ? 'flex justify-center' : 'px-3')}>
         {collapsed ? (
-          <Tooltip content="Search" shortcut="Ctrl K" side="right">
+          <Tooltip content="Buscar" shortcut="Ctrl K" side="right">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              aria-label="Search"
+              aria-label="Buscar"
               className="grid size-9 place-items-center rounded-md border border-border bg-surface text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Search className="size-4" aria-hidden />
@@ -184,13 +185,13 @@ export function SidebarContent({
             className="flex h-8 w-full items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-fg-subtle shadow-highlight transition-colors hover:border-border-strong hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-ring"
           >
             <Search className="size-3.5" aria-hidden />
-            <span className="flex-1 text-left">Search…</span>
+            <span className="flex-1 text-left">Buscar…</span>
             <Kbd keys="mod+k" className="pointer-coarse:hidden" />
           </button>
         )}
       </div>
 
-      <nav aria-label="Main" className={cn('min-h-0 flex-1 overflow-y-auto pb-4', collapsed ? 'px-2.5' : 'px-3')}>
+      <nav aria-label="Principal" className={cn('min-h-0 flex-1 overflow-y-auto pb-4', collapsed ? 'px-2.5' : 'px-3')}>
         {navGroups.map((group) => (
           <div key={group.label} className="mt-4 first:mt-2">
             {collapsed ? (
@@ -225,22 +226,22 @@ export function SidebarContent({
         <div className={cn('flex items-center gap-1', collapsed ? 'flex-col' : 'justify-between')}>
           <StorageStatus collapsed={collapsed} />
           <div className={cn('flex shrink-0 items-center gap-0.5', collapsed && 'flex-col')}>
-            <Tooltip content={theme === 'dark' ? 'Light theme' : 'Dark theme'} shortcut="T" side={collapsed ? 'right' : 'top'}>
+            <Tooltip content={theme === 'dark' ? 'Tema claro' : 'Tema escuro'} shortcut="T" side={collapsed ? 'right' : 'top'}>
               <button
                 type="button"
                 onClick={() => updateSettings({ theme: theme === 'dark' ? 'light' : 'dark' })}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                aria-label={theme === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'}
                 className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {theme === 'dark' ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
               </button>
             </Tooltip>
             {!onNavigate && (
-              <Tooltip content={settings.sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} shortcut="[" side={collapsed ? 'right' : 'top'}>
+              <Tooltip content={settings.sidebarCollapsed ? 'Abrir menu lateral' : 'Recolher menu lateral'} shortcut="[" side={collapsed ? 'right' : 'top'}>
                 <button
                   type="button"
                   onClick={() => updateSettings({ sidebarCollapsed: !settings.sidebarCollapsed })}
-                  aria-label={settings.sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                  aria-label={settings.sidebarCollapsed ? 'Abrir menu lateral' : 'Recolher menu lateral'}
                   className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {settings.sidebarCollapsed ? <PanelLeftOpen className="size-4" aria-hidden /> : <PanelLeftClose className="size-4" aria-hidden />}

@@ -1,8 +1,7 @@
 import { CircleCheck, Upload } from 'lucide-react'
-import { defineComponent, options } from '../../define'
+import { defineComponent, optionLabel, options } from '../../define'
 import { Button } from '../button/Button'
 import { ToastProvider, useToast, type ToastPosition, type ToastVariant } from './Toast'
-import source from './Toast.tsx?raw'
 
 interface ToastDemoProps {
   kind: 'simple' | 'promise'
@@ -20,7 +19,7 @@ function Trigger(p: ToastDemoProps) {
   if (p.kind === 'promise') {
     const upload = () =>
       new Promise<number>((resolve, reject) =>
-        setTimeout(() => (p.outcome === 'success' ? resolve(24) : reject(new Error('Images must be smaller than 15 MB.'))), 1800),
+        setTimeout(() => (p.outcome === 'success' ? resolve(24) : reject(new Error('As imagens precisam ter menos de 15 MB.'))), 1800),
       )
     return (
       <div className="flex flex-col items-center gap-3">
@@ -29,15 +28,15 @@ function Trigger(p: ToastDemoProps) {
           leftIcon={<Upload />}
           onClick={() =>
             promise(upload(), {
-              loading: { title: 'Uploading 24 references…', description: 'You can keep working.' },
-              success: (n) => ({ title: `${n} references uploaded`, description: 'Added to Inspiration.' }),
-              error: (e) => ({ title: 'Upload failed', description: e instanceof Error ? e.message : undefined }),
+              loading: { title: 'Enviando 24 referências…', description: 'Você pode continuar trabalhando.' },
+              success: (n) => ({ title: `${n} referências enviadas`, description: 'Adicionadas às Inspirações.' }),
+              error: (e) => ({ title: 'Não foi possível enviar', description: e instanceof Error ? e.message : undefined }),
             }).catch(() => {})
           }
         >
-          Upload references
+          Enviar referências
         </Button>
-        <span className="text-xs text-fg-subtle">One toast follows the promise · swipe sideways to dismiss</span>
+        <span className="text-xs text-fg-subtle">Um único aviso acompanha o envio · arraste para o lado para fechar</span>
       </div>
     )
   }
@@ -52,52 +51,59 @@ function Trigger(p: ToastDemoProps) {
             description: p.description || undefined,
             variant: p.variant,
             duration: p.duration,
-            action: p.withAction ? { label: 'Undo', onClick: () => toast({ title: 'Restored', variant: 'success' }) } : undefined,
+            action: p.withAction ? { label: 'Desfazer', onClick: () => toast({ title: 'Restaurado', variant: 'success' }) } : undefined,
           })
         }
       >
-        Show toast
+        Mostrar aviso
       </Button>
-      <span className="text-xs text-fg-subtle">Appears {p.position.replace('-', ' ')} of the window · hover to pause</span>
+      <span className="text-xs text-fg-subtle">Posição: {optionLabel(p.position).toLowerCase()} · passe o mouse para pausar</span>
     </div>
   )
 }
 
 export const toastDefinition = defineComponent<ToastDemoProps>({
   id: 'toast',
-  name: 'Toast',
-  description: 'Notification system with variants, actions, promise tracking (loading → success/error in place), swipe to dismiss, pause-on-hover and a top-layer region above modals.',
+  name: 'Aviso rápido',
+  description: 'Mensagens curtas que aparecem num canto da tela e somem sozinhas. Podem ter uma ação (como Desfazer), acompanhar uma tarefa até ela dar certo ou errado e ser fechadas arrastando para o lado, sempre por cima de janelas abertas.',
   category: 'toasts',
-  tags: ['notification', 'snackbar', 'feedback', 'undo', 'live region', 'promise', 'swipe'],
+  tags: ['notificação', 'aviso', 'desfazer', 'retorno', 'arrastar', 'toast', 'snackbar'],
   addedAt: '2026-11-14T10:38:00Z',
-  files: [{ name: 'Toast.tsx', source }],
-  reference: { label: 'Carbon Design System — Notification usage', url: 'https://carbondesignsystem.com/components/notification/usage/' },
+  files: [{ name: 'Toast.tsx', path: 'components/toast/Toast.tsx' }],
+  reference: { label: 'Carbon Design System: como usar notificações', url: 'https://carbondesignsystem.com/components/notification/usage/' },
   defaultProps: {
     kind: 'simple',
     outcome: 'success',
     variant: 'success',
     position: 'bottom-right',
-    title: 'Reference saved',
-    description: 'Linear — product interface was added to Inspiration.',
+    title: 'Referência salva',
+    description: 'A referência “Painel de vendas” foi adicionada às Inspirações.',
     withAction: true,
     duration: 4000,
   },
   controls: {
-    kind: { type: 'segmented', label: 'Kind', options: options('simple', 'promise') },
-    outcome: { type: 'segmented', label: 'Promise result', options: options('success', 'error'), description: 'Promise kind only' },
-    variant: { type: 'select', label: 'Variant', options: options('neutral', 'success', 'error', 'warning', 'info') },
-    position: { type: 'select', label: 'Position', options: options('bottom-right', 'bottom-center', 'top-right', 'top-center') },
-    title: { type: 'text', label: 'Title' },
-    description: { type: 'text', label: 'Description' },
-    withAction: { type: 'boolean', label: 'Undo action' },
-    duration: { type: 'number', label: 'Duration', min: 0, max: 10000, step: 500, unit: 'ms', description: '0 = until dismissed' },
+    kind: {
+      type: 'segmented',
+      label: 'Tipo',
+      options: [
+        { value: 'simple', label: 'Simples' },
+        { value: 'promise', label: 'Com carregamento' },
+      ],
+    },
+    outcome: { type: 'segmented', label: 'Resultado da tarefa', options: options('success', 'error'), description: 'Só no tipo Com carregamento' },
+    variant: { type: 'select', label: 'Estilo', options: options('neutral', 'success', 'error', 'warning', 'info') },
+    position: { type: 'select', label: 'Posição', options: options('bottom-right', 'bottom-center', 'top-right', 'top-center') },
+    title: { type: 'text', label: 'Título' },
+    description: { type: 'text', label: 'Descrição' },
+    withAction: { type: 'boolean', label: 'Ação de desfazer' },
+    duration: { type: 'number', label: 'Duração', min: 0, max: 10000, step: 500, unit: 'ms', description: '0 = fica até a pessoa fechar' },
   },
   variants: [
-    { name: 'Success with undo', props: { variant: 'success', withAction: true } },
-    { name: 'Error', props: { variant: 'error', title: 'Upload failed', description: 'Images must be smaller than 15 MB.', withAction: false } },
-    { name: 'Neutral', props: { variant: 'neutral', title: 'Copied to clipboard', description: '', withAction: false } },
-    { name: 'Promise (upload)', props: { kind: 'promise', outcome: 'success' } },
-    { name: 'Promise that fails', props: { kind: 'promise', outcome: 'error' } },
+    { name: 'Sucesso com desfazer', props: { variant: 'success', withAction: true } },
+    { name: 'Erro', props: { variant: 'error', title: 'Não foi possível enviar', description: 'As imagens precisam ter menos de 15 MB.', withAction: false } },
+    { name: 'Neutro', props: { variant: 'neutral', title: 'Copiado para a área de transferência', description: '', withAction: false } },
+    { name: 'Com carregamento (envio)', props: { kind: 'promise', outcome: 'success' } },
+    { name: 'Carregamento que falha', props: { kind: 'promise', outcome: 'error' } },
   ],
   Preview: (p) => (
     <ToastProvider position={p.position}>
@@ -106,11 +112,11 @@ export const toastDefinition = defineComponent<ToastDemoProps>({
   ),
   usage: (p) =>
     p.kind === 'promise'
-      ? "import { useToast } from './Toast'\n\nconst { promise } = useToast()\n\npromise(uploadReferences(files), {\n  loading: 'Uploading…',\n  success: (n) => `${n} references uploaded`,\n  error: (e) => ({ title: 'Upload failed', description: e.message }),\n})"
-      : `import { ToastProvider, useToast } from './Toast'\n\n// Wrap the app once:\n// <ToastProvider position="${p.position}">…</ToastProvider>\n\nconst { toast } = useToast()\n\ntoast({\n  title: ${JSON.stringify(p.title)},${p.description ? `\n  description: ${JSON.stringify(p.description)},` : ''}\n  variant: '${p.variant}',${p.duration !== 4000 ? `\n  duration: ${p.duration},` : ''}${p.withAction ? `\n  action: { label: 'Undo', onClick: restore },` : ''}\n})`,
+      ? "import { useToast } from './Toast'\n\nconst { promise } = useToast()\n\npromise(uploadReferences(files), {\n  loading: 'Enviando…',\n  success: (n) => `${n} referências enviadas`,\n  error: (e) => ({ title: 'Não foi possível enviar', description: e.message }),\n})"
+      : `import { ToastProvider, useToast } from './Toast'\n\n// Envolva o app uma única vez:\n// <ToastProvider position="${p.position}">…</ToastProvider>\n\nconst { toast } = useToast()\n\ntoast({\n  title: ${JSON.stringify(p.title)},${p.description ? `\n  description: ${JSON.stringify(p.description)},` : ''}\n  variant: '${p.variant}',${p.duration !== 4000 ? `\n  duration: ${p.duration},` : ''}${p.withAction ? `\n  action: { label: 'Desfazer', onClick: restore },` : ''}\n})`,
   a11y: [
-    'Each toast is a status (polite) or alert (assertive for errors) live region; a pending promise toast is aria-busy.',
-    'Auto-dismiss pauses on hover, keyboard focus and while dragging.',
-    'Swiping is a shortcut only — every toast keeps its labelled dismiss button.',
+    'Cada aviso é anunciado assim que aparece: role="status" (sem interromper) ou role="alert" (com urgência, nos erros); enquanto a tarefa não termina, o aviso fica aria-busy.',
+    'O fechamento automático pausa com o mouse em cima, com o foco do teclado e enquanto o aviso é arrastado.',
+    'Arrastar é só um atalho: todo aviso mantém o botão de fechar, com rótulo.',
   ],
 })

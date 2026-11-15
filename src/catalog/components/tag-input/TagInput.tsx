@@ -30,7 +30,7 @@ export interface TagInputProps {
  * Enter or comma adds a free tag, Backspace on an empty field removes the
  * last chip, and every chip has its own remove button.
  */
-export function TagInput({ label, value, onValueChange, options = [], allowCustom = true, max, placeholder = 'Add…', hint, className }: TagInputProps) {
+export function TagInput({ label, value, onValueChange, options = [], allowCustom = true, max, placeholder = 'Adicionar…', hint, className }: TagInputProps) {
   const id = useId()
   const listId = `${id}-list`
   const inputRef = useRef<HTMLInputElement>(null)
@@ -92,7 +92,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
         onClick={() => inputRef.current?.focus()}
         className="flex min-h-control-md flex-wrap items-center gap-1.5 rounded-md border border-border-strong bg-background px-1.5 py-1 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30"
       >
-        <ul aria-label={`${label}: ${value.length} selected`} className="contents">
+        <ul aria-label={`${label}: ${value.length} ${value.length === 1 ? 'selecionado' : 'selecionados'}`} className="contents">
           {value.map((v) => {
             const o = byValue.get(v)
             return (
@@ -105,7 +105,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
                     e.stopPropagation()
                     remove(v)
                   }}
-                  aria-label={`Remove ${o?.label ?? v}`}
+                  aria-label={`Remover ${o?.label ?? v}`}
                   className="grid size-4 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg"
                 >
                   <X className="size-3" aria-hidden />
@@ -125,7 +125,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
           aria-describedby={hint || max ? `${id}-hint` : undefined}
           value={query}
           disabled={full}
-          placeholder={full ? `Limit of ${max} reached` : value.length ? '' : placeholder}
+          placeholder={full ? `Limite de ${max} atingido` : value.length ? '' : placeholder}
           onChange={(e) => {
             setQuery(e.target.value.replace(/,/g, allowCustom ? '' : ','))
             setOpen(true)
@@ -141,7 +141,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
         <ul
           id={listId}
           role="listbox"
-          aria-label={`${label} suggestions`}
+          aria-label={`Sugestões para ${label}`}
           className="absolute top-full right-0 left-0 z-20 mt-1 flex flex-col gap-0.5 rounded-lg border border-border-strong bg-surface-overlay p-1 shadow-lg"
         >
           {suggestions.map((o, i) => (
@@ -168,7 +168,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
         <p id={`${id}-hint`} className="text-xs text-fg-subtle">
           {hint}
           {hint && max ? ' · ' : ''}
-          {max ? `${value.length} of ${max}` : ''}
+          {max ? `${value.length} de ${max}` : ''}
         </p>
       )}
     </div>

@@ -1,0 +1,1665 @@
+[
+ {
+  "id": "button",
+  "group": "Fundamentos",
+  "name": "Botão",
+  "aka": "Button",
+  "description": "Ações com hierarquia clara: uma primária por área, as demais rebaixadas. Inclui estado de carregamento, ícone e variantes de destaque.",
+  "wide": false,
+  "addedAt": null,
+  "order": 0,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-btn--sm / --lg",
+   ".ac-btn--icon",
+   ".ac-btn--square",
+   ".ac-btn--shimmer",
+   "data-loading=\"true\"",
+   "disabled / aria-disabled=\"true\"",
+   ".ac-btn-group",
+   "--ac-btn-radius"
+  ]
+ },
+ {
+  "id": "magnetic",
+  "group": "Fundamentos",
+  "name": "Botão magnético",
+  "aka": "Magnetic button",
+  "description": "Botão que acompanha levemente o cursor, com retorno elástico. Para chamadas para ação de destaque, sem exagero.",
+  "wide": false,
+  "addedAt": null,
+  "order": 1,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"magnetic\"",
+   "data-strength"
+  ]
+ },
+ {
+  "id": "badge",
+  "group": "Fundamentos",
+  "name": "Selo e tecla",
+  "aka": "Badge, Kbd",
+  "description": "Rótulos curtos de status, sempre com texto (não só cor). Kbd para atalhos de teclado.",
+  "wide": false,
+  "addedAt": null,
+  "order": 2,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-badge__dot",
+   ".ac-badge__dot--pulse",
+   ".ac-kbd"
+  ]
+ },
+ {
+  "id": "avatar",
+  "group": "Fundamentos",
+  "name": "Avatar",
+  "aka": null,
+  "description": "Iniciais ou foto, com status e pilha para equipes.",
+  "wide": false,
+  "addedAt": null,
+  "order": 3,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-avatar",
+   "data-status",
+   ".ac-avatar-stack"
+  ]
+ },
+ {
+  "id": "tooltip",
+  "group": "Fundamentos",
+  "name": "Dica",
+  "aka": "Tooltip",
+  "description": "Dica curta que aparece ao passar o mouse ou no foco do teclado. Para ícones e abreviações, nunca para conteúdo essencial.",
+  "wide": false,
+  "addedAt": null,
+  "order": 4,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-tip",
+   "data-tip-side",
+   "atraso"
+  ]
+ },
+ {
+  "id": "toggle",
+  "group": "Fundamentos",
+  "name": "Alternador e barra de ferramentas",
+  "aka": "Toggle, Toolbar, Toggle group",
+  "description": "Botões liga/desliga, grupo de escolha única (alinhamento), barra de ferramentas com um só ponto de Tab, grupo de botões unidos e separador.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 5,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"toggle\"",
+   "data-ac=\"toggle-group\"",
+   "ac:change (grupo)",
+   ".ac-toggle-group",
+   "data-ac=\"toolbar\"",
+   ".ac-btn-joined",
+   ".ac-sep / .ac-sep--v"
+  ]
+ },
+ {
+  "id": "morph-icons",
+  "group": "Fundamentos",
+  "name": "Ícones que se transformam",
+  "aka": null,
+  "description": "Botões de ícone com dois estados: ao clicar, os traços do ícone atual se apagam e os do próximo se desenham, com um giro curto. Copiar e Baixar voltam sozinhos depois de um instante. Ícones do Hugeicons; serve para qualquer conjunto de ícones de traço.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 6,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"morph-icon\"",
+   "data-label-off / data-label-on",
+   "aria-pressed=\"true\"",
+   "data-revert",
+   "--size / --stroke",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "input",
+  "group": "Formulários",
+  "name": "Campo de texto",
+  "aka": "Input",
+  "description": "Campo com rótulo, ajuda e erro associados. Ícones, atalho e contador de caracteres.",
+  "wide": false,
+  "addedAt": null,
+  "order": 7,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-field",
+   ".ac-input / .ac-textarea",
+   ".ac-label / .ac-hint / .ac-error",
+   ".ac-sr",
+   "aria-invalid=\"true\"",
+   "data-ac=\"counter\"",
+   ".ac-input-wrap",
+   "--ac-border-input"
+  ]
+ },
+ {
+  "id": "form",
+  "group": "Formulários",
+  "name": "Validação de formulário",
+  "aka": null,
+  "description": "Valida ao sair do campo e ao enviar, com mensagens específicas em português, foco no primeiro erro e retorno de sucesso.",
+  "wide": false,
+  "addedAt": null,
+  "order": 8,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"validate\"",
+   "data-pattern-msg",
+   "setCustomValidity()",
+   "ac:valid",
+   "reset"
+  ]
+ },
+ {
+  "id": "otp",
+  "group": "Formulários",
+  "name": "Código de verificação",
+  "aka": "OTP",
+  "description": "Código segmentado num único campo: um anel desliza até a casa ativa, os dígitos entram girando, colar deixa um rastro e, ao completar, as casas ondulam enquanto o código é conferido. Certo: varredura verde com salto. Errado: limpa, anel vermelho e mensagem.",
+  "wide": false,
+  "addedAt": null,
+  "order": 9,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-length",
+   "data-valid",
+   "data-delay",
+   "data-error / data-success",
+   "data-name / data-label / data-disabled",
+   "ac:complete",
+   "data-state",
+   "--otp-size",
+   "--otp-r / --otp-gap",
+   "colar"
+  ]
+ },
+ {
+  "id": "choice",
+  "group": "Formulários",
+  "name": "Caixa de seleção, rádio e interruptor",
+  "aka": "Checkbox, Radio, Switch",
+  "description": "Controles nativos estilizados, com estado indeterminado e animação de mola.",
+  "wide": false,
+  "addedAt": null,
+  "order": 10,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-check > input[type=checkbox|radio]",
+   ".ac-check small",
+   "input.indeterminate = true",
+   ".ac-switch > input[role=switch]"
+  ]
+ },
+ {
+  "id": "slider",
+  "group": "Formulários",
+  "name": "Controle deslizante",
+  "aka": "Slider",
+  "description": "Range nativo com trilha preenchida, valor ao vivo e polegar que cresce ao arrastar.",
+  "wide": false,
+  "addedAt": null,
+  "order": 11,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"slider\"",
+   "data-suffix",
+   ".ac-slider-row"
+  ]
+ },
+ {
+  "id": "segmented",
+  "group": "Formulários",
+  "name": "Controle segmentado",
+  "aka": "Segmented control",
+  "description": "Grupo de opções exclusivas com pílula deslizante.",
+  "wide": false,
+  "addedAt": null,
+  "order": 12,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"segmented\"",
+   "aria-pressed=\"true\"",
+   "value",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "combobox",
+  "group": "Formulários",
+  "name": "Busca com lista",
+  "aka": "Combobox",
+  "description": "Seleção com busca, destaque do trecho encontrado, teclado completo e estado vazio. No toque, o primeiro toque abre só a lista, sem o teclado.",
+  "wide": false,
+  "addedAt": null,
+  "order": 13,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"combo\"",
+   "data-options",
+   "no toque",
+   "lista",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "datepicker",
+  "group": "Formulários",
+  "name": "Seletor de data",
+  "aka": "Date picker",
+  "description": "Calendário em balão com navegação por mês e por setas, em português.",
+  "wide": false,
+  "addedAt": null,
+  "order": 14,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"datepicker\"",
+   "data-empty",
+   ".ac-date-trigger",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "dropzone",
+  "group": "Formulários",
+  "name": "Envio de arquivos",
+  "aka": "Dropzone",
+  "description": "Arraste e solte com reação visual, lista de arquivos e progresso de envio (simulado).",
+  "wide": false,
+  "addedAt": null,
+  "order": 15,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"dropzone\"",
+   "limite",
+   ".is-over"
+  ]
+ },
+ {
+  "id": "palette",
+  "group": "Formulários",
+  "name": "Paleta de cores 3D",
+  "aka": "Color palette",
+  "description": "Seletor de cor em esferas, feito neste projeto. Com mouse, a esfera sobe e afasta as vizinhas; no toque, a esfera tocada dá uma leve retraída. A escolhida fica por cima, com anel; com data-copy, o código é copiado e uma pílula no topo mostra a amostra, o nome e o código da cor.",
+  "wide": false,
+  "addedAt": null,
+  "order": 16,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"palette\"",
+   "data-label",
+   "data-copy",
+   "--size",
+   "ac:change",
+   "dataset.value"
+  ]
+ },
+ {
+  "id": "select",
+  "group": "Formulários",
+  "name": "Lista de opções",
+  "aka": "Select",
+  "description": "Lista de opções desenhada sobre um <select> nativo: o formulário continua recebendo o valor, com grupos, opção desabilitada e busca por digitação.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 17,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"select\"",
+   "data-placeholder",
+   "<optgroup> / disabled",
+   "<select disabled> / aria-label",
+   "change",
+   "valor por código"
+  ]
+ },
+ {
+  "id": "number",
+  "group": "Formulários",
+  "name": "Campo numérico",
+  "aka": "Number field",
+  "description": "Campo numérico com − e +, segurar para repetir, setas, Page Up/Down e formato brasileiro.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 18,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"number-field\"",
+   "data-min / data-max",
+   "data-step",
+   "data-decimals",
+   "data-suffix",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "people",
+  "group": "Formulários",
+  "name": "Seletor de pessoas e tags",
+  "aka": null,
+  "description": "Seleção múltipla com busca e rosto e campo de tags livres.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 19,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"people\"",
+   "data-ac=\"tags\"",
+   "data-max",
+   "data-label / data-placeholder",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "daterange",
+  "group": "Formulários",
+  "name": "Intervalo de datas",
+  "aka": "Date range",
+  "description": "Atalhos por nome e dois meses lado a lado (um no celular), com prévia do intervalo ao passar o mouse.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 20,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"daterange\"",
+   "data-empty",
+   "atalhos",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "dirty",
+  "group": "Formulários",
+  "name": "Alterações não salvas",
+  "aka": null,
+  "description": "Quando algo muda no formulário, a barra de salvar aparece; se a pessoa voltar ao valor original, ela some. Ao tentar sair da página com alterações, o navegador pergunta antes.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 21,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"dirty\"",
+   "[data-dirty-show]",
+   ".ac-savebar",
+   "data-warn=\"false\"",
+   "Orthos.dirty.baseline(form)",
+   "Orthos.dirty.refresh(form)",
+   ".is-dirty",
+   "ac:dirty"
+  ]
+ },
+ {
+  "id": "money",
+  "group": "Formulários",
+  "name": "Campo de dinheiro",
+  "aka": null,
+  "description": "Valor em reais digitado como no caixa eletrônico: os centavos entram pela direita e os números rolam como num contador. Valida mínimo, máximo e taxa.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 22,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"money\"",
+   "data-label",
+   "data-min / data-max / data-fee",
+   "data-max-label",
+   "data-name",
+   "data-value",
+   "el._money.set(v) / get()",
+   "ac:change",
+   "data-lock-submit=\"false\""
+  ]
+ },
+ {
+  "id": "phone",
+  "group": "Formulários",
+  "name": "Telefone com país",
+  "aka": null,
+  "description": "País com busca, máscara do país e os valores separados (número, DDI e país) em campos ocultos. Colar “+55 11 9…” escolhe o país sozinho.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 23,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"phone\"",
+   "data-country",
+   "data-name",
+   "data-value",
+   "data-id / data-label",
+   "data-required",
+   "ac:change",
+   "Orthos.countries"
+  ]
+ },
+ {
+  "id": "password",
+  "group": "Formulários",
+  "name": "Campo de senha",
+  "aka": null,
+  "description": "Botão para mostrar e esconder, regras que se marcam enquanto a pessoa digita (somem com os campos vazios) e “as senhas conferem”. A validade fica no próprio campo, então o formulário com data-ac=\"validate\" não envia senha fraca. Modo segredo para chaves de API.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 24,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"password\"",
+   "data-rules",
+   "data-confirm",
+   "data-secret",
+   "setCustomValidity"
+  ]
+ },
+ {
+  "id": "copyfield",
+  "group": "Formulários",
+  "name": "Campo copiável",
+  "aka": null,
+  "description": "Valor só de leitura, cortado com reticências, com o botão de copiar colado. Copia o valor inteiro de data-copy (a chave sem máscara), não o texto da tela, e confirma numa pílula no topo. Se a área de transferência falhar, o valor aparece selecionado com a dica do atalho.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 25,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"copyfield\"",
+   "data-toast",
+   ".ac-copyfield__value",
+   "data-copy",
+   "data-label",
+   ".ac-copyfield--sm / --lg",
+   "ac:copy"
+  ]
+ },
+ {
+  "id": "choice-cards",
+  "group": "Formulários",
+  "name": "Escolha em cartões",
+  "aka": null,
+  "description": "Rádios desenhados como cartões, com título, linha de apoio e ícone opcional. O rádio nativo continua por baixo: setas, leitor de tela e formulário funcionam como num grupo de rádios comum.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 26,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-choice-cards",
+   ".ac-choice-card",
+   "checked / disabled"
+  ]
+ },
+ {
+  "id": "ai-editor",
+  "group": "Formulários",
+  "name": "Editor com IA",
+  "aka": null,
+  "description": "Um documento editável em que a IA trabalha junto: selecione um trecho e aparece a barra com “Perguntar à IA” e formatação. O pedido vira um cartão com a resposta chegando palavra por palavra e as opções Substituir, Inserir abaixo e Descartar. Clicar fora do texto fecha tudo. A resposta vem do seu backend pelo evento ac:ask.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 27,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"ai-editor\"",
+   ".ac-ai-editor__title",
+   "barra",
+   "posição",
+   "editor estreito",
+   "clique fora",
+   "ac:ask",
+   "data-answer",
+   "input",
+   "Alt+F10",
+   "Esc"
+  ]
+ },
+ {
+  "id": "tabs",
+  "group": "Navegação",
+  "name": "Abas",
+  "aka": "Tabs",
+  "description": "Abas com indicador que desliza até a aba ativa e painel que entra suavemente.",
+  "wide": false,
+  "addedAt": null,
+  "order": 28,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"tabs\"",
+   "aria-selected=\"true\"",
+   "muitas abas"
+  ]
+ },
+ {
+  "id": "sidebar",
+  "group": "Navegação",
+  "name": "Menu lateral",
+  "aka": "Sidebar",
+  "description": "Menu lateral agrupado, com item ativo marcado e modo recolhido com dicas.",
+  "wide": false,
+  "addedAt": null,
+  "order": 29,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"sidebar\"",
+   "data-collapsed",
+   "[data-ac-toggle]",
+   ".ac-sidebar__head / __brand",
+   ".ac-sidebar__item / __text / __label",
+   ".ac-sidebar__resize[data-ac-resize]",
+   "data-width",
+   "--w"
+  ]
+ },
+ {
+  "id": "menu",
+  "group": "Navegação",
+  "name": "Menu suspenso",
+  "aka": "Dropdown",
+  "description": "Menu de ações com atalhos, separadores e ação destrutiva destacada.",
+  "wide": false,
+  "addedAt": null,
+  "order": 30,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"menu\"",
+   "data-target",
+   "data-align",
+   ".ac-menu__item / __label / __sep",
+   ".ac-menu__item--danger",
+   "data-value",
+   "ac:select"
+  ]
+ },
+ {
+  "id": "command",
+  "group": "Navegação",
+  "name": "Paleta de comandos",
+  "aka": "Command palette",
+  "description": "Busca de ações e páginas com grupos (ícone e cor no título), ordem por relevância e teclado. O atalho (Ctrl K) é registrado pela página.",
+  "wide": false,
+  "addedAt": null,
+  "order": 31,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "items",
+   "aliases",
+   "busca",
+   "groups",
+   "limit",
+   "placeholder"
+  ]
+ },
+ {
+  "id": "breadcrumb",
+  "group": "Navegação",
+  "name": "Trilha e paginação",
+  "aka": "Breadcrumb, Pagination",
+  "description": "Trilha de localização e paginação que troca de página: primeira, última e vizinhas da atual, com “…” no meio.",
+  "wide": false,
+  "addedAt": null,
+  "order": 32,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-crumbs",
+   "data-ac=\"pagination\"",
+   "data-pages",
+   "data-page",
+   "data-siblings",
+   "ac:change",
+   "el._pagination.go(n)",
+   ".ac-pager"
+  ]
+ },
+ {
+  "id": "stepper",
+  "group": "Navegação",
+  "name": "Etapas",
+  "aka": "Stepper",
+  "description": "Etapas com progresso preenchendo a linha e conclusão animada. Em largura de celular, só a etapa atual mostra o nome.",
+  "wide": false,
+  "addedAt": null,
+  "order": 33,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"stepper\"",
+   "data-state=\"current\"",
+   "data-step=\"1\" e data-step=\"-1\"",
+   "fim do fluxo",
+   ".ac-steps até 480 px"
+  ]
+ },
+ {
+  "id": "accordion",
+  "group": "Navegação",
+  "name": "Acordeão",
+  "aka": "Accordion",
+  "description": "Perguntas frequentes com abertura suave de altura automática.",
+  "wide": false,
+  "addedAt": null,
+  "order": 34,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"accordion\"",
+   "data-type=\"multiple\"",
+   ".is-open"
+  ]
+ },
+ {
+  "id": "contextmenu",
+  "group": "Navegação",
+  "name": "Menu de contexto e barra de menus",
+  "aka": "Context menu, Menubar",
+  "description": "Menu no botão direito (também por Shift+F10) e barra de menus de aplicativo com navegação por setas entre menus.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 35,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"contextmenu\"",
+   "data-ac=\"menubar\"",
+   "aria-checked",
+   "data-value",
+   "ac:select"
+  ]
+ },
+ {
+  "id": "tabs-many",
+  "group": "Navegação",
+  "name": "Abas com rolagem",
+  "aka": "Tabs overflow",
+  "description": "Quando as abas não cabem, a lista rola de lado, as bordas esmaecem e aparecem setas; a aba escolhida sempre fica à vista. Vale para todo data-ac=\"tabs\".",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 36,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "automático"
+  ]
+ },
+ {
+  "id": "tour",
+  "group": "Navegação",
+  "name": "Tour de apresentação",
+  "aka": null,
+  "description": "Destaca um elemento por vez com um recorte de luz e um balão com título, texto, “2 de 4”, Voltar, Próximo e Pular. Alvo escondido é pulado; pode ficar salvo como já visto.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 37,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "Orthos.tour(passos, opções)",
+   "position",
+   "padding",
+   "opções",
+   "retorno"
+  ]
+ },
+ {
+  "id": "toast",
+  "group": "Feedback",
+  "name": "Aviso rápido",
+  "aka": "Toast",
+  "description": "Notificações empilhadas com entrada em mola, pausa ao passar o mouse e ação de desfazer. Duas pilhas: embaixo à direita (padrão) e no topo, centralizada; a pílula serve para confirmações curtas.",
+  "wide": false,
+  "addedAt": null,
+  "order": 38,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "duration",
+   "position",
+   "variant",
+   "swatch",
+   "retorno",
+   "limite",
+   "Alt+T",
+   "arrastar para a direita"
+  ]
+ },
+ {
+  "id": "alert",
+  "group": "Feedback",
+  "name": "Alerta e faixa",
+  "aka": "Alert, Banner",
+  "description": "Avisos em contexto, que ficam até serem lidos.",
+  "wide": false,
+  "addedAt": null,
+  "order": 39,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-alert",
+   ".ac-banner"
+  ]
+ },
+ {
+  "id": "dialog",
+  "group": "Feedback",
+  "name": "Diálogo e confirmação",
+  "aka": "Dialog",
+  "description": "Modal nativo com entrada em mola, saída suave e confirmação destrutiva que explica o impacto.",
+  "wide": false,
+  "addedAt": null,
+  "order": 40,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac-open=\"#id\"",
+   "data-ac-close=\"valor\"",
+   "aria-busy=\"true\"",
+   "< 640 px",
+   "Orthos.confirm / Orthos.alert"
+  ]
+ },
+ {
+  "id": "sheet",
+  "group": "Feedback",
+  "name": "Painel lateral",
+  "aka": "Sheet",
+  "description": "Painel lateral para edições longas sem perder o contexto da página.",
+  "wide": false,
+  "addedAt": null,
+  "order": 41,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-sheet",
+   "data-ac-open / data-ac-close"
+  ]
+ },
+ {
+  "id": "progress",
+  "group": "Feedback",
+  "name": "Progresso e carregamento",
+  "aka": "Progress, Spinner",
+  "description": "Progresso determinado (barra e anel), indeterminado e indicadores de espera curta.",
+  "wide": false,
+  "addedAt": null,
+  "order": 42,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-progress (--v)",
+   ".ac-ring (--v)",
+   ".ac-spinner / .ac-dots"
+  ]
+ },
+ {
+  "id": "skeleton",
+  "group": "Feedback",
+  "name": "Esqueleto automático",
+  "aka": "Skeleton",
+  "description": "Gera o esqueleto medindo a interface real, como o boneyard: os blocos batem com o layout final.",
+  "wide": false,
+  "addedAt": null,
+  "order": 43,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "Orthos.skeleton(el, true|false, opções)",
+   "animation",
+   "cascade",
+   "delay",
+   "data-skeleton=\"on\"",
+   ".ac-skel--pulse / .ac-skel--static",
+   "ao desligar"
+  ]
+ },
+ {
+  "id": "empty",
+  "group": "Feedback",
+  "name": "Estado vazio",
+  "aka": "Empty state",
+  "description": "Estado vazio que explica o que falta e oferece o próximo passo.",
+  "wide": false,
+  "addedAt": null,
+  "order": 44,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-empty",
+   ".ac-empty__icon"
+  ]
+ },
+ {
+  "id": "popover",
+  "group": "Feedback",
+  "name": "Balão e cartão de prévia",
+  "aka": "Popover, Hover card",
+  "description": "Balão para conteúdo interativo curto, preso a um botão; cartão de prévia, com conteúdo rico, ao passar o mouse ou focar um link.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 45,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"popover\"",
+   "data-side / data-align",
+   "data-ac-close",
+   "data-ac=\"hovercard\"",
+   "data-delay"
+  ]
+ },
+ {
+  "id": "result",
+  "group": "Feedback",
+  "name": "Páginas de erro e resultado",
+  "aka": null,
+  "description": "Uma página só que muda pelo código: 401, 403, 404, 500, 503, sem internet, erro na tela e sucesso. No desenho das páginas de erro do 4squad: ilustração, código grande, o que houve, o que fazer e a saída certa para quem está vendo.",
+  "wide": true,
+  "addedAt": "2026-10-27",
+  "order": 46,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"result\"",
+   "data-code",
+   "data-audience",
+   "data-home / data-login / data-support",
+   "data-home-label",
+   "data-error-id",
+   "data-retry-at",
+   "data-title / data-text",
+   "data-level",
+   "conteúdo interno",
+   ".ac-result--page",
+   "--ac-result-bg",
+   "ac:action",
+   "ac:online",
+   "Orthos.results"
+  ]
+ },
+ {
+  "id": "logo-loader",
+  "group": "Feedback",
+  "name": "Carregamento com logo",
+  "aka": null,
+  "description": "O logo se desenha, aparece preenchido com um brilho passando e o traço some, em ciclos de 3,2 s. Carregue o seu logo (SVG é traçado; PNG, JPG e WebP são ajustados a um quadrado padrão), recarregue a animação ou veja na tela inteira.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 47,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"logo-loader\"",
+   "data-label",
+   "data-src",
+   "--size / --cycle",
+   "Orthos.logo.replay(el)",
+   "ac:load"
+  ]
+ },
+ {
+  "id": "banners",
+  "group": "Feedback",
+  "name": "Faixas de aviso em fila",
+  "aka": null,
+  "description": "Aviso que vale para a conta inteira (pagamento recusado, integração desconectada), preso no topo, um por vez, do mais grave ao mais leve. Com mais de um aparecem as setas e eles trocam a cada 10 s, parando com o mouse ou o foco em cima.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 48,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"banners\"",
+   "data-tone",
+   "data-priority",
+   "data-dismissible",
+   ".ac-banners__long / __short",
+   ".ac-banners__icon / __text / __action",
+   "data-interval",
+   "aria-label"
+  ]
+ },
+ {
+  "id": "sheet-mobile",
+  "group": "Feedback",
+  "name": "Diálogo no celular",
+  "aka": "Bottom sheet",
+  "description": "No celular (até 640 px), todo .ac-dialog sobe da borda de baixo, ocupa a largura toda e só os cantos de cima são arredondados. O conteúdo rola dentro dele e as ações ficam sempre à vista; quando o teclado virtual abre, o painel sobe junto e o campo focado continua visível.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 49,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "automático",
+   "--ac-keyboard-h / --ac-visible-h",
+   ".ac-command"
+  ]
+ },
+ {
+  "id": "confirm",
+  "group": "Feedback",
+  "name": "Confirmar e alertar",
+  "aka": null,
+  "description": "Orthos.confirm() monta o diálogo na hora e devolve uma promessa: título, a consequência em texto, botão que repete o nome da ação e Cancelar com o foco inicial. Se onConfirm devolver uma promessa, o botão carrega e o diálogo espera; com erro, a mensagem aparece dentro dele. Orthos.alert() tem um OK só.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 50,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   "Orthos.confirm(opções | texto)",
+   "title / text",
+   "confirmLabel / cancelLabel",
+   "danger",
+   "onConfirm",
+   "aria-busy=\"true\""
+  ]
+ },
+ {
+  "id": "orbit",
+  "group": "Feedback",
+  "name": "Carregamento com quatro pontos",
+  "aka": "Loader, Spinner",
+  "description": "Quatro bolinhas nos cantos de um quadrado, cada uma mais clara, girando com um pulso a cada quarto de volta. Sozinho é o indicador de espera dentro de uma área; com .ac-loading-area vira o “carregando” centralizado de uma tela que está abrindo, com o texto embaixo.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 51,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"orbit\"",
+   "data-size",
+   ".ac-orbit--inherit",
+   ".ac-loading-area"
+  ]
+ },
+ {
+  "id": "wait-long",
+  "group": "Feedback",
+  "name": "Espera longa",
+  "aka": null,
+  "description": "Para tarefas de 1 a 2 minutos que não travam a tela (gerar uma arte, um relatório, uma pesquisa): um navegador desenhado, com os blocos da página pulsando e a luz correndo pelos traços até ele. O rótulo vai na barra do navegador.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 52,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"wait\"",
+   "data-label",
+   "data-note",
+   "--light-a / --light-b"
+  ]
+ },
+ {
+  "id": "sync",
+  "group": "Feedback",
+  "name": "Sincronizando",
+  "aka": null,
+  "description": "Quando um sistema externo demora (banco, rede social, integração) e a tela tenta de novo sozinha: um sonar com três ondas, título e detalhe. Fica no lugar do aviso de erro enquanto ainda há chance de dar certo; a variante com pontos é mais discreta.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 53,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"sync\"",
+   "data-title",
+   "data-detail",
+   "data-variant=\"dots\"",
+   ".ac-sync__text"
+  ]
+ },
+ {
+  "id": "table",
+  "group": "Dados",
+  "name": "Tabela de dados",
+  "aka": "Data table",
+  "description": "Tabela com busca, filtro de status (na Lista de opções do Orthos), ordenação, seleção em lote com desfazer, paginação e estado vazio.",
+  "wide": true,
+  "addedAt": null,
+  "order": 54,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-columns",
+   "data-rows",
+   "coluna name / status",
+   "filtro de status",
+   "busca",
+   "data-per-page",
+   "excluir em lote",
+   "modo cartão"
+  ]
+ },
+ {
+  "id": "stats",
+  "group": "Dados",
+  "name": "Cartões de indicadores",
+  "aka": "Stat cards",
+  "description": "Indicadores com número animado, variação, sparkline que se desenha e barras com dica.",
+  "wide": true,
+  "addedAt": null,
+  "order": 55,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"number\"",
+   "data-ac=\"spark\"",
+   "data-ac=\"bars\"",
+   "data-ac=\"spotlight\""
+  ]
+ },
+ {
+  "id": "charts",
+  "group": "Dados",
+  "name": "Gráficos: área, barras e meta",
+  "aka": null,
+  "description": "Área com comparação ao período anterior, leitura por teclado e “Ver tabela”; barras horizontais, barra de meta e barra empilhada só com CSS.",
+  "wide": true,
+  "addedAt": "2026-10-27",
+  "order": 56,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"area\"",
+   "data-label",
+   ".ac-hbars",
+   ".ac-goal",
+   ".ac-goal[data-hit]",
+   ".ac-stack"
+  ]
+ },
+ {
+  "id": "collapsible",
+  "group": "Dados",
+  "name": "Cartão e cartão recolhível",
+  "aka": "Card",
+  "description": "O cartão base (cabeçalho, corpo e rodapé) e o cartão que abre e fecha com resumo, para listas longas de dados.",
+  "wide": false,
+  "addedAt": "2026-10-27",
+  "order": 57,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"collapsible\"",
+   ".ac-collapsible__head",
+   ".is-open",
+   ".ac-datarow"
+  ]
+ },
+ {
+  "id": "table-stack",
+  "group": "Dados",
+  "name": "Tabela em cartões",
+  "aka": null,
+  "description": "Quando o espaço da tabela fica abaixo de 640 px (no celular, mas também num painel lateral ou numa coluna estreita), cada linha vira um cartão e cada célula uma linha “rótulo: valor”, com o rótulo vindo de data-label. A célula sem rótulo vira o título do cartão e a coluna de ações vai para o fim, à direita. A demo abre numa tela de celular (375 px); troque o tamanho no seletor para ver a mesma tabela voltar a ser tabela. O Data table (data-ac=\"table\") já faz isso sozinho.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 58,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-table--stack",
+   "data-label",
+   "<td> sem data-label",
+   ".ac-table__actions",
+   ".ac-table__select",
+   ".ac-stack-host",
+   "data-ac=\"stack\"",
+   "data-ac=\"table\""
+  ]
+ },
+ {
+  "id": "timeline",
+  "group": "Dados",
+  "name": "Linha do tempo",
+  "aka": "Timeline",
+  "description": "Etapas de um pedido, saque ou aprovação: nó quadrado com ícone, linha fina por trás e estados feito, atual, falhou e próximo (tracejado). Cada item tem data, título com valor opcional à direita e detalhe. A versão horizontal vira vertical no celular.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 59,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-timeline",
+   ".ac-timeline--h",
+   ".ac-timeline__node"
+  ]
+ },
+ {
+  "id": "chat",
+  "group": "Dados",
+  "name": "Conversa",
+  "aka": "Chat",
+  "description": "Balões enviados à direita e recebidos à esquerda, colados quando seguidos. Tocar no balão mostra a hora; rascunho da IA, erro com “tentar de novo” e reação presa à borda. A mais de 120 px do fim, aparece o botão para a mensagem mais nova. Ctrl/⌘+Enter envia; o envio só emite ac:send, e quem usa põe a mensagem na lista.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 60,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-chat + data-ac=\"chat\"",
+   "--ac-chat-h",
+   ".ac-chat__day",
+   ".ac-msg--in / --out",
+   ".ac-msg--soft / --error",
+   "data-time / data-author",
+   ".ac-msg__reaction",
+   "ac:send",
+   "ac:retry"
+  ]
+ },
+ {
+  "id": "carousel",
+  "group": "Dados",
+  "name": "Carrossel",
+  "aka": "Carousel",
+  "description": "Trilha com scroll-snap, setas e bolinhas numa cápsula, slides fora da vista fora do Tab e troca automática opcional que para ao passar o mouse, no foco e no botão Pausar. Sem troca automática com movimento reduzido.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 61,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"carousel\"",
+   "aria-label",
+   "data-autoplay",
+   "--slide / --gap",
+   "data-thumbs",
+   "data-lightbox",
+   "el._carousel",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "gallery",
+  "group": "Dados",
+  "name": "Galeria e visualizador",
+  "aka": "Lightbox",
+  "description": "Grade de imagens que abre um visualizador em tela cheia: setas, miniaturas, arrastar no celular, Home/End e Esc, com a legenda embaixo e a vizinha já carregada. Três arranjos: grade, destaque (a primeira ocupa 2×2) e mosaico (alturas livres).",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 62,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"gallery\"",
+   "<a href>",
+   "data-caption",
+   ".ac-gallery__cap",
+   ".ac-gallery--featured",
+   ".ac-gallery--masonry",
+   "--min / --gap / --ratio",
+   "--cols",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "carousel-images",
+  "group": "Dados",
+  "name": "Carrossel de imagens",
+  "aka": null,
+  "description": "O carrossel acessível com fotos: legenda sobre a imagem, miniaturas no lugar das bolinhas (data-thumbs) e clique para ampliar no lightbox (data-lightbox). Arrastar, setas e Home/End continuam valendo.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 63,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-thumbs",
+   "data-lightbox",
+   ".ac-carousel__media",
+   "data-caption / data-full",
+   "--ratio",
+   "data-autoplay",
+   "ac:change"
+  ]
+ },
+ {
+  "id": "hero",
+  "group": "Dados",
+  "name": "Destaque com fotos",
+  "aka": "Hero",
+  "description": "Destaque de abertura (login, página inicial, campanha): a foto ocupa tudo e troca sozinha com fade e um zoom lento; título com uma palavra em destaque, etiqueta com subtítulo e barrinhas de progresso no estilo stories, que também levam ao slide. Pausa no botão, ao passar o mouse e no foco.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 64,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"hero\"",
+   "<img> ou <picture>",
+   "data-interval",
+   "data-start",
+   ".ac-hero__title em",
+   ".ac-hero__tag",
+   ".ac-hero__brand",
+   "--accent / --h",
+   "ac:change",
+   "el._hero"
+  ]
+ },
+ {
+  "id": "coverflow",
+  "group": "Dados",
+  "name": "Coverflow 3D",
+  "aka": null,
+  "description": "A imagem do meio de frente e as vizinhas giradas em 3D para os lados, com reflexo. Troca pelas setas, clicando na vizinha, arrastando ou com ← → no palco. Com data-lightbox, a imagem da frente amplia. Só CSS 3D (perspective e rotateY), sem biblioteca.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 65,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"coverflow\"",
+   "data-start",
+   "data-lightbox",
+   "data-full / data-caption",
+   "--w / --ratio",
+   "ac:change",
+   "el._coverflow"
+  ]
+ },
+ {
+  "id": "conversation",
+  "group": "Dados",
+  "name": "Conversa em sequência",
+  "aka": null,
+  "description": "As mensagens dos dois lados entram uma a uma quando a conversa aparece na tela: “digitando…” antes de cada resposta e um desfoque na chegada. Tocar no balão mostra a hora. Usa os mesmos balões da Conversa; .ac-conversation--ios aplica o azul do iMessage. Bom para landing pages, onboarding e demonstração de assistentes.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 66,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"conversation\"",
+   "data-play",
+   "data-typing",
+   "data-time",
+   ".ac-msg__icon",
+   ".ac-conversation--ios",
+   "[data-replay]",
+   "el._conversation.play()"
+  ]
+ },
+ {
+  "id": "video",
+  "group": "Dados",
+  "name": "Player de vídeo",
+  "aka": null,
+  "description": "Controles próprios sobre o <video> nativo, em vidro: título e “Assistir no YouTube” no alto; voltar 10 s, tocar e avançar 10 s no meio; barra com o tempo ao passar o mouse, som, velocidade, legendas, picture-in-picture e tela cheia. Os controles somem enquanto toca e voltam ao mexer o mouse. Duas aparências: “líquido” (brilho de borda e saturação) e “blur”.",
+  "wide": true,
+  "addedAt": "2026-10-29",
+  "order": 67,
+  "hasScript": true,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"video\"",
+   "data-title",
+   "data-youtube",
+   "data-glass",
+   "largura",
+   "<track kind=\"captions\">",
+   "velocidade",
+   "picture-in-picture",
+   "teclado"
+  ]
+ },
+ {
+  "id": "text-effect",
+  "group": "Movimento",
+  "name": "Texto animado por palavra",
+  "aka": "Text effect",
+  "description": "Texto que entra palavra por palavra, com desfoque e deslocamento.",
+  "wide": false,
+  "addedAt": null,
+  "order": 68,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"text-effect\"",
+   "data-text",
+   "el._replay()"
+  ]
+ },
+ {
+  "id": "text-shimmer",
+  "group": "Movimento",
+  "name": "Brilho e embaralhamento de texto",
+  "aka": "Text shimmer, Scramble",
+  "description": "Brilho percorrendo o texto (útil em “Pensando…”) e embaralhamento ao passar o mouse.",
+  "wide": false,
+  "addedAt": null,
+  "order": 69,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-text-shimmer",
+   "data-ac=\"scramble\"",
+   "el._replay()"
+  ]
+ },
+ {
+  "id": "marquee",
+  "group": "Movimento",
+  "name": "Faixa rolante",
+  "aka": "Marquee",
+  "description": "Faixa contínua de logos ou depoimentos, que pausa ao passar o mouse.",
+  "wide": false,
+  "addedAt": null,
+  "order": 70,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-marquee > .ac-marquee__track ×2",
+   "--gap",
+   "velocidade"
+  ]
+ },
+ {
+  "id": "tilt",
+  "group": "Movimento",
+  "name": "Cartão com inclinação 3D",
+  "aka": null,
+  "description": "O cartão inclina seguindo o mouse, com um brilho onde o cursor está e camadas que flutuam em profundidade (data-depth). Só CSS 3D (perspective, rotateX/Y e translateZ) e um JS de poucas linhas; em telas de toque e com movimento reduzido fica parado.",
+  "wide": false,
+  "addedAt": "2026-10-28",
+  "order": 71,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"tilt\"",
+   "data-max",
+   "data-depth",
+   "--rx / --ry / --gx / --gy",
+   ".is-moving"
+  ]
+ },
+ {
+  "id": "flip-card",
+  "group": "Movimento",
+  "name": "Cartão que vira",
+  "aka": null,
+  "description": "Frente e verso no mesmo lugar: o cartão gira 180° em 3D pelo botão do canto ou com um clique fora de links e campos. A face de costas fica inert, então o Tab e o leitor de tela só veem o lado que está à mostra.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 72,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"flip\"",
+   "data-label-back / data-label-front",
+   ".is-flipped"
+  ]
+ },
+ {
+  "id": "marquee3d",
+  "group": "Movimento",
+  "name": "Faixa rolante 3D",
+  "aka": "Marquee 3D",
+  "description": "Uma grade inclinada em perspectiva com quatro colunas de imagens rolando em sentidos opostos, para topo de página, portfólio ou depoimentos. Só CSS 3D; pausa ao passar o mouse, no foco e no botão; parada fora da tela.",
+  "wide": true,
+  "addedAt": "2026-10-29",
+  "order": 73,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"marquee3d\"",
+   "aria-label",
+   "--t",
+   "--h",
+   "data-paused"
+  ]
+ },
+ {
+  "id": "retro-grid",
+  "group": "Movimento",
+  "name": "Grade retrô em perspectiva",
+  "aka": null,
+  "description": "Fundo com uma grade que some no horizonte e anda devagar na sua direção, com um brilho no meio. Só CSS (rotateX e uma máscara de gradiente); a cor e o tamanho das linhas são variáveis.",
+  "wide": true,
+  "addedAt": "2026-10-29",
+  "order": 74,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-retro-grid",
+   "--line",
+   "--cell",
+   "--ac-accent"
+  ]
+ },
+ {
+  "id": "sphere",
+  "group": "Movimento",
+  "name": "Nuvem em esfera 3D",
+  "aka": null,
+  "description": "Itens espalhados numa esfera que gira sozinha; arrastar com o mouse ou o dedo empurra a rotação, que volta ao ritmo normal aos poucos. Os de trás ficam menores e mais apagados. Bom para integrações, tecnologias ou habilidades.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 75,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"sphere\"",
+   "--size"
+  ]
+ },
+ {
+  "id": "ring3d",
+  "group": "Movimento",
+  "name": "Anel 3D",
+  "aka": null,
+  "description": "Imagens em volta de um cilindro que gira devagar. Arraste para girar (ao soltar, encaixa na mais próxima), use as setas ou ← → no palco. Para no foco e não gira sozinho com movimento reduzido.",
+  "wide": true,
+  "addedAt": "2026-10-29",
+  "order": 76,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"ring3d\"",
+   "--w",
+   "data-static",
+   "aria-label"
+  ]
+ },
+ {
+  "id": "flip-words",
+  "group": "Movimento",
+  "name": "Palavras que viram em 3D",
+  "aka": null,
+  "description": "A palavra em destaque troca de tempos em tempos e cada letra entra girando no eixo X, uma depois da outra. O leitor de tela ouve a frase com todas as palavras uma vez, sem ser interrompido a cada troca.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 77,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"flip-words\"",
+   "data-words",
+   "data-interval",
+   "--accent"
+  ]
+ },
+ {
+  "id": "reveal",
+  "group": "Movimento",
+  "name": "Revelar ao rolar",
+  "aka": null,
+  "description": "Os blocos aparecem conforme entram na tela, com a animação presa à rolagem (animation-timeline: view(), sem JS no Chrome e no Safari). No Firefox, o IntersectionObserver faz o mesmo. Junto, a barra de leitura que cresce com a rolagem. Role a caixa abaixo.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 78,
+  "hasScript": false,
+  "usesPhotos": true,
+  "keywords": [
+   "data-ac=\"reveal\"",
+   "data-reveal-children",
+   "data-reveal",
+   "data-ac=\"scroll-progress\"",
+   ".ac-reveal",
+   "overflow-x: hidden"
+  ]
+ },
+ {
+  "id": "aurora",
+  "group": "Movimento",
+  "name": "Fundo com gradiente animado",
+  "aka": null,
+  "description": "Fundo de cores que giram devagar atrás do conteúdo, como nos sites de produto. Só CSS: um conic-gradient desfocado que gira com @property; as cores são variáveis. Com movimento reduzido, fica parado.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 79,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-aurora",
+   "--c1 / --c2 / --c3",
+   "@property --ac-aurora-a"
+  ]
+ },
+ {
+  "id": "halftone",
+  "group": "Movimento",
+  "name": "Imagem em pontos",
+  "aka": "Halftone",
+  "description": "A imagem refeita como uma grade de pontos: o tamanho vem do tom e a cor vem da imagem ou de um degradê. Com figura de fundo transparente (PNG ou SVG), o fundo vira pontinhos discretos. Trocar de imagem faz os pontos encolherem e crescerem em onda; o mouse é uma lente que aumenta e afasta os pontos, e o clique solta uma onda. Canvas, sem biblioteca.",
+  "wide": false,
+  "addedAt": "2026-10-29",
+  "order": 80,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   "data-ac=\"halftone\"",
+   "data-images / data-labels",
+   "data-src",
+   "data-alts",
+   "data-mono",
+   "data-gradient",
+   "fundo transparente",
+   "data-ratio",
+   "data-cell",
+   "data-displace",
+   "el._halftone.show(i)"
+  ]
+ },
+ {
+  "id": "tpl-dashboard",
+  "group": "Modelos",
+  "name": "Painel de controle",
+  "aka": "Dashboard",
+  "description": "App shell com menu lateral, topo com busca, quatro números com tendência, gráfico principal com painel de apoio ao lado (padrão “supporting pane” do Material 3) e a tabela das últimas movimentações. Reage à largura do próprio contêiner: até 900 px os números ficam em 2 colunas e o painel desce; até 720 px o menu e a busca saem; a tabela vira cartões quando o espaço dela fica abaixo de 640 px.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 81,
+  "hasScript": false,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-shell > .ac-shell__in",
+   ".ac-shell__side",
+   ".ac-shell__main",
+   ".ac-shell__kpis / __grid",
+   ".ac-shell__brand-m"
+  ]
+ },
+ {
+  "id": "tpl-login",
+  "group": "Modelos",
+  "name": "Tela de entrada",
+  "aka": "Login",
+  "description": "Tela de entrada com foto e depoimento ao lado do formulário. Segue o GOV.UK e a NN/g: e-mail e senha com “mostrar senha” (o campo de senha do Orthos), colar permitido, “Esqueci a senha” à vista e a opção de entrar com um código por e-mail (Input OTP), sem senha.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 82,
+  "hasScript": true,
+  "usesPhotos": true,
+  "keywords": [
+   ".ac-auth > .ac-auth__in",
+   ".ac-auth__panel",
+   ".ac-auth__form / __box",
+   ".ac-auth__title / __row",
+   ".ac-auth__or",
+   "[data-tpl-step]"
+  ]
+ },
+ {
+  "id": "tpl-checkout",
+  "group": "Modelos",
+  "name": "Pagamento",
+  "aka": "Checkout",
+  "description": "Checkout no padrão Baymard: poucos campos, compra sem cadastro, bandeira do cartão detectada e número espaçado enquanto digita, área de pagamento destacada e o resumo com o total sempre à vista (no celular, o resumo vem primeiro). Com erro, o que foi digitado continua lá.",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 83,
+  "hasScript": true,
+  "usesPhotos": true,
+  "keywords": [
+   ".ac-checkout > .ac-checkout__in",
+   ".ac-checkout__form / __section",
+   ".ac-checkout__row",
+   ".ac-checkout__secure / __note",
+   "data-ac=\"card-number\"",
+   ".ac-checkout__summary / __item",
+   ".ac-checkout__lines",
+   "data-pattern-msg"
+  ]
+ },
+ {
+  "id": "tpl-pricing",
+  "group": "Modelos",
+  "name": "Página de preços",
+  "aka": "Pricing",
+  "description": "Página de planos: alternância mensal/anual (no exemplo, um script da página troca os preços), três planos com o do meio em destaque (Lei de Von Restorff), o que cada um inclui e perguntas frequentes. O preço aparece sempre (NN/g: esconder manda o cliente para o concorrente).",
+  "wide": true,
+  "addedAt": "2026-10-28",
+  "order": 84,
+  "hasScript": true,
+  "usesPhotos": false,
+  "keywords": [
+   ".ac-pricing",
+   ".ac-pricing__title / __plans / __faq",
+   ".ac-plan / .ac-plan--featured",
+   ".ac-plan__name / __price / __note",
+   "data-m / data-y / data-note",
+   ".ac-plan__badge"
+  ]
+ }
+]

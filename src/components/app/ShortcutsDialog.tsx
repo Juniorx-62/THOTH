@@ -3,20 +3,20 @@ import { useShell } from './shell-context'
 import { allNavItems } from './navigation'
 
 const general = [
-  { keys: 'mod+k', label: 'Open search' },
-  { keys: '/', label: 'Open search' },
-  { keys: '?', label: 'Show this list' },
-  { keys: 't', label: 'Toggle light / dark theme' },
-  { keys: '[', label: 'Collapse or expand the sidebar' },
+  { keys: 'mod+k', label: 'Abrir a busca' },
+  { keys: '/', label: 'Abrir a busca' },
+  { keys: '?', label: 'Mostrar esta lista' },
+  { keys: 't', label: 'Alternar entre tema claro e escuro' },
+  { keys: '[', label: 'Recolher ou abrir o menu lateral' },
 ]
 
 const contextual = [
-  { keys: 'f', label: 'Favourite the open item (detail pages)' },
-  { keys: 'r', label: 'Restart animation (Animation Lab)' },
-  { keys: 'space', label: 'Play / pause animation (Animation Lab)' },
-  { keys: 'mod+enter', label: 'Run code (Code Playground)' },
-  { keys: 'mod+s', label: 'Save snippet (Code Playground)' },
-  { keys: 'n', label: 'New reference (Inspiration)' },
+  { keys: 'f', label: 'Marcar ou desmarcar como favorito (na página de um item)' },
+  { keys: 'r', label: 'Reiniciar a animação (Animações)' },
+  { keys: 'space', label: 'Reproduzir ou pausar a animação (Animações)' },
+  { keys: 'mod+enter', label: 'Executar o código (Editor de código)' },
+  { keys: 'mod+s', label: 'Salvar o trecho (Editor de código)' },
+  { keys: 'n', label: 'Adicionar uma referência (Inspirações)' },
 ]
 
 function Group({ title, rows }: { title: string; rows: Array<{ keys: string; label: string }> }) {
@@ -39,16 +39,16 @@ export function ShortcutsDialog() {
     <Dialog
       open={shortcutsOpen}
       onOpenChange={setShortcutsOpen}
-      title="Keyboard shortcuts"
-      description="Shortcuts are ignored while you type in a field."
+      title="Atalhos de teclado"
+      description="Os atalhos não funcionam enquanto você digita em um campo. Em “Ir para”, aperte G e, logo em seguida, a outra tecla."
       size="lg"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <Group title="General" rows={general} />
-          <Group title="In context" rows={contextual} />
+          <Group title="Gerais" rows={general} />
+          <Group title="Em páginas específicas" rows={contextual} />
         </div>
-        <Group title="Go to" rows={allNavItems.map((n) => ({ keys: n.shortcut, label: n.label }))} />
+        <Group title="Ir para" rows={allNavItems.map((n) => ({ keys: n.shortcut, label: n.label }))} />
       </div>
     </Dialog>
   )

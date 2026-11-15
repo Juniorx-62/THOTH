@@ -7,11 +7,11 @@ export function NotFound() {
     <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
       <EmptyState
         icon={<Compass />}
-        title="This page isn't in the library"
-        description="The address may be mistyped, or the item was renamed. Search with ⌘K or go back to the dashboard."
+        title="Página não encontrada"
+        description="O endereço pode ter sido digitado errado, ou o item mudou de nome. Procure pelo nome na busca (Ctrl K, ou ⌘K no Mac) ou volte para o Início."
         actions={
           <Link to="/" className={buttonClasses('secondary', 'md')}>
-            Back to dashboard
+            Voltar para o Início
           </Link>
         }
       />
@@ -26,10 +26,12 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
     <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
       <EmptyState
         icon={<TriangleAlert className="text-error" />}
-        title="Something broke while rendering this page"
+        title="Algo deu errado ao abrir esta página"
         description={
           <>
-            <span className="mb-2 block">Your data is safe — it lives in local storage and was not touched.</span>
+            <span className="mb-2 block">
+              Seus dados estão seguros: eles ficam guardados neste navegador e não foram afetados. Clique em Tentar de novo ou volte para o Início.
+            </span>
             <code className="block rounded-md border border-border bg-background-subtle px-2 py-1.5 text-left font-mono text-xs break-words text-error">
               {message}
             </code>
@@ -45,10 +47,10 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
                 void router.invalidate()
               }}
             >
-              Try again
+              Tentar de novo
             </Button>
             <Link to="/" className={buttonClasses('ghost', 'md')}>
-              Dashboard
+              Voltar para o Início
             </Link>
           </>
         }
@@ -58,7 +60,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
 }
 
 /** Full-area loader used while lazy routes (code editor) load. */
-export function PageLoader({ label = 'Loading' }: { label?: string }) {
+export function PageLoader({ label = 'Carregando' }: { label?: string }) {
   return (
     <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-3 text-fg-subtle">
       <Spinner variant="stylus" size="lg" label={label} />

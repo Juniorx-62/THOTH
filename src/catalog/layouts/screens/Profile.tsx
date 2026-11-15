@@ -5,10 +5,10 @@ import { Tabs } from '../../components/tabs/Tabs'
 import { Avatar } from '../parts'
 
 const activity = [
-  { icon: GitCommit, text: 'Pushed 3 commits to web-app/main', when: '2h' },
-  { icon: MessageSquare, text: 'Commented on “Tokens v2 migration”', when: '5h' },
-  { icon: Star, text: 'Starred design-tokens', when: '1d' },
-  { icon: GitCommit, text: 'Opened PR #418 “Reduce motion support”', when: '2d' },
+  { icon: GitCommit, text: 'Enviou 3 commits para web-app/main', when: '2 h' },
+  { icon: MessageSquare, text: 'Comentou em “Migração para os tokens v2”', when: '5 h' },
+  { icon: Star, text: 'Favoritou design-tokens', when: '1 dia' },
+  { icon: GitCommit, text: 'Abriu o PR #418 “Suporte a movimento reduzido”', when: '2 dias' },
 ]
 
 /** Profile: cover, identity block, stats, tabbed content with activity feed. */
@@ -21,29 +21,29 @@ export default function ProfileLayout() {
       <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 pb-8 @3xl:px-8">
         <div className="-mt-10 flex flex-col gap-4 @2xl:flex-row @2xl:items-end">
           <div className="rounded-full border-4 border-background">
-            <Avatar name="Ada Okafor" size={80} />
+            <Avatar name="Ana Souza" size={80} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h1 className="text-xl font-semibold tracking-tight">Ada Okafor</h1>
+            <h1 className="text-xl font-semibold tracking-tight">Ana Souza</h1>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
-              <span>Design engineer</span>
+              <span>Engenheira de design</span>
               <span className="inline-flex items-center gap-1">
-                <MapPin className="size-3.5" /> Lagos
+                <MapPin className="size-3.5" /> Recife
               </span>
             </p>
           </div>
           <div className="flex gap-2">
-            <Button variant="secondary">Message</Button>
+            <Button variant="secondary">Enviar mensagem</Button>
             <Button variant={following ? 'secondary' : 'primary'} onClick={() => setFollowing(!following)}>
-              {following ? 'Following' : 'Follow'}
+              {following ? 'Seguindo' : 'Seguir'}
             </Button>
           </div>
         </div>
         <dl className="grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-surface">
           {[
-            ['Projects', '24'],
-            ['Followers', '1.2k'],
-            ['Reviews', '318'],
+            ['Projetos', '24'],
+            ['Seguidores', '1,2 mil'],
+            ['Revisões', '318'],
           ].map(([k, v]) => (
             <div key={k} className="flex flex-col items-center gap-0.5 py-3">
               <dd className="text-lg font-semibold tabular-nums">{v}</dd>
@@ -52,13 +52,13 @@ export default function ProfileLayout() {
           ))}
         </dl>
         <Tabs
-          aria-label="Profile sections"
+          aria-label="Seções do perfil"
           value={tab}
           onValueChange={setTab}
           items={[
-            { id: 'activity', label: 'Activity' },
-            { id: 'projects', label: 'Projects', badge: 24 },
-            { id: 'about', label: 'About' },
+            { id: 'activity', label: 'Atividade' },
+            { id: 'projects', label: 'Projetos', badge: 24 },
+            { id: 'about', label: 'Sobre' },
           ]}
         />
         {tab === 'activity' ? (
@@ -75,7 +75,7 @@ export default function ProfileLayout() {
           </ol>
         ) : (
           <p className="rounded-xl border border-dashed border-border-strong p-6 text-center text-sm text-fg-muted">
-            {tab === 'projects' ? '24 public projects would be listed here.' : 'Bio, links and skills.'}
+            {tab === 'projects' ? 'Aqui apareceriam os 24 projetos públicos.' : 'Biografia, links e habilidades.'}
           </p>
         )}
       </div>

@@ -21,6 +21,8 @@ import { Route as ComponentsIndexRouteImport } from './routes/components/index'
 import { Route as ComponentsComponentIdRouteImport } from './routes/components/$componentId'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesGuideIdRouteImport } from './routes/guides/$guideId'
+import { Route as KitIndexRouteImport } from './routes/kit/index'
+import { Route as KitKitIdRouteImport } from './routes/kit/$kitId'
 import { Route as LayoutsIndexRouteImport } from './routes/layouts/index'
 import { Route as LayoutsLayoutIdRouteImport } from './routes/layouts/$layoutId'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
@@ -86,6 +88,16 @@ const GuidesGuideIdRoute = GuidesGuideIdRouteImport.update({
   path: '/guides/$guideId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KitIndexRoute = KitIndexRouteImport.update({
+  id: '/kit/',
+  path: '/kit/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitKitIdRoute = KitKitIdRouteImport.update({
+  id: '/kit/$kitId',
+  path: '/kit/$kitId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayoutsIndexRoute = LayoutsIndexRouteImport.update({
   id: '/layouts/',
   path: '/layouts/',
@@ -117,11 +129,13 @@ export interface FileRoutesByFullPath {
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
+  '/kit/$kitId': typeof KitKitIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/kit/': typeof KitIndexRoute
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
 }
@@ -135,11 +149,13 @@ export interface FileRoutesByTo {
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
+  '/kit/$kitId': typeof KitKitIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/animations': typeof AnimationsIndexRoute
   '/components': typeof ComponentsIndexRoute
   '/guides': typeof GuidesIndexRoute
+  '/kit': typeof KitIndexRoute
   '/layouts': typeof LayoutsIndexRoute
   '/playground': typeof PlaygroundIndexRoute
 }
@@ -154,11 +170,13 @@ export interface FileRoutesById {
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
+  '/kit/$kitId': typeof KitKitIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/kit/': typeof KitIndexRoute
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
 }
@@ -174,11 +192,13 @@ export interface FileRouteTypes {
     | '/animations/$animationId'
     | '/components/$componentId'
     | '/guides/$guideId'
+    | '/kit/$kitId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
     | '/animations/'
     | '/components/'
     | '/guides/'
+    | '/kit/'
     | '/layouts/'
     | '/playground/'
   fileRoutesByTo: FileRoutesByTo
@@ -192,11 +212,13 @@ export interface FileRouteTypes {
     | '/animations/$animationId'
     | '/components/$componentId'
     | '/guides/$guideId'
+    | '/kit/$kitId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
     | '/animations'
     | '/components'
     | '/guides'
+    | '/kit'
     | '/layouts'
     | '/playground'
   id:
@@ -210,11 +232,13 @@ export interface FileRouteTypes {
     | '/animations/$animationId'
     | '/components/$componentId'
     | '/guides/$guideId'
+    | '/kit/$kitId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
     | '/animations/'
     | '/components/'
     | '/guides/'
+    | '/kit/'
     | '/layouts/'
     | '/playground/'
   fileRoutesById: FileRoutesById
@@ -229,11 +253,13 @@ export interface RootRouteChildren {
   AnimationsAnimationIdRoute: typeof AnimationsAnimationIdRoute
   ComponentsComponentIdRoute: typeof ComponentsComponentIdRoute
   GuidesGuideIdRoute: typeof GuidesGuideIdRoute
+  KitKitIdRoute: typeof KitKitIdRoute
   LayoutsLayoutIdRoute: typeof LayoutsLayoutIdRoute
   PlaygroundComponentIdRoute: typeof PlaygroundComponentIdRoute
   AnimationsIndexRoute: typeof AnimationsIndexRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
+  KitIndexRoute: typeof KitIndexRoute
   LayoutsIndexRoute: typeof LayoutsIndexRoute
   PlaygroundIndexRoute: typeof PlaygroundIndexRoute
 }
@@ -324,6 +350,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesGuideIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kit/': {
+      id: '/kit/'
+      path: '/kit'
+      fullPath: '/kit/'
+      preLoaderRoute: typeof KitIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kit/$kitId': {
+      id: '/kit/$kitId'
+      path: '/kit/$kitId'
+      fullPath: '/kit/$kitId'
+      preLoaderRoute: typeof KitKitIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/layouts/': {
       id: '/layouts/'
       path: '/layouts'
@@ -365,11 +405,13 @@ const rootRouteChildren: RootRouteChildren = {
   AnimationsAnimationIdRoute: AnimationsAnimationIdRoute,
   ComponentsComponentIdRoute: ComponentsComponentIdRoute,
   GuidesGuideIdRoute: GuidesGuideIdRoute,
+  KitKitIdRoute: KitKitIdRoute,
   LayoutsLayoutIdRoute: LayoutsLayoutIdRoute,
   PlaygroundComponentIdRoute: PlaygroundComponentIdRoute,
   AnimationsIndexRoute: AnimationsIndexRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
+  KitIndexRoute: KitIndexRoute,
   LayoutsIndexRoute: LayoutsIndexRoute,
   PlaygroundIndexRoute: PlaygroundIndexRoute,
 }

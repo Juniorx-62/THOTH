@@ -1,8 +1,7 @@
 import { CircleDollarSign, TriangleAlert, Users } from 'lucide-react'
-import { defineComponent, options, toneOptions } from '../../define'
+import { defineComponent, toneOptions } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { StatCard, type StatTone } from './StatCard'
-import source from './StatCard.tsx?raw'
 
 interface StatDemoProps {
   label: string
@@ -27,19 +26,19 @@ const trend = (delta: number) => (Math.abs(delta) < 0.05 ? series.flat : delta >
 
 export const statCardDefinition = defineComponent<StatDemoProps>({
   id: 'stat-card',
-  name: 'Stat Card',
-  description: 'KPI card with the change against a comparison period — coloured by whether it is good news, not by direction — and a sparkline.',
+  name: 'Cartão de indicador',
+  description: 'Mostra um número importante (KPI), quanto ele mudou em relação a um período anterior e uma pequena linha de tendência. A cor diz se a mudança é boa ou ruim, não só se o número subiu ou caiu.',
   category: 'cards',
-  tags: ['kpi', 'metric', 'dashboard', 'delta', 'sparkline', 'trend'],
+  tags: ['indicador', 'métrica', 'painel', 'variação', 'tendência', 'kpi', 'sparkline'],
   addedAt: '2026-11-15T09:25:00Z',
-  files: [{ name: 'StatCard.tsx', source }],
-  reference: { label: 'Nielsen Norman Group — Dashboards', url: 'https://www.nngroup.com/articles/dashboards-preattentive/' },
+  files: [{ name: 'StatCard.tsx', path: 'components/stat-card/StatCard.tsx' }],
+  reference: { label: 'Nielsen Norman Group: painéis de indicadores', url: 'https://www.nngroup.com/articles/dashboards-preattentive/' },
   defaultProps: {
-    label: 'Revenue',
-    value: '$48,320',
+    label: 'Receita',
+    value: 'R$ 48.320',
     delta: 12.4,
     goodWhen: 'up',
-    comparison: 'vs previous 30 days',
+    comparison: 'vs. 30 dias anteriores',
     tone: 'primary',
     icon: true,
     sparkline: true,
@@ -47,37 +46,45 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
     grid: false,
   },
   controls: {
-    label: { type: 'text', label: 'Label' },
-    value: { type: 'text', label: 'Value' },
-    delta: { type: 'number', label: 'Change', min: -50, max: 50, step: 0.1, unit: '%' },
-    goodWhen: { type: 'segmented', label: 'Good when', options: options('up', 'down'), description: 'Churn and errors are good when they fall' },
-    comparison: { type: 'text', label: 'Compared with' },
-    tone: { type: 'color', label: 'Tone', options: toneOptions('primary', 'success', 'warning', 'error', 'info', 'neutral') },
-    icon: { type: 'boolean', label: 'Icon' },
-    sparkline: { type: 'boolean', label: 'Sparkline' },
-    loading: { type: 'boolean', label: 'Loading' },
-    grid: { type: 'boolean', label: 'Dashboard row', description: 'Four cards in a responsive grid' },
+    label: { type: 'text', label: 'Rótulo' },
+    value: { type: 'text', label: 'Valor' },
+    delta: { type: 'number', label: 'Variação', min: -50, max: 50, step: 0.1, unit: '%' },
+    goodWhen: {
+      type: 'segmented',
+      label: 'É bom quando',
+      options: [
+        { value: 'up', label: 'Sobe' },
+        { value: 'down', label: 'Cai' },
+      ],
+      description: 'Cancelamentos e erros são bons quando caem',
+    },
+    comparison: { type: 'text', label: 'Comparado com' },
+    tone: { type: 'color', label: 'Cor', options: toneOptions('primary', 'success', 'warning', 'error', 'info', 'neutral') },
+    icon: { type: 'boolean', label: 'Ícone' },
+    sparkline: { type: 'boolean', label: 'Linha de tendência' },
+    loading: { type: 'boolean', label: 'Carregando' },
+    grid: { type: 'boolean', label: 'Linha de painel', description: 'Quatro cartões numa grade que se adapta à largura' },
   },
   variants: [
-    { name: 'Revenue up', props: {} },
-    { name: 'Churn down (good)', props: { label: 'Churn', value: '2.1%', delta: -0.8, goodWhen: 'down', tone: 'success' } },
-    { name: 'Errors up (bad)', props: { label: 'Failed payments', value: '37', delta: 18, goodWhen: 'down', tone: 'error' } },
-    { name: 'Dashboard row', props: { grid: true } },
-    { name: 'Loading', props: { loading: true } },
+    { name: 'Receita em alta', props: {} },
+    { name: 'Cancelamentos em queda (bom)', props: { label: 'Cancelamentos', value: '2,1%', delta: -0.8, goodWhen: 'down', tone: 'success' } },
+    { name: 'Erros em alta (ruim)', props: { label: 'Pagamentos recusados', value: '37', delta: 18, goodWhen: 'down', tone: 'error' } },
+    { name: 'Linha de painel', props: { grid: true } },
+    { name: 'Carregando', props: { loading: true } },
   ],
   states: [
-    { name: 'Default', props: {} },
-    { name: 'No change', props: { delta: 0 } },
-    { name: 'Loading', props: { loading: true } },
+    { name: 'Padrão', props: {} },
+    { name: 'Sem variação', props: { delta: 0 } },
+    { name: 'Carregando', props: { loading: true } },
   ],
   layout: 'center',
   Preview: ({ label, value, delta, goodWhen, comparison, tone, icon, sparkline, loading, grid }) => {
     if (grid) {
       const cards = [
-        { label: 'Revenue', value: '$48,320', delta: 12.4, tone: 'primary' as const, icon: <CircleDollarSign /> },
-        { label: 'Active users', value: '1,284', delta: 3.1, tone: 'info' as const, icon: <Users /> },
-        { label: 'Churn', value: '2.1%', delta: -0.8, goodWhen: 'down' as const, tone: 'success' as const },
-        { label: 'Failed payments', value: '37', delta: 18, goodWhen: 'down' as const, tone: 'error' as const, icon: <TriangleAlert /> },
+        { label: 'Receita', value: 'R$ 48.320', delta: 12.4, tone: 'primary' as const, icon: <CircleDollarSign /> },
+        { label: 'Usuários ativos', value: '1.284', delta: 3.1, tone: 'info' as const, icon: <Users /> },
+        { label: 'Cancelamentos', value: '2,1%', delta: -0.8, goodWhen: 'down' as const, tone: 'success' as const },
+        { label: 'Pagamentos recusados', value: '37', delta: 18, goodWhen: 'down' as const, tone: 'error' as const, icon: <TriangleAlert /> },
       ]
       return (
         <div className="@container w-full max-w-4xl">
@@ -89,7 +96,7 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
                 value={c.value}
                 tone={c.tone}
                 icon={c.icon}
-                delta={{ value: c.delta, goodWhen: c.goodWhen, label: 'vs last month' }}
+                delta={{ value: c.delta, goodWhen: c.goodWhen, label: 'vs. mês anterior' }}
                 series={trend(c.goodWhen === 'down' ? -c.delta : c.delta)}
                 loading={loading}
               />
@@ -127,9 +134,9 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
       { defaults: { tone: 'primary' }, multiline: true },
     ),
   a11y: [
-    'The change is spelled out for screen readers (“Up 12.4%”) — arrows and colour are visual only.',
-    'Colour follows meaning: a falling churn rate is green, rising errors are red.',
-    'The sparkline is decorative by default; pass `label` to Sparkline to describe the trend.',
-    'While loading the card is aria-busy and keeps its size.',
+    'A variação é dita por extenso para leitores de tela (“Alta de 12,4%”); setas e cores são só visuais.',
+    'A cor segue o significado: cancelamentos em queda ficam verdes; erros em alta, vermelhos.',
+    'A linha de tendência é decorativa por padrão; passe `label` ao Sparkline para descrever a tendência.',
+    'Enquanto carrega, o cartão fica aria-busy e mantém o tamanho.',
   ],
 })

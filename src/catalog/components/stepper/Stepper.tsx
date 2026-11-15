@@ -36,17 +36,17 @@ const markerStyle: Record<StepState, string> = {
 }
 
 const stateLabel: Record<StepState, string> = {
-  complete: 'completed',
-  current: 'current step',
-  upcoming: 'not started',
-  error: 'needs attention',
+  complete: 'concluída',
+  current: 'etapa atual',
+  upcoming: 'não iniciada',
+  error: 'precisa de atenção',
 }
 
 /**
  * Progress through a multi-step flow. Horizontal steppers drop their
  * descriptions when their container gets narrow, so they never overflow.
  */
-export function Stepper({ steps, current, orientation = 'horizontal', onStepClick, label = 'Progress', className }: StepperProps) {
+export function Stepper({ steps, current, orientation = 'horizontal', onStepClick, label = 'Progresso', className }: StepperProps) {
   const vertical = orientation === 'vertical'
   return (
     <nav aria-label={label} className={cx('@container w-full', className)}>
@@ -71,7 +71,7 @@ export function Stepper({ steps, current, orientation = 'horizontal', onStepClic
               <span className={cx('text-sm font-medium', state === 'upcoming' ? 'text-fg-muted' : 'text-fg', state === 'error' && 'text-error')}>
                 {step.title}
               </span>
-              {step.optional && <span className="text-2xs text-fg-subtle">Optional</span>}
+              {step.optional && <span className="text-2xs text-fg-subtle">Opcional</span>}
               {step.description && (
                 <span className={cx('text-xs text-fg-subtle', !vertical && '@max-2xl:hidden')}>{step.description}</span>
               )}
@@ -120,7 +120,7 @@ export function Stepper({ steps, current, orientation = 'horizontal', onStepClic
       {!vertical && steps[current] && (
         <p aria-hidden className="mt-3 hidden text-center text-sm @max-md:block">
           <span className="text-fg-subtle">
-            Step {current + 1} of {steps.length} ·{' '}
+            Etapa {current + 1} de {steps.length} ·{' '}
           </span>
           <span className="font-medium text-fg">{steps[current].title}</span>
         </p>

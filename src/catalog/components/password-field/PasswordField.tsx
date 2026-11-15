@@ -9,10 +9,10 @@ export interface PasswordRule {
 }
 
 export const defaultRules: PasswordRule[] = [
-  { label: 'At least 12 characters', test: (v) => v.length >= 12 },
-  { label: 'Upper- and lowercase letters', test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v) },
-  { label: 'A number', test: (v) => /\d/.test(v) },
-  { label: 'A symbol', test: (v) => /[^A-Za-z0-9]/.test(v) },
+  { label: 'Pelo menos 12 caracteres', test: (v) => v.length >= 12 },
+  { label: 'Letras maiúsculas e minúsculas', test: (v) => /[a-z]/.test(v) && /[A-Z]/.test(v) },
+  { label: 'Um número', test: (v) => /\d/.test(v) },
+  { label: 'Um símbolo', test: (v) => /[^A-Za-z0-9]/.test(v) },
 ]
 
 export interface PasswordFieldProps {
@@ -28,7 +28,7 @@ export interface PasswordFieldProps {
   className?: string
 }
 
-const strengthLabel = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong']
+const strengthLabel = ['Muito fraca', 'Fraca', 'Razoável', 'Boa', 'Forte']
 const strengthTone = ['bg-error', 'bg-error', 'bg-warning', 'bg-info', 'bg-success']
 
 /**
@@ -37,7 +37,7 @@ const strengthTone = ['bg-error', 'bg-error', 'bg-warning', 'bg-info', 'bg-succe
  * progress is announced politely — not on every keystroke.
  */
 export function PasswordField({
-  label = 'Password',
+  label = 'Senha',
   value,
   onValueChange,
   rules = defaultRules,
@@ -79,7 +79,7 @@ export function PasswordField({
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
-          aria-label={visible ? 'Hide password' : 'Show password'}
+          aria-label={visible ? 'Ocultar senha' : 'Mostrar senha'}
           aria-controls={id}
           className="grid size-7 place-items-center rounded text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
         >
@@ -106,14 +106,14 @@ export function PasswordField({
               <li key={r.label} className={cx('flex items-center gap-1.5', ok ? 'text-success' : 'text-fg-subtle')}>
                 {ok ? <Check className="size-3.5" aria-hidden /> : <X className="size-3.5" aria-hidden />}
                 {r.label}
-                <span className="sr-only">{ok ? '— met' : '— not met'}</span>
+                <span className="sr-only">{ok ? ' (atendida)' : ' (não atendida)'}</span>
               </li>
             )
           })}
         </ul>
       )}
       <p className="sr-only" aria-live="polite">
-        {value && list.length ? `${met} of ${list.length} requirements met` : ''}
+        {value && list.length ? `${met} de ${list.length} regras atendidas` : ''}
       </p>
       {error && (
         <p id={`${id}-error`} className="text-xs text-error">

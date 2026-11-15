@@ -3,8 +3,6 @@ import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button, type ButtonSize, type ButtonVariant } from './Button'
 import { CopyButton } from './CopyButton'
-import source from './Button.tsx?raw'
-import copySource from './CopyButton.tsx?raw'
 
 interface ButtonDemoProps {
   label: string
@@ -21,38 +19,38 @@ const iconFor = (variant: ButtonVariant) => (variant === 'destructive' ? <Trash2
 
 export const buttonDefinition = defineComponent<ButtonDemoProps>({
   id: 'button',
-  name: 'Button',
-  description: 'The primary action primitive: six variants, five sizes, icons, a loading state that keeps width stable and a blocked state that explains what is missing.',
+  name: 'Botão',
+  description: 'Dispara uma ação, como salvar, criar ou enviar. Tem seis estilos, cinco tamanhos, ícones, estado de carregamento que mantém a largura e um modo bloqueado que explica o que falta.',
   category: 'buttons',
-  tags: ['action', 'cta', 'loading', 'icon', 'submit', 'disabled reason'],
+  tags: ['ação', 'cta', 'carregando', 'ícone', 'enviar', 'motivo do bloqueio', 'button'],
   addedAt: '2026-11-14T10:00:00Z',
-  files: [{ name: 'Button.tsx', source }],
-  reference: { label: 'WAI-ARIA APG — Button pattern', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/' },
-  defaultProps: { label: 'Create project', variant: 'primary', size: 'md', icon: 'left', loading: false, disabled: false, reason: '', fullWidth: false },
+  files: [{ name: 'Button.tsx', path: 'components/button/Button.tsx' }],
+  reference: { label: 'WAI-ARIA APG: padrão de botão', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/' },
+  defaultProps: { label: 'Criar projeto', variant: 'primary', size: 'md', icon: 'left', loading: false, disabled: false, reason: '', fullWidth: false },
   controls: {
-    label: { type: 'text', label: 'Label' },
-    variant: { type: 'select', label: 'Variant', options: options('primary', 'secondary', 'outline', 'ghost', 'destructive', 'link') },
-    size: { type: 'segmented', label: 'Size', options: options('sm', 'md', 'lg', 'icon') },
-    icon: { type: 'segmented', label: 'Icon', options: options('none', 'left', 'right') },
-    loading: { type: 'boolean', label: 'Loading', description: 'Disables and shows a spinner' },
-    disabled: { type: 'boolean', label: 'Disabled' },
-    reason: { type: 'text', label: 'Disabled reason', placeholder: 'e.g. Add a project name first', description: 'Blocked but focusable; explains on hover, focus or click' },
-    fullWidth: { type: 'boolean', label: 'Full width' },
+    label: { type: 'text', label: 'Texto' },
+    variant: { type: 'select', label: 'Variação', options: options('primary', 'secondary', 'outline', 'ghost', 'destructive', 'link') },
+    size: { type: 'segmented', label: 'Tamanho', options: [...options('sm', 'md', 'lg'), { value: 'icon', label: 'Só ícone' }] },
+    icon: { type: 'segmented', label: 'Ícone', options: options('none', 'left', 'right') },
+    loading: { type: 'boolean', label: 'Carregando', description: 'Desativa o botão e mostra um indicador de carregamento' },
+    disabled: { type: 'boolean', label: 'Desativado' },
+    reason: { type: 'text', label: 'Motivo do bloqueio', placeholder: 'Ex.: Dê um nome ao projeto primeiro', description: 'O botão continua focável, mas não age; o motivo aparece ao passar o mouse, focar ou clicar' },
+    fullWidth: { type: 'boolean', label: 'Largura total' },
   },
   variants: [
-    { name: 'Primary', props: { variant: 'primary' } },
-    { name: 'Secondary', props: { variant: 'secondary', label: 'Cancel', icon: 'none' } },
-    { name: 'Outline', props: { variant: 'outline', label: 'Export', icon: 'none' } },
-    { name: 'Ghost', props: { variant: 'ghost', label: 'Skip', icon: 'none' } },
-    { name: 'Destructive', props: { variant: 'destructive', label: 'Delete', icon: 'left' } },
-    { name: 'Link', props: { variant: 'link', label: 'Learn more', icon: 'right' } },
+    { name: 'Principal', props: { variant: 'primary' } },
+    { name: 'Secundário', props: { variant: 'secondary', label: 'Cancelar', icon: 'none' } },
+    { name: 'Contorno', props: { variant: 'outline', label: 'Exportar', icon: 'none' } },
+    { name: 'Fantasma', props: { variant: 'ghost', label: 'Pular', icon: 'none' } },
+    { name: 'Destrutivo', props: { variant: 'destructive', label: 'Excluir', icon: 'left' } },
+    { name: 'Link', props: { variant: 'link', label: 'Saiba mais', icon: 'right' } },
   ],
   states: [
-    { name: 'Default', props: {} },
-    { name: 'Loading', props: { loading: true, label: 'Saving' } },
-    { name: 'Disabled', props: { disabled: true } },
-    { name: 'Blocked with reason', props: { reason: 'Add a project name first' } },
-    { name: 'Icon only', props: { size: 'icon', icon: 'left' } },
+    { name: 'Padrão', props: {} },
+    { name: 'Carregando', props: { loading: true, label: 'Salvando' } },
+    { name: 'Desativado', props: { disabled: true } },
+    { name: 'Bloqueado com motivo', props: { reason: 'Dê um nome ao projeto primeiro' } },
+    { name: 'Só ícone', props: { size: 'icon', icon: 'left' } },
   ],
   Preview: ({ label, variant, size, icon, loading, disabled, reason, fullWidth }) => (
     <div className={fullWidth ? 'w-72 max-w-full' : ''}>
@@ -89,10 +87,10 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
       { defaults: { variant: 'primary', size: 'md' }, children: p.size === 'icon' ? '' : p.label },
     ),
   a11y: [
-    'Native <button> — Enter and Space activate it; type="button" by default so it never submits forms by accident.',
-    'Loading sets aria-busy and disables the button so double submits are impossible.',
-    'Icon-only buttons must receive an aria-label.',
-    'disabledReason keeps the button focusable with aria-disabled and links the reason through aria-describedby, so keyboard and screen-reader users learn why — a native disabled button is skipped silently.',
+    'É um <button> nativo: Enter e Espaço o acionam. Usa type="button" por padrão, então nunca envia um formulário sem querer.',
+    'No carregamento, o botão recebe aria-busy e fica desativado, o que impede envios duplicados.',
+    'Botões só com ícone precisam de um aria-label (o nome lido pelo leitor de tela).',
+    'Com disabledReason, o botão continua focável (aria-disabled) e o motivo fica ligado a ele por aria-describedby. Assim, quem usa teclado ou leitor de tela descobre o porquê; um botão desativado comum é pulado sem aviso.',
   ],
 })
 
@@ -105,23 +103,23 @@ interface CopyDemoProps {
 
 export const copyButtonDefinition = defineComponent<CopyDemoProps>({
   id: 'copy-button',
-  name: 'Copy Button',
-  description: 'Copies text to the clipboard with an animated confirmation and a polite live-region announcement.',
+  name: 'Botão de copiar',
+  description: 'Copia um texto para a área de transferência e confirma com uma animação e um aviso para leitores de tela. Use ao lado de códigos, links e chaves que a pessoa vai colar em outro lugar.',
   category: 'buttons',
-  tags: ['clipboard', 'copy', 'feedback', 'micro-interaction'],
+  tags: ['área de transferência', 'copiar', 'clipboard', 'confirmação', 'microinteração'],
   addedAt: '2026-11-14T10:05:00Z',
-  files: [{ name: 'CopyButton.tsx', source: copySource }],
-  reference: { label: 'MDN — Clipboard.writeText()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText' },
+  files: [{ name: 'CopyButton.tsx', path: 'components/button/CopyButton.tsx' }],
+  reference: { label: 'MDN: Clipboard.writeText()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText' },
   defaultProps: { value: 'bun add motion', showLabel: true, variant: 'secondary', size: 'md' },
   controls: {
-    value: { type: 'text', label: 'Text to copy' },
-    showLabel: { type: 'boolean', label: 'Show label' },
-    variant: { type: 'segmented', label: 'Variant', options: options('ghost', 'secondary') },
-    size: { type: 'segmented', label: 'Size', options: options('sm', 'md') },
+    value: { type: 'text', label: 'Texto a copiar' },
+    showLabel: { type: 'boolean', label: 'Mostrar texto no botão' },
+    variant: { type: 'segmented', label: 'Variação', options: options('ghost', 'secondary') },
+    size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md') },
   },
   variants: [
-    { name: 'With label', props: { showLabel: true, variant: 'secondary' } },
-    { name: 'Icon only', props: { showLabel: false, variant: 'ghost' } },
+    { name: 'Com texto', props: { showLabel: true, variant: 'secondary' } },
+    { name: 'Só ícone', props: { showLabel: false, variant: 'ghost' } },
   ],
   Preview: ({ value, showLabel, variant, size }) => (
     <div className="flex items-center gap-2 rounded-lg border border-border bg-surface py-1 pr-1 pl-3">
@@ -132,5 +130,5 @@ export const copyButtonDefinition = defineComponent<CopyDemoProps>({
   usage: (p) =>
     `import { CopyButton } from './CopyButton'\n\n` +
     jsx('CopyButton', { value: p.value, showLabel: p.showLabel, variant: p.variant, size: p.size }, { defaults: { variant: 'ghost', size: 'md', showLabel: false } }),
-  a11y: ['The result is announced through an aria-live region; failures (blocked clipboard) are reported, not hidden.'],
+  a11y: ['O resultado é anunciado por uma região aria-live; falhas (área de transferência bloqueada) também são avisadas, não escondidas.'],
 })

@@ -11,7 +11,7 @@ const ADDED = '2026-11-14T13:00:00Z'
 
 function OrbitDots({ params, playing, iteration }: AnimationDemoProps) {
   return (
-    <div key={iteration} className="flex items-center gap-2" role="status" aria-label="Loading">
+    <div key={iteration} className="flex items-center gap-2" role="status" aria-label="Carregando">
       <style>{`@keyframes thoth-wave{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-${params.height}px);opacity:1}}`}</style>
       {[0, 1, 2, 3, 4].map((i) => (
         <span
@@ -26,17 +26,17 @@ function OrbitDots({ params, playing, iteration }: AnimationDemoProps) {
 
 export const dotsWave = defineAnimation({
   id: 'dots-wave',
-  name: 'Dots Wave',
-  description: 'Five dots rise in sequence. Pure CSS keyframes — the offset delay creates the travelling wave.',
+  name: 'Onda de pontos',
+  description: 'Cinco pontos sobem em sequência. Só keyframes de CSS: o atraso diferente de cada ponto cria a onda.',
   category: 'loading',
-  tags: ['loader', 'css', 'keyframes', 'indeterminate'],
+  tags: ['carregamento', 'css', 'keyframes', 'indeterminado'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 1000, delay: 0, easing: 'in-out', stagger: 110, height: 10 },
   controls: {
-    stagger: { type: 'number', label: 'Offset per dot', min: 0, max: 300, step: 10, unit: 'ms' },
-    height: { type: 'number', label: 'Height', min: 2, max: 24, unit: 'px' },
+    stagger: { type: 'number', label: 'Atraso entre pontos', min: 0, max: 300, step: 10, unit: 'ms' },
+    height: { type: 'number', label: 'Altura', min: 2, max: 24, unit: 'px' },
   },
   Demo: OrbitDots,
   code: (p) => `@keyframes wave {
@@ -58,7 +58,7 @@ function Shimmer({ params, playing, iteration }: AnimationDemoProps) {
     ...cssAnimation('thoth-shimmer', params, true, playing),
   }
   return (
-    <div key={iteration} className="flex w-64 max-w-full flex-col gap-3 rounded-xl border border-border bg-surface p-4" role="status" aria-label="Loading">
+    <div key={iteration} className="flex w-64 max-w-full flex-col gap-3 rounded-xl border border-border bg-surface p-4" role="status" aria-label="Carregando">
       <style>{`@keyframes thoth-shimmer{from{background-position:150% 0}to{background-position:-50% 0}}`}</style>
       <div className="flex items-center gap-3">
         <span className="size-9 rounded-full" style={style} />
@@ -72,10 +72,10 @@ function Shimmer({ params, playing, iteration }: AnimationDemoProps) {
 
 export const shimmer = defineAnimation({
   id: 'skeleton-shimmer',
-  name: 'Skeleton Shimmer',
-  description: 'A highlight band sweeps across placeholders. Linear easing keeps the sweep even; ~1.4–1.8s feels calm.',
+  name: 'Brilho no esqueleto',
+  description: 'Uma faixa de luz passa sobre as formas provisórias. A curva linear mantém a passada uniforme; entre 1,4 e 1,8 s a sensação é tranquila.',
   category: 'loading',
-  tags: ['skeleton', 'placeholder', 'gradient', 'css'],
+  tags: ['esqueleto', 'espaço reservado', 'degradê', 'css'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
@@ -94,7 +94,7 @@ export const shimmer = defineAnimation({
 
 function StylusLoader({ params, playing, iteration }: AnimationDemoProps) {
   return (
-    <div key={iteration} role="status" aria-label="Loading" className="grid place-items-center">
+    <div key={iteration} role="status" aria-label="Carregando" className="grid place-items-center">
       <style>{`@keyframes thoth-write{0%{transform:scaleX(0);opacity:0}35%{opacity:1}60%,100%{transform:scaleX(1);opacity:1}}@keyframes thoth-turn{to{transform:rotate(360deg)}}`}</style>
       <svg viewBox="0 0 28 28" className="size-16" aria-hidden>
         <path
@@ -110,10 +110,10 @@ function StylusLoader({ params, playing, iteration }: AnimationDemoProps) {
 
 export const stylusLoader = defineAnimation({
   id: 'stylus-loader',
-  name: 'Stylus Loader',
-  description: 'THOTH’s brand loader: the stylus is written across the lunar disc from its root, then holds before repeating.',
+  name: 'Indicador do estilete',
+  description: 'O indicador de carregamento da marca THOTH: o estilete é traçado sobre o disco lunar a partir da raiz e faz uma pausa antes de repetir.',
   category: 'loading',
-  tags: ['brand', 'logo', 'svg', 'loader'],
+  tags: ['marca', 'logo', 'svg', 'carregamento'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
@@ -125,7 +125,7 @@ export const stylusLoader = defineAnimation({
   60%, 100% { transform: scaleX(1); opacity: 1; }
 }
 .stylus {
-  transform-origin: 23.5px 14px; /* the stylus root, in symbol units */
+  transform-origin: 23.5px 14px; /* raiz do estilete, em unidades do símbolo */
   animation: write ${p.duration}ms ${cssEasing(p.easing)} infinite;
 }`,
 })
@@ -133,9 +133,9 @@ export const stylusLoader = defineAnimation({
 /* ---------------------------------------------------------- Page transitions */
 
 const pages = [
-  { id: 'overview', title: 'Overview', lines: [80, 64, 72] },
+  { id: 'overview', title: 'Visão geral', lines: [80, 64, 72] },
   { id: 'tokens', title: 'Tokens', lines: [56, 88, 40] },
-  { id: 'export', title: 'Export', lines: [70, 50, 84] },
+  { id: 'export', title: 'Exportar', lines: [70, 50, 84] },
 ]
 
 function SlideFade({ params }: AnimationDemoProps) {
@@ -149,7 +149,7 @@ function SlideFade({ params }: AnimationDemoProps) {
   const page = pages[index]
   return (
     <div className="flex w-72 max-w-full flex-col gap-3">
-      <div role="tablist" aria-label="Pages" className="flex gap-1 rounded-lg border border-border bg-background-subtle p-0.5">
+      <div role="tablist" aria-label="Páginas" className="flex gap-1 rounded-lg border border-border bg-background-subtle p-0.5">
         {pages.map((p, i) => (
           <button
             key={p.id}
@@ -191,18 +191,18 @@ function SlideFade({ params }: AnimationDemoProps) {
 
 export const slideFade = defineAnimation({
   id: 'directional-page',
-  name: 'Directional Page Slide',
-  description: 'New view enters from the side it was chosen from; the old one leaves the opposite way. Spatial continuity for tabs and steps.',
+  name: 'Troca de página com direção',
+  description: 'A nova tela entra pelo lado de onde foi escolhida, e a antiga sai pelo lado oposto. Dá noção de espaço em abas e etapas.',
   category: 'page',
-  tags: ['route', 'tabs', 'wizard', 'AnimatePresence', 'custom'],
+  tags: ['rota', 'abas', 'assistente', 'AnimatePresence', 'custom'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 380, delay: 0, easing: 'spring', distance: 40, bounce: 0 },
   controls: {
-    distance: { type: 'number', label: 'Travel', min: 0, max: 120, unit: 'px' },
-    bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.6, step: 0.05 },
+    distance: { type: 'number', label: 'Deslocamento', min: 0, max: 120, unit: 'px' },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 },
   },
   Demo: SlideFade,
   code: (p) => `<AnimatePresence mode="popLayout" initial={false} custom={direction}>
@@ -224,7 +224,7 @@ export const slideFade = defineAnimation({
 
 function SharedLayout({ params }: AnimationDemoProps) {
   const [open, setOpen] = useState<string | null>(null)
-  const items = ['Colors', 'Type', 'Space']
+  const items = ['Cores', 'Tipografia', 'Espaço']
   return (
     <LayoutGroup>
       <div className="relative grid h-56 w-80 max-w-full grid-cols-3 gap-2">
@@ -253,7 +253,7 @@ function SharedLayout({ params }: AnimationDemoProps) {
                   {open}
                 </motion.span>
                 <button onClick={() => setOpen(null)} className="rounded-md px-2 py-1 text-xs text-fg-muted hover:bg-muted">
-                  Close
+                  Fechar
                 </button>
               </div>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.12 } }} exit={{ opacity: 0, transition: { duration: 0.08 } }} className="flex flex-col gap-2">
@@ -271,16 +271,16 @@ function SharedLayout({ params }: AnimationDemoProps) {
 
 export const sharedLayout = defineAnimation({
   id: 'shared-element',
-  name: 'Shared Element Expand',
-  description: 'A card morphs into its detail view with layoutId — the element itself carries the user between states.',
+  name: 'Cartão que se expande',
+  description: 'Um cartão se transforma na própria tela de detalhe com layoutId. O mesmo elemento leva a pessoa de um estado ao outro.',
   category: 'page',
-  tags: ['layoutId', 'morph', 'expand', 'detail'],
+  tags: ['layoutId', 'transformação', 'expandir', 'detalhe'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 450, delay: 0, easing: 'spring', bounce: 0.15 },
-  controls: { bounce: { type: 'number', label: 'Spring bounce', min: 0, max: 0.6, step: 0.05 } },
+  controls: { bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 } },
   Demo: SharedLayout,
   code: (p) => `<motion.button layoutId={\`card-\${id}\`} transition={${transitionCode(p)}} onClick={() => setOpen(id)} />
 
@@ -319,17 +319,18 @@ function WordReveal({ params, playing, iteration, loop }: AnimationDemoProps) {
 
 export const wordReveal = defineAnimation({
   id: 'word-reveal',
-  name: 'Word Reveal',
-  description: 'Words rise out of a blur in sequence. The full sentence is exposed to screen readers via aria-label.',
+  name: 'Palavras que surgem',
+  description: 'As palavras sobem e saem do desfoque, uma de cada vez. A frase inteira chega aos leitores de tela pelo aria-label.',
   category: 'text',
-  tags: ['headline', 'stagger', 'blur', 'typography'],
+  tags: ['título', 'cascata', 'desfoque', 'tipografia'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
-  defaults: { duration: 500, delay: 0, easing: 'emphasized', stagger: 70, text: 'Knowledge, creativity and engineering.' },
+  defaults: { duration: 500, delay: 0, easing: 'emphasized', stagger: 70, text: 'Conhecimento, criatividade e engenharia.' },
+  cycle: (p) => p.delay + p.duration + Number(p.stagger) * (String(p.text).split(' ').length - 1),
   controls: {
-    text: { type: 'text', label: 'Text' },
-    stagger: { type: 'number', label: 'Per word', min: 0, max: 250, step: 5, unit: 'ms' },
+    text: { type: 'text', label: 'Texto' },
+    stagger: { type: 'number', label: 'Intervalo por palavra', min: 0, max: 250, step: 5, unit: 'ms' },
   },
   Demo: WordReveal,
   code: (p) => `const words = text.split(' ')
@@ -383,17 +384,18 @@ function Typewriter({ params, playing, iteration, loop }: AnimationDemoProps) {
 
 export const typewriter = defineAnimation({
   id: 'typewriter',
-  name: 'Typewriter',
-  description: 'Characters appear at a fixed cadence with a blinking caret. Driven by timers — duration is per character.',
+  name: 'Máquina de escrever',
+  description: 'Os caracteres aparecem num ritmo fixo, com um cursor piscando. Funciona com temporizadores: o tempo é definido por caractere.',
   category: 'text',
-  tags: ['terminal', 'typing', 'caret', 'mono'],
+  tags: ['terminal', 'digitação', 'cursor', 'monoespaçada'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 0, delay: 200, easing: 'linear', speed: 45, text: 'bun create thoth-lab' },
+  cycle: (p) => p.delay + Number(p.speed) * String(p.text).length,
   controls: {
-    text: { type: 'text', label: 'Text' },
-    speed: { type: 'number', label: 'Per character', min: 10, max: 200, step: 5, unit: 'ms' },
+    text: { type: 'text', label: 'Texto' },
+    speed: { type: 'number', label: 'Tempo por caractere', min: 10, max: 200, step: 5, unit: 'ms' },
   },
   Demo: Typewriter,
   code: (p) => `const [count, setCount] = useState(0)
@@ -419,7 +421,7 @@ function Counter({ params, playing, iteration }: AnimationDemoProps) {
     animate(0, target, {
       ...toTransition(params),
       onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = Math.round(v).toLocaleString('en')
+        if (ref.current) ref.current.textContent = Math.round(v).toLocaleString('pt-BR')
       },
     })
   useEffect(() => {
@@ -444,22 +446,22 @@ function Counter({ params, playing, iteration }: AnimationDemoProps) {
       <span ref={ref} className="text-4xl font-semibold tracking-tight text-fg tabular-nums">
         0
       </span>
-      <span className="inscription text-fg-subtle">Components viewed</span>
+      <span className="inscription text-fg-subtle">Pedidos entregues</span>
     </div>
   )
 }
 
 export const counter = defineAnimation({
   id: 'number-counter',
-  name: 'Number Count-up',
-  description: 'Animates a number by writing to the DOM directly (no re-renders). Tabular numerals stop the width from jittering.',
+  name: 'Contagem crescente',
+  description: 'Anima um número escrevendo direto no DOM, sem renderizar o componente de novo. Algarismos tabulares evitam que a largura fique tremendo.',
   category: 'text',
-  tags: ['stat', 'kpi', 'counter', 'tabular-nums'],
+  tags: ['indicador', 'kpi', 'contador', 'tabular-nums'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 1200, delay: 0, easing: 'emphasized', to: 2048 },
-  controls: { to: { type: 'number', label: 'Target', min: 10, max: 100000, step: 10 } },
+  controls: { to: { type: 'number', label: 'Valor final', min: 10, max: 100000, step: 10 } },
   Demo: Counter,
   code: (p) => `const ref = useRef(null)
 
@@ -497,8 +499,8 @@ function ScrollReveal({ params }: AnimationDemoProps) {
   const root = useRef<HTMLDivElement>(null)
   return (
     <div className="flex flex-col items-center gap-2">
-      <div ref={root} className="h-64 w-64 max-w-full overflow-y-auto rounded-xl border border-border bg-background-subtle p-3" tabIndex={0} aria-label="Scrollable demo area">
-        <p className="mb-24 text-center text-xs text-fg-subtle">Scroll inside this box ↓</p>
+      <div ref={root} className="h-64 w-64 max-w-full overflow-y-auto rounded-xl border border-border bg-background-subtle p-3" tabIndex={0} aria-label="Área de demonstração com rolagem">
+        <p className="mb-24 text-center text-xs text-fg-subtle">Role dentro desta caixa ↓</p>
         <div className="flex flex-col gap-3 pb-6">
           {Array.from({ length: 8 }, (_, i) => (
             <RevealItem key={i} index={i} params={params} root={root} />
@@ -511,18 +513,18 @@ function ScrollReveal({ params }: AnimationDemoProps) {
 
 export const scrollReveal = defineAnimation({
   id: 'scroll-reveal',
-  name: 'Reveal on Scroll',
-  description: 'Items animate when a set fraction enters the viewport (useInView). Scroll the box to try it.',
+  name: 'Revelar ao rolar',
+  description: 'Os itens se animam quando uma parte definida deles entra na área visível (useInView). Role a caixa para testar.',
   category: 'scroll',
-  tags: ['in-view', 'intersection observer', 'reveal', 'landing'],
+  tags: ['in-view', 'intersection observer', 'revelar', 'página de apresentação'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'scroll',
   supportsSpring: true,
   defaults: { duration: 500, delay: 0, easing: 'emphasized', distance: 24, amount: 0.4, bounce: 0.2 },
   controls: {
-    distance: { type: 'number', label: 'Distance', min: 0, max: 64, unit: 'px' },
-    amount: { type: 'number', label: 'Visible amount', min: 0.05, max: 1, step: 0.05, description: 'Fraction visible before it triggers' },
+    distance: { type: 'number', label: 'Distância', min: 0, max: 64, unit: 'px' },
+    amount: { type: 'number', label: 'Parte visível', min: 0.05, max: 1, step: 0.05, description: 'Quanto do item precisa aparecer para a animação começar.' },
   },
   Demo: ScrollReveal,
   code: (p) => `const ref = useRef(null)
@@ -548,8 +550,8 @@ function ScrollProgress({ params }: AnimationDemoProps) {
       <div className="h-1 bg-muted">
         <motion.div className="h-full bg-primary-emphasis" style={{ width }} />
       </div>
-      <div ref={container} tabIndex={0} aria-label="Scrollable article" className="h-56 overflow-y-auto p-4">
-        <p className="mb-3 text-sm font-medium text-fg">Reading progress · {pct}%</p>
+      <div ref={container} tabIndex={0} aria-label="Artigo com rolagem" className="h-56 overflow-y-auto p-4">
+        <p className="mb-3 text-sm font-medium text-fg">Progresso da leitura · {pct}%</p>
         {Array.from({ length: 14 }, (_, i) => (
           <span key={i} className="mb-2.5 block h-2 rounded-full bg-muted" style={{ width: `${60 + ((i * 37) % 40)}%` }} />
         ))}
@@ -560,15 +562,15 @@ function ScrollProgress({ params }: AnimationDemoProps) {
 
 export const scrollProgress = defineAnimation({
   id: 'scroll-progress',
-  name: 'Scroll Progress',
-  description: 'A bar tracks scroll position through useScroll; optional spring smoothing removes wheel jitter.',
+  name: 'Progresso da rolagem',
+  description: 'Uma barra acompanha a posição da rolagem com useScroll. A suavização por mola, opcional, tira os trancos da roda do mouse.',
   category: 'scroll',
-  tags: ['useScroll', 'reading', 'progress', 'scroll-linked'],
+  tags: ['useScroll', 'leitura', 'progresso', 'ligado à rolagem'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'scroll',
   defaults: { duration: 0, delay: 0, easing: 'linear', smooth: true },
-  controls: { smooth: { type: 'boolean', label: 'Spring smoothing' } },
+  controls: { smooth: { type: 'boolean', label: 'Suavizar com mola' } },
   Demo: ScrollProgress,
   code: (p) => `const { scrollYProgress } = useScroll()${p.smooth ? `\nconst progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 })` : ''}
 

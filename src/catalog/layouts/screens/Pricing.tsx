@@ -12,46 +12,46 @@ const plans = [
   {
     id: 'starter',
     name: 'Starter',
-    blurb: 'For one person shipping side projects.',
+    blurb: 'Para quem trabalha sozinho em projetos pessoais.',
     monthly: 0,
     yearly: 0,
-    cta: 'Start free',
-    features: ['3 projects', '1 seat', 'Community support', 'Preview deployments'],
+    cta: 'Começar grátis',
+    features: ['3 projetos', '1 usuário', 'Suporte da comunidade', 'Prévia de cada publicação'],
   },
   {
     id: 'studio',
     name: 'Studio',
-    blurb: 'For small teams that ship every week.',
+    blurb: 'Para equipes pequenas que publicam toda semana.',
     monthly: 24,
     yearly: 20,
-    cta: 'Start 14-day trial',
+    cta: 'Testar grátis por 14 dias',
     featured: true,
-    features: ['Unlimited projects', '10 seats', 'Email support · 1 business day', 'Analytics and audit log', 'SSO with Google'],
+    features: ['Projetos ilimitados', '10 usuários', 'Suporte por e-mail · 1 dia útil', 'Análises e registro de auditoria', 'SSO com Google'],
   },
   {
     id: 'scale',
     name: 'Scale',
-    blurb: 'For organisations with compliance needs.',
+    blurb: 'Para organizações com exigências de conformidade.',
     monthly: 79,
     yearly: 66,
-    cta: 'Talk to sales',
-    features: ['Everything in Studio', 'Unlimited seats', 'SAML SSO and SCIM', '99.9% uptime SLA', 'Dedicated support'],
+    cta: 'Falar com vendas',
+    features: ['Tudo do Studio', 'Usuários ilimitados', 'SSO via SAML e SCIM', 'SLA de 99,9% de disponibilidade', 'Suporte dedicado'],
   },
 ]
 
 const compare: Array<{ feature: string; values: Array<string | boolean> }> = [
-  { feature: 'Projects', values: ['3', 'Unlimited', 'Unlimited'] },
-  { feature: 'Seats', values: ['1', '10', 'Unlimited'] },
-  { feature: 'Audit log', values: [false, true, true] },
-  { feature: 'SAML SSO', values: [false, false, true] },
-  { feature: 'Uptime SLA', values: [false, false, '99.9%'] },
+  { feature: 'Projetos', values: ['3', 'Ilimitados', 'Ilimitados'] },
+  { feature: 'Usuários', values: ['1', '10', 'Ilimitados'] },
+  { feature: 'Registro de auditoria', values: [false, true, true] },
+  { feature: 'SSO via SAML', values: [false, false, true] },
+  { feature: 'SLA de disponibilidade', values: [false, false, '99,9%'] },
 ]
 
 const faq = [
-  { id: 'switch', title: 'Can I switch plans later?', content: 'Yes. Upgrades apply immediately and are prorated; downgrades take effect at the end of the billing period.' },
-  { id: 'yearly', title: 'How does yearly billing work?', content: 'You pay for twelve months up front at the lower monthly rate — about two months free — and can cancel renewal any time.' },
-  { id: 'trial', title: 'Do I need a card for the trial?', content: 'No. The Studio trial runs for 14 days without a card; we remind you three days before it ends.' },
-  { id: 'seats', title: 'What counts as a seat?', content: 'Anyone who can sign in to the workspace. Viewers on shared links don’t count.' },
+  { id: 'switch', title: 'Posso trocar de plano depois?', content: 'Sim. Ao subir de plano, a mudança vale na hora e você paga só a diferença proporcional; ao descer, a mudança vale no fim do período de cobrança.' },
+  { id: 'yearly', title: 'Como funciona a cobrança anual?', content: 'Você paga doze meses adiantados pelo valor mensal mais baixo (cerca de dois meses grátis) e pode cancelar a renovação quando quiser.' },
+  { id: 'trial', title: 'Preciso de cartão para o teste grátis?', content: 'Não. O teste do Studio dura 14 dias sem cartão, e avisamos você três dias antes de terminar.' },
+  { id: 'seats', title: 'O que conta como usuário?', content: 'Qualquer pessoa que possa entrar no espaço de trabalho. Quem só vê por links compartilhados não conta.' },
 ]
 
 /**
@@ -65,20 +65,20 @@ export default function PricingLayout() {
     <div className="@container min-h-full bg-background text-fg">
       <div className="mx-auto flex max-w-5xl flex-col gap-10 p-4 @3xl:p-10">
         <header className="flex flex-col items-center gap-4 text-center">
-          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Pricing</span>
-          <h1 className="max-w-xl text-2xl font-semibold tracking-tight text-balance @3xl:text-3xl">A plan for every stage of the team</h1>
-          <p className="max-w-lg text-sm text-fg-muted">Start free, upgrade when you add teammates. Prices in USD per seat, excluding tax.</p>
+          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Preços</span>
+          <h1 className="max-w-xl text-2xl font-semibold tracking-tight text-balance @3xl:text-3xl">Um plano para cada fase da equipe</h1>
+          <p className="max-w-lg text-sm text-fg-muted">Comece grátis e mude de plano quando a equipe crescer. Preços em reais por usuário, sem impostos.</p>
           <div className="flex flex-col items-center gap-1.5">
             <SegmentedControl<Billing>
-              label="Billing period"
+              label="Período de cobrança"
               value={billing}
               onValueChange={setBilling}
               options={[
-                { value: 'monthly', label: 'Monthly' },
-                { value: 'yearly', label: 'Yearly' },
+                { value: 'monthly', label: 'Mensal' },
+                { value: 'yearly', label: 'Anual' },
               ]}
             />
-            <span className="text-xs text-success">{billing === 'yearly' ? 'You save about 2 months' : 'Switch to yearly to save ~17%'}</span>
+            <span className="text-xs text-success">{billing === 'yearly' ? 'Você economiza cerca de 2 meses' : 'Mude para o anual e economize cerca de 17%'}</span>
           </div>
         </header>
 
@@ -94,15 +94,15 @@ export default function PricingLayout() {
                 )}
               >
                 {p.featured && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-2xs font-medium text-primary-fg">Most popular</span>
+                  <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-2xs font-medium text-primary-fg">Mais popular</span>
                 )}
                 <div className="flex flex-col gap-1">
                   <h2 className="text-md font-semibold">{p.name}</h2>
                   <p className="text-sm text-fg-muted">{p.blurb}</p>
                 </div>
                 <p className="flex items-baseline gap-1" aria-live="polite">
-                  <span className="text-3xl font-semibold tracking-tight tabular-nums">${price}</span>
-                  <span className="text-sm text-fg-subtle">{price === 0 ? 'forever' : `per seat / month${billing === 'yearly' ? ', billed yearly' : ''}`}</span>
+                  <span className="text-3xl font-semibold tracking-tight tabular-nums">R$ {price}</span>
+                  <span className="text-sm text-fg-subtle">{price === 0 ? 'para sempre' : `por usuário/mês${billing === 'yearly' ? ', cobrado anualmente' : ''}`}</span>
                 </p>
                 <Button variant={p.featured ? 'primary' : 'secondary'} fullWidth>
                   {p.cta}
@@ -121,14 +121,14 @@ export default function PricingLayout() {
         </ul>
 
         <section aria-labelledby="compare-h" className="flex flex-col gap-3">
-          <h2 id="compare-h" className="text-md font-semibold tracking-tight">Compare plans</h2>
+          <h2 id="compare-h" className="text-md font-semibold tracking-tight">Compare os planos</h2>
           <div className="overflow-x-auto rounded-xl border border-border bg-surface">
             <table className="w-full min-w-[520px] text-sm">
-              <caption className="sr-only">Features by plan</caption>
+              <caption className="sr-only">Recursos por plano</caption>
               <thead>
                 <tr className="border-b border-border bg-background-subtle">
                   <th scope="col" className="px-4 py-3 text-left font-mono text-2xs font-medium tracking-inscription text-fg-subtle uppercase">
-                    Feature
+                    Recurso
                   </th>
                   {plans.map((p) => (
                     <th key={p.id} scope="col" className={cx('px-4 py-3 text-center font-medium', p.featured && 'text-primary-emphasis')}>
@@ -146,9 +146,9 @@ export default function PricingLayout() {
                     {row.values.map((v, i) => (
                       <td key={i} className="px-4 py-2.5 text-center">
                         {v === true ? (
-                          <Check className="mx-auto size-4 text-success" aria-label="Included" />
+                          <Check className="mx-auto size-4 text-success" aria-label="Incluído" />
                         ) : v === false ? (
-                          <Minus className="mx-auto size-4 text-fg-subtle" aria-label="Not included" />
+                          <Minus className="mx-auto size-4 text-fg-subtle" aria-label="Não incluído" />
                         ) : (
                           v
                         )}
@@ -162,7 +162,7 @@ export default function PricingLayout() {
         </section>
 
         <section aria-labelledby="faq-h" className="mx-auto flex w-full max-w-2xl flex-col gap-3">
-          <h2 id="faq-h" className="text-md font-semibold tracking-tight">Questions</h2>
+          <h2 id="faq-h" className="text-md font-semibold tracking-tight">Perguntas frequentes</h2>
           <Accordion items={faq} variant="separated" />
         </section>
       </div>

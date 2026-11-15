@@ -23,7 +23,7 @@ export interface MoneyInputProps {
  * the right ("1", "12", "123" → 0.01, 0.12, 1.23), so there is never a
  * decimal separator to get wrong. Limits and the fee are spelled out live.
  */
-export function MoneyInput({ label, cents, onCentsChange, currency = 'USD', locale = 'en-US', min = 0, max, fee, maxLabel = 'Use maximum', className }: MoneyInputProps) {
+export function MoneyInput({ label, cents, onCentsChange, currency = 'BRL', locale = 'pt-BR', min = 0, max, fee, maxLabel = 'Usar o máximo', className }: MoneyInputProps) {
   const id = useId()
   const fmt = new Intl.NumberFormat(locale, { style: 'currency', currency })
   const parts = fmt.formatToParts(0)
@@ -33,13 +33,13 @@ export function MoneyInput({ label, cents, onCentsChange, currency = 'USD', loca
   const tooLow = cents > 0 && cents < min
   const tooHigh = max !== undefined && cents > max
   const message = tooHigh
-    ? `The maximum is ${fmt.format(max! / 100)}.`
+    ? `O máximo é ${fmt.format(max! / 100)}.`
     : tooLow
-      ? `The minimum is ${fmt.format(min / 100)}.`
+      ? `O mínimo é ${fmt.format(min / 100)}.`
       : fee !== undefined && cents > 0
-        ? `Fee ${fmt.format(fee / 100)} · you receive ${fmt.format(Math.max(0, cents - fee) / 100)}`
+        ? `Tarifa de ${fmt.format(fee / 100)} · você recebe ${fmt.format(Math.max(0, cents - fee) / 100)}`
         : max !== undefined
-          ? `Available: ${fmt.format(max / 100)}`
+          ? `Disponível: ${fmt.format(max / 100)}`
           : ''
 
   // Works with every keyboard (virtual ones send no key codes): the displayed
@@ -92,7 +92,7 @@ export function MoneyInput({ label, cents, onCentsChange, currency = 'USD', loca
           }}
           aria-invalid={tooLow || tooHigh || undefined}
           aria-describedby={`${id}-msg`}
-          aria-label={`${label} in ${currency}`}
+          aria-label={`${label} em ${currency}`}
           className="min-w-0 flex-1 bg-transparent text-3xl font-semibold tracking-tight text-fg tabular-nums caret-primary outline-none"
         />
       </div>

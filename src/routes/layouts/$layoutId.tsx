@@ -1,11 +1,13 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getLayout } from '~/catalog'
+import { useSources } from '~/catalog/sources'
+import type { LayoutDefinition } from '~/catalog/types'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { CodePanel } from '~/components/code/CodePanel'
 import { PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
-import { Badge } from '~/components/ui'
+import { Badge, Skeleton } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
@@ -18,8 +20,8 @@ export const Route = createFileRoute('/layouts/$layoutId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Layout'} · Layouts · THOTH` }] }),
-  staticData: { trail: [{ label: 'Layouts', to: '/layouts' }] },
+  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Modelo de tela'} · Modelos de tela · THOTH` }] }),
+  staticData: { trail: [{ label: 'Modelos de tela', to: '/layouts' }] },
   component: LayoutDetail,
 })
 
@@ -33,6 +35,11 @@ function LayoutDetail() {
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [viewport, setViewport] = useState<PreviewViewport>('full')
   useEffect(() => recordView('layout', def.id), [def.id])
+  // Phones and tablets open the screen at their own width: the 1280 px frame scaled down would be unreadable.
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 639px)').matches) setViewport('mobile')
+    else if (window.matchMedia('(max-width: 1023px)').matches) setViewport('tablet')
+  }, [def.id])
 
   return (
     <Page wide className="max-w-[1600px]">
@@ -61,15 +68,15 @@ function LayoutDetail() {
         viewport={viewport}
         onViewportChange={setViewport}
       >
-        <span className="ml-auto font-mono text-xs text-fg-subtle">{viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375}px · sample data</span>
+        <span className="ml-auto font-mono text-xs text-fg-subtle">{viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · dados de exemplo</span>
       </PreviewToolbar>
-      <div className={cn('rounded-xl border border-border p-4 sm:p-6', bgClass[settings.previewBackground])}>
+      <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[settings.previewBackground])}>
         <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} />
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <section className="min-w-0">
-          <SectionHeader title="Structure" />
+          <SectionHeader title="Estrutura" />
           <p className="mb-4 font-mono text-xs text-fg-muted">{def.grid}</p>
           <ol className="flex flex-col gap-3">
             {def.structure.map((r, i) => (
@@ -84,10 +91,17 @@ function LayoutDetail() {
           </ol>
         </section>
         <section className="min-w-0">
-          <SectionHeader title="Implementation" />
-          <CodePanel files={def.files.map((f) => ({ name: f.name, code: f.source }))} maxHeight="560px" />
+          <SectionHeader title="Código-fonte" />
+          <LayoutCode def={def} />
         </section>
       </div>
     </Page>
   )
+}
+
+/** Source files of the screen; the text loads when the page opens, outside the main bundle. */
+function LayoutCode({ def }: { def: LayoutDefinition }) {
+  const sources = useSources(def.files)
+  if (!sources) return <Skeleton height={320} />
+  return <CodePanel files={sources.map((f) => ({ name: f.name, code: f.source }))} maxHeight="560px" />
 }

@@ -24,76 +24,76 @@ interface Request {
 const requests: Request[] = [
   {
     id: 'R-1042',
-    subject: 'Invoices show the wrong VAT number',
-    requester: 'Grace Hopper',
-    company: 'Cobol & Co',
+    subject: 'Notas fiscais saem com o CNPJ errado',
+    requester: 'Juliana Costa',
+    company: 'Contabilidade Ramos',
     status: 'open',
-    age: '12m',
+    age: '12 min',
     unread: true,
     attachments: 2,
     messages: [
-      { from: 'Grace Hopper', text: 'Since the last update our invoices print the old VAT number. Can you regenerate October?', time: '09:41' },
+      { from: 'Juliana Costa', text: 'Desde a última atualização, nossas notas fiscais saem com o CNPJ antigo. Vocês conseguem emitir de novo as de outubro?', time: '09:41' },
     ],
   },
   {
     id: 'R-1041',
-    subject: 'SSO login loops back to the sign-in page',
-    requester: 'Alan Turing',
-    company: 'Bletchley Labs',
+    subject: 'Login com SSO sempre volta para a tela de entrada',
+    requester: 'Marcos Oliveira',
+    company: 'Clínica Bem Viver',
     status: 'open',
-    age: '1h',
+    age: '1 h',
     unread: true,
-    messages: [{ from: 'Alan Turing', text: 'After the IdP redirect we land on sign-in again. Happens on Safari only.', time: '08:55' }],
+    messages: [{ from: 'Marcos Oliveira', text: 'Depois do redirecionamento do provedor de login, caímos de novo na tela de entrada. Só acontece no Safari.', time: '08:55' }],
   },
   {
     id: 'R-1039',
-    subject: 'Export to CSV is missing the “team” column',
-    requester: 'Barbara Liskov',
-    company: 'Substitution Inc',
+    subject: 'A exportação em CSV está sem a coluna “equipe”',
+    requester: 'Beatriz Santos',
+    company: 'Escola Horizonte',
     status: 'waiting',
-    age: '3h',
+    age: '3 h',
     messages: [
-      { from: 'Barbara Liskov', text: 'The member export no longer includes the team column.', time: 'Yesterday' },
-      { from: 'You', text: 'Thanks — could you share which workspace? We will check the export template.', time: 'Yesterday' },
+      { from: 'Beatriz Santos', text: 'A exportação de membros não traz mais a coluna de equipe.', time: 'Ontem' },
+      { from: 'Você', text: 'Obrigado pelo aviso! Pode dizer qual é o espaço de trabalho? Vamos verificar o modelo de exportação.', time: 'Ontem' },
     ],
   },
   {
     id: 'R-1036',
-    subject: 'Request: dark theme for the customer portal',
-    requester: 'Margaret Hamilton',
-    company: 'Apollo Systems',
+    subject: 'Pedido: tema escuro no portal do cliente',
+    requester: 'Fernanda Rocha',
+    company: 'Agência Maré',
     status: 'waiting',
-    age: '1d',
-    messages: [{ from: 'Margaret Hamilton', text: 'Our customers ask for a dark theme in the portal. Is it on the roadmap?', time: 'Mon' }],
+    age: '1 dia',
+    messages: [{ from: 'Fernanda Rocha', text: 'Nossos clientes pedem um tema escuro no portal. Isso está nos planos?', time: 'Segunda' }],
   },
   {
     id: 'R-1031',
-    subject: 'Webhook retries stopped after 3 attempts',
-    requester: 'Linus Torvalds',
-    company: 'Kernel GmbH',
+    subject: 'Webhook para de tentar depois de 3 falhas',
+    requester: 'Thiago Almeida',
+    company: 'Transportes Serra',
     status: 'resolved',
-    age: '2d',
+    age: '2 dias',
     attachments: 1,
     messages: [
-      { from: 'Linus Torvalds', text: 'Retries stop after the third failure; docs say five.', time: 'Sun' },
-      { from: 'You', text: 'Fixed in today’s release — retries now follow the documented backoff.', time: 'Mon' },
+      { from: 'Thiago Almeida', text: 'As novas tentativas param na terceira falha, mas a documentação fala em cinco.', time: 'Domingo' },
+      { from: 'Você', text: 'Corrigido na versão de hoje: as novas tentativas agora seguem os intervalos da documentação.', time: 'Segunda' },
     ],
   },
   {
     id: 'R-1027',
-    subject: 'Add a second billing contact',
-    requester: 'Katherine Johnson',
-    company: 'Orbit Analytics',
+    subject: 'Incluir um segundo contato de cobrança',
+    requester: 'Patrícia Gomes',
+    company: 'Editora Farol',
     status: 'resolved',
-    age: '4d',
-    messages: [{ from: 'Katherine Johnson', text: 'Please add finance@orbit.example as a billing contact.', time: 'Fri' }],
+    age: '4 dias',
+    messages: [{ from: 'Patrícia Gomes', text: 'Por favor, incluam financeiro@farol.example como contato de cobrança.', time: 'Sexta' }],
   },
 ]
 
 const statusInfo: Record<Status, { label: string; tone: BadgeTone }> = {
-  open: { label: 'Open', tone: 'warning' },
-  waiting: { label: 'Waiting on customer', tone: 'info' },
-  resolved: { label: 'Resolved', tone: 'success' },
+  open: { label: 'Aberto', tone: 'warning' },
+  waiting: { label: 'Aguardando o cliente', tone: 'info' },
+  resolved: { label: 'Resolvido', tone: 'success' },
 }
 
 type Filter = 'all' | Status
@@ -141,43 +141,43 @@ export default function MasterDetailLayout() {
       <div className="flex h-[640px]">
         {/* List pane */}
         <section
-          aria-label="Requests"
+          aria-label="Chamados"
           className={cx('flex w-full min-w-0 flex-col border-border @3xl:w-[340px] @3xl:shrink-0 @3xl:border-r', showDetail && '@max-3xl:hidden')}
         >
           <header className="flex flex-col gap-3 border-b border-border p-3">
             <div className="flex items-baseline justify-between gap-2 px-1">
-              <h1 className="text-md font-semibold tracking-tight">Requests</h1>
-              <span className="font-mono text-2xs text-fg-subtle tabular-nums">{visible.length} shown</span>
+              <h1 className="text-md font-semibold tracking-tight">Chamados</h1>
+              <span className="font-mono text-2xs text-fg-subtle tabular-nums">{visible.length} exibidos</span>
             </div>
             <label className="flex h-8 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm focus-within:border-ring">
               <Search className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
-              <span className="sr-only">Search requests</span>
+              <span className="sr-only">Buscar chamados</span>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search subject, person, ID…"
+                placeholder="Buscar assunto, pessoa, ID…"
                 className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-subtle"
               />
             </label>
             <SegmentedControl<Filter>
-              label="Status"
+              label="Situação"
               size="sm"
               fullWidth
               value={filter}
               onValueChange={setFilter}
               options={[
-                { value: 'all', label: 'All', count: requests.length },
-                { value: 'open', label: 'Open', count: count('open') },
-                { value: 'waiting', label: 'Waiting', count: count('waiting') },
-                { value: 'resolved', label: 'Done', count: count('resolved') },
+                { value: 'all', label: 'Todos', count: requests.length },
+                { value: 'open', label: 'Aberto', count: count('open') },
+                { value: 'waiting', label: 'Pendente', count: count('waiting') },
+                { value: 'resolved', label: 'Feito', count: count('resolved') },
               ]}
             />
           </header>
           {visible.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
               <Inbox className="size-5 text-fg-subtle" aria-hidden />
-              <p className="text-sm font-medium">Nothing matches</p>
-              <p className="text-xs text-fg-muted">Try another status or clear the search.</p>
+              <p className="text-sm font-medium">Nenhum chamado encontrado</p>
+              <p className="text-xs text-fg-muted">Escolha outra situação ou limpe a busca.</p>
             </div>
           ) : (
             <ul ref={listRef} onKeyDown={onListKey} className="min-h-0 flex-1 divide-y divide-border overflow-y-auto">
@@ -197,7 +197,7 @@ export default function MasterDetailLayout() {
                       )}
                     >
                       <span className="flex items-center gap-2">
-                        {r.unread && <span aria-label="Unread" className="size-1.5 shrink-0 rounded-full bg-primary" />}
+                        {r.unread && <span aria-label="Não lido" className="size-1.5 shrink-0 rounded-full bg-primary" />}
                         <span className={cx('min-w-0 flex-1 truncate text-sm', r.unread ? 'font-semibold' : 'font-medium')}>{r.subject}</span>
                         <span className="shrink-0 font-mono text-2xs text-fg-subtle">{r.age}</span>
                       </span>
@@ -205,10 +205,10 @@ export default function MasterDetailLayout() {
                         <span className="truncate">
                           {r.requester} · {r.company}
                         </span>
-                        {r.attachments ? <Paperclip className="size-3 shrink-0 text-fg-subtle" aria-label={`${r.attachments} attachments`} /> : null}
+                        {r.attachments ? <Paperclip className="size-3 shrink-0 text-fg-subtle" aria-label={`Anexos: ${r.attachments}`} /> : null}
                         <span className="ml-auto shrink-0">
                           <StatusBadge tone={statusInfo[r.status].tone} dot>
-                            {r.status === 'waiting' ? 'Waiting' : statusInfo[r.status].label}
+                            {r.status === 'waiting' ? 'Pendente' : statusInfo[r.status].label}
                           </StatusBadge>
                         </span>
                       </span>
@@ -221,14 +221,14 @@ export default function MasterDetailLayout() {
         </section>
 
         {/* Detail pane */}
-        <section aria-label="Request detail" className={cx('min-w-0 flex-1 flex-col', showDetail ? 'flex' : 'hidden @3xl:flex')}>
+        <section aria-label="Detalhe do chamado" className={cx('min-w-0 flex-1 flex-col', showDetail ? 'flex' : 'hidden @3xl:flex')}>
           {current ? (
             <>
               <header className="flex items-start gap-3 border-b border-border px-4 py-3 @3xl:px-6">
                 <button
                   type="button"
                   onClick={() => setShowDetail(false)}
-                  aria-label="Back to requests"
+                  aria-label="Voltar para os chamados"
                   className="-ml-1 grid size-8 shrink-0 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg @3xl:hidden"
                 >
                   <ArrowLeft className="size-4" />
@@ -242,11 +242,11 @@ export default function MasterDetailLayout() {
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5">
                   <span className="mr-1 font-mono text-2xs text-fg-subtle tabular-nums">
-                    {index + 1} of {visible.length}
+                    {index + 1} de {visible.length}
                   </span>
                   <button
                     type="button"
-                    aria-label="Previous request"
+                    aria-label="Chamado anterior"
                     disabled={index <= 0}
                     onClick={() => select(visible[index - 1].id)}
                     className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg disabled:opacity-35"
@@ -255,7 +255,7 @@ export default function MasterDetailLayout() {
                   </button>
                   <button
                     type="button"
-                    aria-label="Next request"
+                    aria-label="Próximo chamado"
                     disabled={index >= visible.length - 1}
                     onClick={() => select(visible[index + 1].id)}
                     className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg disabled:opacity-35"
@@ -270,7 +270,7 @@ export default function MasterDetailLayout() {
                   <PersonAvatar name={current.requester} size="md" />
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium">{current.requester}</span>
-                    <span className="truncate text-xs text-fg-subtle">{current.company} · opened {current.age} ago</span>
+                    <span className="truncate text-xs text-fg-subtle">{current.company} · aberto há {current.age}</span>
                   </div>
                 </div>
                 <ol className="flex flex-col gap-3">
@@ -279,7 +279,7 @@ export default function MasterDetailLayout() {
                       key={i}
                       className={cx(
                         'max-w-[85%] rounded-xl border px-3.5 py-2.5 text-sm',
-                        m.from === 'You' ? 'ml-auto border-primary/25 bg-primary/8' : 'border-border bg-surface',
+                        m.from === 'Você' ? 'ml-auto border-primary/25 bg-primary/8' : 'border-border bg-surface',
                       )}
                     >
                       <span className="mb-1 flex justify-between gap-3 text-2xs text-fg-subtle">
@@ -294,27 +294,27 @@ export default function MasterDetailLayout() {
 
               <footer className="flex flex-col gap-2 border-t border-border p-3 @3xl:px-6">
                 <label className="sr-only" htmlFor="md-reply">
-                  Reply
+                  Resposta
                 </label>
                 <textarea
                   id="md-reply"
                   rows={2}
-                  placeholder={`Reply to ${current.requester.split(' ')[0]}…`}
+                  placeholder={`Responder a ${current.requester.split(' ')[0]}…`}
                   className="w-full resize-none rounded-md border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-fg-subtle focus:border-ring"
                 />
                 <div className="flex flex-wrap justify-end gap-2">
                   <Button size="sm" variant="ghost">
-                    Mark as waiting
+                    Marcar como pendente
                   </Button>
-                  <Button size="sm">Send reply</Button>
+                  <Button size="sm">Enviar resposta</Button>
                 </div>
               </footer>
             </>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
               <Inbox className="size-6 text-fg-subtle" aria-hidden />
-              <p className="text-sm font-medium">Select a request</p>
-              <p className="text-xs text-fg-muted">Its conversation opens here. Use ↑ ↓ to move through the list.</p>
+              <p className="text-sm font-medium">Selecione um chamado</p>
+              <p className="text-xs text-fg-muted">A conversa aparece aqui. Use ↑ ↓ para percorrer a lista.</p>
             </div>
           )}
         </section>

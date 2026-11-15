@@ -4,6 +4,7 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
 import { DataStatesGuide } from '~/features/guides/DataStatesGuide'
 import { FeedbackGuide } from '~/features/guides/FeedbackGuide'
+import { UseInProjectGuide } from '~/features/guides/UseInProjectGuide'
 
 export const Route = createFileRoute('/guides/$guideId')({
   loader: ({ params }) => {
@@ -11,8 +12,8 @@ export const Route = createFileRoute('/guides/$guideId')({
     if (!guide) throw notFound()
     return { id: guide.id, crumb: guide.title }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Guide'} · Guides · THOTH` }] }),
-  staticData: { trail: [{ label: 'Guides', to: '/guides' }] },
+  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Guia'} · Guias · THOTH` }] }),
+  staticData: { trail: [{ label: 'Guias', to: '/guides' }] },
   component: GuideDetail,
 })
 
@@ -21,7 +22,7 @@ function GuideDetail() {
   const guide = getGuide(id)!
   return (
     <Page>
-      <PageHeader eyebrow="Guide" title={guide.title} description={guide.summary}>
+      <PageHeader eyebrow="Guia" title={guide.title} description={guide.summary}>
         <div className="flex flex-wrap gap-1.5">
           {guide.tags.map((t) => (
             <Badge key={t} tone="outline">
@@ -30,7 +31,7 @@ function GuideDetail() {
           ))}
         </div>
       </PageHeader>
-      {guide.id === 'feedback-hierarchy' ? <FeedbackGuide /> : <DataStatesGuide />}
+      {guide.id === 'use-in-project' ? <UseInProjectGuide /> : guide.id === 'feedback-hierarchy' ? <FeedbackGuide /> : <DataStatesGuide />}
     </Page>
   )
 }

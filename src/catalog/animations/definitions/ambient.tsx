@@ -30,7 +30,7 @@ function Marquee({ params, playing }: AnimationDemoProps) {
   return (
     <div
       className="group w-[min(520px,90vw)] overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
-      aria-label="Trusted by Northwind, Cobol & Co, Bletchley and five more"
+      aria-label="Empresas que confiam: Northwind, Cobol & Co, Bletchley e mais cinco"
       role="img"
     >
       <style>{`@keyframes thoth-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
@@ -57,22 +57,22 @@ function Marquee({ params, playing }: AnimationDemoProps) {
 
 export const marquee = defineAnimation({
   id: 'marquee',
-  name: 'Marquee',
-  description: 'An endless strip of logos or quotes: two identical runs translate by half their width, edges fade out and hover pauses it.',
+  name: 'Letreiro rolante',
+  description: 'Uma faixa sem fim de logos ou depoimentos: duas cópias iguais andam metade da própria largura, as bordas se apagam e passar o mouse pausa o movimento.',
   category: 'ambient',
-  tags: ['logos', 'ticker', 'infinite', 'social proof'],
+  tags: ['logos', 'letreiro', 'infinito', 'prova social'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 18000, delay: 0, easing: 'linear', gap: 40, direction: 'left' },
   controls: {
-    gap: { type: 'number', label: 'Gap', min: 16, max: 96, step: 4, unit: 'px' },
+    gap: { type: 'number', label: 'Espaçamento', min: 16, max: 96, step: 4, unit: 'px' },
     direction: {
       type: 'segmented',
-      label: 'Direction',
+      label: 'Direção',
       options: [
-        { value: 'left', label: 'Left' },
-        { value: 'right', label: 'Right' },
+        { value: 'left', label: 'Para a esquerda' },
+        { value: 'right', label: 'Para a direita' },
       ],
     },
   },
@@ -87,7 +87,7 @@ export const marquee = defineAnimation({
 .marquee:hover .marquee__track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 
-<!-- Render the item list twice inside the track; the second copy is aria-hidden. -->`,
+<!-- Renderize a lista de itens duas vezes dentro da faixa; a segunda cópia fica com aria-hidden. -->`,
 })
 
 /* ----------------------------------------------------------------- Aurora */
@@ -110,23 +110,23 @@ function Aurora({ params, playing }: AnimationDemoProps) {
       {blob('var(--color-primary)', 'thoth-aurora-a', '-left-10 -top-10')}
       {blob('var(--color-chart-3)', 'thoth-aurora-b', '-right-10 -bottom-10')}
       {blob('var(--color-chart-2)', 'thoth-aurora-c', 'left-1/3 top-1/4')}
-      <span className="relative text-xl font-semibold tracking-tight text-white">Ship with calm</span>
+      <span className="relative text-xl font-semibold tracking-tight text-white">Lance com calma</span>
     </div>
   )
 }
 
 export const aurora = defineAnimation({
   id: 'aurora',
-  name: 'Aurora Background',
-  description: 'Three heavily blurred colour fields drift on long, offset loops behind a hero — depth without images. Keep it slow and behind real content.',
+  name: 'Fundo aurora',
+  description: 'Três manchas de cor bem desfocadas flutuam em ciclos longos e defasados atrás de uma área de destaque. Dá profundidade sem imagens. Mantenha o movimento lento e sempre atrás do conteúdo real.',
   category: 'ambient',
-  tags: ['hero', 'gradient', 'blur', 'background'],
+  tags: ['destaque', 'degradê', 'desfoque', 'fundo'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 14000, delay: 0, easing: 'in-out', blur: 60 },
   controls: {
-    blur: { type: 'number', label: 'Blur', min: 20, max: 120, step: 5, unit: 'px' },
+    blur: { type: 'number', label: 'Desfoque', min: 20, max: 120, step: 5, unit: 'px' },
   },
   Demo: Aurora,
   code: (p) => `@keyframes aurora-a { 0%,100% { transform: translate(-30%,-20%) scale(1); } 50% { transform: translate(25%,10%) scale(1.25); } }
@@ -159,23 +159,23 @@ function RetroGrid({ params, playing }: AnimationDemoProps) {
         }}
       />
       <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-background to-transparent" />
-      <span className="absolute inset-x-0 top-10 text-center text-xl font-semibold tracking-tight text-fg">Into the grid</span>
+      <span className="absolute inset-x-0 top-10 text-center text-xl font-semibold tracking-tight text-fg">Para dentro da grade</span>
     </div>
   )
 }
 
 export const retroGrid = defineAnimation({
   id: 'retro-grid',
-  name: 'Retro Perspective Grid',
-  description: 'A tiled plane tilted into perspective scrolls toward the viewer and fades at the horizon — pure CSS, one moving background-position.',
+  name: 'Grade retrô em perspectiva',
+  description: 'Um piso quadriculado, inclinado em perspectiva, vem na direção de quem olha e some no horizonte. Só CSS, com um único background-position em movimento.',
   category: 'ambient',
-  tags: ['perspective', 'synthwave', 'background', 'css 3d'],
+  tags: ['perspectiva', 'synthwave', 'fundo', 'css 3d'],
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 1200, delay: 0, easing: 'linear', cell: 40 },
   controls: {
-    cell: { type: 'number', label: 'Cell size', min: 16, max: 80, step: 4, unit: 'px' },
+    cell: { type: 'number', label: 'Tamanho da célula', min: 16, max: 80, step: 4, unit: 'px' },
   },
   Demo: RetroGrid,
   code: (p) => `@keyframes retro-grid { to { background-position: 0 ${p.cell}px; } }
@@ -246,28 +246,28 @@ function FlickeringGrid({ params, playing, iteration }: AnimationDemoProps) {
   return (
     <div className="relative h-56 w-[min(460px,90vw)] overflow-hidden rounded-2xl border border-border-strong bg-background">
       <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full text-primary [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
-      <span className="absolute inset-0 grid place-items-center text-xl font-semibold tracking-tight text-fg">Sign in to Northwind</span>
+      <span className="absolute inset-0 grid place-items-center text-xl font-semibold tracking-tight text-fg">Entre na Northwind</span>
     </div>
   )
 }
 
 export const flickeringGrid = defineAnimation({
   id: 'flickering-grid',
-  name: 'Flickering Grid',
-  description: 'A canvas of small squares that randomly change opacity — a living texture behind sign-in screens, drawn in the current text colour.',
+  name: 'Grade cintilante',
+  description: 'Um canvas de quadradinhos que mudam de opacidade ao acaso. Uma textura viva para o fundo de telas de entrada, desenhada na cor atual do texto.',
   category: 'ambient',
-  tags: ['canvas', 'texture', 'auth', 'background', 'noise'],
+  tags: ['canvas', 'textura', 'login', 'fundo', 'ruído'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 0, delay: 0, easing: 'linear', square: 4, gap: 6, chance: 0.3 },
   controls: {
-    square: { type: 'number', label: 'Square', min: 2, max: 12, unit: 'px' },
-    gap: { type: 'number', label: 'Gap', min: 2, max: 16, unit: 'px' },
-    chance: { type: 'number', label: 'Flicker rate', min: 0.05, max: 1, step: 0.05 },
+    square: { type: 'number', label: 'Quadrado', min: 2, max: 12, unit: 'px' },
+    gap: { type: 'number', label: 'Espaçamento', min: 2, max: 16, unit: 'px' },
+    chance: { type: 'number', label: 'Frequência da cintilação', min: 0.05, max: 1, step: 0.05 },
   },
   Demo: FlickeringGrid,
-  code: (p) => `// Canvas texture; pause it when the tab is hidden or reduced motion is on.
+  code: (p) => `// Textura em canvas; pause quando a aba estiver oculta ou o movimento reduzido estiver ativo.
 const square = ${p.square}, gap = ${p.gap}, chance = ${p.chance}
 
 useEffect(() => {

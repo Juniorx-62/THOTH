@@ -8,14 +8,14 @@ const ASSETS = 'assets'
 function request<T>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     req.onsuccess = () => resolve(req.result)
-    req.onerror = () => reject(req.error ?? new Error('IndexedDB request failed'))
+    req.onerror = () => reject(req.error ?? new Error('Não foi possível acessar o armazenamento do navegador (IndexedDB).'))
   })
 }
 
 export function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') {
-      reject(new Error('IndexedDB is not available'))
+      reject(new Error('O IndexedDB não está disponível neste navegador.'))
       return
     }
     const req = indexedDB.open(DB_NAME, DB_VERSION)
@@ -25,8 +25,8 @@ export function openDatabase(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(ASSETS)) db.createObjectStore(ASSETS)
     }
     req.onsuccess = () => resolve(req.result)
-    req.onerror = () => reject(req.error ?? new Error('Could not open IndexedDB'))
-    req.onblocked = () => reject(new Error('IndexedDB upgrade blocked by another tab'))
+    req.onerror = () => reject(req.error ?? new Error('Não foi possível abrir o armazenamento do navegador (IndexedDB).'))
+    req.onblocked = () => reject(new Error('Outra aba do THOTH está impedindo a atualização do armazenamento. Feche as outras abas e recarregue a página.'))
   })
 }
 

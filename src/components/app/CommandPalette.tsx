@@ -5,6 +5,7 @@ import {
   Blocks,
   Code2,
   CornerDownLeft,
+  FileCode2,
   FlaskConical,
   Folder,
   History,
@@ -30,6 +31,7 @@ import { cn } from '~/lib/utils'
 const kindIcon: Record<SearchKind, LucideIcon> = {
   page: ArrowRight,
   component: Blocks,
+  kit: FileCode2,
   animation: FlaskConical,
   layout: PanelsTopLeft,
   example: Code2,
@@ -74,7 +76,7 @@ export function CommandPalette() {
     () => [
       {
         key: 'theme',
-        title: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+        title: theme === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro',
         icon: theme === 'dark' ? Sun : Moon,
         hint: 'T',
         run: () => {
@@ -82,11 +84,11 @@ export function CommandPalette() {
           close()
         },
       },
-      { key: 'new-ref', title: 'Save a new reference', icon: Plus, run: () => go('/inspiration?new=1') },
-      { key: 'new-snippet', title: 'New code snippet', icon: Code2, run: () => go('/code?new=1') },
+      { key: 'new-ref', title: 'Adicionar uma referência em Inspirações', icon: Plus, run: () => go('/inspiration?new=1') },
+      { key: 'new-snippet', title: 'Criar um trecho no Editor de código', icon: Code2, run: () => go('/code?new=1') },
       {
         key: 'shortcuts',
-        title: 'Show keyboard shortcuts',
+        title: 'Ver os atalhos de teclado',
         icon: CornerDownLeft,
         hint: '?',
         run: () => {
@@ -108,17 +110,17 @@ export function CommandPalette() {
         .map((h) => all.find((e) => e.key === `${h.kind}:${h.id}`))
         .filter((e): e is SearchEntry => !!e)
       return [
-        ...recent.map((entry) => ({ type: 'entry' as const, entry, group: 'Recent' })),
+        ...recent.map((entry) => ({ type: 'entry' as const, entry, group: 'Recentes' })),
         ...allNavItems.map((n) => ({
           type: 'entry' as const,
           entry: all.find((e) => e.key === `page:${n.id}`)!,
-          group: 'Go to',
+          group: 'Ir para',
         })),
-        ...commands.map((command) => ({ type: 'command' as const, command, group: 'Actions' })),
+        ...commands.map((command) => ({ type: 'command' as const, command, group: 'Ações' })),
       ]
     }
     const results = globalSearch(q, refs.items).slice(0, 40)
-    const order: SearchKind[] = ['component', 'animation', 'layout', 'reference', 'example', 'category', 'page']
+    const order: SearchKind[] = ['component', 'kit', 'animation', 'layout', 'reference', 'example', 'category', 'page']
     const grouped = order.flatMap((kind) =>
       results
         .filter((r) => r.kind === kind)
@@ -127,7 +129,7 @@ export function CommandPalette() {
     )
     const cmd = commands
       .filter((c) => c.title.toLowerCase().includes(q.toLowerCase()))
-      .map((command) => ({ type: 'command' as const, command, group: 'Actions' }))
+      .map((command) => ({ type: 'command' as const, command, group: 'Ações' }))
     return [...grouped, ...cmd]
   }, [query, refs.items, history.entries, commands])
 
@@ -158,7 +160,7 @@ export function CommandPalette() {
   let lastGroup = ''
 
   return (
-    <Dialog open={paletteOpen} onOpenChange={setPaletteOpen} title="Search THOTH" hideHeader size="lg" className="self-start mt-[12dvh]">
+    <Dialog open={paletteOpen} onOpenChange={setPaletteOpen} title="Buscar no THOTH" hideHeader size="lg" className="self-start mt-[12dvh]">
       <div className="-mx-5 -my-4 flex max-h-[min(560px,70dvh)] flex-col">
         <div className="flex items-center gap-3 border-b border-border px-4">
           <Search className="size-4 shrink-0 text-fg-subtle" aria-hidden />
@@ -167,8 +169,8 @@ export function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Search everything…"
-            aria-label="Search"
+            placeholder="Buscar componentes, animações, páginas…"
+            aria-label="Buscar"
             role="combobox"
             aria-expanded
             aria-controls="palette-results"
@@ -178,24 +180,24 @@ export function CommandPalette() {
           <button
             type="button"
             onClick={() => setPaletteOpen(false)}
-            aria-label="Close search"
+            aria-label="Fechar a busca"
             className="-mr-1.5 grid min-h-8 min-w-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
             <Kbd keys="Esc" className="pointer-coarse:hidden" />
             <X className="hidden size-4 pointer-coarse:block" aria-hidden />
           </button>
         </div>
-        <div ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto p-2">
+        <div ref={listRef} id="palette-results" role="listbox" aria-label="Resultados" className="min-h-0 flex-1 overflow-y-auto p-2">
           {rows.length === 0 && (
             <div className="flex flex-col items-center gap-1 px-4 py-12 text-center">
-              <p className="text-sm text-fg">No results for “{query}”</p>
-              <p className="text-xs text-fg-subtle">Try a category (“tables”), a tag (“keyboard”) or part of a name.</p>
+              <p className="text-sm text-fg">Nada encontrado para “{query}”</p>
+              <p className="text-xs text-fg-subtle">Tente uma categoria (“tabelas”), parte de um nome (“botão”) ou o nome no código (“Button”).</p>
             </div>
           )}
           {rows.map((row, i) => {
             const showGroup = row.group !== lastGroup
             lastGroup = row.group
-            const Icon = row.type === 'command' ? row.command.icon : row.group === 'Recent' ? History : kindIcon[row.entry.kind]
+            const Icon = row.type === 'command' ? row.command.icon : row.group === 'Recentes' ? History : kindIcon[row.entry.kind]
             const title = row.type === 'command' ? row.command.title : row.entry.title
             const subtitle = row.type === 'command' ? null : row.entry.subtitle
             return (
@@ -232,12 +234,12 @@ export function CommandPalette() {
         </div>
         <div className="flex items-center gap-4 border-t border-border bg-background-subtle/60 px-4 py-2 text-xs text-fg-subtle pointer-coarse:hidden">
           <span className="inline-flex items-center gap-1.5">
-            <Kbd keys="↑" /> <Kbd keys="↓" /> navigate
+            <Kbd keys="↑" /> <Kbd keys="↓" /> navegar
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Kbd keys="enter" /> open
+            <Kbd keys="enter" /> abrir
           </span>
-          <span className="ml-auto hidden sm:inline">Searches name, category, description and tags</span>
+          <span className="ml-auto hidden sm:inline">Busca por nome, categoria, descrição e etiquetas</span>
         </div>
       </div>
     </Dialog>

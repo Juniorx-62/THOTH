@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { ComponentDefinition } from '~/catalog/types'
 import { findComponentCategory } from '~/catalog/categories'
+import { techName } from '~/catalog/define'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { cn } from '~/lib/utils'
 
@@ -42,6 +43,9 @@ export function ComponentCard({ def, className }: { def: ComponentDefinition<any
               </Link>
             </h3>
           </div>
+          <code translate="no" className="-mt-0.5 truncate font-mono text-2xs text-fg-subtle">
+            {techName(def)}
+          </code>
           <p className="line-clamp-2 text-sm text-fg-muted">{def.description}</p>
           <span className="inscription mt-1.5 text-fg-subtle">{category?.name}</span>
         </div>

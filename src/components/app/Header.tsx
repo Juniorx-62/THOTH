@@ -54,28 +54,28 @@ export function Header() {
       <button
         type="button"
         onClick={() => setMobileNavOpen(true)}
-        aria-label="Open navigation"
+        aria-label="Abrir navegação"
         aria-expanded={mobileNavOpen}
         className="-ml-1.5 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
       >
         <Menu className="size-4" aria-hidden />
       </button>
-      <Link to="/" aria-label="THOTH — dashboard" className="grid size-8 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
+      <Link to="/" aria-label="THOTH: início" className="grid size-8 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
         <ThothSymbol size={20} />
       </Link>
 
       <Breadcrumbs
         className="min-w-0 flex-1"
         maxItems={3}
-        items={[{ label: 'Home', href: '/', icon: <House aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
+        items={[{ label: 'Início', href: '/', icon: <House aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
         renderLink={(crumb, className) => (
           <Link
             to={crumb.href!}
             className={cn(className, 'relative after:absolute after:-inset-x-1.5 after:-inset-y-2')}
-            aria-label={crumb.label === 'Home' ? 'Home' : undefined}
+            aria-label={crumb.label === 'Início' ? 'Início' : undefined}
           >
             {crumb.icon}
-            {crumb.label !== 'Home' && crumb.label}
+            {crumb.label !== 'Início' && crumb.label}
           </Link>
         )}
       />
@@ -84,16 +84,16 @@ export function Header() {
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          aria-label="Search"
+          aria-label="Buscar"
           className="grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
         >
           <Search className="size-4" aria-hidden />
         </button>
-        <Tooltip content="Keyboard shortcuts" shortcut="?" side="bottom">
+        <Tooltip content="Atalhos de teclado" shortcut="?" side="bottom">
           <button
             type="button"
             onClick={() => setShortcutsOpen(true)}
-            aria-label="Keyboard shortcuts"
+            aria-label="Atalhos de teclado"
             className="hidden size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring sm:pointer-fine:grid"
           >
             <Keyboard className="size-4" aria-hidden />

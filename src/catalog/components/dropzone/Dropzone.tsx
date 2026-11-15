@@ -21,7 +21,7 @@ export interface DropzoneProps {
   className?: string
 }
 
-const formatBytes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)} MB` : `${Math.round(n / 1e3)} KB`)
+const formatBytes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',')} MB` : `${Math.round(n / 1e3)} KB`)
 
 function matches(file: File, accept?: string) {
   if (!accept) return true
@@ -38,7 +38,7 @@ function matches(file: File, accept?: string) {
  * Files are checked against `accept` and `maxSize`, and rejections come back
  * with a reason so the page can say what went wrong.
  */
-export function Dropzone({ onFiles, accept, maxSize, multiple = true, label = 'Drop files here or browse', hint, disabled, className }: DropzoneProps) {
+export function Dropzone({ onFiles, accept, maxSize, multiple = true, label = 'Arraste os arquivos para cá ou clique para escolher', hint, disabled, className }: DropzoneProps) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
@@ -50,8 +50,8 @@ export function Dropzone({ onFiles, accept, maxSize, multiple = true, label = 'D
     const accepted: File[] = []
     const rejected: RejectedFile[] = []
     for (const f of files) {
-      if (!matches(f, accept)) rejected.push({ file: f, reason: `Not an accepted type (${accept})` })
-      else if (maxSize && f.size > maxSize) rejected.push({ file: f, reason: `Larger than ${formatBytes(maxSize)}` })
+      if (!matches(f, accept)) rejected.push({ file: f, reason: `Tipo de arquivo não aceito (${accept})` })
+      else if (maxSize && f.size > maxSize) rejected.push({ file: f, reason: `Maior que ${formatBytes(maxSize)}` })
       else accepted.push(f)
     }
     onFiles(accepted, rejected)
@@ -92,7 +92,7 @@ export function Dropzone({ onFiles, accept, maxSize, multiple = true, label = 'D
         <UploadCloud className="size-5" />
       </span>
       <label htmlFor={id} className={cx('text-sm font-medium text-fg', !disabled && 'cursor-pointer after:absolute after:inset-0')}>
-        {over ? 'Release to upload' : label}
+        {over ? 'Solte para enviar' : label}
       </label>
       {hint && <p className="text-xs text-fg-subtle">{hint}</p>}
       <input

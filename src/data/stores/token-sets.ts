@@ -37,7 +37,7 @@ export function duplicateTokenSet(source: TokenSet, name?: string): TokenSet {
   const copy: TokenSet = {
     ...structuredClone(source),
     id: createId('tks'),
-    name: name ?? `${source.name} copy`,
+    name: name ?? `${source.name} (cópia)`,
     builtIn: false,
     createdAt: now,
     updatedAt: now,

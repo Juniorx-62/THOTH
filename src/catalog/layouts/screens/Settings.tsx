@@ -9,20 +9,20 @@ import { useDirty } from '../../components/save-bar/use-dirty'
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
 const sections = [
-  { id: 'profile', label: 'Profile', icon: User, title: 'Profile', description: 'How you appear to your workspace.' },
-  { id: 'appearance', label: 'Appearance', icon: Palette, title: 'Appearance', description: 'Theme and density for this device.' },
-  { id: 'notifications', label: 'Notifications', icon: Bell, title: 'Notifications', description: 'Choose what reaches your inbox.' },
-  { id: 'security', label: 'Security', icon: Shield, title: 'Security', description: 'Sign-in protection for your account.' },
-  { id: 'api', label: 'API keys', icon: KeyRound, title: 'API keys', description: 'Tokens for scripts and integrations.' },
-  { id: 'billing', label: 'Billing', icon: CreditCard, title: 'Billing', description: 'Plan, invoices and payment method.' },
+  { id: 'profile', label: 'Perfil', icon: User, title: 'Perfil', description: 'Como as pessoas do espaço de trabalho veem você.' },
+  { id: 'appearance', label: 'Aparência', icon: Palette, title: 'Aparência', description: 'Tema e densidade neste dispositivo.' },
+  { id: 'notifications', label: 'Notificações', icon: Bell, title: 'Notificações', description: 'Escolha o que chega à sua caixa de entrada.' },
+  { id: 'security', label: 'Segurança', icon: Shield, title: 'Segurança', description: 'Proteção de acesso para a sua conta.' },
+  { id: 'api', label: 'Chaves de API', icon: KeyRound, title: 'Chaves de API', description: 'Tokens para scripts e integrações.' },
+  { id: 'billing', label: 'Cobrança', icon: CreditCard, title: 'Cobrança', description: 'Plano, faturas e forma de pagamento.' },
 ] as const
 
 type SectionId = (typeof sections)[number]['id']
 
 const saved = {
-  name: 'Ada Okafor',
-  handle: 'ada',
-  email: 'ada@northwind.dev',
+  name: 'Ana Souza',
+  handle: 'ana',
+  email: 'ana@northwind.dev',
   theme: 'system',
   density: 'comfortable',
   weekly: true,
@@ -67,7 +67,7 @@ export default function SettingsLayout() {
     setTimeout(() => {
       commit()
       setSaving(false)
-      setSavedAt('Saved just now')
+      setSavedAt('Salvo agora mesmo')
     }, 700)
   }
 
@@ -90,7 +90,7 @@ export default function SettingsLayout() {
   return (
     <div className="@container min-h-full bg-background text-fg">
       <div className="mx-auto flex max-w-5xl flex-col gap-6 p-4 @3xl:flex-row @3xl:p-8">
-        <nav aria-label="Settings sections" className="flex shrink-0 gap-1 overflow-x-auto [scrollbar-width:none] @3xl:w-48 @3xl:flex-col">
+        <nav aria-label="Seções das configurações" className="flex shrink-0 gap-1 overflow-x-auto [scrollbar-width:none] @3xl:w-48 @3xl:flex-col">
           {sections.map((s) => (
             <button
               key={s.id}
@@ -103,7 +103,7 @@ export default function SettingsLayout() {
               )}
             >
               <s.icon className="size-4" aria-hidden /> {s.label}
-              {dirtySections.has(s.id) && <span aria-label="Unsaved changes" className="ml-auto size-1.5 rounded-full bg-warning" />}
+              {dirtySections.has(s.id) && <span aria-label="Alterações não salvas" className="ml-auto size-1.5 rounded-full bg-warning" />}
             </button>
           ))}
         </nav>
@@ -116,16 +116,16 @@ export default function SettingsLayout() {
 
           {active === 'profile' && (
             <>
-              <Group title="Personal info" hint="Visible to teammates.">
+              <Group title="Dados pessoais" hint="Visíveis para a equipe.">
                 <div className="grid gap-4 @lg:grid-cols-2">
-                  <TextField label="Full name" value={values.name} onChange={(e) => set('name', e.target.value)} />
-                  <TextField label="Display name" value={values.handle} onChange={(e) => set('handle', e.target.value)} />
+                  <TextField label="Nome completo" value={values.name} onChange={(e) => set('name', e.target.value)} />
+                  <TextField label="Nome de exibição" value={values.handle} onChange={(e) => set('handle', e.target.value)} />
                   <TextField
                     className="@lg:col-span-2"
-                    label="Email"
+                    label="E-mail"
                     value={values.email}
                     onChange={(e) => set('email', e.target.value)}
-                    hint="Changing it requires re-verification."
+                    hint="Se você mudar o e-mail, vai precisar confirmá-lo de novo."
                   />
                 </div>
               </Group>
@@ -134,26 +134,26 @@ export default function SettingsLayout() {
 
           {active === 'appearance' && (
             <>
-              <Group title="Theme" hint="Follows your system unless you pick one.">
+              <Group title="Tema" hint="Segue o sistema, a menos que você escolha um.">
                 <SegmentedControl
-                  label="Theme"
+                  label="Tema"
                   value={values.theme}
                   onValueChange={(v) => set('theme', v)}
                   options={[
-                    { value: 'system', label: 'System' },
-                    { value: 'light', label: 'Light' },
-                    { value: 'dark', label: 'Dark' },
+                    { value: 'system', label: 'Do sistema' },
+                    { value: 'light', label: 'Claro' },
+                    { value: 'dark', label: 'Escuro' },
                   ]}
                 />
               </Group>
-              <Group title="Density" hint="Row height in tables and lists.">
+              <Group title="Densidade" hint="Altura das linhas em tabelas e listas.">
                 <SegmentedControl
-                  label="Density"
+                  label="Densidade"
                   value={values.density}
                   onValueChange={(v) => set('density', v)}
                   options={[
-                    { value: 'compact', label: 'Compact' },
-                    { value: 'comfortable', label: 'Comfortable' },
+                    { value: 'compact', label: 'Compacta' },
+                    { value: 'comfortable', label: 'Confortável' },
                   ]}
                 />
               </Group>
@@ -161,13 +161,13 @@ export default function SettingsLayout() {
           )}
 
           {active === 'notifications' && (
-            <Group title="Email" hint="Choose what reaches your inbox.">
+            <Group title="E-mail" hint="Escolha o que chega à sua caixa de entrada.">
               <SwitchList>
                 {(
                   [
-                    ['weekly', 'Weekly digest', 'A summary every Monday.'],
-                    ['mentions', 'Mentions', 'When someone @mentions you.'],
-                    ['deploys', 'Failed deploys', 'Only for projects you own.'],
+                    ['weekly', 'Resumo semanal', 'Um resumo toda segunda-feira.'],
+                    ['mentions', 'Menções', 'Quando alguém menciona você com @.'],
+                    ['deploys', 'Publicações com falha', 'Só nos projetos que são seus.'],
                   ] as const
                 ).map(([k, label, desc]) => (
                   <div key={k}>
@@ -179,13 +179,13 @@ export default function SettingsLayout() {
           )}
 
           {active === 'security' && (
-            <Group title="Sign-in" hint="Extra checks when you sign in.">
+            <Group title="Acesso" hint="Verificações extras na hora de entrar.">
               <SwitchList>
                 <div>
                   <Switch
                     labelPosition="start"
-                    label="Two-factor authentication"
-                    description="A code from your authenticator app at every sign-in."
+                    label="Verificação em duas etapas"
+                    description="Um código do seu app autenticador a cada acesso."
                     checked={values.twoFactor}
                     onCheckedChange={(v) => set('twoFactor', v)}
                   />
@@ -193,8 +193,8 @@ export default function SettingsLayout() {
                 <div>
                   <Switch
                     labelPosition="start"
-                    label="New device alerts"
-                    description="Email me when my account signs in somewhere new."
+                    label="Alertas de novo dispositivo"
+                    description="Receber um e-mail quando alguém entrar na minha conta de um lugar novo."
                     checked={values.alerts}
                     onCheckedChange={(v) => set('alerts', v)}
                   />
@@ -204,9 +204,9 @@ export default function SettingsLayout() {
           )}
 
           {(active === 'api' || active === 'billing') && (
-            <Group title={section.title} hint="Not part of this demo.">
+            <Group title={section.title} hint="Fora desta demonstração.">
               <p className="rounded-xl border border-dashed border-border-strong p-4 text-sm text-fg-muted">
-                Edits in the other sections stay pending while you browse here — the save bar follows you.
+                As alterações nas outras seções continuam pendentes enquanto você navega por aqui. A barra de salvar acompanha você.
               </p>
             </Group>
           )}

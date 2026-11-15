@@ -4,11 +4,14 @@ import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight, SlidersHorizontal } from 'lucide-react'
 import { catalog, getComponent } from '~/catalog'
 import { findComponentCategory } from '~/catalog/categories'
+import { techName } from '~/catalog/define'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { Badge, buttonClasses } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { ComponentCode, ComponentStage, DependencyList, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
+import { componentMarkdown } from '~/features/library/ai-prompt'
+import { CopyForAi } from '~/features/library/CopyForAi'
 import { useComponentProps } from '~/features/library/use-component-props'
 
 export const Route = createFileRoute('/components/$componentId')({
@@ -17,8 +20,8 @@ export const Route = createFileRoute('/components/$componentId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Component'} · THOTH` }] }),
-  staticData: { trail: [{ label: 'Components', to: '/components' }] },
+  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Componente'} · Componentes · THOTH` }] }),
+  staticData: { trail: [{ label: 'Componentes', to: '/components' }] },
   component: ComponentDetail,
 })
 
@@ -48,6 +51,9 @@ function ComponentDetail() {
               {category?.name}
             </Link>
             <h1 className="text-xl font-semibold tracking-tight text-fg">{def.name}</h1>
+            <p className="text-sm text-fg-subtle">
+              Nome no código: <code className="font-mono text-fg-muted">{techName(def)}</code>
+            </p>
             <p className="text-base text-fg-muted">{def.description}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {def.tags.map((t) => (
@@ -57,11 +63,12 @@ function ComponentDetail() {
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <CopyForAi getText={() => componentMarkdown(def, state.props)} />
             <FavoriteButton kind="component" id={def.id} name={def.name} withLabel hotkey />
             <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
               <SlidersHorizontal className="size-4" aria-hidden />
-              Playground
+              Abrir na Área de testes
             </Link>
           </div>
         </div>
@@ -86,24 +93,24 @@ function ComponentDetail() {
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section aria-labelledby="props-h" className="min-w-0">
-          <SectionHeader id="props-h" title="Configurable props" />
+          <SectionHeader id="props-h" title="Propriedades" />
           <PropsTable def={def} />
           <p className="mt-2 text-xs text-fg-subtle">
-            Demo props drive the preview; see the source tab for the component’s full TypeScript API.
+            Estas são as propriedades que você pode mudar na prévia. A lista completa, com os tipos em TypeScript, está no código-fonte do componente.
           </p>
         </section>
         <div className="flex min-w-0 flex-col gap-8">
           <section>
-            <SectionHeader title="Dependencies" />
+            <SectionHeader title="Dependências (pacotes que o código usa)" />
             <DependencyList def={def} />
           </section>
           <section>
-            <SectionHeader title="Reference" />
+            <SectionHeader title="Referência" />
             <ReferenceLink def={def} />
           </section>
           {def.a11y && (
             <section>
-              <SectionHeader title="Keyboard & screen readers" />
+              <SectionHeader title="Teclado e leitores de tela" />
               <ul className="flex flex-col gap-2">
                 {def.a11y.map((note) => (
                   <li key={note} className="flex gap-2.5 text-sm text-fg-muted">
@@ -117,7 +124,7 @@ function ComponentDetail() {
         </div>
       </div>
 
-      <nav aria-label="Adjacent components" className="mt-12 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
+      <nav aria-label="Componentes vizinhos" className="mt-12 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
         {prev ? (
           <Link
             to="/components/$componentId"
@@ -125,7 +132,7 @@ function ComponentDetail() {
             className="group flex flex-col gap-1 rounded-xl border border-border p-4 hover:border-border-strong"
           >
             <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              <ArrowLeft className="size-3" aria-hidden /> Previous
+              <ArrowLeft className="size-3" aria-hidden /> Anterior
             </span>
             <span className="text-sm font-medium text-fg">{prev.name}</span>
           </Link>
@@ -139,7 +146,7 @@ function ComponentDetail() {
             className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-right hover:border-border-strong"
           >
             <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              Next <ArrowRight className="size-3" aria-hidden />
+              Próximo <ArrowRight className="size-3" aria-hidden />
             </span>
             <span className="text-sm font-medium text-fg">{next.name}</span>
           </Link>

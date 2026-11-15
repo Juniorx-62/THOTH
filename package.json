@@ -10,7 +10,11 @@
     "preview": "vite preview --port 3000",
     "typecheck": "tsc --noEmit",
     "brand": "bun scripts/generate-brand.ts",
-    "start": "node .output/server/index.mjs"
+    "start": "node .output/server/index.mjs",
+    "kit:import": "node scripts/import-orthos.mjs",
+    "kit:thumbs": "node scripts/kit-thumbs.mjs",
+    "kit:video": "node scripts/kit-video.mjs",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

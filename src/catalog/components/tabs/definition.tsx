@@ -3,8 +3,6 @@ import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { TabPanel, Tabs, type TabsVariant } from './Tabs'
 import { Accordion } from '../accordion/Accordion'
-import source from './Tabs.tsx?raw'
-import accordionSource from '../accordion/Accordion.tsx?raw'
 
 interface TabsDemoProps {
   variant: TabsVariant
@@ -16,54 +14,54 @@ interface TabsDemoProps {
 }
 
 const items = [
-  { id: 'preview', label: 'Preview', icon: <Eye /> },
-  { id: 'code', label: 'Code', icon: <Code2 /> },
-  { id: 'activity', label: 'Activity', icon: <Activity />, badge: 3 },
-  { id: 'settings', label: 'Settings', icon: <Settings /> },
+  { id: 'preview', label: 'Prévia', icon: <Eye /> },
+  { id: 'code', label: 'Código', icon: <Code2 /> },
+  { id: 'activity', label: 'Atividade', icon: <Activity />, badge: 3 },
+  { id: 'settings', label: 'Configurações', icon: <Settings /> },
 ]
 
-const manyItems = ['Overview', 'Members', 'Roles', 'Billing', 'Invoices', 'Usage', 'Integrations', 'Webhooks', 'API keys', 'Audit log', 'Security', 'Advanced'].map(
+const manyItems = ['Visão geral', 'Membros', 'Funções', 'Cobrança', 'Notas fiscais', 'Uso', 'Integrações', 'Webhooks', 'Chaves de API', 'Registro de auditoria', 'Segurança', 'Avançado'].map(
   (label, i) => ({ id: label.toLowerCase().replace(/\s+/g, '-'), label, badge: i === 1 ? 12 : i === 9 ? 3 : undefined }),
 )
 
 const panels: Record<string, string> = {
-  preview: 'The rendered component in a scoped theme.',
-  code: 'Source files and a generated usage snippet.',
-  activity: 'Three changes since you last opened this item.',
-  settings: 'Per-item preferences.',
+  preview: 'O componente desenhado na tela, com um tema só para ele.',
+  code: 'Os arquivos do código-fonte e um exemplo de uso gerado na hora.',
+  activity: 'Três alterações desde a última vez que você abriu este item.',
+  settings: 'Preferências deste item.',
 }
 
 export const tabsDefinition = defineComponent<TabsDemoProps>({
   id: 'tabs',
-  name: 'Tabs',
-  description: 'Tab list with roving focus, a spring-animated indicator in underline, pills and segmented styles, count badges and edge arrows when the tabs overflow.',
+  name: 'Abas',
+  description: 'Divide o conteúdo em abas, e só uma aparece por vez. Tem os estilos sublinhado, pílulas e segmentado, contadores e setas nas pontas quando as abas não cabem.',
   category: 'tabs',
-  tags: ['navigation', 'segmented control', 'switcher', 'keyboard', 'overflow'],
+  tags: ['navegação', 'alternador', 'teclado', 'rolagem', 'tabs'],
   addedAt: '2026-11-14T10:42:00Z',
-  files: [{ name: 'Tabs.tsx', source }],
-  reference: { label: 'WAI-ARIA APG — Tabs (automatic activation)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/' },
+  files: [{ name: 'Tabs.tsx', path: 'components/tabs/Tabs.tsx' }],
+  reference: { label: 'WAI-ARIA APG: abas (ativação automática)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/' },
   defaultProps: { variant: 'underline', size: 'md', icons: true, badges: true, fullWidth: false, many: false },
   controls: {
-    variant: { type: 'segmented', label: 'Variant', options: options('underline', 'pills', 'segmented') },
-    size: { type: 'segmented', label: 'Size', options: options('sm', 'md') },
-    icons: { type: 'boolean', label: 'Icons' },
-    badges: { type: 'boolean', label: 'Count badge' },
-    fullWidth: { type: 'boolean', label: 'Full width' },
-    many: { type: 'boolean', label: 'Many tabs', description: 'Twelve tabs in a narrow column — arrows appear at the edges' },
+    variant: { type: 'segmented', label: 'Estilo', options: options('underline', 'pills', 'segmented') },
+    size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md') },
+    icons: { type: 'boolean', label: 'Ícones' },
+    badges: { type: 'boolean', label: 'Contador' },
+    fullWidth: { type: 'boolean', label: 'Largura total' },
+    many: { type: 'boolean', label: 'Muitas abas', description: 'Doze abas numa coluna estreita: aparecem setas nas pontas' },
   },
   variants: [
-    { name: 'Underline', props: { variant: 'underline' } },
-    { name: 'Pills', props: { variant: 'pills' } },
-    { name: 'Segmented', props: { variant: 'segmented', icons: false, badges: false } },
-    { name: 'Overflowing', props: { many: true } },
+    { name: 'Sublinhado', props: { variant: 'underline' } },
+    { name: 'Pílulas', props: { variant: 'pills' } },
+    { name: 'Segmentado', props: { variant: 'segmented', icons: false, badges: false } },
+    { name: 'Com rolagem', props: { many: true } },
   ],
   Preview: ({ variant, size, icons, badges, fullWidth, many }) => {
-    const [tab, setTab] = useSyncedState(many ? 'overview' : 'preview')
+    const [tab, setTab] = useSyncedState(many ? 'visão-geral' : 'preview')
     if (many) {
       return (
         <div className="flex w-[min(420px,100%)] flex-col gap-4">
           <Tabs
-            aria-label="Workspace settings"
+            aria-label="Configurações do espaço de trabalho"
             idBase="demo-many"
             variant={variant}
             size={size}
@@ -72,7 +70,7 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
             items={manyItems.map((i) => ({ ...i, badge: badges ? i.badge : undefined }))}
           />
           <p className="rounded-lg border border-dashed border-border-strong p-4 text-sm text-fg-muted">
-            {manyItems.find((i) => i.id === tab)?.label} — use ← → or the edge arrows; the selected tab always scrolls into view.
+            {manyItems.find((i) => i.id === tab)?.label}: use ← → ou as setas das pontas; a aba selecionada sempre rola até ficar à vista.
           </p>
         </div>
       )
@@ -80,7 +78,7 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
     return (
       <div className="flex w-[min(520px,100%)] flex-col gap-4">
         <Tabs
-          aria-label="Item views"
+          aria-label="Visualizações do item"
           idBase="demo-tabs"
           variant={variant}
           size={size}
@@ -99,12 +97,15 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
   },
   usage: (p) =>
     `import { Tabs, TabPanel } from './Tabs'\n\n` +
-    jsx('Tabs', { 'aria-label': 'Item views', idBase: 'item', items: raw('items'), value: raw('tab'), onValueChange: raw('setTab'), variant: p.variant, size: p.size, fullWidth: p.fullWidth }, {
+    jsx('Tabs', { 'aria-label': 'Visualizações do item', idBase: 'item', items: raw('items'), value: raw('tab'), onValueChange: raw('setTab'), variant: p.variant, size: p.size, fullWidth: p.fullWidth }, {
       defaults: { variant: 'underline', size: 'md' },
       multiline: true,
     }) +
     `\n<TabPanel idBase="item" tabId="preview" active={tab === 'preview'}>…</TabPanel>`,
-  a11y: ['← → Home End move between tabs (automatic activation); only the active tab is in the Tab order.', 'Panels reference their tab with aria-labelledby.'],
+  a11y: [
+    '← → Home End trocam de aba (ativação automática); só a aba ativa entra na ordem do Tab.',
+    'Cada painel aponta para a sua aba com aria-labelledby.',
+  ],
 })
 
 interface AccordionDemoProps {
@@ -115,23 +116,23 @@ interface AccordionDemoProps {
 
 export const accordionDefinition = defineComponent<AccordionDemoProps>({
   id: 'accordion',
-  name: 'Accordion',
-  description: 'Disclosure list with single or multiple expansion and height animation that respects reduced motion.',
+  name: 'Acordeão',
+  description: 'Lista de seções que abrem e fecham, uma de cada vez ou várias juntas. A animação de altura respeita a preferência de movimento reduzido.',
   category: 'accordions',
-  tags: ['faq', 'disclosure', 'collapse', 'expand'],
+  tags: ['perguntas frequentes', 'expandir', 'recolher', 'faq', 'accordion'],
   addedAt: '2026-11-14T10:44:00Z',
-  files: [{ name: 'Accordion.tsx', source: accordionSource }],
-  reference: { label: 'WAI-ARIA APG — Accordion', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/accordion/' },
+  files: [{ name: 'Accordion.tsx', path: 'components/accordion/Accordion.tsx' }],
+  reference: { label: 'WAI-ARIA APG: acordeão', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/accordion/' },
   defaultProps: { variant: 'bordered', multiple: false, icon: 'chevron' },
   controls: {
-    variant: { type: 'segmented', label: 'Variant', options: options('bordered', 'separated', 'flush') },
-    icon: { type: 'segmented', label: 'Icon', options: options('chevron', 'plus') },
-    multiple: { type: 'boolean', label: 'Multiple open' },
+    variant: { type: 'segmented', label: 'Estilo', options: options('bordered', 'separated', 'flush') },
+    icon: { type: 'segmented', label: 'Ícone', options: options('chevron', 'plus') },
+    multiple: { type: 'boolean', label: 'Várias abertas' },
   },
   variants: [
-    { name: 'Bordered', props: { variant: 'bordered' } },
-    { name: 'Separated', props: { variant: 'separated', icon: 'plus' } },
-    { name: 'Flush FAQ', props: { variant: 'flush', multiple: true } },
+    { name: 'Com borda', props: { variant: 'bordered' } },
+    { name: 'Separado', props: { variant: 'separated', icon: 'plus' } },
+    { name: 'Perguntas frequentes', props: { variant: 'flush', multiple: true } },
   ],
   Preview: ({ variant, multiple, icon }) => (
     <Accordion
@@ -142,14 +143,14 @@ export const accordionDefinition = defineComponent<AccordionDemoProps>({
       icon={icon}
       defaultOpen={['storage']}
       items={[
-        { id: 'storage', title: 'Where is my data stored?', content: 'In your browser’s IndexedDB. Nothing leaves your machine unless you export it.' },
-        { id: 'export', title: 'Can I export design tokens?', content: 'Yes — as CSS variables or JSON from the Design System Studio.' },
-        { id: 'motion', title: 'Does it respect reduced motion?', content: 'Yes. Animations are disabled unless you explicitly press Play in the Animation Lab.' },
+        { id: 'storage', title: 'Onde meus dados ficam guardados?', content: 'No IndexedDB do seu navegador. Nada sai do seu computador, a não ser que você exporte.' },
+        { id: 'export', title: 'Posso exportar os tokens de design?', content: 'Sim, como variáveis CSS ou JSON, na área Sistema de design.' },
+        { id: 'motion', title: 'Respeita o movimento reduzido?', content: 'Sim. As animações ficam desligadas, a não ser que você clique em Reproduzir na área Animações.' },
       ]}
     />
   ),
   usage: (p) =>
     `import { Accordion } from './Accordion'\n\n` +
     jsx('Accordion', { items: raw('faq'), variant: p.variant, multiple: p.multiple, icon: p.icon }, { defaults: { variant: 'bordered', multiple: false, icon: 'chevron' } }),
-  a11y: ['Headers are buttons inside headings with aria-expanded/aria-controls; panels are labelled regions.'],
+  a11y: ['Cada título é um botão dentro de um cabeçalho, com aria-expanded e aria-controls; os painéis são regiões com rótulo.'],
 })

@@ -11,26 +11,29 @@ const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean)
 const roles = ['Owner', 'Admin', 'Editor', 'Viewer'] as const
 type Role = (typeof roles)[number]
 
+/** Nome de cada função na tela; os valores continuam em inglês, como no código. */
+const roleLabel: Record<Role, string> = { Owner: 'Proprietário', Admin: 'Administrador', Editor: 'Editor', Viewer: 'Leitor' }
+
 /** Each group is a parent permission ("access the area"); children refine it. */
 const groups = [
-  { id: 'projects', name: 'Projects', perms: ['View projects', 'Create projects', 'Delete projects'] },
-  { id: 'deploys', name: 'Deployments', perms: ['Trigger deploys', 'Promote to production', 'Roll back'] },
-  { id: 'workspace', name: 'Workspace', perms: ['Invite members', 'Manage billing', 'Edit SSO'] },
+  { id: 'projects', name: 'Projetos', perms: ['Ver projetos', 'Criar projetos', 'Excluir projetos'] },
+  { id: 'deploys', name: 'Publicações', perms: ['Iniciar publicações', 'Levar para produção', 'Reverter publicação'] },
+  { id: 'workspace', name: 'Espaço de trabalho', perms: ['Convidar membros', 'Gerenciar cobrança', 'Editar SSO'] },
 ]
 
 /** Permissions that only the owner may hold — locked, with the reason shown. */
 const ownerOnly: Record<string, string> = {
-  'Manage billing': 'Only the owner can change billing.',
-  'Edit SSO': 'SSO changes require the owner.',
+  'Gerenciar cobrança': 'Só o proprietário pode alterar a cobrança.',
+  'Editar SSO': 'Mudanças no SSO exigem o proprietário.',
 }
 
 const all = groups.flatMap((g) => g.perms)
 
 const defaults: Record<Role, string[]> = {
   Owner: all,
-  Admin: ['View projects', 'Create projects', 'Delete projects', 'Trigger deploys', 'Promote to production', 'Roll back', 'Invite members'],
-  Editor: ['View projects', 'Create projects', 'Trigger deploys'],
-  Viewer: ['View projects'],
+  Admin: ['Ver projetos', 'Criar projetos', 'Excluir projetos', 'Iniciar publicações', 'Levar para produção', 'Reverter publicação', 'Convidar membros'],
+  Editor: ['Ver projetos', 'Criar projetos', 'Iniciar publicações'],
+  Viewer: ['Ver projetos'],
 }
 
 const sorted = (list: string[]) => all.filter((p) => list.includes(p))
@@ -73,17 +76,17 @@ export default function PermissionsLayout() {
       <div className="mx-auto flex max-w-5xl flex-col gap-4">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Roles & permissions</h1>
-            <p className="text-sm text-fg-muted">Owners always have every permission.</p>
+            <h1 className="text-xl font-semibold tracking-tight">Funções e permissões</h1>
+            <p className="text-sm text-fg-muted">O proprietário sempre tem todas as permissões.</p>
           </div>
           <SegmentedControl
-            label="View"
+            label="Visualização"
             size="sm"
             value={view}
             onValueChange={setView}
             options={[
-              { value: 'role', label: 'By role' },
-              { value: 'matrix', label: 'Matrix' },
+              { value: 'role', label: 'Por função' },
+              { value: 'matrix', label: 'Matriz' },
             ]}
           />
         </header>
@@ -91,7 +94,7 @@ export default function PermissionsLayout() {
         {view === 'role' ? (
           <div className="grid gap-4 @3xl:grid-cols-[220px_1fr]">
             {/* Role list with a live "N of M" summary */}
-            <ul aria-label="Roles" className="flex gap-1 overflow-x-auto [scrollbar-width:none] @3xl:flex-col">
+            <ul aria-label="Funções" className="flex gap-1 overflow-x-auto [scrollbar-width:none] @3xl:flex-col">
               {roles.map((r) => (
                 <li key={r} className="shrink-0">
                   <button
@@ -104,30 +107,30 @@ export default function PermissionsLayout() {
                     )}
                   >
                     <span className="flex items-center gap-1.5 text-sm font-medium">
-                      {r}
-                      {r === 'Owner' && <Lock className="size-3 text-fg-subtle" aria-label="Locked" />}
+                      {roleLabel[r]}
+                      {r === 'Owner' && <Lock className="size-3 text-fg-subtle" aria-label="Bloqueada" />}
                       {JSON.stringify(sorted(grants[r])) !== JSON.stringify(sorted(baseline[r])) && (
-                        <span aria-label="Unsaved changes" className="size-1.5 rounded-full bg-warning" />
+                        <span aria-label="Alterações não salvas" className="size-1.5 rounded-full bg-warning" />
                       )}
                     </span>
                     <span className="text-xs text-fg-subtle tabular-nums">
-                      {grants[r].length} of {all.length} permissions
+                      {grants[r].length} de {all.length} permissões
                     </span>
                   </button>
                 </li>
               ))}
             </ul>
 
-            <section aria-label={`${role} permissions`} className="rounded-xl border border-border bg-surface">
+            <section aria-label={`Permissões de ${roleLabel[role]}`} className="rounded-xl border border-border bg-surface">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-                <h2 className="text-sm font-medium">{role}</h2>
+                <h2 className="text-sm font-medium">{roleLabel[role]}</h2>
                 {role === 'Owner' ? (
                   <span className="flex items-center gap-1.5 text-xs text-fg-subtle">
-                    <Lock className="size-3" aria-hidden /> The owner role can’t be edited.
+                    <Lock className="size-3" aria-hidden /> A função de proprietário não pode ser editada.
                   </span>
                 ) : (
                   <Button size="sm" variant="ghost" leftIcon={<RotateCcw />} disabled={isDefault(role)} onClick={() => setRolePerms(role, defaults[role])}>
-                    Reset to default
+                    Voltar ao padrão
                   </Button>
                 )}
               </div>
@@ -142,7 +145,7 @@ export default function PermissionsLayout() {
                     <li key={g.id} className="px-4 py-3">
                       <Checkbox
                         label={<span className="font-medium">{g.name}</span>}
-                        description={`${granted.length} of ${g.perms.length}`}
+                        description={`${granted.length} de ${g.perms.length}`}
                         checked={full}
                         indeterminate={granted.length > 0 && !full}
                         disabled={locked}
@@ -179,15 +182,15 @@ export default function PermissionsLayout() {
         ) : (
           <div className="overflow-x-auto rounded-xl border border-border bg-surface">
             <table className="w-full min-w-[560px] text-sm">
-              <caption className="sr-only">Permissions by role</caption>
+              <caption className="sr-only">Permissões por função</caption>
               <thead>
                 <tr className="border-b border-border bg-background-subtle">
                   <th scope="col" className="px-4 py-3 text-left font-mono text-2xs font-medium tracking-inscription text-fg-subtle uppercase">
-                    Capability
+                    Permissão
                   </th>
                   {roles.map((r) => (
                     <th key={r} scope="col" className="w-24 px-2 py-3 text-center text-sm font-medium">
-                      {r}
+                      {roleLabel[r]}
                     </th>
                   ))}
                 </tr>
@@ -213,14 +216,14 @@ export default function PermissionsLayout() {
                           <div className="flex justify-center">
                             {r === 'Owner' || ownerOnly[p] ? (
                               grants[r].includes(p) ? (
-                                <Lock className="size-3.5 text-fg-subtle" aria-label={`${r}: always granted`} />
+                                <Lock className="size-3.5 text-fg-subtle" aria-label={`${roleLabel[r]}: sempre tem acesso`} />
                               ) : (
-                                <span className="text-fg-subtle" aria-label={`${r}: not available`}>
+                                <span className="text-fg-subtle" aria-label={`${roleLabel[r]}: indisponível`}>
                                   —
                                 </span>
                               )
                             ) : (
-                              <Checkbox aria-label={`${r}: ${p}`} checked={grants[r].includes(p)} onCheckedChange={(v) => togglePerm(r, p, v)} />
+                              <Checkbox aria-label={`${roleLabel[r]}: ${p}`} checked={grants[r].includes(p)} onCheckedChange={(v) => togglePerm(r, p, v)} />
                             )}
                           </div>
                         </td>
@@ -236,7 +239,7 @@ export default function PermissionsLayout() {
         <SaveBar
           open={dirty}
           saving={saving}
-          message={`Unsaved changes in ${changed.length === 1 ? '1 role' : `${changed.length} roles`}`}
+          message={`Alterações não salvas em ${changed.length === 1 ? '1 função' : `${changed.length} funções`}`}
           onSave={save}
           onDiscard={() => setGrants(baseline)}
         />

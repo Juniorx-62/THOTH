@@ -110,7 +110,7 @@ export function ContextMenu({ items, children, label, className }: ContextMenuPr
         role="group"
         aria-label={label}
         aria-haspopup="menu"
-        aria-description="Right-click or press Shift+F10 for actions"
+        aria-description="Clique com o botão direito ou pressione Shift+F10 para ver as ações"
         onContextMenu={onContextMenu}
         onKeyDown={onAreaKey}
         className={cx('outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
@@ -122,7 +122,7 @@ export function ContextMenu({ items, children, label, className }: ContextMenuPr
           <div
             ref={menu}
             role="menu"
-            aria-label={`Actions for ${label}`}
+            aria-label={`Ações para ${label}`}
             tabIndex={-1}
             aria-activedescendant={active >= 0 ? `${uid}-item-${active}` : undefined}
             onKeyDown={onMenuKey}

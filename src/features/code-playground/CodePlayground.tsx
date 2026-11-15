@@ -19,6 +19,8 @@ import {
   X,
 } from 'lucide-react'
 import { catalog, getComponent, getExample } from '~/catalog'
+import { absolutizeAssets, getKitItem, loadKitDetail } from '~/catalog/kit'
+import { loadSources } from '~/catalog/sources'
 import { blankExample } from '~/catalog/examples/registry'
 import { sandboxApps } from '~/catalog/components/sandbox-apps'
 import { useResolvedTheme } from '~/components/app/preferences'
@@ -45,25 +47,55 @@ const fromExample = (id: string): PlaygroundDraft | null => {
   return ex ? { title: ex.title, mode: ex.mode, files: structuredClone(ex.files), origin: { kind: 'example', id } } : null
 }
 
-const fromComponent = (id: string): PlaygroundDraft | null => {
+async function fromComponent(id: string): Promise<PlaygroundDraft | null> {
   const def = getComponent(id)
   if (!def) return null
   const app = sandboxApps[id]
+  const sources = await loadSources(def.files)
   return {
-    title: `${def.name} playground`,
+    title: `Teste: ${def.name}`,
     mode: 'react',
     files: [
-      { name: 'App.tsx', content: app ?? `export default function App() {\n  return <p className="p-8">Import ./${def.files[0].name} and render it here.</p>\n}\n` },
-      ...def.files.map((f) => ({ name: f.name, content: f.source })),
+      { name: 'App.tsx', content: app ?? `export default function App() {\n  return <p className="p-8">Importe ./${def.files[0].name} e mostre o componente aqui.</p>\n}\n` },
+      ...sources.map((f) => ({ name: f.name, content: f.source })),
     ],
     origin: { kind: 'component', id },
+  }
+}
+
+/** A Kit HTML component as a self-contained HTML project: its HTML, its CSS and JS slices and the demo script. */
+async function fromKit(id: string): Promise<PlaygroundDraft | null> {
+  const item = getKitItem(id)
+  if (!item) return null
+  const d = await loadKitDetail(id)
+  const origin = location.origin
+  return {
+    title: item.name,
+    mode: 'html',
+    files: [
+      { name: 'index.html', content: absolutizeAssets([d.symbols, d.code.html].filter(Boolean).join('\n'), origin) + '\n' },
+      {
+        name: 'componente.css',
+        content: `${d.css}\nhtml { min-height: 100%; background: var(--ac-bg); }\nbody { padding: 32px 16px; font: var(--ac-fs-base)/1.55 var(--ac-font); color: var(--ac-text); background: var(--ac-bg); }\n`,
+      },
+      {
+        name: 'componente.js',
+        // The kit styles the page through class="ac" on <body> (also for toasts and dialogs it creates there).
+        content: [
+          "document.body.classList.add('ac');",
+          d.js,
+          ...(d.code.script ? ['', '// Script da demonstração', absolutizeAssets(d.code.script, origin)] : []),
+          '',
+        ].join('\n'),
+      },
+    ],
   }
 }
 
 const entryFile = (files: SnippetFile[]) =>
   files.find((f) => /^App\.(t|j)sx?$/.test(f.name))?.name ?? files.find((f) => /\.(t|j)sx?$/.test(f.name))?.name ?? ''
 
-export function CodePlayground({ search }: { search: { component?: string; example?: string; new?: number } }) {
+export function CodePlayground({ search }: { search: { component?: string; example?: string; kit?: string; new?: number } }) {
   const navigate = useNavigate()
   const { toast } = useToast()
   const { data: settings } = useSettings()
@@ -96,20 +128,23 @@ export function CodePlayground({ search }: { search: { component?: string; examp
   // Initial project: URL intent → saved draft → first example.
   const initialized = useRef(false)
   useEffect(() => {
-    const hasIntent = !!(search.component || search.example || search.new)
+    const hasIntent = !!(search.component || search.example || search.kit || search.new)
     // After we strip the intent from the URL, keep the loaded project.
     if (initialized.current && !hasIntent) return
     let cancelled = false
-    void snippetsStore.ready().then((state) => {
+    void snippetsStore.ready().then(async (state) => {
+      const kitDraft = search.kit ? await fromKit(search.kit).catch(() => null) : null
+      const componentDraft = search.component ? await fromComponent(search.component).catch(() => null) : null
       if (cancelled) return
       // Mark as initialised only once a project is actually loaded: if the
       // effect is cleaned up before ready() resolves (double-invoked effects in
       // development, a fast remount), the next run must still load one.
       initialized.current = true
       const intent =
-        (search.component && fromComponent(search.component)) ||
+        kitDraft ||
+        componentDraft ||
         (search.example && fromExample(search.example)) ||
-        (search.new ? { ...structuredClone(blankExample('react')), origin: undefined, title: 'Untitled' } : null)
+        (search.new ? { ...structuredClone(blankExample('react')), origin: undefined, title: 'Sem título' } : null)
       const initial = intent ?? state.draft ?? fromExample(catalog.examples[0].id)!
       load(initial as PlaygroundDraft)
       if (intent) navigate({ to: '/code', search: {}, replace: true })
@@ -118,7 +153,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search.component, search.example, search.new])
+  }, [search.component, search.example, search.kit, search.new])
 
   // Persist the working draft.
   useEffect(() => {
@@ -156,13 +191,13 @@ export function CodePlayground({ search }: { search: { component?: string; examp
       const entry = entryFile(draft.files)
       if (!entry) {
         setStatus('error')
-        setLogs([{ id: ++logSeq.current, level: 'error', text: 'Add an App.tsx (or any .tsx/.jsx) file with a default export.', at: Date.now() }])
+        setLogs([{ id: ++logSeq.current, level: 'error', text: 'Falta o arquivo principal. Adicione um App.tsx (ou outro arquivo .tsx ou .jsx) com export default.', at: Date.now() }])
         return
       }
       const result = await compileReact(draft.files)
       if (!result.ok) {
         setStatus('error')
-        setLogs([{ id: ++logSeq.current, level: 'error', text: `Compile error: ${result.error}`, at: Date.now() }])
+        setLogs([{ id: ++logSeq.current, level: 'error', text: `Erro no código em ${result.error}`, at: Date.now() }])
         return
       }
       setDeps(result.dependencies)
@@ -196,18 +231,22 @@ export function CodePlayground({ search }: { search: { component?: string; examp
     const wasSaved = draft.origin?.kind === 'snippet'
     const id = saveSnippet(draft)
     setDraft((d) => (d ? { ...d, origin: { kind: 'snippet', id } } : d))
-    toast({ title: wasSaved ? 'Snippet updated' : 'Snippet saved', description: draft.title, variant: 'success' })
+    toast({ title: wasSaved ? 'Trecho atualizado' : 'Trecho salvo', description: draft.title, variant: 'success' })
   }
 
   const addFile = (name: string) => {
     if (!draft) return
     const clean = name.trim()
     if (!/^[\w.-]+\.(tsx|ts|jsx|js|css|html)$/.test(clean)) {
-      toast({ title: 'Invalid file name', description: 'Use letters, numbers and one of .tsx .ts .jsx .js .css', variant: 'error' })
+      toast({
+        title: 'Nome de arquivo inválido',
+        description: 'Use letras sem acento, números, hífen ou sublinhado e termine com .tsx, .ts, .jsx, .js, .css ou .html.',
+        variant: 'error',
+      })
       return
     }
     if (draft.files.some((f) => f.name === clean)) {
-      toast({ title: 'A file with that name exists', variant: 'warning' })
+      toast({ title: 'Já existe um arquivo com esse nome', description: 'Escolha outro nome.', variant: 'warning' })
       return
     }
     const content = /\.(t|j)sx$/.test(clean)
@@ -226,10 +265,10 @@ export function CodePlayground({ search }: { search: { component?: string; examp
 
   const exampleMenu = useMemo(
     () => [
-      { type: 'label' as const, label: 'React (esm.sh)' },
+      { type: 'label' as const, label: 'React (precisa de internet)' },
       ...catalog.examples.filter((e) => e.mode === 'react').map((e) => ({ label: e.title, onSelect: () => load(fromExample(e.id)!) })),
       { type: 'separator' as const },
-      { type: 'label' as const, label: 'HTML · CSS · JS (offline)' },
+      { type: 'label' as const, label: 'HTML · CSS · JS (funciona offline)' },
       ...catalog.examples.filter((e) => e.mode === 'html').map((e) => ({ label: e.title, onSelect: () => load(fromExample(e.id)!) })),
     ],
     [load],
@@ -238,7 +277,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
   if (!draft || !file) {
     return (
       <div className="flex flex-1 items-center justify-center p-10">
-        <Spinner variant="stylus" size="lg" label="Loading editor" />
+        <Spinner variant="stylus" size="lg" label="Carregando o editor" />
       </div>
     )
   }
@@ -252,7 +291,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
         <input
           value={draft.title}
           onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-          aria-label="Snippet title"
+          aria-label="Título do projeto"
           className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-sm font-medium text-fg outline-none hover:bg-muted/60 focus:bg-muted sm:max-w-64"
         />
         <Badge mono tone={draft.mode === 'react' ? 'primary' : 'neutral'}>
@@ -261,20 +300,24 @@ export function CodePlayground({ search }: { search: { component?: string; examp
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
           <DropdownMenu items={exampleMenu} align="end">
             <Button variant="ghost" size="sm" leftIcon={<BookOpen />} rightIcon={<ChevronDown />}>
-              Examples
+              Exemplos
             </Button>
           </DropdownMenu>
           <Popover
-            label="Saved snippets"
+            label="Trechos salvos"
             align="end"
             className="w-80 p-2"
             content={(close) => (
               <div className="flex flex-col">
-                <div className="inscription px-2 pt-1 pb-2 text-fg-subtle">Saved snippets</div>
+                <div className="inscription px-2 pt-1 pb-2 text-fg-subtle">Trechos salvos</div>
                 {snippetsStatus === 'loading' ? (
                   <Spinner className="m-4" />
                 ) : snippets.items.length === 0 ? (
-                  <EmptyState variant="compact" title="No saved snippets" description="Press Save (Ctrl/⌘ S) to keep this project." />
+                  <EmptyState
+                    variant="compact"
+                    title="Nenhum trecho salvo"
+                    description="Seus projetos salvos ficam aqui. Clique em Salvar (Ctrl/⌘ S) para guardar o projeto atual."
+                  />
                 ) : (
                   <ul className="flex max-h-72 flex-col overflow-y-auto">
                     {snippets.items.map((s) => (
@@ -292,10 +335,10 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                           </span>
                         </button>
                         <button
-                          aria-label={`Delete ${s.title}`}
+                          aria-label={`Excluir ${s.title}`}
                           onClick={() => {
                             deleteSnippet(s.id)
-                            toast({ title: 'Snippet deleted', description: s.title })
+                            toast({ title: 'Trecho excluído', description: s.title })
                           }}
                           className="grid size-7 place-items-center rounded-md text-fg-subtle opacity-0 group-hover:opacity-100 hover:text-error focus-visible:opacity-100"
                         >
@@ -309,28 +352,28 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             )}
           >
             <Button variant="ghost" size="sm" leftIcon={<FolderOpen />}>
-              Snippets{snippets.items.length ? ` · ${snippets.items.length}` : ''}
+              Trechos salvos{snippets.items.length ? ` · ${snippets.items.length}` : ''}
             </Button>
           </Popover>
           <DropdownMenu
             align="end"
             items={[
-              { label: 'New React project', onSelect: () => load({ ...structuredClone(blankExample('react')), title: 'Untitled', origin: undefined } as PlaygroundDraft) },
-              { label: 'New HTML project', onSelect: () => load({ ...structuredClone(blankExample('html')), title: 'Untitled', origin: undefined } as PlaygroundDraft) },
+              { label: 'Novo projeto React', onSelect: () => load({ ...structuredClone(blankExample('react')), title: 'Sem título', origin: undefined } as PlaygroundDraft) },
+              { label: 'Novo projeto HTML', onSelect: () => load({ ...structuredClone(blankExample('html')), title: 'Sem título', origin: undefined } as PlaygroundDraft) },
             ]}
           >
             <Button variant="ghost" size="sm" rightIcon={<ChevronDown />}>
-              New
+              Novo
             </Button>
           </DropdownMenu>
-          <Tooltip content="Save snippet" shortcut="Ctrl S">
+          <Tooltip content="Guardar este projeto nos trechos salvos" shortcut="Ctrl S">
             <Button variant="secondary" size="sm" leftIcon={<Save />} onClick={save}>
-              Save
+              Salvar
             </Button>
           </Tooltip>
-          <Tooltip content="Run" shortcut="Ctrl ↵">
+          <Tooltip content="Executar o código" shortcut="Ctrl ↵">
             <Button size="sm" leftIcon={<Play />} onClick={() => void run()} loading={status === 'compiling'}>
-              Run
+              Executar
             </Button>
           </Tooltip>
         </div>
@@ -338,22 +381,22 @@ export function CodePlayground({ search }: { search: { component?: string; examp
 
       <div className="border-b border-border px-3 py-2 lg:hidden">
         <Tabs
-          aria-label="Pane"
+          aria-label="Mostrar código ou prévia"
           variant="segmented"
           size="sm"
           fullWidth
           value={mobilePane}
           onValueChange={(v) => setMobilePane(v as 'code' | 'preview')}
           items={[
-            { id: 'code', label: 'Code' },
-            { id: 'preview', label: 'Preview', badge: errors || undefined },
+            { id: 'code', label: 'Código' },
+            { id: 'preview', label: 'Prévia', badge: errors || undefined },
           ]}
         />
       </div>
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-2">
         {/* Editor */}
-        <section aria-label="Editor" className={cn('flex min-h-[60dvh] min-w-0 flex-col border-border lg:min-h-0 lg:border-r', mobilePane !== 'code' && 'hidden lg:flex')}>
+        <section aria-label="Editor de código" className={cn('flex min-h-[60dvh] min-w-0 flex-col border-border lg:min-h-0 lg:border-r', mobilePane !== 'code' && 'hidden lg:flex')}>
           <div className="flex items-center gap-1 overflow-x-auto border-b border-border bg-background-subtle px-2 scrollbar-none">
             {draft.files.map((f) => {
               const isEntry = f.name === entryFile(draft.files) || (draft.mode === 'html' && f.name === 'index.html')
@@ -369,7 +412,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                     {f.name}
                   </button>
                   {!isEntry && (
-                    <button aria-label={`Remove ${f.name}`} onClick={() => removeFile(f.name)} className="grid size-4 place-items-center rounded text-fg-subtle opacity-0 group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100">
+                    <button aria-label={`Remover ${f.name}`} onClick={() => removeFile(f.name)} className="grid size-4 place-items-center rounded text-fg-subtle opacity-0 group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100">
                       <X className="size-3" />
                     </button>
                   )}
@@ -388,27 +431,32 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                   name="name"
                   autoFocus
                   placeholder={draft.mode === 'react' ? 'Card.tsx' : 'extra.css'}
-                  aria-label="New file name"
+                  aria-label="Nome do novo arquivo"
                   onBlur={() => setAddingFile(false)}
                   onKeyDown={(e) => e.key === 'Escape' && setAddingFile(false)}
                   className="h-6 w-28 rounded border border-border-strong bg-surface px-1.5 font-mono text-xs text-fg outline-none focus:border-primary"
                 />
               </form>
             ) : (
-              <Tooltip content="Add file">
-                <button aria-label="Add file" onClick={() => setAddingFile(true)} className="grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+              <Tooltip content="Adicionar arquivo">
+                <button aria-label="Adicionar arquivo" onClick={() => setAddingFile(true)} className="grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
                   <FilePlus2 className="size-3.5" />
                 </button>
               </Tooltip>
             )}
             <div className="ml-auto flex shrink-0 items-center gap-0.5 pl-2">
-              <Tooltip content={`Copy ${file.name}`}>
+              <Tooltip content={`Copiar ${file.name}`}>
                 <button
-                  aria-label={`Copy ${file.name}`}
+                  aria-label={`Copiar ${file.name}`}
                   onClick={() =>
                     copyText(file.content).then(
-                      () => toast({ title: 'Copied to clipboard', description: file.name, duration: 2000 }),
-                      () => toast({ title: 'Clipboard unavailable', variant: 'error' }),
+                      () => toast({ title: 'Código copiado', description: file.name, duration: 2000 }),
+                      () =>
+                        toast({
+                          title: 'Não foi possível copiar',
+                          description: 'O navegador bloqueou a área de transferência; selecione o código e copie manualmente.',
+                          variant: 'error',
+                        }),
                     )
                   }
                   className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg"
@@ -416,8 +464,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                   <Copy className="size-3.5" />
                 </button>
               </Tooltip>
-              <Tooltip content={`Download ${file.name}`}>
-                <button aria-label={`Download ${file.name}`} onClick={() => downloadFile(file.name, file.content)} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+              <Tooltip content={`Baixar ${file.name}`}>
+                <button aria-label={`Baixar ${file.name}`} onClick={() => downloadFile(file.name, file.content)} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
                   <Download className="size-3.5" />
                 </button>
               </Tooltip>
@@ -427,19 +475,19 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             <CodeEditor fileName={file.name} value={file.content} onChange={updateFile} resetKey={resetKey} onRun={() => void run()} onSave={save} />
           </div>
           <div className="flex items-center gap-3 border-t border-border px-3 py-1.5 text-xs text-fg-subtle">
-            <Switch size="sm" checked={settings.autoRunCode} onCheckedChange={(v) => updateSettings({ autoRunCode: v })} label="Auto-run" />
+            <Switch size="sm" checked={settings.autoRunCode} onCheckedChange={(v) => updateSettings({ autoRunCode: v })} label="Executar ao editar" />
             <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
-              <Kbd keys="mod+enter" /> run <Kbd keys="mod+s" /> save
+              <Kbd keys="mod+enter" /> executar <Kbd keys="mod+s" /> salvar
             </span>
           </div>
         </section>
 
         {/* Preview + console */}
-        <section aria-label="Preview" className={cn('flex min-h-[70dvh] min-w-0 flex-col lg:min-h-0', mobilePane !== 'preview' && 'hidden lg:flex')}>
+        <section aria-label="Prévia" className={cn('flex min-h-[70dvh] min-w-0 flex-col lg:min-h-0', mobilePane !== 'preview' && 'hidden lg:flex')}>
           <div className="flex items-center gap-2 border-b border-border bg-background-subtle px-3 py-1.5">
             <span className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
               <ShieldCheck className="size-3.5 text-success" aria-hidden />
-              Sandboxed iframe · isolated origin
+              Ambiente isolado e seguro
             </span>
             <span
               className={cn(
@@ -449,19 +497,19 @@ export function CodePlayground({ search }: { search: { component?: string; examp
               aria-live="polite"
             >
               <span className={cn('size-1.5 rounded-full', status === 'error' ? 'bg-error' : status === 'compiling' ? 'bg-warning' : status === 'running' ? 'bg-success' : 'bg-fg-subtle')} />
-              {status === 'compiling' ? 'compiling' : status === 'error' ? 'error' : status === 'running' ? 'running' : 'idle'}
+              {status === 'compiling' ? 'preparando' : status === 'error' ? 'erro' : status === 'running' ? 'em execução' : 'aguardando'}
             </span>
-            <Tooltip content={theme === 'dark' ? 'Light preview' : 'Dark preview'}>
+            <Tooltip content={theme === 'dark' ? 'Ver a prévia no tema claro' : 'Ver a prévia no tema escuro'}>
               <button
-                aria-label="Toggle preview theme"
+                aria-label="Alternar o tema da prévia"
                 onClick={() => setPreviewTheme(theme === 'dark' ? 'light' : 'dark')}
                 className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg"
               >
                 {theme === 'dark' ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
               </button>
             </Tooltip>
-            <Tooltip content="Reload preview">
-              <button aria-label="Reload preview" onClick={() => void run()} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+            <Tooltip content="Recarregar a prévia">
+              <button aria-label="Recarregar a prévia" onClick={() => void run()} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
                 <RefreshCw className="size-3.5" />
               </button>
             </Tooltip>
@@ -471,20 +519,20 @@ export function CodePlayground({ search }: { search: { component?: string; examp
               <iframe
                 key={runId}
                 ref={iframe}
-                title="Code preview"
+                title="Prévia do código"
                 srcDoc={doc}
                 sandbox="allow-scripts allow-modals"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 size-full border-0 bg-background"
               />
             ) : (
-              <div className="absolute inset-0 grid place-items-center text-sm text-fg-subtle">Press Run to render.</div>
+              <div className="absolute inset-0 grid place-items-center text-sm text-fg-subtle">Clique em Executar para ver o resultado.</div>
             )}
           </div>
           <div className="flex h-56 shrink-0 flex-col border-t border-border bg-background-subtle">
             <div className="flex items-center gap-2 border-b border-border px-2">
               <Tabs
-                aria-label="Output"
+                aria-label="Console e dependências"
                 size="sm"
                 variant="pills"
                 className="py-1"
@@ -492,19 +540,19 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                 onValueChange={(v) => setBottomTab(v as 'console' | 'deps')}
                 items={[
                   { id: 'console', label: 'Console', icon: <Terminal />, badge: logs.length || undefined },
-                  { id: 'deps', label: 'Dependencies', icon: <Package />, badge: deps.length || undefined },
+                  { id: 'deps', label: 'Dependências', icon: <Package />, badge: deps.length || undefined },
                 ]}
               />
               {bottomTab === 'console' && logs.length > 0 && (
                 <button onClick={() => setLogs([])} className="ml-auto rounded px-2 py-1 text-xs text-fg-subtle hover:bg-muted hover:text-fg">
-                  Clear
+                  Limpar
                 </button>
               )}
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto font-mono text-xs" role="log" aria-label="Console output">
+            <div className="min-h-0 flex-1 overflow-y-auto font-mono text-xs" role="log" aria-label="Mensagens do console">
               {bottomTab === 'console' ? (
                 logs.length === 0 ? (
-                  <p className="px-3 py-3 text-fg-subtle">Console output from the sandbox appears here.</p>
+                  <p className="px-3 py-3 text-fg-subtle">As mensagens do código (console.log e erros) aparecem aqui.</p>
                 ) : (
                   logs.map((l) => (
                     <div
@@ -518,19 +566,19 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                         (l.level === 'log' || l.level === 'debug') && 'text-fg',
                       )}
                     >
-                      <span className="shrink-0 text-fg-disabled">{new Date(l.at).toLocaleTimeString('en', { hour12: false })}</span>
+                      <span className="shrink-0 text-fg-disabled">{new Date(l.at).toLocaleTimeString('pt-BR', { hour12: false })}</span>
                       <span className="min-w-0 break-words">{l.text}</span>
                     </div>
                   ))
                 )
               ) : deps.length === 0 ? (
-                <p className="px-3 py-3 text-fg-subtle">No package imports detected. HTML projects run fully offline.</p>
+                <p className="px-3 py-3 text-fg-subtle">Este código não usa pacotes externos. Projetos HTML funcionam sem internet.</p>
               ) : (
                 <ul>
                   {deps.map((d) => (
                     <li key={d.specifier} className="flex items-center gap-3 border-b border-border/60 px-3 py-1.5">
                       <span className="text-fg">{d.specifier}</span>
-                      {d.version ? <Badge mono>{d.version}</Badge> : <Badge mono tone="warning">latest</Badge>}
+                      {d.version ? <Badge mono>{d.version}</Badge> : <Badge mono tone="warning">mais recente</Badge>}
                       <span className="ml-auto truncate text-fg-subtle">{d.url.replace('https://', '')}</span>
                     </li>
                   ))}

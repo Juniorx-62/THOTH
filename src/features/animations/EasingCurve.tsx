@@ -29,7 +29,7 @@ export function EasingCurve({ easing, bounce = 0.3, className }: { easing: strin
   }
 
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className={className} role="img" aria-label={`Easing curve: ${e.label}`}>
+    <svg viewBox={`0 0 ${size} ${size}`} className={className} role="img" aria-label={`Curva de aceleração: ${e.label}`}>
       <rect x={pad} y={pad} width={s} height={s} rx={4} className="fill-background stroke-border" />
       <line x1={pad} y1={pad + s} x2={pad + s} y2={pad} className="stroke-border-strong" strokeDasharray="2 3" />
       {e.bezier && (

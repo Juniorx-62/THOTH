@@ -29,7 +29,7 @@ export function ReferenceCover({ reference, className }: { reference: Pick<Refer
       </div>
       {(failed || asset.status === 'missing') && (
         <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-3xs text-fg-subtle">
-          <ImageOff className="size-3" /> image unavailable
+          <ImageOff className="size-3" /> imagem indisponível
         </span>
       )}
     </div>

@@ -44,19 +44,19 @@ export function Pagination({
   const go = (p: number) => onPageChange(Math.min(pageCount, Math.max(1, p)))
 
   return (
-    <nav aria-label="Pagination" className={cx('flex items-center gap-1', className)}>
+    <nav aria-label="Paginação" className={cx('flex items-center gap-1', className)}>
       <button
         type="button"
         onClick={() => go(page - 1)}
         disabled={page <= 1}
-        aria-label="Previous page"
+        aria-label="Página anterior"
         className={cx(cell, 'gap-1 text-fg-muted hover:bg-muted hover:text-fg')}
       >
         <ChevronLeft className="size-4" aria-hidden />
       </button>
       {variant === 'simple' ? (
         <span className="px-2 text-sm text-fg-muted tabular-nums" aria-live="polite">
-          Page <span className="text-fg">{page}</span> of {pageCount}
+          Página <span className="text-fg">{page}</span> de {pageCount}
         </span>
       ) : (
         pageRange(page, pageCount, siblings).map((p, i) =>
@@ -69,7 +69,7 @@ export function Pagination({
               key={p}
               type="button"
               onClick={() => go(p)}
-              aria-label={`Page ${p}`}
+              aria-label={`Página ${p}`}
               aria-current={p === page ? 'page' : undefined}
               className={cx(
                 cell,
@@ -85,7 +85,7 @@ export function Pagination({
         type="button"
         onClick={() => go(page + 1)}
         disabled={page >= pageCount}
-        aria-label="Next page"
+        aria-label="Próxima página"
         className={cx(cell, 'text-fg-muted hover:bg-muted hover:text-fg')}
       >
         <ChevronRight className="size-4" aria-hidden />

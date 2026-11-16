@@ -120,7 +120,7 @@ export default function CheckoutLayout() {
             placeholder="Cupom de desconto"
             aria-invalid={!!couponError || undefined}
             aria-describedby={couponError ? 'co-coupon-err' : undefined}
-            className="h-control-md min-w-0 flex-1 rounded-md border border-border-strong bg-background px-3 text-sm uppercase outline-none placeholder:normal-case placeholder:text-fg-subtle focus:border-ring disabled:opacity-60"
+            className="h-control-md min-w-0 flex-1 rounded-md border border-border-strong bg-background px-3 text-sm uppercase outline-none pointer-coarse:text-md placeholder:normal-case placeholder:text-fg-subtle focus:border-ring disabled:opacity-60"
           />
           <Button variant="secondary" onClick={applyCoupon} disabled={applied || !coupon.trim()}>
             Aplicar

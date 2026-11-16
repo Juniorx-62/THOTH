@@ -28,7 +28,7 @@ A escala em si (`brand/tokens/source.ts`, de `text-3xs` 10 px a `text-4xl` 48 px
 | Título do bloco lateral em "Os quatro estados dos dados" | 16 px semibold, mais pesado que a seção | 14 px semibold | Mesma razão. |
 | Descrição dos cards "Sugestões para você" (página inicial) | 12 px | 13 px (`text-sm`) | Todos os outros cards do THOTH usam 13 px na descrição. |
 | Título da página inicial | altura de linha `leading-[1.1]` (arbitrária) | altura de linha do token (40 px no celular, 52 px no desktop) | Sem valores arbitrários; a diferença é menor que 1 px. |
-| Campos de texto em telas de toque (Input, Textarea, Combobox, etiquetas do formulário de referência, Editor de código) | 13 px | 16 px (`pointer-coarse:text-md`) | Abaixo de 16 px, o iPhone dá zoom na página quando o campo recebe foco. No mouse nada muda. |
+| Campos de texto em telas de toque: Input, Textarea, Combobox, InputGroup, MaskInput, NumberField, PasswordField, TagInput, TimeField, ColorPicker, Confirm e Editable do catálogo; campos próprios dos modelos de tela (Tabela administrativa, Finalizar compra, Lista e detalhe); formulário de referência; Editor de código | 13–14 px | 16 px (`pointer-coarse:text-md`) | Abaixo de 16 px, o iPhone dá zoom na página quando o campo recebe foco. No mouse nada muda. Prefixos, sufixos e separadores dentro do campo (InputGroup, NumberField, TimeField) acompanham, para o campo manter a proporção. MoneyInput e OtpInput já passavam de 16 px. |
 | Rótulo "Prévia ao vivo · tema escuro" (Sistema de design) | quebrava em 2 linhas a 390 px | vai para uma linha própria | Rótulo em maiúsculas não deve quebrar no meio. |
 
 Também atualizados: a regra de tipografia em [CONVENTIONS.md](CONVENTIONS.md), agora com uma tabela de papéis, e as descrições da escala que aparecem em Sistema de design → Fontes, que não batiam com o uso real (diziam que `text-lg` era título de seção, mas as seções usam `text-md`).
@@ -70,10 +70,15 @@ Também atualizados: a regra de tipografia em [CONVENTIONS.md](CONVENTIONS.md), 
 - `tsc --noEmit`: sem erros.
 - Medição repetida depois das mudanças: nenhum texto em 12,5 px, nenhuma frase de várias linhas abaixo de 12 px fora das teclas.
 - Rolagem horizontal: 0 em 42 combinações (21 rotas × 390 e 1440 px). Nenhum erro de página.
-- No celular emulado (toque), o campo de busca de Componentes mede 16 px; no desktop continua com 13 px.
+- No celular emulado (toque), os campos de 9 páginas de componente e de 3 modelos de tela medem 16 px; no desktop continuam com 13 px. Nenhum valor ficou cortado por causa da mudança (no InputGroup, o endereço de exemplo já não cabia inteiro com 13 px e continua rolando dentro do campo).
 
-## Para uma próxima rodada
+## Para revisar com você
 
-- Os outros campos de texto do catálogo (PasswordField, NumberField, TagInput, OtpInput, MoneyInput, MaskInput, DatePicker, TimeField, Editable, ColorPicker) ainda ficam com 13 px no toque. A correção é a mesma (`pointer-coarse:text-md`); ficou de fora para não mexer em muitos arquivos do catálogo enquanto a revisão de UX edita os componentes.
-- Os campos numéricos estreitos do inspetor e do Sistema de design continuam pequenos no toque: com 16 px, os números seriam cortados.
-- `brand/tokens/tokens.json` está desatualizado (descrições ainda em inglês, de uma versão antiga de `source.ts`). Regerar com `bun run brand` traz outras mudanças, por isso ficou como estava.
+Decisões que tomei sozinho e que vale a pena confirmar:
+
+1. **Títulos dos cards das grades continuam em 13 px.** A alternativa era 14 px, com hierarquia mais forte, mas cortaria mais títulos entre 1024 e 1280 px. Se preferir 14 px, dá para liberar duas linhas no título.
+2. **16 px no toque em todos os campos de texto do catálogo.** No celular, os componentes ficam um pouco maiores do que no desktop (os prefixos e sufixos também crescem). É o padrão para evitar o zoom do iPhone, mas muda o visual das peças no celular.
+3. **Inspetor e campos numéricos do Sistema de design ficaram de fora.** São campos estreitos: com 16 px, os números seriam cortados. Nesses campos o iPhone ainda dá zoom ao digitar.
+4. **"404" da tela de erro em 36/48 px.** O código pedia 60/72 px, mas a escala termina em 48 px. Para ficar maior, seria preciso criar um token `text-5xl`.
+5. **Descrições da escala no Sistema de design → Fontes foram reescritas** para bater com o uso real (aparecem para quem usa o THOTH).
+6. **`brand/tokens/tokens.json` está desatualizado** (descrições ainda em inglês, de uma versão antiga de `source.ts`). Regerar com `bun run brand` traz outras mudanças, por isso ficou como estava.

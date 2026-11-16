@@ -10,9 +10,9 @@ const GroupContext = createContext<{ disabled?: boolean }>({})
 export type InputGroupSize = 'sm' | 'md' | 'lg'
 
 const heights: Record<InputGroupSize, string> = {
-  sm: 'h-control-sm text-sm',
-  md: 'h-control-md text-sm',
-  lg: 'h-control-lg text-base',
+  sm: 'h-control-sm text-sm pointer-coarse:text-md',
+  md: 'h-control-md text-sm pointer-coarse:text-md',
+  lg: 'h-control-lg text-base pointer-coarse:text-md',
 }
 
 export interface InputGroupProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'prefix'> {

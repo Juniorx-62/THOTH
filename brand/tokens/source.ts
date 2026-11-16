@@ -246,12 +246,12 @@ export interface TypeStep {
 
 export const typeScale: Record<string, TypeStep> = {
   '3xs': { size: '0.625rem', lineHeight: '0.875rem', tracking: '0.02em', usage: 'Teclas de atalho e contadores mínimos (nunca texto corrido)' },
-  '2xs': { size: '0.6875rem', lineHeight: '1rem', tracking: '0.01em', usage: 'Rótulos de inscrição e dicas de teclado' },
-  xs: { size: '0.75rem', lineHeight: '1rem', tracking: '0em', usage: 'Detalhes, selos e legendas' },
-  sm: { size: '0.8125rem', lineHeight: '1.25rem', tracking: '-0.003em', usage: 'Interface densa: navegação, tabelas e controles' },
-  base: { size: '0.875rem', lineHeight: '1.375rem', tracking: '-0.006em', usage: 'Texto corrido e descrições' },
-  md: { size: '1rem', lineHeight: '1.5rem', tracking: '-0.011em', usage: 'Texto em destaque e títulos de cartão' },
-  lg: { size: '1.125rem', lineHeight: '1.625rem', tracking: '-0.014em', usage: 'Títulos de seção' },
+  '2xs': { size: '0.6875rem', lineHeight: '1rem', tracking: '0.01em', usage: 'Rótulos de inscrição, metadados e contadores' },
+  xs: { size: '0.75rem', lineHeight: '1rem', tracking: '0em', usage: 'Legendas, selos e dicas de campo' },
+  sm: { size: '0.8125rem', lineHeight: '1.25rem', tracking: '-0.003em', usage: 'Interface densa: controles, tabelas, cartões e código' },
+  base: { size: '0.875rem', lineHeight: '1.375rem', tracking: '-0.006em', usage: 'Texto corrido e descrições de página' },
+  md: { size: '1rem', lineHeight: '1.5rem', tracking: '-0.011em', usage: 'Títulos de seção e de diálogo' },
+  lg: { size: '1.125rem', lineHeight: '1.625rem', tracking: '-0.014em', usage: 'Texto em destaque' },
   xl: { size: '1.375rem', lineHeight: '1.75rem', tracking: '-0.018em', usage: 'Títulos de página' },
   '2xl': { size: '1.75rem', lineHeight: '2.125rem', tracking: '-0.022em', usage: 'Números grandes e títulos de destaque' },
   '3xl': { size: '2.25rem', lineHeight: '2.5rem', tracking: '-0.028em', usage: 'Vitrine' },

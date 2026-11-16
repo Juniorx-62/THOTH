@@ -32,7 +32,7 @@ function languageFor(name: string): Extension {
 
 /** Editor chrome themed entirely with THOTH tokens. */
 const thothTheme = EditorView.theme({
-  '&': { height: '100%', backgroundColor: 'transparent', color: 'var(--syntax-fg)', fontSize: '12.5px' },
+  '&': { height: '100%', backgroundColor: 'transparent', color: 'var(--syntax-fg)', fontSize: 'var(--text-sm)' },
   '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.7' },
   '.cm-content': { caretColor: 'var(--color-primary-emphasis)', padding: '10px 0' },
   '.cm-cursor': { borderLeftColor: 'var(--color-primary-emphasis)', borderLeftWidth: '2px' },

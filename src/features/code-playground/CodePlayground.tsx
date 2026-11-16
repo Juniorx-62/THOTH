@@ -303,7 +303,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
           value={draft.title}
           onChange={(e) => setDraft({ ...draft, title: e.target.value })}
           aria-label="Título do projeto"
-          className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-sm font-medium text-fg outline-none hover:bg-muted/60 focus:bg-muted sm:max-w-64"
+          className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-sm font-medium text-fg outline-none hover:bg-muted/60 focus:bg-muted pointer-coarse:text-md sm:max-w-64"
         />
         <Badge mono tone={draft.mode === 'react' ? 'primary' : 'neutral'}>
           {draft.mode === 'react' ? 'React · TSX' : 'HTML · CSS · JS'}
@@ -445,7 +445,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                   aria-label="Nome do novo arquivo"
                   onBlur={() => setAddingFile(false)}
                   onKeyDown={(e) => e.key === 'Escape' && setAddingFile(false)}
-                  className="h-6 w-28 rounded border border-border-strong bg-surface px-1.5 font-mono text-xs text-fg outline-none focus:border-primary"
+                  className="h-6 w-28 rounded border border-border-strong bg-surface px-1.5 font-mono text-xs text-fg outline-none focus:border-primary pointer-coarse:text-md"
                 />
               </form>
             ) : (

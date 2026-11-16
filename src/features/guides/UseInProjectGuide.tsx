@@ -152,7 +152,7 @@ function Choice({ icon, title, text, to, cta }: { icon: ReactNode; title: string
       className="group flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
     >
       <span className="grid size-9 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted [&_svg]:size-4">{icon}</span>
-      <span className="text-md font-medium text-fg">{title}</span>
+      <span className="text-base font-medium text-fg">{title}</span>
       <span className="text-sm text-fg-muted">{text}</span>
       <span className="mt-auto inline-flex items-center gap-1 text-sm text-primary-emphasis">
         {cta} <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />

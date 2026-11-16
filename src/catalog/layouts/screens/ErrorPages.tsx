@@ -111,7 +111,7 @@ export default function ErrorPagesLayout() {
       <main className="relative grid flex-1 place-items-center overflow-hidden p-6">
         <span aria-hidden className="pointer-events-none absolute inset-0 bg-construction opacity-50 [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]" />
         <div role={code === 'offline' || code === '503' ? 'status' : undefined} className="relative flex max-w-md flex-col items-center gap-4 text-center">
-          <span className="font-mono text-6xl font-semibold tracking-tighter text-fg-subtle/60 @3xl:text-7xl" aria-hidden>
+          <span className="font-mono text-3xl font-semibold tracking-tighter text-fg-subtle/60 @3xl:text-4xl" aria-hidden>
             {code === 'offline' ? '—' : code}
           </span>
           <span className="grid size-11 place-items-center rounded-xl border border-border-strong bg-surface-elevated text-fg-muted">

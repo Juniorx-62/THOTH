@@ -42,7 +42,7 @@ function LayoutGallery() {
                   <Badge tone="outline">{l.category}</Badge>
                 </div>
                 <p className="line-clamp-2 text-sm text-fg-muted">{l.description}</p>
-                <p className="mt-1 font-mono text-2xs text-fg-subtle">{l.grid}</p>
+                <p className="mt-1 font-mono text-xs text-fg-subtle">{l.grid}</p>
               </div>
               <div className="relative z-10">
                 <FavoriteButton kind="layout" id={l.id} name={l.name} />

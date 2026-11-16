@@ -13,10 +13,11 @@ const control =
   'disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-background-subtle ' +
   'aria-invalid:border-error aria-invalid:focus-visible:ring-error/20'
 
+/* On touch screens text fields use 16 px: below that, iOS zooms the page on focus. */
 const sizes: Record<InputSize, string> = {
-  sm: 'h-control-sm px-2 text-sm',
-  md: 'h-control-md px-2.5 text-sm',
-  lg: 'h-control-lg px-3 text-base',
+  sm: 'h-control-sm px-2 text-sm pointer-coarse:text-md',
+  md: 'h-control-md px-2.5 text-sm pointer-coarse:text-md',
+  lg: 'h-control-lg px-3 text-base pointer-coarse:text-md',
 }
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -61,7 +62,7 @@ export function Textarea({ invalid, className, rows = 3, ...props }: TextareaPro
     <textarea
       rows={rows}
       aria-invalid={invalid || undefined}
-      className={cx(control, 'min-h-16 resize-y px-2.5 py-2 text-sm leading-relaxed', className)}
+      className={cx(control, 'min-h-16 resize-y px-2.5 py-2 text-sm leading-relaxed pointer-coarse:text-md', className)}
       {...props}
     />
   )

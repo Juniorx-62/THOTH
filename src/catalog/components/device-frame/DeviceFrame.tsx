@@ -144,7 +144,7 @@ export function PhoneFrame({
           <div className="relative size-full rounded-[62px] bg-black p-[12px] shadow-xl ring-1 ring-border-strong">
             <div className="relative size-full overflow-hidden rounded-[50px] bg-background ring-1 ring-white/10">
               {statusBar && (
-                <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-[54px] items-center justify-between px-[34px] pt-[4px] text-[16px] font-semibold text-fg tabular-nums">
+                <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-[54px] items-center justify-between px-[34px] pt-[4px] text-md font-semibold text-fg tabular-nums">
                   <span className="w-[72px] text-center">{time}</span>
                   <span className="flex w-[72px] items-center justify-center gap-[6px] [&_svg]:size-[17px]">
                     <HugeiconsIcon icon={SignalFull02Icon} aria-hidden />

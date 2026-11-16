@@ -29,7 +29,7 @@ export function ReferenceCover({ reference, className }: { reference: Pick<Refer
         <span className="truncate font-mono text-xs text-fg-subtle">{host}</span>
       </div>
       {(failed || asset.status === 'missing') && (
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-3xs text-fg-subtle">
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-2xs text-fg-subtle">
           <HugeiconsIcon icon={ImageNotFound01Icon} aria-hidden className="size-3" /> imagem indisponível
         </span>
       )}

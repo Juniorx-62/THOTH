@@ -186,7 +186,7 @@ function YourSpace() {
                     <HugeiconsIcon icon={SparklesIcon} className="size-3" aria-hidden /> {reason}
                   </span>
                   <span className="text-sm font-medium text-fg">{def.name}</span>
-                  <span className="line-clamp-2 text-xs text-fg-muted">{def.description}</span>
+                  <span className="line-clamp-2 text-sm text-fg-muted">{def.description}</span>
                 </Link>
               ))}
             </div>

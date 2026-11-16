@@ -102,10 +102,21 @@
   if (global.visualViewport) ['resize', 'scroll'].forEach(t => global.visualViewport.addEventListener(t, () => openPops.forEach(p => p._follow && reflow(p))));
 
   /* ---------------- diálogos (dialog nativo + animação de saída) ---------------- */
+  // (THOTH) no toque, o foco inicial nunca vai para um campo de texto: o teclado abriria por cima do diálogo
+  function quietFocus(dlg) {
+    if (dlg._quiet) { dlg.removeAttribute('tabindex'); dlg._quiet = false; }
+    const first = dlg.querySelector('[autofocus]') || dlg.querySelector('button:not(:disabled), [href], input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
+    const typing = el => el && !el.readOnly && (el.isContentEditable || el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(button|checkbox|radio|range|color|file|submit|reset|image|hidden)$/.test(el.type)));
+    if (!touchOnly() || !typing(first)) return () => {};
+    const fields = Array.from(dlg.querySelectorAll('input, textarea, [contenteditable="true"]')).filter(el => typing(el) && !el.inert);
+    fields.forEach(el => { el.inert = true; });
+    dlg.tabIndex = -1; dlg._quiet = true;
+    return () => { fields.forEach(el => { el.inert = false; }); dlg.focus({ preventScroll: true }); };
+  }
   function open(dlg) {
     if (typeof dlg === 'string') dlg = $(dlg); if (!dlg) return;
     if (dlg._closing) { dlg._closing(); return; } // reabriu durante a animação de saída: cancela o fechamento
-    if (dlg.open) return; dlg.showModal(); toastHome();
+    if (dlg.open) return; const done = quietFocus(dlg); dlg.showModal(); done(); toastHome();
   }
   // aria-busy="true" segura o diálogo aberto (Esc, clique fora e data-ac-close) enquanto uma ação está em andamento
   function close(dlg, value) {

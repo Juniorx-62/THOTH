@@ -65,8 +65,9 @@ export function Header() {
         <ThothSymbol size={20} />
       </Link>
 
+      {/* One line always; on a phone only Início › current page, truncated if long. */}
       <Breadcrumbs
-        className="min-w-0 flex-1"
+        className="min-w-0 flex-1 [&_ol]:flex-nowrap max-sm:[&_ol>li:not(:nth-child(-n+2)):not(:last-child)]:hidden"
         maxItems={3}
         items={[{ label: 'Início', href: '/', icon: <HugeiconsIcon icon={Home01Icon} aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
         renderLink={(crumb, className) => (

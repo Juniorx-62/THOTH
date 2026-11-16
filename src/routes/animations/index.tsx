@@ -7,6 +7,7 @@ import { animationCategories, findAnimationCategory } from '~/catalog/categories
 import type { AnimationDefinition } from '~/catalog/types'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference } from '~/components/app/preferences'
+import { FitStage } from '~/components/preview/FitStage'
 import { Badge, EmptyState, Tabs } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useInView } from '~/lib/use-in-view'
@@ -173,9 +174,9 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
         aria-hidden
         className={cn('still-preview relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
       >
-        <div className={cn('scale-[0.8]', !live && 'pointer-events-none')}>
+        <FitStage measure="box" maxScale={1} minScale={0.5} className="absolute inset-0" innerClassName={cn(!live && 'pointer-events-none')}>
           <Demo params={def.defaults} playing={timeline ? run.playing : false} iteration={run.iteration} loop={run.loop} />
-        </div>
+        </FitStage>
         {(interactive || (timeline && !continuous)) && !reduced && (
           <span
             className={cn(

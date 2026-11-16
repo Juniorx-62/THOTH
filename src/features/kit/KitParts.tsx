@@ -8,6 +8,7 @@ import { CopyButton } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useInView } from '~/lib/use-in-view'
 import { cn } from '~/lib/utils'
+import thumbFrames from '~/catalog/kit/thumb-frames.json'
 import { buildKitDocument } from './KitFrame'
 
 export const KIT_INSTALL = `<link rel="stylesheet" href="orthos.css">
@@ -76,7 +77,7 @@ export function KitCard({ item }: { item: KitItem }) {
       onPointerLeave={() => clearTimeout(intent.current)}
       className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
-      <div ref={stage} aria-hidden className="still-preview relative h-44 overflow-hidden border-b border-border bg-construction">
+      <div ref={stage} aria-hidden className="still-preview relative h-48 overflow-hidden border-b border-border bg-construction">
         {broken ? (
           <div className="grid h-full place-items-center text-fg-subtle">
             <HugeiconsIcon icon={Icon} aria-hidden className="size-8" />
@@ -113,8 +114,10 @@ export function KitCard({ item }: { item: KitItem }) {
   )
 }
 
-const POSTER_W = 800
-const POSTER_H = 500
+/** Size of the demo page the thumbnails are shot on (scripts/kit-thumbs.mjs). */
+const pageSize = (item: KitItem) => (item.wide ? { w: 960, h: 600 } : { w: 640, h: 400 })
+/** Card width the thumbnails' dot grid is drawn for (CARD_W in the script). */
+const THUMB_CARD_W = 340
 
 /**
  * The real demo, scaled down over the thumbnail.
@@ -124,6 +127,10 @@ const POSTER_H = 500
  * - Theme switches are applied inside the running demo (no reload), like
  *   KitFrame; data-follow-theme lets setThemePreference repaint it in the
  *   same frame as the page.
+ * - It shows the same area of the demo page as the thumbnail under it
+ *   (thumb-frames.json, written by the thumbnail script) with the same
+ *   object-fit: cover crop and the same dot grid, so nothing jumps when the
+ *   live copy fades in.
  * - The scale is written straight to the DOM on resize, so opening and
  *   closing the sidebar doesn't re-render the card.
  */
@@ -149,19 +156,32 @@ function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'l
 
   // Built once per demo; the theme of the moment is painted on load and on every switch.
   const doc = useMemo(
-    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: POSTER_H }) : ''),
+    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: pageSize(item).h }) : ''),
     [item, detail],
+  )
+
+  const page = pageSize(item)
+  const area = useMemo(
+    () => (thumbFrames as Record<string, { x: number; y: number; width: number; height: number }>)[item.id] ?? { x: 0, y: 0, width: page.w, height: page.h },
+    [item.id, page.w, page.h],
   )
 
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return
-    const fit = (width: number) => el.style.setProperty('--poster-scale', String(width / POSTER_W))
-    fit(el.getBoundingClientRect().width)
-    const ro = new ResizeObserver(([entry]) => fit(entry.contentRect.width))
+    // object-fit: cover of the framed area, like the <img> underneath.
+    const fit = (W: number, H: number) => {
+      const s = Math.max(W / area.width, H / area.height)
+      const x = (W - area.width * s) / 2 - area.x * s
+      const y = (H - area.height * s) / 2 - area.y * s
+      el.style.setProperty('--poster', `translate(${x}px, ${y}px) scale(${s})`)
+    }
+    const r = el.getBoundingClientRect()
+    fit(r.width, r.height)
+    const ro = new ResizeObserver(([entry]) => fit(entry.contentRect.width, entry.contentRect.height))
     ro.observe(el)
     return () => ro.disconnect()
-  }, [])
+  }, [area])
 
   useLayoutEffect(() => {
     for (const frame of box.current?.querySelectorAll('iframe') ?? []) {
@@ -176,6 +196,12 @@ function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'l
       html.dataset.theme = themeRef.current
       // A still picture: no scrollbars even when the demo is taller than the poster.
       html.style.overflow = 'hidden'
+      // The thumbnail's dot grid, drawn for its zoom.
+      const dot = (16 * area.width) / THUMB_CARD_W
+      const r = dot / 16
+      const style = html.ownerDocument.createElement('style')
+      style.textContent = `.canvas { background-size: ${dot}px ${dot}px; background-image: radial-gradient(circle at ${r}px ${r}px, color-mix(in oklab, var(--thoth-fg) 11%, transparent) ${r}px, transparent 0); background-position: ${-area.x - r}px ${-area.y - r}px; }`
+      html.ownerDocument.head.appendChild(style)
     }
     setFrames((list) => {
       const at = list.findIndex((f) => f.key === key)
@@ -194,8 +220,8 @@ function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'l
             data-follow-theme
             srcDoc={doc}
             onLoad={onLoad(f.key)}
-            className={cn('absolute top-1/2 left-0 border-0 transition-opacity duration-300', f.ready ? 'opacity-100' : 'opacity-0')}
-            style={{ width: POSTER_W, height: POSTER_H, transform: 'translateY(-50%) scale(var(--poster-scale, 0))', transformOrigin: 'left center' }}
+            className={cn('absolute top-0 left-0 border-0 transition-opacity duration-300', f.ready ? 'opacity-100' : 'opacity-0')}
+            style={{ width: page.w, height: page.h, transform: 'var(--poster, scale(0))', transformOrigin: '0 0' }}
           />
         ))}
     </div>

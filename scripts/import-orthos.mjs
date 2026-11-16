@@ -159,6 +159,37 @@ mkdirSync(pub, { recursive: true })
 copyFileSync(join(src, 'src/orthos.css'), join(pub, 'orthos.css'))
 copyFileSync(join(src, 'src/orthos.js'), join(pub, 'orthos.js'))
 
+/*
+ * Ajuste do THOTH: no celular, um diálogo que abre com um campo de texto em
+ * foco chama o teclado por cima dele antes de a pessoa ver o que abriu. Em
+ * telas só de toque, os campos de texto ficam inertes durante o showModal()
+ * (que por isso nunca os foca, nem por um instante) e o foco vai para o
+ * próprio diálogo; o teclado só abre quando a pessoa toca no campo. Com mouse
+ * e teclado, nada muda.
+ */
+const OPEN_FN = '\n  function open(dlg) {'
+const QUIET_FOCUS_FROM = `if (dlg.open) return; dlg.showModal(); toastHome();`
+const QUIET_FOCUS_TO = `if (dlg.open) return; const done = quietFocus(dlg); dlg.showModal(); done(); toastHome();`
+const QUIET_FOCUS_FN = `
+  // (THOTH) no toque, o foco inicial nunca vai para um campo de texto: o teclado abriria por cima do diálogo
+  function quietFocus(dlg) {
+    if (dlg._quiet) { dlg.removeAttribute('tabindex'); dlg._quiet = false; }
+    const first = dlg.querySelector('[autofocus]') || dlg.querySelector('button:not(:disabled), [href], input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
+    const typing = el => el && !el.readOnly && (el.isContentEditable || el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(button|checkbox|radio|range|color|file|submit|reset|image|hidden)$/.test(el.type)));
+    if (!touchOnly() || !typing(first)) return () => {};
+    const fields = Array.from(dlg.querySelectorAll('input, textarea, [contenteditable="true"]')).filter(el => typing(el) && !el.inert);
+    fields.forEach(el => { el.inert = true; });
+    dlg.tabIndex = -1; dlg._quiet = true;
+    return () => { fields.forEach(el => { el.inert = false; }); dlg.focus({ preventScroll: true }); };
+  }
+  function open(dlg) {`
+{
+  const file = join(pub, 'orthos.js')
+  const js = readFileSync(file, 'utf8')
+  if (!js.includes(QUIET_FOCUS_FROM) || !js.includes(OPEN_FN)) throw new Error('orthos.js mudou: revise o ajuste de foco dos diálogos (quietFocus).')
+  writeFileSync(file, js.replace(OPEN_FN, QUIET_FOCUS_FN).replace(QUIET_FOCUS_FROM, QUIET_FOCUS_TO))
+}
+
 // Fotos, logos e créditos que as demos usam (o vídeo fica de fora: veja o cabeçalho).
 const assets = new Set()
 for (const d of items) {

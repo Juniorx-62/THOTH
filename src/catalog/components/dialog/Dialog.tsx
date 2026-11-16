@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon } from '@hugeicons/core-free-icons'
+import { openDialog } from '../_shared/focus'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -65,9 +66,9 @@ export function Dialog({
     const dialog = ref.current
     if (open && dialog && !dialog.open) {
       returnFocus.current = document.activeElement as HTMLElement | null
-      dialog.showModal()
-      // showModal() focuses the first focusable element; honour an explicit target.
-      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+      // First control, or the panel itself on a touch screen when that control is
+      // a text field: focusing it would pop the keyboard over the dialog.
+      openDialog(dialog, () => dialog.showModal())
     }
   }, [open])
 
@@ -96,7 +97,7 @@ export function Dialog({
         e.preventDefault()
         onOpenChange(false)
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none place-items-center open:grid overflow-y-auto bg-transparent p-4 backdrop:bg-transparent"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none place-items-center open:grid overflow-y-auto bg-transparent p-4 outline-none backdrop:bg-transparent"
     >
       <AnimatePresence onExitComplete={finishClose}>
         {open && (

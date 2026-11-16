@@ -1,12 +1,10 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import { Cancel01Icon, Moon02Icon, Search01Icon, SidebarLeftIcon, Sun03Icon } from '@hugeicons/core-free-icons'
 import { ThothSymbol, ThothWordmark } from '~/components/brand/Logo'
 import { Kbd, Tooltip } from '~/components/ui'
 import { catalog } from '~/catalog'
-import { getBackend } from '~/data/persistence'
 import { useFavorites } from '~/data/stores/favorites'
 import { useReferences } from '~/data/stores/references'
 import { updateSettings, useSetting } from '~/data/stores/settings'
@@ -48,36 +46,6 @@ function useCounts(): Record<string, number | undefined> {
     favorites: favStatus === 'loading' ? undefined : favs.items.length,
     inspiration: refStatus === 'loading' ? undefined : refs.items.length,
   }
-}
-
-function StorageStatus({ collapsed }: { collapsed: boolean }) {
-  const [driver, setDriver] = useState<{ name: string; degraded: boolean } | null>(null)
-  useEffect(() => {
-    void getBackend().then((b) => setDriver({ name: b.driver.name, degraded: b.degraded }))
-  }, [])
-  const label = !driver
-    ? 'Conectando o armazenamento…'
-    : driver.degraded
-      ? driver.name === 'memory'
-        ? 'Sem salvar: armazenamento bloqueado'
-        : 'Salvo neste navegador (sem imagens)'
-      : 'Salvo neste navegador'
-  return (
-    <Tooltip content={label} side="right" disabled={!collapsed}>
-      <div
-        tabIndex={collapsed ? 0 : undefined}
-        className="flex h-7 items-center gap-2.5 overflow-hidden rounded-md px-2.5 text-xs whitespace-nowrap text-fg-subtle outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-ring"
-        aria-live="polite"
-      >
-        <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
-          <span className={cn('size-1.5 rounded-full', !driver ? 'bg-fg-subtle' : driver.degraded ? 'bg-warning' : 'bg-success')} />
-        </span>
-        <span className={cn('min-w-0 overflow-hidden', fade(collapsed))} title={label}>
-          {label}
-        </span>
-      </div>
-    </Tooltip>
-  )
 }
 
 function NavLink({
@@ -125,8 +93,12 @@ function NavLink({
   )
 }
 
-/** A footer button laid out like a nav row (icon, label, shortcut). */
-function RailButton({
+/**
+ * Icon button in the footer row (theme, collapse). Open, it is a 32 px square
+ * beside Configurações; on the collapsed rail, it is a full row with its icon at
+ * the same x as every other icon. The label lives in the tooltip.
+ */
+function FooterButton({
   icon,
   label,
   shortcut,
@@ -140,11 +112,17 @@ function RailButton({
   onClick: () => void
 }) {
   return (
-    <Tooltip content={label} shortcut={shortcut.toUpperCase()} side="right" disabled={!collapsed}>
-      <button type="button" onClick={onClick} className={cn('group', ROW, 'text-fg-muted hover:bg-muted/60 hover:text-fg')}>
-        <HugeiconsIcon icon={icon} className="size-4 shrink-0 text-fg-subtle group-hover:text-fg-muted" aria-hidden />
-        <span className={cn('min-w-0 flex-1 overflow-hidden text-left', fade(collapsed))}>{label}</span>
-        <Kbd keys={shortcut} className={cn('pointer-coarse:hidden', fade(collapsed))} />
+    <Tooltip content={label} shortcut={shortcut.toUpperCase()} side={collapsed ? 'right' : 'top'}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        className={cn(
+          'group grid h-8 shrink-0 place-items-center rounded-md text-fg-subtle outline-offset-[-2px] transition-colors duration-150 hover:bg-muted/60 hover:text-fg focus-visible:outline-2 focus-visible:outline-ring',
+          collapsed ? 'w-full justify-items-start px-2.5' : 'w-8',
+        )}
+      >
+        <HugeiconsIcon icon={icon} className="size-4" aria-hidden />
       </button>
     </Tooltip>
   )
@@ -207,9 +185,9 @@ export function SidebarContent({
         </Tooltip>
       </div>
 
-      <nav aria-label="Principal" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 pb-4">
+      <nav aria-label="Principal" className="scrollbar-none min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 pb-2">
         {navGroups.map((group) => (
-          <div key={group.label} className="mt-4 first:mt-2">
+          <div key={group.label} className="mt-3 first:mt-1.5">
             <div className="relative mb-1.5 h-4">
               <span className={cn('inscription absolute inset-x-2.5 top-0 overflow-hidden whitespace-nowrap text-fg-subtle/80', fade(collapsed))}>
                 {group.label}
@@ -236,25 +214,27 @@ export function SidebarContent({
         ))}
       </nav>
 
-      <div className="flex shrink-0 flex-col gap-0.5 border-t border-border px-3 py-3">
-        <NavLink item={settingsNav} active={isActive(pathname, settingsNav.to)} collapsed={collapsed} onNavigate={onNavigate} />
-        <RailButton
+      {/* One row: Configurações, then theme and collapse as icon buttons. On the rail they stack. */}
+      <div className={cn('flex shrink-0 border-t border-border px-3 py-2.5', collapsed ? 'flex-col gap-0.5' : 'items-center gap-1')}>
+        <div className={cn('min-w-0', !collapsed && 'flex-1')}>
+          <NavLink item={settingsNav} active={isActive(pathname, settingsNav.to)} collapsed={collapsed} onNavigate={onNavigate} />
+        </div>
+        <FooterButton
           icon={theme === 'dark' ? Sun03Icon : Moon02Icon}
-          label={theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
+          label={theme === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'}
           shortcut="t"
           collapsed={collapsed}
           onClick={toggleTheme}
         />
         {!onNavigate && (
-          <RailButton
+          <FooterButton
             icon={SidebarLeftIcon}
-            label={collapsed ? 'Abrir menu lateral' : 'Recolher menu'}
+            label={collapsed ? 'Abrir menu lateral' : 'Recolher menu lateral'}
             shortcut="["
             collapsed={collapsed}
             onClick={() => updateSettings({ sidebarCollapsed: !collapsed })}
           />
         )}
-        <StorageStatus collapsed={collapsed} />
       </div>
     </div>
   )

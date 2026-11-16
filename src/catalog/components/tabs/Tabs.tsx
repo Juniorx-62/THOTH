@@ -1,7 +1,5 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -50,7 +48,9 @@ export function Tabs({
   const indicatorId = `${base}-indicator`
   const [overflow, setOverflow] = useState({ start: false, end: false })
 
-  // Edge arrows appear only while tabs overflow in that direction.
+  // While tabs overflow, the edge they run off fades out: a hint that the row
+  // scrolls. It is scrolled by dragging — a swipe on touch screens, a drag with
+  // the mouse — with no arrow buttons in the way.
   useEffect(() => {
     const el = listRef.current
     if (!el) return
@@ -82,9 +82,38 @@ export function Tabs({
       el.scrollTo({ left: left + tab.offsetWidth - el.clientWidth + 32, behavior: 'smooth' })
   }, [value])
 
-  const scrollBy = (dir: 1 | -1) => listRef.current?.scrollBy({ left: dir * listRef.current.clientWidth * 0.6, behavior: 'smooth' })
-  const edgeButton =
-    'absolute top-1/2 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-md border border-border-strong bg-surface-elevated text-fg-muted shadow-sm transition-colors hover:text-fg'
+  // Mouse drag to scroll (touch screens scroll natively). A drag of a few pixels
+  // or more is a scroll, not a click: the click that ends it is swallowed.
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
+  const [dragging, setDragging] = useState(false)
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    const el = listRef.current
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !el || el.scrollWidth <= el.clientWidth) return
+    drag.current = { x: e.clientX, left: el.scrollLeft, moved: false }
+  }
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current
+    const el = listRef.current
+    if (!d || !el) return
+    const dx = e.clientX - d.x
+    if (!d.moved && Math.abs(dx) < 5) return
+    if (!d.moved) {
+      d.moved = true
+      setDragging(true)
+      el.setPointerCapture(e.pointerId)
+    }
+    el.scrollLeft = d.left - dx
+  }
+  const endDrag = () => {
+    if (drag.current?.moved) setDragging(false)
+    // Kept until the click that follows pointerup has been swallowed.
+    setTimeout(() => (drag.current = null), 0)
+  }
+  const fade = 'transparent, #000 28px'
+  const mask =
+    overflow.start || overflow.end
+      ? `linear-gradient(to right, ${overflow.start ? fade : '#000, #000'}, ${overflow.end ? '#000 calc(100% - 28px), transparent' : '#000'})`
+      : undefined
 
   const focusTab = (index: number) => {
     const enabled = items.filter((t) => !t.disabled)
@@ -111,8 +140,20 @@ export function Tabs({
       role="tablist"
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onClickCapture={(e) => {
+        if (drag.current?.moved) {
+          e.preventDefault()
+          e.stopPropagation()
+        }
+      }}
+      style={{ maskImage: mask, WebkitMaskImage: mask }}
       className={cx(
         'relative flex items-center',
+        (overflow.start || overflow.end) && (dragging ? 'cursor-grabbing select-none' : 'cursor-grab'),
         variant === 'underline' && 'gap-1 border-b border-border',
         variant === 'pills' && 'gap-1',
         variant === 'segmented' && 'gap-0.5 rounded-lg border border-border bg-background-subtle p-0.5',
@@ -121,14 +162,6 @@ export function Tabs({
         className,
       )}
     >
-      {overflow.start && (
-        // Zero-width sticky slot pinned to the left edge of the scrolling list.
-        <span aria-hidden className="sticky left-0 z-10 -mr-1 w-0 shrink-0 self-stretch">
-          <button type="button" tabIndex={-1} onClick={() => scrollBy(-1)} className={cx(edgeButton, 'left-0.5')}>
-            <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden className="size-3.5" />
-          </button>
-        </span>
-      )}
       {items.map((tab) => {
         const selected = tab.id === value
         return (
@@ -186,13 +219,6 @@ export function Tabs({
           </button>
         )
       })}
-      {overflow.end && (
-        <span aria-hidden className="sticky right-0 z-10 -ml-1 w-0 shrink-0 self-stretch">
-          <button type="button" tabIndex={-1} onClick={() => scrollBy(1)} className={cx(edgeButton, 'right-0.5')}>
-            <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5" />
-          </button>
-        </span>
-      )}
     </div>
   )
 }

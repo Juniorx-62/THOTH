@@ -25,7 +25,10 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
   category: 'modals',
   tags: ['janela', 'modal', 'confirmação', 'sobreposição', 'formulário', 'foco', 'dialog'],
   addedAt: '2026-11-14T10:30:00Z',
-  files: [{ name: 'Dialog.tsx', path: 'components/dialog/Dialog.tsx' }],
+  files: [
+    { name: 'Dialog.tsx', path: 'components/dialog/Dialog.tsx' },
+    { name: 'focus.ts', path: 'components/_shared/focus.ts' },
+  ],
   reference: { label: 'WAI-ARIA APG: diálogo (modal)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/' },
   defaultProps: { kind: 'form', size: 'md', dismissible: true, guardEdits: true, title: 'Convidar para a equipe' },
   controls: {
@@ -233,7 +236,10 @@ export const drawerDefinition = defineComponent<DrawerDemoProps>({
   category: 'drawers',
   tags: ['painel', 'gaveta', 'lateral', 'celular', 'navegação', 'filtros', 'lista e detalhe', 'drawer', 'sheet'],
   addedAt: '2026-11-14T10:32:00Z',
-  files: [{ name: 'Drawer.tsx', path: 'components/drawer/Drawer.tsx' }],
+  files: [
+    { name: 'Drawer.tsx', path: 'components/drawer/Drawer.tsx' },
+    { name: 'focus.ts', path: 'components/_shared/focus.ts' },
+  ],
   reference: { label: 'Material Design 3: painéis laterais', url: 'https://m3.material.io/components/side-sheets/overview' },
   defaultProps: { mode: 'filters', side: 'right', modal: true, footer: true, title: 'Filtros' },
   controls: {

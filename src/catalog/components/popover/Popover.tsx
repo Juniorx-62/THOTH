@@ -1,6 +1,7 @@
 import { cloneElement, useEffect, useId, useState, type ReactElement, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { portalTarget, useDismiss, useFloating, type Align, type Side } from '../_shared/floating'
+import { initialFocus } from '../_shared/focus'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -69,10 +70,8 @@ export function Popover({
   useEffect(() => {
     if (!open) return
     const el = floatingRef.current
-    const first = el?.querySelector<HTMLElement>(
-      'input, textarea, select, button, [href], [tabindex]:not([tabindex="-1"])',
-    )
-    ;(first ?? el)?.focus()
+    // First control; on a touch screen, the panel itself if that control is a text field (no keyboard on open).
+    if (el) initialFocus(el, el).focus({ preventScroll: true })
   }, [open, floatingRef])
 
   const childProps = children.props as Record<string, (e: unknown) => void>

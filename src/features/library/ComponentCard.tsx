@@ -2,12 +2,14 @@ import { Link } from '@tanstack/react-router'
 import type { ComponentDefinition } from '~/catalog/types'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
+import { FitStage } from '~/components/preview/FitStage'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { cn } from '~/lib/utils'
 
 /**
  * Library card with a real, scaled-down live preview (inert — not focusable),
- * not a static image.
+ * not a static image. FitStage measures each piece and picks its own scale,
+ * so small pieces stay legible and big ones fit instead of being cut off.
  *
  * The preview stays still on hover: zooming live content makes the browser
  * re-rasterize its text, which reads as a flicker. Off screen, the card skips
@@ -24,14 +26,14 @@ export function ComponentCard({ def, className }: { def: ComponentDefinition<any
         className,
       )}
     >
-      <div
-        inert
-        aria-hidden
-        className="still-preview relative flex h-44 items-center justify-center overflow-hidden border-b border-border bg-construction"
-      >
-        <div className={cn('pointer-events-none origin-center scale-[0.72]', def.layout === 'fill' && 'w-[136%]')}>
+      <div inert aria-hidden>
+        <FitStage
+          mode={def.layout === 'fill' ? 'fill' : 'center'}
+          className="still-preview h-48 border-b border-border bg-construction"
+          innerClassName="pointer-events-none"
+        >
           <Preview {...def.defaultProps} />
-        </div>
+        </FitStage>
       </div>
       <div className="flex items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">

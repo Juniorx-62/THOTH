@@ -45,7 +45,7 @@ interface AssetStore { put(id, blob); get(id); delete(id); keys() }
 | 2 | localStorage | Sem imagens (`degraded`) |
 | 3 | Memória | Nada persiste; o app avisa com um toast |
 
-O status aparece no rodapé da sidebar e em Settings.
+O status aparece em Configurações (seção de dados).
 
 ### Stores (`src/data/store.ts`)
 

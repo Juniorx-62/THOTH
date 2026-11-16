@@ -35,7 +35,7 @@ const panels: Record<string, string> = {
 export const tabsDefinition = defineComponent<TabsDemoProps>({
   id: 'tabs',
   name: 'Abas',
-  description: 'Divide o conteúdo em abas, e só uma aparece por vez. Tem os estilos sublinhado, pílulas e segmentado, contadores e setas nas pontas quando as abas não cabem.',
+  description: 'Divide o conteúdo em abas, e só uma aparece por vez. Tem os estilos sublinhado, pílulas e segmentado, contadores e, quando as abas não cabem, uma fileira que se arrasta para os lados.',
   category: 'tabs',
   tags: ['navegação', 'alternador', 'teclado', 'rolagem', 'tabs'],
   addedAt: '2026-11-14T10:42:00Z',
@@ -48,7 +48,7 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
     icons: { type: 'boolean', label: 'Ícones' },
     badges: { type: 'boolean', label: 'Contador' },
     fullWidth: { type: 'boolean', label: 'Largura total' },
-    many: { type: 'boolean', label: 'Muitas abas', description: 'Doze abas numa coluna estreita: aparecem setas nas pontas' },
+    many: { type: 'boolean', label: 'Muitas abas', description: 'Doze abas numa coluna estreita: arraste a fileira para ver as outras' },
   },
   variants: [
     { name: 'Sublinhado', props: { variant: 'underline' } },
@@ -71,7 +71,7 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
             items={manyItems.map((i) => ({ ...i, badge: badges ? i.badge : undefined }))}
           />
           <p className="rounded-lg border border-dashed border-border-strong p-4 text-sm text-fg-muted">
-            {manyItems.find((i) => i.id === tab)?.label}: use ← → ou as setas das pontas; a aba selecionada sempre rola até ficar à vista.
+            {manyItems.find((i) => i.id === tab)?.label}: arraste a fileira para os lados ou use ← →; a aba selecionada sempre rola até ficar à vista.
           </p>
         </div>
       )

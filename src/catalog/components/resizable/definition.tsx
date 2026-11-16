@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File02Icon, FileCodeIcon } from '@hugeicons/core-free-icons'
 import { defineComponent } from '../../define'
@@ -154,7 +154,28 @@ const layouts = (collapsible: boolean): Record<string, ResizablePanel[]> => ({
   ],
 })
 
-function ResizableDemo({ direction, count, handle, collapsible, showSizes }: ResizableDemoProps) {
+/** Below this width, side-by-side panels are too thin to use: the demo stacks them, like a real app would on a phone. */
+const STACK_BELOW = 460
+
+function ResizableDemo({ direction, ...rest }: ResizableDemoProps) {
+  const box = useRef<HTMLDivElement>(null)
+  // Layout width (ResizeObserver), not the on-screen one: scaled-down card previews must not count as narrow.
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width))
+    if (box.current) ro.observe(box.current)
+    return () => ro.disconnect()
+  }, [])
+  const stacked = direction === 'horizontal' && width > 0 && width < STACK_BELOW
+  const shown = stacked ? 'vertical' : direction
+  return (
+    <div ref={box} className="w-full">
+      <ResizableDemoPanels key={shown} direction={shown} stacked={stacked} {...rest} />
+    </div>
+  )
+}
+
+function ResizableDemoPanels({ direction, count, handle, collapsible, showSizes, stacked }: ResizableDemoProps & { stacked: boolean }) {
   const panels = layouts(collapsible)[`${direction}-${count}`]
   const [sizes, setSizes] = useState(() => panels.map((p) => p.defaultSize))
   return (
@@ -169,6 +190,7 @@ function ResizableDemo({ direction, count, handle, collapsible, showSizes }: Res
         </Resizable>
       </div>
       <p className="text-xs text-fg-subtle">
+        {stacked && 'Nesta largura, os painéis ficam empilhados. '}
         Arraste as divisórias ou use as setas com uma delas em foco.{collapsible ? ' Dois cliques ou Enter recolhem o painel ao lado.' : ''}
       </p>
     </div>

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowDown01Icon, ArrowUp01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
+import { openDialog } from '../_shared/focus'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -74,16 +75,10 @@ export function Drawer({
     const dialog = ref.current
     if (open && dialog && !dialog.open) {
       returnFocus.current = document.activeElement as HTMLElement | null
-      if (modal) dialog.showModal()
-      else {
-        dialog.show()
-        // show() does not move focus reliably; put it on the panel's first enabled
-        // control. preventScroll: the panel is still sliding in from off-screen,
-        // and a scrolling focus would shift the dialog's content.
-        dialog
-          .querySelector<HTMLElement>('[data-autofocus], button:not(:disabled), [href], input:not(:disabled), select, textarea')
-          ?.focus({ preventScroll: true })
-      }
+      // First control, or the panel itself on a touch screen when that control is
+      // a text field (focusing it would pop the keyboard over the drawer). Focus
+      // never scrolls: the panel is still sliding in from off-screen.
+      openDialog(dialog, () => (modal ? dialog.showModal() : dialog.show()))
     }
   }, [open, mounted])
 
@@ -122,7 +117,7 @@ export function Drawer({
       }}
       onKeyDown={onKeyDown}
       className={cx(
-        'fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent',
+        'fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 outline-none backdrop:bg-transparent',
         // A non-modal panel must not swallow clicks meant for the page around it.
         !modal && 'pointer-events-none z-40',
       )}

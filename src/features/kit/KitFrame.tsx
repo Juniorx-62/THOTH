@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { colors } from '@brand/tokens/source'
 import { absolutizeAssets, type KitDetail, type KitItem } from '~/catalog/kit'
 import { cn } from '~/lib/utils'
 
@@ -13,8 +14,22 @@ interface DocOptions {
 }
 
 /**
+ * THOTH's construction grid (same colours and 16 px dots as `bg-construction`)
+ * in place of the kit site's own grey canvas, so a kit demo sits on the same
+ * background as every other preview in the app. Keyed by the frame's own
+ * data-theme, so live theme switches repaint it too.
+ */
+export function thothCanvasCss(dot = 16) {
+  const vars = (t: 'dark' | 'light') => `--thoth-bg: ${colors[t].background}; --thoth-fg: ${colors[t].fg};`
+  return `html[data-theme="dark"] { ${vars('dark')} }
+html[data-theme="light"] { ${vars('light')} }
+html, body { background: var(--thoth-bg); }
+.canvas { background-color: var(--thoth-bg); background-image: radial-gradient(circle at ${dot / 16}px ${dot / 16}px, color-mix(in oklab, var(--thoth-fg) 11%, transparent) ${dot / 16}px, transparent 0); background-size: ${dot}px ${dot}px; background-position: -${dot / 16}px -${dot / 16}px; }`
+}
+
+/**
  * The demo page exactly as the kit's own site frames it: the full library,
- * the site's canvas rules, the demo HTML and its extra script.
+ * the site's canvas rules (on THOTH's background), the demo HTML and its extra script.
  *
  * Library and photo URLs are root-relative (/kit/…): Chrome's look-ahead
  * parser resolves srcdoc URLs against the parent page and ignores <base>,
@@ -33,6 +48,7 @@ export function buildKitDocument(item: KitItem, d: KitDetail, { theme, base, min
 ${d.frameCss}
 html, body { height: auto; }
 .canvas { border: 0; border-radius: 0; min-height: ${minHeight}px; }
+${thothCanvasCss()}
 </style>
 </head>
 <body class="ac">

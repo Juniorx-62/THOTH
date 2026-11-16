@@ -1,0 +1,202 @@
+/**
+ * Title, description, canonical and structured data of every page, written
+ * from the catalogue itself so each page describes what it really shows.
+ * Routes call one function here from `head()`; see `pageHead` in ~/lib/seo.
+ *
+ * Writing rules (docs/TEXTOS.md): Portuguese for non-specialists, no em dash,
+ * titles up to ~60 characters and descriptions up to 160.
+ */
+import { catalog, getAnimation, getComponent, getLayout } from '~/catalog'
+import { techName } from '~/catalog/define'
+import { getGuide, guides } from '~/catalog/guides'
+import { getKitItem } from '~/catalog/kit'
+import { breadcrumbLd, clip, collectionLd, pageHead, webAppLd, websiteLd, type Crumb } from '~/lib/seo'
+import { SITE_DESCRIPTION, SITE_NAME } from '~/lib/site'
+
+const HOME: Crumb = { name: 'Início', path: '/' }
+
+/** The site sections, as named in the sidebar and in the breadcrumb. */
+export const SECTIONS = {
+  components: { name: 'Componentes', path: '/components' },
+  kit: { name: 'Kit HTML', path: '/kit' },
+  animations: { name: 'Animações', path: '/animations' },
+  layouts: { name: 'Modelos de tela', path: '/layouts' },
+  guides: { name: 'Guias', path: '/guides' },
+  playground: { name: 'Área de testes', path: '/playground' },
+} satisfies Record<string, Crumb>
+
+const withSite = (title: string) => `${title} · ${SITE_NAME}`
+
+/** Search results cut titles at ~60 characters: use the richest wording that still fits. */
+const TITLE_MAX = 62
+function fitTitle(...candidates: string[]) {
+  return candidates.find((c) => withSite(c).length <= TITLE_MAX) ?? candidates[candidates.length - 1]
+}
+
+function sectionHead(section: Crumb, title: string, description: string, items: Crumb[]) {
+  return pageHead({
+    title: withSite(title),
+    description,
+    path: section.path,
+    jsonLd: [collectionLd({ name: section.name, description, path: section.path, items }), breadcrumbLd([HOME, section])],
+  })
+}
+
+function itemHead(section: Crumb, item: Crumb, title: string, description: string) {
+  return pageHead({
+    title: withSite(title),
+    description: clip(description),
+    path: item.path,
+    jsonLd: [breadcrumbLd([HOME, section, item])],
+  })
+}
+
+/* ----------------------------------------------------------------- home */
+
+export const homeHead = () =>
+  pageHead({
+    title: `${SITE_NAME}: biblioteca de componentes React, HTML e animações`,
+    description: SITE_DESCRIPTION,
+    path: '/',
+    jsonLd: [websiteLd(SITE_DESCRIPTION)],
+  })
+
+/* ------------------------------------------------------------- sections */
+
+export const componentsHead = () =>
+  sectionHead(
+    SECTIONS.components,
+    'Componentes React com Tailwind CSS',
+    `${catalog.components.length} componentes de interface em React e Tailwind CSS, com prévia ao vivo, variações, propriedades editáveis e código pronto para copiar.`,
+    catalog.components.map((c) => ({ name: c.name, path: `/components/${c.id}` })),
+  )
+
+export const kitHead = () =>
+  sectionHead(
+    SECTIONS.kit,
+    'Kit HTML: componentes em HTML, CSS e JavaScript',
+    `${catalog.kit.length} componentes em HTML, CSS e JavaScript puro, sem framework e sem instalar nada: copie a estrutura, os estilos e o comportamento de cada um.`,
+    catalog.kit.map((k) => ({ name: k.name, path: `/kit/${k.id}` })),
+  )
+
+export const animationsHead = () =>
+  sectionHead(
+    SECTIONS.animations,
+    'Animações para interfaces com código pronto',
+    `${catalog.animations.length} animações e microinterações com prévia ao vivo: entrada e saída, texto, rolagem, hover, carregamento, 3D e fundos, com duração e curva ajustáveis.`,
+    catalog.animations.map((a) => ({ name: a.name, path: `/animations/${a.id}` })),
+  )
+
+export const layoutsHead = () =>
+  sectionHead(
+    SECTIONS.layouts,
+    'Modelos de tela em React: painel, login, checkout e mais',
+    `${catalog.layouts.length} telas completas em React, como painel administrativo, login, checkout, preços, agenda e caixa de entrada, com prévia ao vivo e código para copiar.`,
+    catalog.layouts.map((l) => ({ name: l.name, path: `/layouts/${l.id}` })),
+  )
+
+export const guidesHead = () =>
+  sectionHead(
+    SECTIONS.guides,
+    'Guias de padrões de interface',
+    'Guias práticos com exemplos ao vivo: como levar um componente para o seu projeto, que mensagem usar em cada situação e como tratar carregamento, vazio e erro.',
+    guides.map((g) => ({ name: g.title, path: `/guides/${g.id}` })),
+  )
+
+/* ---------------------------------------------------------------- items */
+
+export function componentHead(id: string | undefined) {
+  const def = id ? getComponent(id) : undefined
+  if (!def) return pageHead({ title: withSite('Componente'), description: SITE_DESCRIPTION, path: SECTIONS.components.path })
+  const code = techName(def)
+  const label = code && code.toLowerCase() !== def.name.toLowerCase() ? `${def.name} (${code})` : def.name
+  return itemHead(
+    SECTIONS.components,
+    { name: def.name, path: `/components/${def.id}` },
+    fitTitle(`${label} em React`, `${def.name} em React`, def.name),
+    `${def.description} Prévia ao vivo, variações e código em React com Tailwind CSS.`,
+  )
+}
+
+export function kitItemHead(id: string | undefined) {
+  const item = id ? getKitItem(id) : undefined
+  if (!item) return pageHead({ title: withSite('Kit HTML'), description: SITE_DESCRIPTION, path: SECTIONS.kit.path })
+  return itemHead(
+    SECTIONS.kit,
+    { name: item.name, path: `/kit/${item.id}` },
+    fitTitle(`${item.name} em HTML, CSS e JS · Kit HTML`, `${item.name} em HTML, CSS e JS`, `${item.name} · Kit HTML`, item.name),
+    `${item.name} em HTML, CSS e JavaScript puro. ${item.description}`,
+  )
+}
+
+export function animationHead(id: string | undefined) {
+  const def = id ? getAnimation(id) : undefined
+  if (!def) return pageHead({ title: withSite('Animação'), description: SITE_DESCRIPTION, path: SECTIONS.animations.path })
+  return itemHead(
+    SECTIONS.animations,
+    { name: def.name, path: `/animations/${def.id}` },
+    fitTitle(`${def.name}: animação com código pronto`, `${def.name}: animação com código`, `${def.name} · Animações`, def.name),
+    `${def.description} Veja ao vivo, ajuste duração e curva e copie o código.`,
+  )
+}
+
+export function layoutHead(id: string | undefined) {
+  const def = id ? getLayout(id) : undefined
+  if (!def) return pageHead({ title: withSite('Modelo de tela'), description: SITE_DESCRIPTION, path: SECTIONS.layouts.path })
+  return itemHead(
+    SECTIONS.layouts,
+    { name: def.name, path: `/layouts/${def.id}` },
+    fitTitle(`${def.name}: modelo de tela em React`, `${def.name}: modelo de tela`, `${def.name} · Modelos de tela`, def.name),
+    `${def.description} Tela completa em React, com prévia ao vivo e código para copiar.`,
+  )
+}
+
+export function guideHead(id: string | undefined) {
+  const guide = id ? getGuide(id) : undefined
+  if (!guide) return pageHead({ title: withSite('Guia'), description: SITE_DESCRIPTION, path: SECTIONS.guides.path })
+  return pageHead({
+    title: withSite(fitTitle(`${guide.title} · Guias`, guide.title)),
+    description: clip(guide.summary),
+    path: `/guides/${guide.id}`,
+    type: 'article',
+    jsonLd: [breadcrumbLd([HOME, SECTIONS.guides, { name: guide.title, path: `/guides/${guide.id}` }])],
+  })
+}
+
+/** The Área de testes is a tool view of a component already indexed at /components/<id>. */
+export function playgroundHead(id: string | undefined) {
+  const def = id ? getComponent(id) : undefined
+  return pageHead({
+    title: withSite(`${def?.name ?? 'Componente'} · Área de testes`),
+    description: def
+      ? clip(`Teste ${def.name} com propriedades, tema e largura de tela ajustáveis e copie o código pronto.`)
+      : 'Teste os componentes com propriedades, tema e largura de tela ajustáveis e copie o código pronto.',
+    path: `/playground/${def?.id ?? ''}`,
+    noindex: true,
+  })
+}
+
+/* ---------------------------------------------------------------- tools */
+
+const CODE_DESCRIPTION =
+  'Escreva HTML, CSS, JavaScript ou React e veja o resultado ao vivo, sem instalar nada. Os projetos ficam salvos no seu navegador para continuar depois.'
+
+export const codeHead = () =>
+  pageHead({
+    title: withSite('Editor de código HTML, CSS, JS e React no navegador'),
+    description: CODE_DESCRIPTION,
+    path: '/code',
+    jsonLd: [webAppLd({ name: `Editor de código do ${SITE_NAME}`, description: CODE_DESCRIPTION, path: '/code' })],
+  })
+
+export const designSystemHead = () =>
+  pageHead({
+    title: withSite('Sistema de design: cores, tipografia e tokens'),
+    description:
+      'Mude os tokens de cor, fonte, espaçamento e forma e veja os componentes reais se ajustarem na hora. Depois, exporte tudo como variáveis CSS ou JSON.',
+    path: '/design-system',
+  })
+
+/** Pages built from the visitor's own data: useful to them, empty for search engines. */
+export const privateHead = (title: string, path: string, description: string) =>
+  pageHead({ title: withSite(title), description, path, noindex: true })

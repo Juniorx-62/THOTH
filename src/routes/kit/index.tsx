@@ -8,6 +8,7 @@ import { Button, EmptyState, Input } from '~/components/ui'
 import { KitCard, KitDownloads, KitInstallSnippet } from '~/features/kit/KitParts'
 import { searchItems } from '~/lib/search'
 import { cn } from '~/lib/utils'
+import { kitHead } from '~/features/seo/page-heads'
 
 interface KitSearch {
   group?: string
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/kit/')({
     group: typeof s.group === 'string' ? s.group : undefined,
     q: typeof s.q === 'string' && s.q ? s.q : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Kit HTML · THOTH' }] }),
+  head: () => kitHead(),
   staticData: { crumb: 'Kit HTML', trail: [{ label: 'Biblioteca' }] },
   component: KitPage,
 })

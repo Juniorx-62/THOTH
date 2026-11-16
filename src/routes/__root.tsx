@@ -4,24 +4,27 @@ import type { ReactNode } from 'react'
 import { AppShell } from '~/components/app/AppShell'
 import { themeBootScript } from '~/components/app/preferences'
 import { NotFound } from '~/components/app/route-states'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '~/lib/site'
 import appCss from '~/styles/app.css?url'
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { title: 'THOTH · Laboratório de design de interfaces' },
-      {
-        name: 'description',
-        content:
-          'Um laboratório pessoal de design de interfaces: componentes, animações, modelos de tela, tokens de design, editor de código e inspirações, tudo com prévia ao vivo e código pronto para copiar.',
-      },
+      // Fallbacks for pages without their own head (e.g. "not found"); every page sets its own via ~/features/seo.
+      { title: `${SITE_NAME} · ${SITE_TAGLINE}` },
+      { name: 'description', content: SITE_DESCRIPTION },
       { name: 'theme-color', content: '#0B0B0A' },
       { name: 'color-scheme', content: 'dark light' },
     ],
     links: [
+      // The interface font starts downloading with the page instead of after the stylesheet is parsed.
+      { rel: 'preload', href: geistLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
+      // 48 × 48: search engines want favicons in multiples of 48 px; /favicon.ico is also what browsers ask for by default.
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },

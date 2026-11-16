@@ -1,7 +1,11 @@
 {
-  "name": "THOTH — Frontend Design Laboratory",
+  "id": "/",
+  "name": "THOTH · Laboratório de design de interfaces",
   "short_name": "THOTH",
-  "description": "Components, animations, layouts, design tokens, code and references in one local-first lab.",
+  "description": "Componentes React e em HTML puro, animações e modelos de tela com prévia ao vivo, código pronto para copiar e explicações em português.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["developer", "design", "education"],
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0B0A",

@@ -4,9 +4,10 @@ import { ArrowRight02Icon, CheckListIcon, Layers01Icon, Rocket01Icon } from '@hu
 import { guides } from '~/catalog/guides'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
+import { guidesHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/guides/')({
-  head: () => ({ meta: [{ title: 'Guias · THOTH' }] }),
+  head: () => guidesHead(),
   staticData: { crumb: 'Guias', trail: [{ label: 'Biblioteca' }] },
   component: GuidesPage,
 })

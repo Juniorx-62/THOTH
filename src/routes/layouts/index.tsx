@@ -4,17 +4,20 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
-import { useMediaQuery } from '~/lib/use-media-query'
+import { useMediaMatch } from '~/lib/use-media-query'
+import { layoutsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/layouts/')({
-  head: () => ({ meta: [{ title: 'Modelos de tela · THOTH' }] }),
+  head: () => layoutsHead(),
   staticData: { crumb: 'Modelos de tela', trail: [{ label: 'Biblioteca' }] },
   component: LayoutGallery,
 })
 
 function LayoutGallery() {
   // On a phone, a desktop screen shrunk to a 340 px card is unreadable: show the screen's own phone version instead.
-  const phone = useMediaQuery('(max-width: 639px)')
+  // Phone or desktop is only known in the browser (undefined on the server and while hydrating). Until then each
+  // card keeps an empty box sized by CSS for the same breakpoint, and the screen appears inside it: nothing jumps.
+  const phone = useMediaMatch('(max-width: 639px)')
   return (
     <Page>
       <PageHeader
@@ -29,7 +32,12 @@ function LayoutGallery() {
             className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
           >
             <div className="border-b border-border bg-construction p-4">
-              <LayoutFrame Component={l.Component} viewport={phone ? 'mobile' : 'full'} height={phone ? 480 : 640} interactive={false} className="pointer-events-none" />
+              {phone !== undefined ? (
+                <LayoutFrame Component={l.Component} viewport={phone ? 'mobile' : 'full'} height={phone ? 480 : 640} interactive={false} className="pointer-events-none" />
+              ) : (
+                // Same box as LayoutFrame: 375 × 480 below 640 px wide, 1280 × 640 above, capped at that height.
+                <div aria-hidden className="aspect-[375/480] max-h-[480px] w-full sm:aspect-[2/1] sm:max-h-[640px]" />
+              )}
             </div>
             <div className="flex items-start gap-2 p-4">
               <div className="flex min-w-0 flex-1 flex-col gap-1">

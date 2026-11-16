@@ -14,7 +14,10 @@ import { Route as CodeRouteImport } from './routes/code'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AnimationsIndexRouteImport } from './routes/animations/index'
 import { Route as AnimationsAnimationIdRouteImport } from './routes/animations/$animationId'
 import { Route as ComponentsIndexRouteImport } from './routes/components/index'
@@ -53,9 +56,24 @@ const InspirationRoute = InspirationRouteImport.update({
   path: '/inspiration',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnimationsIndexRoute = AnimationsIndexRouteImport.update({
@@ -125,7 +143,10 @@ export interface FileRoutesByFullPath {
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
@@ -145,7 +166,10 @@ export interface FileRoutesByTo {
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
@@ -166,7 +190,10 @@ export interface FileRoutesById {
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
@@ -188,7 +215,10 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/favorites'
     | '/inspiration'
+    | '/llms.txt'
+    | '/robots.txt'
     | '/settings'
+    | '/sitemap.xml'
     | '/animations/$animationId'
     | '/components/$componentId'
     | '/guides/$guideId'
@@ -208,7 +238,10 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/favorites'
     | '/inspiration'
+    | '/llms.txt'
+    | '/robots.txt'
     | '/settings'
+    | '/sitemap.xml'
     | '/animations/$animationId'
     | '/components/$componentId'
     | '/guides/$guideId'
@@ -228,7 +261,10 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/favorites'
     | '/inspiration'
+    | '/llms.txt'
+    | '/robots.txt'
     | '/settings'
+    | '/sitemap.xml'
     | '/animations/$animationId'
     | '/components/$componentId'
     | '/guides/$guideId'
@@ -249,7 +285,10 @@ export interface RootRouteChildren {
   DesignSystemRoute: typeof DesignSystemRoute
   FavoritesRoute: typeof FavoritesRoute
   InspirationRoute: typeof InspirationRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AnimationsAnimationIdRoute: typeof AnimationsAnimationIdRoute
   ComponentsComponentIdRoute: typeof ComponentsComponentIdRoute
   GuidesGuideIdRoute: typeof GuidesGuideIdRoute
@@ -301,11 +340,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InspirationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/animations/': {
@@ -401,7 +461,10 @@ const rootRouteChildren: RootRouteChildren = {
   DesignSystemRoute: DesignSystemRoute,
   FavoritesRoute: FavoritesRoute,
   InspirationRoute: InspirationRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   AnimationsAnimationIdRoute: AnimationsAnimationIdRoute,
   ComponentsComponentIdRoute: ComponentsComponentIdRoute,
   GuidesGuideIdRoute: GuidesGuideIdRoute,

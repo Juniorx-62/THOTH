@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { PageLoader } from '~/components/app/route-states'
+import { codeHead } from '~/features/seo/page-heads'
 
 export interface CodeSearch {
   component?: string
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/code')({
     kit: typeof s.kit === 'string' ? s.kit : undefined,
     new: s.new ? 1 : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Editor de código · THOTH' }] }),
+  head: () => codeHead(),
   staticData: { crumb: 'Editor de código', trail: [{ label: 'Ferramentas' }] },
   pendingComponent: () => <PageLoader label="Carregando o editor" />,
 })

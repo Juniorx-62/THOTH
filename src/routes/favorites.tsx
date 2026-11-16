@@ -18,9 +18,10 @@ import type { ItemKind } from '~/data/types'
 import { useItemLookup } from '~/features/dashboard/use-item-lookup'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { formatRelativeTime } from '~/lib/utils'
+import { privateHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/favorites')({
-  head: () => ({ meta: [{ title: 'Favoritos · THOTH' }] }),
+  head: () => privateHead('Favoritos', '/favorites', 'Os componentes, animações e modelos de tela que você marcou com estrela, guardados neste navegador.'),
   staticData: { crumb: 'Favoritos', trail: [{ label: 'Geral' }] },
   component: FavoritesPage,
 })

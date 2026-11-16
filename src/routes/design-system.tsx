@@ -21,6 +21,7 @@ import {
 import { AppearanceEditor, ColorsEditor, SpacingEditor, TypographyEditor } from '~/features/design-system/editors'
 import { TokenPreview } from '~/features/design-system/TokenPreview'
 import { downloadFile } from '~/lib/utils'
+import { designSystemHead } from '~/features/seo/page-heads'
 
 type StudioTab = 'colors' | 'typography' | 'spacing' | 'appearance'
 const tabs: StudioTab[] = ['colors', 'typography', 'spacing', 'appearance']
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/design-system')({
   validateSearch: (s: Record<string, unknown>): { tab?: StudioTab } => ({
     tab: tabs.includes(s.tab as StudioTab) ? (s.tab as StudioTab) : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Sistema de design · THOTH' }] }),
+  head: () => designSystemHead(),
   staticData: { crumb: 'Sistema de design', trail: [{ label: 'Ferramentas' }] },
   component: Studio,
 })

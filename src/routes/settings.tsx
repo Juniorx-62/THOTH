@@ -13,9 +13,10 @@ import { setThemePreference } from '~/components/app/preferences'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import type { MotionPreference, PreviewBackground, ThemePreference } from '~/data/types'
 import { downloadFile, formatBytes, pluralize } from '~/lib/utils'
+import { privateHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/settings')({
-  head: () => ({ meta: [{ title: 'Configurações · THOTH' }] }),
+  head: () => privateHead('Configurações', '/settings', 'Preferências do THOTH neste navegador: tema, movimento e cópia de segurança dos seus dados.'),
   staticData: { crumb: 'Configurações' },
   component: SettingsPage,
 })

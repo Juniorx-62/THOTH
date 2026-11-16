@@ -27,6 +27,7 @@ import { ReferenceForm } from '~/features/inspiration/ReferenceForm'
 import { useHotkeys } from '~/lib/hotkeys'
 import { searchItems } from '~/lib/search'
 import { cn, copyText, formatDate, hostname } from '~/lib/utils'
+import { privateHead } from '~/features/seo/page-heads'
 
 interface InspirationSearch {
   ref?: string
@@ -38,7 +39,7 @@ export const Route = createFileRoute('/inspiration')({
     ref: typeof s.ref === 'string' ? s.ref : undefined,
     new: s.new ? 1 : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Inspirações · THOTH' }] }),
+  head: () => privateHead('Inspirações', '/inspiration', 'Guarde sites, capturas de tela e anotações que inspiram você e consulte enquanto cria. As referências ficam salvas neste navegador.'),
   staticData: { crumb: 'Inspirações', trail: [{ label: 'Ferramentas' }] },
   component: InspirationBoard,
 })

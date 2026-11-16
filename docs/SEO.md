@@ -62,7 +62,7 @@ Medido no site publicado antes das mudanças (HTML servido, cabeçalhos HTTP e L
 | 12 | `/layouts` com 951 KB de HTML e 25 H1 vindos das telas de exemplo | HTML pesado e títulos de exemplo ("Faturas", "Entrar") lidos como títulos da página | P2 | Corrigido |
 | 13 | `/favicon.ico` 404 e nenhum favicon em múltiplo de 48 px (exigência do Google para aparecer nos resultados) | Ícone pode não aparecer na busca | P2 | Corrigido |
 | 14 | Manifest do app em inglês | Identidade inconsistente | P2 | Corrigido |
-| 15 | Fonte principal só descoberta depois do CSS | Atraso na troca de fonte | P2 | Corrigido |
+| 15 | Fontes só descobertas depois do CSS; a troca tardia da Geist Mono deslocava `/kit` (CLS 0,144 no desktop) | Texto que muda de linha depois de aparecer | P2 | Corrigido |
 | 16 | JavaScript pesado nas páginas (catálogo 327 KB, realce de código 175 KB comprimidos); TBT de 1,2 s em `/components` | Performance no celular (Lighthouse 31 a 85) | P2 | Pendente (ver seção 9) |
 | 17 | `/code` sem H1 no HTML do servidor (o editor só desenha no navegador) | Página de ferramenta com pouco conteúdo para robôs | P2 | Pendente |
 | 18 | Sem mapa do site para IA (`llms.txt`) | Menos clareza para assistentes que leem texto puro | P3 | Corrigido |
@@ -154,7 +154,7 @@ Hipóteses construídas a partir do conteúdo real de cada página e da observa�
 
 - **Favicon 48 × 48** em `/favicon.ico` (o Google pede múltiplos de 48 px), declarado no `<head>`. *Arquivos:* `public/favicon.ico`, `src/routes/__root.tsx`.
 - **Manifest em português**, com `lang`, `id` e categorias. *Arquivo:* `public/manifest.webmanifest`.
-- **Pré-carregamento da fonte Geist (latin)**, usada em todo o texto. *Arquivo:* `src/routes/__root.tsx`.
+- **Pré-carregamento das fontes Geist e Geist Mono (latin)**, usadas em todo o texto, nos rótulos e no código: chegam antes da primeira pintura e não fazem o texto quebrar de novo depois. *Arquivo:* `src/routes/__root.tsx`.
 - **Verificador de SEO no projeto:** `node scripts/check-seo.mjs [origem]` lê o robots e o sitemap e confere, no HTML do servidor de cada página, status, título, descrição, canonical, robots, Open Graph, JSON-LD, idioma, H1 e imagens sem alt, além das páginas `noindex` e das 404. Rode antes de cada deploy.
 
 ### P3, estratégico
@@ -205,12 +205,21 @@ Alterados:
 
 ### Deslocamento de layout (CLS), medido
 
-Build de produção local, celular (412 px) com CPU 4× mais lenta, sem interação:
+"Antes": Lighthouse no site publicado (celular). "Depois": build de produção local com todas as mudanças (inclusive as das revisões de UX e de tamanhos de fonte), Chrome sem janela com CPU 4× mais lenta, sem interação, soma de todas as mudanças de layout da carga (inclusive dentro do iframe da demonstração).
 
-| Página | Antes (Lighthouse, site publicado) | Depois (build local) |
-| --- | --- | --- |
-| `/kit/video` | 0,747 | 0,09 no celular e 0,001 no desktop, antes de o botão "Copiar para IA" ficar fixo (ver tabela final no item seguinte) |
-| `/layouts` | 0,579 | medido após a correção (ver tabela final) |
+| Página | Antes | Depois, celular (412 px) | Depois, desktop (1440 px) |
+| --- | --- | --- | --- |
+| `/kit/video` | 0,747 | 0 | 0 |
+| `/layouts` | 0,579 | 0 | 0 |
+| `/layouts/checkout` | não medido | 0,001 (era 0,385 no celular) | 0 |
+| `/` | 0 | 0 | 0 |
+| `/components` | 0 | 0 | 0 |
+| `/components/button` | 0,009 | 0,009 | 0,007 |
+| `/kit` | não medido | 0 | 0 (era 0,144: a Geist Mono chegava depois da primeira pintura e o passo 2 de "Como usar" quebrava em mais uma linha; ela passou a ser pré-carregada) |
+| `/animations` | não medido | 0 | 0,001 |
+| `/guides/data-states` | não medido | 0 | 0 |
+
+Verificador de páginas do projeto (`node scripts/check-pages.mjs`) no mesmo build: **261 páginas × 2 larguras (1366 px e 375 px), 522 verificações, nenhum problema** (sem erro no console, sem falha de carregamento, sem conteúdo passando da largura da tela).
 
 ### Lighthouse (celular, configuração padrão), medido
 

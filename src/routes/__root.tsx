@@ -7,6 +7,7 @@ import { NotFound } from '~/components/app/route-states'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '~/lib/site'
 import appCss from '~/styles/app.css?url'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
+import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -20,8 +21,10 @@ export const Route = createRootRoute({
       { name: 'color-scheme', content: 'dark light' },
     ],
     links: [
-      // The interface font starts downloading with the page instead of after the stylesheet is parsed.
+      // Both interface fonts start downloading with the page instead of after the stylesheet is parsed: a late
+      // swap re-wraps text (labels and code use the mono one) and pushes the content below.
       { rel: 'preload', href: geistLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
+      { rel: 'preload', href: geistMonoLatin, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
       // 48 × 48: search engines want favicons in multiples of 48 px; /favicon.ico is also what browsers ask for by default.
       { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },

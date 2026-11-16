@@ -17,6 +17,7 @@ import { ComponentCode, ComponentStage, PropsPanel, VariantStrip } from '~/featu
 import { changedProps, useComponentProps } from '~/features/library/use-component-props'
 import { useElementWidth } from '~/lib/use-element-width'
 import { cn, copyText } from '~/lib/utils'
+import { playgroundHead } from '~/features/seo/page-heads'
 
 interface PlaygroundSearch {
   /** Props that differ from the defaults: the link reopens this exact configuration. */
@@ -40,7 +41,7 @@ export const Route = createFileRoute('/playground/$componentId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Componente'} · Área de testes · THOTH` }] }),
+  head: ({ loaderData }) => playgroundHead(loaderData?.id),
   staticData: { trail: [{ label: 'Área de testes', to: '/playground' }] },
   component: Playground,
 })
@@ -119,6 +120,8 @@ function Playground() {
 
   return (
     <div ref={root} className="@container flex min-h-[calc(100dvh-var(--layout-header))] flex-col">
+      {/* The tool bar names the component visually; screen readers still need a page title. */}
+      <h1 className="sr-only">Área de testes: {def.name}</h1>
       <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="min-w-0 flex-1 sm:w-64 sm:flex-none">
           <Select

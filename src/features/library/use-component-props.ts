@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import type { ComponentDefinition } from '~/catalog/types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -32,14 +32,15 @@ export function useComponentProps(def: AnyDef, initial?: Record<string, unknown>
   const [revision, setRevision] = useState(0)
   const [loadedFor, setLoadedFor] = useState(def)
 
-  // Switching to another component starts from its defaults.
-  useEffect(() => {
-    if (loadedFor === def) return
+  // Switching to another component starts from its defaults. Adjusted during
+  // render (not in an effect), so the new preview never renders once with the
+  // previous component's props — a frame that could crash a stricter preview.
+  if (loadedFor !== def) {
     setLoadedFor(def)
     setProps(def.defaultProps)
     setActiveVariant(null)
     setRevision((r) => r + 1)
-  }, [def, loadedFor])
+  }
 
   const setProp = useCallback((key: string, value: unknown) => {
     setProps((p) => ({ ...p, [key]: value }))

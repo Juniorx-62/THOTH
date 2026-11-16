@@ -172,7 +172,9 @@ export function Tabs({
             data-tab={tab.id}
             id={`${base}-tab-${tab.id}`}
             aria-selected={selected}
-            aria-controls={`${base}-panel-${tab.id}`}
+            // Only the selected panel is rendered (and only when panels share idBase):
+            // pointing at a panel that is not in the page is an invalid reference.
+            aria-controls={idBase && selected ? `${base}-panel-${tab.id}` : undefined}
             tabIndex={selected ? 0 : -1}
             disabled={tab.disabled}
             onClick={() => onValueChange(tab.id)}

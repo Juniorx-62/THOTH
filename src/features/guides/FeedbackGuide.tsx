@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
+import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { CreditCardIcon, Delete02Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, CreditCardIcon, Delete02Icon } from '@hugeicons/core-free-icons'
+import { getComponent } from '~/catalog'
 import { Alert } from '~/catalog/components/alert/Alert'
 import { StatusBadge } from '~/catalog/components/badge/StatusBadge'
 import { Button } from '~/catalog/components/button/Button'
@@ -17,6 +19,16 @@ interface Level {
   when: string
   avoid: string
   demo: 'banner' | 'alert' | 'badge' | 'toast' | 'error' | 'confirm'
+}
+
+/** Library page of the component each level is built with. */
+const componentFor: Record<Level['demo'], string> = {
+  banner: 'alert',
+  alert: 'alert',
+  badge: 'status-badge',
+  toast: 'toast',
+  error: 'confirm',
+  confirm: 'confirm',
 }
 
 const levels: Level[] = [
@@ -182,6 +194,7 @@ function Demo({ level }: { level: Level }) {
 export function FeedbackGuide() {
   const [active, setActive] = useState(levels[0].id)
   const level = levels.find((l) => l.id === active)!
+  const linked = getComponent(componentFor[level.demo])
   return (
     <ConfirmProvider>
       <div className="flex flex-col gap-10">
@@ -222,6 +235,16 @@ export function FeedbackGuide() {
                   <dd className="text-fg-muted">{level.avoid}</dd>
                 </div>
               </dl>
+              {linked && (
+                <Link
+                  to="/components/$componentId"
+                  params={{ componentId: linked.id }}
+                  className="inline-flex w-fit items-center gap-1 rounded-sm text-sm text-primary-emphasis hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  Ver o componente {linked.name}
+                  <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+                </Link>
+              )}
             </div>
           </div>
         </section>

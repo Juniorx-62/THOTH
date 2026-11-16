@@ -2,10 +2,11 @@ import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowLeft02Icon, ArrowRight02Icon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
-import { catalog, getComponent } from '~/catalog'
+import { ArrowRight02Icon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
+import { catalog, componentsInCategory, getComponent, neighbours } from '~/catalog'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
+import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { Badge, buttonClasses } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
@@ -14,6 +15,7 @@ import { ComponentCode, ComponentStage, DependencyList, PropsTable, ReferenceLin
 import { componentMarkdown } from '~/features/library/ai-prompt'
 import { CopyForAi } from '~/features/library/CopyForAi'
 import { useComponentProps } from '~/features/library/use-component-props'
+import { componentHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/components/$componentId')({
   loader: ({ params }) => {
@@ -21,7 +23,7 @@ export const Route = createFileRoute('/components/$componentId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Componente'} · Componentes · THOTH` }] }),
+  head: ({ loaderData }) => componentHead(loaderData?.id),
   staticData: { trail: [{ label: 'Componentes', to: '/components' }] },
   component: ComponentDetail,
 })
@@ -32,9 +34,9 @@ function ComponentDetail() {
   const state = useComponentProps(def)
   const wide = def.layout === 'fill'
   const category = findComponentCategory(def.category)
-  const index = catalog.components.findIndex((c) => c.id === def.id)
-  const prev = catalog.components[index - 1]
-  const next = catalog.components[index + 1]
+  const { prev, next } = neighbours(catalog.components, def.id)
+  const siblings = componentsInCategory(def.category)
+  const categoryName = (id: string) => findComponentCategory(id)?.name
 
   useEffect(() => recordView('component', def.id), [def.id])
 
@@ -125,34 +127,25 @@ function ComponentDetail() {
         </div>
       </div>
 
-      <nav aria-label="Componentes vizinhos" className="mt-12 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
-        {prev ? (
-          <Link
-            to="/components/$componentId"
-            params={{ componentId: prev.id }}
-            className="group flex flex-col gap-1 rounded-xl border border-border p-4 hover:border-border-strong"
-          >
-            <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              <HugeiconsIcon icon={ArrowLeft02Icon} className="size-3" aria-hidden /> Anterior
-            </span>
-            <span className="text-sm font-medium text-fg">{prev.name}</span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <Link
-            to="/components/$componentId"
-            params={{ componentId: next.id }}
-            className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-right hover:border-border-strong"
-          >
-            <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              Próximo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3" aria-hidden />
-            </span>
-            <span className="text-sm font-medium text-fg">{next.name}</span>
-          </Link>
-        )}
-      </nav>
+      {siblings.length > 1 && category && (
+        <RelatedItems
+          title={`Mais em ${category.name}`}
+          items={siblings.filter((c) => c.id !== def.id).map((c) => ({ href: `/components/${c.id}`, name: c.name }))}
+          action={
+            <Link to="/components" search={{ category: def.category }} className={relatedActionClass}>
+              Ver a categoria <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+            </Link>
+          }
+        />
+      )}
+
+      <ItemPager
+        label="Componentes vizinhos"
+        context={category?.name}
+        position={`${siblings.findIndex((c) => c.id === def.id) + 1} de ${siblings.length} em ${category?.name ?? 'esta categoria'}`}
+        prev={prev && { href: `/components/${prev.id}`, name: prev.name, context: categoryName(prev.category) }}
+        next={next && { href: `/components/${next.id}`, name: next.name, context: categoryName(next.category) }}
+      />
     </Page>
   )
 }

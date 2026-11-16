@@ -26,44 +26,74 @@ function matchesCombo(combo: string, e: KeyboardEvent): boolean {
   return e.key.toLowerCase() === key || e.code.toLowerCase() === `key${key}`
 }
 
+/*
+ * A sequence ("g k") and a single key ("k") can belong to different hook
+ * instances: the shell owns "g k", a detail page owns "k". Every instance sees
+ * the same keydown, so the key pressed before it is tracked once per event,
+ * and a single-key shortcut steps aside when the key completes a sequence that
+ * some instance has registered. Without this, whichever listener ran first won.
+ */
+const sequences = new Map<string, number>()
+let lastPress: { key: string; at: number } | null = null
+let currentEvent: { event: KeyboardEvent; prev: string | null } | null = null
+
+/** The plain key pressed just before this event (within 900 ms), or null. */
+function previousKey(e: KeyboardEvent): string | null {
+  if (currentEvent?.event !== e) {
+    const p = lastPress
+    currentEvent = { event: e, prev: p && Date.now() - p.at < 900 ? p.key : null }
+    const plain = !isTypingTarget(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.length === 1
+    lastPress = plain ? { key: e.key.toLowerCase(), at: Date.now() } : null
+  }
+  return currentEvent.prev
+}
+
 export function useHotkeys(map: HotkeyMap, options: { enabled?: boolean; allowInInputs?: string[] } = {}) {
   const { enabled = true, allowInInputs = [] } = options
   const mapRef = useRef(map)
   mapRef.current = map
-  const pending = useRef<{ key: string; at: number } | null>(null)
+  const sequenceKeys = Object.keys(map)
+    .filter((combo) => combo.includes(' '))
+    .map((combo) => combo.toLowerCase())
 
   useEffect(() => {
     if (!enabled) return
+    for (const s of sequenceKeys) sequences.set(s, (sequences.get(s) ?? 0) + 1)
     const onKey = (e: KeyboardEvent) => {
+      const prev = previousKey(e)
       if (e.defaultPrevented || e.isComposing) return
       const typing = isTypingTarget(e.target)
+      const completesSequence = prev !== null && sequences.has(`${prev} ${e.key.toLowerCase()}`)
       for (const [combo, handler] of Object.entries(mapRef.current)) {
         if (typing && !allowInInputs.includes(combo)) continue
         if (combo.includes(' ')) {
-          const [first, second] = combo.split(' ')
-          const p = pending.current
-          if (p && p.key === first && Date.now() - p.at < 900 && matchesCombo(second, e)) {
-            pending.current = null
+          const [first, second] = combo.toLowerCase().split(' ')
+          if (prev === first && matchesCombo(second, e)) {
             e.preventDefault()
             handler(e)
             return
           }
           continue
         }
+        if (completesSequence) continue
         if (matchesCombo(combo, e)) {
           e.preventDefault()
           handler(e)
           return
         }
       }
-      if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.length === 1) {
-        pending.current = { key: e.key.toLowerCase(), at: Date.now() }
-      }
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      for (const s of sequenceKeys) {
+        const n = (sequences.get(s) ?? 1) - 1
+        if (n > 0) sequences.set(s, n)
+        else sequences.delete(s)
+      }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, allowInInputs.join('|')])
+  }, [enabled, allowInInputs.join('|'), sequenceKeys.join('|')])
 }
 
 /** Pass `mac` explicitly from hydrated components — the server can't know the OS. */

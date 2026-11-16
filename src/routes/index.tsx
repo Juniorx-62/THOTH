@@ -29,9 +29,10 @@ import { Areas, Showcase } from '~/features/dashboard/Showcase'
 import { useItemLookup } from '~/features/dashboard/use-item-lookup'
 import { useHydrated } from '~/lib/use-hydrated'
 import { formatDate, formatRelativeTime, hashString } from '~/lib/utils'
+import { homeHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: 'THOTH · Laboratório de front-end' }] }),
+  head: () => homeHead(),
   staticData: { crumb: 'Início' },
   component: Home,
 })
@@ -303,6 +304,8 @@ function Tips() {
     { keys: '?', text: 'Mostra todos os atalhos de teclado.' },
     { keys: 't', text: 'Troca entre o tema claro e o escuro.' },
     { keys: 'f', text: 'Marca como favorito o item aberto.' },
+    { keys: 'k j', text: 'Vai para o item anterior ou o próximo da lista.' },
+    { keys: '[', text: 'Recolhe ou abre o menu lateral.' },
   ]
   return (
     <Reveal>

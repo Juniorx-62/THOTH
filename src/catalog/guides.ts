@@ -8,6 +8,8 @@ export interface Guide {
   summary: string
   tags: string[]
   addedAt: string
+  /** Library components the guide is built with, linked at the end of the page (catalogue ids). */
+  components?: string[]
 }
 
 export const guides: Guide[] = [
@@ -26,6 +28,7 @@ export const guides: Guide[] = [
       'Qual mensagem usar em cada situação, da faixa que vale para a conta inteira até o selo de status, para que cada aviso use o menor nível que ainda chega até a pessoa.',
     tags: ['alertas', 'avisos rápidos', 'faixas', 'confirmação', 'selos', 'textos de interface'],
     addedAt: '2026-11-15T16:00:00Z',
+    components: ['alert', 'banner-queue', 'status-badge', 'toast', 'confirm'],
   },
   {
     id: 'data-states',
@@ -34,6 +37,7 @@ export const guides: Guide[] = [
       'Carregando, vazio, erro e erro com dados: o mesmo cartão em cada estado, com as regras que impedem uma falha de parecer uma lista vazia.',
     tags: ['carregamento', 'estado vazio', 'erros', 'esqueleto', 'tentar de novo'],
     addedAt: '2026-11-15T16:10:00Z',
+    components: ['skeleton', 'empty-state', 'alert', 'button'],
   },
 ]
 

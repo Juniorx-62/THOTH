@@ -12,12 +12,13 @@ import { Badge, EmptyState, Tabs } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useInView } from '~/lib/use-in-view'
 import { cn } from '~/lib/utils'
+import { animationsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/animations/')({
   validateSearch: (s: Record<string, unknown>): { category?: string } => ({
     category: typeof s.category === 'string' ? s.category : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Animações · THOTH' }] }),
+  head: () => animationsHead(),
   staticData: { crumb: 'Animações', trail: [{ label: 'Biblioteca' }] },
   component: AnimationLab,
 })
@@ -52,7 +53,9 @@ function AnimationLab() {
       <Tabs
         aria-label="Categorias de animação"
         variant="pills"
-        className="mb-6"
+        // From lg up every category fits on two rows: a scroller there hid four of
+        // them (3D included) behind a drag. Phones keep the single scrolling row.
+        className="mb-6 lg:flex-wrap"
         value={category ?? 'all'}
         onValueChange={(v) => navigate({ search: { category: v === 'all' ? undefined : v }, replace: true })}
         items={[

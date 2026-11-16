@@ -77,7 +77,10 @@ export function KitCard({ item }: { item: KitItem }) {
       onPointerLeave={() => clearTimeout(intent.current)}
       className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
-      <div ref={stage} aria-hidden className="still-preview relative h-48 overflow-hidden border-b border-border bg-construction">
+      {/* 16:9 like the thumbnails (scripts/kit-thumbs.mjs frames them at that ratio): a fixed
+          height cropped the sides of wide demos once the card got narrower than 340 px
+          (three columns with the sidebar open), cutting buttons in half. */}
+      <div ref={stage} aria-hidden className="still-preview relative aspect-video overflow-hidden border-b border-border bg-construction">
         {broken ? (
           <div className="grid h-full place-items-center text-fg-subtle">
             <HugeiconsIcon icon={Icon} aria-hidden className="size-8" />

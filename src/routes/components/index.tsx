@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
@@ -9,6 +9,7 @@ import { Button, EmptyState, Input, Kbd, buttonClasses } from '~/components/ui'
 import { ComponentCard } from '~/features/library/ComponentCard'
 import { searchItems } from '~/lib/search'
 import { cn } from '~/lib/utils'
+import { componentsHead } from '~/features/seo/page-heads'
 
 interface LibrarySearch {
   category?: string
@@ -20,7 +21,7 @@ export const Route = createFileRoute('/components/')({
     category: typeof s.category === 'string' ? s.category : undefined,
     q: typeof s.q === 'string' && s.q ? s.q : undefined,
   }),
-  head: () => ({ meta: [{ title: 'Componentes · THOTH' }] }),
+  head: () => componentsHead(),
   staticData: { crumb: 'Componentes', trail: [{ label: 'Biblioteca' }] },
   component: LibraryPage,
 })
@@ -48,6 +49,23 @@ function LibraryPage() {
 
   const activeCategory = componentCategories.find((c) => c.id === category)
 
+  // The category list scrolls on its own (sideways on phones, inside the sticky
+  // column on desktop): keep the selected one in view, e.g. after a deep link.
+  // Only those scrollers move, never the page, so restored scroll stays put.
+  const navRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = navRef.current
+    const active = nav?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (!nav || !active) return
+    for (const box of [active.closest('ul'), nav]) {
+      if (!box) continue
+      const b = box.getBoundingClientRect()
+      const r = active.getBoundingClientRect()
+      if (box.scrollHeight > box.clientHeight && (r.top < b.top || r.bottom > b.bottom)) box.scrollTop += r.top - b.top - (b.height - r.height) / 2
+      if (box.scrollWidth > box.clientWidth && (r.left < b.left || r.right > b.right)) box.scrollLeft += r.left - b.left - (b.width - r.width) / 2
+    }
+  }, [category])
+
   return (
     <Page>
       <PageHeader
@@ -62,7 +80,13 @@ function LibraryPage() {
       />
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <nav aria-label="Categorias" className="lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:w-52 lg:shrink-0">
+        {/* 28 entries are taller than a laptop screen: on desktop the sticky column
+            scrolls on its own, so the last categories stay reachable mid-page. */}
+        <nav
+          ref={navRef}
+          aria-label="Categorias"
+          className="lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:-m-1 lg:max-h-[calc(100dvh-var(--layout-header)-2.5rem)] lg:w-54 lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain lg:p-1 lg:[scrollbar-width:thin]"
+        >
           <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 scrollbar-none lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
             <li>
               <CategoryButton label="Todos" count={catalog.components.length} active={!category} onClick={() => setSearch({ category: undefined })} />

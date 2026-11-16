@@ -297,6 +297,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
 
   return (
     <div className="flex min-h-[calc(100dvh-var(--layout-header))] flex-col lg:h-[calc(100dvh-var(--layout-header))]">
+      {/* The editable project title stands in for a heading visually; screen readers get a real one. */}
+      <h1 className="sr-only">Editor de código</h1>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2 sm:px-4">
         <input

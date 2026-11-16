@@ -2,12 +2,13 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { MotionConfig } from 'motion/react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Alert02Icon, HandIcon, PauseIcon, PlayIcon, RepeatIcon, UndoIcon } from '@hugeicons/core-free-icons'
-import { getAnimation } from '~/catalog'
+import { Alert02Icon, ArrowRight02Icon, HandIcon, PauseIcon, PlayIcon, RepeatIcon, UndoIcon } from '@hugeicons/core-free-icons'
+import { animationsInCategory, catalog, getAnimation, neighbours } from '~/catalog'
 import { lazySources } from '~/catalog/animations/definitions/code-defaults'
 import { easings, getEasing } from '~/catalog/animations/runtime'
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams, Control } from '~/catalog/types'
+import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page } from '~/components/app/PageHeader'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { CodePanel } from '~/components/code/CodePanel'
@@ -20,6 +21,7 @@ import { EasingCurve } from '~/features/animations/EasingCurve'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
+import { animationHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/animations/$animationId')({
   loader: ({ params }) => {
@@ -27,7 +29,7 @@ export const Route = createFileRoute('/animations/$animationId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Animação'} · Animações · THOTH` }] }),
+  head: ({ loaderData }) => animationHead(loaderData?.id),
   staticData: { trail: [{ label: 'Animações', to: '/animations' }] },
   component: AnimationDetail,
 })
@@ -41,6 +43,12 @@ const triggerHint = {
 
 function AnimationDetail() {
   const { id } = Route.useLoaderData()
+  // Keyed: moving to another animation (Próximo, J/K, search) starts from its own
+  // defaults instead of rendering one frame with the previous animation's state.
+  return <AnimationPage key={id} id={id} />
+}
+
+function AnimationPage({ id }: { id: string }) {
   const def = getAnimation(id)!
   const reduced = useReducedMotionPreference()
   const appTheme = useResolvedTheme()
@@ -84,6 +92,8 @@ function AnimationDetail() {
   const code = useMemo(() => def.code(params), [def, params, sourcesLoaded])
   const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
   const category = findAnimationCategory(def.category)
+  const siblings = animationsInCategory(def.category)
+  const { prev, next } = neighbours(catalog.animations, def.id)
   const Demo = def.Demo
   const easing = getEasing(params.easing)
 
@@ -248,6 +258,26 @@ function AnimationDetail() {
           </aside>
         </div>
       </div>
+
+      {siblings.length > 1 && category && (
+        <RelatedItems
+          title={`Mais em ${category.name}`}
+          items={siblings.filter((a) => a.id !== def.id).map((a) => ({ href: `/animations/${a.id}`, name: a.name }))}
+          action={
+            <Link to="/animations" search={{ category: def.category }} className={relatedActionClass}>
+              Ver a categoria <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+            </Link>
+          }
+        />
+      )}
+
+      <ItemPager
+        label="Animações vizinhas"
+        context={category?.name}
+        position={`${siblings.findIndex((a) => a.id === def.id) + 1} de ${siblings.length} em ${category?.name ?? 'esta categoria'}`}
+        prev={prev && { href: `/animations/${prev.id}`, name: prev.name, context: findAnimationCategory(prev.category)?.name }}
+        next={next && { href: `/animations/${next.id}`, name: next.name, context: findAnimationCategory(next.category)?.name }}
+      />
     </Page>
   )
 }

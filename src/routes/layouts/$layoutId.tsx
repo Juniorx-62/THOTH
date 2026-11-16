@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { getLayout } from '~/catalog'
-import { useSources } from '~/catalog/sources'
-import type { LayoutDefinition } from '~/catalog/types'
+import { useEffect, useMemo, useState } from 'react'
+import { catalog, getLayout, neighbours } from '~/catalog'
+import { useSources, type LoadedFile } from '~/catalog/sources'
+import { ItemPager, RelatedItems } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { CodePanel } from '~/components/code/CodePanel'
@@ -12,7 +12,10 @@ import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
+import { componentsUsedBy } from '~/features/layouts/parts-used'
+import { useMediaMatch } from '~/lib/use-media-query'
 import { cn } from '~/lib/utils'
+import { layoutHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/layouts/$layoutId')({
   loader: ({ params }) => {
@@ -20,7 +23,7 @@ export const Route = createFileRoute('/layouts/$layoutId')({
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Modelo de tela'} · Modelos de tela · THOTH` }] }),
+  head: ({ loaderData }) => layoutHead(loaderData?.id),
   staticData: { trail: [{ label: 'Modelos de tela', to: '/layouts' }] },
   component: LayoutDetail,
 })
@@ -33,13 +36,21 @@ function LayoutDetail() {
   const appTheme = useResolvedTheme()
   const previewBackground = useSetting('previewBackground')
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
-  const [viewport, setViewport] = useState<PreviewViewport>('full')
-  useEffect(() => recordView('layout', def.id), [def.id])
   // Phones and tablets open the screen at their own width: the 1280 px frame scaled down would be unreadable.
-  useEffect(() => {
-    if (window.matchMedia('(max-width: 639px)').matches) setViewport('mobile')
-    else if (window.matchMedia('(max-width: 1023px)').matches) setViewport('tablet')
-  }, [def.id])
+  // The device is only known in the browser (undefined on the server and while hydrating): until then the
+  // preview keeps an empty box sized by CSS for the same breakpoints, so the page below never jumps.
+  const phone = useMediaMatch('(max-width: 639px)')
+  const tablet = useMediaMatch('(max-width: 1023px)')
+  const deviceViewport: PreviewViewport | undefined = phone === undefined ? undefined : phone ? 'mobile' : tablet ? 'tablet' : 'full'
+  // The width picked in the toolbar, for this screen only: moving to another screen starts from the device width again.
+  const [picked, setPicked] = useState<{ id: string; viewport: PreviewViewport } | null>(null)
+  const viewport = (picked?.id === def.id ? picked.viewport : undefined) ?? deviceViewport
+  const setViewport = (v: PreviewViewport) => setPicked({ id: def.id, viewport: v })
+  // Loaded once for both the code panel and the list of library parts.
+  const sources = useSources(def.files)
+  const parts = useMemo(() => (sources ? componentsUsedBy(def.files, sources) : []), [def.files, sources])
+  const { index, prev, next } = neighbours(catalog.layouts, def.id)
+  useEffect(() => recordView('layout', def.id), [def.id])
 
   return (
     <Page wide className="max-w-[1600px]">
@@ -65,13 +76,20 @@ function LayoutDetail() {
         onThemeChange={setTheme}
         background={previewBackground}
         onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
-        viewport={viewport}
+        viewport={viewport ?? 'full'}
         onViewportChange={setViewport}
       >
-        <span className="ml-auto font-mono text-xs text-fg-subtle">{viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · dados de exemplo</span>
+        <span className="ml-auto font-mono text-xs text-fg-subtle">
+          {viewport ? `${viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · ` : ''}dados de exemplo
+        </span>
       </PreviewToolbar>
       <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
-        <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} />
+        {viewport ? (
+          <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} />
+        ) : (
+          // Same box as LayoutFrame at 720 px of height: 375 wide on phones, 768 on tablets, 1280 above.
+          <div aria-hidden className="aspect-[375/720] max-h-[720px] w-full sm:aspect-[768/720] lg:aspect-[1280/720]" />
+        )}
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
@@ -92,16 +110,28 @@ function LayoutDetail() {
         </section>
         <section className="min-w-0">
           <SectionHeader title="Código-fonte" />
-          <LayoutCode def={def} />
+          <LayoutCode sources={sources} />
         </section>
       </div>
+
+      <RelatedItems
+        title="Peças da biblioteca usadas nesta tela"
+        items={parts.map((c) => ({ href: `/components/${c.id}`, name: c.name }))}
+      />
+
+      <ItemPager
+        label="Modelos de tela vizinhos"
+        context={def.category}
+        position={`${index + 1} de ${catalog.layouts.length} modelos de tela`}
+        prev={prev && { href: `/layouts/${prev.id}`, name: prev.name, context: prev.category }}
+        next={next && { href: `/layouts/${next.id}`, name: next.name, context: next.category }}
+      />
     </Page>
   )
 }
 
 /** Source files of the screen; the text loads when the page opens, outside the main bundle. */
-function LayoutCode({ def }: { def: LayoutDefinition }) {
-  const sources = useSources(def.files)
+function LayoutCode({ sources }: { sources: LoadedFile[] | null }) {
   if (!sources) return <Skeleton height={320} />
   return <CodePanel files={sources.map((f) => ({ name: f.name, code: f.source }))} maxHeight="560px" />
 }

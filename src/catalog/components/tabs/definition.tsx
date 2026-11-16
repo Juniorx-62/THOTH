@@ -63,7 +63,6 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
         <div className="flex w-[min(420px,100%)] flex-col gap-4">
           <Tabs
             aria-label="Configurações do espaço de trabalho"
-            idBase="demo-many"
             variant={variant}
             size={size}
             value={tab}

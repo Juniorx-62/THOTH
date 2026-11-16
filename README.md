@@ -34,6 +34,7 @@ A interface é em português e foi escrita para que até quem não programa ente
 Também em todo o THOTH:
 
 - Busca global (Ctrl K / ⌘K) e atalhos de teclado (`g c`, `g k`, `g a`…; `?` mostra a lista).
+- Anterior e Próximo no fim de cada peça (componentes, Kit HTML, animações, modelos de tela e guias), na ordem da lista, com as teclas `j` e `k`; as outras peças da mesma categoria ("Mais em Campos", por exemplo) e, nos modelos de tela e guias, links para os componentes usados.
 - Trilha de navegação, avisos, esqueletos de carregamento, estados vazios e navegação por teclado.
 - Blocos de código que quebram as linhas longas em vez de rolar para o lado.
 
@@ -164,7 +165,7 @@ Identidade visual completa em [brand/guidelines/brand-guidelines.md](brand/guide
 - **Ícones:** Hugeicons, conjunto gratuito (traço arredondado de 1,5 px), sob a licença MIT. A troca do Lucide para o Hugeicons é feita por `scripts/migrate-icons.mjs`, com a tabela de equivalências em `scripts/icon-map.json`.
 - **Kit HTML:** biblioteca Orthos UI. Os ícones das demos são do Hugeicons (MIT).
 - **Fotos:** Unsplash, sob a Licença da Unsplash: as do Kit HTML ([créditos](public/kit/assets/fotos/CREDITOS.md)) e as dos exemplos React ([créditos](public/fotos/CREDITOS.md)).
-- **Vídeo:** trecho de 67 segundos de *Sintel*, © copyright Blender Foundation | durian.blender.org, sob a licença Creative Commons Atribuição 3.0 ([créditos](public/kit/assets/video/CREDITOS.md)).
+- **Vídeo:** *Floresta no outono*, montagem de 31 segundos em 4K com cinco vídeos do Pexels, de uso livre pela [Licença do Pexels](https://www.pexels.com/pt-br/license/) ([créditos](public/kit/assets/video/CREDITOS.md)).
 
 ## Limitações conhecidas
 

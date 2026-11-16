@@ -2,7 +2,6 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  ArrowLeft02Icon,
   ArrowRight02Icon,
   BookOpenTextIcon,
   ComputerIcon,
@@ -14,7 +13,9 @@ import {
   Tablet01Icon,
   UndoIcon,
 } from '@hugeicons/core-free-icons'
-import { findKitGroup, getKitItem, kitFullPage, kitItems, kitStandalonePage, type KitDetail, type KitItem } from '~/catalog/kit'
+import { neighbours } from '~/catalog'
+import { findKitGroup, getKitItem, kitFullPage, kitItems, kitStandalonePage, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
+import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
@@ -27,14 +28,22 @@ import { CopyForAi } from '~/features/library/CopyForAi'
 import { useKitDetail } from '~/features/kit/use-kit-detail'
 import { useHydrated } from '~/lib/use-hydrated'
 import { cn, downloadFile } from '~/lib/utils'
+import { kitItemHead } from '~/features/seo/page-heads'
+
+/** The written guide of a kit piece (when to use it, options, accessibility): small, so it comes with the page. */
+type KitDocsData = Pick<KitDetail, 'guide' | 'api' | 'a11y' | 'ref' | 'cssOnly'>
 
 export const Route = createFileRoute('/kit/$kitId')({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const item = getKitItem(params.kitId)
     if (!item) throw notFound()
-    return { id: item.id, crumb: item.name }
+    // Loaded here so the guide is in the server HTML (search engines and AI crawlers read it without running
+    // the page). The heavy part (demo and code) still loads in the browser; on failure the page loads it all there.
+    const detail = await loadKitDetail(item.id).catch(() => undefined)
+    const docs: KitDocsData | undefined = detail && { guide: detail.guide, api: detail.api, a11y: detail.a11y, ref: detail.ref, cssOnly: detail.cssOnly }
+    return { id: item.id, crumb: item.name, docs }
   },
-  head: ({ loaderData }) => ({ meta: [{ title: `${loaderData?.crumb ?? 'Componente'} · Kit HTML · THOTH` }] }),
+  head: ({ loaderData }) => kitItemHead(loaderData?.id),
   staticData: { trail: [{ label: 'Kit HTML', to: '/kit' }] },
   component: KitDetailPage,
 })
@@ -43,13 +52,14 @@ type Viewport = 'full' | 'tablet' | 'mobile'
 const widths: Record<Viewport, number | undefined> = { full: undefined, tablet: 768, mobile: 375 }
 
 function KitDetailPage() {
-  const { id } = Route.useLoaderData()
+  const { id, docs: loadedDocs } = Route.useLoaderData()
   const item = getKitItem(id)!
   const group = findKitGroup(item.group)
-  const index = kitItems.findIndex((k) => k.id === id)
-  const prev = kitItems[index - 1]
-  const next = kitItems[index + 1]
+  const { prev, next } = neighbours(kitItems, id)
+  const siblings = kitItems.filter((k) => k.group === item.group)
+  const groupName = (g: string) => findKitGroup(g)?.name ?? g
   const { status, detail, retry } = useKitDetail(id)
+  const docs: KitDocsData | undefined = detail ?? loadedDocs
 
   useEffect(() => recordView('kit', id), [id])
 
@@ -75,12 +85,13 @@ function KitDetailPage() {
             <p className="text-base text-fg-muted">{item.description}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               <Badge tone="outline">HTML + CSS + JS puro</Badge>
-              {detail && <Badge tone="outline">{detail.cssOnly ? 'Só CSS: o JS é opcional' : 'Usa o orthos.js'}</Badge>}
+              {docs && <Badge tone="outline">{docs.cssOnly ? 'Só CSS: o JS é opcional' : 'Usa o orthos.js'}</Badge>}
               {item.usesPhotos && <Badge tone="outline">{item.id === 'video' ? 'Vídeo de exemplo' : 'Fotos de exemplo'}</Badge>}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {detail && <CopyForAi getText={() => detail.markdown} />}
+            {/* Always present, so the buttons beside it don't move when the details arrive; a click before that waits for them. */}
+            <CopyForAi getText={async () => (detail ?? (await loadKitDetail(id))).markdown} />
             <FavoriteButton kind="kit" id={item.id} name={item.name} withLabel hotkey />
             <Link to="/code" search={{ kit: item.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SourceCodeIcon} className="size-4" aria-hidden />
@@ -101,36 +112,27 @@ function KitDetailPage() {
         <KitWorkbench item={item} detail={detail} />
       )}
 
-      {detail && <KitDocs item={item} detail={detail} />}
+      {docs && <KitDocs item={item} docs={docs} />}
 
-      <nav aria-label="Componentes vizinhos" className="mt-12 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
-        {prev ? (
-          <Link
-            to="/kit/$kitId"
-            params={{ kitId: prev.id }}
-            className="group flex flex-col gap-1 rounded-xl border border-border p-4 hover:border-border-strong"
-          >
-            <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              <HugeiconsIcon icon={ArrowLeft02Icon} className="size-3" aria-hidden /> Anterior
-            </span>
-            <span className="text-sm font-medium text-fg">{prev.name}</span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <Link
-            to="/kit/$kitId"
-            params={{ kitId: next.id }}
-            className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-right hover:border-border-strong"
-          >
-            <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              Próximo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3" aria-hidden />
-            </span>
-            <span className="text-sm font-medium text-fg">{next.name}</span>
-          </Link>
-        )}
-      </nav>
+      {siblings.length > 1 && (
+        <RelatedItems
+          title={`Mais em ${groupName(item.group)}`}
+          items={siblings.filter((k) => k.id !== item.id).map((k) => ({ href: `/kit/${k.id}`, name: k.name }))}
+          action={
+            <Link to="/kit" search={{ group: item.group }} className={relatedActionClass}>
+              Ver o grupo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+            </Link>
+          }
+        />
+      )}
+
+      <ItemPager
+        label="Componentes vizinhos do Kit HTML"
+        context={groupName(item.group)}
+        position={`${siblings.findIndex((k) => k.id === item.id) + 1} de ${siblings.length} em ${groupName(item.group)}`}
+        prev={prev && { href: `/kit/${prev.id}`, name: prev.name, context: groupName(prev.group) }}
+        next={next && { href: `/kit/${next.id}`, name: next.name, context: groupName(next.group) }}
+      />
     </Page>
   )
 }
@@ -265,8 +267,8 @@ function Tool({ label, pressed, onClick, children }: { label: string; pressed: b
 
 /* ------------------------------------------------------------ documentação */
 
-function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
-  const g = detail.guide
+function KitDocs({ item, docs }: { item: KitItem; docs: KitDocsData }) {
+  const g = docs.guide
   return (
     <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-10">
@@ -288,7 +290,7 @@ function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
             </li>
             <li>
               <strong className="text-fg">3. Cole o código da aba HTML</strong> onde o componente deve aparecer e troque textos, dados e imagens pelos seus.
-              {detail.code.script && ' O “Script da demo” só simula o que o seu sistema faria (salvar, enviar, avisar): adapte-o ou ligue esses pontos ao seu código.'}
+              {item.hasScript && ' O “Script da demo” só simula o que o seu sistema faria (salvar, enviar, avisar): adapte-o ou ligue esses pontos ao seu código.'}
             </li>
           </ol>
           <p className="mt-4 rounded-lg border border-border bg-background-subtle px-3 py-2.5 text-sm text-fg-muted">
@@ -297,7 +299,7 @@ function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
           </p>
         </section>
 
-        {detail.api.length > 0 && (
+        {docs.api.length > 0 && (
           <section aria-labelledby="kit-api">
             <SectionHeader id="kit-api" title="Opções (API)" />
             <div className="overflow-x-auto rounded-xl border border-border">
@@ -312,7 +314,7 @@ function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {detail.api.map(([prop, type, def, desc], i) => (
+                  {docs.api.map(([prop, type, def, desc], i) => (
                     // The same property can appear twice (e.g. one row per mode), so the index is part of the key.
                     <tr key={`${i}-${prop}`} className="border-b border-border last:border-0">
                       <td className="max-w-64 px-3 py-2 align-top">
@@ -336,28 +338,28 @@ function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
         {g?.usar && <NoteList title="Quando usar" items={g.usar} tone="yes" />}
         {g?.evitar && <NoteList title="Quando evitar" items={g.evitar} tone="no" />}
         {g?.dicas && <NoteList title="Boas práticas" items={g.dicas} tone="tip" />}
-        {detail.a11y.length > 0 && <NoteList title="Teclado e leitores de tela" items={detail.a11y} tone="tip" />}
-        {detail.ref && (
+        {docs.a11y.length > 0 && <NoteList title="Teclado e leitores de tela" items={docs.a11y} tone="tip" />}
+        {docs.ref && (
           <section>
             <SectionHeader title="Referência estudada" />
-            {detail.ref.url ? (
+            {docs.ref.url ? (
               <a
-                href={detail.ref.url}
+                href={docs.ref.url}
                 target="_blank"
                 rel="noreferrer"
                 className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors hover:border-border-strong"
               >
-                <span className="min-w-0 flex-1 truncate text-sm text-fg">{detail.ref.nome}</span>
+                <span className="min-w-0 flex-1 truncate text-sm text-fg">{docs.ref.nome}</span>
                 <HugeiconsIcon icon={LinkSquare02Icon} className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
               </a>
             ) : (
-              <p className="text-sm text-fg-muted">{detail.ref.nome}</p>
+              <p className="text-sm text-fg-muted">{docs.ref.nome}</p>
             )}
           </section>
         )}
         <p className="text-xs text-fg-subtle">
           {item.id === 'video'
-            ? 'Vídeo: trecho de Sintel, © copyright Blender Foundation | durian.blender.org, licença CC BY 3.0. '
+            ? 'Vídeo: “Floresta no outono”, montagem com cenas de AP Vibes, Bofforss, 정규송 Nui MALAMA, 경북 김 e Reggie A Brown no Pexels, de uso livre. '
             : item.usesPhotos && 'Fotos da Unsplash, de uso livre. '}
           Os textos e dados da demonstração são de exemplo.
         </p>

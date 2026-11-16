@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useRouter, useRouterState } from '@tanstack/react-router'
 import { Drawer, ToastProvider, useToast } from '~/components/ui'
 import { dataEvents } from '~/data/events'
@@ -63,6 +63,31 @@ function MobileNav() {
   )
 }
 
+/**
+ * Moving to another page from inside the content (Próximo, a card, a related
+ * link, J/K) starts the keyboard at the new page's content. Otherwise focus
+ * stayed on a link at the bottom of a page that had scrolled back to the top
+ * (now pointing at yet another item) and screen readers heard nothing change.
+ * Focus in the sidebar, the search or a control of the page (the Área de
+ * testes picker) is left alone, and filters (same path) never move it.
+ */
+function RouteFocus() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    const main = document.getElementById('main')
+    const active = document.activeElement
+    if (!main) return
+    const fromContent = !active || active === document.body || (active instanceof HTMLAnchorElement && main.contains(active))
+    if (fromContent) main.focus({ preventScroll: true })
+  }, [pathname])
+  return null
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <PreferencesProvider>
@@ -87,6 +112,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <CommandPalette />
           <ShortcutsDialog />
           <GlobalHotkeys />
+          <RouteFocus />
           <DataNotifications />
         </ShellProvider>
       </ToastProvider>

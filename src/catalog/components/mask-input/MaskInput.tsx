@@ -1,5 +1,6 @@
 import { useId, useState, type ChangeEvent, type ClipboardEvent } from 'react'
-import { CircleAlert, CircleCheck } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -296,11 +297,11 @@ export function MaskInput({
             ok && 'pr-9',
           )}
         />
-        {ok && <CircleCheck aria-hidden className="pointer-events-none absolute right-2.5 size-4 text-success" />}
+        {ok && <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden className="pointer-events-none absolute right-2.5 size-4 text-success" />}
       </div>
       {(message || hint) && (
         <p id={`${id}-msg`} aria-live="polite" className={cx('flex items-start gap-1.5 text-xs', message ? 'text-error' : 'text-fg-subtle')}>
-          {message && <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />}
+          {message && <HugeiconsIcon icon={AlertCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />}
           {message || hint}
         </p>
       )}

@@ -1,5 +1,15 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Bell, Copy, Eye, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  Add01Icon,
+  Cancel01Icon,
+  Copy01Icon,
+  Delete02Icon,
+  Notification01Icon,
+  Search01Icon,
+  SlidersHorizontalIcon,
+  ViewIcon,
+} from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { DataTable, type Column, type RowAction } from '../../components/data-table/DataTable'
 import { Pagination } from '../../components/pagination/Pagination'
@@ -124,10 +134,10 @@ export default function AdminTableLayout() {
     { key: 'amount', header: 'Valor', align: 'right', render: (r) => <span className="tabular-nums">{money(r.amount)}</span> },
   ]
   const actions = (r: Invoice): RowAction[] => [
-    { label: `Abrir ${r.number}`, icon: <Eye />, inline: true, onSelect: () => setNotice(`Fatura ${r.number} aberta`) },
-    ...(r.status === 'Overdue' ? [{ label: 'Enviar lembrete', icon: <Bell />, onSelect: () => setNotice(`Lembrete enviado para ${r.number}`) }] : []),
-    { label: 'Duplicar', icon: <Copy />, onSelect: () => setNotice(`Fatura ${r.number} duplicada`) },
-    { label: 'Excluir', icon: <Trash2 />, destructive: true, disabled: r.status === 'Paid', onSelect: () => setNotice(`Fatura ${r.number} excluída`) },
+    { label: `Abrir ${r.number}`, icon: <HugeiconsIcon icon={ViewIcon} aria-hidden />, inline: true, onSelect: () => setNotice(`Fatura ${r.number} aberta`) },
+    ...(r.status === 'Overdue' ? [{ label: 'Enviar lembrete', icon: <HugeiconsIcon icon={Notification01Icon} aria-hidden />, onSelect: () => setNotice(`Lembrete enviado para ${r.number}`) }] : []),
+    { label: 'Duplicar', icon: <HugeiconsIcon icon={Copy01Icon} aria-hidden />, onSelect: () => setNotice(`Fatura ${r.number} duplicada`) },
+    { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, disabled: r.status === 'Paid', onSelect: () => setNotice(`Fatura ${r.number} excluída`) },
   ]
 
   // Facet counts respect the status tile too, so they always match what the table would show.
@@ -150,7 +160,7 @@ export default function AdminTableLayout() {
             <h1 className="text-xl font-semibold tracking-tight">Faturas</h1>
             <p className="text-sm text-fg-muted">Dados de exemplo · 24 faturas, de outubro a dezembro de 2026</p>
           </div>
-          <Button leftIcon={<Plus />}>Nova fatura</Button>
+          <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />}>Nova fatura</Button>
         </header>
 
         {/* KPI tiles are the status filter: each shows what it would select, given the other filters. */}
@@ -187,7 +197,7 @@ export default function AdminTableLayout() {
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative min-w-0 flex-1 @3xl:max-w-64">
             <span className="sr-only">Buscar faturas</span>
-            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" />
+            <HugeiconsIcon icon={Search01Icon} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" />
             <input
               type="search"
               value={filters.query}
@@ -207,7 +217,7 @@ export default function AdminTableLayout() {
               <Select aria-label="Ordenar por" options={sorts} value={sort} onValueChange={setSort} />
             </div>
           </div>
-          <Button variant="secondary" className="@3xl:hidden" leftIcon={<SlidersHorizontal />} onClick={() => setSheet(true)} aria-haspopup="dialog">
+          <Button variant="secondary" className="@3xl:hidden" leftIcon={<HugeiconsIcon icon={SlidersHorizontalIcon} aria-hidden />} onClick={() => setSheet(true)} aria-haspopup="dialog">
             Filtros{activeCount ? ` (${activeCount})` : ''}
           </Button>
         </div>
@@ -218,7 +228,7 @@ export default function AdminTableLayout() {
               <span key={c.key} className="inline-flex h-6 items-center gap-1 rounded-md bg-muted pr-0.5 pl-2 text-xs">
                 {c.label}
                 <button type="button" onClick={c.remove} aria-label={`Remover filtro ${c.label}`} className="grid size-5 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg">
-                  <X className="size-3" aria-hidden />
+                  <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
                 </button>
               </span>
             ))}
@@ -331,7 +341,7 @@ function FilterSheet({
             Filtros
           </h2>
           <button type="button" onClick={onClose} aria-label="Fechar filtros" className="grid size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
-            <X className="size-4" aria-hidden />
+            <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
           </button>
         </div>
         <div className="flex flex-col gap-5 overflow-y-auto px-4 py-4">

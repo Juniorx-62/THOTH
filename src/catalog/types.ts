@@ -98,7 +98,7 @@ export interface AnimationDefinition {
   addedAt: string
   engine: 'motion' | 'css'
   /** How the demo is driven: timeline (play/pause/restart) or user interaction. */
-  trigger: 'timeline' | 'hover' | 'press' | 'scroll'
+  trigger: 'timeline' | 'hover' | 'press' | 'drag' | 'scroll'
   defaults: AnimationParams
   /** Extra parameters beyond duration/delay/easing. */
   controls?: Record<string, Control>

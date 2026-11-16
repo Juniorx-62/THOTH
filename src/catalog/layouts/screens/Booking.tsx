@@ -1,5 +1,17 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { ArrowLeft, CalendarCheck, CalendarDays, CircleAlert, Clock, MapPin, Scissors, Star, UserRound, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  AlertCircleIcon,
+  ArrowLeft02Icon,
+  Calendar03Icon,
+  CalendarCheckIcon,
+  Clock01Icon,
+  Location01Icon,
+  ScissorIcon,
+  StarIcon,
+  UserMultipleIcon,
+  UserRoundIcon,
+} from '@hugeicons/core-free-icons'
 import { Avatar } from '../../components/avatar/Avatar'
 import { Button } from '../../components/button/Button'
 import { Checkbox } from '../../components/checkbox/Checkbox'
@@ -33,10 +45,10 @@ const services: Service[] = [
 const groups = ['Cabelo', 'Unhas', 'Rosto'] as const
 
 const pros = [
-  { id: 'carla', name: 'Carla Mendes', role: 'Cabeleireira', rating: '4,9', reviews: 212, does: ['corte-fem', 'escova', 'coloracao'] },
-  { id: 'rafael', name: 'Rafael Lima', role: 'Barbeiro e cabeleireiro', rating: '4,8', reviews: 154, does: ['corte-masc', 'corte-fem', 'escova'] },
-  { id: 'juliana', name: 'Juliana Costa', role: 'Manicure e designer de sobrancelhas', rating: '5,0', reviews: 98, does: ['manicure', 'pedicure', 'sobrancelha'] },
-  { id: 'beatriz', name: 'Beatriz Santos', role: 'Colorista', rating: '4,9', reviews: 76, does: ['coloracao', 'escova'] },
+  { id: 'carla', name: 'Carla Mendes', photo: '/fotos/pessoas/carla.webp', role: 'Cabeleireira', rating: '4,9', reviews: 212, does: ['corte-fem', 'escova', 'coloracao'] },
+  { id: 'rafael', name: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', role: 'Barbeiro e cabeleireiro', rating: '4,8', reviews: 154, does: ['corte-masc', 'corte-fem', 'escova'] },
+  { id: 'juliana', name: 'Juliana Costa', photo: '/fotos/pessoas/juliana.webp', role: 'Manicure e designer de sobrancelhas', rating: '5,0', reviews: 98, does: ['manicure', 'pedicure', 'sobrancelha'] },
+  { id: 'beatriz', name: 'Beatriz Santos', photo: '/fotos/pessoas/beatriz.webp', role: 'Colorista', rating: '4,9', reviews: 76, does: ['coloracao', 'escova'] },
 ]
 const ANY = 'any'
 
@@ -201,13 +213,13 @@ export default function BookingLayout() {
   const summary = (
     <dl className="flex flex-col gap-3 text-sm">
       {[
-        { icon: Scissors, label: 'Serviço', value: service ? `${service.name} · ${service.minutes} min` : null, empty: 'Escolha um serviço' },
-        { icon: UserRound, label: 'Profissional', value: assigned ? `${assigned.name}${proId === ANY ? ' (primeira disponível)' : ''}` : pro ? pro.name : proId === ANY ? 'Qualquer profissional' : null, empty: 'Escolha quem atende' },
-        { icon: CalendarDays, label: 'Data e horário', value: time !== null ? `${dayShort(day.date)} às ${hhmm(time)}` : null, empty: 'Escolha dia e horário' },
-        { icon: MapPin, label: 'Local', value: 'Studio Bem-Estar, Vila Madalena', empty: '' },
+        { icon: ScissorIcon, label: 'Serviço', value: service ? `${service.name} · ${service.minutes} min` : null, empty: 'Escolha um serviço' },
+        { icon: UserRoundIcon, label: 'Profissional', value: assigned ? `${assigned.name}${proId === ANY ? ' (primeira disponível)' : ''}` : pro ? pro.name : proId === ANY ? 'Qualquer profissional' : null, empty: 'Escolha quem atende' },
+        { icon: Calendar03Icon, label: 'Data e horário', value: time !== null ? `${dayShort(day.date)} às ${hhmm(time)}` : null, empty: 'Escolha dia e horário' },
+        { icon: Location01Icon, label: 'Local', value: 'Studio Bem-Estar, Vila Madalena', empty: '' },
       ].map((row) => (
         <div key={row.label} className="flex items-start gap-2.5">
-          <row.icon className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+          <HugeiconsIcon icon={row.icon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
           <div className="flex min-w-0 flex-col">
             <dt className="text-xs text-fg-subtle">{row.label}</dt>
             <dd className={cx(row.value ? 'font-medium' : 'text-fg-subtle italic')}>{row.value ?? row.empty}</dd>
@@ -238,7 +250,7 @@ export default function BookingLayout() {
         {done && service && assigned && time !== null ? (
           <section aria-labelledby={`${base}-h`} className="mx-auto flex w-full max-w-xl flex-col items-center gap-5 rounded-2xl border border-border bg-surface p-6 text-center @3xl:p-8">
             <span aria-hidden className="grid size-12 place-items-center rounded-full bg-success/14 text-success">
-              <CalendarCheck className="size-6" />
+              <HugeiconsIcon icon={CalendarCheckIcon} aria-hidden className="size-6" />
             </span>
             <div className="flex flex-col gap-1.5">
               <h2 id={`${base}-h`} ref={heading} tabIndex={-1} className={headingClass}>
@@ -306,7 +318,7 @@ export default function BookingLayout() {
                                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                                       <span className="text-sm font-medium">{s.name}</span>
                                       <span className="flex items-center gap-1 text-xs text-fg-subtle">
-                                        <Clock className="size-3" aria-hidden />
+                                        <HugeiconsIcon icon={Clock01Icon} className="size-3" aria-hidden />
                                         {s.minutes} min{s.note ? ` · ${s.note}` : ''}
                                       </span>
                                     </span>
@@ -334,7 +346,7 @@ export default function BookingLayout() {
                     </h2>
                     <fieldset className="grid gap-2 @2xl:grid-cols-2">
                       <legend className="sr-only">Profissional</legend>
-                      {[{ id: ANY, name: 'Qualquer profissional', role: 'O primeiro horário livre, com quem estiver disponível', rating: '', reviews: 0 }, ...eligible].map((p) => {
+                      {[{ id: ANY, name: 'Qualquer profissional', photo: '', role: 'O primeiro horário livre, com quem estiver disponível', rating: '', reviews: 0 }, ...eligible].map((p) => {
                         const checked = p.id === proId
                         return (
                           <label
@@ -359,17 +371,17 @@ export default function BookingLayout() {
                             />
                             {p.id === ANY ? (
                               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-fg-muted">
-                                <Users className="size-4" />
+                                <HugeiconsIcon icon={UserMultipleIcon} aria-hidden className="size-4" />
                               </span>
                             ) : (
-                              <Avatar name={p.name} size="md" />
+                              <Avatar name={p.name} src={p.photo || undefined} size="md" />
                             )}
                             <span className="flex min-w-0 flex-col gap-0.5">
                               <span className="text-sm font-medium">{p.name}</span>
                               <span className="text-xs text-fg-muted">{p.role}</span>
                               {p.rating && (
                                 <span className="flex items-center gap-1 text-xs text-fg-subtle">
-                                  <Star className="size-3 fill-current text-warning" aria-hidden />
+                                  <HugeiconsIcon icon={StarIcon} className="size-3 fill-current text-warning" aria-hidden />
                                   {p.rating} ({p.reviews} avaliações)
                                 </span>
                               )}
@@ -539,12 +551,12 @@ export default function BookingLayout() {
 
                 {stepError && (
                   <p role="alert" className="flex items-center gap-2 text-sm text-error">
-                    <CircleAlert className="size-4 shrink-0" aria-hidden />
+                    <HugeiconsIcon icon={AlertCircleIcon} className="size-4 shrink-0" aria-hidden />
                     {stepError}
                   </p>
                 )}
                 <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-4">
-                  <Button variant="ghost" leftIcon={<ArrowLeft />} disabled={step === 0} onClick={() => go((step - 1) as Step)}>
+                  <Button variant="ghost" leftIcon={<HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden />} disabled={step === 0} onClick={() => go((step - 1) as Step)}>
                     Voltar
                   </Button>
                   {step < 3 ? (

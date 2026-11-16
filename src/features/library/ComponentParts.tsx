@@ -1,16 +1,21 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Box, ExternalLink, FileCode2, Package, Palette, RotateCcw, SquareTerminal } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { BoxIcon, CommandLineIcon, FileCodeIcon, LinkSquare02Icon, PackageIcon, PaintBoardIcon, UndoIcon } from '@hugeicons/core-free-icons'
 import { useSources } from '~/catalog/sources'
 import type { ComponentDefinition, ControlSchema } from '~/catalog/types'
 import { CodePanel } from '~/components/code/CodePanel'
 import { ControlField } from '~/components/preview/ControlField'
 import { PreviewCanvas, PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { Badge, Button, CopyButton, Skeleton, Tooltip } from '~/components/ui'
-import { updateSettings, useSettings } from '~/data/stores/settings'
+import { updateSettings, useSetting } from '~/data/stores/settings'
 import { useResolvedTheme } from '~/components/app/preferences'
+import type { InspectorController } from '~/features/inspector/controller'
+import { InspectorOverlay } from '~/features/inspector/InspectorOverlay'
+import { useInspecting } from '~/features/inspector/use-inspector'
+import { ViewportResizer, type FrameSize } from '~/features/inspector/ViewportResizer'
 import { detectDependencies } from '~/lib/code/dependencies'
-import { cn } from '~/lib/utils'
+import { cn, isTypingTarget } from '~/lib/utils'
 import { A11yReport } from './A11yReport'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,6 +30,10 @@ export function ComponentStage({
   viewportControls = true,
   extraTools,
   vars,
+  inspector,
+  resizable,
+  frameSize: frameSizeProp,
+  onFrameSizeChange,
 }: {
   def: AnyDef
   props: Record<string, unknown>
@@ -33,36 +42,75 @@ export function ComponentStage({
   viewportControls?: boolean
   extraTools?: ReactNode
   vars?: Record<string, string>
+  /** Turns on the Inspecionar tool (Área de testes): hover boxes and editing of any element. */
+  inspector?: InspectorController
+  /** Drag handles on the preview frame set a custom width and height. */
+  resizable?: boolean
+  /** Controlled custom size (the Área de testes keeps it in the URL). */
+  frameSize?: FrameSize | null
+  onFrameSizeChange?: (size: FrameSize | null) => void
 }) {
   const appTheme = useResolvedTheme()
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [viewport, setViewport] = useState<PreviewViewport>('full')
-  const { data: settings } = useSettings()
+  const [localFrame, setLocalFrame] = useState<FrameSize | null>(null)
+  const frameSize = onFrameSizeChange ? (frameSizeProp ?? null) : localFrame
+  const setFrameSize = onFrameSizeChange ?? setLocalFrame
+  const previewBackground = useSetting('previewBackground')
+  const previewOutline = useSetting('previewOutline')
   const previewRoot = useRef<HTMLDivElement>(null)
+  const inspecting = useInspecting(inspector)
   const Preview = def.Preview
+
+  const resetFrame = () => {
+    setViewport('full')
+    setFrameSize(null)
+  }
+  // "I" toggles the inspector while the preview area has focus.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!inspector || (e.key !== 'i' && e.key !== 'I')) return
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented || isTypingTarget(e.target)) return
+    e.preventDefault()
+    inspector.toggle()
+  }
+
   return (
-    <div className="flex min-w-0 flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3" onKeyDown={inspector ? onKeyDown : undefined}>
       <PreviewToolbar
         theme={theme ?? appTheme}
         onThemeChange={setTheme}
-        background={settings.previewBackground}
+        background={previewBackground}
         onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
         viewport={viewportControls ? viewport : undefined}
-        onViewportChange={viewportControls ? setViewport : undefined}
-        outline={settings.previewOutline}
+        onViewportChange={
+          viewportControls
+            ? (v) => {
+                setViewport(v)
+                if (resizable) setFrameSize(null)
+              }
+            : undefined
+        }
+        customSize={resizable ? frameSize : undefined}
+        onCustomSizeReset={resizable ? resetFrame : undefined}
+        outline={previewOutline}
         onOutlineChange={(on) => updateSettings({ previewOutline: on })}
+        inspect={inspector ? inspecting : undefined}
+        onInspectChange={inspector ? (on) => inspector.setEnabled(on) : undefined}
       >
         {extraTools}
       </PreviewToolbar>
       <PreviewCanvas
         theme={theme ?? appTheme}
-        background={settings.previewBackground}
+        background={previewBackground}
         viewport={viewport}
         layout={def.layout ?? 'center'}
         minHeight={minHeight}
         vars={vars}
         label={`Prévia: ${def.name}`}
-        outline={settings.previewOutline}
+        outline={previewOutline}
+        frameSize={resizable ? frameSize : undefined}
+        frameAddon={resizable ? <ViewportResizer size={frameSize} onChange={setFrameSize} onReset={resetFrame} /> : undefined}
+        overlay={inspector ? <InspectorOverlay controller={inspector} root={previewRoot} /> : undefined}
       >
         <div ref={previewRoot} className="contents">
           <Preview key={revision} {...props} />
@@ -141,7 +189,7 @@ export function PropsPanel({
           <h2 className="text-sm font-medium text-fg">Propriedades</h2>
           {changedCount > 0 && <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterada' : 'alteradas'}</Badge>}
         </div>
-        <Button variant="ghost" size="sm" leftIcon={<RotateCcw />} onClick={onReset} disabled={changedCount === 0}>
+        <Button variant="ghost" size="sm" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} onClick={onReset} disabled={changedCount === 0}>
           Voltar ao padrão
         </Button>
       </div>
@@ -188,7 +236,7 @@ export function ComponentCode({
             aria-label="Abrir no editor de código"
             className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <SquareTerminal className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={CommandLineIcon} className="size-3.5" aria-hidden />
           </Link>
         </Tooltip>
       }
@@ -225,7 +273,7 @@ export function DependencyList({ def }: { def: AnyDef }) {
       <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
         {packages.map((d) => (
           <li key={d.name} className="flex items-start gap-3 px-3 py-2.5">
-            <Package className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+            <HugeiconsIcon icon={PackageIcon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
                 <a
@@ -244,13 +292,13 @@ export function DependencyList({ def }: { def: AnyDef }) {
         ))}
         {local.map((d) => (
           <li key={d.name} className="flex items-center gap-3 px-3 py-2.5">
-            <FileCode2 className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+            <HugeiconsIcon icon={FileCodeIcon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
             <span className="font-mono text-sm text-fg-muted">{d.name}</span>
             <Badge className="ml-auto">incluído</Badge>
           </li>
         ))}
         <li className="flex items-start gap-3 px-3 py-2.5">
-          <Palette className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+          <HugeiconsIcon icon={PaintBoardIcon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
           <div className="flex flex-col gap-0.5">
             <span className="text-sm text-fg">Tokens de design do THOTH (cores, fontes e espaçamentos)</span>
             <span className="text-xs text-fg-subtle">
@@ -321,9 +369,9 @@ export function ReferenceLink({ def }: { def: AnyDef }) {
       rel="noreferrer"
       className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors hover:border-border-strong"
     >
-      <Box className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+      <HugeiconsIcon icon={BoxIcon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
       <span className="min-w-0 flex-1 truncate text-sm text-fg">{def.reference.label}</span>
-      <ExternalLink className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
+      <HugeiconsIcon icon={LinkSquare02Icon} className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
     </a>
   )
 }

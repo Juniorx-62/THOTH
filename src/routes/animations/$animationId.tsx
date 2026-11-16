@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { MotionConfig } from 'motion/react'
-import { Hand, Pause, Play, Repeat, RotateCcw, TriangleAlert } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, HandIcon, PauseIcon, PlayIcon, RepeatIcon, UndoIcon } from '@hugeicons/core-free-icons'
 import { getAnimation } from '~/catalog'
+import { lazySources } from '~/catalog/animations/definitions/code-defaults'
 import { easings, getEasing } from '~/catalog/animations/runtime'
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams, Control } from '~/catalog/types'
@@ -13,7 +15,7 @@ import { ControlField } from '~/components/preview/ControlField'
 import { PreviewCanvas, PreviewToolbar, type PreviewTheme } from '~/components/preview/PreviewCanvas'
 import { Badge, Button, Kbd, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
-import { updateSettings, useSettings } from '~/data/stores/settings'
+import { updateSettings, useSetting } from '~/data/stores/settings'
 import { EasingCurve } from '~/features/animations/EasingCurve'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useHotkeys } from '~/lib/hotkeys'
@@ -33,6 +35,7 @@ export const Route = createFileRoute('/animations/$animationId')({
 const triggerHint = {
   hover: 'Passe o mouse sobre o elemento da prévia para ver o efeito.',
   press: 'Clique ou toque no elemento da prévia para ver o efeito.',
+  drag: 'Arraste o elemento da prévia com o mouse ou o dedo (ou use as setas do teclado) para ver o efeito.',
   scroll: 'Role dentro da prévia para controlar o efeito.',
 }
 
@@ -41,7 +44,8 @@ function AnimationDetail() {
   const def = getAnimation(id)!
   const reduced = useReducedMotionPreference()
   const appTheme = useResolvedTheme()
-  const { data: settings } = useSettings()
+  const motionPreference = useSetting('motion')
+  const previewBackground = useSetting('previewBackground')
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [params, setParams] = useState<AnimationParams>(def.defaults)
   const [playing, setPlaying] = useState(!reduced)
@@ -74,7 +78,10 @@ function AnimationDetail() {
   useHotkeys({ ' ': () => (playing ? setPlaying(false) : play()), r: restart }, { enabled: timeline })
 
   const set = (k: string, v: unknown) => setParams((p) => ({ ...p, [k]: v as never }))
-  const code = useMemo(() => def.code(params), [def, params])
+  // Some effects download their source after the page is up: re-run when it arrives.
+  const sourcesLoaded = useSyncExternalStore(lazySources.subscribe, lazySources.version, () => 0)
+  useEffect(() => lazySources.loadAll(), [])
+  const code = useMemo(() => def.code(params), [def, params, sourcesLoaded])
   const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
   const category = findAnimationCategory(def.category)
   const Demo = def.Demo
@@ -95,7 +102,7 @@ function AnimationDetail() {
       <header className="flex flex-wrap items-start justify-between gap-4 pb-6">
         <div className="flex max-w-2xl flex-col gap-2">
           <Link to="/animations" search={{ category: def.category }} className="inscription inline-flex w-fit items-center gap-1.5 text-fg-subtle hover:text-fg">
-            {category && <category.icon className="size-3" aria-hidden />}
+            {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
             {category?.name}
           </Link>
           <h1 className="text-xl font-semibold tracking-tight text-fg">{def.name}</h1>
@@ -116,9 +123,9 @@ function AnimationDetail() {
 
       {reduced && (
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2.5 text-sm">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
+          <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
           <p className="text-fg-muted">
-            {settings.motion === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema'} pede movimento reduzido, por isso esta demonstração não começa sozinha.
+            {motionPreference === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema'} pede movimento reduzido, por isso esta demonstração não começa sozinha.
             {timeline ? ' Clique em Reproduzir quando quiser ver o efeito.' : ' Interaja com a prévia para ver o efeito.'}
           </p>
         </div>
@@ -130,7 +137,7 @@ function AnimationDetail() {
             <PreviewToolbar
               theme={theme ?? appTheme}
               onThemeChange={setTheme}
-              background={settings.previewBackground}
+              background={previewBackground}
               onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
             >
               <div className="ml-auto flex items-center gap-1.5">
@@ -139,7 +146,7 @@ function AnimationDetail() {
                     <Button
                       size="sm"
                       variant={playing ? 'secondary' : 'primary'}
-                      leftIcon={playing ? <Pause /> : <Play />}
+                      leftIcon={playing ? <HugeiconsIcon icon={PauseIcon} aria-hidden /> : <HugeiconsIcon icon={PlayIcon} aria-hidden />}
                       onClick={() => (playing ? setPlaying(false) : play())}
                       aria-keyshortcuts="Space"
                     >
@@ -147,18 +154,18 @@ function AnimationDetail() {
                     </Button>
                     <Tooltip content="Reiniciar" shortcut="R">
                       <Button size="icon-sm" variant="secondary" aria-label="Reiniciar" onClick={restart}>
-                        <RotateCcw />
+                        <HugeiconsIcon icon={UndoIcon} aria-hidden />
                       </Button>
                     </Tooltip>
                     <Tooltip content={loop ? 'Repetir: ligado' : 'Repetir: desligado (toca uma vez)'}>
                       <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Repetir" aria-pressed={loop} onClick={() => setLoop(!loop)}>
-                        <Repeat className={cn(!loop && 'opacity-50')} />
+                        <HugeiconsIcon icon={RepeatIcon} aria-hidden className={cn(!loop && 'opacity-50')} />
                       </Button>
                     </Tooltip>
                   </>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 text-xs text-fg-subtle">
-                    <Hand className="size-3.5" aria-hidden /> {triggerHint[def.trigger as keyof typeof triggerHint]}
+                    <HugeiconsIcon icon={HandIcon} className="size-3.5" aria-hidden /> {triggerHint[def.trigger as keyof typeof triggerHint]}
                   </span>
                 )}
               </div>
@@ -167,7 +174,7 @@ function AnimationDetail() {
             <MotionConfig reducedMotion={motionAllowed || !timeline ? 'never' : 'always'}>
               <PreviewCanvas
                 theme={theme ?? appTheme}
-                background={settings.previewBackground}
+                background={previewBackground}
                 minHeight="clamp(260px, 30vw + 120px, 380px)"
                 allowMotion={motionAllowed || !timeline}
                 label={`Demonstração: ${def.name}`}
@@ -209,7 +216,7 @@ function AnimationDetail() {
               <Button
                 variant="ghost"
                 size="sm"
-                leftIcon={<RotateCcw />}
+                leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
                 disabled={!changed}
                 onClick={() => {
                   setParams(def.defaults)

@@ -1,27 +1,28 @@
-import { BarChart3, FolderKanban, Gauge, Plus, Settings, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, ChartColumnIcon, DashboardSpeed02Icon, FolderKanbanIcon, Settings01Icon, UserMultipleIcon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { LineChart } from '../../components/line-chart/LineChart'
 import { AppFrame, Avatar, Panel, Stat, StatusPill } from '../parts'
 
 const nav = [
-  { label: 'Visão geral', icon: <Gauge />, active: true },
-  { label: 'Projetos', icon: <FolderKanban /> },
-  { label: 'Equipe', icon: <Users /> },
-  { label: 'Relatórios', icon: <BarChart3 /> },
-  { label: 'Configurações', icon: <Settings /> },
+  { label: 'Visão geral', icon: <HugeiconsIcon icon={DashboardSpeed02Icon} aria-hidden />, active: true },
+  { label: 'Projetos', icon: <HugeiconsIcon icon={FolderKanbanIcon} aria-hidden /> },
+  { label: 'Equipe', icon: <HugeiconsIcon icon={UserMultipleIcon} aria-hidden /> },
+  { label: 'Relatórios', icon: <HugeiconsIcon icon={ChartColumnIcon} aria-hidden /> },
+  { label: 'Configurações', icon: <HugeiconsIcon icon={Settings01Icon} aria-hidden /> },
 ]
 
 const deploys = [
-  { name: 'web-app', who: 'Ana Souza', when: 'há 4 min', status: 'Active' as const },
-  { name: 'api-gateway', who: 'Rafael Lima', when: 'há 22 min', status: 'Active' as const },
-  { name: 'docs', who: 'Carla Mendes', when: 'há 1 h', status: 'Draft' as const },
-  { name: 'billing', who: 'Diego Martins', when: 'há 3 h', status: 'Suspended' as const },
+  { name: 'web-app', who: 'Ana Souza', photo: '/fotos/pessoas/ana.webp', when: 'há 4 min', status: 'Active' as const },
+  { name: 'api-gateway', who: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', when: 'há 22 min', status: 'Active' as const },
+  { name: 'docs', who: 'Carla Mendes', photo: '/fotos/pessoas/carla.webp', when: 'há 1 h', status: 'Draft' as const },
+  { name: 'billing', who: 'Diego Martins', photo: '/fotos/pessoas/diego.webp', when: 'há 3 h', status: 'Suspended' as const },
 ]
 
 /** Overview dashboard: KPI row, trend chart, activity list. */
 export default function DashboardLayout() {
   return (
-    <AppFrame nav={nav} title="Visão geral" actions={<Button size="sm" leftIcon={<Plus />}>Novo projeto</Button>}>
+    <AppFrame nav={nav} title="Visão geral" actions={<Button size="sm" leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />}>Novo projeto</Button>}>
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3 @4xl:grid-cols-4">
           <Stat label="Publicações" value="1.284" delta="+12% vs. semana passada" />
@@ -43,7 +44,7 @@ export default function DashboardLayout() {
             <ul className="flex flex-col divide-y divide-border">
               {deploys.map((d, i) => (
                 <li key={d.name} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-                  <Avatar name={d.who} tone={i} size={26} />
+                  <Avatar name={d.who} src={d.photo} tone={i} size={26} />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-medium">{d.name}</span>
                     <span className="text-xs text-fg-subtle">

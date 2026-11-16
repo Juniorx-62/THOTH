@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { ArrowDown, ArrowUp, ChevronsUpDown, Ellipsis } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown02Icon, ArrowUp02Icon, MoreHorizontalIcon, UnfoldMoreIcon } from '@hugeicons/core-free-icons'
 import { DropdownMenu } from '../dropdown-menu/DropdownMenu'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -129,7 +130,7 @@ export function DataTable<T extends { id: string }>({
             {columns.map((col) => {
               const active = sort?.key === col.key
               const ariaSort = active ? (sort?.dir === 'asc' ? 'ascending' : 'descending') : col.sortable ? 'none' : undefined
-              const Icon = !active ? ChevronsUpDown : sort?.dir === 'asc' ? ArrowUp : ArrowDown
+              const Icon = !active ? UnfoldMoreIcon : sort?.dir === 'asc' ? ArrowUp02Icon : ArrowDown02Icon
               return (
                 <th
                   key={col.key}
@@ -154,7 +155,7 @@ export function DataTable<T extends { id: string }>({
                       )}
                     >
                       {col.header}
-                      <Icon className={cx('size-3', !active && 'opacity-50')} aria-hidden />
+                      <HugeiconsIcon icon={Icon} className={cx('size-3', !active && 'opacity-50')} aria-hidden />
                     </button>
                   ) : (
                     col.header
@@ -272,7 +273,7 @@ function RowActions({ actions, label }: { actions: RowAction[]; label: string })
           items={menu.map((a) => ({ label: a.label, icon: a.icon, onSelect: a.onSelect, destructive: a.destructive, disabled: a.disabled }))}
         >
           <button type="button" aria-label={`Mais ações: ${label}`} className={iconButton}>
-            <Ellipsis />
+            <HugeiconsIcon icon={MoreHorizontalIcon} aria-hidden />
           </button>
         </DropdownMenu>
       )}

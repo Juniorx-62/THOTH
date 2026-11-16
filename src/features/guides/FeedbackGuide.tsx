@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { CreditCard, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { CreditCardIcon, Delete02Icon } from '@hugeicons/core-free-icons'
 import { Alert } from '~/catalog/components/alert/Alert'
 import { StatusBadge } from '~/catalog/components/badge/StatusBadge'
 import { Button } from '~/catalog/components/button/Button'
@@ -96,7 +97,7 @@ function Demo({ level }: { level: Level }) {
         <Alert
           tone="warning"
           appearance="accent"
-          icon={<CreditCard />}
+          icon={<HugeiconsIcon icon={CreditCardIcon} aria-hidden />}
           title="Seu último pagamento não foi aprovado"
           compact
           actions={
@@ -157,7 +158,7 @@ function Demo({ level }: { level: Level }) {
         <div className="flex flex-col items-start gap-2">
           <Button
             variant="destructive"
-            leftIcon={<Trash2 />}
+            leftIcon={<HugeiconsIcon icon={Delete02Icon} aria-hidden />}
             onClick={async () => {
               const ok = await confirm({
                 title: 'Excluir “Campanha de Natal”?',

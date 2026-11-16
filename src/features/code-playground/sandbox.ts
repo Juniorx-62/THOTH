@@ -7,7 +7,7 @@
  * and the app only accepts messages whose source is that iframe.
  */
 import type { SnippetFile } from '~/data/types'
-import { KNOWN_VERSIONS, packageName } from '~/lib/code/dependencies'
+import { KNOWN_VERSIONS, detectDependencies, packageName } from '~/lib/code/dependencies'
 import brandTailwind from '@brand/tokens/tailwind.css?raw'
 import brandColors from '@brand/tokens/colors.css?raw'
 import brandType from '@brand/tokens/typography.css?raw'
@@ -31,14 +31,20 @@ export interface ResolvedDependency {
   version?: string
 }
 
+/**
+ * Packages so large that the sandbox asks esm.sh only for the names the code
+ * imports (`?exports=`): the whole Hugeicons set is about 6 MB, a few icons ~1 KB.
+ */
+const TREE_SHAKEN = new Set(['@hugeicons/core-free-icons'])
+
 /** esm.sh URL for a bare specifier, pinned to THOTH's versions when known. */
-export function cdnUrl(specifier: string): string {
+export function cdnUrl(specifier: string, only?: string[]): string {
   const pkg = packageName(specifier)
   const sub = specifier.slice(pkg.length)
   const version = KNOWN_VERSIONS[pkg]
   const at = version ? `${pkg}@${version}` : pkg
-  const deps = pkg === 'react' ? '' : `?deps=react@${REACT},react-dom@${REACT}`
-  return `https://esm.sh/${at}${sub}${deps}`
+  const query = [pkg === 'react' ? '' : `deps=react@${REACT},react-dom@${REACT}`, only?.length ? `exports=${only.join(',')}` : ''].filter(Boolean).join('&')
+  return `https://esm.sh/${at}${sub}${query ? `?${query}` : ''}`
 }
 
 const REQUIRE_RE = /require\(\s*["']([^"']+)["']\s*\)/g
@@ -55,8 +61,16 @@ export async function compileReact(files: SnippetFile[]): Promise<CompileResult>
   const { transform } = await import('sucrase')
   const modules: Record<string, string> = {}
   const bare = new Set<string>(['react', 'react/jsx-runtime', 'react-dom/client'])
+  // Named imports of the tree-shaken packages (null: something needs the whole module).
+  const named = new Map<string, Set<string> | null>()
   for (const f of files) {
     if (!/\.(t|j)sx?$/.test(f.name)) continue
+    for (const d of detectDependencies(f.content)) {
+      if (d.kind !== 'package' || !TREE_SHAKEN.has(d.name) || named.get(d.name) === null) continue
+      const names = d.imported.filter((n) => /^[A-Za-z_$][\w$]*$/.test(n))
+      if (!names.length || names.length !== d.imported.length) named.set(d.name, null)
+      else named.set(d.name, new Set([...(named.get(d.name) ?? []), ...names]))
+    }
     try {
       const isTs = /\.tsx?$/.test(f.name)
       const out = transform(f.content, {
@@ -80,7 +94,10 @@ export async function compileReact(files: SnippetFile[]): Promise<CompileResult>
       }
     }
   }
-  const dependencies = [...bare].sort().map((s) => ({ specifier: s, url: cdnUrl(s), version: KNOWN_VERSIONS[packageName(s)] }))
+  const dependencies = [...bare].sort().map((s) => {
+    const only = s === packageName(s) ? named.get(s) : null
+    return { specifier: s, url: cdnUrl(s, only ? [...only].sort() : undefined), version: KNOWN_VERSIONS[packageName(s)] }
+  })
   return { ok: true, modules, dependencies }
 }
 
@@ -105,6 +122,14 @@ const consoleBridge = `(() => {
     console[level] = (...args) => { send(level, args); original(...args); };
   }
   window.__thothSend = send;
+  // Theme switches arrive as messages (no reload): repaint, then confirm on the next frame.
+  addEventListener('message', (e) => {
+    const t = e.source === parent && e.data && e.data.__thothTheme;
+    if (t !== 'dark' && t !== 'light') return;
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t;
+    requestAnimationFrame(() => parent.postMessage({ __thothThemeAck: t }, '*'));
+  });
   addEventListener('error', (e) => send('error', [e.message + (e.lineno ? ' (linha ' + e.lineno + ')' : '')]));
   addEventListener('unhandledrejection', (e) => send('error', ['Promessa rejeitada sem tratamento: ' + fmt(e.reason)]));
 })();`

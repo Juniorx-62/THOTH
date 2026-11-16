@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { Bell, CreditCard, KeyRound, Palette, Shield, User } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { CreditCardIcon, Key01Icon, Notification01Icon, PaintBoardIcon, Shield01Icon, UserIcon } from '@hugeicons/core-free-icons'
 import { TextField } from '../../components/input/Input'
 import { Switch } from '../../components/switch/Switch'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -9,12 +10,12 @@ import { useDirty } from '../../components/save-bar/use-dirty'
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
 const sections = [
-  { id: 'profile', label: 'Perfil', icon: User, title: 'Perfil', description: 'Como as pessoas do espaço de trabalho veem você.' },
-  { id: 'appearance', label: 'Aparência', icon: Palette, title: 'Aparência', description: 'Tema e densidade neste dispositivo.' },
-  { id: 'notifications', label: 'Notificações', icon: Bell, title: 'Notificações', description: 'Escolha o que chega à sua caixa de entrada.' },
-  { id: 'security', label: 'Segurança', icon: Shield, title: 'Segurança', description: 'Proteção de acesso para a sua conta.' },
-  { id: 'api', label: 'Chaves de API', icon: KeyRound, title: 'Chaves de API', description: 'Tokens para scripts e integrações.' },
-  { id: 'billing', label: 'Cobrança', icon: CreditCard, title: 'Cobrança', description: 'Plano, faturas e forma de pagamento.' },
+  { id: 'profile', label: 'Perfil', icon: UserIcon, title: 'Perfil', description: 'Como as pessoas do espaço de trabalho veem você.' },
+  { id: 'appearance', label: 'Aparência', icon: PaintBoardIcon, title: 'Aparência', description: 'Tema e densidade neste dispositivo.' },
+  { id: 'notifications', label: 'Notificações', icon: Notification01Icon, title: 'Notificações', description: 'Escolha o que chega à sua caixa de entrada.' },
+  { id: 'security', label: 'Segurança', icon: Shield01Icon, title: 'Segurança', description: 'Proteção de acesso para a sua conta.' },
+  { id: 'api', label: 'Chaves de API', icon: Key01Icon, title: 'Chaves de API', description: 'Tokens para scripts e integrações.' },
+  { id: 'billing', label: 'Cobrança', icon: CreditCardIcon, title: 'Cobrança', description: 'Plano, faturas e forma de pagamento.' },
 ] as const
 
 type SectionId = (typeof sections)[number]['id']
@@ -102,7 +103,7 @@ export default function SettingsLayout() {
                 active === s.id ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg',
               )}
             >
-              <s.icon className="size-4" aria-hidden /> {s.label}
+              <HugeiconsIcon icon={s.icon} className="size-4" aria-hidden /> {s.label}
               {dirtySections.has(s.id) && <span aria-label="Alterações não salvas" className="ml-auto size-1.5 rounded-full bg-warning" />}
             </button>
           ))}

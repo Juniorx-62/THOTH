@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Delete02Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { ConfirmProvider, useConfirm } from './Confirm'
 import { SaveBar } from '../save-bar/SaveBar'
@@ -52,7 +53,7 @@ function ConfirmDemo({ kind, tone, typeToConfirm, async, fail }: ConfirmDemoProp
   }
   return (
     <div className="flex flex-col items-center gap-3">
-      <Button variant={tone === 'danger' && kind === 'confirm' ? 'destructive' : 'primary'} leftIcon={tone === 'danger' && kind === 'confirm' ? <Trash2 /> : undefined} onClick={run}>
+      <Button variant={tone === 'danger' && kind === 'confirm' ? 'destructive' : 'primary'} leftIcon={tone === 'danger' && kind === 'confirm' ? <HugeiconsIcon icon={Delete02Icon} aria-hidden /> : undefined} onClick={run}>
         {kind === 'alert' ? 'Exportar membros' : tone === 'danger' ? 'Excluir projeto' : 'Publicar'}
       </Button>
       <p className="h-5 font-mono text-xs text-fg-subtle" aria-live="polite">

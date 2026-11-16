@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Check, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -63,7 +64,7 @@ export function Stepper({ steps, current, orientation = 'horizontal', onStepClic
                 markerStyle[state],
               )}
             >
-              {state === 'complete' ? <Check className="size-3.5" strokeWidth={2.5} /> : state === 'error' ? <X className="size-3.5" strokeWidth={2.5} /> : i + 1}
+              {state === 'complete' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-3.5" strokeWidth={2.5} /> : state === 'error' ? <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3.5" strokeWidth={2.5} /> : i + 1}
             </span>
           )
           const text = (

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useMatches } from '@tanstack/react-router'
 import { cn } from '~/lib/utils'
-import { House, Keyboard, Menu, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Home01Icon, KeyboardIcon, Menu01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { Breadcrumbs, Tooltip } from '~/components/ui'
 import { ThothSymbol } from '~/components/brand/Logo'
 import { useShell } from './shell-context'
@@ -58,7 +59,7 @@ export function Header() {
         aria-expanded={mobileNavOpen}
         className="-ml-1.5 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
       >
-        <Menu className="size-4" aria-hidden />
+        <HugeiconsIcon icon={Menu01Icon} className="size-4" aria-hidden />
       </button>
       <Link to="/" aria-label="THOTH: início" className="grid size-8 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
         <ThothSymbol size={20} />
@@ -67,7 +68,7 @@ export function Header() {
       <Breadcrumbs
         className="min-w-0 flex-1"
         maxItems={3}
-        items={[{ label: 'Início', href: '/', icon: <House aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
+        items={[{ label: 'Início', href: '/', icon: <HugeiconsIcon icon={Home01Icon} aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
         renderLink={(crumb, className) => (
           <Link
             to={crumb.href!}
@@ -87,7 +88,7 @@ export function Header() {
           aria-label="Buscar"
           className="grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
         >
-          <Search className="size-4" aria-hidden />
+          <HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />
         </button>
         <Tooltip content="Atalhos de teclado" shortcut="?" side="bottom">
           <button
@@ -96,7 +97,7 @@ export function Header() {
             aria-label="Atalhos de teclado"
             className="hidden size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring sm:pointer-fine:grid"
           >
-            <Keyboard className="size-4" aria-hidden />
+            <HugeiconsIcon icon={KeyboardIcon} className="size-4" aria-hidden />
           </button>
         </Tooltip>
       </div>

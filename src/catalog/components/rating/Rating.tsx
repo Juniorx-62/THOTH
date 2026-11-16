@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Star, type LucideIcon } from 'lucide-react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+import { StarIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -25,8 +26,8 @@ export interface RatingProps {
   labels?: string[]
   /** Show the number beside the stars ("4,5"). */
   showValue?: boolean
-  /** Drawn for each step; any Lucide icon works (Heart, ThumbsUp…). */
-  icon?: LucideIcon
+  /** Drawn for each step; any Hugeicons icon works (FavouriteIcon, ThumbsUpIcon…). */
+  icon?: IconSvgElement
   /** Sends the value with a form. */
   name?: string
   className?: string
@@ -60,7 +61,7 @@ export function Rating({
   size = 'md',
   labels,
   showValue = false,
-  icon: Icon = Star,
+  icon: Icon = StarIcon,
   name,
   className,
 }: RatingProps) {
@@ -112,9 +113,9 @@ export function Rating({
     const fill = Math.min(1, Math.max(0, shown - i))
     return (
       <span key={i} aria-hidden className="relative inline-flex">
-        <Icon className={cx(s.icon, 'text-fg-subtle/45')} strokeWidth={1.5} />
+        <HugeiconsIcon icon={Icon} aria-hidden className={cx(s.icon, 'text-fg-subtle/45')} strokeWidth={1.5} />
         <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-          <Icon
+          <HugeiconsIcon icon={Icon} aria-hidden
             className={cx(s.icon, 'max-w-none transition-colors duration-150', hover !== null && interactive ? 'text-accent/75' : 'text-accent')}
             fill="currentColor"
             strokeWidth={1.5}

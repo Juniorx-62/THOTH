@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -108,7 +109,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
                   aria-label={`Remover ${o?.label ?? v}`}
                   className="grid size-4 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg"
                 >
-                  <X className="size-3" aria-hidden />
+                  <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
                 </button>
               </li>
             )

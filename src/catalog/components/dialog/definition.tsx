@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Delete02Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
@@ -45,7 +46,7 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
     const close = () => setOpen(false)
     return (
       <>
-        <Button variant={kind === 'confirm' ? 'destructive' : 'secondary'} leftIcon={kind === 'confirm' ? <Trash2 /> : undefined} onClick={() => {
+        <Button variant={kind === 'confirm' ? 'destructive' : 'secondary'} leftIcon={kind === 'confirm' ? <HugeiconsIcon icon={Delete02Icon} aria-hidden /> : undefined} onClick={() => {
           setEdited(false)
           setOpen(true)
         }}>

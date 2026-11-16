@@ -1,28 +1,23 @@
 import { useEffect, useId, useState } from 'react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import {
-  Backpack,
-  Check,
-  ChevronDown,
-  CircleCheck,
-  Coffee,
-  Copy,
-  CreditCard,
-  FileText,
-  Glasses,
-  MapPin,
-  PackageSearch,
-  QrCode,
-  Receipt,
-  RotateCcw,
-  Search,
-  Shirt,
-  ShoppingBag,
-  Star,
-  Undo2,
-  Watch,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+  ArrowDown01Icon,
+  Cancel01Icon,
+  CheckmarkCircle02Icon,
+  Copy01Icon,
+  CreditCardIcon,
+  File02Icon,
+  Location01Icon,
+  PackageSearchIcon,
+  QrCodeIcon,
+  ReceiptDollarIcon,
+  Search01Icon,
+  ShoppingBag01Icon,
+  StarIcon,
+  Tick02Icon,
+  Undo03Icon,
+  UndoIcon,
+} from '@hugeicons/core-free-icons'
 import { StatusBadge, type BadgeTone } from '../../components/badge/StatusBadge'
 import { Button } from '../../components/button/Button'
 import { Input } from '../../components/input/Input'
@@ -47,8 +42,8 @@ interface OrderItem {
   detail?: string
   qty: number
   price: number
-  icon: LucideIcon
-  tint: string
+  /** Square product photo (thumbnail). */
+  photo: string
 }
 
 interface Order {
@@ -60,7 +55,7 @@ interface Order {
   items: OrderItem[]
   shipping: number
   discount?: { label: string; value: number }
-  payment: { icon: LucideIcon; text: string }
+  payment: { icon: IconSvgElement; text: string }
   address: string
   tracking?: { code: string; carrier: string; events: TimelineEvent[] }
   invoice?: { number: string; issued: string; key: string }
@@ -68,8 +63,9 @@ interface Order {
   returnUntil?: string
 }
 
-const shirt = (detail: string, qty = 1): OrderItem => ({ name: 'Camiseta Essencial', detail, qty, price: 129.9, icon: Shirt, tint: 'bg-chart-1/14 text-chart-1' })
-const mug = (qty = 1): OrderItem => ({ name: 'Caneca de cerâmica 350 ml', qty, price: 59.9, icon: Coffee, tint: 'bg-chart-3/14 text-chart-3' })
+/* Product photos from public/fotos/produtos (credits in public/fotos/CREDITOS.md). */
+const shirt = (detail: string, photo: string, qty = 1): OrderItem => ({ name: 'Camiseta Essencial', detail, qty, price: 129.9, photo })
+const mug = (qty = 1): OrderItem => ({ name: 'Caneca de cerâmica 350 ml', qty, price: 59.9, photo: '/fotos/produtos/caneca-p.webp' })
 const ADDRESS = 'Rua das Laranjeiras, 120, ap. 32 · Pinheiros, São Paulo, SP · 05422-000'
 
 const seed: Order[] = [
@@ -78,9 +74,9 @@ const seed: Order[] = [
     date: '12/11/2026',
     status: 'shipped',
     headline: 'Chega hoje, até as 18h',
-    items: [shirt('Azul-anil, M', 2), mug()],
+    items: [shirt('Azul-anil, M', '/fotos/produtos/camiseta-azul-anil-frente-p.webp', 2), mug()],
     shipping: 0,
-    payment: { icon: CreditCard, text: 'Cartão Visa final 4242 em 3x de R$ 106,57' },
+    payment: { icon: CreditCardIcon, text: 'Cartão Visa final 4242 em 3x de R$ 106,57' },
     address: ADDRESS,
     tracking: {
       code: 'NW482310BR',
@@ -101,9 +97,9 @@ const seed: Order[] = [
     date: '10/11/2026',
     status: 'awaiting',
     headline: 'Pague o boleto até 16/11 para garantir o pedido',
-    items: [{ name: 'Mochila Trilha 25 L', detail: 'Grafite', qty: 1, price: 289.9, icon: Backpack, tint: 'bg-chart-5/18 text-chart-5' }],
+    items: [{ name: 'Mochila Trilha 25 L', detail: 'Grafite', qty: 1, price: 289.9, photo: '/fotos/produtos/mochila-p.webp' }],
     shipping: 18.9,
-    payment: { icon: Receipt, text: 'Boleto bancário, vence em 16/11/2026' },
+    payment: { icon: ReceiptDollarIcon, text: 'Boleto bancário, vence em 16/11/2026' },
     address: ADDRESS,
     boleto: '34191.79001 01043.510047 91020.150008 1 91070000030880',
     tracking: {
@@ -122,10 +118,10 @@ const seed: Order[] = [
     date: '28/10/2026',
     status: 'delivered',
     headline: 'Entregue em 02/11/2026',
-    items: [{ name: 'Óculos de sol Horizonte', qty: 1, price: 199.9, icon: Glasses, tint: 'bg-chart-2/16 text-chart-2' }, shirt('Areia, P')],
+    items: [{ name: 'Óculos de sol Horizonte', qty: 1, price: 199.9, photo: '/fotos/produtos/oculos-de-sol-p.webp' }, shirt('Areia, P', '/fotos/produtos/camiseta-areia-frente-p.webp')],
     shipping: 0,
     discount: { label: 'Cupom PRIMEIRACOMPRA', value: 33 },
-    payment: { icon: QrCode, text: 'Pix, pago em 28/10/2026' },
+    payment: { icon: QrCodeIcon, text: 'Pix, pago em 28/10/2026' },
     address: ADDRESS,
     invoice: { number: '000.479.520', issued: '28/10/2026 às 10:12', key: '3526 1012 3456 7800 0190 5500 1000 4795 2010 0004 7952' },
     returnUntil: '02/12/2026',
@@ -135,9 +131,9 @@ const seed: Order[] = [
     date: '15/10/2026',
     status: 'delivered',
     headline: 'Entregue em 19/10/2026',
-    items: [{ name: 'Relógio Clássico', detail: 'Pulseira de couro', qty: 1, price: 349.9, icon: Watch, tint: 'bg-chart-1/14 text-chart-1' }],
+    items: [{ name: 'Relógio Clássico', detail: 'Pulseira de couro', qty: 1, price: 349.9, photo: '/fotos/produtos/relogio-p.webp' }],
     shipping: 0,
-    payment: { icon: CreditCard, text: 'Cartão Mastercard final 5454 em 10x de R$ 34,99' },
+    payment: { icon: CreditCardIcon, text: 'Cartão Mastercard final 5454 em 10x de R$ 34,99' },
     address: ADDRESS,
     invoice: { number: '000.476.100', issued: '15/10/2026 às 16:40', key: '3526 1012 3456 7800 0190 5500 1000 4761 0010 0004 7610' },
   },
@@ -148,7 +144,7 @@ const seed: Order[] = [
     headline: 'Cancelado a seu pedido. O reembolso de R$ 132,70 caiu no Pix em 23/09.',
     items: [mug(2)],
     shipping: 12.9,
-    payment: { icon: QrCode, text: 'Pix, reembolsado em 23/09/2026' },
+    payment: { icon: QrCodeIcon, text: 'Pix, reembolsado em 23/09/2026' },
     address: ADDRESS,
   },
 ]
@@ -233,8 +229,8 @@ function OrderCard({
         <div className="flex items-center gap-3">
           <ul aria-label="Produtos" className="flex -space-x-2">
             {order.items.map((i) => (
-              <li key={i.name} className={cx('grid size-12 place-items-center rounded-lg border-2 border-surface', i.tint)}>
-                <i.icon className="size-5" strokeWidth={1.5} aria-hidden />
+              <li key={i.name} className="relative size-12 overflow-hidden rounded-lg border-2 border-surface bg-muted">
+                <img src={i.photo} alt="" width={48} height={48} loading="lazy" decoding="async" className="size-full object-cover" />
                 <span className="sr-only">
                   {i.qty} × {i.name}
                 </span>
@@ -252,27 +248,27 @@ function OrderCard({
 
         <div className="flex flex-wrap gap-2">
           {order.status === 'awaiting' && order.boleto && (
-            <Button size="sm" leftIcon={copied === 'boleto' ? <Check /> : <Copy />} onClick={() => copy(order.boleto!.replace(/\D/g, ''), 'boleto')}>
+            <Button size="sm" leftIcon={copied === 'boleto' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={() => copy(order.boleto!.replace(/\D/g, ''), 'boleto')}>
               {copied === 'boleto' ? 'Código copiado' : 'Copiar código do boleto'}
             </Button>
           )}
           {order.status !== 'awaiting' && (
-            <Button size="sm" variant={order.status === 'delivered' || order.status === 'cancelled' ? 'primary' : 'secondary'} leftIcon={<ShoppingBag />} onClick={() => onBuyAgain(order)}>
+            <Button size="sm" variant={order.status === 'delivered' || order.status === 'cancelled' ? 'primary' : 'secondary'} leftIcon={<HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />} onClick={() => onBuyAgain(order)}>
               Comprar de novo
             </Button>
           )}
           {order.invoice && order.status !== 'cancelled' && (
-            <Button size="sm" variant="secondary" leftIcon={<FileText />} aria-expanded={panel === 'invoice'} aria-controls={`${base}-panel`} onClick={() => toggle('invoice')}>
+            <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={File02Icon} aria-hidden />} aria-expanded={panel === 'invoice'} aria-controls={`${base}-panel`} onClick={() => toggle('invoice')}>
               Ver nota fiscal
             </Button>
           )}
           {order.status === 'delivered' && !rated && (
-            <Button size="sm" variant="secondary" leftIcon={<Star />} aria-expanded={panel === 'rate'} aria-controls={`${base}-panel`} onClick={() => toggle('rate')}>
+            <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={StarIcon} aria-hidden />} aria-expanded={panel === 'rate'} aria-controls={`${base}-panel`} onClick={() => toggle('rate')}>
               Avaliar a compra
             </Button>
           )}
           {order.status === 'delivered' && order.returnUntil && !returnAsked && (
-            <Button size="sm" variant="secondary" leftIcon={<RotateCcw />} aria-expanded={panel === 'return'} aria-controls={`${base}-panel`} onClick={() => toggle('return')}>
+            <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} aria-expanded={panel === 'return'} aria-controls={`${base}-panel`} onClick={() => toggle('return')}>
               Pedir troca
             </Button>
           )}
@@ -287,7 +283,7 @@ function OrderCard({
             className="ml-auto"
             aria-expanded={open}
             aria-controls={`${base}-details`}
-            rightIcon={<ChevronDown className={cx('transition-transform duration-200', open && 'rotate-180')} />}
+            rightIcon={<HugeiconsIcon icon={ArrowDown01Icon} aria-hidden className={cx('transition-transform duration-200', open && 'rotate-180')} />}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? 'Ocultar detalhes' : order.tracking?.code ? 'Rastrear e ver detalhes' : 'Ver detalhes'}
@@ -308,14 +304,14 @@ function OrderCard({
                   <p className="text-xs text-fg-subtle">Série 1 · emitida em {order.invoice.issued} · valor {money(totalOf(order))}</p>
                 </div>
                 <Button size="icon-sm" variant="ghost" aria-label="Fechar a nota fiscal" onClick={() => setPanel(null)}>
-                  <X />
+                  <HugeiconsIcon icon={Cancel01Icon} aria-hidden />
                 </Button>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-xs text-fg-subtle">Chave de acesso (fictícia)</span>
                 <code className="rounded-md bg-muted px-2 py-1.5 font-mono text-xs break-all text-fg">{order.invoice.key}</code>
               </div>
-              <Button size="sm" variant="secondary" className="self-start" leftIcon={copied === 'nfe' ? <Check /> : <Copy />} onClick={() => copy(order.invoice!.key.replace(/\s/g, ''), 'nfe')}>
+              <Button size="sm" variant="secondary" className="self-start" leftIcon={copied === 'nfe' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={() => copy(order.invoice!.key.replace(/\s/g, ''), 'nfe')}>
                 {copied === 'nfe' ? 'Chave copiada' : 'Copiar a chave de acesso'}
               </Button>
             </div>
@@ -348,7 +344,7 @@ function OrderCard({
                         }}
                         className="sr-only"
                       />
-                      <Star aria-hidden className={cx('size-6 transition-colors', n <= rating ? 'fill-current text-warning' : 'text-border-strong')} />
+                      <HugeiconsIcon icon={StarIcon} aria-hidden className={cx('size-6 transition-colors', n <= rating ? 'fill-current text-warning' : 'text-border-strong')} />
                       <span className="sr-only">
                         {n} {n === 1 ? 'estrela' : 'estrelas'}
                       </span>
@@ -415,13 +411,13 @@ function OrderCard({
 
           {rated && !panel && (
             <p role="status" className="flex items-center gap-2 text-sm text-success">
-              <CircleCheck className="size-4" aria-hidden /> Obrigado! Você avaliou esta compra com {rating} {rating === 1 ? 'estrela' : 'estrelas'}.
+              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" aria-hidden /> Obrigado! Você avaliou esta compra com {rating} {rating === 1 ? 'estrela' : 'estrelas'}.
             </p>
           )}
           {returnAsked && !panel && (
             <div role="status" className="flex flex-wrap items-center gap-2 text-sm">
-              <CircleCheck className="size-4 text-success" aria-hidden /> Troca solicitada. A etiqueta de postagem chega no seu e-mail em alguns minutos.
-              <Button size="sm" variant="ghost" leftIcon={<Undo2 />} onClick={() => setReturnAsked(false)}>
+              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-success" aria-hidden /> Troca solicitada. A etiqueta de postagem chega no seu e-mail em alguns minutos.
+              <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Undo03Icon} aria-hidden />} onClick={() => setReturnAsked(false)}>
                 Desfazer
               </Button>
             </div>
@@ -436,7 +432,7 @@ function OrderCard({
                   Acompanhe a entrega
                 </h3>
                 {order.tracking.code && (
-                  <Button size="sm" variant="ghost" leftIcon={copied === 'track' ? <Check /> : <Copy />} onClick={() => copy(order.tracking!.code, 'track')}>
+                  <Button size="sm" variant="ghost" leftIcon={copied === 'track' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={() => copy(order.tracking!.code, 'track')}>
                     {copied === 'track' ? 'Copiado' : `Rastreio ${order.tracking.code}`}
                   </Button>
                 )}
@@ -448,7 +444,7 @@ function OrderCard({
             <section className="flex flex-col gap-2">
               <h3 className="text-sm font-semibold">Situação</h3>
               <p className="flex items-start gap-2 text-sm text-fg-muted">
-                <PackageSearch className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <HugeiconsIcon icon={PackageSearchIcon} className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {order.status === 'cancelled' ? 'Este pedido foi cancelado e não será entregue.' : 'O pedido já foi entregue no endereço abaixo.'}
               </p>
             </section>
@@ -462,9 +458,7 @@ function OrderCard({
               <ul className="flex flex-col divide-y divide-border">
                 {order.items.map((i) => (
                   <li key={i.name} className="flex items-center gap-3 py-2 text-sm">
-                    <span aria-hidden className={cx('grid size-9 shrink-0 place-items-center rounded-md', i.tint)}>
-                      <i.icon className="size-4" strokeWidth={1.5} />
-                    </span>
+                    <img src={i.photo} alt="" width={36} height={36} loading="lazy" decoding="async" className="size-9 shrink-0 rounded-md bg-muted object-cover" />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate font-medium">{i.name}</span>
                       <span className="text-xs text-fg-subtle">
@@ -500,12 +494,12 @@ function OrderCard({
             <dl className="flex flex-col gap-3 text-sm">
               <div className="flex gap-2">
                 <dt className="sr-only">Pagamento</dt>
-                <order.payment.icon className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+                <HugeiconsIcon icon={order.payment.icon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
                 <dd className="text-fg-muted">{order.payment.text}</dd>
               </div>
               <div className="flex gap-2">
                 <dt className="sr-only">Endereço de entrega</dt>
-                <MapPin className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+                <HugeiconsIcon icon={Location01Icon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
                 <dd className="text-fg-muted">{order.address}</dd>
               </div>
             </dl>
@@ -550,7 +544,7 @@ export default function OrderHistoryLayout() {
               headline: 'Cancelado a seu pedido em 15/11. Nada foi cobrado.',
               boleto: undefined,
               tracking: undefined,
-              payment: { icon: Receipt, text: 'Boleto cancelado, sem cobrança' },
+              payment: { icon: ReceiptDollarIcon, text: 'Boleto cancelado, sem cobrança' },
             }
           : o,
       ),
@@ -567,7 +561,7 @@ export default function OrderHistoryLayout() {
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-fg-muted">
-            <ShoppingBag className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={ShoppingBag01Icon} className="size-3.5" aria-hidden />
             Sacola: <span className="font-medium text-fg tabular-nums">{bag}</span> {bag === 1 ? 'item' : 'itens'}
           </span>
         </header>
@@ -586,7 +580,7 @@ export default function OrderHistoryLayout() {
             ]}
           />
           <Input
-            leading={<Search />}
+            leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
             aria-label="Buscar pedidos"
             placeholder="Produto ou número do pedido"
             value={query}
@@ -598,13 +592,13 @@ export default function OrderHistoryLayout() {
         <p role="status" className={cx(lastAdded ? 'flex' : 'sr-only', 'flex-wrap items-center gap-2 rounded-lg border border-success/30 bg-success/8 px-3 py-2 text-sm')}>
           {lastAdded && (
             <>
-              <CircleCheck className="size-4 text-success" aria-hidden />
+              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-success" aria-hidden />
               {lastAdded.count} {lastAdded.count === 1 ? 'item do pedido' : 'itens do pedido'} #{lastAdded.order} {lastAdded.count === 1 ? 'foi' : 'foram'} para a sacola.
               <Button
                 size="sm"
                 variant="ghost"
                 className="ml-auto"
-                leftIcon={<Undo2 />}
+                leftIcon={<HugeiconsIcon icon={Undo03Icon} aria-hidden />}
                 onClick={() => {
                   setBag((b) => b - lastAdded.count)
                   setLastAdded(null)
@@ -618,7 +612,7 @@ export default function OrderHistoryLayout() {
 
         {visible.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border-strong px-6 py-12 text-center">
-            <PackageSearch className="size-6 text-fg-subtle" aria-hidden />
+            <HugeiconsIcon icon={PackageSearchIcon} className="size-6 text-fg-subtle" aria-hidden />
             <p className="text-sm font-medium">Nenhum pedido encontrado</p>
             <p className="text-xs text-fg-muted">Confira o número do pedido ou escolha outra situação.</p>
             <Button

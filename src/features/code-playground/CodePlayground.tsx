@@ -1,23 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  BookOpen,
-  ChevronDown,
-  Copy,
-  Download,
-  FilePlus2,
-  FolderOpen,
-  Moon,
-  Package,
-  Play,
-  RefreshCw,
-  Save,
-  ShieldCheck,
-  Sun,
-  Terminal,
-  Trash2,
-  X,
-} from 'lucide-react'
+  ArrowDown01Icon,
+  BookOpen01Icon,
+  Cancel01Icon,
+  Copy01Icon,
+  Delete02Icon,
+  Download01Icon,
+  FileAddIcon,
+  FloppyDiskIcon,
+  FolderOpenIcon,
+  Moon02Icon,
+  PackageIcon,
+  PlayIcon,
+  Refresh04Icon,
+  SecurityCheckIcon,
+  Sun03Icon,
+  TerminalIcon,
+} from '@hugeicons/core-free-icons'
 import { catalog, getComponent, getExample } from '~/catalog'
 import { absolutizeAssets, getKitItem, loadKitDetail } from '~/catalog/kit'
 import { loadSources } from '~/catalog/sources'
@@ -25,7 +26,7 @@ import { blankExample } from '~/catalog/examples/registry'
 import { sandboxApps } from '~/catalog/components/sandbox-apps'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { Badge, Button, DropdownMenu, EmptyState, Kbd, Popover, Spinner, Switch, Tabs, Tooltip, useToast } from '~/components/ui'
-import { updateSettings, useSettings } from '~/data/stores/settings'
+import { updateSettings, useSetting } from '~/data/stores/settings'
 import { deleteSnippet, saveDraft, saveSnippet, snippetsStore, useSnippets, type PlaygroundDraft } from '~/data/stores/snippets'
 import type { SnippetFile } from '~/data/types'
 import { detectDependencies } from '~/lib/code/dependencies'
@@ -98,7 +99,7 @@ const entryFile = (files: SnippetFile[]) =>
 export function CodePlayground({ search }: { search: { component?: string; example?: string; kit?: string; new?: number } }) {
   const navigate = useNavigate()
   const { toast } = useToast()
-  const { data: settings } = useSettings()
+  const autoRunCode = useSetting('autoRunCode')
   const { data: snippets, status: snippetsStatus } = useSnippets()
   const appTheme = useResolvedTheme()
 
@@ -117,6 +118,10 @@ export function CodePlayground({ search }: { search: { component?: string; examp
   const iframe = useRef<HTMLIFrameElement>(null)
   const logSeq = useRef(0)
   const theme = previewTheme ?? appTheme
+  // Documents are built with the theme of the moment; later switches reach the
+  // running preview as a message (no reload), see the effect below.
+  const themeRef = useRef(theme)
+  themeRef.current = theme
 
   const load = useCallback((next: PlaygroundDraft) => {
     setDraft(next)
@@ -186,7 +191,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
           .filter((d) => d.kind === 'package')
           .map((d) => ({ specifier: d.name, url: cdnUrl(d.name), version: d.version })),
       )
-      setDoc(buildHtmlDocument(draft.files, theme))
+      setDoc(buildHtmlDocument(draft.files, themeRef.current))
     } else {
       const entry = entryFile(draft.files)
       if (!entry) {
@@ -202,22 +207,28 @@ export function CodePlayground({ search }: { search: { component?: string; examp
       }
       setDeps(result.dependencies)
       const css = draft.files.filter((f) => f.name.endsWith('.css')).map((f) => f.content).join('\n')
-      setDoc(buildReactDocument(result, entry, css, theme))
+      setDoc(buildReactDocument(result, entry, css, themeRef.current))
     }
     setRunId((n) => n + 1)
     setStatus('running')
-  }, [draft, theme])
+  }, [draft])
+
+  // Theme switches repaint the running preview in place (the sandbox listens for
+  // this message), so the code isn't rebuilt and nothing flashes.
+  useEffect(() => {
+    iframe.current?.contentWindow?.postMessage({ __thothTheme: theme }, '*')
+  }, [theme])
 
   // Auto-run (debounced) after edits, and once after a project loads.
   useEffect(() => {
-    if (!draft || !settings.autoRunCode) return
+    if (!draft || !autoRunCode) return
     const t = setTimeout(() => void run(), resetKey && runId === 0 ? 50 : 700)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draft?.files, settings.autoRunCode, theme])
+  }, [draft?.files, autoRunCode])
 
   useEffect(() => {
-    if (draft && !settings.autoRunCode && runId === 0) void run()
+    if (draft && !autoRunCode && runId === 0) void run()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetKey])
 
@@ -299,7 +310,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
         </Badge>
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
           <DropdownMenu items={exampleMenu} align="end">
-            <Button variant="ghost" size="sm" leftIcon={<BookOpen />} rightIcon={<ChevronDown />}>
+            <Button variant="ghost" size="sm" leftIcon={<HugeiconsIcon icon={BookOpen01Icon} aria-hidden />} rightIcon={<HugeiconsIcon icon={ArrowDown01Icon} aria-hidden />}>
               Exemplos
             </Button>
           </DropdownMenu>
@@ -342,7 +353,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                           }}
                           className="grid size-7 place-items-center rounded-md text-fg-subtle opacity-0 group-hover:opacity-100 hover:text-error focus-visible:opacity-100"
                         >
-                          <Trash2 className="size-3.5" />
+                          <HugeiconsIcon icon={Delete02Icon} aria-hidden className="size-3.5" />
                         </button>
                       </li>
                     ))}
@@ -351,7 +362,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
               </div>
             )}
           >
-            <Button variant="ghost" size="sm" leftIcon={<FolderOpen />}>
+            <Button variant="ghost" size="sm" leftIcon={<HugeiconsIcon icon={FolderOpenIcon} aria-hidden />}>
               Trechos salvos{snippets.items.length ? ` · ${snippets.items.length}` : ''}
             </Button>
           </Popover>
@@ -362,17 +373,17 @@ export function CodePlayground({ search }: { search: { component?: string; examp
               { label: 'Novo projeto HTML', onSelect: () => load({ ...structuredClone(blankExample('html')), title: 'Sem título', origin: undefined } as PlaygroundDraft) },
             ]}
           >
-            <Button variant="ghost" size="sm" rightIcon={<ChevronDown />}>
+            <Button variant="ghost" size="sm" rightIcon={<HugeiconsIcon icon={ArrowDown01Icon} aria-hidden />}>
               Novo
             </Button>
           </DropdownMenu>
           <Tooltip content="Guardar este projeto nos trechos salvos" shortcut="Ctrl S">
-            <Button variant="secondary" size="sm" leftIcon={<Save />} onClick={save}>
+            <Button variant="secondary" size="sm" leftIcon={<HugeiconsIcon icon={FloppyDiskIcon} aria-hidden />} onClick={save}>
               Salvar
             </Button>
           </Tooltip>
           <Tooltip content="Executar o código" shortcut="Ctrl ↵">
-            <Button size="sm" leftIcon={<Play />} onClick={() => void run()} loading={status === 'compiling'}>
+            <Button size="sm" leftIcon={<HugeiconsIcon icon={PlayIcon} aria-hidden />} onClick={() => void run()} loading={status === 'compiling'}>
               Executar
             </Button>
           </Tooltip>
@@ -413,7 +424,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                   </button>
                   {!isEntry && (
                     <button aria-label={`Remover ${f.name}`} onClick={() => removeFile(f.name)} className="grid size-4 place-items-center rounded text-fg-subtle opacity-0 group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100">
-                      <X className="size-3" />
+                      <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3" />
                     </button>
                   )}
                 </div>
@@ -440,7 +451,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             ) : (
               <Tooltip content="Adicionar arquivo">
                 <button aria-label="Adicionar arquivo" onClick={() => setAddingFile(true)} className="grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
-                  <FilePlus2 className="size-3.5" />
+                  <HugeiconsIcon icon={FileAddIcon} aria-hidden className="size-3.5" />
                 </button>
               </Tooltip>
             )}
@@ -461,12 +472,12 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                   }
                   className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg"
                 >
-                  <Copy className="size-3.5" />
+                  <HugeiconsIcon icon={Copy01Icon} aria-hidden className="size-3.5" />
                 </button>
               </Tooltip>
               <Tooltip content={`Baixar ${file.name}`}>
                 <button aria-label={`Baixar ${file.name}`} onClick={() => downloadFile(file.name, file.content)} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
-                  <Download className="size-3.5" />
+                  <HugeiconsIcon icon={Download01Icon} aria-hidden className="size-3.5" />
                 </button>
               </Tooltip>
             </div>
@@ -475,7 +486,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             <CodeEditor fileName={file.name} value={file.content} onChange={updateFile} resetKey={resetKey} onRun={() => void run()} onSave={save} />
           </div>
           <div className="flex items-center gap-3 border-t border-border px-3 py-1.5 text-xs text-fg-subtle">
-            <Switch size="sm" checked={settings.autoRunCode} onCheckedChange={(v) => updateSettings({ autoRunCode: v })} label="Executar ao editar" />
+            <Switch size="sm" checked={autoRunCode} onCheckedChange={(v) => updateSettings({ autoRunCode: v })} label="Executar ao editar" />
             <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
               <Kbd keys="mod+enter" /> executar <Kbd keys="mod+s" /> salvar
             </span>
@@ -486,7 +497,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
         <section aria-label="Prévia" className={cn('flex min-h-[70dvh] min-w-0 flex-col lg:min-h-0', mobilePane !== 'preview' && 'hidden lg:flex')}>
           <div className="flex items-center gap-2 border-b border-border bg-background-subtle px-3 py-1.5">
             <span className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
-              <ShieldCheck className="size-3.5 text-success" aria-hidden />
+              <HugeiconsIcon icon={SecurityCheckIcon} className="size-3.5 text-success" aria-hidden />
               Ambiente isolado e seguro
             </span>
             <span
@@ -505,12 +516,12 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                 onClick={() => setPreviewTheme(theme === 'dark' ? 'light' : 'dark')}
                 className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg"
               >
-                {theme === 'dark' ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+                {theme === 'dark' ? <HugeiconsIcon icon={Sun03Icon} aria-hidden className="size-3.5" /> : <HugeiconsIcon icon={Moon02Icon} aria-hidden className="size-3.5" />}
               </button>
             </Tooltip>
             <Tooltip content="Recarregar a prévia">
               <button aria-label="Recarregar a prévia" onClick={() => void run()} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
-                <RefreshCw className="size-3.5" />
+                <HugeiconsIcon icon={Refresh04Icon} aria-hidden className="size-3.5" />
               </button>
             </Tooltip>
           </div>
@@ -519,6 +530,9 @@ export function CodePlayground({ search }: { search: { component?: string; examp
               <iframe
                 key={runId}
                 ref={iframe}
+                // Follows app theme switches inside the page's single cross-fade
+                // (see setThemePreference), unless the preview theme is pinned.
+                data-theme-channel={previewTheme ? undefined : ''}
                 title="Prévia do código"
                 srcDoc={doc}
                 sandbox="allow-scripts allow-modals"
@@ -539,8 +553,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                 value={bottomTab}
                 onValueChange={(v) => setBottomTab(v as 'console' | 'deps')}
                 items={[
-                  { id: 'console', label: 'Console', icon: <Terminal />, badge: logs.length || undefined },
-                  { id: 'deps', label: 'Dependências', icon: <Package />, badge: deps.length || undefined },
+                  { id: 'console', label: 'Console', icon: <HugeiconsIcon icon={TerminalIcon} aria-hidden />, badge: logs.length || undefined },
+                  { id: 'deps', label: 'Dependências', icon: <HugeiconsIcon icon={PackageIcon} aria-hidden />, badge: deps.length || undefined },
                 ]}
               />
               {bottomTab === 'console' && logs.length > 0 && (

@@ -1,6 +1,16 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
-import { ArrowRight, Blocks, Code2, FileCode2, FlaskConical, Lightbulb, PanelsTopLeft, Star, type LucideIcon } from 'lucide-react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+import {
+  ArrowRight02Icon,
+  ComponentIcon,
+  HtmlFile01Icon,
+  Idea01Icon,
+  LayoutTemplateIcon,
+  Motion02Icon,
+  SourceCodeIcon,
+  StarIcon,
+} from '@hugeicons/core-free-icons'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { EmptyState, Skeleton, Tabs } from '~/components/ui'
 import { useFavorites } from '~/data/stores/favorites'
@@ -15,14 +25,14 @@ export const Route = createFileRoute('/favorites')({
   component: FavoritesPage,
 })
 
-const kinds: Array<{ id: ItemKind | 'all'; label: string; empty: string; icon?: LucideIcon }> = [
+const kinds: Array<{ id: ItemKind | 'all'; label: string; empty: string; icon?: IconSvgElement }> = [
   { id: 'all', label: 'Todos', empty: 'itens' },
-  { id: 'component', label: 'Componentes', empty: 'componentes', icon: Blocks },
-  { id: 'kit', label: 'Kit HTML', empty: 'itens do Kit HTML', icon: FileCode2 },
-  { id: 'animation', label: 'Animações', empty: 'animações', icon: FlaskConical },
-  { id: 'layout', label: 'Modelos de tela', empty: 'modelos de tela', icon: PanelsTopLeft },
-  { id: 'reference', label: 'Inspirações', empty: 'inspirações', icon: Lightbulb },
-  { id: 'example', label: 'Exemplos', empty: 'exemplos', icon: Code2 },
+  { id: 'component', label: 'Componentes', empty: 'componentes', icon: ComponentIcon },
+  { id: 'kit', label: 'Kit HTML', empty: 'itens do Kit HTML', icon: HtmlFile01Icon },
+  { id: 'animation', label: 'Animações', empty: 'animações', icon: Motion02Icon },
+  { id: 'layout', label: 'Modelos de tela', empty: 'modelos de tela', icon: LayoutTemplateIcon },
+  { id: 'reference', label: 'Inspirações', empty: 'inspirações', icon: Idea01Icon },
+  { id: 'example', label: 'Exemplos', empty: 'exemplos', icon: SourceCodeIcon },
 ]
 
 /** "marcado há 2 dias", or "marcado em 05/11/2026" once it is older than a week. */
@@ -73,7 +83,7 @@ function FavoritesPage() {
       ) : items.length === 0 ? (
         <EmptyState
           variant="dashed"
-          icon={<Star />}
+          icon={<HugeiconsIcon icon={StarIcon} aria-hidden />}
           title={tab === 'all' ? 'Você ainda não tem favoritos' : `Nenhum favorito em ${current.label}`}
           description={`Toque na estrela de qualquer componente, animação, modelo de tela ou inspiração para guardar ${tab === 'all' ? 'os seus preferidos' : current.empty} aqui.`}
           actions={
@@ -85,11 +95,11 @@ function FavoritesPage() {
       ) : (
         <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
           {items.map(({ fav, item }) => {
-            const Icon = kinds.find((k) => k.id === fav.kind)?.icon ?? Star
+            const Icon = kinds.find((k) => k.id === fav.kind)?.icon ?? StarIcon
             return (
               <li key={`${fav.kind}-${fav.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/40">
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted">
-                  <Icon className="size-4" aria-hidden />
+                  <HugeiconsIcon icon={Icon} className="size-4" aria-hidden />
                 </span>
                 <Link to={item!.to} className="flex min-w-0 flex-1 flex-col hover:underline">
                   <span className="truncate text-sm font-medium text-fg">{item!.title}</span>
@@ -99,7 +109,7 @@ function FavoritesPage() {
                 </Link>
                 <FavoriteButton kind={fav.kind} id={fav.id} name={item!.title} />
                 <Link to={item!.to} aria-label={`Abrir ${item!.title}`} className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
-                  <ArrowRight className="size-4" />
+                  <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden className="size-4" />
                 </Link>
               </li>
             )

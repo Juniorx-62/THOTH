@@ -1,6 +1,19 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useMemo, useRef } from 'react'
-import { ArrowRight, ArrowUpRight, Blocks, Code2, FileCode2, FlaskConical, History, Lightbulb, PanelsTopLeft, Sparkles, Star, type LucideIcon } from 'lucide-react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+import {
+  ArrowRight02Icon,
+  ArrowUpRight01Icon,
+  ComponentIcon,
+  HistoryIcon,
+  HtmlFile01Icon,
+  Idea01Icon,
+  LayoutTemplateIcon,
+  Motion02Icon,
+  SourceCodeIcon,
+  SparklesIcon,
+  StarIcon,
+} from '@hugeicons/core-free-icons'
 import { catalog, recentlyAdded } from '~/catalog'
 import { componentCategories, findComponentCategory } from '~/catalog/categories'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
@@ -23,13 +36,13 @@ export const Route = createFileRoute('/')({
   component: Home,
 })
 
-const kindIcon: Record<ItemKind, LucideIcon> = {
-  component: Blocks,
-  kit: FileCode2,
-  animation: FlaskConical,
-  layout: PanelsTopLeft,
-  reference: Lightbulb,
-  example: Code2,
+const kindIcon: Record<ItemKind, IconSvgElement> = {
+  component: ComponentIcon,
+  kit: HtmlFile01Icon,
+  animation: Motion02Icon,
+  layout: LayoutTemplateIcon,
+  reference: Idea01Icon,
+  example: SourceCodeIcon,
 }
 
 function Home() {
@@ -120,7 +133,7 @@ function YourSpace() {
             ) : recent.length === 0 ? (
               <EmptyState
                 variant="dashed"
-                icon={<History />}
+                icon={<HugeiconsIcon icon={HistoryIcon} aria-hidden />}
                 title="Nada visto ainda"
                 description="Os componentes, animações e telas que você abrir aparecem aqui, para voltar com um clique."
                 actions={
@@ -140,7 +153,7 @@ function YourSpace() {
                         className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
                       >
                         <span className="grid size-8 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted">
-                          <Icon className="size-4" aria-hidden />
+                          <HugeiconsIcon icon={Icon} className="size-4" aria-hidden />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate text-sm font-medium text-fg">{item.title}</span>
@@ -150,7 +163,7 @@ function YourSpace() {
                           {entry.count > 1 && `${entry.count}× · `}
                           {formatRelativeTime(entry.viewedAt)}
                         </span>
-                        <ArrowRight className="size-3.5 text-fg-subtle" aria-hidden />
+                        <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5 text-fg-subtle" aria-hidden />
                       </Link>
                     </li>
                   )
@@ -170,7 +183,7 @@ function YourSpace() {
                   className="group flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <span className="inline-flex items-center gap-1.5 text-2xs text-primary-emphasis">
-                    <Sparkles className="size-3" aria-hidden /> {reason}
+                    <HugeiconsIcon icon={SparklesIcon} className="size-3" aria-hidden /> {reason}
                   </span>
                   <span className="text-sm font-medium text-fg">{def.name}</span>
                   <span className="line-clamp-2 text-xs text-fg-muted">{def.description}</span>
@@ -179,9 +192,9 @@ function YourSpace() {
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {suggestions.kitPick && (
-                <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={FileCode2} label="Do Kit HTML" title={suggestions.kitPick.name} />
+                <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={HtmlFile01Icon} label="Do Kit HTML" title={suggestions.kitPick.name} />
               )}
-              <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={PanelsTopLeft} label="Tela do dia" title={suggestions.layout.name} />
+              <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={LayoutTemplateIcon} label="Tela do dia" title={suggestions.layout.name} />
             </div>
           </Reveal>
         </div>
@@ -201,7 +214,7 @@ function YourSpace() {
             ) : starred.length === 0 ? (
               <EmptyState
                 variant="compact"
-                icon={<Star />}
+                icon={<HugeiconsIcon icon={StarIcon} aria-hidden />}
                 title="Nenhum favorito ainda"
                 description="Toque na estrela de qualquer item para guardá-lo aqui."
                 className="rounded-xl border border-dashed border-border-strong"
@@ -214,7 +227,7 @@ function YourSpace() {
                     to={f!.to}
                     className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
                   >
-                    <Star className="size-3 fill-accent text-accent" aria-hidden /> {f!.title}
+                    <HugeiconsIcon icon={StarIcon} className="size-3 fill-accent text-accent" aria-hidden /> {f!.title}
                   </Link>
                 ))}
               </div>
@@ -252,7 +265,7 @@ function YourSpace() {
                     search={{ category: c.id }}
                     className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
                   >
-                    <c.icon className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+                    <HugeiconsIcon icon={c.icon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
                     <span className="min-w-0 flex-1 truncate text-fg">{c.name}</span>
                     <span className="font-mono text-2xs text-fg-subtle">{count}</span>
                   </Link>
@@ -266,18 +279,18 @@ function YourSpace() {
   )
 }
 
-function Suggestion({ to, icon: Icon, label, title }: { to: string; icon: LucideIcon; label: string; title: string }) {
+function Suggestion({ to, icon: Icon, label, title }: { to: string; icon: IconSvgElement; label: string; title: string }) {
   return (
     <Link
       to={to}
       className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
     >
-      <Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+      <HugeiconsIcon icon={Icon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-xs text-fg-subtle">{label}</span>
         <span className="truncate text-sm font-medium text-fg">{title}</span>
       </span>
-      <ArrowUpRight className="size-4 text-fg-subtle" aria-hidden />
+      <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4 text-fg-subtle" aria-hidden />
     </Link>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { Check, Copy, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -454,7 +455,7 @@ export function CodeBlock({ files, title, showLineNumbers = true, wrap = true, w
     e.preventDefault()
   }
 
-  const CopyIcon = status === 'copied' ? Check : status === 'failed' ? X : Copy
+  const CopyIcon = status === 'copied' ? Tick02Icon : status === 'failed' ? Cancel01Icon : Copy01Icon
 
   return (
     <div className={cx('@container flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-xs', className)}>
@@ -501,7 +502,7 @@ export function CodeBlock({ files, title, showLineNumbers = true, wrap = true, w
             status === 'copied' ? 'text-success' : status === 'failed' ? 'text-error' : 'text-fg-muted hover:bg-muted hover:text-fg',
           )}
         >
-          <CopyIcon aria-hidden className="size-3.5" />
+          <HugeiconsIcon icon={CopyIcon} aria-hidden className="size-3.5" />
           <span className="sr-only @xs:not-sr-only">{status === 'copied' ? 'Copiado' : status === 'failed' ? 'Falhou' : 'Copiar'}</span>
         </button>
         <span className="sr-only" aria-live="polite">

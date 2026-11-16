@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { ArrowRight, Blocks, Code2, FileCode2, Palette, Sparkles, SlidersHorizontal } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight02Icon, ComponentIcon, HtmlFile01Icon, PaintBoardIcon, SlidersHorizontalIcon, SourceCodeIcon, SparklesIcon } from '@hugeicons/core-free-icons'
 import { SectionHeader } from '~/components/app/PageHeader'
 import { CodeBlock } from '~/components/code/CodeBlock'
 import { Accordion, CopyButton } from '~/components/ui'
 import { KitDownloads, KitInstallSnippet } from '~/features/kit/KitParts'
 
-const install = 'npm install lucide-react motion'
+const install = 'npm install @hugeicons/react @hugeicons/core-free-icons motion'
 const tokens = `@import "tailwindcss";
 
 /* Cole aqui o CSS exportado em Sistema de design → Exportar tokens.
@@ -32,14 +33,14 @@ export function UseInProjectGuide() {
         <SectionHeader id="g-which" title="Primeiro: que tipo de projeto é o seu?" />
         <div className="grid gap-3 md:grid-cols-2">
           <Choice
-            icon={<FileCode2 />}
+            icon={<HugeiconsIcon icon={HtmlFile01Icon} aria-hidden />}
             title="Site em HTML, WordPress, Laravel/Blade ou sem framework"
             text="Use o Kit HTML. Funciona em qualquer página: dois arquivos da biblioteca e o HTML do componente, sem instalar nada."
             to="/kit"
             cta="Abrir o Kit HTML"
           />
           <Choice
-            icon={<Blocks />}
+            icon={<HugeiconsIcon icon={ComponentIcon} aria-hidden />}
             title="Projeto em React (Next.js, Vite, TanStack…)"
             text="Use os Componentes. Cada um é um arquivo único em React e Tailwind CSS, pronto para copiar para o seu projeto."
             to="/components"
@@ -101,10 +102,10 @@ export function UseInProjectGuide() {
       <section aria-labelledby="g-shortcuts">
         <SectionHeader id="g-shortcuts" title="Atalhos que ajudam" />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <Tip icon={<SlidersHorizontal />} title="Área de testes" text="Ajuste as propriedades até ficar do seu jeito: o código muda junto e o link guarda a configuração." to="/playground" />
-          <Tip icon={<Sparkles />} title="Copiar para IA" text="Na página de qualquer componente, copia descrição, uso e código para colar num assistente de IA e adaptar." to="/components" />
-          <Tip icon={<Code2 />} title="Editor de código" text="Teste o componente fora do THOTH antes de levar, mexendo no código à vontade." to="/code" />
-          <Tip icon={<Palette />} title="Sistema de design" text="Mude cores e fontes, confira o contraste e exporte os tokens para o seu projeto." to="/design-system" />
+          <Tip icon={<HugeiconsIcon icon={SlidersHorizontalIcon} aria-hidden />} title="Área de testes" text="Ajuste as propriedades até ficar do seu jeito: o código muda junto e o link guarda a configuração." to="/playground" />
+          <Tip icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />} title="Copiar para IA" text="Na página de qualquer componente, copia descrição, uso e código para colar num assistente de IA e adaptar." to="/components" />
+          <Tip icon={<HugeiconsIcon icon={SourceCodeIcon} aria-hidden />} title="Editor de código" text="Teste o componente fora do THOTH antes de levar, mexendo no código à vontade." to="/code" />
+          <Tip icon={<HugeiconsIcon icon={PaintBoardIcon} aria-hidden />} title="Sistema de design" text="Mude cores e fontes, confira o contraste e exporte os tokens para o seu projeto." to="/design-system" />
         </div>
       </section>
 
@@ -120,7 +121,7 @@ export function UseInProjectGuide() {
             {
               id: 'icons',
               title: 'Os ícones não aparecem.',
-              content: 'Instale o pacote lucide-react (passo 2). No Kit HTML os ícones já vêm desenhados dentro do próprio HTML.',
+              content: 'Instale os pacotes @hugeicons/react e @hugeicons/core-free-icons (passo 2). No Kit HTML os ícones já vêm desenhados dentro do próprio HTML.',
             },
             {
               id: 'mix',
@@ -154,7 +155,7 @@ function Choice({ icon, title, text, to, cta }: { icon: ReactNode; title: string
       <span className="text-md font-medium text-fg">{title}</span>
       <span className="text-sm text-fg-muted">{text}</span>
       <span className="mt-auto inline-flex items-center gap-1 text-sm text-primary-emphasis">
-        {cta} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        {cta} <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
       </span>
     </Link>
   )

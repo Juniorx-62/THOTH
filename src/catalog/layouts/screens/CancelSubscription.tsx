@@ -1,5 +1,20 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { ArrowLeft, CalendarClock, Check, CircleCheck, CreditCard, Download, Gift, LifeBuoy, PauseCircle, PiggyBank, RotateCcw, Sparkles, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  ArrowLeft02Icon,
+  CalendarClockIcon,
+  Cancel01Icon,
+  CheckmarkCircle02Icon,
+  CreditCardIcon,
+  Download01Icon,
+  GiftIcon,
+  LifebuoyIcon,
+  PauseCircleIcon,
+  PiggyBankIcon,
+  SparklesIcon,
+  Tick02Icon,
+  UndoIcon,
+} from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Checkbox } from '../../components/checkbox/Checkbox'
 import { ChoiceCards } from '../../components/choice-cards/ChoiceCards'
@@ -37,35 +52,35 @@ interface Offer {
 
 const offers: Record<'discount' | 'pause' | 'downgrade' | 'support' | 'free', Offer> = {
   discount: {
-    icon: <PiggyBank />,
+    icon: <HugeiconsIcon icon={PiggyBankIcon} aria-hidden />,
     title: 'Fique com 50% de desconto por 3 meses',
     text: 'A mensalidade cai de R$ 49,90 para R$ 24,95 até fevereiro. Depois volta ao valor normal, e você continua podendo cancelar quando quiser.',
     cta: () => 'Quero o desconto',
     result: () => 'Desconto aplicado: as próximas 3 faturas serão de R$ 24,95.',
   },
   pause: {
-    icon: <PauseCircle />,
+    icon: <HugeiconsIcon icon={PauseCircleIcon} aria-hidden />,
     title: 'Pause em vez de cancelar',
     text: 'Fique até 3 meses sem pagar nada. Os projetos e a equipe ficam guardados, e tudo volta ao normal no fim da pausa.',
     cta: (m) => `Pausar por ${m} ${m === '1' ? 'mês' : 'meses'}`,
     result: (m) => `Assinatura pausada até ${pauseUntil[m]}. Nada será cobrado nesse período.`,
   },
   downgrade: {
-    icon: <Sparkles />,
+    icon: <HugeiconsIcon icon={SparklesIcon} aria-hidden />,
     title: 'Que tal o plano Essencial?',
     text: 'Por R$ 19,90 por mês, você mantém os projetos e a equipe, sem os relatórios avançados. E a equipe de produto fica sabendo do recurso que faz falta.',
     cta: () => 'Mudar para o Essencial',
     result: () => `Plano alterado para Essencial a partir de ${RENEWAL}: R$ 19,90 por mês.`,
   },
   support: {
-    icon: <LifeBuoy />,
+    icon: <HugeiconsIcon icon={LifebuoyIcon} aria-hidden />,
     title: 'Deixe a gente resolver primeiro',
     text: 'Uma pessoa do suporte técnico liga para você em até 1 dia útil. Se o problema continuar, o próximo mês fica por nossa conta.',
     cta: () => 'Pedir uma ligação do suporte',
     result: () => 'Pedido recebido. O suporte liga para (11) 9••••-4321 em até 1 dia útil.',
   },
   free: {
-    icon: <Gift />,
+    icon: <HugeiconsIcon icon={GiftIcon} aria-hidden />,
     title: 'Fique mais 2 meses sem pagar',
     text: 'Use o Studio de graça em dezembro e janeiro e decida com calma. Se ainda quiser sair, é só cancelar antes de fevereiro.',
     cta: () => 'Aceitar os 2 meses grátis',
@@ -230,7 +245,7 @@ export default function CancelSubscriptionLayout() {
                   </div>
                   {notice && (
                     <p role="status" className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/8 px-3 py-2 text-sm">
-                      <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                      <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
                       {notice}
                     </p>
                   )}
@@ -251,7 +266,7 @@ export default function CancelSubscriptionLayout() {
                     <ul className="grid gap-1.5 text-sm text-fg-muted @xl:grid-cols-2">
                       {['Projetos ilimitados', 'Até 5 pessoas na equipe', 'Relatórios avançados', 'Endereço próprio para o portal'].map((f) => (
                         <li key={f} className="flex items-center gap-2">
-                          <Check className="size-4 shrink-0 text-success" aria-hidden />
+                          <HugeiconsIcon icon={Tick02Icon} className="size-4 shrink-0 text-success" aria-hidden />
                           {f}
                         </li>
                       ))}
@@ -259,11 +274,11 @@ export default function CancelSubscriptionLayout() {
                   </div>
                   <ul className="flex flex-col gap-2 border-t border-border pt-4 text-sm text-fg-muted">
                     <li className="flex items-center gap-2">
-                      <CalendarClock className="size-4 shrink-0" aria-hidden />
+                      <HugeiconsIcon icon={CalendarClockIcon} className="size-4 shrink-0" aria-hidden />
                       {active ? `Renova em ${RENEWAL}, no cartão final 4242` : `Não será renovada. Depois de ${RENEWAL}, a conta passa para o plano gratuito.`}
                     </li>
                     <li className="flex items-center gap-2">
-                      <CreditCard className="size-4 shrink-0" aria-hidden />
+                      <HugeiconsIcon icon={CreditCardIcon} className="size-4 shrink-0" aria-hidden />
                       Última cobrança: R$ 49,90 em 02/11/2026
                     </li>
                   </ul>
@@ -281,7 +296,7 @@ export default function CancelSubscriptionLayout() {
                       </Button>
                     ) : (
                       <Button
-                        leftIcon={<RotateCcw />}
+                        leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
                         onClick={() => {
                           setActive(true)
                           setNotice(`Assinatura reativada. A próxima cobrança será em ${RENEWAL}.`)
@@ -343,7 +358,7 @@ export default function CancelSubscriptionLayout() {
                     </Field>
                   )}
                   <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-4">
-                    <Button variant="ghost" leftIcon={<ArrowLeft />} onClick={() => go('overview')}>
+                    <Button variant="ghost" leftIcon={<HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden />} onClick={() => go('overview')}>
                       Voltar
                     </Button>
                     <Button type="submit">Continuar</Button>
@@ -388,7 +403,7 @@ export default function CancelSubscriptionLayout() {
                     </Button>
                   </div>
                   <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-4">
-                    <Button variant="ghost" leftIcon={<ArrowLeft />} onClick={() => go('reason')}>
+                    <Button variant="ghost" leftIcon={<HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden />} onClick={() => go('reason')}>
                       Voltar
                     </Button>
                     <Button variant="secondary" onClick={() => go('confirm')}>
@@ -412,7 +427,7 @@ export default function CancelSubscriptionLayout() {
                       <ul className="flex flex-col gap-2 text-sm">
                         {losses.map((l) => (
                           <li key={l} className="flex items-start gap-2">
-                            <X className="mt-0.5 size-4 shrink-0 text-error" aria-hidden />
+                            <HugeiconsIcon icon={Cancel01Icon} className="mt-0.5 size-4 shrink-0 text-error" aria-hidden />
                             {l}
                           </li>
                         ))}
@@ -423,7 +438,7 @@ export default function CancelSubscriptionLayout() {
                       <ul className="flex flex-col gap-2 text-sm">
                         {keeps.map((k) => (
                           <li key={k} className="flex items-start gap-2">
-                            <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                            <HugeiconsIcon icon={Tick02Icon} className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
                             {k}
                           </li>
                         ))}
@@ -431,7 +446,7 @@ export default function CancelSubscriptionLayout() {
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <Button variant="secondary" leftIcon={exported ? <Check /> : <Download />} disabled={exported} onClick={() => setExported(true)}>
+                    <Button variant="secondary" leftIcon={exported ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={Download01Icon} aria-hidden />} disabled={exported} onClick={() => setExported(true)}>
                       {exported ? 'Exportação pedida' : 'Exportar meus dados'}
                     </Button>
                     <p role="status" className="text-xs text-fg-muted">
@@ -473,7 +488,7 @@ export default function CancelSubscriptionLayout() {
                     aria-hidden
                     className={cx('grid size-12 place-items-center rounded-full', stage === 'kept' ? 'bg-success/14 text-success' : 'bg-muted text-fg-muted')}
                   >
-                    {stage === 'kept' ? <CircleCheck className="size-6" /> : <CalendarClock className="size-6" />}
+                    {stage === 'kept' ? <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden className="size-6" /> : <HugeiconsIcon icon={CalendarClockIcon} aria-hidden className="size-6" />}
                   </span>
                   <h2 id={`${base}-h`} ref={heading} tabIndex={-1} className={headingClass}>
                     {stage === 'kept' ? 'Que bom que você vai ficar!' : 'Assinatura cancelada'}
@@ -486,7 +501,7 @@ export default function CancelSubscriptionLayout() {
                   <div className="flex flex-wrap justify-center gap-2">
                     {stage === 'cancelled' && (
                       <Button
-                        leftIcon={<RotateCcw />}
+                        leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
                         onClick={() => {
                           setActive(true)
                           setNotice(`Assinatura reativada. A próxima cobrança será em ${RENEWAL}.`)

@@ -1,5 +1,16 @@
 import { useState } from 'react'
-import { AlignCenter, AlignLeft, AlignRight, Bold, FileText, Italic, Link2, Underline, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  Cancel01Icon,
+  File02Icon,
+  Link02Icon,
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+  TextBoldIcon,
+  TextItalicIcon,
+  TextUnderlineIcon,
+} from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { TagInput } from './TagInput'
@@ -18,11 +29,20 @@ interface TagDemoProps {
   allowCustom: boolean
 }
 
-const people = ['Ana Souza', 'Bruno Lima', 'Camila Rocha', 'Diego Martins', 'Eduarda Alves', 'Felipe Costa', 'Gabriela Nunes'].map((name) => ({
+/* Photos from public/fotos/pessoas; the Avatar falls back to initials if one fails to load. */
+const people = [
+  ['Ana Souza', '/fotos/pessoas/ana.webp'],
+  ['Bruno Lima', '/fotos/pessoas/bruno.webp'],
+  ['Camila Rocha', '/fotos/pessoas/camila.webp'],
+  ['Diego Martins', '/fotos/pessoas/diego.webp'],
+  ['Eduarda Alves', '/fotos/pessoas/eduarda.webp'],
+  ['Felipe Costa', '/fotos/pessoas/felipe.webp'],
+  ['Gabriela Nunes', '/fotos/pessoas/gabriela.webp'],
+].map(([name, photo]) => ({
   value: name.toLowerCase().replace(/\s+/g, '.'),
   label: name,
   description: `${name.split(' ')[0].toLowerCase()}@estudio.com.br`,
-  media: <Avatar name={name} size="xs" />,
+  media: <Avatar name={name} src={photo} size="xs" />,
 }))
 const topics = ['sistema-de-design', 'acessibilidade', 'movimento', 'desempenho', 'pesquisa', 'tokens'].map((t) => ({ value: t, label: t }))
 
@@ -120,7 +140,7 @@ function DropDemo({ accept, maxMb, multiple }: DropDemoProps) {
         <ul className="flex flex-col gap-2" aria-label="Envios">
           {uploads.map((u) => (
             <li key={u.id} className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2">
-              <FileText className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+              <HugeiconsIcon icon={File02Icon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="truncate text-sm text-fg">{u.name}</span>
                 {u.error ? (
@@ -135,7 +155,7 @@ function DropDemo({ accept, maxMb, multiple }: DropDemoProps) {
                 onClick={() => setUploads((all) => all.filter((x) => x.id !== u.id))}
                 className="grid size-6 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
               >
-                <X className="size-3.5" aria-hidden />
+                <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
               </button>
             </li>
           ))}
@@ -214,9 +234,9 @@ export const toggleGroupDefinition = defineComponent<ToolbarDemoProps>({
             value={marks}
             onValueChange={setMarks}
             items={[
-              { value: 'bold', label: 'Negrito', icon: <Bold /> },
-              { value: 'italic', label: 'Itálico', icon: <Italic /> },
-              { value: 'underline', label: 'Sublinhado', icon: <Underline /> },
+              { value: 'bold', label: 'Negrito', icon: <HugeiconsIcon icon={TextBoldIcon} aria-hidden /> },
+              { value: 'italic', label: 'Itálico', icon: <HugeiconsIcon icon={TextItalicIcon} aria-hidden /> },
+              { value: 'underline', label: 'Sublinhado', icon: <HugeiconsIcon icon={TextUnderlineIcon} aria-hidden /> },
             ]}
           />
           <ToolbarSeparator />
@@ -228,14 +248,14 @@ export const toggleGroupDefinition = defineComponent<ToolbarDemoProps>({
             value={align}
             onValueChange={setAlign}
             items={[
-              { value: 'left', label: 'Alinhar à esquerda', icon: <AlignLeft /> },
-              { value: 'center', label: 'Centralizar', icon: <AlignCenter /> },
-              { value: 'right', label: 'Alinhar à direita', icon: <AlignRight /> },
+              { value: 'left', label: 'Alinhar à esquerda', icon: <HugeiconsIcon icon={TextAlignLeftIcon} aria-hidden /> },
+              { value: 'center', label: 'Centralizar', icon: <HugeiconsIcon icon={TextAlignCenterIcon} aria-hidden /> },
+              { value: 'right', label: 'Alinhar à direita', icon: <HugeiconsIcon icon={TextAlignRightIcon} aria-hidden /> },
             ]}
           />
           <ToolbarSeparator />
           <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
-            <Link2 className="size-4" aria-hidden /> Link
+            <HugeiconsIcon icon={Link02Icon} className="size-4" aria-hidden /> Link
           </button>
         </Toolbar>
         <p

@@ -1,4 +1,5 @@
-import { ArrowRight, Plus, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, ArrowRight02Icon, Delete02Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button, type ButtonSize, type ButtonVariant } from './Button'
@@ -15,7 +16,7 @@ interface ButtonDemoProps {
   fullWidth: boolean
 }
 
-const iconFor = (variant: ButtonVariant) => (variant === 'destructive' ? <Trash2 /> : <Plus />)
+const iconFor = (variant: ButtonVariant) => (variant === 'destructive' ? <HugeiconsIcon icon={Delete02Icon} aria-hidden /> : <HugeiconsIcon icon={Add01Icon} aria-hidden />)
 
 export const buttonDefinition = defineComponent<ButtonDemoProps>({
   id: 'button',
@@ -63,29 +64,37 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
         fullWidth={fullWidth}
         aria-label={size === 'icon' ? label : undefined}
         leftIcon={icon === 'left' || size === 'icon' ? iconFor(variant) : undefined}
-        rightIcon={icon === 'right' && size !== 'icon' ? <ArrowRight /> : undefined}
+        rightIcon={icon === 'right' && size !== 'icon' ? <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden /> : undefined}
       >
         {size === 'icon' ? null : label}
       </Button>
     </div>
   ),
-  usage: (p) =>
-    `import { Button } from './Button'\nimport { Plus } from 'lucide-react'\n\n` +
-    jsx(
-      'Button',
-      {
-        variant: p.variant,
-        size: p.size,
-        loading: p.loading,
-        disabled: p.disabled,
-        disabledReason: p.reason || undefined,
-        fullWidth: p.fullWidth,
-        leftIcon: p.icon === 'left' || p.size === 'icon' ? raw('<Plus />') : undefined,
-        rightIcon: p.icon === 'right' ? raw('<ArrowRight />') : undefined,
-        'aria-label': p.size === 'icon' ? p.label : undefined,
-      },
-      { defaults: { variant: 'primary', size: 'md' }, children: p.size === 'icon' ? '' : p.label },
-    ),
+  usage: (p) => {
+    const left = p.icon === 'left' || p.size === 'icon'
+    const right = p.icon === 'right' && p.size !== 'icon'
+    const icons = [left && 'Add01Icon', right && 'ArrowRight02Icon'].filter(Boolean).join(', ')
+    return (
+      `import { Button } from './Button'\n` +
+      (icons ? `import { HugeiconsIcon } from '@hugeicons/react'\nimport { ${icons} } from '@hugeicons/core-free-icons'\n` : '') +
+      '\n' +
+      jsx(
+        'Button',
+        {
+          variant: p.variant,
+          size: p.size,
+          loading: p.loading,
+          disabled: p.disabled,
+          disabledReason: p.reason || undefined,
+          fullWidth: p.fullWidth,
+          leftIcon: left ? raw('<HugeiconsIcon icon={Add01Icon} aria-hidden />') : undefined,
+          rightIcon: right ? raw('<HugeiconsIcon icon={ArrowRight02Icon} aria-hidden />') : undefined,
+          'aria-label': p.size === 'icon' ? p.label : undefined,
+        },
+        { defaults: { variant: 'primary', size: 'md' }, children: p.size === 'icon' ? '' : p.label },
+      )
+    )
+  },
   a11y: [
     'É um <button> nativo: Enter e Espaço o acionam. Usa type="button" por padrão, então nunca envia um formulário sem querer.',
     'No carregamento, o botão recebe aria-busy e fica desativado, o que impede envios duplicados.',

@@ -1,6 +1,19 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, BookOpenText, Code2, ExternalLink, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  ArrowLeft02Icon,
+  ArrowRight02Icon,
+  BookOpenTextIcon,
+  ComputerIcon,
+  LinkSquare02Icon,
+  Moon02Icon,
+  SmartPhone01Icon,
+  SourceCodeIcon,
+  Sun03Icon,
+  Tablet01Icon,
+  UndoIcon,
+} from '@hugeicons/core-free-icons'
 import { findKitGroup, getKitItem, kitFullPage, kitItems, kitStandalonePage, type KitDetail, type KitItem } from '~/catalog/kit'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
@@ -50,7 +63,7 @@ function KitDetailPage() {
               search={{ group: item.group }}
               className="inscription inline-flex w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
             >
-              {group && <group.icon className="size-3" aria-hidden />}
+              {group && <HugeiconsIcon icon={group.icon} className="size-3" aria-hidden />}
               Kit HTML · {group?.name ?? item.group}
             </Link>
             <h1 className="text-xl font-semibold tracking-tight text-fg">{item.name}</h1>
@@ -63,14 +76,14 @@ function KitDetailPage() {
             <div className="flex flex-wrap gap-1.5 pt-1">
               <Badge tone="outline">HTML + CSS + JS puro</Badge>
               {detail && <Badge tone="outline">{detail.cssOnly ? 'Só CSS: o JS é opcional' : 'Usa o orthos.js'}</Badge>}
-              {item.usesPhotos && <Badge tone="outline">Fotos de exemplo</Badge>}
+              {item.usesPhotos && <Badge tone="outline">{item.id === 'video' ? 'Vídeo de exemplo' : 'Fotos de exemplo'}</Badge>}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {detail && <CopyForAi getText={() => detail.markdown} />}
             <FavoriteButton kind="kit" id={item.id} name={item.name} withLabel hotkey />
             <Link to="/code" search={{ kit: item.id }} className={buttonClasses('primary', 'md')}>
-              <Code2 className="size-4" aria-hidden />
+              <HugeiconsIcon icon={SourceCodeIcon} className="size-4" aria-hidden />
               Editar no editor
             </Link>
           </div>
@@ -98,7 +111,7 @@ function KitDetailPage() {
             className="group flex flex-col gap-1 rounded-xl border border-border p-4 hover:border-border-strong"
           >
             <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              <ArrowLeft className="size-3" aria-hidden /> Anterior
+              <HugeiconsIcon icon={ArrowLeft02Icon} className="size-3" aria-hidden /> Anterior
             </span>
             <span className="text-sm font-medium text-fg">{prev.name}</span>
           </Link>
@@ -112,7 +125,7 @@ function KitDetailPage() {
             className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-right hover:border-border-strong"
           >
             <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              Próximo <ArrowRight className="size-3" aria-hidden />
+              Próximo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3" aria-hidden />
             </span>
             <span className="text-sm font-medium text-fg">{next.name}</span>
           </Link>
@@ -154,29 +167,29 @@ function KitWorkbench({ item, detail }: { item: KitItem; detail?: KitDetail }) {
       <div className="flex flex-wrap items-center gap-2">
         <ToolGroup label="Tema da prévia">
           <Tool label="Prévia escura" pressed={shown === 'dark'} onClick={() => setTheme('dark')}>
-            <Moon />
+            <HugeiconsIcon icon={Moon02Icon} aria-hidden />
           </Tool>
           <Tool label="Prévia clara" pressed={shown === 'light'} onClick={() => setTheme('light')}>
-            <Sun />
+            <HugeiconsIcon icon={Sun03Icon} aria-hidden />
           </Tool>
         </ToolGroup>
         <ToolGroup label="Largura da tela">
           <Tool label="Largura total" pressed={viewport === 'full'} onClick={() => setViewport('full')}>
-            <Monitor />
+            <HugeiconsIcon icon={ComputerIcon} aria-hidden />
           </Tool>
           <Tool label="Tablet · 768 px" pressed={viewport === 'tablet'} onClick={() => setViewport('tablet')}>
-            <Tablet />
+            <HugeiconsIcon icon={Tablet01Icon} aria-hidden />
           </Tool>
           <Tool label="Celular · 375 px" pressed={viewport === 'mobile'} onClick={() => setViewport('mobile')}>
-            <Smartphone />
+            <HugeiconsIcon icon={SmartPhone01Icon} aria-hidden />
           </Tool>
         </ToolGroup>
         <div className="ml-auto flex items-center gap-1.5">
-          <Button size="sm" variant="secondary" leftIcon={<RotateCcw />} onClick={() => setReloadKey((k) => k + 1)} disabled={!detail}>
+          <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} onClick={() => setReloadKey((k) => k + 1)} disabled={!detail}>
             Reiniciar
           </Button>
           <Tooltip content="Abrir a demonstração numa aba só dela">
-            <Button size="sm" variant="ghost" leftIcon={<ExternalLink />} onClick={() => detail && openKitInNewTab(item, detail, shown)} disabled={!detail}>
+            <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={LinkSquare02Icon} aria-hidden />} onClick={() => detail && openKitInNewTab(item, detail, shown)} disabled={!detail}>
               Nova aba
             </Button>
           </Tooltip>
@@ -211,7 +224,7 @@ function KitWorkbench({ item, detail }: { item: KitItem; detail?: KitDetail }) {
                 onClick={() => downloadFile(`${item.id}.md`, detail.markdown, 'text/markdown')}
                 className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
               >
-                <BookOpenText className="size-3.5" aria-hidden />
+                <HugeiconsIcon icon={BookOpenTextIcon} className="size-3.5" aria-hidden />
               </button>
             </Tooltip>
           }
@@ -335,7 +348,7 @@ function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
                 className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors hover:border-border-strong"
               >
                 <span className="min-w-0 flex-1 truncate text-sm text-fg">{detail.ref.nome}</span>
-                <ExternalLink className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
+                <HugeiconsIcon icon={LinkSquare02Icon} className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
               </a>
             ) : (
               <p className="text-sm text-fg-muted">{detail.ref.nome}</p>
@@ -343,7 +356,10 @@ function KitDocs({ item, detail }: { item: KitItem; detail: KitDetail }) {
           </section>
         )}
         <p className="text-xs text-fg-subtle">
-          {item.usesPhotos && 'Fotos da Unsplash e vídeo da Pexels, de uso livre. '}Os textos e dados da demonstração são de exemplo.
+          {item.id === 'video'
+            ? 'Vídeo: trecho de Sintel, © copyright Blender Foundation | durian.blender.org, licença CC BY 3.0. '
+            : item.usesPhotos && 'Fotos da Unsplash, de uso livre. '}
+          Os textos e dados da demonstração são de exemplo.
         </p>
       </div>
     </div>

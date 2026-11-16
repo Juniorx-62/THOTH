@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -254,7 +255,7 @@ export function ActionBar({
               {escapeToClear && (
                 <kbd className="rounded border border-border px-1 font-mono text-3xs leading-4 text-fg-subtle @max-md/bar:hidden">Esc</kbd>
               )}
-              <X aria-hidden />
+              <HugeiconsIcon icon={Cancel01Icon} aria-hidden />
             </button>
           </motion.div>
         )}

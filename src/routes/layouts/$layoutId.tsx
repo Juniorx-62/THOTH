@@ -9,7 +9,7 @@ import { CodePanel } from '~/components/code/CodePanel'
 import { PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { Badge, Skeleton } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
-import { updateSettings, useSettings } from '~/data/stores/settings'
+import { updateSettings, useSetting } from '~/data/stores/settings'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 import { cn } from '~/lib/utils'
@@ -31,7 +31,7 @@ function LayoutDetail() {
   const { id } = Route.useLoaderData()
   const def = getLayout(id)!
   const appTheme = useResolvedTheme()
-  const { data: settings } = useSettings()
+  const previewBackground = useSetting('previewBackground')
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [viewport, setViewport] = useState<PreviewViewport>('full')
   useEffect(() => recordView('layout', def.id), [def.id])
@@ -63,14 +63,14 @@ function LayoutDetail() {
         className="mb-3"
         theme={theme ?? appTheme}
         onThemeChange={setTheme}
-        background={settings.previewBackground}
+        background={previewBackground}
         onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
         viewport={viewport}
         onViewportChange={setViewport}
       >
         <span className="ml-auto font-mono text-xs text-fg-subtle">{viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · dados de exemplo</span>
       </PreviewToolbar>
-      <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[settings.previewBackground])}>
+      <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
         <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} />
       </div>
 

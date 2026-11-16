@@ -19,13 +19,13 @@ ${body}
 
 const baseApps: Record<string, string> = {
   button: wrap(
-    `import { Plus, Trash2 } from 'lucide-react'\nimport { Button } from './Button'`,
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Add01Icon, Delete02Icon } from '@hugeicons/core-free-icons'\nimport { Button } from './Button'`,
     `      <div className="flex flex-wrap items-center gap-2">
-        <Button leftIcon={<Plus />} onClick={() => console.log('criar')}>Criar</Button>
+        <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />} onClick={() => console.log('criar')}>Criar</Button>
         <Button variant="secondary">Cancelar</Button>
         <Button variant="outline">Exportar</Button>
         <Button variant="ghost">Pular</Button>
-        <Button variant="destructive" leftIcon={<Trash2 />}>Excluir</Button>
+        <Button variant="destructive" leftIcon={<HugeiconsIcon icon={Delete02Icon} aria-hidden />}>Excluir</Button>
         <Button loading>Salvando</Button>
       </div>`,
   ),
@@ -104,9 +104,9 @@ const baseApps: Record<string, string> = {
     `  const [open, setOpen] = useState(false)`,
   ),
   tooltip: wrap(
-    `import { Bold } from 'lucide-react'\nimport { Tooltip } from './Tooltip'`,
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { TextBoldIcon } from '@hugeicons/core-free-icons'\nimport { Tooltip } from './Tooltip'`,
     `      <Tooltip content="Negrito" shortcut="Ctrl B">
-        <button aria-label="Negrito" className="grid size-9 place-items-center rounded-md border border-border"><Bold className="size-4" /></button>
+        <button aria-label="Negrito" className="grid size-9 place-items-center rounded-md border border-border"><HugeiconsIcon icon={TextBoldIcon} aria-hidden className="size-4" /></button>
       </Tooltip>`,
   ),
   popover: wrap(
@@ -187,8 +187,8 @@ export default function App() {
   progress: wrap(`import { Progress } from './Progress'`, `      <Progress className="w-80" label="Enviando" value={64} showValue />`),
   skeleton: wrap(`import { SkeletonPreset } from './Skeleton'`, `      <div className="w-96"><SkeletonPreset preset="card" /></div>`),
   'empty-state': wrap(
-    `import { Inbox } from 'lucide-react'\nimport { EmptyState } from './EmptyState'`,
-    `      <EmptyState variant="dashed" icon={<Inbox />} title="Nenhuma referência ainda" description="Guarde algo para ver depois." />`,
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { InboxIcon } from '@hugeicons/core-free-icons'\nimport { EmptyState } from './EmptyState'`,
+    `      <EmptyState variant="dashed" icon={<HugeiconsIcon icon={InboxIcon} aria-hidden />} title="Nenhuma referência ainda" description="Guarde algo para ver depois." />`,
   ),
   'bar-chart': wrap(
     `import { BarChart } from './BarChart'`,
@@ -215,11 +215,18 @@ export default function App() {
     `import { Avatar, AvatarStack } from './Avatar'`,
     `      <div className="flex flex-col items-center gap-6">
         <div className="flex items-center gap-3">
-          <Avatar name="Ana Souza" status="online" size="lg" />
-          <Avatar name="Rafael Lima" status="away" size="lg" />
+          <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" status="online" size="lg" />
+          <Avatar name="Rafael Lima" src="/fotos/pessoas/rafael.webp" status="away" size="lg" />
           <Avatar name="Imagem Quebrada" src="/missing.png" status="busy" size="lg" />
         </div>
-        <AvatarStack people={['Ana Souza', 'Rafael Lima', 'Beatriz Santos', 'Carlos Pereira', 'Juliana Ribeiro', 'Marcos Oliveira'].map((name) => ({ name }))} max={4} label="6 colaboradores" />
+        <AvatarStack people={[
+          { name: 'Ana Souza', src: '/fotos/pessoas/ana.webp' },
+          { name: 'Rafael Lima', src: '/fotos/pessoas/rafael.webp' },
+          { name: 'Beatriz Santos', src: '/fotos/pessoas/beatriz.webp' },
+          { name: 'Carlos Pereira', src: '/fotos/pessoas/carlos.webp' },
+          { name: 'Juliana Ribeiro', src: '/fotos/pessoas/juliana.webp' },
+          { name: 'Marcos Oliveira' },
+        ]} max={4} label="6 colaboradores" />
       </div>`,
   ),
   alert: wrap(

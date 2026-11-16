@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon } from '@hugeicons/core-free-icons'
 import { Dialog } from '../dialog/Dialog'
 import { Button } from '../button/Button'
 
@@ -108,7 +109,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         dismissible={!busy}
         title={
           <span className="flex items-center gap-2">
-            {danger && <TriangleAlert className="size-4 shrink-0 text-error" aria-hidden />}
+            {danger && <HugeiconsIcon icon={Alert02Icon} className="size-4 shrink-0 text-error" aria-hidden />}
             {request?.title}
           </span>
         }

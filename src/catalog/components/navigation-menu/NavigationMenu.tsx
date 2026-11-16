@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon, ArrowRight02Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -37,6 +38,8 @@ export interface NavFeature {
   /** Call to action at the bottom of the card, e.g. "Saiba mais". */
   cta?: string
   icon?: ReactNode
+  /** Photo at the top of the card (wide panel only); shown instead of the icon. Empty alt when the text already says it all. */
+  image?: { src: string; alt?: string; width?: number; height?: number }
 }
 
 export interface NavItem {
@@ -303,10 +306,23 @@ export function NavigationMenu({
         compact ? 'p-3' : 'h-full justify-end p-4',
       )}
     >
-      {f.icon && !compact && (
-        <span aria-hidden className="mb-auto grid size-9 place-items-center rounded-lg bg-primary text-primary-fg shadow-sm [&>svg]:size-4">
-          {f.icon}
-        </span>
+      {f.image && !compact ? (
+        <img
+          src={f.image.src}
+          alt={f.image.alt ?? ''}
+          width={f.image.width ?? 640}
+          height={f.image.height ?? 360}
+          loading="lazy"
+          decoding="async"
+          className="mb-auto aspect-[2/1] w-full rounded-md bg-muted object-cover"
+        />
+      ) : (
+        f.icon &&
+        !compact && (
+          <span aria-hidden className="mb-auto grid size-9 place-items-center rounded-lg bg-primary text-primary-fg shadow-sm [&>svg]:size-4">
+            {f.icon}
+          </span>
+        )
       )}
       {f.eyebrow && <span className="font-mono text-2xs tracking-inscription text-primary-emphasis uppercase">{f.eyebrow}</span>}
       <span className="text-md leading-snug font-semibold text-fg">{f.title}</span>
@@ -314,7 +330,7 @@ export function NavigationMenu({
       {f.cta && (
         <span className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary-emphasis">
           {f.cta}
-          <ArrowRight aria-hidden className="size-3.5 transition-transform duration-200 group-hover/card:translate-x-0.5 motion-reduce:transition-none" />
+          <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden className="size-3.5 transition-transform duration-200 group-hover/card:translate-x-0.5 motion-reduce:transition-none" />
         </span>
       )}
     </a>
@@ -352,7 +368,7 @@ export function NavigationMenu({
                   >
                     {item.label}
                     {holdsCurrent && <span aria-hidden className="size-1 rounded-full bg-primary" />}
-                    <ChevronDown
+                    <HugeiconsIcon icon={ArrowDown01Icon}
                       aria-hidden
                       className={cx('size-3.5 text-fg-subtle transition-transform duration-200 motion-reduce:transition-none', isOpen && 'rotate-180')}
                     />
@@ -418,7 +434,7 @@ export function NavigationMenu({
           onClick={() => setMobileOpen((o) => !o)}
           className="ml-auto inline-flex h-9 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium text-fg transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring @3xl/nav:hidden"
         >
-          {mobileOpen ? <X aria-hidden className="size-4" /> : <Menu aria-hidden className="size-4" />}
+          {mobileOpen ? <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-4" /> : <HugeiconsIcon icon={Menu01Icon} aria-hidden className="size-4" />}
           Menu
         </button>
       </div>
@@ -468,7 +484,7 @@ export function NavigationMenu({
                       className="flex h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-md font-medium text-fg hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                     >
                       {item.label}
-                      <ChevronDown
+                      <HugeiconsIcon icon={ArrowDown01Icon}
                         aria-hidden
                         className={cx('size-4 text-fg-subtle transition-transform duration-200 motion-reduce:transition-none', isOpen && 'rotate-180')}
                       />

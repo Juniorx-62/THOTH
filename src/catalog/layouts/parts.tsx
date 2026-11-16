@@ -4,12 +4,27 @@
  * not the browser window.
  */
 import type { ReactNode } from 'react'
-import { Bell, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Notification01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
-export function Avatar({ name, size = 28, tone = 0 }: { name: string; size?: number; tone?: number }) {
+/** Decorative avatar, hidden from screen readers like the initials: the photo when there is one, otherwise the initials. */
+export function Avatar({ name, src, size = 28, tone = 0 }: { name: string; src?: string; size?: number; tone?: number }) {
   const tones = ['bg-chart-1/25 text-chart-1', 'bg-chart-2/25 text-chart-2', 'bg-chart-3/25 text-chart-3', 'bg-chart-4/25 text-chart-4']
+  if (src)
+    return (
+      <img
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+        decoding="async"
+        className="shrink-0 rounded-full bg-muted object-cover"
+        style={{ width: size, height: size }}
+      />
+    )
   return (
     <span
       aria-hidden
@@ -58,13 +73,13 @@ export function AppFrame({ nav, title, actions, children }: { nav: NavEntry[]; t
           <header className="flex h-14 items-center gap-3 border-b border-border px-4 @3xl:px-6">
             <h1 className="min-w-0 flex-1 truncate text-md font-semibold tracking-tight">{title}</h1>
             <span className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-fg-subtle @2xl:flex">
-              <Search className="size-3.5" /> Buscar…
+              <HugeiconsIcon icon={Search01Icon} aria-hidden className="size-3.5" /> Buscar…
             </span>
             <span className="grid size-8 place-items-center rounded-md text-fg-muted">
-              <Bell className="size-4" />
+              <HugeiconsIcon icon={Notification01Icon} aria-hidden className="size-4" />
             </span>
             {actions}
-            <Avatar name="Ana Souza" />
+            <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" />
           </header>
           <main className="min-w-0 flex-1 p-4 @3xl:p-6">{children}</main>
         </div>

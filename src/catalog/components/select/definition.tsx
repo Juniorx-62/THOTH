@@ -1,4 +1,5 @@
-import { Globe, Lock, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Globe02Icon, SquareLock01Icon, UserMultipleIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Field } from '../input/Input'
@@ -28,9 +29,9 @@ const timezones = [
 ]
 
 const visibility = [
-  { value: 'private', label: 'Privado', description: 'Só você pode abrir', icon: <Lock /> },
-  { value: 'team', label: 'Equipe', description: 'Todos do seu espaço de trabalho', icon: <Users /> },
-  { value: 'public', label: 'Público', description: 'Qualquer pessoa com o link', icon: <Globe /> },
+  { value: 'private', label: 'Privado', description: 'Só você pode abrir', icon: <HugeiconsIcon icon={SquareLock01Icon} aria-hidden /> },
+  { value: 'team', label: 'Equipe', description: 'Todos do seu espaço de trabalho', icon: <HugeiconsIcon icon={UserMultipleIcon} aria-hidden /> },
+  { value: 'public', label: 'Público', description: 'Qualquer pessoa com o link', icon: <HugeiconsIcon icon={Globe02Icon} aria-hidden /> },
   { value: 'archived', label: 'Arquivado', description: 'Somente leitura, fora das listas', disabled: true },
 ]
 

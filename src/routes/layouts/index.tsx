@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { catalog } from '~/catalog'
 import { Page, PageHeader } from '~/components/app/PageHeader'
-import { useResolvedTheme } from '~/components/app/preferences'
 import { Badge } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
@@ -13,7 +12,6 @@ export const Route = createFileRoute('/layouts/')({
 })
 
 function LayoutGallery() {
-  const theme = useResolvedTheme()
   return (
     <Page>
       <PageHeader
@@ -25,10 +23,10 @@ function LayoutGallery() {
         {catalog.layouts.map((l) => (
           <article
             key={l.id}
-            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+            className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
           >
             <div className="border-b border-border bg-construction p-4">
-              <LayoutFrame Component={l.Component} theme={theme} height={640} interactive={false} className="pointer-events-none" />
+              <LayoutFrame Component={l.Component} height={640} interactive={false} className="pointer-events-none" />
             </div>
             <div className="flex items-start gap-2 p-4">
               <div className="flex min-w-0 flex-1 flex-col gap-1">

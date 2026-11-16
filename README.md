@@ -22,8 +22,8 @@ A interface é em português e foi escrita para que até quem não programa ente
 | **Início** | `/` | Explica o que é o THOTH e como usar ("Encontre, Teste, Copie", com demonstrações que funcionam), mostra uma vitrine ao vivo e o seu espaço: o que você viu por último, favoritos e sugestões |
 | **Componentes** | `/components` | 73 componentes React em 27 categorias. Cada um tem prévia ao vivo, variações, estados, propriedades, código-fonte, dependências, referência e favoritos, além de verificação automática de acessibilidade e **Copiar para IA** |
 | **Kit HTML** | `/kit` | 85 componentes e telas em HTML, CSS e JavaScript puro (biblioteca Orthos UI). Cada um traz demonstração isolada, código pronto (HTML, página completa, CSS e JS só do componente, arquivo único), opções, guia de uso e acessibilidade. Serve para qualquer site, sem React |
-| **Área de testes** | `/playground/:id` | Prévia em destaque e painel de propriedades. O link guarda a configuração, para reabrir ou compartilhar. Também troca tema claro e escuro, fundos, largura de tela e contornos, e mostra o código ao vivo |
-| **Animações** | `/animations` | 51 animações em 10 categorias. Cada uma toca sozinha ao aparecer na tela e repete com o mouse em cima. Tem reproduzir, pausar e reiniciar, duração, atraso, curva de aceleração e código ao vivo, e respeita o movimento reduzido |
+| **Área de testes** | `/playground/:id` | Prévia em destaque e painel de propriedades (números mudam digitando ou arrastando). **Inspecionar**, no estilo do DevTools: medidas, cores, contraste e caixa (margem, borda, espaço interno) de cada pedaço, edição por arraste ou digitação, texto editado na própria prévia, classes, distâncias com Alt e a lista de alterações com **Copiar CSS**. A largura da prévia muda arrastando a borda. O link guarda a configuração e o tamanho |
+| **Animações** | `/animations` | 63 animações em 11 categorias, entre elas efeitos 3D e de mouse (cartão holográfico, carrossel em anel, cubo de fotos, página que vira, lupa, cursor que gruda…). Cada uma toca sozinha ao aparecer na tela e repete com o mouse parado em cima. Tem reproduzir, pausar e reiniciar, duração, atraso, curva de aceleração e código ao vivo, e respeita o movimento reduzido |
 | **Modelos de tela** | `/layouts` | 25 telas completas (painéis, login, loja, apresentação, calendário, caixa de entrada…), responsivas por container queries, com anatomia e código |
 | **Guias** | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
 | **Editor de código** | `/code` | CodeMirror com vários arquivos e execução isolada: HTML/CSS/JS funciona offline, React/TSX via sucrase + esm.sh. Tem console, dependências detectadas e trechos salvos. Abre componentes React e do Kit HTML |
@@ -39,7 +39,7 @@ Também em todo o THOTH:
 
 ## Stack
 
-React 19 · TypeScript · TanStack Start (SSR, file routes) · Vite 8 · Tailwind CSS 4 · Bun · Motion · Lucide React
+React 19 · TypeScript · TanStack Start (SSR, file routes) · Vite 8 · Tailwind CSS 4 · Bun · Motion · Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`)
 
 Dependências adicionais, cada uma com motivo:
 
@@ -83,7 +83,6 @@ bun run preview
 | `brand` | Regenera logos, ícones e tokens a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
 | `kit:import` | Importa o Kit HTML de uma pasta do Orthos UI (`bun run kit:import <pasta>`) |
 | `kit:thumbs` | Gera as miniaturas do Kit HTML nos temas claro e escuro |
-| `kit:video` | Gera (ou, com `--fix`, corrige) a versão leve do vídeo da demo do player |
 | `check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo vazando da tela |
 
 Os scripts `kit:*` e `check:pages` usam o Chrome (ou o Edge) instalado no computador. Se ele estiver em outro lugar, defina `CHROME_PATH`.
@@ -105,8 +104,9 @@ brand/                      Identidade visual (fonte de verdade da marca)
   guidelines/               brand-guidelines.md, logo-usage.md, visual-language.md
 scripts/
   generate-brand.ts         Gerador de todos os artefatos de marca
-  import-orthos.mjs         Importador do Kit HTML; kit-thumbs.mjs e kit-video.mjs completam a mídia
+  import-orthos.mjs         Importador do Kit HTML; kit-thumbs.mjs gera as miniaturas
   check-pages.mjs           Varredura de páginas (console e largura) no desktop e no celular
+  migrate-icons.mjs         Troca imports do lucide-react pelo Hugeicons (usa icon-map.json); pode rodar de novo
   lib/chrome.mjs            Cliente mínimo do Chrome DevTools Protocol, sem dependências
 public/                     favicon, ícones e manifest
   kit/                      orthos.css, orthos.js, fotos e miniaturas do Kit HTML
@@ -161,15 +161,16 @@ Identidade visual completa em [brand/guidelines/brand-guidelines.md](brand/guide
 
 ## Créditos
 
+- **Ícones:** Hugeicons, conjunto gratuito (traço arredondado de 1,5 px), sob a licença MIT. A troca do Lucide para o Hugeicons é feita por `scripts/migrate-icons.mjs`, com a tabela de equivalências em `scripts/icon-map.json`.
 - **Kit HTML:** biblioteca Orthos UI. Os ícones das demos são do Hugeicons (MIT).
-- **Fotos:** Unsplash, sob a Licença da Unsplash ([créditos](public/kit/assets/fotos/CREDITOS.md)).
-- **Vídeo:** Pexels, sob a Licença do Pexels ([crédito](public/kit/assets/video/CREDITOS.md)). O THOTH usa uma versão reduzida de 20 segundos.
+- **Fotos:** Unsplash, sob a Licença da Unsplash: as do Kit HTML ([créditos](public/kit/assets/fotos/CREDITOS.md)) e as dos exemplos React ([créditos](public/fotos/CREDITOS.md)).
+- **Vídeo:** trecho de 67 segundos de *Sintel*, © copyright Blender Foundation | durian.blender.org, sob a licença Creative Commons Atribuição 3.0 ([créditos](public/kit/assets/video/CREDITOS.md)).
 
 ## Limitações conhecidas
 
-- **Rodar React no Editor de código precisa de internet:** React, Motion, Lucide e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos HTML/CSS/JS rodam offline.
+- **Rodar React no Editor de código precisa de internet:** React, Motion, Hugeicons e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos HTML/CSS/JS rodam offline.
 - O posicionamento flutuante (dica, balão, menu, lista de opções) é próprio. Ele vira de lado e se mantém dentro da tela, mas não segue elementos dentro de áreas com rolagem aninhada durante transformações complexas.
 - Imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px em WebP, e o uso aparece em Configurações.
 - Sem sincronização entre dispositivos (por escolha, nesta versão): use a cópia de segurança em JSON.
-- O bundle principal inclui o catálogo React. O detalhe de cada item do Kit HTML, o editor e o transpilador só são carregados quando usados.
+- O bundle principal inclui o catálogo React (e os ícones que ele usa). O detalhe de cada item do Kit HTML, o código-fonte mostrado nas abas, o editor e o transpilador só são carregados quando usados.
 - A verificação de acessibilidade das prévias é automática e cobre os erros mais comuns. Não substitui um teste com leitor de tela.

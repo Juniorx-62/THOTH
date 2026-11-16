@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -113,7 +114,7 @@ export function Tour({ steps, open, onClose, padding = 6 }: TourProps) {
             </h2>
           </div>
           <button type="button" onClick={() => finish(false)} aria-label="Pular tour" className="-mt-1 -mr-1 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
-            <X className="size-4" aria-hidden />
+            <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
           </button>
         </div>
         <p id="tour-body" className="text-sm text-fg-muted">

@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { LoaderCircle } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { LoaderCircleIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -103,7 +104,7 @@ export function SaveBar({
                 aria-busy={saving || undefined}
                 className="inline-flex h-control-sm items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg shadow-xs transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait"
               >
-                {saving && <LoaderCircle className="size-3.5 animate-spin" aria-hidden />}
+                {saving && <HugeiconsIcon icon={LoaderCircleIcon} className="size-3.5 animate-spin" aria-hidden />}
                 {saveLabel}
               </button>
             </span>

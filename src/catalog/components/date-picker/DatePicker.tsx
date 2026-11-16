@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { CalendarDays, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Calendar03Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
 import { portalTarget, useDismiss, useFloating } from '../_shared/floating'
 import { addDays, addMonths, Calendar, startOfDay, type DateRange } from './Calendar'
 
@@ -99,7 +100,7 @@ export function DatePicker(props: DatePickerProps) {
             open && 'border-ring ring-2 ring-ring/30',
           )}
         >
-          <CalendarDays className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+          <HugeiconsIcon icon={Calendar03Icon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
           <span id={`${labelId}-value`} className={cx('min-w-0 flex-1 truncate tabular-nums', text ? 'text-fg' : 'text-fg-subtle')}>
             {text ?? placeholder ?? (props.mode === 'range' ? 'Escolha um período' : 'Escolha uma data')}
           </span>
@@ -111,7 +112,7 @@ export function DatePicker(props: DatePickerProps) {
             onClick={() => props.onChange(null)}
             className="absolute top-1/2 right-1.5 grid size-6 -translate-y-1/2 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <X className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
           </button>
         )}
       </div>

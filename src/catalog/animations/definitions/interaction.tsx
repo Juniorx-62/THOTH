@@ -1,6 +1,7 @@
 import { useState, type PointerEvent } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react'
-import { Bell, Check, Copy, Heart } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Copy01Icon, FavouriteIcon, Notification01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { defineAnimation } from '../../define'
 import { cssEasing, toTransition, transitionCode } from '../runtime'
 import { Specimen } from '../specimen'
@@ -263,7 +264,7 @@ function LikeBurst({ params }: AnimationDemoProps) {
       className="relative grid size-16 place-items-center rounded-full border border-border-strong bg-surface-elevated"
     >
       <motion.span key={`h-${burst}-${liked}`} initial={liked ? { scale: 0.4 } : false} animate={{ scale: 1 }} transition={toTransition({ ...params, delay: 0 })}>
-        <Heart className={liked ? 'size-7 fill-error text-error' : 'size-7 text-fg-muted'} />
+        <HugeiconsIcon icon={FavouriteIcon} aria-hidden className={liked ? 'size-7 fill-error text-error' : 'size-7 text-fg-muted'} />
       </motion.span>
       {liked &&
         Array.from({ length: n }, (_, i) => {
@@ -304,7 +305,7 @@ export const likeBurst = defineAnimation({
   animate={{ scale: 1 }}
   transition={${transitionCode({ ...p, delay: 0 })}}
 >
-  <Heart />
+  <HugeiconsIcon icon={FavouriteIcon} aria-hidden />
 </motion.span>
 {liked && Array.from({ length: ${p.particles} }, (_, i) => {
   const a = (i / ${p.particles}) * Math.PI * 2
@@ -393,7 +394,7 @@ function IconSwap({ params }: AnimationDemoProps) {
             transition={toTransition(params)}
             className="absolute inset-0 grid place-items-center"
           >
-            {copied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
+            {copied ? <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-4 text-success" /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden className="size-4" />}
           </motion.span>
         </AnimatePresence>
       </span>
@@ -421,7 +422,7 @@ export const iconSwap = defineAnimation({
     exit={{ opacity: 0, scale: 0.5, filter: 'blur(3px)' }}
     transition={${transitionCode(p)}}
   >
-    {copied ? <Check /> : <Copy />}
+    <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} aria-hidden />
   </motion.span>
 </AnimatePresence>`,
 })
@@ -435,7 +436,7 @@ function BadgeBump({ params }: AnimationDemoProps) {
       aria-label={`Notificações: ${count}`}
       className="relative grid size-12 place-items-center rounded-xl border border-border-strong bg-surface-elevated text-fg"
     >
-      <Bell className="size-5" />
+      <HugeiconsIcon icon={Notification01Icon} aria-hidden className="size-5" />
       <motion.span
         key={count}
         initial={{ scale: Number(params.scale), y: -2 }}

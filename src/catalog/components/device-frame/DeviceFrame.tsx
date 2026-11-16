@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { BatteryFull, ChevronLeft, ChevronRight, Lock, RotateCw, Signal, Wifi } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, ArrowRight01Icon, BatteryFullIcon, RedoIcon, SignalFull02Icon, SquareLock01Icon, Wifi01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -61,12 +62,12 @@ export function BrowserFrame({ children, url = 'exemplo.com.br', viewportWidth, 
           <span className={cx(dot, dots === 'color' ? 'bg-success/85' : 'bg-border-strong')} />
         </span>
         <span className="hidden shrink-0 items-center gap-2 text-fg-subtle @lg:flex [&_svg]:size-4">
-          <ChevronLeft />
-          <ChevronRight />
-          <RotateCw className="size-3.5!" />
+          <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />
+          <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />
+          <HugeiconsIcon icon={RedoIcon} aria-hidden className="size-3.5!" />
         </span>
         <span className="flex h-6 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md bg-background-subtle px-2.5 text-xs text-fg-muted @2xl:mx-auto @2xl:max-w-md">
-          <Lock className="size-3 shrink-0 text-fg-subtle" />
+          <HugeiconsIcon icon={SquareLock01Icon} aria-hidden className="size-3 shrink-0 text-fg-subtle" />
           <span className="truncate">{url}</span>
         </span>
         {/* Balances the buttons on the left, so the address stays centred. */}
@@ -146,9 +147,9 @@ export function PhoneFrame({
                 <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-[54px] items-center justify-between px-[34px] pt-[4px] text-[16px] font-semibold text-fg tabular-nums">
                   <span className="w-[72px] text-center">{time}</span>
                   <span className="flex w-[72px] items-center justify-center gap-[6px] [&_svg]:size-[17px]">
-                    <Signal />
-                    <Wifi />
-                    <BatteryFull className="size-[22px]!" />
+                    <HugeiconsIcon icon={SignalFull02Icon} aria-hidden />
+                    <HugeiconsIcon icon={Wifi01Icon} aria-hidden />
+                    <HugeiconsIcon icon={BatteryFullIcon} aria-hidden className="size-[22px]!" />
                   </span>
                 </div>
               )}

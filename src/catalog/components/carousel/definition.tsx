@@ -1,110 +1,86 @@
-import { CalendarDays, MapPin } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Calendar03Icon, Location01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { Carousel } from './Carousel'
 
-/* Demo slides: travel packages drawn with theme gradients and shapes, no images. */
+/* Demo slides: travel packages with photos from public/fotos/viagens (credits in public/fotos/CREDITOS.md). */
 const trips = [
   {
     place: 'Fernando de Noronha, PE',
     title: 'Mergulho com tartarugas e golfinhos',
     nights: '7 noites',
     price: 'R$ 4.890',
-    sky: 'from-chart-3 via-chart-1 to-primary',
-    art: 'sea',
+    image: '/fotos/viagens/fernando-de-noronha.webp',
+    alt: 'Morro Dois Irmãos no mar azul-turquesa de Fernando de Noronha',
+    focus: '40% 50%',
   },
   {
     place: 'Chapada dos Veadeiros, GO',
     title: 'Cachoeiras e trilhas no cerrado',
     nights: '5 noites',
     price: 'R$ 1.980',
-    sky: 'from-chart-2 via-chart-4 to-chart-3',
-    art: 'hills',
+    image: '/fotos/viagens/chapada-dos-veadeiros.webp',
+    alt: 'Cachoeira caindo entre rochas e mata na Chapada dos Veadeiros',
+    focus: '45% 50%',
   },
   {
     place: 'Gramado e Canela, RS',
     title: 'Serra gaúcha com fondue e vinho',
     nights: '4 noites',
     price: 'R$ 2.350',
-    sky: 'from-accent via-chart-2 to-chart-5',
-    art: 'pines',
+    image: '/fotos/viagens/gramado.webp',
+    alt: 'Lago com pedalinhos entre árvores ao pôr do sol em Gramado',
+    focus: '45% 50%',
   },
   {
     place: 'Lençóis Maranhenses, MA',
     title: 'Dunas brancas e lagoas de água doce',
     nights: '6 noites',
     price: 'R$ 3.120',
-    sky: 'from-chart-2 via-accent to-chart-3',
-    art: 'dunes',
+    image: '/fotos/viagens/lencois-maranhenses.webp',
+    alt: 'Lagoa azul entre dunas de areia branca nos Lençóis Maranhenses',
+    focus: '55% 50%',
   },
   {
     place: 'Bonito, MS',
     title: 'Flutuação em rios de água cristalina',
     nights: '5 noites',
     price: 'R$ 2.780',
-    sky: 'from-chart-4 via-chart-3 to-chart-1',
-    art: 'sea',
+    image: '/fotos/viagens/bonito.webp',
+    alt: 'Rio de água cristalina com plantas aquáticas e mata na margem',
+    focus: '50% 50%',
   },
 ] as const
-
-/** Simple landscape silhouettes in white, drawn over the gradient. */
-function Landscape({ art }: { art: (typeof trips)[number]['art'] }) {
-  return (
-    <svg aria-hidden viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
-      <circle cx="310" cy="70" r="34" className="fill-white/35" />
-      <circle cx="310" cy="70" r="58" className="fill-white/10" />
-      {art === 'sea' && (
-        <>
-          <path d="M0 170 Q50 155 100 170 T200 170 T300 170 T400 170 V240 H0Z" className="fill-white/15" />
-          <path d="M0 192 Q50 178 100 192 T200 192 T300 192 T400 192 V240 H0Z" className="fill-white/20" />
-          <path d="M0 214 Q50 202 100 214 T200 214 T300 214 T400 214 V240 H0Z" className="fill-white/25" />
-        </>
-      )}
-      {art === 'hills' && (
-        <>
-          <path d="M0 175 C70 120 130 130 200 165 S330 120 400 150 V240 H0Z" className="fill-white/15" />
-          <path d="M0 205 C90 160 170 190 250 175 S360 170 400 190 V240 H0Z" className="fill-white/25" />
-          <path d="M268 110 L272 175 M276 112 L274 175" className="stroke-white/40" strokeWidth="3" fill="none" />
-        </>
-      )}
-      {art === 'pines' && (
-        <>
-          <path d="M0 200 C80 180 160 190 240 182 S360 186 400 178 V240 H0Z" className="fill-white/15" />
-          {[40, 80, 120, 300, 345].map((x, i) => (
-            <path key={x} d={`M${x} ${120 + (i % 2) * 18} l22 70 h-44Z`} className="fill-white/25" />
-          ))}
-        </>
-      )}
-      {art === 'dunes' && (
-        <>
-          <path d="M0 160 C60 130 120 150 170 170 S290 140 400 165 V240 H0Z" className="fill-white/20" />
-          <path d="M0 200 C80 175 150 205 230 190 S350 195 400 205 V240 H0Z" className="fill-white/30" />
-          <ellipse cx="150" cy="212" rx="46" ry="7" className="fill-chart-3/60" />
-        </>
-      )}
-    </svg>
-  )
-}
 
 function TripSlide({ trip }: { trip: (typeof trips)[number] }) {
   // The wrapper is the size container, so the slide shape follows its own width (portrait when narrow).
   return (
     <div className="@container">
-      <article
-        className={`relative isolate flex aspect-[4/5] min-h-60 flex-col justify-end overflow-hidden rounded-2xl bg-linear-to-br p-5 text-white @[22rem]:aspect-[16/9] @[40rem]:aspect-[21/9] ${trip.sky}`}
-      >
-        <Landscape art={trip.art} />
-        {/* Dark scrim behind the text keeps it readable on any gradient. */}
-        <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
+      <article className="relative isolate flex aspect-[4/5] min-h-60 flex-col justify-end overflow-hidden rounded-2xl bg-muted p-5 text-white @[22rem]:aspect-[16/9] @[40rem]:aspect-[21/9]">
+        {/* The photo crops to the slide shape; `focus` keeps the subject in view when the slide turns portrait. */}
+        <img
+          src={trip.image}
+          alt={trip.alt}
+          width={1600}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 size-full object-cover"
+          style={{ objectPosition: trip.focus }}
+        />
+        {/* Dark scrim behind the text keeps it readable on any photo. */}
+        <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
         <div className="relative flex flex-col gap-2">
           <p className="flex items-center gap-1.5 text-xs font-medium text-white/85">
-            <MapPin className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={Location01Icon} className="size-3.5" aria-hidden />
             {trip.place}
           </p>
           <h4 className="text-xl leading-tight font-semibold tracking-tight text-balance @md:text-2xl">{trip.title}</h4>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
             <span className="inline-flex items-center gap-1.5 text-white/85">
-              <CalendarDays className="size-4" aria-hidden />
+              <HugeiconsIcon icon={Calendar03Icon} className="size-4" aria-hidden />
               {trip.nights} a partir de <strong className="font-semibold text-white">{trip.price}</strong>
             </span>
             <button type="button" className="ml-auto rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black transition-opacity hover:opacity-90">

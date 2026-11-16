@@ -1,4 +1,5 @@
-import { Copy, Mail, Pencil, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Copy01Icon, Delete02Icon, Mail01Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { useToast } from '../toast/Toast'
 import { jsx, raw } from '~/lib/code/jsx'
@@ -11,15 +12,17 @@ interface Member {
   role: string
   status: 'Ativo' | 'Convidado' | 'Suspenso'
   lastSeen: number
+  /** Photo URL; people who never signed in have none and show their initials. */
+  photo?: string
 }
 
 const members: Member[] = [
-  { id: '1', name: 'Ana Souza', email: 'ana@estudio.com.br', role: 'Proprietário', status: 'Ativo', lastSeen: 2 },
-  { id: '2', name: 'Bruno Lima', email: 'bruno@estudio.com.br', role: 'Administrador', status: 'Ativo', lastSeen: 15 },
+  { id: '1', name: 'Ana Souza', email: 'ana@estudio.com.br', role: 'Proprietário', status: 'Ativo', lastSeen: 2, photo: '/fotos/pessoas/ana.webp' },
+  { id: '2', name: 'Bruno Lima', email: 'bruno@estudio.com.br', role: 'Administrador', status: 'Ativo', lastSeen: 15, photo: '/fotos/pessoas/bruno.webp' },
   { id: '3', name: 'Carla Mendes', email: 'carla@estudio.com.br', role: 'Editor', status: 'Convidado', lastSeen: 0 },
-  { id: '4', name: 'Diego Ferreira', email: 'diego@estudio.com.br', role: 'Leitor', status: 'Ativo', lastSeen: 240 },
-  { id: '5', name: 'Elisa Rocha', email: 'elisa@estudio.com.br', role: 'Editor', status: 'Suspenso', lastSeen: 4320 },
-  { id: '6', name: 'Fábio Nunes', email: 'fabio@estudio.com.br', role: 'Administrador', status: 'Ativo', lastSeen: 47 },
+  { id: '4', name: 'Diego Ferreira', email: 'diego@estudio.com.br', role: 'Leitor', status: 'Ativo', lastSeen: 240, photo: '/fotos/pessoas/diego.webp' },
+  { id: '5', name: 'Elisa Rocha', email: 'elisa@estudio.com.br', role: 'Editor', status: 'Suspenso', lastSeen: 4320, photo: '/fotos/pessoas/elisa.webp' },
+  { id: '6', name: 'Fábio Nunes', email: 'fabio@estudio.com.br', role: 'Administrador', status: 'Ativo', lastSeen: 47, photo: '/fotos/pessoas/fabio.webp' },
 ]
 
 const statusTone: Record<Member['status'], string> = {
@@ -38,9 +41,13 @@ const columns: Column<Member>[] = [
     primary: true,
     render: (r) => (
       <div className="flex items-center gap-2.5">
-        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-fg-muted">
-          {r.name.split(' ').map((n) => n[0]).join('')}
-        </span>
+        {r.photo ? (
+          <img src={r.photo} alt="" width={28} height={28} loading="lazy" decoding="async" className="size-7 shrink-0 rounded-full bg-muted object-cover" />
+        ) : (
+          <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-fg-muted">
+            {r.name.split(' ').map((n) => n[0]).join('')}
+          </span>
+        )}
         <div className="flex min-w-0 flex-col">
           <span className="truncate font-medium">{r.name}</span>
           <span className="truncate text-xs text-fg-subtle">{r.email}</span>
@@ -115,10 +122,10 @@ function TableDemo({ selectable, density, striped, empty, actions, layout, narro
         rowActions={
           actions
             ? (row) => [
-                { label: 'Editar', icon: <Pencil />, inline: true, onSelect: () => toast({ title: `Editando ${row.name}` }) },
-                { label: 'Reenviar convite', icon: <Mail />, disabled: row.status !== 'Convidado', onSelect: () => toast({ title: 'Convite enviado', variant: 'success' }) },
-                { label: 'Copiar e-mail', icon: <Copy />, onSelect: () => toast({ title: 'E-mail copiado' }) },
-                { label: 'Remover', icon: <Trash2 />, destructive: true, onSelect: () => remove(row) },
+                { label: 'Editar', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, inline: true, onSelect: () => toast({ title: `Editando ${row.name}` }) },
+                { label: 'Reenviar convite', icon: <HugeiconsIcon icon={Mail01Icon} aria-hidden />, disabled: row.status !== 'Convidado', onSelect: () => toast({ title: 'Convite enviado', variant: 'success' }) },
+                { label: 'Copiar e-mail', icon: <HugeiconsIcon icon={Copy01Icon} aria-hidden />, onSelect: () => toast({ title: 'E-mail copiado' }) },
+                { label: 'Remover', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => remove(row) },
               ]
             : undefined
         }
@@ -161,6 +168,7 @@ export const dataTableDefinition = defineComponent<TableDemoProps>({
   layout: 'fill',
   Preview: (props) => <TableDemo {...props} />,
   usage: (p) =>
+    (p.actions ? `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\n` : '') +
     `import { DataTable, type Column } from './DataTable'\n\nconst columns: Column<Member>[] = [\n  { key: 'name', header: 'Membro', sortable: true, primary: true },\n  { key: 'role', header: 'Função', sortable: true },\n]\n\n` +
     jsx(
       'DataTable',
@@ -172,7 +180,9 @@ export const dataTableDefinition = defineComponent<TableDemoProps>({
         selected: p.selectable ? raw('selected') : undefined,
         onSelectedChange: p.selectable ? raw('setSelected') : undefined,
         rowActions: p.actions
-          ? raw("(row) => [\n    { label: 'Editar', icon: <Pencil />, inline: true, onSelect: () => edit(row) },\n    { label: 'Remover', icon: <Trash2 />, destructive: true, onSelect: () => remove(row) },\n  ]")
+          ? raw(
+              "(row) => [\n    { label: 'Editar', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, inline: true, onSelect: () => edit(row) },\n    { label: 'Remover', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => remove(row) },\n  ]",
+            )
           : undefined,
         layout: p.layout,
         density: p.density,

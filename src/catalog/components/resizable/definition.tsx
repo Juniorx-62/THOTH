@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { FileCode2, FileText } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { File02Icon, FileCodeIcon } from '@hugeicons/core-free-icons'
 import { defineComponent } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Resizable, type ResizablePanel } from './Resizable'
@@ -53,7 +54,7 @@ const content: Record<string, ReactNode> = {
     <ul className="flex flex-col gap-px p-1.5 text-sm">
       {files.map((f, i) => (
         <li key={f} className={cx('flex items-center gap-2 rounded-md px-2 py-1', i === 1 ? 'bg-muted text-fg' : 'text-fg-muted')}>
-          {f.endsWith('.md') ? <FileText aria-hidden className="size-3.5 shrink-0" /> : <FileCode2 aria-hidden className="size-3.5 shrink-0" />}
+          {f.endsWith('.md') ? <HugeiconsIcon icon={File02Icon} aria-hidden className="size-3.5 shrink-0" /> : <HugeiconsIcon icon={FileCodeIcon} aria-hidden className="size-3.5 shrink-0" />}
           <span className="truncate">{f}</span>
         </li>
       ))}

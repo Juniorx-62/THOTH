@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  Bell,
-  BookOpen,
-  ChevronsUpDown,
-  CreditCard,
-  FolderKanban,
-  Gauge,
-  Inbox,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Rocket,
-  Search,
-  Settings,
-  Users,
-  X,
-} from 'lucide-react'
+  BookOpen01Icon,
+  Cancel01Icon,
+  CreditCardIcon,
+  DashboardSpeed02Icon,
+  FolderKanbanIcon,
+  InboxIcon,
+  Menu01Icon,
+  Notification01Icon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+  Rocket01Icon,
+  Search01Icon,
+  Settings01Icon,
+  UnfoldMoreIcon,
+  UserMultipleIcon,
+} from '@hugeicons/core-free-icons'
 import { Avatar } from '../parts'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -33,19 +34,19 @@ const groups: Array<{ label: string; items: Item[] }> = [
   {
     label: 'Espaço de trabalho',
     items: [
-      { id: 'overview', label: 'Visão geral', icon: <Gauge /> },
-      { id: 'inbox', label: 'Caixa de entrada', icon: <Inbox />, count: 4, alert: true },
-      { id: 'projects', label: 'Projetos', icon: <FolderKanban />, count: 12 },
-      { id: 'deploys', label: 'Publicações', icon: <Rocket /> },
+      { id: 'overview', label: 'Visão geral', icon: <HugeiconsIcon icon={DashboardSpeed02Icon} aria-hidden /> },
+      { id: 'inbox', label: 'Caixa de entrada', icon: <HugeiconsIcon icon={InboxIcon} aria-hidden />, count: 4, alert: true },
+      { id: 'projects', label: 'Projetos', icon: <HugeiconsIcon icon={FolderKanbanIcon} aria-hidden />, count: 12 },
+      { id: 'deploys', label: 'Publicações', icon: <HugeiconsIcon icon={Rocket01Icon} aria-hidden /> },
     ],
   },
   {
     label: 'Organização',
     items: [
-      { id: 'members', label: 'Membros', icon: <Users /> },
-      { id: 'billing', label: 'Cobrança', icon: <CreditCard />, alert: true },
-      { id: 'docs', label: 'Documentação', icon: <BookOpen /> },
-      { id: 'settings', label: 'Configurações', icon: <Settings /> },
+      { id: 'members', label: 'Membros', icon: <HugeiconsIcon icon={UserMultipleIcon} aria-hidden /> },
+      { id: 'billing', label: 'Cobrança', icon: <HugeiconsIcon icon={CreditCardIcon} aria-hidden />, alert: true },
+      { id: 'docs', label: 'Documentação', icon: <HugeiconsIcon icon={BookOpen01Icon} aria-hidden /> },
+      { id: 'settings', label: 'Configurações', icon: <HugeiconsIcon icon={Settings01Icon} aria-hidden /> },
     ],
   },
 ]
@@ -169,7 +170,7 @@ export default function AppShellLayout() {
             <span className="truncate text-sm font-semibold">Northwind</span>
             <span className="truncate text-2xs text-fg-subtle">Pro · 14 membros</span>
           </span>
-          <ChevronsUpDown className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+          <HugeiconsIcon icon={UnfoldMoreIcon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
         </>
       )}
     </button>
@@ -206,7 +207,8 @@ export default function AppShellLayout() {
                 aria-expanded={!collapsed}
                 className="grid size-8 shrink-0 place-items-center rounded-md text-fg-muted transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
               >
-                {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+                {/* Hugeicons names these by the panel's state: PanelLeftClose draws "›" (expand), PanelLeftOpen draws "‹" (collapse). */}
+                <HugeiconsIcon icon={collapsed ? PanelLeftCloseIcon : PanelLeftOpenIcon} aria-hidden className="size-4" />
               </button>
               {expanded && <span className="truncate text-xs text-fg-subtle">{collapsed ? 'Clique para manter aberta' : 'Arraste a borda para ajustar'}</span>}
             </div>
@@ -240,7 +242,7 @@ export default function AppShellLayout() {
               aria-expanded={drawer}
               className="-ml-1 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg @3xl:hidden"
             >
-              <Menu className="size-4" />
+              <HugeiconsIcon icon={Menu01Icon} aria-hidden className="size-4" />
             </button>
             <nav aria-label="Trilha de navegação" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
               <span className="hidden text-fg-subtle @md:inline">Northwind</span>
@@ -252,14 +254,14 @@ export default function AppShellLayout() {
               </span>
             </nav>
             <span className="hidden h-8 w-56 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm text-fg-subtle @2xl:flex">
-              <Search className="size-3.5" /> Buscar
+              <HugeiconsIcon icon={Search01Icon} aria-hidden className="size-3.5" /> Buscar
               <kbd className="ml-auto font-mono text-2xs">Ctrl K</kbd>
             </span>
             <span className="relative grid size-8 place-items-center rounded-md text-fg-muted">
-              <Bell className="size-4" />
+              <HugeiconsIcon icon={Notification01Icon} aria-hidden className="size-4" />
               <span aria-hidden className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-warning" />
             </span>
-            <Avatar name="Ana Souza" />
+            <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" />
           </header>
 
           <main className="min-h-0 flex-1 overflow-y-auto p-4 @3xl:p-6">
@@ -309,7 +311,7 @@ export default function AppShellLayout() {
                 className="mr-2 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg"
                 autoFocus
               >
-                <X className="size-4" />
+                <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-4" />
               </button>
             </div>
             {nav('full')}

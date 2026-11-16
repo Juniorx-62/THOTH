@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { Check, Circle, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, CircleIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -26,10 +27,10 @@ export interface TimelineProps {
 }
 
 const markers: Record<TimelineState, { icon: ReactNode; style: string; spoken: string }> = {
-  done: { icon: <Check className="size-3" strokeWidth={3} />, style: 'border-success bg-success text-white', spoken: 'concluído' },
+  done: { icon: <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-3" strokeWidth={3} />, style: 'border-success bg-success text-white', spoken: 'concluído' },
   current: { icon: <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />, style: 'border-primary bg-primary/14', spoken: 'em andamento' },
-  failed: { icon: <X className="size-3" strokeWidth={3} />, style: 'border-error bg-error text-white', spoken: 'falhou' },
-  upcoming: { icon: <Circle className="size-2 fill-current" />, style: 'border-border-strong bg-surface text-fg-subtle', spoken: 'não iniciado' },
+  failed: { icon: <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3" strokeWidth={3} />, style: 'border-error bg-error text-white', spoken: 'falhou' },
+  upcoming: { icon: <HugeiconsIcon icon={CircleIcon} aria-hidden className="size-2 fill-current" />, style: 'border-border-strong bg-surface text-fg-subtle', spoken: 'não iniciado' },
 }
 
 /**

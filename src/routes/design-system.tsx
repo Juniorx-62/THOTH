@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useMemo, useRef, useState } from 'react'
-import { Copy, Download, FileUp, Lock, Moon, Pencil, Sun, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Copy01Icon, Delete02Icon, Download01Icon, FileUploadIcon, Moon02Icon, PencilEdit01Icon, SquareLock01Icon, Sun03Icon } from '@hugeicons/core-free-icons'
 import type { ThemeName } from '@brand/tokens/source'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
@@ -80,10 +81,10 @@ function Studio() {
         actions={
           <>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />
-            <Button variant="ghost" leftIcon={<FileUp />} onClick={() => fileRef.current?.click()}>
+            <Button variant="ghost" leftIcon={<HugeiconsIcon icon={FileUploadIcon} aria-hidden />} onClick={() => fileRef.current?.click()}>
               Importar
             </Button>
-            <Button leftIcon={<Download />} onClick={() => setExportOpen(true)}>
+            <Button leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => setExportOpen(true)}>
               Exportar tokens
             </Button>
           </>
@@ -123,22 +124,22 @@ function Studio() {
         )}
         {readOnly ? (
           <Badge tone="outline">
-            <Lock /> Conjunto da marca: duplique para editar
+            <HugeiconsIcon icon={SquareLock01Icon} aria-hidden /> Conjunto da marca: duplique para editar
           </Badge>
         ) : (
           <Badge tone="primary">Editável · salvo automaticamente</Badge>
         )}
         <div className="ml-auto flex items-center gap-1.5">
-          <Button variant={readOnly ? 'primary' : 'secondary'} size="sm" leftIcon={<Copy />} onClick={() => duplicateTokenSet(set)}>
+          <Button variant={readOnly ? 'primary' : 'secondary'} size="sm" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={() => duplicateTokenSet(set)}>
             Duplicar
           </Button>
           {!readOnly && (
             <DropdownMenu
               align="end"
               items={[
-                { label: 'Renomear', icon: <Pencil />, onSelect: () => setRenaming(true) },
+                { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, onSelect: () => setRenaming(true) },
                 { type: 'separator' },
-                { label: 'Excluir conjunto', icon: <Trash2 />, destructive: true, onSelect: () => setConfirmDelete(true) },
+                { label: 'Excluir conjunto', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => setConfirmDelete(true) },
               ]}
             >
               <Button variant="ghost" size="sm">
@@ -156,7 +157,7 @@ function Studio() {
                   onClick={() => setTheme(t)}
                   className={`grid size-7 place-items-center rounded-md ${editTheme === t ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg'}`}
                 >
-                  {t === 'dark' ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
+                  {t === 'dark' ? <HugeiconsIcon icon={Moon02Icon} aria-hidden className="size-3.5" /> : <HugeiconsIcon icon={Sun03Icon} aria-hidden className="size-3.5" />}
                 </button>
               </Tooltip>
             ))}
@@ -211,10 +212,10 @@ function Studio() {
             maxHeight="50dvh"
           />
           <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary" leftIcon={<Download />} onClick={() => downloadFile(`${slug}.tokens.json`, json, 'application/json')}>
+            <Button variant="secondary" leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => downloadFile(`${slug}.tokens.json`, json, 'application/json')}>
               Baixar JSON
             </Button>
-            <Button leftIcon={<Download />} onClick={() => downloadFile(`${slug}.css`, css, 'text/css')}>
+            <Button leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => downloadFile(`${slug}.css`, css, 'text/css')}>
               Baixar CSS
             </Button>
           </div>

@@ -1,5 +1,16 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { CalendarDays, CircleCheck, ChevronLeft, ChevronRight, ListChecks, MessageSquare, Plus, Search, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  Add01Icon,
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Calendar03Icon,
+  Cancel01Icon,
+  CheckListIcon,
+  CheckmarkCircle02Icon,
+  Comment01Icon,
+  Search01Icon,
+} from '@hugeicons/core-free-icons'
 import { Avatar, AvatarStack } from '../../components/avatar/Avatar'
 import { Button } from '../../components/button/Button'
 import { Input } from '../../components/input/Input'
@@ -43,7 +54,15 @@ const ME = 'Ana Souza'
 /** Fixed "today" so due dates in the sample stay meaningful. */
 const TODAY = '2026-11-15'
 const TOMORROW = '2026-11-16'
-const members = ['Ana Souza', 'Rafael Lima', 'Carla Mendes', 'Diego Martins', 'Beatriz Santos'].map((name) => ({ name }))
+/** Team photos (public/fotos/pessoas), by name. */
+const photos: Record<string, string> = {
+  'Ana Souza': '/fotos/pessoas/ana.webp',
+  'Rafael Lima': '/fotos/pessoas/rafael.webp',
+  'Carla Mendes': '/fotos/pessoas/carla.webp',
+  'Diego Martins': '/fotos/pessoas/diego.webp',
+  'Beatriz Santos': '/fotos/pessoas/beatriz.webp',
+}
+const members = Object.entries(photos).map(([name, src]) => ({ name, src }))
 
 const seed: Task[] = [
   { id: 't1', title: 'Fotografar os 40 produtos do catálogo', column: 'todo', tag: 'conteudo', assignee: 'Rafael Lima', due: '2026-11-20', checklist: [0, 4], comments: 2 },
@@ -141,7 +160,7 @@ export default function TaskBoardLayout() {
           </div>
           <div className="flex items-center justify-between gap-3">
             <AvatarStack people={members} max={4} size="sm" />
-            <Button leftIcon={<Plus />} onClick={() => openAdd('todo')}>
+            <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />} onClick={() => openAdd('todo')}>
               Nova tarefa
             </Button>
           </div>
@@ -149,7 +168,7 @@ export default function TaskBoardLayout() {
 
         <div className="flex flex-col gap-3 @3xl:flex-row @3xl:items-center">
           <Input
-            leading={<Search />}
+            leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
             aria-label="Buscar tarefas"
             placeholder="Buscar tarefa…"
             value={query}
@@ -203,7 +222,7 @@ export default function TaskBoardLayout() {
                       {over && <p className="text-2xs text-warning">Acima do limite: termine algo antes de puxar mais.</p>}
                     </div>
                     <Button size="icon-sm" variant="ghost" aria-label={`Adicionar tarefa em ${col.title}`} onClick={() => openAdd(col.id)}>
-                      <Plus />
+                      <HugeiconsIcon icon={Add01Icon} aria-hidden />
                     </Button>
                   </div>
 
@@ -275,7 +294,7 @@ export default function TaskBoardLayout() {
                                       onClick={() => move(t, -1)}
                                       className="grid size-6 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg"
                                     >
-                                      <ChevronLeft className="size-3.5" aria-hidden />
+                                      <HugeiconsIcon icon={ArrowLeft01Icon} className="size-3.5" aria-hidden />
                                     </button>
                                   )}
                                   {next && (
@@ -286,20 +305,20 @@ export default function TaskBoardLayout() {
                                       onClick={() => move(t, 1)}
                                       className="grid size-6 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg"
                                     >
-                                      <ChevronRight className="size-3.5" aria-hidden />
+                                      <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5" aria-hidden />
                                     </button>
                                   )}
                                 </span>
                               </div>
                               <h3 id={`${base}-${t.id}`} className={cx('flex items-start gap-1.5 text-sm font-medium', isDone && 'text-fg-muted')}>
-                                {isDone && <CircleCheck className="mt-0.5 size-3.5 shrink-0 text-success" aria-hidden />}
+                                {isDone && <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-3.5 shrink-0 text-success" aria-hidden />}
                                 {isDone && <span className="sr-only">Concluída:</span>}
                                 {t.title}
                               </h3>
                               <div className="flex items-center gap-3 text-xs text-fg-subtle">
                                 {t.due && !isDone && (
                                   <span className={cx('inline-flex items-center gap-1', late && 'font-medium text-error')}>
-                                    <CalendarDays className="size-3.5" aria-hidden />
+                                    <HugeiconsIcon icon={Calendar03Icon} className="size-3.5" aria-hidden />
                                     <span className="sr-only">Prazo:</span>
                                     {dueLabel(t.due)}
                                     {late && ', atrasada'}
@@ -307,19 +326,19 @@ export default function TaskBoardLayout() {
                                 )}
                                 {t.checklist && (
                                   <span className={cx('inline-flex items-center gap-1 tabular-nums', t.checklist[0] === t.checklist[1] && 'text-success')}>
-                                    <ListChecks className="size-3.5" aria-hidden />
+                                    <HugeiconsIcon icon={CheckListIcon} className="size-3.5" aria-hidden />
                                     <span className="sr-only">Itens feitos:</span>
                                     {t.checklist[0]}/{t.checklist[1]}
                                   </span>
                                 )}
                                 {!!t.comments && (
                                   <span className="inline-flex items-center gap-1 tabular-nums">
-                                    <MessageSquare className="size-3.5" aria-hidden />
+                                    <HugeiconsIcon icon={Comment01Icon} className="size-3.5" aria-hidden />
                                     <span className="sr-only">Comentários:</span>
                                     {t.comments}
                                   </span>
                                 )}
-                                <Avatar name={t.assignee} size="xs" className="ml-auto" />
+                                <Avatar name={t.assignee} src={photos[t.assignee]} size="xs" className="ml-auto" />
                               </div>
                             </article>
                           </li>
@@ -339,7 +358,7 @@ export default function TaskBoardLayout() {
             <Button
               size="sm"
               variant="ghost"
-              leftIcon={<X />}
+              leftIcon={<HugeiconsIcon icon={Cancel01Icon} aria-hidden />}
               onClick={() => {
                 setQuery('')
                 setWho('all')

@@ -9,7 +9,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { GripHorizontal, GripVertical } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { DragDropHorizontalIcon, DragDropVerticalIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
@@ -269,7 +270,7 @@ export function Resizable({
                       edge === 'end' && (horizontal ? '-translate-x-1/2' : '-translate-y-1/2'),
                     )}
                   >
-                    {horizontal ? <GripVertical className="size-3" /> : <GripHorizontal className="size-3" />}
+                    {horizontal ? <HugeiconsIcon icon={DragDropVerticalIcon} aria-hidden className="size-3" /> : <HugeiconsIcon icon={DragDropHorizontalIcon} aria-hidden className="size-3" />}
                   </span>
                 )}
               </div>

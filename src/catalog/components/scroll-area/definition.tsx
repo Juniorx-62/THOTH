@@ -11,45 +11,38 @@ interface ScrollAreaDemoProps {
 }
 
 const notifications = [
-  ['Rafael Lima', 'comentou em Proposta comercial', 'há 5 min'],
-  ['Beatriz Santos', 'aprovou o orçamento de novembro', 'há 12 min'],
-  ['Carlos Pereira', 'enviou o arquivo contrato-final.pdf', 'há 30 min'],
-  ['Juliana Ribeiro', 'marcou você em Lançamento da coleção', 'há 1 h'],
-  ['Marcos Oliveira', 'pediu acesso à pasta Financeiro', 'há 2 h'],
-  ['Ana Souza', 'concluiu a tarefa Revisar textos do site', 'há 3 h'],
-  ['Fernanda Costa', 'marcou uma reunião para 18/11', 'há 4 h'],
-  ['Pedro Almeida', 'respondeu ao seu comentário', 'ontem'],
-  ['Luana Martins', 'adicionou 3 imagens a Inspirações', 'ontem'],
-  ['Gabriel Rocha', 'mudou o prazo do app para 05/12', 'ontem'],
-  ['Camila Duarte', 'entrou na equipe de Marketing', '13/11'],
-  ['Thiago Nunes', 'arquivou o projeto Black Friday 2025', '12/11'],
-  ['Larissa Freitas', 'renomeou a pasta Clientes 2026', '11/11'],
-  ['Eduardo Pires', 'criou o projeto Site institucional', '10/11'],
+  { who: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', what: 'comentou em Proposta comercial', when: 'há 5 min' },
+  { who: 'Beatriz Santos', photo: '/fotos/pessoas/beatriz.webp', what: 'aprovou o orçamento de novembro', when: 'há 12 min' },
+  { who: 'Carlos Pereira', photo: '/fotos/pessoas/carlos.webp', what: 'enviou o arquivo contrato-final.pdf', when: 'há 30 min' },
+  { who: 'Juliana Ribeiro', photo: '/fotos/pessoas/juliana.webp', what: 'marcou você em Lançamento da coleção', when: 'há 1 h' },
+  { who: 'Marcos Oliveira', photo: '/fotos/pessoas/marcos.webp', what: 'pediu acesso à pasta Financeiro', when: 'há 2 h' },
+  { who: 'Ana Souza', photo: '/fotos/pessoas/ana.webp', what: 'concluiu a tarefa Revisar textos do site', when: 'há 3 h' },
+  { who: 'Fernanda Costa', photo: '/fotos/pessoas/fernanda.webp', what: 'marcou uma reunião para 18/11', when: 'há 4 h' },
+  { who: 'Pedro Almeida', photo: '/fotos/pessoas/pedro.webp', what: 'respondeu ao seu comentário', when: 'ontem' },
+  { who: 'Luana Martins', photo: '/fotos/pessoas/luana.webp', what: 'adicionou 3 imagens a Inspirações', when: 'ontem' },
+  { who: 'Gabriel Rocha', photo: '/fotos/pessoas/gabriel.webp', what: 'mudou o prazo do app para 05/12', when: 'ontem' },
+  { who: 'Camila Duarte', photo: '/fotos/pessoas/camila.webp', what: 'entrou na equipe de Marketing', when: '13/11' },
+  { who: 'Thiago Nunes', photo: '/fotos/pessoas/thiago.webp', what: 'arquivou o projeto Black Friday 2025', when: '12/11' },
+  { who: 'Larissa Freitas', photo: '/fotos/pessoas/larissa.webp', what: 'renomeou a pasta Clientes 2026', when: '11/11' },
+  { who: 'Eduardo Pires', photo: '/fotos/pessoas/eduardo.webp', what: 'criou o projeto Site institucional', when: '10/11' },
 ]
 
-const tones = ['bg-chart-1/20 text-chart-1', 'bg-chart-2/20 text-chart-2', 'bg-chart-3/20 text-chart-3', 'bg-chart-4/20 text-chart-4']
-const collections: Array<[string, number]> = [
-  ['Verão 2027', 48],
-  ['Linha praia', 32],
-  ['Básicos', 120],
-  ['Infantil', 56],
-  ['Acessórios', 75],
-  ['Calçados', 41],
-  ['Fitness', 27],
-  ['Liquidação', 89],
+/* Photos from public/fotos/colecoes (credits in public/fotos/CREDITOS.md). */
+const collections = [
+  { title: 'Verão 2027', count: 48, image: '/fotos/colecoes/verao-2027.webp', alt: 'Camiseta rosa, bolsa e óculos sobre fundo branco' },
+  { title: 'Linha praia', count: 32, image: '/fotos/colecoes/linha-praia.webp', alt: 'Chapéu de palha, bolsa de praia e chinelos' },
+  { title: 'Básicos', count: 120, image: '/fotos/colecoes/basicos.webp', alt: 'Pilha de camisetas dobradas' },
+  { title: 'Infantil', count: 56, image: '/fotos/colecoes/infantil.webp', alt: 'Roupinhas de bebê e sandálias' },
+  { title: 'Acessórios', count: 75, image: '/fotos/colecoes/acessorios.webp', alt: 'Chapéus, óculos de sol e colar de pérolas' },
+  { title: 'Calçados', count: 41, image: '/fotos/colecoes/calcados.webp', alt: 'Par de botas de camurça marrom' },
+  { title: 'Fitness', count: 27, image: '/fotos/colecoes/fitness.webp', alt: 'Mulher de roupa de ginástica fazendo ioga' },
+  { title: 'Liquidação', count: 89, image: '/fotos/colecoes/liquidacao.webp', alt: 'Arara com jaquetas e camisas coloridas' },
 ]
 
 const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 const products = ['Camiseta básica', 'Calça jeans', 'Tênis casual', 'Jaqueta corta-vento', 'Boné', 'Mochila', 'Vestido midi', 'Bermuda de sarja', 'Meia esportiva', 'Óculos de sol']
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 const sales = (p: number, m: number) => 1200 + (((p + 3) * (m + 5) * 397) % 8800)
-
-const initials = (name: string) =>
-  name
-    .split(' ')
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join('')
 
 function ScrollAreaDemo({ orientation, scrollbar, edges, size }: ScrollAreaDemoProps) {
   const common = { scrollbar, edges, size }
@@ -66,11 +59,20 @@ function ScrollAreaDemo({ orientation, scrollbar, edges, size }: ScrollAreaDemoP
         </header>
         <ScrollArea {...common} orientation="horizontal" aria-label="Coleções">
           <ul className="flex gap-3 p-4">
-            {collections.map(([title, count], i) => (
-              <li key={title} className="w-36 shrink-0">
-                <div className={`grid aspect-[4/3] place-items-center rounded-lg text-xl font-semibold ${tones[i % tones.length]}`}>{initials(title)}</div>
-                <p className="mt-2 truncate text-sm font-medium text-fg">{title}</p>
-                <p className="text-xs text-fg-subtle">{count} produtos</p>
+            {collections.map((c) => (
+              <li key={c.title} className="w-36 shrink-0">
+                <img
+                  src={c.image}
+                  alt={c.alt}
+                  width={320}
+                  height={240}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  className="aspect-[4/3] w-full rounded-lg bg-muted object-cover"
+                />
+                <p className="mt-2 truncate text-sm font-medium text-fg">{c.title}</p>
+                <p className="text-xs text-fg-subtle">{c.count} produtos</p>
               </li>
             ))}
           </ul>
@@ -132,11 +134,9 @@ function ScrollAreaDemo({ orientation, scrollbar, edges, size }: ScrollAreaDemoP
       </header>
       <ScrollArea {...common} orientation="vertical" aria-label="Lista de notificações" className="h-72">
         <ul className="divide-y divide-border">
-          {notifications.map(([who, what, when], i) => (
+          {notifications.map(({ who, photo, what, when }) => (
             <li key={who} className="flex items-start gap-3 px-4 py-3">
-              <span aria-hidden className={`grid size-8 shrink-0 place-items-center rounded-full text-2xs font-semibold ${tones[i % tones.length]}`}>
-                {initials(who)}
-              </span>
+              <img src={photo} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-8 shrink-0 rounded-full bg-muted object-cover" />
               <p className="min-w-0 flex-1 text-sm text-fg-muted">
                 <span className="font-medium text-fg">{who}</span> {what}
                 <span className="mt-0.5 block text-xs text-fg-subtle">{when}</span>

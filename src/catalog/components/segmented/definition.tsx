@@ -1,4 +1,5 @@
-import { LayoutGrid, List, Rows3 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { GridViewIcon, Layout3RowIcon, LeftToRightListBulletIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { SegmentedControl } from './SegmentedControl'
@@ -25,9 +26,9 @@ const sets = {
     { value: '12m', label: '12 meses' },
   ],
   view: [
-    { value: 'grid', label: 'Grade', icon: <LayoutGrid /> },
-    { value: 'list', label: 'Lista', icon: <List /> },
-    { value: 'compact', label: 'Compacta', icon: <Rows3 /> },
+    { value: 'grid', label: 'Grade', icon: <HugeiconsIcon icon={GridViewIcon} aria-hidden /> },
+    { value: 'list', label: 'Lista', icon: <HugeiconsIcon icon={LeftToRightListBulletIcon} aria-hidden /> },
+    { value: 'compact', label: 'Compacta', icon: <HugeiconsIcon icon={Layout3RowIcon} aria-hidden /> },
   ],
   filter: [
     { value: 'all', label: 'Todos', count: 128 },

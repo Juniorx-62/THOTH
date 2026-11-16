@@ -1,4 +1,5 @@
-import { ArrowUpRight, GitBranch, MoreHorizontal } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowUpRight01Icon, GitBranchIcon, MoreHorizontalIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
@@ -23,8 +24,16 @@ function Body({ content }: { content: CardDemoProps['content'] }) {
   if (content === 'media')
     return (
       <div className="flex flex-col gap-3">
-        <div className="aspect-[16/9] rounded-lg border border-border bg-construction" />
-        <CardHeader title="Grade de construção" description="Grade pontilhada de 16 px usada no fundo de todas as prévias." />
+        <img
+          src="/fotos/viagens/lencois-maranhenses-p.webp"
+          alt="Lagoa azul entre dunas de areia branca nos Lençóis Maranhenses"
+          width={640}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/9] w-full rounded-lg border border-border bg-muted object-cover"
+        />
+        <CardHeader title="Lençóis Maranhenses em 4 dias" description="Quando ir, onde ficar e como chegar às lagoas mais bonitas." />
       </div>
     )
   return (
@@ -33,7 +42,7 @@ function Body({ content }: { content: CardDemoProps['content'] }) {
       description="Produção · publicado há 12 minutos"
       action={
         <Button variant="ghost" size="icon-sm" aria-label="Ações do projeto">
-          <MoreHorizontal />
+          <HugeiconsIcon icon={MoreHorizontalIcon} aria-hidden />
         </Button>
       }
     />
@@ -72,7 +81,7 @@ export const cardDefinition = defineComponent<CardDemoProps>({
         title="Atendimento"
         action={
           <a href="#builds" onClick={(e) => e.preventDefault()} className="inline-flex items-center gap-0.5 rounded hover:text-fg">
-            Ver tudo <ArrowUpRight className="size-3" aria-hidden />
+            Ver tudo <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-3" aria-hidden />
           </a>
         }
         footer={footer ? 'Dados de exemplo · atualizado há 2 minutos' : undefined}
@@ -84,11 +93,15 @@ export const cardDefinition = defineComponent<CardDemoProps>({
       <Body content={content} />
       {footer && (
         <CardFooter>
-          <span className="inline-flex flex-1 items-center gap-1.5 font-mono text-xs text-fg-subtle">
-            <GitBranch className="size-3.5" aria-hidden /> main
-          </span>
-          <Button variant="secondary" size="sm" rightIcon={<ArrowUpRight />}>
-            Abrir
+          {content === 'media' ? (
+            <span className="flex-1 text-xs text-fg-subtle">Leitura de 6 min</span>
+          ) : (
+            <span className="inline-flex flex-1 items-center gap-1.5 font-mono text-xs text-fg-subtle">
+              <HugeiconsIcon icon={GitBranchIcon} className="size-3.5" aria-hidden /> main
+            </span>
+          )}
+          <Button variant="secondary" size="sm" rightIcon={<HugeiconsIcon icon={ArrowUpRight01Icon} aria-hidden />}>
+            {content === 'media' ? 'Ler' : 'Abrir'}
           </Button>
         </CardFooter>
       )}

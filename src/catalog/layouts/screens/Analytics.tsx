@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Calendar } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Calendar04Icon } from '@hugeicons/core-free-icons'
 import { BarChart } from '../../components/bar-chart/BarChart'
 import { LineChart } from '../../components/line-chart/LineChart'
 import { Tabs } from '../../components/tabs/Tabs'
@@ -49,7 +50,7 @@ export default function AnalyticsLayout() {
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Tráfego</h1>
             <p className="inline-flex items-center gap-1.5 text-sm text-fg-muted">
-              <Calendar className="size-3.5" /> Comparado com o período anterior · dados de exemplo
+              <HugeiconsIcon icon={Calendar04Icon} aria-hidden className="size-3.5" /> Comparado com o período anterior · dados de exemplo
             </p>
           </div>
           <Tabs

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, animate, cubicBezier, motion, useMotionValue, useScroll, useTransform, type AnimationSequence, type MotionValue } from 'motion/react'
-import { Check, Database, LoaderCircle, Save, Server, Smartphone, Trash2, type LucideIcon } from 'lucide-react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+import { DatabaseIcon, Delete02Icon, FloppyDiskIcon, LoaderCircleIcon, ServerStack01Icon, SmartPhone01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { defineAnimation, toneOptions } from '../../define'
 import { cssEasing, getEasing, loopOptions, toTransition, transitionCode, useTimeline } from '../runtime'
 import type { AnimationDemoProps, AnimationParams } from '../../types'
@@ -22,14 +23,6 @@ const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean)
 /** The fields of transitionCode() without the braces, to merge with others in a snippet. */
 const transitionFields = (p: AnimationParams) => transitionCode({ ...p, delay: 0 }).slice(2, -2)
 
-const initials = (name: string) =>
-  name
-    .split(' ')
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase()
-
 /* ----------------------------------------------------------- Animated beam */
 
 const BEAM_W = 360
@@ -38,10 +31,10 @@ const BEAM_Y = 62
 /** Length of the bright band, in SVG units. */
 const BAND = 72
 
-const beamNodes: Array<{ id: string; label: string; icon: LucideIcon; x: number }> = [
-  { id: 'app', label: 'App', icon: Smartphone, x: 50 },
-  { id: 'api', label: 'API', icon: Server, x: 180 },
-  { id: 'db', label: 'Banco de dados', icon: Database, x: 310 },
+const beamNodes: Array<{ id: string; label: string; icon: IconSvgElement; x: number }> = [
+  { id: 'app', label: 'App', icon: SmartPhone01Icon, x: 50 },
+  { id: 'api', label: 'API', icon: ServerStack01Icon, x: 180 },
+  { id: 'db', label: 'Banco de dados', icon: DatabaseIcon, x: 310 },
 ]
 
 /** Node centre to node centre; the nodes cover both ends. */
@@ -127,7 +120,7 @@ function AnimatedBeam({ params, playing, iteration, loop }: AnimationDemoProps) 
             )}
             style={{ left: `${(n.x / BEAM_W) * 100}%`, top: `${(BEAM_Y / BEAM_H) * 100}%` }}
           >
-            <n.icon className="size-5" aria-hidden />
+            <HugeiconsIcon icon={n.icon} className="size-5" aria-hidden />
             <span className="absolute top-full left-1/2 mt-1.5 -translate-x-1/2 text-xs whitespace-nowrap text-fg-muted">{n.label}</span>
           </div>
         ))}
@@ -454,10 +447,10 @@ function Word({ children, progress, at }: { children: string; progress: MotionVa
 /* -------------------------------------------------------------- Card stack */
 
 const stackCards = [
-  { title: 'Reunião de alinhamento', when: 'Hoje, 14:00', who: 'Ana Souza', tone: 'primary' },
-  { title: 'Revisar a proposta', when: 'Amanhã, 10:30', who: 'Rafael Lima', tone: 'accent' },
-  { title: 'Enviar o orçamento', when: '18/11, 9:00', who: 'Marina Costa', tone: 'success' },
-  { title: 'Publicar a nova versão', when: '20/11, 16:00', who: 'Bruno Alves', tone: 'info' },
+  { title: 'Reunião de alinhamento', when: 'Hoje, 14:00', who: 'Ana Souza', photo: '/fotos/pessoas/ana.webp', tone: 'primary' },
+  { title: 'Revisar a proposta', when: 'Amanhã, 10:30', who: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', tone: 'accent' },
+  { title: 'Enviar o orçamento', when: '18/11, 9:00', who: 'Marina Costa', photo: '/fotos/pessoas/marina.webp', tone: 'success' },
+  { title: 'Publicar a nova versão', when: '20/11, 16:00', who: 'Bruno Alves', photo: '/fotos/pessoas/bruno.webp', tone: 'info' },
 ]
 
 function CardStack({ params }: AnimationDemoProps) {
@@ -506,9 +499,7 @@ function CardStack({ params }: AnimationDemoProps) {
               </span>
               <span className="text-md font-semibold tracking-tight text-fg">{card.title}</span>
               <span className="flex items-center gap-2 text-xs text-fg-muted">
-                <span className="grid size-6 place-items-center rounded-full text-3xs font-semibold" style={{ background: `color-mix(in oklab, ${tone} 22%, transparent)`, color: tone }}>
-                  {initials(card.who)}
-                </span>
+                <img src={card.photo} alt="" width={24} height={24} loading="lazy" decoding="async" draggable={false} className="size-6 rounded-full bg-muted object-cover" />
                 {card.who} · {card.when}
               </span>
             </motion.div>
@@ -583,10 +574,10 @@ export function CardStack() {
 
 type SaveState = 'idle' | 'loading' | 'success'
 
-const saveSteps: Record<SaveState, { label: string; icon: LucideIcon }> = {
-  idle: { label: 'Salvar alterações', icon: Save },
-  loading: { label: 'Salvando…', icon: LoaderCircle },
-  success: { label: 'Salvo', icon: Check },
+const saveSteps: Record<SaveState, { label: string; icon: IconSvgElement }> = {
+  idle: { label: 'Salvar alterações', icon: FloppyDiskIcon },
+  loading: { label: 'Salvando…', icon: LoaderCircleIcon },
+  success: { label: 'Salvo', icon: Tick02Icon },
 }
 
 /** Width of an element's content, kept up to date (unaffected by the card's scale). */
@@ -641,7 +632,7 @@ function StatefulButton({ params }: AnimationDemoProps) {
               exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
               transition={t}
             >
-              <Icon className={cx('size-4', state === 'loading' && 'animate-spin')} aria-hidden />
+              <HugeiconsIcon icon={Icon} className={cx('size-4', state === 'loading' && 'animate-spin')} aria-hidden />
               {label}
             </motion.span>
           </AnimatePresence>
@@ -672,12 +663,13 @@ export const statefulButton = defineAnimation({
   Demo: StatefulButton,
   code: (p) => `import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, LoaderCircle, Save } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FloppyDiskIcon, LoaderCircleIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const steps = {
-  idle: { label: 'Salvar alterações', icon: Save },
-  loading: { label: 'Salvando…', icon: LoaderCircle },
-  success: { label: 'Salvo', icon: Check },
+  idle: { label: 'Salvar alterações', icon: FloppyDiskIcon },
+  loading: { label: 'Salvando…', icon: LoaderCircleIcon },
+  success: { label: 'Salvo', icon: Tick02Icon },
 }
 const transition = ${transitionCode(p)} as const
 
@@ -722,7 +714,7 @@ export function SaveButton({ save }: { save: () => Promise<void> }) {
               exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
               transition={transition}
             >
-              <Icon className={state === 'loading' ? 'size-4 animate-spin' : 'size-4'} aria-hidden />
+              <HugeiconsIcon icon={Icon} className={state === 'loading' ? 'size-4 animate-spin' : 'size-4'} aria-hidden />
               {label}
             </motion.span>
           </AnimatePresence>
@@ -784,11 +776,11 @@ function HoldToConfirm({ params }: AnimationDemoProps) {
   const content = (finished: boolean) =>
     finished ? (
       <>
-        <Check className="size-4" aria-hidden /> Projeto excluído
+        <HugeiconsIcon icon={Tick02Icon} className="size-4" aria-hidden /> Projeto excluído
       </>
     ) : (
       <>
-        <Trash2 className="size-4" aria-hidden /> Segure para excluir
+        <HugeiconsIcon icon={Delete02Icon} className="size-4" aria-hidden /> Segure para excluir
       </>
     )
 

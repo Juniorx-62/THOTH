@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
-import { ChevronDown, MapPin, Quote, Star } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon, Location01Icon, QuoteDownIcon, StarIcon } from '@hugeicons/core-free-icons'
 import { Avatar } from '../../components/avatar/Avatar'
 import { Button } from '../../components/button/Button'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -17,11 +18,14 @@ interface Testimonial {
   segment: Segment
   rating: number
   quote: string
+  /** Photo URL (public/fotos/pessoas). */
+  photo?: string
 }
 
 const testimonials: Testimonial[] = [
   {
     name: 'Juliana Costa',
+    photo: '/fotos/pessoas/juliana.webp',
     role: 'Dona',
     company: 'Padaria Trigo Bom',
     city: 'Belo Horizonte, MG',
@@ -31,6 +35,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Marcos Oliveira',
+    photo: '/fotos/pessoas/marcos.webp',
     role: 'Sócio',
     company: 'Oficina Dois Irmãos',
     city: 'Curitiba, PR',
@@ -40,6 +45,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Beatriz Santos',
+    photo: '/fotos/pessoas/beatriz.webp',
     role: 'Gestora',
     company: 'Clínica Bem Viver',
     city: 'Recife, PE',
@@ -49,6 +55,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Thiago Almeida',
+    photo: '/fotos/pessoas/thiago.webp',
     role: 'Fundador',
     company: 'Café Serra Azul',
     city: 'Vitória, ES',
@@ -58,6 +65,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Fernanda Rocha',
+    photo: '/fotos/pessoas/fernanda.webp',
     role: 'Fisioterapeuta',
     company: 'Consultório próprio',
     city: 'Porto Alegre, RS',
@@ -67,6 +75,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Patrícia Gomes',
+    photo: '/fotos/pessoas/patricia.webp',
     role: 'Diretora',
     company: 'Estúdio Maré',
     city: 'Salvador, BA',
@@ -76,6 +85,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Lucas Pereira',
+    photo: '/fotos/pessoas/lucas.webp',
     role: 'Gerente',
     company: 'Ótica Visão Clara',
     city: 'Goiânia, GO',
@@ -85,6 +95,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Camila Ribeiro',
+    photo: '/fotos/pessoas/camila.webp',
     role: 'Contadora',
     company: 'Ribeiro Contabilidade',
     city: 'São Paulo, SP',
@@ -94,6 +105,7 @@ const testimonials: Testimonial[] = [
   },
   {
     name: 'Rafael Lima',
+    photo: '/fotos/pessoas/rafael.webp',
     role: 'Dentista',
     company: 'Sorriso Lima Odontologia',
     city: 'Fortaleza, CE',
@@ -109,7 +121,7 @@ function Stars({ value, size = 'sm' }: { value: number; size?: 'sm' | 'md' }) {
   return (
     <span role="img" aria-label={`Nota ${value} de 5`} className="inline-flex items-center gap-0.5">
       {Array.from({ length: 5 }, (_, i) => (
-        <Star
+        <HugeiconsIcon icon={StarIcon}
           key={i}
           aria-hidden
           className={cx(size === 'md' ? 'size-4' : 'size-3.5', i < value ? 'fill-current text-warning' : 'text-border-strong')}
@@ -160,12 +172,12 @@ export default function TestimonialsLayout() {
             </h2>
             <figure className="m-0 flex flex-col gap-4">
               <blockquote className="relative m-0 pl-7 text-base text-fg">
-                <Quote aria-hidden className="absolute top-0.5 left-0 size-4 text-fg-subtle" />
+                <HugeiconsIcon icon={QuoteDownIcon} aria-hidden className="absolute top-0.5 left-0 size-4 text-fg-subtle" />
                 Eu passava o sábado conferindo extrato e mandando mensagem para cliente atrasado. Hoje os lembretes fazem isso, e o sábado voltou a ser
                 dia de atender.
               </blockquote>
               <figcaption className="flex items-center gap-3">
-                <Avatar name="Ana Souza" size="md" />
+                <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" size="md" />
                 <span className="flex flex-col">
                   <span className="text-sm font-medium">Ana Souza</span>
                   <span className="text-xs text-fg-subtle">Dona do Salão Estilo Próprio · Campinas, SP</span>
@@ -187,7 +199,7 @@ export default function TestimonialsLayout() {
               className="w-fit"
               aria-expanded={caseOpen}
               aria-controls={`${base}-case-more`}
-              rightIcon={<ChevronDown className={cx('transition-transform duration-200', caseOpen && 'rotate-180')} />}
+              rightIcon={<HugeiconsIcon icon={ArrowDown01Icon} aria-hidden className={cx('transition-transform duration-200', caseOpen && 'rotate-180')} />}
               onClick={() => setCaseOpen((o) => !o)}
             >
               {caseOpen ? 'Mostrar menos' : 'Ler o caso completo'}
@@ -239,14 +251,14 @@ export default function TestimonialsLayout() {
                   <Stars value={t.rating} />
                   <blockquote className="m-0 text-sm leading-relaxed text-fg">“{t.quote}”</blockquote>
                   <figcaption className="flex items-center gap-3 border-t border-border pt-4">
-                    <Avatar name={t.name} size="sm" />
+                    <Avatar name={t.name} src={t.photo} size="sm" />
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate text-sm font-medium">{t.name}</span>
                       <span className="text-xs text-fg-muted">
                         {t.role} · {t.company}
                       </span>
                       <span className="flex items-center gap-1 text-2xs text-fg-subtle">
-                        <MapPin className="size-3 shrink-0" aria-hidden />
+                        <HugeiconsIcon icon={Location01Icon} className="size-3 shrink-0" aria-hidden />
                         {t.city}
                       </span>
                     </span>

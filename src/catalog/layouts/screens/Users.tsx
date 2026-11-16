@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Download, Search, UserPlus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Download01Icon, Search01Icon, UserAdd01Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Input } from '../../components/input/Input'
 import { Select } from '../../components/select/Select'
@@ -14,23 +15,26 @@ interface Member {
   role: string
   status: 'Active' | 'Invited' | 'Suspended'
   joined: string
+  /** Photo URL; invited people have not signed in yet, so they show initials. */
+  photo?: string
 }
 
 const people: Member[] = [
-  ['Ana Souza', 'Proprietário', 'Active', '2024-02-11'],
-  ['Rafael Lima', 'Administrador', 'Active', '2024-05-02'],
-  ['Carla Mendes', 'Editor', 'Invited', '2026-11-10'],
-  ['Diego Martins', 'Leitor', 'Active', '2025-01-21'],
-  ['Larissa Ferreira', 'Editor', 'Suspended', '2024-09-30'],
-  ['Bruno Carvalho', 'Administrador', 'Active', '2025-06-14'],
-  ['Gabriel Rocha', 'Leitor', 'Active', '2025-08-03'],
-].map(([name, role, status, joined], i) => ({
+  ['Ana Souza', 'Proprietário', 'Active', '2024-02-11', '/fotos/pessoas/ana.webp'],
+  ['Rafael Lima', 'Administrador', 'Active', '2024-05-02', '/fotos/pessoas/rafael.webp'],
+  ['Carla Mendes', 'Editor', 'Invited', '2026-11-10', ''],
+  ['Diego Martins', 'Leitor', 'Active', '2025-01-21', '/fotos/pessoas/diego.webp'],
+  ['Larissa Ferreira', 'Editor', 'Suspended', '2024-09-30', '/fotos/pessoas/larissa.webp'],
+  ['Bruno Carvalho', 'Administrador', 'Active', '2025-06-14', '/fotos/pessoas/bruno.webp'],
+  ['Gabriel Rocha', 'Leitor', 'Active', '2025-08-03', '/fotos/pessoas/gabriel.webp'],
+].map(([name, role, status, joined, photo], i) => ({
   id: String(i),
   name,
   email: `${name.split(' ')[0].toLowerCase()}@northwind.dev`,
   role,
   status: status as Member['status'],
   joined,
+  photo: photo || undefined,
 }))
 
 /** User management: filter toolbar, selectable table, bulk actions, pagination. */
@@ -50,7 +54,7 @@ export default function UsersLayout() {
       sortable: true,
       render: (r) => (
         <div className="flex items-center gap-2.5">
-          <Avatar name={r.name} tone={Number(r.id)} />
+          <Avatar name={r.name} src={r.photo} tone={Number(r.id)} />
           <div className="flex min-w-0 flex-col">
             <span className="truncate font-medium">{r.name}</span>
             <span className="truncate text-xs text-fg-subtle">{r.email}</span>
@@ -71,14 +75,14 @@ export default function UsersLayout() {
             <p className="text-sm text-fg-muted">{people.length} pessoas na Northwind</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="secondary" leftIcon={<Download />}>
+            <Button variant="secondary" leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />}>
               Exportar
             </Button>
-            <Button leftIcon={<UserPlus />}>Convidar</Button>
+            <Button leftIcon={<HugeiconsIcon icon={UserAdd01Icon} aria-hidden />}>Convidar</Button>
           </div>
         </header>
         <div className="flex flex-col gap-2 @xl:flex-row">
-          <Input className="flex-1" leading={<Search />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nome ou e-mail" aria-label="Buscar membros" />
+          <Input className="flex-1" leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nome ou e-mail" aria-label="Buscar membros" />
           <div className="@xl:w-44">
             <Select
               aria-label="Função"

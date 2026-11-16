@@ -1,4 +1,5 @@
-import { Star } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { StarIcon } from '@hugeicons/core-free-icons'
 import { Button, Tooltip, useToast } from '~/components/ui'
 import { toggleFavorite, useIsFavorite } from '~/data/stores/favorites'
 import type { ItemKind } from '~/data/types'
@@ -25,7 +26,7 @@ export function FavoriteButton({ kind, id, name, withLabel, hotkey, className }:
   }
   useHotkeys({ f: toggle }, { enabled: !!hotkey })
 
-  const icon = <Star className={cn('transition-colors', active && 'fill-accent text-accent')} />
+  const icon = <HugeiconsIcon icon={StarIcon} aria-hidden className={cn('transition-colors', active && 'fill-accent text-accent')} />
   const label = active ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
 
   if (withLabel)

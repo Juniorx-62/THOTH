@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
-import { ArrowLeftRight, CalendarDays, TriangleAlert } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, ArrowLeftRightIcon, Calendar03Icon } from '@hugeicons/core-free-icons'
 import { motion, useReducedMotionConfig } from 'motion/react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -18,8 +19,10 @@ export interface KanbanCard {
   id: string
   title: string
   tags?: KanbanTag[]
-  /** Person responsible, shown as initials. */
+  /** Person responsible: their photo when `assigneePhoto` is set, otherwise their initials. */
   assignee?: string
+  /** URL of the responsible person's photo. */
+  assigneePhoto?: string
   /** Due date as "YYYY-MM-DD". */
   due?: string
 }
@@ -159,7 +162,7 @@ function CardBody({ card, today, done, compact }: { card: KanbanCard; today: Dat
         <span className="flex items-center justify-between gap-2">
           {due ? (
             <span className={cx('inline-flex items-center gap-1 text-xs', due.tone)}>
-              <CalendarDays className="size-3.5 shrink-0" aria-hidden />
+              <HugeiconsIcon icon={Calendar03Icon} className="size-3.5 shrink-0" aria-hidden />
               <span aria-hidden>{due.text}</span>
               <span className="sr-only">{due.spoken}</span>
             </span>
@@ -167,8 +170,19 @@ function CardBody({ card, today, done, compact }: { card: KanbanCard; today: Dat
             <span />
           )}
           {card.assignee && (
-            <span title={card.assignee} className={cx('grid shrink-0 place-items-center rounded-full font-semibold', compact ? 'size-5 text-3xs' : 'size-6 text-2xs', toneFor(card.assignee))}>
-              <span aria-hidden>{initials(card.assignee)}</span>
+            <span
+              title={card.assignee}
+              className={cx(
+                'grid shrink-0 place-items-center overflow-hidden rounded-full font-semibold',
+                compact ? 'size-5 text-3xs' : 'size-6 text-2xs',
+                card.assigneePhoto ? 'bg-muted' : toneFor(card.assignee),
+              )}
+            >
+              {card.assigneePhoto ? (
+                <img src={card.assigneePhoto} alt="" width={24} height={24} loading="lazy" decoding="async" draggable={false} className="size-full object-cover" />
+              ) : (
+                <span aria-hidden>{initials(card.assignee)}</span>
+              )}
               <span className="sr-only">Responsável: {card.assignee}</span>
             </span>
           )}
@@ -567,7 +581,7 @@ export function Kanban({
                 {/* Moving without dragging (WCAG 2.5.7): a native list, easy with one tap or a screen reader. */}
                 {!drag && (
                   <span className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-md text-fg-subtle opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-muted hover:text-fg pointer-coarse:opacity-100 has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-ring">
-                    <ArrowLeftRight className="size-3.5" aria-hidden />
+                    <HugeiconsIcon icon={ArrowLeftRightIcon} className="size-3.5" aria-hidden />
                     <select
                       tabIndex={-1}
                       aria-label={`Mover o cartão "${card.title}" para outra coluna`}
@@ -621,7 +635,7 @@ export function Kanban({
               </div>
               {over && (
                 <p aria-hidden className="mx-2 mb-2 flex items-center gap-1.5 rounded-md bg-warning/10 px-2 py-1 text-xs text-warning">
-                  <TriangleAlert className="size-3.5 shrink-0" />
+                  <HugeiconsIcon icon={Alert02Icon} aria-hidden className="size-3.5 shrink-0" />
                   Acima do limite de {col.limit}
                 </p>
               )}

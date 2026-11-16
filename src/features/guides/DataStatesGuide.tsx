@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CloudOff, RotateCw, UserPlus, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { CloudOffIcon, RedoIcon, UserAdd01Icon, UserMultipleIcon } from '@hugeicons/core-free-icons'
 import { Alert } from '~/catalog/components/alert/Alert'
 import { Avatar } from '~/catalog/components/avatar/Avatar'
 import { StatusBadge } from '~/catalog/components/badge/StatusBadge'
@@ -12,10 +13,11 @@ import { SectionHeader } from '~/components/app/PageHeader'
 type State = 'loading' | 'empty' | 'error' | 'stale' | 'ready'
 
 const members = [
-  { name: 'Ana Souza', role: 'Proprietário', status: 'Ativo' },
-  { name: 'Rafael Lima', role: 'Administrador', status: 'Ativo' },
-  { name: 'Carla Mendes', role: 'Editor', status: 'Convidado' },
-  { name: 'Diego Martins', role: 'Leitor', status: 'Ativo' },
+  { name: 'Ana Souza', photo: '/fotos/pessoas/ana.webp', role: 'Proprietário', status: 'Ativo' },
+  { name: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', role: 'Administrador', status: 'Ativo' },
+  // Invited and not signed in yet: no photo, so the avatar shows the initials.
+  { name: 'Carla Mendes', photo: undefined, role: 'Editor', status: 'Convidado' },
+  { name: 'Diego Martins', photo: '/fotos/pessoas/diego.webp', role: 'Leitor', status: 'Ativo' },
 ]
 
 const states: Array<{ id: State; label: string; title: string; rule: string }> = [
@@ -56,7 +58,7 @@ function MemberList() {
     <ul className="divide-y divide-border">
       {members.map((m) => (
         <li key={m.name} className="flex items-center gap-3 px-4 py-2.5">
-          <Avatar name={m.name} size="sm" />
+          <Avatar name={m.name} src={m.photo} size="sm" />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm font-medium">{m.name}</span>
             <span className="truncate text-xs text-fg-subtle">{m.role}</span>
@@ -110,9 +112,9 @@ export function DataStatesGuide() {
             <section aria-labelledby="members-h" className="overflow-hidden rounded-xl border border-border bg-surface">
               <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
                 <h3 id="members-h" className="flex items-center gap-2 text-sm font-medium">
-                  <Users className="size-4 text-fg-subtle" aria-hidden /> Membros
+                  <HugeiconsIcon icon={UserMultipleIcon} className="size-4 text-fg-subtle" aria-hidden /> Membros
                 </h3>
-                <Button size="sm" variant="secondary" leftIcon={<UserPlus />}>
+                <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={UserAdd01Icon} aria-hidden />}>
                   Convidar
                 </Button>
               </header>
@@ -126,11 +128,11 @@ export function DataStatesGuide() {
               {state === 'empty' && (
                 <EmptyState
                   variant="compact"
-                  icon={<Users />}
+                  icon={<HugeiconsIcon icon={UserMultipleIcon} aria-hidden />}
                   title="Ainda não há membros"
                   description="Convide pessoas da equipe para trabalhar nos projetos com você."
                   actions={
-                    <Button size="sm" leftIcon={<UserPlus />}>
+                    <Button size="sm" leftIcon={<HugeiconsIcon icon={UserAdd01Icon} aria-hidden />}>
                       Convidar membros
                     </Button>
                   }
@@ -141,11 +143,11 @@ export function DataStatesGuide() {
                 <div role="alert">
                   <EmptyState
                     variant="compact"
-                    icon={<CloudOff />}
+                    icon={<HugeiconsIcon icon={CloudOffIcon} aria-hidden />}
                     title="Não foi possível carregar os membros"
                     description="O servidor não respondeu. Nada foi alterado."
                     actions={
-                      <Button size="sm" variant="secondary" leftIcon={<RotateCw />} onClick={retry}>
+                      <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={RedoIcon} aria-hidden />} onClick={retry}>
                         Tentar de novo
                       </Button>
                     }
@@ -162,7 +164,7 @@ export function DataStatesGuide() {
                       live
                       title="Não foi possível atualizar. Mostrando os membros das 10:42."
                       actions={
-                        <Button size="sm" variant="secondary" leftIcon={<RotateCw />} onClick={retry}>
+                        <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={RedoIcon} aria-hidden />} onClick={retry}>
                           Tentar de novo
                         </Button>
                       }

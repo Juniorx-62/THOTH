@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { absolutizeAssets, type KitDetail, type KitItem } from '~/catalog/kit'
 import { cn } from '~/lib/utils'
 
@@ -100,7 +100,9 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
     }
   }, [srcDoc, minHeight])
 
-  useEffect(() => {
+  // Layout effect: the theme lands in the same commit as the rest of the page
+  // (setThemePreference also paints frames marked data-follow-theme directly).
+  useLayoutEffect(() => {
     const doc = ref.current?.contentDocument
     if (doc?.documentElement) doc.documentElement.dataset.theme = theme
   }, [theme])
@@ -109,6 +111,7 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
     <iframe
       ref={ref}
       key={reloadKey}
+      data-follow-theme
       title={`Demonstração: ${item.name}`}
       srcDoc={srcDoc}
       style={{ height }}

@@ -14,8 +14,9 @@
  *   src/catalog/kit/items.json                     lista leve (busca e listagem)
  *   src/catalog/kit/data/<id>.json                 detalhe de cada componente
  *
- * O vídeo da demo do player é grande demais para o repositório (≈ 80 MB) e é
- * tratado à parte: veja scripts/kit-video.mjs.
+ * O vídeo da demo do player não vem do Orthos UI (lá ele tem ≈ 80 MB e não tem
+ * som): o THOTH usa um trecho de Sintel com som, fala, legendas e capa, que fica
+ * em public/kit/assets/video/. Veja o "Ajuste do THOTH" mais abaixo.
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import http from 'node:http'
@@ -30,7 +31,7 @@ if (!process.argv[2] || !existsSync(join(src, 'src/orthos.css'))) {
   process.exit(1)
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.json': 'application/json', '.md': 'text/markdown' }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.json': 'application/json', '.md': 'text/markdown' }
 
 /** Serves the orthos-ui folder read-only on a random local port. */
 function serve(dir) {
@@ -107,6 +108,47 @@ try {
 const failed = items.filter((d) => !d.md).map((d) => d.id)
 if (failed.length) throw new Error('Sem Markdown para: ' + failed.join(', '))
 
+/* ------------------------------------------- ajuste do THOTH: o vídeo */
+
+/*
+ * A demo do player (`video`) do Orthos UI usa praia-tropical.mp4: 81 MB, sem som
+ * e sem fala, então não mostra o volume nem as legendas. No THOTH ela usa um
+ * trecho de 67 s de Sintel (Blender Foundation, CC BY 3.0), com música, diálogo,
+ * legendas em português e capa. Esses arquivos são do THOTH e ficam em
+ * public/kit/assets/video/ (corte, licença e legendas no CREDITOS.md de lá); este
+ * import não os cria nem os apaga. Aqui só trocamos o vídeo na demo, no código e
+ * no texto do componente. Se a demo mudar no Orthos UI, o import para com um
+ * erro: revise as trocas abaixo.
+ */
+const THOTH_VIDEO_FILES = ['assets/video/sintel.mp4', 'assets/video/sintel-capa.webp', 'assets/video/sintel-legendas-pt-br.vtt']
+const THOTH_VIDEO_SWAPS = [
+  ['data-title="Praia tropical"', 'data-title="Sintel"'],
+  // Página oficial do filme no canal da Blender (conferida pelo oEmbed do YouTube em 15/11/2026).
+  ['data-youtube="https://www.youtube.com/"', 'data-youtube="https://www.youtube.com/watch?v=eRsGyueVLvQ"'],
+  // "Os arquivos (…) são exemplos do site" e "Recursos", no Markdown.
+  ['`assets/video/praia-tropical.mp4`', THOTH_VIDEO_FILES.map((f) => `\`${f}\``).join(', ')],
+]
+function thothVideo(text, where) {
+  const out = THOTH_VIDEO_SWAPS.reduce(
+    (t, [from, to]) => t.replaceAll(from, to),
+    text.replace(
+      /^([ \t]*)<video src="assets\/video\/praia-tropical\.mp4#t=0\.1" preload="metadata" playsinline><\/video>/gm,
+      (_, pad) =>
+        `${pad}<video src="assets/video/sintel.mp4" poster="assets/video/sintel-capa.webp" preload="metadata" playsinline>\n` +
+        `${pad}  <track kind="captions" src="assets/video/sintel-legendas-pt-br.vtt" srclang="pt-BR" label="Português">\n` +
+        `${pad}</video>`,
+    ),
+  )
+  if (/praia-tropical|Praia tropical/.test(out)) throw new Error(`Ajuste do THOTH: a demo do vídeo mudou no Orthos UI (${where}). Revise scripts/import-orthos.mjs.`)
+  return out
+}
+const video = items.find((d) => d.id === 'video')
+if (video) {
+  video.html = thothVideo(video.html, 'demo')
+  video.code.html = thothVideo(video.code.html, 'código')
+  video.md = thothVideo(video.md, 'Markdown')
+}
+
 /* ------------------------------------------------------------- arquivos */
 
 const pub = join(root, 'public/kit')
@@ -122,16 +164,30 @@ const assets = new Set()
 for (const d of items) {
   for (const m of `${d.html}\n${d.md}`.matchAll(/(?:assets|brand)\/[\w./-]+\.(?:jpe?g|png|webp|svg|gif)/g)) assets.add(m[0])
 }
+/*
+ * Ajuste do THOTH: miniaturas das fotos em 2×. No Orthos UI, `nome-p.jpg` tem
+ * 480 × 320 e fica borrada em telas de alta densidade (galeria, carrossel 3D).
+ * O THOTH guarda versões de 960 × 640, reduzidas de `nome.jpg` (Lanczos, JPEG
+ * qualidade ≈ 80): quando a miniatura já existe aqui, ela não é substituída.
+ */
+const THOTH_KEEPS = (a) => /^assets\/fotos\/[\w-]+-p\.jpg$/.test(a) && existsSync(join(pub, a))
+const THOTH_PHOTO_NOTE = `
+
+## Miniaturas no THOTH
+
+No THOTH, as miniaturas \`nome-p.jpg\` têm 960 × 640 (o dobro das originais), reduzidas de \`nome.jpg\` com o filtro Lanczos e qualidade de JPEG perto de 80, para ficarem nítidas em telas de alta densidade. O enquadramento é o mesmo.
+`
 for (const a of assets) {
   const from = join(src, a)
-  if (!existsSync(from)) continue
+  if (!existsSync(from) || THOTH_KEEPS(a)) continue
   mkdirSync(dirname(join(pub, a)), { recursive: true })
   copyFileSync(from, join(pub, a))
 }
-for (const credits of ['assets/fotos/CREDITOS.md', 'assets/video/CREDITOS.md']) {
+// Os créditos do vídeo são do THOTH (veja o ajuste do vídeo): só os das fotos vêm do Orthos UI.
+for (const credits of ['assets/fotos/CREDITOS.md']) {
   if (existsSync(join(src, credits))) {
     mkdirSync(dirname(join(pub, credits)), { recursive: true })
-    copyFileSync(join(src, credits), join(pub, credits))
+    writeFileSync(join(pub, credits), readFileSync(join(src, credits), 'utf8').trimEnd() + THOTH_PHOTO_NOTE)
   }
 }
 

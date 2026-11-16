@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Tick02Icon, UnfoldMoreIcon } from '@hugeicons/core-free-icons'
 import { portalTarget, useDismiss, useFloating } from '../_shared/floating'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -196,7 +197,7 @@ export function Select({
         <span className={cx('min-w-0 flex-1 truncate', !selected && 'text-fg-subtle')}>
           {selected?.label ?? placeholder}
         </span>
-        <ChevronsUpDown className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+        <HugeiconsIcon icon={UnfoldMoreIcon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
       </button>
       {open &&
         target &&
@@ -233,7 +234,7 @@ export function Select({
                       <span className="truncate">{opt.label}</span>
                       {opt.description && <span className="truncate text-xs text-fg-subtle">{opt.description}</span>}
                     </span>
-                    <Check className={cx('size-3.5 shrink-0 text-primary-emphasis', !isSelected && 'invisible')} aria-hidden />
+                    <HugeiconsIcon icon={Tick02Icon} className={cx('size-3.5 shrink-0 text-primary-emphasis', !isSelected && 'invisible')} aria-hidden />
                   </li>
                 )
               })

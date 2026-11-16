@@ -1,24 +1,25 @@
 import { useId, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  ArrowRight,
-  BellRing,
-  Calculator,
-  Check,
-  CircleCheck,
-  Coffee,
-  Croissant,
-  FileText,
-  Glasses,
-  Landmark,
-  Menu,
-  Play,
-  QrCode,
-  Scissors,
-  Stethoscope,
-  TrendingUp,
-  Wrench,
-  X,
-} from 'lucide-react'
+  ArrowRight02Icon,
+  BankIcon,
+  BellRingIcon,
+  Calculator01Icon,
+  Cancel01Icon,
+  CheckmarkCircle02Icon,
+  Coffee03Icon,
+  CroissantIcon,
+  File02Icon,
+  GlassesIcon,
+  Menu01Icon,
+  PlayIcon,
+  QrCodeIcon,
+  ScissorIcon,
+  StethoscopeIcon,
+  Tick02Icon,
+  TrendingUpIcon,
+  Wrench01Icon,
+} from '@hugeicons/core-free-icons'
 import { Accordion } from '../../components/accordion/Accordion'
 import { Button } from '../../components/button/Button'
 import { Field, Input } from '../../components/input/Input'
@@ -35,21 +36,21 @@ const navItems: Array<{ id: Section; label: string }> = [
 ]
 
 const customers = [
-  { name: 'Padaria Trigo Bom', icon: Croissant },
-  { name: 'Ótica Visão Clara', icon: Glasses },
-  { name: 'Café Serra Azul', icon: Coffee },
-  { name: 'Oficina Dois Irmãos', icon: Wrench },
-  { name: 'Clínica Bem Viver', icon: Stethoscope },
-  { name: 'Salão Estilo Próprio', icon: Scissors },
+  { name: 'Padaria Trigo Bom', icon: CroissantIcon },
+  { name: 'Ótica Visão Clara', icon: GlassesIcon },
+  { name: 'Café Serra Azul', icon: Coffee03Icon },
+  { name: 'Oficina Dois Irmãos', icon: Wrench01Icon },
+  { name: 'Clínica Bem Viver', icon: StethoscopeIcon },
+  { name: 'Salão Estilo Próprio', icon: ScissorIcon },
 ]
 
 const features = [
-  { icon: QrCode, title: 'Cobranças por Pix e boleto', text: 'Crie a cobrança em segundos e mande o link pelo celular. O pagamento aparece aqui assim que cai na conta.' },
-  { icon: Landmark, title: 'Conciliação automática', text: 'Conecte o banco e deixe o Northwind ligar cada entrada do extrato à cobrança certa.' },
-  { icon: FileText, title: 'Nota fiscal em um clique', text: 'Emita a nota de serviço junto com a cobrança, sem digitar de novo os dados do cliente.' },
-  { icon: TrendingUp, title: 'Fluxo de caixa previsto', text: 'Saiba hoje quanto vai sobrar no fim do mês, já contando as contas a pagar e a receber.' },
-  { icon: BellRing, title: 'Lembretes que cobram por você', text: 'Avisos gentis antes e depois do vencimento, por e-mail e SMS, no horário que você escolher.' },
-  { icon: Calculator, title: 'Relatórios para o contador', text: 'Tudo separado por categoria no fim do mês, sem planilha e sem retrabalho.' },
+  { icon: QrCodeIcon, title: 'Cobranças por Pix e boleto', text: 'Crie a cobrança em segundos e mande o link pelo celular. O pagamento aparece aqui assim que cai na conta.' },
+  { icon: BankIcon, title: 'Conciliação automática', text: 'Conecte o banco e deixe o Northwind ligar cada entrada do extrato à cobrança certa.' },
+  { icon: File02Icon, title: 'Nota fiscal em um clique', text: 'Emita a nota de serviço junto com a cobrança, sem digitar de novo os dados do cliente.' },
+  { icon: TrendingUpIcon, title: 'Fluxo de caixa previsto', text: 'Saiba hoje quanto vai sobrar no fim do mês, já contando as contas a pagar e a receber.' },
+  { icon: BellRingIcon, title: 'Lembretes que cobram por você', text: 'Avisos gentis antes e depois do vencimento, por e-mail e SMS, no horário que você escolher.' },
+  { icon: Calculator01Icon, title: 'Relatórios para o contador', text: 'Tudo separado por categoria no fim do mês, sem planilha e sem retrabalho.' },
 ]
 
 const steps = [
@@ -141,7 +142,7 @@ function ProductMockup() {
         aria-hidden
         className="absolute -bottom-5 left-4 hidden items-center gap-2 rounded-xl border border-border-strong bg-surface-elevated px-3 py-2 shadow-lg @md:flex"
       >
-        <CircleCheck className="size-4 text-success" />
+        <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden className="size-4 text-success" />
         <span className="text-xs">
           <span className="font-medium">Pix recebido</span> · R$ 1.250,00
         </span>
@@ -225,7 +226,7 @@ export default function LandingPageLayout() {
               aria-controls={`${base}-menu`}
               onClick={() => setMenuOpen((o) => !o)}
             >
-              {menuOpen ? <X /> : <Menu />}
+              {menuOpen ? <HugeiconsIcon icon={Cancel01Icon} aria-hidden /> : <HugeiconsIcon icon={Menu01Icon} aria-hidden />}
             </Button>
           </div>
         </div>
@@ -257,17 +258,17 @@ export default function LandingPageLayout() {
                 Cobre por Pix e boleto, concilie o extrato sem esforço e saiba hoje quanto vai sobrar no fim do mês.
               </p>
               <div className="flex w-full flex-col gap-2 @md:w-auto @md:flex-row">
-                <Button size="lg" rightIcon={<ArrowRight />} onClick={start}>
+                <Button size="lg" rightIcon={<HugeiconsIcon icon={ArrowRight02Icon} aria-hidden />} onClick={start}>
                   Começar grátis
                 </Button>
-                <Button size="lg" variant="secondary" leftIcon={<Play />} onClick={go('como-funciona')}>
+                <Button size="lg" variant="secondary" leftIcon={<HugeiconsIcon icon={PlayIcon} aria-hidden />} onClick={go('como-funciona')}>
                   Ver como funciona
                 </Button>
               </div>
               <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-subtle">
                 {['14 dias grátis', 'Sem cartão de crédito', 'Cancele quando quiser'].map((t) => (
                   <li key={t} className="flex items-center gap-1.5">
-                    <Check className="size-3.5 text-success" aria-hidden />
+                    <HugeiconsIcon icon={Tick02Icon} className="size-3.5 text-success" aria-hidden />
                     {t}
                   </li>
                 ))}
@@ -285,7 +286,7 @@ export default function LandingPageLayout() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-5 @xl:grid-cols-3 @5xl:grid-cols-6">
               {customers.map((c) => (
                 <li key={c.name} className="flex min-w-0 items-center justify-center gap-2 text-sm font-semibold tracking-tight text-fg-muted">
-                  <c.icon className="size-4 shrink-0" aria-hidden />
+                  <HugeiconsIcon icon={c.icon} className="size-4 shrink-0" aria-hidden />
                   <span className="truncate">{c.name}</span>
                 </li>
               ))}
@@ -305,7 +306,7 @@ export default function LandingPageLayout() {
             {features.map((f) => (
               <li key={f.title} className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-5">
                 <span className="grid size-9 place-items-center rounded-lg bg-primary/12 text-primary-emphasis">
-                  <f.icon className="size-4" aria-hidden />
+                  <HugeiconsIcon icon={f.icon} className="size-4" aria-hidden />
                 </span>
                 <h3 className="text-md font-semibold tracking-tight">{f.title}</h3>
                 <p className="text-sm text-fg-muted">{f.text}</p>
@@ -352,7 +353,7 @@ export default function LandingPageLayout() {
             {sentTo ? (
               <div role="status" className="flex w-full max-w-sm flex-col items-start gap-2 rounded-xl border border-success/30 bg-surface p-4">
                 <span className="flex items-center gap-2 text-sm font-medium">
-                  <CircleCheck className="size-4 text-success" aria-hidden />
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-success" aria-hidden />
                   Conta criada
                 </span>
                 <p className="text-sm text-fg-muted">

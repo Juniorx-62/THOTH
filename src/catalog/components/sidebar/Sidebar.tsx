@@ -9,7 +9,8 @@ import {
   type ReactNode,
 } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight01Icon, Cancel01Icon, Menu01Icon, PanelLeftCloseIcon, PanelLeftOpenIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -99,7 +100,7 @@ export function SidebarTrigger({
         className,
       )}
     >
-      <Menu className="size-4" aria-hidden />
+      <HugeiconsIcon icon={Menu01Icon} className="size-4" aria-hidden />
     </button>
   )
 }
@@ -337,7 +338,7 @@ export function Sidebar({
             <span className={cx('min-w-0 flex-1 truncate', rail && 'sr-only')}>{item.label}</span>
             {badge(item, rail)}
             {!rail && (
-              <ChevronRight
+              <HugeiconsIcon icon={ArrowRight01Icon}
                 aria-hidden
                 className={cx(
                   'size-3.5 shrink-0 text-fg-subtle transition-transform duration-200 motion-reduce:transition-none',
@@ -464,7 +465,8 @@ export function Sidebar({
                   className={cx(rowClass(false, false), 'text-fg-subtle')}
                   {...tipProps(collapseLabel)}
                 >
-                  {icon(collapsed ? <PanelLeftOpen /> : <PanelLeftClose />, false)}
+                  {/* Hugeicons names these by the panel's state: PanelLeftClose draws "›" (expand), PanelLeftOpen draws "‹" (collapse). */}
+                  {icon(<HugeiconsIcon icon={collapsed ? PanelLeftCloseIcon : PanelLeftOpenIcon} aria-hidden />, false)}
                   <span className={cx('truncate', collapsed && 'sr-only')}>{collapseLabel}</span>
                 </button>
               )}
@@ -523,7 +525,7 @@ export function Sidebar({
                   onClick={() => onOpenChange?.(false)}
                   className="grid size-8 shrink-0 place-items-center rounded-md text-fg-muted transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <X className="size-4" aria-hidden />
+                  <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
                 </button>
               </div>
               {nav('drawer', false)}

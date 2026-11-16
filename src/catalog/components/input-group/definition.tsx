@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
-import { Link2, Mail, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Link02Icon, Mail01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { InputCopyButton, InputGroup, InputGroupButton, type InputGroupSize } from './InputGroup'
@@ -52,7 +53,7 @@ function InputGroupDemo({ preset, size, error, disabled }: InputGroupDemoProps) 
           hideLabel
           type="search"
           placeholder="Número do pedido ou nome do cliente"
-          startIcon={<Search />}
+          startIcon={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
           endAction={<InputGroupButton type="submit" variant="primary" label="Buscar" />}
         />
         <p className="text-xs text-fg-subtle" aria-live="polite">
@@ -65,8 +66,8 @@ function InputGroupDemo({ preset, size, error, disabled }: InputGroupDemoProps) 
     <div className="w-[min(380px,100%)]">
       {preset === 'site' && <InputGroup {...shared} prefix="https://" suffix=".com.br" placeholder="minha-loja" autoCapitalize="off" spellCheck={false} />}
       {preset === 'money' && <InputGroup {...shared} prefix="R$" suffix="por mês" inputMode="decimal" placeholder="0,00" className="tabular-nums" />}
-      {preset === 'copy' && <InputGroup {...shared} readOnly startIcon={<Link2 />} onFocus={(e) => e.currentTarget.select()} endAction={<InputCopyButton value={value} label="Copiar link" iconOnly={false} />} />}
-      {preset === 'email' && <InputGroup {...shared} startIcon={<Mail />} suffix="@empresa.com.br" autoCapitalize="off" spellCheck={false} placeholder="nome.sobrenome" />}
+      {preset === 'copy' && <InputGroup {...shared} readOnly startIcon={<HugeiconsIcon icon={Link02Icon} aria-hidden />} onFocus={(e) => e.currentTarget.select()} endAction={<InputCopyButton value={value} label="Copiar link" iconOnly={false} />} />}
+      {preset === 'email' && <InputGroup {...shared} startIcon={<HugeiconsIcon icon={Mail01Icon} aria-hidden />} suffix="@empresa.com.br" autoCapitalize="off" spellCheck={false} placeholder="nome.sobrenome" />}
     </div>
   )
 }
@@ -79,7 +80,7 @@ const code: Record<Preset, (p: InputGroupDemoProps) => string> = {
     `import { InputGroup } from './InputGroup'\n\n` +
     jsx('InputGroup', { label: presets.money.label, prefix: 'R$', suffix: 'por mês', inputMode: 'decimal', placeholder: '0,00', size: p.size, error: p.error ? presets.money.error : undefined, disabled: p.disabled, value: raw('valor'), onChange: raw('(e) => setValor(e.target.value)') }, { defaults: { size: 'md' }, multiline: true }),
   search: (p) =>
-    `import { Search } from 'lucide-react'\nimport { InputGroup, InputGroupButton } from './InputGroup'\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Search01Icon } from '@hugeicons/core-free-icons'\nimport { InputGroup, InputGroupButton } from './InputGroup'\n\n` +
     `<form role="search" onSubmit={(e) => { e.preventDefault(); buscar(busca) }}>\n` +
     jsx(
       'InputGroup',
@@ -87,7 +88,7 @@ const code: Record<Preset, (p: InputGroupDemoProps) => string> = {
         label: presets.search.label,
         hideLabel: true,
         type: 'search',
-        startIcon: raw('<Search />'),
+        startIcon: raw('<HugeiconsIcon icon={Search01Icon} aria-hidden />'),
         endAction: raw('<InputGroupButton type="submit" variant="primary" label="Buscar" />'),
         size: p.size,
         error: p.error ? presets.search.error : undefined,
@@ -99,11 +100,11 @@ const code: Record<Preset, (p: InputGroupDemoProps) => string> = {
     ).replace(/^/, '  ') +
     `\n</form>`,
   copy: (p) =>
-    `import { Link2 } from 'lucide-react'\nimport { InputCopyButton, InputGroup } from './InputGroup'\n\n` +
-    jsx('InputGroup', { label: presets.copy.label, readOnly: true, value: INVITE, startIcon: raw('<Link2 />'), endAction: raw(`<InputCopyButton value="${INVITE}" label="Copiar link" iconOnly={false} />`), size: p.size, error: p.error ? presets.copy.error : undefined, disabled: p.disabled }, { defaults: { size: 'md' }, multiline: true }),
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Link02Icon } from '@hugeicons/core-free-icons'\nimport { InputCopyButton, InputGroup } from './InputGroup'\n\n` +
+    jsx('InputGroup', { label: presets.copy.label, readOnly: true, value: INVITE, startIcon: raw('<HugeiconsIcon icon={Link02Icon} aria-hidden />'), endAction: raw(`<InputCopyButton value="${INVITE}" label="Copiar link" iconOnly={false} />`), size: p.size, error: p.error ? presets.copy.error : undefined, disabled: p.disabled }, { defaults: { size: 'md' }, multiline: true }),
   email: (p) =>
-    `import { Mail } from 'lucide-react'\nimport { InputGroup } from './InputGroup'\n\n` +
-    jsx('InputGroup', { label: presets.email.label, startIcon: raw('<Mail />'), suffix: '@empresa.com.br', placeholder: 'nome.sobrenome', size: p.size, error: p.error ? presets.email.error : undefined, disabled: p.disabled, value: raw('usuario'), onChange: raw('(e) => setUsuario(e.target.value)') }, { defaults: { size: 'md' }, multiline: true }),
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Mail01Icon } from '@hugeicons/core-free-icons'\nimport { InputGroup } from './InputGroup'\n\n` +
+    jsx('InputGroup', { label: presets.email.label, startIcon: raw('<HugeiconsIcon icon={Mail01Icon} aria-hidden />'), suffix: '@empresa.com.br', placeholder: 'nome.sobrenome', size: p.size, error: p.error ? presets.email.error : undefined, disabled: p.disabled, value: raw('usuario'), onChange: raw('(e) => setUsuario(e.target.value)') }, { defaults: { size: 'md' }, multiline: true }),
 }
 
 export const inputGroupDefinition = defineComponent<InputGroupDemoProps>({

@@ -1,4 +1,5 @@
-import { CircleDollarSign, TriangleAlert, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, DollarCircleIcon, UserMultipleIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, toneOptions } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { StatCard, type StatTone } from './StatCard'
@@ -81,10 +82,10 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
   Preview: ({ label, value, delta, goodWhen, comparison, tone, icon, sparkline, loading, grid }) => {
     if (grid) {
       const cards = [
-        { label: 'Receita', value: 'R$ 48.320', delta: 12.4, tone: 'primary' as const, icon: <CircleDollarSign /> },
-        { label: 'Usuários ativos', value: '1.284', delta: 3.1, tone: 'info' as const, icon: <Users /> },
+        { label: 'Receita', value: 'R$ 48.320', delta: 12.4, tone: 'primary' as const, icon: <HugeiconsIcon icon={DollarCircleIcon} aria-hidden /> },
+        { label: 'Usuários ativos', value: '1.284', delta: 3.1, tone: 'info' as const, icon: <HugeiconsIcon icon={UserMultipleIcon} aria-hidden /> },
         { label: 'Cancelamentos', value: '2,1%', delta: -0.8, goodWhen: 'down' as const, tone: 'success' as const },
-        { label: 'Pagamentos recusados', value: '37', delta: 18, goodWhen: 'down' as const, tone: 'error' as const, icon: <TriangleAlert /> },
+        { label: 'Pagamentos recusados', value: '37', delta: 18, goodWhen: 'down' as const, tone: 'error' as const, icon: <HugeiconsIcon icon={Alert02Icon} aria-hidden /> },
       ]
       return (
         <div className="@container w-full max-w-4xl">
@@ -111,7 +112,7 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
         label={label}
         value={value}
         tone={tone}
-        icon={icon ? <CircleDollarSign /> : undefined}
+        icon={icon ? <HugeiconsIcon icon={DollarCircleIcon} aria-hidden /> : undefined}
         delta={{ value: delta, goodWhen, label: comparison || undefined }}
         series={sparkline ? trend(delta) : undefined}
         loading={loading}
@@ -119,6 +120,7 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
     )
   },
   usage: (p) =>
+    (p.icon ? `import { HugeiconsIcon } from '@hugeicons/react'\nimport { DollarCircleIcon } from '@hugeicons/core-free-icons'\n` : '') +
     `import { StatCard } from './StatCard'\n\n` +
     jsx(
       'StatCard',
@@ -128,7 +130,7 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
         delta: { __raw: `{ value: ${p.delta}${p.goodWhen === 'down' ? ", goodWhen: 'down'" : ''}${p.comparison ? `, label: '${p.comparison}'` : ''} }` },
         series: p.sparkline ? { __raw: 'last30Days' } : undefined,
         tone: p.tone,
-        icon: p.icon ? { __raw: '<CircleDollarSign />' } : undefined,
+        icon: p.icon ? { __raw: '<HugeiconsIcon icon={DollarCircleIcon} aria-hidden />' } : undefined,
         loading: p.loading,
       },
       { defaults: { tone: 'primary' }, multiline: true },

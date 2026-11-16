@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Lock, RotateCcw } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { SquareLock01Icon, UndoIcon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Checkbox } from '../../components/checkbox/Checkbox'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -108,7 +109,7 @@ export default function PermissionsLayout() {
                   >
                     <span className="flex items-center gap-1.5 text-sm font-medium">
                       {roleLabel[r]}
-                      {r === 'Owner' && <Lock className="size-3 text-fg-subtle" aria-label="Bloqueada" />}
+                      {r === 'Owner' && <HugeiconsIcon icon={SquareLock01Icon} className="size-3 text-fg-subtle" aria-label="Bloqueada" />}
                       {JSON.stringify(sorted(grants[r])) !== JSON.stringify(sorted(baseline[r])) && (
                         <span aria-label="Alterações não salvas" className="size-1.5 rounded-full bg-warning" />
                       )}
@@ -126,10 +127,10 @@ export default function PermissionsLayout() {
                 <h2 className="text-sm font-medium">{roleLabel[role]}</h2>
                 {role === 'Owner' ? (
                   <span className="flex items-center gap-1.5 text-xs text-fg-subtle">
-                    <Lock className="size-3" aria-hidden /> A função de proprietário não pode ser editada.
+                    <HugeiconsIcon icon={SquareLock01Icon} className="size-3" aria-hidden /> A função de proprietário não pode ser editada.
                   </span>
                 ) : (
-                  <Button size="sm" variant="ghost" leftIcon={<RotateCcw />} disabled={isDefault(role)} onClick={() => setRolePerms(role, defaults[role])}>
+                  <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} disabled={isDefault(role)} onClick={() => setRolePerms(role, defaults[role])}>
                     Voltar ao padrão
                   </Button>
                 )}
@@ -165,7 +166,7 @@ export default function PermissionsLayout() {
                               />
                               {reason && (
                                 <span className="flex items-center gap-1 text-2xs text-fg-subtle">
-                                  <Lock className="size-3" aria-hidden />
+                                  <HugeiconsIcon icon={SquareLock01Icon} className="size-3" aria-hidden />
                                   {reason}
                                 </span>
                               )}
@@ -216,7 +217,7 @@ export default function PermissionsLayout() {
                           <div className="flex justify-center">
                             {r === 'Owner' || ownerOnly[p] ? (
                               grants[r].includes(p) ? (
-                                <Lock className="size-3.5 text-fg-subtle" aria-label={`${roleLabel[r]}: sempre tem acesso`} />
+                                <HugeiconsIcon icon={SquareLock01Icon} className="size-3.5 text-fg-subtle" aria-label={`${roleLabel[r]}: sempre tem acesso`} />
                               ) : (
                                 <span className="text-fg-subtle" aria-label={`${roleLabel[r]}: indisponível`}>
                                   —

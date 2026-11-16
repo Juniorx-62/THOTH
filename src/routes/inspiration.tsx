@@ -1,6 +1,19 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
-import { ExternalLink, LayoutGrid, Lightbulb, List, MoreHorizontal, Pencil, Plus, Search, Star, Trash2, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  Add01Icon,
+  Cancel01Icon,
+  Delete02Icon,
+  GridViewIcon,
+  Idea01Icon,
+  LeftToRightListBulletIcon,
+  LinkSquare02Icon,
+  MoreHorizontalIcon,
+  PencilEdit01Icon,
+  Search01Icon,
+  StarIcon,
+} from '@hugeicons/core-free-icons'
 import { findReferenceCategory, referenceCategories } from '~/catalog/categories'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge, Button, Drawer, DropdownMenu, EmptyState, Input, Select, Skeleton, Tooltip, useToast } from '~/components/ui'
@@ -115,11 +128,11 @@ function InspirationBoard() {
   }
 
   const menuFor = (r: Reference) => [
-    { label: 'Abrir o site', icon: <ExternalLink />, onSelect: () => window.open(r.url, '_blank', 'noopener,noreferrer') },
-    { label: 'Copiar o link', icon: <ExternalLink />, onSelect: () => void copyText(r.url).then(() => toast({ title: 'Link copiado', duration: 2000 })) },
-    { label: 'Editar', icon: <Pencil />, onSelect: () => (setEditing(r), setFormOpen(true)) },
+    { label: 'Abrir o site', icon: <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden />, onSelect: () => window.open(r.url, '_blank', 'noopener,noreferrer') },
+    { label: 'Copiar o link', icon: <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden />, onSelect: () => void copyText(r.url).then(() => toast({ title: 'Link copiado', duration: 2000 })) },
+    { label: 'Editar', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, onSelect: () => (setEditing(r), setFormOpen(true)) },
     { type: 'separator' as const },
-    { label: 'Excluir', icon: <Trash2 />, destructive: true, onSelect: () => void remove(r) },
+    { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => void remove(r) },
   ]
 
   return (
@@ -130,7 +143,7 @@ function InspirationBoard() {
         description="Guarde aqui sites, capturas de tela e anotações que inspiram você, para consultar enquanto cria. Filtre por categoria ou etiqueta e marque com estrela as referências que mais usa."
         actions={
           <Tooltip content="Adicionar uma referência" shortcut="N">
-            <Button leftIcon={<Plus />} onClick={openNew} aria-keyshortcuts="n">
+            <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />} onClick={openNew} aria-keyshortcuts="n">
               Adicionar referência
             </Button>
           </Tooltip>
@@ -145,7 +158,7 @@ function InspirationBoard() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar por nome, etiqueta, site ou anotação…"
             aria-label="Buscar referências"
-            leading={<Search />}
+            leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
           />
           <div className="min-w-0 flex-1 sm:w-44 sm:flex-none">
             <Select
@@ -155,7 +168,7 @@ function InspirationBoard() {
               options={[{ value: 'all', label: 'Todas as categorias' }, ...referenceCategories.map((c) => ({ value: c.id, label: c.name }))]}
             />
           </div>
-          <Button variant={onlyFavs ? 'secondary' : 'ghost'} aria-pressed={onlyFavs} leftIcon={<Star className={onlyFavs ? 'fill-accent text-accent' : ''} />} onClick={() => setOnlyFavs(!onlyFavs)}>
+          <Button variant={onlyFavs ? 'secondary' : 'ghost'} aria-pressed={onlyFavs} leftIcon={<HugeiconsIcon icon={StarIcon} aria-hidden className={onlyFavs ? 'fill-accent text-accent' : ''} />} onClick={() => setOnlyFavs(!onlyFavs)}>
             Só favoritos
           </Button>
           <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-start">
@@ -179,7 +192,7 @@ function InspirationBoard() {
                   onClick={() => setView(v)}
                   className={cn('grid aspect-square h-full place-items-center rounded-md', view === v ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg')}
                 >
-                  {v === 'grid' ? <LayoutGrid className="size-3.5" /> : <List className="size-3.5" />}
+                  {v === 'grid' ? <HugeiconsIcon icon={GridViewIcon} aria-hidden className="size-3.5" /> : <HugeiconsIcon icon={LeftToRightListBulletIcon} aria-hidden className="size-3.5" />}
                 </button>
               ))}
             </div>
@@ -226,7 +239,7 @@ function InspirationBoard() {
                 }}
                 className="inline-flex h-6 shrink-0 items-center gap-1 px-2 text-xs whitespace-nowrap text-fg-subtle hover:text-fg"
               >
-                <X className="size-3" /> Limpar filtros
+                <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3" /> Limpar filtros
               </button>
             ) : null}
           </div>
@@ -248,17 +261,17 @@ function InspirationBoard() {
       ) : data.items.length === 0 ? (
         <EmptyState
           variant="dashed"
-          icon={<Lightbulb />}
+          icon={<HugeiconsIcon icon={Idea01Icon} aria-hidden />}
           title="Você ainda não salvou nenhuma referência"
           description="Guarde sites, capturas de tela e padrões que você quer rever enquanto cria. Eles ficam salvos neste navegador."
           actions={
-            <Button leftIcon={<Plus />} onClick={openNew}>
+            <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />} onClick={openNew}>
               Salvar a primeira referência
             </Button>
           }
         />
       ) : results.length === 0 ? (
-        <EmptyState icon={<Search />} title="Nenhuma referência com esses filtros" description="Tente outra etiqueta ou limpe os filtros." />
+        <EmptyState icon={<HugeiconsIcon icon={Search01Icon} aria-hidden />} title="Nenhuma referência com esses filtros" description="Tente outra etiqueta ou limpe os filtros." />
       ) : view === 'grid' ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {results.map((r) => (
@@ -290,7 +303,7 @@ function InspirationBoard() {
                     <FavoriteButton kind="reference" id={r.id} name={r.title} />
                     <DropdownMenu items={menuFor(r)} align="end">
                       <Button variant="ghost" size="icon-sm" aria-label={`Ações para ${r.title}`}>
-                        <MoreHorizontal />
+                        <HugeiconsIcon icon={MoreHorizontalIcon} aria-hidden />
                       </Button>
                     </DropdownMenu>
                   </div>
@@ -335,7 +348,7 @@ function InspirationBoard() {
               <FavoriteButton kind="reference" id={r.id} name={r.title} />
               <DropdownMenu items={menuFor(r)} align="end">
                 <Button variant="ghost" size="icon-sm" aria-label={`Ações para ${r.title}`}>
-                  <MoreHorizontal />
+                  <HugeiconsIcon icon={MoreHorizontalIcon} aria-hidden />
                 </Button>
               </DropdownMenu>
             </li>
@@ -351,14 +364,14 @@ function InspirationBoard() {
         footer={
           selected && (
             <>
-              <Button variant="destructive" leftIcon={<Trash2 />} onClick={() => void remove(selected)} className="mr-auto">
+              <Button variant="destructive" leftIcon={<HugeiconsIcon icon={Delete02Icon} aria-hidden />} onClick={() => void remove(selected)} className="mr-auto">
                 Excluir
               </Button>
-              <Button variant="secondary" leftIcon={<Pencil />} onClick={() => (setEditing(selected), setFormOpen(true))}>
+              <Button variant="secondary" leftIcon={<HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />} onClick={() => (setEditing(selected), setFormOpen(true))}>
                 Editar
               </Button>
               <a href={selected.url} target="_blank" rel="noreferrer noopener" className="inline-flex h-8 items-center gap-2 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:bg-primary-hover">
-                Abrir o site <ExternalLink className="size-3.5" />
+                Abrir o site <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden className="size-3.5" />
               </a>
             </>
           )

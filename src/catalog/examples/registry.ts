@@ -13,7 +13,8 @@ export const exampleRegistry: CodeExample[] = [
         name: 'App.tsx',
         content: `import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Plus, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
 
 export default function App() {
   const [items, setItems] = useState(['Ajustar a curva', 'Exportar os tokens', 'Publicar'])
@@ -37,7 +38,7 @@ export default function App() {
           className="h-9 flex-1 rounded-md border border-border-strong bg-surface px-3 text-sm outline-none focus:border-primary"
         />
         <button className="grid size-9 place-items-center rounded-md bg-primary text-primary-fg">
-          <Plus className="size-4" />
+          <HugeiconsIcon icon={Add01Icon} aria-hidden className="size-4" />
         </button>
       </form>
       <ul className="flex flex-col gap-2">
@@ -53,7 +54,7 @@ export default function App() {
             >
               {item}
               <button onClick={() => setItems((l) => l.filter((x) => x !== item))} className="text-fg-subtle hover:text-fg">
-                <X className="size-4" />
+                <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-4" />
               </button>
             </motion.li>
           ))}

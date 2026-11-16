@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Tick02Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Field, TextField, Textarea } from '../../components/input/Input'
 import { RadioGroup } from '../../components/radio-group/RadioGroup'
@@ -23,7 +24,7 @@ export default function FormLayout() {
                 <span
                   className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-medium ${i < step ? 'bg-primary text-primary-fg' : i === step ? 'border-2 border-primary text-fg' : 'border border-border-strong text-fg-subtle'}`}
                 >
-                  {i < step ? <Check className="size-3.5" /> : i + 1}
+                  {i < step ? <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-3.5" /> : i + 1}
                 </span>
                 <span className={`text-sm ${i === step ? 'font-medium text-fg' : 'text-fg-muted'}`}>{s}</span>
                 {i < steps.length - 1 && <span className="h-px flex-1 bg-border" />}

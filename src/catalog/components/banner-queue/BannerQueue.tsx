@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, CircleAlert, Info, TriangleAlert, Wrench, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, AlertCircleIcon, ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon, InformationCircleIcon, Wrench01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -25,10 +26,10 @@ export interface BannerQueueProps {
 const priority: Record<BannerTone, number> = { critical: 0, warning: 1, maintenance: 2, info: 3 }
 
 const tones: Record<BannerTone, { bar: string; icon: ReactNode; label: string }> = {
-  critical: { bar: 'bg-error text-white', icon: <CircleAlert />, label: 'Crítico' },
-  warning: { bar: 'bg-warning text-black', icon: <TriangleAlert />, label: 'Atenção' },
-  maintenance: { bar: 'bg-fg text-background', icon: <Wrench />, label: 'Manutenção' },
-  info: { bar: 'bg-primary text-primary-fg', icon: <Info />, label: 'Aviso' },
+  critical: { bar: 'bg-error text-white', icon: <HugeiconsIcon icon={AlertCircleIcon} aria-hidden />, label: 'Crítico' },
+  warning: { bar: 'bg-warning text-black', icon: <HugeiconsIcon icon={Alert02Icon} aria-hidden />, label: 'Atenção' },
+  maintenance: { bar: 'bg-fg text-background', icon: <HugeiconsIcon icon={Wrench01Icon} aria-hidden />, label: 'Manutenção' },
+  info: { bar: 'bg-primary text-primary-fg', icon: <HugeiconsIcon icon={InformationCircleIcon} aria-hidden />, label: 'Aviso' },
 }
 
 /**
@@ -70,19 +71,19 @@ export function BannerQueue({ banners, onDismiss, className }: BannerQueueProps)
         {sorted.length > 1 && (
           <span className="flex shrink-0 items-center">
             <button type="button" aria-label="Mensagem anterior" onClick={() => setIndex((i) => (i - 1 + sorted.length) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
-              <ChevronLeft className="size-3.5" aria-hidden />
+              <HugeiconsIcon icon={ArrowLeft01Icon} className="size-3.5" aria-hidden />
             </button>
             <span className="px-1 font-mono text-2xs tabular-nums opacity-80">
               {index + 1} de {sorted.length}
             </span>
             <button type="button" aria-label="Próxima mensagem" onClick={() => setIndex((i) => (i + 1) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
-              <ChevronRight className="size-3.5" aria-hidden />
+              <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5" aria-hidden />
             </button>
           </span>
         )}
         {b.dismissible && onDismiss && (
           <button type="button" aria-label="Fechar mensagem" onClick={() => onDismiss(b.id)} className="grid size-6 shrink-0 place-items-center rounded hover:bg-black/15">
-            <X className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
           </button>
         )}
       </div>

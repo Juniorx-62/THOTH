@@ -1,4 +1,15 @@
-import { CalendarDays, ChartColumn, ChevronsUpDown, FolderKanban, House, Inbox, LifeBuoy, Settings, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  Calendar03Icon,
+  ChartColumnIcon,
+  FolderKanbanIcon,
+  Home01Icon,
+  InboxIcon,
+  LifebuoyIcon,
+  Settings01Icon,
+  UnfoldMoreIcon,
+  UserMultipleIcon,
+} from '@hugeicons/core-free-icons'
 import { defineComponent, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Sidebar, SidebarLayout, SidebarTrigger, type SidebarGroup } from './Sidebar'
@@ -18,12 +29,12 @@ const buildGroups = ({ badges, nested, groupLabels }: Pick<SidebarDemoProps, 'ba
     id: 'geral',
     label: groupLabels ? 'Geral' : undefined,
     items: [
-      { id: 'inicio', label: 'Início', icon: <House /> },
-      { id: 'caixa', label: 'Caixa de entrada', icon: <Inbox />, badge: badges ? 4 : undefined, badgeLabel: '4 mensagens não lidas' },
+      { id: 'inicio', label: 'Início', icon: <HugeiconsIcon icon={Home01Icon} aria-hidden /> },
+      { id: 'caixa', label: 'Caixa de entrada', icon: <HugeiconsIcon icon={InboxIcon} aria-hidden />, badge: badges ? 4 : undefined, badgeLabel: '4 mensagens não lidas' },
       {
         id: 'projetos',
         label: 'Projetos',
-        icon: <FolderKanban />,
+        icon: <HugeiconsIcon icon={FolderKanbanIcon} aria-hidden />,
         items: nested
           ? [
               { id: 'site', label: 'Site institucional' },
@@ -32,15 +43,15 @@ const buildGroups = ({ badges, nested, groupLabels }: Pick<SidebarDemoProps, 'ba
             ]
           : undefined,
       },
-      { id: 'agenda', label: 'Agenda', icon: <CalendarDays /> },
+      { id: 'agenda', label: 'Agenda', icon: <HugeiconsIcon icon={Calendar03Icon} aria-hidden /> },
     ],
   },
   {
     id: 'equipe',
     label: groupLabels ? 'Equipe' : undefined,
     items: [
-      { id: 'clientes', label: 'Clientes', icon: <Users />, badge: badges ? 128 : undefined, badgeLabel: '128 clientes' },
-      { id: 'relatorios', label: 'Relatórios', icon: <ChartColumn /> },
+      { id: 'clientes', label: 'Clientes', icon: <HugeiconsIcon icon={UserMultipleIcon} aria-hidden />, badge: badges ? 128 : undefined, badgeLabel: '128 clientes' },
+      { id: 'relatorios', label: 'Relatórios', icon: <HugeiconsIcon icon={ChartColumnIcon} aria-hidden /> },
     ],
   },
   {
@@ -50,7 +61,7 @@ const buildGroups = ({ badges, nested, groupLabels }: Pick<SidebarDemoProps, 'ba
       {
         id: 'configuracoes',
         label: 'Configurações',
-        icon: <Settings />,
+        icon: <HugeiconsIcon icon={Settings01Icon} aria-hidden />,
         items: nested
           ? [
               { id: 'perfil', label: 'Perfil' },
@@ -59,7 +70,7 @@ const buildGroups = ({ badges, nested, groupLabels }: Pick<SidebarDemoProps, 'ba
             ]
           : undefined,
       },
-      { id: 'ajuda', label: 'Ajuda', icon: <LifeBuoy /> },
+      { id: 'ajuda', label: 'Ajuda', icon: <HugeiconsIcon icon={LifebuoyIcon} aria-hidden /> },
     ],
   },
 ]
@@ -79,7 +90,7 @@ const workspace = (collapsed: boolean) => (
           <span className="truncate text-sm font-semibold text-fg">Aurora Design</span>
           <span className="truncate text-2xs text-fg-subtle">Plano Pro · 8 pessoas</span>
         </span>
-        <ChevronsUpDown aria-hidden className="size-3.5 shrink-0 text-fg-subtle" />
+        <HugeiconsIcon icon={UnfoldMoreIcon} aria-hidden className="size-3.5 shrink-0 text-fg-subtle" />
       </>
     )}
   </button>
@@ -87,9 +98,7 @@ const workspace = (collapsed: boolean) => (
 
 const person = (collapsed: boolean) => (
   <div className="flex h-10 min-w-0 items-center gap-2.5 px-1.5">
-    <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-chart-2/25 text-2xs font-semibold text-chart-2">
-      AS
-    </span>
+    <img src="/fotos/pessoas/ana.webp" alt="" width={28} height={28} loading="lazy" decoding="async" className="size-7 shrink-0 rounded-full bg-muted object-cover" />
     {collapsed ? (
       <span className="sr-only">Ana Souza</span>
     ) : (
@@ -214,8 +223,8 @@ export const sidebarDefinition = defineComponent<SidebarDemoProps>({
   layout: 'fill',
   Preview: (props) => <SidebarDemo {...props} />,
   usage: (p) =>
-    `import { Sidebar, SidebarLayout, SidebarTrigger, type SidebarGroup } from './Sidebar'\n\n` +
-    `const groups: SidebarGroup[] = [\n  {\n    id: 'geral',\n    label: 'Geral',\n    items: [\n      { id: 'inicio', label: 'Início', icon: <House /> },\n      { id: 'caixa', label: 'Caixa de entrada', icon: <Inbox />, badge: 4, badgeLabel: '4 mensagens não lidas' },\n      { id: 'projetos', label: 'Projetos', icon: <FolderKanban />, items: [\n        { id: 'site', label: 'Site institucional' },\n      ] },\n    ],\n  },\n]\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { FolderKanbanIcon, Home01Icon, InboxIcon } from '@hugeicons/core-free-icons'\nimport { Sidebar, SidebarLayout, SidebarTrigger, type SidebarGroup } from './Sidebar'\n\n` +
+    `const groups: SidebarGroup[] = [\n  {\n    id: 'geral',\n    label: 'Geral',\n    items: [\n      { id: 'inicio', label: 'Início', icon: <HugeiconsIcon icon={Home01Icon} aria-hidden /> },\n      { id: 'caixa', label: 'Caixa de entrada', icon: <HugeiconsIcon icon={InboxIcon} aria-hidden />, badge: 4, badgeLabel: '4 mensagens não lidas' },\n      { id: 'projetos', label: 'Projetos', icon: <HugeiconsIcon icon={FolderKanbanIcon} aria-hidden />, items: [\n        { id: 'site', label: 'Site institucional' },\n      ] },\n    ],\n  },\n]\n\n` +
     `const [page, setPage] = useState('caixa')\nconst [collapsed, setCollapsed] = useState(${p.collapsed})\nconst [open, setOpen] = useState(false)\n\n` +
     `<SidebarLayout className="h-dvh">\n` +
     jsx(

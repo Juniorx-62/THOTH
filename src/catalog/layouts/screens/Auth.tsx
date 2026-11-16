@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ArrowRight, Mail } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight02Icon, Mail01Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { TextField } from '../../components/input/Input'
 
@@ -11,14 +12,24 @@ export default function AuthLayout() {
   return (
     <div className="@container min-h-full bg-background text-fg">
       <div className="grid min-h-[560px] @3xl:grid-cols-2">
-        <div className="relative hidden flex-col justify-between overflow-hidden border-r border-border bg-background-subtle p-10 @3xl:flex">
-          <div className="absolute inset-0 bg-construction opacity-60" aria-hidden />
+        <div className="relative hidden flex-col justify-between overflow-hidden border-r border-border bg-muted p-10 text-white @3xl:flex">
+          {/* Decorative team photo (public/fotos/lugares); the dark veil keeps the logo and the quote readable in both themes. */}
+          <img
+            src="/fotos/lugares/equipe-reuniao.webp"
+            alt=""
+            width={960}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-black/55" aria-hidden />
           <span className="relative flex items-center gap-2 text-sm font-semibold">
             <span className="size-5 rounded-md bg-primary" /> Northwind
           </span>
           <blockquote className="relative flex max-w-sm flex-col gap-3">
             <p className="text-lg leading-snug font-medium tracking-tight">“Trouxemos todo o nosso processo de lançamento para cá em uma semana. Ninguém mais pergunta onde estão os painéis.”</p>
-            <footer className="text-sm text-fg-muted">Líder de plataforma, depoimento de exemplo</footer>
+            <footer className="text-sm text-white/75">Líder de plataforma, depoimento de exemplo</footer>
           </blockquote>
         </div>
         <div className="flex items-center justify-center p-6">
@@ -40,14 +51,14 @@ export default function AuthLayout() {
                 <TextField
                   label="E-mail de trabalho"
                   type="email"
-                  leading={<Mail />}
+                  leading={<HugeiconsIcon icon={Mail01Icon} aria-hidden />}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="voce@empresa.com.br"
                   autoComplete="email"
                   error={email && !valid ? 'Digite um e-mail válido, como nome@empresa.com.br.' : undefined}
                 />
-                <Button type="submit" fullWidth disabled={!valid} rightIcon={<ArrowRight />}>
+                <Button type="submit" fullWidth disabled={!valid} rightIcon={<HugeiconsIcon icon={ArrowRight02Icon} aria-hidden />}>
                   Continuar com e-mail
                 </Button>
                 <div className="flex items-center gap-3 text-xs text-fg-subtle">

@@ -17,7 +17,7 @@ import {
   lineNumbers,
   rectangularSelection,
 } from '@codemirror/view'
-import { useSettings } from '~/data/stores/settings'
+import { useSetting } from '~/data/stores/settings'
 import { thothHighlighter } from '~/lib/code/highlighter'
 
 /** Line wrapping follows the shared code-wrap setting. */
@@ -98,9 +98,9 @@ export function CodeEditor({ fileName, value, onChange, resetKey, onRun, onSave 
   const view = useRef<EditorView | null>(null)
   const states = useRef(new Map<string, EditorState>())
   const current = useRef(fileName)
-  const { data: settings } = useSettings()
-  const wrapRef = useRef(settings.codeWrap)
-  wrapRef.current = settings.codeWrap
+  const codeWrap = useSetting('codeWrap')
+  const wrapRef = useRef(codeWrap)
+  wrapRef.current = codeWrap
   const handlers = useRef({ onChange, onRun, onSave })
   handlers.current = { onChange, onRun, onSave }
 
@@ -114,10 +114,10 @@ export function CodeEditor({ fileName, value, onChange, resetKey, onRun, onSave 
   const make = (doc: string, name: string) => createState(doc, name, (v) => handlers.current.onChange(v), keys.current, wrapRef.current)
 
   useEffect(() => {
-    view.current?.dispatch({ effects: wrapping.reconfigure(wrapExt(settings.codeWrap)) })
+    view.current?.dispatch({ effects: wrapping.reconfigure(wrapExt(codeWrap)) })
     // Cached per-file states keep their own config; drop them so they pick the new one.
     states.current.clear()
-  }, [settings.codeWrap])
+  }, [codeWrap])
 
   useEffect(() => {
     if (!host.current) return

@@ -4,8 +4,18 @@
  *   node scripts/kit-thumbs.mjs [id…]
  *
  * Cada demo é montada como na prévia do THOTH (biblioteca inteira, moldura do
- * site, HTML e script da demo), fotografada num Chrome sem janela nos temas
- * escuro e claro e reduzida. Sem ids, gera todas.
+ * site, HTML e script da demo) e fotografada num Chrome sem janela, nos temas
+ * escuro e claro. Sem ids, gera todas.
+ *
+ * Tamanho: o cartão da lista (KitCard, em src/features/kit/KitParts.tsx) mostra
+ * a miniatura com object-fit: cover numa faixa de 176 px de altura, na largura
+ * do cartão. Com duas ou três colunas, o maior cartão é o de tablet, sem o menu
+ * lateral: a foto aparece com até ≈ 480 × 300 px. No celular, com uma coluna, o
+ * cartão tem de 330 a 400 px de largura. A miniatura sai com o dobro disso,
+ * 960 × 600, para ficar nítida em telas retina. A página é desenhada com
+ * deviceScaleFactor 2 e fotografada direto nesse tamanho (o Chrome redesenha a
+ * página na escala final, sem ampliar uma imagem pequena), em WebP com
+ * qualidade 90: abaixo disso aparecem blocos nos fundos lisos.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import http from 'node:http'
@@ -20,7 +30,10 @@ const only = process.argv.slice(2)
 const out = join(pub, 'kit/thumbs')
 mkdirSync(out, { recursive: true })
 
-const TYPES = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.html': 'text/html' }
+const TYPES = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.vtt': 'text/vtt', '.html': 'text/html' }
+/** Final width of every thumbnail (2× the largest card; the 16:10 pages give 600 px of height) and the WebP quality. */
+const OUT_W = 960
+const QUALITY = 90
 /** Pages under /kit/__thumb/ are built on the fly: a real navigation runs the scripts like the app's iframe does. */
 const pages = new Map()
 const server = http.createServer((req, res) => {
@@ -87,6 +100,8 @@ try {
     const [w, h] = item.wide ? [1280, 800] : [800, 500]
     for (const theme of ['dark', 'light']) {
       const page = await chrome.newPage({ width: w, height: h })
+      // Retina rendering: text, SVG and canvases are drawn with twice the pixels.
+      await page.call('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: false })
       // Final frames, no intro animations: the thumbnail shows the component at rest.
       await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
       const path = `/kit/__thumb/${item.id}-${theme}.html`
@@ -98,7 +113,8 @@ try {
         await page.eval(`(() => { const el = document.querySelector(${JSON.stringify(open)}); el && el.click(); })()`).catch(() => {})
         await new Promise((r) => setTimeout(r, 700))
       }
-      const { data } = await page.call('Page.captureScreenshot', { format: 'webp', quality: 72, clip: { x: 0, y: 0, width: w, height: h, scale: 480 / w } })
+      // The output is clip × deviceScaleFactor × scale: OUT_W × OUT_H for both page sizes.
+      const { data } = await page.call('Page.captureScreenshot', { format: 'webp', quality: QUALITY, clip: { x: 0, y: 0, width: w, height: h, scale: OUT_W / (w * 2) } })
       writeFileSync(join(out, `${item.id}-${theme}.webp`), Buffer.from(data, 'base64'))
       await page.close()
     }

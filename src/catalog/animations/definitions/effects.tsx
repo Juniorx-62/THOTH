@@ -1,7 +1,19 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform, type MotionValue } from 'motion/react'
-import { CalendarDays, Camera, House, MessageCircle, Moon, MousePointerClick, Music, PartyPopper, Settings, Sun, type LucideIcon } from 'lucide-react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+import {
+  BubbleChatIcon,
+  Calendar03Icon,
+  Camera01Icon,
+  Home01Icon,
+  Moon02Icon,
+  MousePointerClickIcon,
+  MusicNote03Icon,
+  PartyIcon,
+  Settings01Icon,
+  Sun03Icon,
+} from '@hugeicons/core-free-icons'
 import { defineAnimation, toneOptions } from '../../define'
 import { cssEasing, toTransition, transitionCode } from '../runtime'
 import type { AnimationDemoProps, AnimationParams } from '../../types'
@@ -134,13 +146,13 @@ export const borderBeam = defineAnimation({
 
 /* ------------------------------------------------------------------- Dock */
 
-const dockApps: Array<{ label: string; icon: LucideIcon }> = [
-  { label: 'Início', icon: House },
-  { label: 'Mensagens', icon: MessageCircle },
-  { label: 'Agenda', icon: CalendarDays },
-  { label: 'Fotos', icon: Camera },
-  { label: 'Música', icon: Music },
-  { label: 'Ajustes', icon: Settings },
+const dockApps: Array<{ label: string; icon: IconSvgElement }> = [
+  { label: 'Início', icon: Home01Icon },
+  { label: 'Mensagens', icon: BubbleChatIcon },
+  { label: 'Agenda', icon: Calendar03Icon },
+  { label: 'Fotos', icon: Camera01Icon },
+  { label: 'Música', icon: MusicNote03Icon },
+  { label: 'Ajustes', icon: Settings01Icon },
 ]
 
 function DockIcon({
@@ -151,7 +163,7 @@ function DockIcon({
   reduced,
 }: {
   label: string
-  icon: LucideIcon
+  icon: IconSvgElement
   mouseX: MotionValue<number>
   params: AnimationParams
   reduced: boolean
@@ -207,7 +219,7 @@ function DockIcon({
         )}
       </AnimatePresence>
       <motion.span aria-hidden className="grid" style={{ width: glyph, height: glyph }}>
-        <Icon className="size-full" strokeWidth={1.75} />
+        <HugeiconsIcon icon={Icon} aria-hidden className="size-full" strokeWidth={1.75} />
       </motion.span>
     </motion.button>
   )
@@ -385,7 +397,7 @@ function ThemeReveal({ params }: AnimationDemoProps) {
             aria-label={theme === 'dark' ? 'Usar o tema claro' : 'Usar o tema escuro'}
             className="grid size-8 place-items-center rounded-lg border border-border-strong bg-surface-elevated text-fg hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
           >
-            {theme === 'dark' ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+            {theme === 'dark' ? <HugeiconsIcon icon={Sun03Icon} className="size-4" aria-hidden /> : <HugeiconsIcon icon={Moon02Icon} className="size-4" aria-hidden />}
           </button>
         </div>
         <div className="grid grid-cols-2 gap-2 p-3">
@@ -416,6 +428,8 @@ export const themeReveal = defineAnimation({
   Demo: ThemeReveal,
   code: (p) => `import { useRef, useState, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons'
 
 // Sem bibliotecas: a View Transitions API fotografa o painel antes e depois
 // da troca, e um clip-path em círculo revela a foto nova a partir do clique.
@@ -456,7 +470,7 @@ export function ThemePanel() {
   return (
     <div ref={panel} data-theme={theme} className="rounded-2xl border bg-background text-fg">
       <button type="button" onClick={toggle} aria-label={theme === 'dark' ? 'Usar o tema claro' : 'Usar o tema escuro'}>
-        {theme === 'dark' ? <Sun /> : <Moon />}
+        <HugeiconsIcon icon={theme === 'dark' ? Sun03Icon : Moon02Icon} aria-hidden />
       </button>
       {/* … conteúdo do painel … */}
     </div>
@@ -475,18 +489,19 @@ export function ThemePanel() {
 
 /* ------------------------------------------------------- Progressive blur */
 
-const feed = [
-  { who: 'Ana Souza', what: 'aprovou o orçamento', when: 'agora', tone: 'chart-1' },
-  { who: 'Rafael Lima', what: 'comentou no projeto Vitrine', when: '2 min', tone: 'chart-2' },
+/* People have a photo (public/fotos/pessoas); system events keep their initials. */
+const feed: Array<{ who: string; what: string; when: string; tone: string; photo?: string }> = [
+  { who: 'Ana Souza', photo: '/fotos/pessoas/ana.webp', what: 'aprovou o orçamento', when: 'agora', tone: 'chart-1' },
+  { who: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', what: 'comentou no projeto Vitrine', when: '2 min', tone: 'chart-2' },
   { who: 'Pagamento', what: 'de R$ 1.234,56 recebido', when: '8 min', tone: 'chart-4' },
-  { who: 'Marina Costa', what: 'entrou na equipe', when: '15 min', tone: 'chart-3' },
-  { who: 'Bruno Alves', what: 'enviou 3 arquivos', when: '32 min', tone: 'chart-1' },
+  { who: 'Marina Costa', photo: '/fotos/pessoas/marina.webp', what: 'entrou na equipe', when: '15 min', tone: 'chart-3' },
+  { who: 'Bruno Alves', photo: '/fotos/pessoas/bruno.webp', what: 'enviou 3 arquivos', when: '32 min', tone: 'chart-1' },
   { who: 'Pedido 4821', what: 'saiu para entrega', when: '1 h', tone: 'chart-4' },
-  { who: 'Juliana Rocha', what: 'marcou você numa tarefa', when: '2 h', tone: 'chart-2' },
+  { who: 'Juliana Rocha', photo: '/fotos/pessoas/juliana.webp', what: 'marcou você numa tarefa', when: '2 h', tone: 'chart-2' },
   { who: 'Relatório', what: 'de outubro está pronto', when: '3 h', tone: 'chart-3' },
-  { who: 'Carlos Mendes', what: 'agendou uma reunião', when: 'ontem', tone: 'chart-1' },
+  { who: 'Carlos Mendes', photo: '/fotos/pessoas/carlos.webp', what: 'agendou uma reunião', when: 'ontem', tone: 'chart-1' },
   { who: 'Fatura', what: 'de novembro disponível', when: 'ontem', tone: 'chart-2' },
-  { who: 'Patrícia Gomes', what: 'deixou uma avaliação', when: '13/11', tone: 'chart-4' },
+  { who: 'Patrícia Gomes', photo: '/fotos/pessoas/patricia.webp', what: 'deixou uma avaliação', when: '13/11', tone: 'chart-4' },
   { who: 'Cópia de segurança', what: 'semanal concluída', when: '12/11', tone: 'chart-3' },
 ]
 
@@ -562,13 +577,17 @@ function ProgressiveBlur({ params }: AnimationDemoProps) {
       >
         {feed.map((n) => (
           <li key={n.who + n.when} className="flex items-center gap-3 px-4 py-2">
-            <span
-              aria-hidden
-              className="grid size-8 shrink-0 place-items-center rounded-full text-2xs font-semibold"
-              style={{ background: `color-mix(in oklab, var(--color-${n.tone}) 22%, transparent)`, color: `var(--color-${n.tone})` }}
-            >
-              {initials(n.who)}
-            </span>
+            {n.photo ? (
+              <img src={n.photo} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-8 shrink-0 rounded-full bg-muted object-cover" />
+            ) : (
+              <span
+                aria-hidden
+                className="grid size-8 shrink-0 place-items-center rounded-full text-2xs font-semibold"
+                style={{ background: `color-mix(in oklab, var(--color-${n.tone}) 22%, transparent)`, color: `var(--color-${n.tone})` }}
+              >
+                {initials(n.who)}
+              </span>
+            )}
             <span className="min-w-0 flex-1 truncate text-sm text-fg-muted">
               <span className="font-medium text-fg">{n.who}</span> {n.what}
             </span>
@@ -948,7 +967,7 @@ function Confetti({ params }: AnimationDemoProps) {
         onClick={burst}
         className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-fg shadow-md transition-transform active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <PartyPopper className="size-4" aria-hidden />
+        <HugeiconsIcon icon={PartyIcon} className="size-4" aria-hidden />
         Finalizar cadastro
       </button>
       <p role="status" className="h-5 text-sm text-fg-muted">
@@ -1078,7 +1097,7 @@ function ClickSpark({ params }: AnimationDemoProps) {
       className="relative grid h-44 w-[min(320px,90vw)] max-w-full place-items-center overflow-hidden rounded-2xl border border-dashed border-border-strong bg-surface text-sm text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span className="flex flex-col items-center gap-2">
-        <MousePointerClick className="size-5 text-fg-subtle" aria-hidden />
+        <HugeiconsIcon icon={MousePointerClickIcon} className="size-5 text-fg-subtle" aria-hidden />
         Clique em qualquer lugar
       </span>
       <span ref={layer} aria-hidden className="pointer-events-none absolute inset-0" />

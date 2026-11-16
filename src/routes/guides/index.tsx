@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRight, Layers3, ListChecks, Rocket } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight02Icon, CheckListIcon, Layers01Icon, Rocket01Icon } from '@hugeicons/core-free-icons'
 import { guides } from '~/catalog/guides'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
@@ -10,7 +11,7 @@ export const Route = createFileRoute('/guides/')({
   component: GuidesPage,
 })
 
-const icons = { 'use-in-project': Rocket, 'feedback-hierarchy': Layers3, 'data-states': ListChecks }
+const icons = { 'use-in-project': Rocket01Icon, 'feedback-hierarchy': Layers01Icon, 'data-states': CheckListIcon }
 
 function GuidesPage() {
   return (
@@ -30,14 +31,14 @@ function GuidesPage() {
             >
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-lg bg-primary/14 text-primary-emphasis">
-                  <Icon className="size-4" aria-hidden />
+                  <HugeiconsIcon icon={Icon} className="size-4" aria-hidden />
                 </span>
                 <h2 className="min-w-0 flex-1 text-md font-semibold tracking-tight">
                   <Link to="/guides/$guideId" params={{ guideId: g.id }} className="outline-none after:absolute after:inset-0">
                     {g.title}
                   </Link>
                 </h2>
-                <ArrowRight className="size-4 text-fg-subtle" aria-hidden />
+                <HugeiconsIcon icon={ArrowRight02Icon} className="size-4 text-fg-subtle" aria-hidden />
               </div>
               <p className="text-sm text-fg-muted">{g.summary}</p>
               <div className="flex flex-wrap gap-1.5">

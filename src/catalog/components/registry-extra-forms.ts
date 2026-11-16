@@ -69,42 +69,42 @@ export const extraFormsSandbox: Record<string, string> = {
     `  const [emails, setEmails] = useState<string[]>(['pedidos'])`,
   ),
   'input-group': wrap(
-    `import { useState } from 'react'\nimport { Search } from 'lucide-react'\nimport { InputCopyButton, InputGroup, InputGroupButton } from './InputGroup'`,
+    `import { useState } from 'react'\nimport { HugeiconsIcon } from '@hugeicons/react'\nimport { Search01Icon } from '@hugeicons/core-free-icons'\nimport { InputCopyButton, InputGroup, InputGroupButton } from './InputGroup'`,
     `      <div className="flex w-96 max-w-full flex-col gap-5">
         <InputGroup label="Endereço da loja" prefix="https://" suffix=".com.br" value={slug} onChange={(e) => setSlug(e.target.value)} />
         <InputGroup label="Orçamento mensal" prefix="R$" suffix="por mês" inputMode="decimal" placeholder="0,00" />
-        <InputGroup label="Buscar pedidos" hideLabel type="search" placeholder="Número do pedido" startIcon={<Search />}
+        <InputGroup label="Buscar pedidos" hideLabel type="search" placeholder="Número do pedido" startIcon={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
           endAction={<InputGroupButton variant="primary" label="Buscar" onClick={() => console.log('buscar')} />} />
         <InputGroup label="Link de convite" readOnly value={link} endAction={<InputCopyButton value={link} label="Copiar link" />} />
       </div>`,
     `  const [slug, setSlug] = useState('minha-loja')\n  const link = 'https://thoth.app/convite/7KQ2-M9XA'`,
   ),
   'button-group': wrap(
-    `import { useState } from 'react'\nimport { Archive, ChevronLeft, ChevronRight, Copy, Pencil } from 'lucide-react'\nimport { ButtonGroup, ButtonGroupItem } from './ButtonGroup'`,
+    `import { useState } from 'react'\nimport { HugeiconsIcon } from '@hugeicons/react'\nimport { ArchiveIcon, ArrowLeft01Icon, ArrowRight01Icon, Copy01Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { ButtonGroup, ButtonGroupItem } from './ButtonGroup'`,
     `      <div className="flex flex-col items-center gap-6">
         <ButtonGroup label="Navegar pelo calendário">
-          <ButtonGroupItem icon={<ChevronLeft />} onClick={() => setMes((m) => m - 1)}>Anterior</ButtonGroupItem>
+          <ButtonGroupItem icon={<HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />} onClick={() => setMes((m) => m - 1)}>Anterior</ButtonGroupItem>
           <ButtonGroupItem onClick={() => setMes(0)}>Hoje</ButtonGroupItem>
-          <ButtonGroupItem endIcon={<ChevronRight />} onClick={() => setMes((m) => m + 1)}>Próximo</ButtonGroupItem>
+          <ButtonGroupItem endIcon={<HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />} onClick={() => setMes((m) => m + 1)}>Próximo</ButtonGroupItem>
         </ButtonGroup>
         <p className="text-sm opacity-70">Meses a partir de hoje: {mes}</p>
         <ButtonGroup label="Ações do arquivo" orientation="vertical" variant="secondary">
-          <ButtonGroupItem icon={<Pencil />}>Editar</ButtonGroupItem>
-          <ButtonGroupItem icon={<Copy />}>Duplicar</ButtonGroupItem>
-          <ButtonGroupItem icon={<Archive />}>Arquivar</ButtonGroupItem>
+          <ButtonGroupItem icon={<HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />}>Editar</ButtonGroupItem>
+          <ButtonGroupItem icon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />}>Duplicar</ButtonGroupItem>
+          <ButtonGroupItem icon={<HugeiconsIcon icon={ArchiveIcon} aria-hidden />}>Arquivar</ButtonGroupItem>
         </ButtonGroup>
       </div>`,
     `  const [mes, setMes] = useState(0)`,
   ),
   'split-button': wrap(
-    `import { useState } from 'react'\nimport { CalendarClock, FileText, Send, Trash2 } from 'lucide-react'\nimport { SplitButton } from './SplitButton'`,
+    `import { useState } from 'react'\nimport { HugeiconsIcon } from '@hugeicons/react'\nimport { CalendarClockIcon, Delete02Icon, File02Icon, SentIcon } from '@hugeicons/core-free-icons'\nimport { SplitButton } from './SplitButton'`,
     `      <div className="flex flex-col items-center gap-3">
-        <SplitButton label="Publicar" icon={<Send />} onClick={() => setUltima('Publicado agora')} menuLabel="Mais opções de publicação"
+        <SplitButton label="Publicar" icon={<HugeiconsIcon icon={SentIcon} aria-hidden />} onClick={() => setUltima('Publicado agora')} menuLabel="Mais opções de publicação"
           actions={[
-            { label: 'Agendar publicação', icon: <CalendarClock />, description: 'Escolha o dia e a hora', onSelect: () => setUltima('Agendado') },
-            { label: 'Salvar como rascunho', icon: <FileText />, onSelect: () => setUltima('Rascunho salvo') },
+            { label: 'Agendar publicação', icon: <HugeiconsIcon icon={CalendarClockIcon} aria-hidden />, description: 'Escolha o dia e a hora', onSelect: () => setUltima('Agendado') },
+            { label: 'Salvar como rascunho', icon: <HugeiconsIcon icon={File02Icon} aria-hidden />, onSelect: () => setUltima('Rascunho salvo') },
             null,
-            { label: 'Descartar alterações', icon: <Trash2 />, destructive: true, onSelect: () => setUltima('Alterações descartadas') },
+            { label: 'Descartar alterações', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => setUltima('Alterações descartadas') },
           ]} />
         <p className="text-sm opacity-70">{ultima || 'Nenhuma ação ainda'}</p>
       </div>`,

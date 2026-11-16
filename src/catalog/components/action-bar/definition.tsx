@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { Archive, Download, Trash2, Truck } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArchiveIcon, Delete02Icon, Download01Icon, TruckIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, useSyncedState } from '../../define'
 import { useToast } from '../toast/Toast'
 import { jsx, raw } from '~/lib/code/jsx'
@@ -129,7 +130,7 @@ function ActionBarDemo({ initial, total, labels, escape }: ActionBarDemoProps) {
             {
               id: 'despachar',
               label: 'Despachar',
-              icon: <Truck />,
+              icon: <HugeiconsIcon icon={TruckIcon} aria-hidden />,
               // Nothing to do when every selected order has already left.
               disabled: rows.filter((r) => selected.includes(r.id)).every((r) => r.status === 'Enviado'),
               onSelect: () => {
@@ -140,11 +141,11 @@ function ActionBarDemo({ initial, total, labels, escape }: ActionBarDemoProps) {
             {
               id: 'exportar',
               label: 'Exportar',
-              icon: <Download />,
+              icon: <HugeiconsIcon icon={Download01Icon} aria-hidden />,
               onSelect: () => toast({ title: `${plural(selected.length, 'pedido exportado', 'pedidos exportados')} para planilha` }),
             },
-            { id: 'arquivar', label: 'Arquivar', icon: <Archive />, onSelect: () => remove(['arquivado', 'arquivados']) },
-            { id: 'excluir', label: 'Excluir', icon: <Trash2 />, destructive: true, onSelect: () => remove(['excluído', 'excluídos']) },
+            { id: 'arquivar', label: 'Arquivar', icon: <HugeiconsIcon icon={ArchiveIcon} aria-hidden />, onSelect: () => remove(['arquivado', 'arquivados']) },
+            { id: 'excluir', label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => remove(['excluído', 'excluídos']) },
           ]}
         />
       </div>
@@ -182,7 +183,7 @@ export const actionBarDefinition = defineComponent<ActionBarDemoProps>({
   layout: 'fill',
   Preview: (props) => <ActionBarDemo {...props} />,
   usage: (p) =>
-    `import { ActionBar } from './ActionBar'\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { ArchiveIcon, Delete02Icon } from '@hugeicons/core-free-icons'\nimport { ActionBar } from './ActionBar'\n\n` +
     jsx(
       'ActionBar',
       {
@@ -190,7 +191,9 @@ export const actionBarDefinition = defineComponent<ActionBarDemoProps>({
         total: p.total ? raw('rows.length') : undefined,
         onSelectAll: p.total ? raw('() => setSelected(rows.map((r) => r.id))') : undefined,
         onClear: raw('() => setSelected([])'),
-        actions: raw("[\n    { id: 'arquivar', label: 'Arquivar', icon: <Archive />, onSelect: arquivar },\n    { id: 'excluir', label: 'Excluir', icon: <Trash2 />, destructive: true, onSelect: excluir },\n  ]"),
+        actions: raw(
+          "[\n    { id: 'arquivar', label: 'Arquivar', icon: <HugeiconsIcon icon={ArchiveIcon} aria-hidden />, onSelect: arquivar },\n    { id: 'excluir', label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: excluir },\n  ]",
+        ),
         showLabels: p.labels,
         escapeToClear: p.escape,
       },

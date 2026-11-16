@@ -8,7 +8,7 @@ import { useHotkeys } from '~/lib/hotkeys'
 import { CommandPalette } from './CommandPalette'
 import { Header } from './Header'
 import { allNavItems } from './navigation'
-import { PreferencesProvider, useResolvedTheme } from './preferences'
+import { PreferencesProvider, toggleTheme } from './preferences'
 import { ShellProvider, useShell } from './shell-context'
 import { ShortcutsDialog } from './ShortcutsDialog'
 import { Sidebar, SidebarContent } from './Sidebar'
@@ -37,14 +37,13 @@ function DataNotifications() {
 function GlobalHotkeys() {
   const router = useRouter()
   const { setPaletteOpen, setShortcutsOpen, paletteOpen } = useShell()
-  const theme = useResolvedTheme()
   const nav = Object.fromEntries(allNavItems.map((n) => [n.shortcut, () => router.history.push(n.to)]))
   useHotkeys(
     {
       'mod+k': () => setPaletteOpen(!paletteOpen),
       '/': () => setPaletteOpen(true),
       '?': () => setShortcutsOpen(true),
-      t: () => updateSettings({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      t: toggleTheme,
       '[': () => updateSettings({ sidebarCollapsed: !settingsStore.getSnapshot().data.sidebarCollapsed }),
       ...nav,
     },

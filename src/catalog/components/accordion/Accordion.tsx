@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronDown, Plus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, ArrowDown01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -46,7 +47,7 @@ export function Accordion({
     >
       {items.map((item) => {
         const isOpen = open.includes(item.id)
-        const Icon = icon === 'plus' ? Plus : ChevronDown
+        const Icon = icon === 'plus' ? Add01Icon : ArrowDown01Icon
         return (
           <div
             key={item.id}
@@ -67,7 +68,7 @@ export function Accordion({
                 )}
               >
                 {item.title}
-                <Icon
+                <HugeiconsIcon icon={Icon}
                   aria-hidden
                   className={cx(
                     'size-4 shrink-0 text-fg-subtle transition-transform duration-200 ease-emphasized',

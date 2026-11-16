@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { AtSign, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AtIcon, Search01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Field, TextField, type InputSize } from './Input'
@@ -82,7 +83,7 @@ export const inputDefinition = defineComponent<InputDemoProps>({
         readOnly={readOnly}
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        leading={leading === 'icon' ? label.toLowerCase().includes('busca') ? <Search /> : <AtSign /> : undefined}
+        leading={leading === 'icon' ? label.toLowerCase().includes('busca') ? <HugeiconsIcon icon={Search01Icon} aria-hidden /> : <HugeiconsIcon icon={AtIcon} aria-hidden /> : undefined}
         prefix={affix === 'prefix' || affix === 'both' ? 'https://' : undefined}
         suffix={affix === 'suffix' || affix === 'both' ? '.thoth.dev' : undefined}
         maxLength={maxLength > 0 ? maxLength : undefined}
@@ -91,6 +92,7 @@ export const inputDefinition = defineComponent<InputDemoProps>({
     )
   },
   usage: (p) =>
+    (p.leading === 'icon' ? `import { HugeiconsIcon } from '@hugeicons/react'\nimport { AtIcon } from '@hugeicons/core-free-icons'\n` : '') +
     `import { TextField } from './Input'\n\n` +
     jsx(
       'TextField',
@@ -100,7 +102,7 @@ export const inputDefinition = defineComponent<InputDemoProps>({
         hint: p.hint || undefined,
         error: p.error || undefined,
         inputSize: p.size,
-        leading: p.leading === 'icon' ? raw('<AtSign />') : undefined,
+        leading: p.leading === 'icon' ? raw('<HugeiconsIcon icon={AtIcon} aria-hidden />') : undefined,
         prefix: p.affix === 'prefix' || p.affix === 'both' ? 'https://' : undefined,
         suffix: p.affix === 'suffix' || p.affix === 'both' ? '.thoth.dev' : undefined,
         maxLength: p.maxLength > 0 ? p.maxLength : undefined,

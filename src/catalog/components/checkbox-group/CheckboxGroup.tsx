@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { Check, CircleAlert, Minus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon, MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -54,7 +55,7 @@ function Box({ id, checked, indeterminate = false, label, description, disabled,
   useEffect(() => {
     if (ref.current) ref.current.indeterminate = indeterminate
   }, [indeterminate])
-  const Icon = indeterminate ? Minus : Check
+  const Icon = indeterminate ? MinusSignIcon : Tick02Icon
   return (
     <div className={cx('flex min-w-0 items-start gap-2.5', (disabled || blocked) && 'opacity-50')}>
       <span className="relative mt-0.5 inline-grid size-4 shrink-0 place-items-center">
@@ -80,7 +81,7 @@ function Box({ id, checked, indeterminate = false, label, description, disabled,
             blocked ? 'cursor-not-allowed' : 'cursor-pointer',
           )}
         />
-        <Icon
+        <HugeiconsIcon icon={Icon}
           aria-hidden
           strokeWidth={3}
           className={cx(
@@ -222,7 +223,7 @@ export function CheckboxGroup({
           )}
           {error && (
             <p id={`${id}-error`} className="flex items-start gap-1.5 text-xs text-error">
-              <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />
+              <HugeiconsIcon icon={AlertCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />
               {error}
             </p>
           )}

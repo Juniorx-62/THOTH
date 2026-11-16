@@ -1,26 +1,20 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  Backpack,
-  ChevronLeft,
-  ChevronRight,
-  CircleCheck,
-  Coffee,
-  Glasses,
-  Heart,
-  Package,
-  RotateCcw,
-  Ruler,
-  ShieldCheck,
-  Shirt,
-  ShoppingBag,
-  Star,
-  Tag,
-  ThumbsUp,
-  Truck,
-  Watch,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Cancel01Icon,
+  CheckmarkCircle02Icon,
+  FavouriteIcon,
+  PackageIcon,
+  RulerIcon,
+  SecurityCheckIcon,
+  ShoppingBag01Icon,
+  StarIcon,
+  ThumbsUpIcon,
+  TruckIcon,
+  UndoIcon,
+} from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Field, Input } from '../../components/input/Input'
 import { NumberField } from '../../components/number-field/NumberField'
@@ -37,11 +31,59 @@ const FREE_SHIPPING = 299
 type ColorId = 'azul' | 'areia' | 'verde' | 'cinza'
 type Size = 'PP' | 'P' | 'M' | 'G' | 'GG'
 
-const colors: Array<{ id: ColorId; label: string; swatch: string; tint: string }> = [
-  { id: 'azul', label: 'Azul-anil', swatch: 'bg-chart-1', tint: 'bg-chart-1/14 text-chart-1' },
-  { id: 'areia', label: 'Areia', swatch: 'bg-chart-2', tint: 'bg-chart-2/16 text-chart-2' },
-  { id: 'verde', label: 'Verde', swatch: 'bg-chart-4', tint: 'bg-chart-4/14 text-chart-4' },
-  { id: 'cinza', label: 'Cinza', swatch: 'bg-chart-5', tint: 'bg-chart-5/18 text-chart-5' },
+/** One gallery photo: the large image, its square thumbnail, the caption and the alt text. */
+interface Photo {
+  src: string
+  thumb: string
+  label: string
+  alt: string
+}
+
+const P = '/fotos/produtos/camiseta-'
+const photo = (name: string, label: string, alt: string): Photo => ({ src: `${P}${name}.webp`, thumb: `${P}${name}-p.webp`, label, alt })
+
+/* Each colour has its own photos (public/fotos/produtos, credits in public/fotos/CREDITOS.md); `hex` paints the swatch. */
+const colors: Array<{ id: ColorId; label: string; hex: string; photos: Photo[] }> = [
+  {
+    id: 'azul',
+    label: 'Azul-anil',
+    hex: '#1a2240',
+    photos: [
+      photo('azul-anil-frente', 'Frente', 'Camiseta azul-anil estendida sobre fundo branco, vista de frente'),
+      photo('azul-anil-no-corpo', 'No corpo', 'Homem vestindo a camiseta azul-anil, de frente'),
+      photo('azul-anil-manga', 'Detalhe da manga', 'Close da manga azul-anil com a barra costurada'),
+    ],
+  },
+  {
+    id: 'areia',
+    label: 'Areia',
+    hex: '#f0d3bf',
+    photos: [
+      photo('areia-frente', 'Frente', 'Camiseta cor de areia estendida sobre fundo branco, vista de frente'),
+      photo('areia-no-corpo', 'No corpo', 'Homem vestindo a camiseta cor de areia, visto de lado'),
+      photo('areia-barra', 'Barra arredondada', 'Close da barra arredondada da camiseta cor de areia'),
+    ],
+  },
+  {
+    id: 'verde',
+    label: 'Verde',
+    hex: '#d3e0cf',
+    photos: [
+      photo('verde-dobrada', 'Dobrada', 'Camiseta verde-clara dobrada, com ramos de algodão ao lado'),
+      photo('verde-algodao', 'Algodão orgânico', 'Ramo de algodão sobre a camiseta verde-clara'),
+      photo('verde-tecido', 'Detalhe do tecido', 'Close do tecido verde-claro, macio e sem estampa'),
+    ],
+  },
+  {
+    id: 'cinza',
+    label: 'Cinza',
+    hex: '#9a8f8e',
+    photos: [
+      photo('cinza-frente', 'Frente', 'Camiseta cinza mescla estendida sobre fundo branco, vista de frente'),
+      photo('cinza-costas', 'Costas', 'Camiseta cinza mescla estendida sobre fundo branco, vista de costas'),
+      photo('cinza-tecido', 'Detalhe do tecido', 'Close do tecido cinza mescla'),
+    ],
+  },
 ]
 const sizes: Size[] = ['PP', 'P', 'M', 'G', 'GG']
 const stock: Record<ColorId, Record<Size, number>> = {
@@ -50,8 +92,6 @@ const stock: Record<ColorId, Record<Size, number>> = {
   verde: { PP: 0, P: 0, M: 7, G: 5, GG: 1 },
   cinza: { PP: 4, P: 10, M: 15, G: 11, GG: 6 },
 }
-
-const views = ['Frente', 'Costas', 'Detalhe do tecido', 'Etiqueta']
 
 const measures: Array<[Size, number, number, number]> = [
   ['PP', 92, 66, 40],
@@ -77,11 +117,11 @@ const distribution: Array<[number, number]> = [
   [1, 1],
 ]
 
-const related: Array<{ id: string; name: string; price: number; icon: LucideIcon; tint: string }> = [
-  { id: 'caneca', name: 'Caneca de cerâmica 350 ml', price: 59.9, icon: Coffee, tint: 'bg-chart-3/14 text-chart-3' },
-  { id: 'mochila', name: 'Mochila Trilha 25 L', price: 289.9, icon: Backpack, tint: 'bg-chart-5/18 text-chart-5' },
-  { id: 'oculos', name: 'Óculos de sol Horizonte', price: 199.9, icon: Glasses, tint: 'bg-chart-2/16 text-chart-2' },
-  { id: 'relogio', name: 'Relógio Clássico', price: 349.9, icon: Watch, tint: 'bg-chart-1/14 text-chart-1' },
+const related = [
+  { id: 'caneca', name: 'Caneca de cerâmica 350 ml', price: 59.9, image: '/fotos/produtos/caneca.webp', thumb: '/fotos/produtos/caneca-p.webp', alt: 'Caneca de cerâmica cinza sobre uma mesa de madeira' },
+  { id: 'mochila', name: 'Mochila Trilha 25 L', price: 289.9, image: '/fotos/produtos/mochila.webp', thumb: '/fotos/produtos/mochila-p.webp', alt: 'Mochila cinza-grafite com bolso frontal com zíper' },
+  { id: 'oculos', name: 'Óculos de sol Horizonte', price: 199.9, image: '/fotos/produtos/oculos-de-sol.webp', thumb: '/fotos/produtos/oculos-de-sol-p.webp', alt: 'Óculos de sol redondos de armação dourada' },
+  { id: 'relogio', name: 'Relógio Clássico', price: 349.9, image: '/fotos/produtos/relogio.webp', thumb: '/fotos/produtos/relogio-p.webp', alt: 'Relógio de mostrador branco e pulseira de couro na mão' },
 ]
 
 interface CartItem {
@@ -90,6 +130,8 @@ interface CartItem {
   detail: string
   qty: number
   price: number
+  /** Small square photo shown in the bag. */
+  thumb: string
 }
 
 interface ShippingQuote {
@@ -149,35 +191,15 @@ function Stars({ value, size = 'sm' }: { value: number; size?: 'sm' | 'md' }) {
     <span role="img" aria-label={`Nota ${value.toLocaleString('pt-BR')} de 5`} className="relative inline-flex shrink-0">
       <span aria-hidden className="flex gap-0.5 text-border-strong">
         {Array.from({ length: 5 }, (_, i) => (
-          <Star key={i} className={icon} />
+          <HugeiconsIcon icon={StarIcon} aria-hidden key={i} className={icon} />
         ))}
       </span>
       <span aria-hidden className="absolute inset-y-0 left-0 flex gap-0.5 overflow-hidden text-warning" style={{ width: `${(value / 5) * 100}%` }}>
         {Array.from({ length: 5 }, (_, i) => (
-          <Star key={i} className={cx(icon, 'shrink-0 fill-current')} />
+          <HugeiconsIcon icon={StarIcon} aria-hidden key={i} className={cx(icon, 'shrink-0 fill-current')} />
         ))}
       </span>
     </span>
-  )
-}
-
-/** Stand-in product photo: the shirt drawn with an icon over the colour's tint. */
-function ProductImage({ view, color, label, thumb, className }: { view: number; color: (typeof colors)[number]; label?: string; thumb?: boolean; className?: string }) {
-  return (
-    <div role={label ? 'img' : undefined} aria-label={label} className={cx('relative grid place-items-center overflow-hidden', color.tint, className)}>
-      {view === 3 ? (
-        <span aria-hidden className="flex size-full flex-col items-center justify-center gap-2">
-          <Tag className="size-1/3" strokeWidth={1.25} />
-          {!thumb && <span className="rounded-md bg-surface px-2 py-1 text-center font-mono text-2xs text-fg-muted">100% algodão orgânico · Feito no Brasil</span>}
-        </span>
-      ) : (
-        <Shirt
-          aria-hidden
-          strokeWidth={view === 2 ? 0.75 : 1.1}
-          className={cx('size-3/5', view === 1 && '-scale-x-100', view === 2 && 'translate-y-1/4 scale-[2.6]')}
-        />
-      )}
-    </div>
   )
 }
 
@@ -214,6 +236,10 @@ export default function ProductPageLayout() {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const color = colors.find((c) => c.id === colorId)!
+  const photos = color.photos
+  // Every colour has its own photos: keep the same position when there is one, else the last.
+  const shown = Math.min(view, photos.length - 1)
+  const current = photos[shown]
   const left = size ? stock[colorId][size] : null
   const maxQty = left ? Math.min(10, left) : 10
   const subtotal = PRICE * qty
@@ -256,7 +282,7 @@ export default function ProductPageLayout() {
       sizeGroup.current?.querySelector<HTMLInputElement>('input:not(:disabled)')?.focus()
       return
     }
-    addItem({ key: `camiseta-${colorId}-${size}`, name: 'Camiseta Essencial', detail: `${color.label}, ${size}`, qty, price: PRICE })
+    addItem({ key: `camiseta-${colorId}-${size}`, name: 'Camiseta Essencial', detail: `${color.label}, ${size}`, qty, price: PRICE, thumb: color.photos[0].thumb })
   }
 
   const calculate = (e: FormEvent) => {
@@ -297,7 +323,7 @@ export default function ProductPageLayout() {
             variant="ghost"
             size="sm"
             className="ml-auto"
-            leftIcon={<ShoppingBag />}
+            leftIcon={<HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />}
             aria-expanded={cartOpen}
             aria-controls={`${base}-cart`}
             onClick={() => setCartOpen((o) => !o)}
@@ -319,7 +345,7 @@ export default function ProductPageLayout() {
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-semibold">Sua sacola</h2>
                 <Button size="icon-sm" variant="ghost" aria-label="Fechar a sacola" onClick={() => setCartOpen(false)}>
-                  <X />
+                  <HugeiconsIcon icon={Cancel01Icon} aria-hidden />
                 </Button>
               </div>
               {cart.length === 0 ? (
@@ -328,8 +354,9 @@ export default function ProductPageLayout() {
                 <>
                   <ul className="flex flex-col divide-y divide-border">
                     {cart.map((i) => (
-                      <li key={i.key} className="flex items-start justify-between gap-3 py-2 text-sm">
-                        <span className="flex min-w-0 flex-col">
+                      <li key={i.key} className="flex items-start gap-3 py-2 text-sm">
+                        <img src={i.thumb} alt="" width={40} height={40} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-md bg-muted object-cover" />
+                        <span className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate font-medium">{i.name}</span>
                           <span className="text-xs text-fg-subtle">
                             {i.detail ? `${i.detail} · ` : ''}
@@ -374,14 +401,18 @@ export default function ProductPageLayout() {
             {/* Gallery */}
             <section aria-label="Fotos do produto" className="flex flex-col gap-3 @2xl:sticky @2xl:top-18 @2xl:self-start">
               <div className="relative">
-                <ProductImage
-                  view={view}
-                  color={color}
-                  label={`Camiseta ${color.label}, foto ${view + 1} de ${views.length}: ${views[view].toLowerCase()}`}
-                  className="aspect-square rounded-2xl border border-border @5xl:aspect-[5/4]"
+                <img
+                  key={current.src}
+                  src={current.src}
+                  alt={`${current.alt} (foto ${shown + 1} de ${photos.length})`}
+                  width={1000}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full rounded-2xl border border-border bg-muted object-cover"
                 />
                 <span aria-hidden className="absolute bottom-3 left-3 rounded-md bg-surface/90 px-2 py-1 text-xs text-fg-muted">
-                  {view + 1} de {views.length} · {views[view]}
+                  {shown + 1} de {photos.length} · {current.label}
                 </span>
                 <div className="absolute inset-y-0 left-3 flex items-center">
                   <Button
@@ -389,31 +420,31 @@ export default function ProductPageLayout() {
                     variant="secondary"
                     aria-label="Foto anterior"
                     className="rounded-full"
-                    onClick={() => setView((v) => (v + views.length - 1) % views.length)}
+                    onClick={() => setView((shown + photos.length - 1) % photos.length)}
                   >
-                    <ChevronLeft />
+                    <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />
                   </Button>
                 </div>
                 <div className="absolute inset-y-0 right-3 flex items-center">
-                  <Button size="icon" variant="secondary" aria-label="Próxima foto" className="rounded-full" onClick={() => setView((v) => (v + 1) % views.length)}>
-                    <ChevronRight />
+                  <Button size="icon" variant="secondary" aria-label="Próxima foto" className="rounded-full" onClick={() => setView((shown + 1) % photos.length)}>
+                    <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />
                   </Button>
                 </div>
               </div>
               <ul className="grid grid-cols-4 gap-2">
-                {views.map((label, i) => (
-                  <li key={label}>
+                {photos.map((p, i) => (
+                  <li key={p.src}>
                     <button
                       type="button"
-                      aria-label={`Ver foto ${i + 1} de ${views.length}: ${label}`}
-                      aria-current={i === view || undefined}
+                      aria-label={`Ver foto ${i + 1} de ${photos.length}: ${p.label}`}
+                      aria-current={i === shown || undefined}
                       onClick={() => setView(i)}
                       className={cx(
                         'block w-full overflow-hidden rounded-lg border-2 transition-colors outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring',
-                        i === view ? 'border-primary' : 'border-transparent hover:border-border-strong',
+                        i === shown ? 'border-primary' : 'border-transparent hover:border-border-strong',
                       )}
                     >
-                      <ProductImage view={i} color={color} thumb className="aspect-square" />
+                      <img src={p.thumb} alt="" width={240} height={240} loading="lazy" decoding="async" className="block aspect-square w-full bg-muted object-cover" />
                     </button>
                   </li>
                 ))}
@@ -435,7 +466,7 @@ export default function ProductPageLayout() {
                     aria-label={favorite ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
                     onClick={() => setFavorite((f) => !f)}
                   >
-                    <Heart className={cx(favorite && 'fill-current text-error')} />
+                    <HugeiconsIcon icon={FavouriteIcon} aria-hidden className={cx(favorite && 'fill-current text-error')} />
                   </Button>
                 </div>
                 <button
@@ -478,7 +509,7 @@ export default function ProductPageLayout() {
                       )}
                     >
                       <input type="radio" name={`${base}-cor`} value={c.id} checked={c.id === colorId} onChange={() => chooseColor(c.id)} className="sr-only" />
-                      <span aria-hidden className={cx('size-7 rounded-full', c.swatch)} />
+                      <span aria-hidden className="size-7 rounded-full ring-1 ring-fg/15 ring-inset" style={{ backgroundColor: c.hex }} />
                       <span className="sr-only">{c.label}</span>
                     </label>
                   ))}
@@ -491,7 +522,7 @@ export default function ProductPageLayout() {
                     Tamanho{size ? ': ' : ''}
                     {size && <span className="font-medium">{size}</span>}
                   </span>
-                  <Button variant="link" size="sm" leftIcon={<Ruler />} onClick={openMeasures}>
+                  <Button variant="link" size="sm" leftIcon={<HugeiconsIcon icon={RulerIcon} aria-hidden />} onClick={openMeasures}>
                     Tabela de medidas
                   </Button>
                 </div>
@@ -541,14 +572,14 @@ export default function ProductPageLayout() {
 
               <div className="flex flex-col gap-3 @md:flex-row @md:items-end">
                 <NumberField label="Quantidade" value={qty} onValueChange={setQty} min={1} max={maxQty} className="@md:w-32" />
-                <Button size="lg" leftIcon={<ShoppingBag />} onClick={addToBag} className="@md:flex-1">
+                <Button size="lg" leftIcon={<HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />} onClick={addToBag} className="@md:flex-1">
                   Adicionar à sacola
                 </Button>
               </div>
               {added && (
                 <div role="status" className="-mt-3 flex items-center justify-between gap-2 rounded-lg border border-success/30 bg-success/8 px-3 py-2 text-sm">
                   <span className="flex items-center gap-2">
-                    <CircleCheck className="size-4 shrink-0 text-success" aria-hidden />
+                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-success" aria-hidden />
                     {added}
                   </span>
                   <Button size="sm" variant="ghost" onClick={() => setCartOpen(true)}>
@@ -559,7 +590,7 @@ export default function ProductPageLayout() {
 
               <section aria-labelledby={`${base}-frete`} className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
                 <h2 id={`${base}-frete`} className="flex items-center gap-2 text-sm font-medium">
-                  <Truck className="size-4 text-fg-muted" aria-hidden />
+                  <HugeiconsIcon icon={TruckIcon} className="size-4 text-fg-muted" aria-hidden />
                   Frete e prazo
                 </h2>
                 <form noValidate onSubmit={calculate}>
@@ -617,13 +648,13 @@ export default function ProductPageLayout() {
 
               <ul className="flex flex-col gap-2 text-sm text-fg-muted">
                 <li className="flex items-center gap-2">
-                  <RotateCcw className="size-4 shrink-0" aria-hidden /> Troca grátis em até 30 dias
+                  <HugeiconsIcon icon={UndoIcon} className="size-4 shrink-0" aria-hidden /> Troca grátis em até 30 dias
                 </li>
                 <li className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 shrink-0" aria-hidden /> Pagamento seguro por Pix, boleto ou cartão
+                  <HugeiconsIcon icon={SecurityCheckIcon} className="size-4 shrink-0" aria-hidden /> Pagamento seguro por Pix, boleto ou cartão
                 </li>
                 <li className="flex items-center gap-2">
-                  <Package className="size-4 shrink-0" aria-hidden /> Embalagem sem plástico
+                  <HugeiconsIcon icon={PackageIcon} className="size-4 shrink-0" aria-hidden /> Embalagem sem plástico
                 </li>
               </ul>
             </section>
@@ -741,7 +772,7 @@ export default function ProductPageLayout() {
                         variant="ghost"
                         className="-ml-2.5 w-fit"
                         aria-pressed={marked}
-                        leftIcon={<ThumbsUp className={cx(marked && 'fill-current')} />}
+                        leftIcon={<HugeiconsIcon icon={ThumbsUpIcon} aria-hidden className={cx(marked && 'fill-current')} />}
                         onClick={() => setHelpful((h) => (marked ? h.filter((x) => x !== r.id) : [...h, r.id]))}
                       >
                         Útil ({r.helpful + (marked ? 1 : 0)})
@@ -766,15 +797,13 @@ export default function ProductPageLayout() {
           <ul className="relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 @3xl:mx-0 @3xl:grid @3xl:grid-cols-4 @3xl:overflow-visible @3xl:px-0">
             {related.map((p) => (
               <li key={p.id} className="flex w-48 shrink-0 snap-start flex-col gap-3 rounded-xl border border-border bg-surface p-3 @3xl:w-auto">
-                <div className={cx('grid aspect-[4/3] place-items-center rounded-lg', p.tint)}>
-                  <p.icon className="size-1/2" strokeWidth={1.1} aria-hidden />
-                </div>
+                <img src={p.image} alt={p.alt} width={600} height={450} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg bg-muted object-cover" />
                 <div className="flex flex-1 flex-col gap-0.5">
                   <h3 className="text-sm font-medium">{p.name}</h3>
                   <span className="text-sm font-semibold tabular-nums">{money(p.price)}</span>
                   <span className="text-xs text-fg-subtle">10x de {money(p.price / 10)} sem juros</span>
                 </div>
-                <Button size="sm" variant="secondary" aria-label={`Adicionar ${p.name} à sacola`} onClick={() => addItem({ key: p.id, name: p.name, detail: '', qty: 1, price: p.price })}>
+                <Button size="sm" variant="secondary" aria-label={`Adicionar ${p.name} à sacola`} onClick={() => addItem({ key: p.id, name: p.name, detail: '', qty: 1, price: p.price, thumb: p.thumb })}>
                   Adicionar
                 </Button>
               </li>

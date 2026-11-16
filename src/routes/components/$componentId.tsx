@@ -1,7 +1,8 @@
 import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { ArrowLeft, ArrowRight, SlidersHorizontal } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft02Icon, ArrowRight02Icon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
 import { catalog, getComponent } from '~/catalog'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
@@ -47,7 +48,7 @@ function ComponentDetail() {
               search={{ category: def.category }}
               className="inscription inline-flex w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
             >
-              {category && <category.icon className="size-3" aria-hidden />}
+              {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
               {category?.name}
             </Link>
             <h1 className="text-xl font-semibold tracking-tight text-fg">{def.name}</h1>
@@ -67,7 +68,7 @@ function ComponentDetail() {
             <CopyForAi getText={() => componentMarkdown(def, state.props)} />
             <FavoriteButton kind="component" id={def.id} name={def.name} withLabel hotkey />
             <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
-              <SlidersHorizontal className="size-4" aria-hidden />
+              <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
               Abrir na Área de testes
             </Link>
           </div>
@@ -132,7 +133,7 @@ function ComponentDetail() {
             className="group flex flex-col gap-1 rounded-xl border border-border p-4 hover:border-border-strong"
           >
             <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              <ArrowLeft className="size-3" aria-hidden /> Anterior
+              <HugeiconsIcon icon={ArrowLeft02Icon} className="size-3" aria-hidden /> Anterior
             </span>
             <span className="text-sm font-medium text-fg">{prev.name}</span>
           </Link>
@@ -146,7 +147,7 @@ function ComponentDetail() {
             className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-right hover:border-border-strong"
           >
             <span className="inscription inline-flex items-center gap-1 text-fg-subtle">
-              Próximo <ArrowRight className="size-3" aria-hidden />
+              Próximo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3" aria-hidden />
             </span>
             <span className="text-sm font-medium text-fg">{next.name}</span>
           </Link>

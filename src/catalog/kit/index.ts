@@ -4,16 +4,16 @@
  * detalhe de cada componente (Markdown com HTML, CSS e JS recortados) é
  * carregado sob demanda.
  */
+import type { IconSvgElement } from '@hugeicons/react'
 import {
-  Blocks,
-  Database,
-  FormInput,
-  LayoutTemplate,
-  MessageSquareWarning,
-  Navigation,
-  Sparkles,
-  type LucideIcon,
-} from 'lucide-react'
+  ComponentIcon,
+  DatabaseIcon,
+  LayoutTemplateIcon,
+  MessageSquareWarningIcon,
+  Navigation03Icon,
+  RectangleEllipsisIcon,
+  SparklesIcon,
+} from '@hugeicons/core-free-icons'
 import items from './items.json'
 
 export interface KitItem {
@@ -39,17 +39,17 @@ export interface KitGroup {
   id: string
   name: string
   description: string
-  icon: LucideIcon
+  icon: IconSvgElement
 }
 
 export const kitGroups: KitGroup[] = [
-  { id: 'Fundamentos', name: 'Fundamentos', description: 'Botões, selos, avatares, dicas e ícones.', icon: Blocks },
-  { id: 'Formulários', name: 'Formulários', description: 'Campos, validação, seletores, envio de arquivos.', icon: FormInput },
-  { id: 'Navegação', name: 'Navegação', description: 'Abas, menus, paleta de comandos, etapas.', icon: Navigation },
-  { id: 'Feedback', name: 'Feedback', description: 'Avisos, diálogos, carregamento e páginas de erro.', icon: MessageSquareWarning },
-  { id: 'Dados', name: 'Dados', description: 'Tabelas, gráficos, cartões, conversa, mídia.', icon: Database },
-  { id: 'Movimento', name: 'Movimento', description: 'Textos animados, efeitos 3D e fundos.', icon: Sparkles },
-  { id: 'Modelos', name: 'Modelos de tela', description: 'Telas inteiras montadas só com o kit.', icon: LayoutTemplate },
+  { id: 'Fundamentos', name: 'Fundamentos', description: 'Botões, selos, avatares, dicas e ícones.', icon: ComponentIcon },
+  { id: 'Formulários', name: 'Formulários', description: 'Campos, validação, seletores, envio de arquivos.', icon: RectangleEllipsisIcon },
+  { id: 'Navegação', name: 'Navegação', description: 'Abas, menus, paleta de comandos, etapas.', icon: Navigation03Icon },
+  { id: 'Feedback', name: 'Feedback', description: 'Avisos, diálogos, carregamento e páginas de erro.', icon: MessageSquareWarningIcon },
+  { id: 'Dados', name: 'Dados', description: 'Tabelas, gráficos, cartões, conversa, mídia.', icon: DatabaseIcon },
+  { id: 'Movimento', name: 'Movimento', description: 'Textos animados, efeitos 3D e fundos.', icon: SparklesIcon },
+  { id: 'Modelos', name: 'Modelos de tela', description: 'Telas inteiras montadas só com o kit.', icon: LayoutTemplateIcon },
 ]
 
 export const getKitItem = (id: string) => kitItems.find((k) => k.id === id)

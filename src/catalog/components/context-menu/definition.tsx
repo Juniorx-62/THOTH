@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Copy, Download, FileText, Pencil, Share2, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Copy01Icon, Delete02Icon, Download01Icon, File02Icon, PencilEdit01Icon, Share08Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { ContextMenu } from './ContextMenu'
@@ -21,17 +22,17 @@ function ContextDemo({ destructive }: { destructive: boolean }) {
       <ContextMenu
         label="Arquivo: proposta-do-site.fig"
         items={[
-          { label: 'Abrir', icon: <FileText />, shortcut: 'Enter', onSelect: () => setLast('Abrir') },
-          { label: 'Renomear', icon: <Pencil />, shortcut: 'F2', onSelect: () => setLast('Renomear') },
-          { label: 'Duplicar', icon: <Copy />, shortcut: 'Ctrl D', onSelect: () => setLast('Duplicar') },
-          { label: 'Compartilhar…', icon: <Share2 />, onSelect: () => setLast('Compartilhar') },
-          { label: 'Baixar', icon: <Download />, disabled: true, onSelect: () => setLast('Baixar') },
-          ...(destructive ? [{ type: 'separator' as const }, { label: 'Mover para a lixeira', icon: <Trash2 />, destructive: true, onSelect: () => setLast('Mover para a lixeira') }] : []),
+          { label: 'Abrir', icon: <HugeiconsIcon icon={File02Icon} aria-hidden />, shortcut: 'Enter', onSelect: () => setLast('Abrir') },
+          { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'F2', onSelect: () => setLast('Renomear') },
+          { label: 'Duplicar', icon: <HugeiconsIcon icon={Copy01Icon} aria-hidden />, shortcut: 'Ctrl D', onSelect: () => setLast('Duplicar') },
+          { label: 'Compartilhar…', icon: <HugeiconsIcon icon={Share08Icon} aria-hidden />, onSelect: () => setLast('Compartilhar') },
+          { label: 'Baixar', icon: <HugeiconsIcon icon={Download01Icon} aria-hidden />, disabled: true, onSelect: () => setLast('Baixar') },
+          ...(destructive ? [{ type: 'separator' as const }, { label: 'Mover para a lixeira', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => setLast('Mover para a lixeira') }] : []),
         ]}
         className="rounded-xl"
       >
         <div className="flex w-64 flex-col items-center gap-2 rounded-xl border border-dashed border-border-strong bg-surface px-6 py-8 text-center">
-          <FileText className="size-6 text-fg-subtle" aria-hidden />
+          <HugeiconsIcon icon={File02Icon} className="size-6 text-fg-subtle" aria-hidden />
           <span className="text-sm font-medium text-fg">proposta-do-site.fig</span>
           <span className="text-xs text-fg-subtle">Clique com o botão direito, ou chegue aqui com Tab e pressione Shift+F10</span>
         </div>
@@ -60,7 +61,7 @@ export const contextMenuDefinition = defineComponent<{ destructive: boolean }>({
   ],
   Preview: (p) => <ContextDemo {...p} />,
   usage: () =>
-    `import { ContextMenu } from './ContextMenu'\n\n<ContextMenu\n  label="Arquivo: proposta-do-site.fig"\n  items={[\n    { label: 'Renomear', icon: <Pencil />, shortcut: 'F2', onSelect: rename },\n    { type: 'separator' },\n    { label: 'Mover para a lixeira', icon: <Trash2 />, destructive: true, onSelect: trash },\n  ]}\n>\n  <FileCard file={file} />\n</ContextMenu>`,
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { ContextMenu } from './ContextMenu'\n\n<ContextMenu\n  label="Arquivo: proposta-do-site.fig"\n  items={[\n    { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'F2', onSelect: rename },\n    { type: 'separator' },\n    { label: 'Mover para a lixeira', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: trash },\n  ]}\n>\n  <FileCard file={file} />\n</ContextMenu>`,
   a11y: [
     'A área recebe foco e avisa que tem um menu; Shift+F10 ou a tecla Menu abrem o menu sem mouse.',
     'Usa role="menu" com aria-activedescendant: ↑/↓/Home/End movem, uma letra pula para o item, Enter escolhe e Esc ou Tab fecham e devolvem o foco.',
@@ -100,7 +101,7 @@ export const hoverCardDefinition = defineComponent<{ side: 'bottom' | 'top' | 'r
         content={
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <Avatar name="Beatriz Costa" size="md" status="online" />
+              <Avatar name="Beatriz Costa" src="/fotos/pessoas/beatriz.webp" size="md" status="online" />
               <div className="flex flex-col">
                 <span className="text-sm font-semibold text-fg">Beatriz Costa</span>
                 <span className="text-xs text-fg-subtle">Engenheira sênior · Pagamentos</span>
@@ -213,9 +214,9 @@ const failed: TimelineEvent[] = deploy.map((e) =>
   e.id === '3' ? { ...e, state: 'failed', description: '2 itens estão sem estoque' } : e,
 )
 const activity: TimelineEvent[] = [
-  { id: 'a', title: 'Beatriz aprovou a revisão do layout', time: 'há 2 h', marker: <Avatar name="Beatriz Costa" size="xs" /> },
-  { id: 'b', title: 'Rafael comentou em “Página de preços”', description: '“Dá para mostrar a economia anual em reais, e não em %?”', time: 'há 4 h', marker: <Avatar name="Rafael Lima" size="xs" /> },
-  { id: 'c', title: 'Ana criou o projeto', time: 'Ontem', marker: <Avatar name="Ana Souza" size="xs" /> },
+  { id: 'a', title: 'Beatriz aprovou a revisão do layout', time: 'há 2 h', marker: <Avatar name="Beatriz Costa" src="/fotos/pessoas/beatriz.webp" size="xs" /> },
+  { id: 'b', title: 'Rafael comentou em “Página de preços”', description: '“Dá para mostrar a economia anual em reais, e não em %?”', time: 'há 4 h', marker: <Avatar name="Rafael Lima" src="/fotos/pessoas/rafael.webp" size="xs" /> },
+  { id: 'c', title: 'Ana criou o projeto', time: 'Ontem', marker: <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" size="xs" /> },
 ]
 
 export const timelineDefinition = defineComponent<{ kind: 'progress' | 'failed' | 'activity' }>({

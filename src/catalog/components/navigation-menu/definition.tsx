@@ -1,22 +1,23 @@
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  Building2,
-  ChartColumn,
-  Code2,
-  CreditCard,
-  FileText,
-  Gauge,
-  GraduationCap,
-  HeartPulse,
-  LifeBuoy,
-  Newspaper,
-  QrCode,
-  Receipt,
-  Repeat,
-  ShoppingBag,
-  Sparkles,
-  Store,
-  Zap,
-} from 'lucide-react'
+  Building03Icon,
+  Cardiogram02Icon,
+  ChartColumnIcon,
+  CreditCardIcon,
+  DashboardSpeed02Icon,
+  File02Icon,
+  FlashIcon,
+  LifebuoyIcon,
+  Mortarboard02Icon,
+  NewsIcon,
+  QrCodeIcon,
+  ReceiptDollarIcon,
+  RepeatIcon,
+  ShoppingBag01Icon,
+  SourceCodeIcon,
+  SparklesIcon,
+  Store01Icon,
+} from '@hugeicons/core-free-icons'
 import type { ReactNode } from 'react'
 import { defineComponent, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
@@ -49,17 +50,17 @@ const buildItems = ({ descriptions, icons, featured }: Pick<NavMenuDemoProps, 'd
         {
           title: 'Receber',
           links: [
-            link('Pix', '#pix', 'Cobranças com QR Code e confirmação na hora.', <QrCode />),
-            link('Boleto', '#boleto', 'Emita e acompanhe boletos pelo painel.', <Receipt />),
-            link('Cartão de crédito', '#cartao', 'Parcelamento em até 12 vezes.', <CreditCard />),
+            link('Pix', '#pix', 'Cobranças com QR Code e confirmação na hora.', <HugeiconsIcon icon={QrCodeIcon} aria-hidden />),
+            link('Boleto', '#boleto', 'Emita e acompanhe boletos pelo painel.', <HugeiconsIcon icon={ReceiptDollarIcon} aria-hidden />),
+            link('Cartão de crédito', '#cartao', 'Parcelamento em até 12 vezes.', <HugeiconsIcon icon={CreditCardIcon} aria-hidden />),
           ],
         },
         {
           title: 'Gerenciar',
           links: [
-            link('Assinaturas', '#assinaturas', 'Cobranças que se repetem todo mês.', <Repeat />),
-            link('Notas fiscais', '#notas-fiscais', 'Emissão automática a cada venda.', <FileText />, 'Novo'),
-            link('Relatórios', '#relatorios', 'Vendas, taxas e repasses por período.', <ChartColumn />),
+            link('Assinaturas', '#assinaturas', 'Cobranças que se repetem todo mês.', <HugeiconsIcon icon={RepeatIcon} aria-hidden />),
+            link('Notas fiscais', '#notas-fiscais', 'Emissão automática a cada venda.', <HugeiconsIcon icon={File02Icon} aria-hidden />, 'Novo'),
+            link('Relatórios', '#relatorios', 'Vendas, taxas e repasses por período.', <HugeiconsIcon icon={ChartColumnIcon} aria-hidden />),
           ],
         },
       ],
@@ -70,7 +71,7 @@ const buildItems = ({ descriptions, icons, featured }: Pick<NavMenuDemoProps, 'd
             description: 'Cobre mensalidades por Pix sem pedir o pagamento todo mês.',
             href: '#pix-automatico',
             cta: 'Conhecer',
-            icon: <Zap />,
+            icon: <HugeiconsIcon icon={FlashIcon} aria-hidden />,
           }
         : undefined,
     },
@@ -81,16 +82,16 @@ const buildItems = ({ descriptions, icons, featured }: Pick<NavMenuDemoProps, 'd
         {
           title: 'Por tamanho',
           links: [
-            link('Pequenos negócios', '#pequenos-negocios', 'Comece a vender hoje, sem mensalidade.', <Store />),
-            link('Empresas', '#empresas', 'Várias contas, permissões e suporte dedicado.', <Building2 />),
+            link('Pequenos negócios', '#pequenos-negocios', 'Comece a vender hoje, sem mensalidade.', <HugeiconsIcon icon={Store01Icon} aria-hidden />),
+            link('Empresas', '#empresas', 'Várias contas, permissões e suporte dedicado.', <HugeiconsIcon icon={Building03Icon} aria-hidden />),
           ],
         },
         {
           title: 'Por setor',
           links: [
-            link('Varejo', '#varejo', 'Loja física e virtual no mesmo caixa.', <ShoppingBag />),
-            link('Educação', '#educacao', 'Mensalidades e matrículas.', <GraduationCap />),
-            link('Saúde', '#saude', 'Consultas, exames e convênios.', <HeartPulse />),
+            link('Varejo', '#varejo', 'Loja física e virtual no mesmo caixa.', <HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />),
+            link('Educação', '#educacao', 'Mensalidades e matrículas.', <HugeiconsIcon icon={Mortarboard02Icon} aria-hidden />),
+            link('Saúde', '#saude', 'Consultas, exames e convênios.', <HugeiconsIcon icon={Cardiogram02Icon} aria-hidden />),
           ],
         },
       ],
@@ -101,7 +102,9 @@ const buildItems = ({ descriptions, icons, featured }: Pick<NavMenuDemoProps, 'd
             description: 'Passou a receber dois dias antes depois de trocar a maquininha pelo Pix.',
             href: '#caso-pao-dourado',
             cta: 'Ler a história',
-            icon: <Sparkles />,
+            icon: <HugeiconsIcon icon={SparklesIcon} aria-hidden />,
+            // Decorative: the card text already names the bakery (photo in public/fotos/lugares).
+            image: { src: '/fotos/lugares/padaria-paes.webp', alt: '', width: 640, height: 360 },
           }
         : undefined,
     },
@@ -112,15 +115,15 @@ const buildItems = ({ descriptions, icons, featured }: Pick<NavMenuDemoProps, 'd
         {
           title: 'Aprender',
           links: [
-            link('Central de ajuda', '#ajuda', 'Respostas para as dúvidas mais comuns.', <LifeBuoy />),
-            link('Blog', '#blog', 'Dicas de gestão e novidades do produto.', <Newspaper />),
+            link('Central de ajuda', '#ajuda', 'Respostas para as dúvidas mais comuns.', <HugeiconsIcon icon={LifebuoyIcon} aria-hidden />),
+            link('Blog', '#blog', 'Dicas de gestão e novidades do produto.', <HugeiconsIcon icon={NewsIcon} aria-hidden />),
           ],
         },
         {
           title: 'Para desenvolvedores',
           links: [
-            link('Documentação da API', '#api', 'Integre os pagamentos ao seu sistema.', <Code2 />),
-            link('Status do sistema', '#status', 'Disponibilidade em tempo real.', <Gauge />),
+            link('Documentação da API', '#api', 'Integre os pagamentos ao seu sistema.', <HugeiconsIcon icon={SourceCodeIcon} aria-hidden />),
+            link('Status do sistema', '#status', 'Disponibilidade em tempo real.', <HugeiconsIcon icon={DashboardSpeed02Icon} aria-hidden />),
           ],
         },
       ],
@@ -247,8 +250,8 @@ export const navigationMenuDefinition = defineComponent<NavMenuDemoProps>({
   layout: 'fill',
   Preview: (props) => <NavMenuDemo {...props} />,
   usage: (p) =>
-    `import { NavigationMenu, type NavItem } from './NavigationMenu'\n\n` +
-    `const items: NavItem[] = [\n  {\n    id: 'produto',\n    label: 'Produto',\n    columns: [\n      { title: 'Receber', links: [\n        { label: 'Pix', href: '/pix', description: 'Cobranças com QR Code.', icon: <QrCode /> },\n      ] },\n    ],\n    featured: { eyebrow: 'Novidade', title: 'Pix automático', href: '/pix-automatico', cta: 'Conhecer' },\n  },\n  { id: 'precos', label: 'Preços', href: '/precos' },\n]\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { QrCodeIcon } from '@hugeicons/core-free-icons'\nimport { NavigationMenu, type NavItem } from './NavigationMenu'\n\n` +
+    `const items: NavItem[] = [\n  {\n    id: 'produto',\n    label: 'Produto',\n    columns: [\n      { title: 'Receber', links: [\n        { label: 'Pix', href: '/pix', description: 'Cobranças com QR Code.', icon: <HugeiconsIcon icon={QrCodeIcon} aria-hidden /> },\n      ] },\n    ],\n    featured: { eyebrow: 'Novidade', title: 'Pix automático', href: '/pix-automatico', cta: 'Conhecer' },\n  },\n  { id: 'precos', label: 'Preços', href: '/precos' },\n]\n\n` +
     jsx(
       'NavigationMenu',
       { items: raw('items'), brand: raw('<Logo />'), actions: raw('<Button>Criar conta</Button>'), trigger: p.trigger, openDelay: p.openDelay, current: raw('pathname') },

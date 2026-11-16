@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -198,7 +199,7 @@ export function SplitButton({
         }}
         className={cx(part, s.arrow, v.arrow, 'rounded-r-md')}
       >
-        <ChevronDown aria-hidden className={cx('transition-transform duration-200', open && 'rotate-180')} />
+        <HugeiconsIcon icon={ArrowDown01Icon} aria-hidden className={cx('transition-transform duration-200', open && 'rotate-180')} />
       </button>
 
       {open && (

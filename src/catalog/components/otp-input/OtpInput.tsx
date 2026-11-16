@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react'
-import { Check, CircleAlert, LoaderCircle } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon, LoaderCircleIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -141,9 +142,9 @@ export function OtpInput({
       ))}
     </div>
       <p aria-live="polite" className={cx('flex min-h-4 items-center gap-1.5 text-xs', status === 'error' ? 'text-error' : status === 'success' ? 'text-success' : 'text-fg-muted')}>
-        {status === 'verifying' && <LoaderCircle className="size-3.5 animate-spin" aria-hidden />}
-        {status === 'error' && <CircleAlert className="size-3.5" aria-hidden />}
-        {status === 'success' && <Check className="size-3.5" aria-hidden />}
+        {status === 'verifying' && <HugeiconsIcon icon={LoaderCircleIcon} className="size-3.5 animate-spin" aria-hidden />}
+        {status === 'error' && <HugeiconsIcon icon={AlertCircleIcon} className="size-3.5" aria-hidden />}
+        {status === 'success' && <HugeiconsIcon icon={Tick02Icon} className="size-3.5" aria-hidden />}
         {message}
       </p>
     </div>

@@ -140,7 +140,7 @@ export const layoutRegistry: LayoutDefinition[] = [
     addedAt: ADDED,
     grid: 'Divisão 50 / 50 · painel da marca oculto abaixo de 768 px',
     structure: [
-      { name: 'Painel da marca', detail: 'Logo, textura de grade de construção e um depoimento.' },
+      { name: 'Painel da marca', detail: 'Logo e um depoimento sobre uma foto da equipe, com um véu escuro para o texto continuar legível.' },
       { name: 'Coluna do formulário', detail: 'Até 384 px, centralizada na vertical; e-mail → aviso de link enviado.' },
     ],
     Component: Auth,

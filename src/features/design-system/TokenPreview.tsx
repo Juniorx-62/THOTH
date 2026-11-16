@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Bell, Plus, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, Notification01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import type { ThemeName } from '@brand/tokens/source'
 import { PreviewCanvas } from '~/components/preview/PreviewCanvas'
 import { Badge, Button, Card, CardHeader, Checkbox, Input, Progress, Select, Switch, Tabs } from '~/components/ui'
@@ -31,9 +32,9 @@ export function TokenPreview({ set, theme }: { set: TokenSet; theme: ThemeName }
           </div>
           <div className="flex gap-2">
             <Button variant="secondary" size="icon" aria-label="Notificações">
-              <Bell />
+              <HugeiconsIcon icon={Notification01Icon} aria-hidden />
             </Button>
-            <Button leftIcon={<Plus />}>Novo</Button>
+            <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />}>Novo</Button>
           </div>
         </div>
 
@@ -62,7 +63,7 @@ export function TokenPreview({ set, theme }: { set: TokenSet; theme: ThemeName }
         </div>
 
         <Card padding="md" className="flex flex-col gap-3">
-          <Input leading={<Search />} placeholder="Buscar projetos…" aria-label="Buscar projetos" />
+          <Input leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />} placeholder="Buscar projetos…" aria-label="Buscar projetos" />
           <Select
             aria-label="Plano"
             value={plan}

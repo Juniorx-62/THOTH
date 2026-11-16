@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react'
-import { ChevronDown, TableOfContents as TocIcon } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon, TableOfContentsIcon as TocIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -272,13 +273,13 @@ export function TableOfContents({
           onClick={() => setOpen((o) => !o)}
           className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         >
-          <TocIcon aria-hidden className="size-4 shrink-0 text-fg-subtle" />
+          <HugeiconsIcon icon={TocIcon} aria-hidden className="size-4 shrink-0 text-fg-subtle" />
           <span className="shrink-0 text-fg-subtle">
             {title}
             <span className="sr-only">:</span>
           </span>
           <span className="min-w-0 flex-1 truncate font-medium text-fg">{current?.label}</span>
-          <ChevronDown
+          <HugeiconsIcon icon={ArrowDown01Icon}
             aria-hidden
             className={cx('size-4 shrink-0 text-fg-subtle transition-transform duration-200 motion-reduce:transition-none', open && 'rotate-180')}
           />
@@ -295,7 +296,7 @@ export function TableOfContents({
   return (
     <nav aria-labelledby={titleId} className={className}>
       <p id={titleId} className="mb-2.5 flex items-center gap-2 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">
-        <TocIcon aria-hidden className="size-3.5" />
+        <HugeiconsIcon icon={TocIcon} aria-hidden className="size-3.5" />
         {title}
       </p>
       {list}

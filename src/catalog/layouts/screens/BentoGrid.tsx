@@ -1,27 +1,28 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  BellRing,
-  Calculator,
-  Check,
-  ChartLine,
-  CircleCheck,
-  Clock,
-  Copy,
-  FileSpreadsheet,
-  Landmark,
-  Lock,
-  Mail,
-  PieChart,
-  QrCode,
-  Receipt,
-  ShieldCheck,
-  ShoppingCart,
-  Smartphone,
-  Store,
-  Truck,
-  Undo2,
-  Users,
-} from 'lucide-react'
+  BankIcon,
+  BellRingIcon,
+  Calculator01Icon,
+  ChartLineData01Icon,
+  CheckmarkCircle02Icon,
+  Clock01Icon,
+  Copy01Icon,
+  FileSpreadsheetIcon,
+  Mail01Icon,
+  PieChartIcon,
+  QrCodeIcon,
+  ReceiptDollarIcon,
+  SecurityCheckIcon,
+  ShoppingCart02Icon,
+  SmartPhone01Icon,
+  SquareLock01Icon,
+  Store01Icon,
+  Tick02Icon,
+  TruckIcon,
+  Undo03Icon,
+  UserMultipleIcon,
+} from '@hugeicons/core-free-icons'
 import { AvatarStack } from '../../components/avatar/Avatar'
 import { Button } from '../../components/button/Button'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -44,17 +45,25 @@ const expenses: Record<Month, { label: string; rows: Array<[string, number]> }> 
 }
 
 const integrations = [
-  { icon: Landmark, label: 'Bancos' },
-  { icon: Calculator, label: 'Contador' },
-  { icon: ShoppingCart, label: 'Loja virtual' },
-  { icon: FileSpreadsheet, label: 'Planilhas' },
-  { icon: Receipt, label: 'Nota fiscal' },
-  { icon: Truck, label: 'Entregas' },
-  { icon: Store, label: 'Loja física' },
-  { icon: Mail, label: 'E-mail' },
+  { icon: BankIcon, label: 'Bancos' },
+  { icon: Calculator01Icon, label: 'Contador' },
+  { icon: ShoppingCart02Icon, label: 'Loja virtual' },
+  { icon: FileSpreadsheetIcon, label: 'Planilhas' },
+  { icon: ReceiptDollarIcon, label: 'Nota fiscal' },
+  { icon: TruckIcon, label: 'Entregas' },
+  { icon: Store01Icon, label: 'Loja física' },
+  { icon: Mail01Icon, label: 'E-mail' },
 ]
 
-const team = ['Ana Souza', 'Rafael Lima', 'Carla Mendes', 'Diego Martins', 'Camila Ribeiro', 'Thiago Almeida'].map((name) => ({ name }))
+/* Photos from public/fotos/pessoas. */
+const team = [
+  { name: 'Ana Souza', src: '/fotos/pessoas/ana.webp' },
+  { name: 'Rafael Lima', src: '/fotos/pessoas/rafael.webp' },
+  { name: 'Carla Mendes', src: '/fotos/pessoas/carla.webp' },
+  { name: 'Diego Martins', src: '/fotos/pessoas/diego.webp' },
+  { name: 'Camila Ribeiro', src: '/fotos/pessoas/camila.webp' },
+  { name: 'Thiago Almeida', src: '/fotos/pessoas/thiago.webp' },
+]
 
 const PIX_CODE = '00020126580014br.gov.bcb.pix0136exemplo-0000-0000-0000-northwind5204000053039865802BR5909NORTHWIND6009SAO PAULO6304A1B2'
 
@@ -164,7 +173,7 @@ export default function BentoGridLayout() {
 
         <div className="grid grid-flow-row-dense gap-3 @2xl:grid-cols-2 @5xl:grid-cols-6">
           <Cell
-            icon={<ChartLine />}
+            icon={<HugeiconsIcon icon={ChartLineData01Icon} aria-hidden />}
             title="Seu caixa, dia a dia"
             text="Entradas, saídas e o saldo previsto em um gráfico que se atualiza sozinho a cada pagamento."
             className="@2xl:col-span-2 @5xl:col-span-4 @5xl:row-span-2"
@@ -211,13 +220,13 @@ export default function BentoGridLayout() {
             </div>
           </Cell>
 
-          <Cell icon={<QrCode />} title="Pix na hora" text="QR Code e código copia e cola em cada cobrança. O dinheiro cai em segundos." className="@5xl:col-span-2">
+          <Cell icon={<HugeiconsIcon icon={QrCodeIcon} aria-hidden />} title="Pix na hora" text="QR Code e código copia e cola em cada cobrança. O dinheiro cai em segundos." className="@5xl:col-span-2">
             <div className="flex items-center gap-4">
               <QrPattern />
               <div className="flex min-w-0 flex-col items-start gap-2">
                 <span className="text-xs text-fg-subtle">Cobrança de exemplo</span>
                 <span className="text-lg font-semibold tabular-nums">R$ 129,90</span>
-                <Button size="sm" variant="secondary" leftIcon={copy === 'copied' ? <Check /> : <Copy />} onClick={copyCode}>
+                <Button size="sm" variant="secondary" leftIcon={copy === 'copied' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyCode}>
                   {copy === 'copied' ? 'Código copiado' : 'Copiar código'}
                 </Button>
               </div>
@@ -227,16 +236,16 @@ export default function BentoGridLayout() {
             </p>
           </Cell>
 
-          <Cell icon={<BellRing />} title="Lembretes automáticos" text="O cliente recebe um aviso antes do vencimento e outro se atrasar." className="@5xl:col-span-2">
+          <Cell icon={<HugeiconsIcon icon={BellRingIcon} aria-hidden />} title="Lembretes automáticos" text="O cliente recebe um aviso antes do vencimento e outro se atrasar." className="@5xl:col-span-2">
             <ul className="flex flex-col gap-2">
               {[
-                { icon: BellRing, title: 'Lembrete enviado', text: 'Rafael Lima · vence amanhã', tone: 'bg-primary/12 text-primary-emphasis' },
-                { icon: CircleCheck, title: 'Pagamento confirmado', text: 'Estúdio Maré · R$ 3.400,00', tone: 'bg-success/14 text-success' },
-                { icon: Clock, title: 'Aviso de atraso', text: 'Oficina Dois Irmãos · 2 dias', tone: 'bg-warning/14 text-warning' },
+                { icon: BellRingIcon, title: 'Lembrete enviado', text: 'Rafael Lima · vence amanhã', tone: 'bg-primary/12 text-primary-emphasis' },
+                { icon: CheckmarkCircle02Icon, title: 'Pagamento confirmado', text: 'Estúdio Maré · R$ 3.400,00', tone: 'bg-success/14 text-success' },
+                { icon: Clock01Icon, title: 'Aviso de atraso', text: 'Oficina Dois Irmãos · 2 dias', tone: 'bg-warning/14 text-warning' },
               ].map((r) => (
                 <li key={r.title} className="flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2">
                   <span aria-hidden className={cx('grid size-7 shrink-0 place-items-center rounded-full', r.tone)}>
-                    <r.icon className="size-3.5" />
+                    <HugeiconsIcon icon={r.icon} aria-hidden className="size-3.5" />
                   </span>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium">{r.title}</span>
@@ -247,7 +256,7 @@ export default function BentoGridLayout() {
             </ul>
           </Cell>
 
-          <Cell icon={<Users />} title="A equipe toda junta" text="Convide sócios e o contador. Cada pessoa vê só o que precisa." className="@5xl:col-span-2">
+          <Cell icon={<HugeiconsIcon icon={UserMultipleIcon} aria-hidden />} title="A equipe toda junta" text="Convide sócios e o contador. Cada pessoa vê só o que precisa." className="@5xl:col-span-2">
             <AvatarStack people={team} max={4} label="6 pessoas" />
             <ul className="flex flex-col divide-y divide-border text-sm">
               {[
@@ -265,7 +274,7 @@ export default function BentoGridLayout() {
             </ul>
           </Cell>
 
-          <Cell icon={<ShieldCheck />} title="Seguro por padrão" text="Conexão só de leitura com o banco e dados criptografados." className="@5xl:col-span-2">
+          <Cell icon={<HugeiconsIcon icon={SecurityCheckIcon} aria-hidden />} title="Seguro por padrão" text="Conexão só de leitura com o banco e dados criptografados." className="@5xl:col-span-2">
             <div className="flex flex-col gap-3 rounded-xl border border-border bg-background p-3">
               <Switch
                 checked={twoStep}
@@ -277,19 +286,19 @@ export default function BentoGridLayout() {
             </div>
             <ul className="flex flex-col gap-1.5 text-sm text-fg-muted">
               <li className="flex items-center gap-2">
-                <Lock className="size-3.5 shrink-0 text-success" aria-hidden /> Acesso ao banco só para leitura
+                <HugeiconsIcon icon={SquareLock01Icon} className="size-3.5 shrink-0 text-success" aria-hidden /> Acesso ao banco só para leitura
               </li>
               <li className="flex items-center gap-2">
-                <ShieldCheck className="size-3.5 shrink-0 text-success" aria-hidden /> Cópia de segurança diária
+                <HugeiconsIcon icon={SecurityCheckIcon} className="size-3.5 shrink-0 text-success" aria-hidden /> Cópia de segurança diária
               </li>
             </ul>
           </Cell>
 
-          <Cell icon={<Store />} title="Conecta com o que você já usa" text="Bancos, contador, loja virtual e mais de 30 serviços." className="@5xl:col-span-2">
+          <Cell icon={<HugeiconsIcon icon={Store01Icon} aria-hidden />} title="Conecta com o que você já usa" text="Bancos, contador, loja virtual e mais de 30 serviços." className="@5xl:col-span-2">
             <ul className="grid grid-cols-4 gap-2">
               {integrations.map((i) => (
                 <li key={i.label} className="flex min-w-0 flex-col items-center gap-1.5 rounded-lg border border-border bg-background px-1 py-2.5">
-                  <i.icon className="size-4 text-fg-muted" aria-hidden />
+                  <HugeiconsIcon icon={i.icon} className="size-4 text-fg-muted" aria-hidden />
                   <span className="w-full truncate text-center text-2xs text-fg-subtle">{i.label}</span>
                 </li>
               ))}
@@ -297,7 +306,7 @@ export default function BentoGridLayout() {
           </Cell>
 
           <Cell
-            icon={<PieChart />}
+            icon={<HugeiconsIcon icon={PieChartIcon} aria-hidden />}
             title="Relatórios prontos para o contador"
             text="Despesas por categoria e um resumo do mês, sem montar planilha."
             className="@2xl:col-span-2 @5xl:col-span-4"
@@ -334,7 +343,7 @@ export default function BentoGridLayout() {
             </ul>
           </Cell>
 
-          <Cell icon={<Smartphone />} title="No bolso, também" text="Acompanhe o caixa e aprove pagamentos pelo celular." className="@5xl:col-span-2">
+          <Cell icon={<HugeiconsIcon icon={SmartPhone01Icon} aria-hidden />} title="No bolso, também" text="Acompanhe o caixa e aprove pagamentos pelo celular." className="@5xl:col-span-2">
             <div className="mx-auto flex w-full max-w-56 flex-col gap-3 rounded-2xl border-4 border-border-strong bg-background p-3">
               <span aria-hidden className="mx-auto h-1 w-10 rounded-full bg-border-strong" />
               <div className="flex flex-col gap-1">
@@ -355,10 +364,10 @@ export default function BentoGridLayout() {
               ) : (
                 <div role="status" className="flex flex-col gap-2">
                   <span className={cx('flex items-center gap-1.5 text-sm font-medium', approval === 'approved' ? 'text-success' : 'text-fg-muted')}>
-                    {approval === 'approved' ? <CircleCheck className="size-4" aria-hidden /> : null}
+                    {approval === 'approved' ? <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4" aria-hidden /> : null}
                     {approval === 'approved' ? 'Pagamento aprovado' : 'Pagamento recusado'}
                   </span>
-                  <Button size="sm" variant="ghost" leftIcon={<Undo2 />} onClick={() => setApproval('pending')}>
+                  <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Undo03Icon} aria-hidden />} onClick={() => setApproval('pending')}>
                     Desfazer
                   </Button>
                 </div>

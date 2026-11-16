@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Minus, Plus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, MinusSignIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -106,7 +107,7 @@ export function NumberField({
           onPointerLeave={stopRepeat}
           className={cx(button, 'border-r border-border')}
         >
-          <Minus className="size-3.5" aria-hidden />
+          <HugeiconsIcon icon={MinusSignIcon} className="size-3.5" aria-hidden />
         </button>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-1 px-2">
           <input
@@ -140,7 +141,7 @@ export function NumberField({
           onPointerLeave={stopRepeat}
           className={cx(button, 'border-l border-border')}
         >
-          <Plus className="size-3.5" aria-hidden />
+          <HugeiconsIcon icon={Add01Icon} className="size-3.5" aria-hidden />
         </button>
       </div>
       {hint && (

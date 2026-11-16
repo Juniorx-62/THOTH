@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
-import { Check, CircleAlert, Pencil, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon, Cancel01Icon, PencilEdit01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -209,7 +210,7 @@ export function Editable({
           )}
           {error && (
             <p id={errorId} className="flex items-start gap-1.5 text-xs text-error">
-              <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />
+              <HugeiconsIcon icon={AlertCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />
               {error}
             </p>
           )}
@@ -220,11 +221,11 @@ export function Editable({
             {actions && (
               <div className="flex items-center gap-1.5">
                 <button type="button" onClick={() => cancel(true)} className={cx(button, 'text-fg-muted hover:bg-muted hover:text-fg')}>
-                  <X aria-hidden />
+                  <HugeiconsIcon icon={Cancel01Icon} aria-hidden />
                   Cancelar
                 </button>
                 <button type="button" onClick={() => save(true)} className={cx(button, 'bg-primary text-primary-fg hover:bg-primary-hover')}>
-                  <Check aria-hidden />
+                  <HugeiconsIcon icon={Tick02Icon} aria-hidden />
                   Salvar
                 </button>
               </div>
@@ -249,7 +250,7 @@ export function Editable({
             {value || placeholder}
           </span>
           {!disabled && (
-            <Pencil
+            <HugeiconsIcon icon={PencilEdit01Icon}
               aria-hidden
               className={cx(
                 'shrink-0 text-fg-subtle opacity-0 transition-opacity duration-150 group-hover/edit:opacity-100 group-focus-visible/edit:opacity-100 pointer-coarse:opacity-100',

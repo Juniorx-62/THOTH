@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useMemo, type ReactNode } from 'react'
-import { Search, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { kitGroups, kitItems } from '~/catalog/kit'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Button, EmptyState, Input } from '~/components/ui'
@@ -91,7 +92,7 @@ function KitPage() {
               <li key={g.id}>
                 <GroupButton
                   label={g.name}
-                  icon={<g.icon className="size-3.5" aria-hidden />}
+                  icon={<HugeiconsIcon icon={g.icon} className="size-3.5" aria-hidden />}
                   count={counts.get(g.id) ?? 0}
                   active={group === g.id}
                   onClick={() => setSearch({ group: g.id })}
@@ -109,7 +110,7 @@ function KitPage() {
               onChange={(e) => setSearch({ q: e.target.value || undefined })}
               placeholder={active ? `Buscar em ${active.name}…` : 'Buscar por nome, em português ou inglês…'}
               aria-label="Buscar no Kit HTML"
-              leading={<Search />}
+              leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
               trailing={
                 q ? (
                   <button
@@ -118,7 +119,7 @@ function KitPage() {
                     onClick={() => setSearch({ q: undefined })}
                     className="grid size-6 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
                   >
-                    <X className="size-3.5" />
+                    <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3.5" />
                   </button>
                 ) : undefined
               }
@@ -134,7 +135,7 @@ function KitPage() {
           {results.length === 0 ? (
             <EmptyState
               variant="dashed"
-              icon={<Search />}
+              icon={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
               title={`Nada encontrado para “${q}”`}
               description="Tente o nome em inglês (por exemplo, “tooltip” ou “carousel”) ou limpe o filtro de grupo."
               actions={

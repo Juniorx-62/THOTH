@@ -1,24 +1,25 @@
 import { useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  ArrowLeft,
-  CheckCheck,
-  CircleCheck,
-  Inbox as InboxIcon,
-  Mail,
-  MailOpen,
-  MessageCircle,
-  PanelLeft,
-  Phone,
-  RotateCcw,
-  Search,
-  Send,
-  ShoppingBag,
-  Tag,
-  UserCheck,
-  UserRound,
-  UserX,
-  Clock,
-} from 'lucide-react'
+  ArrowLeft02Icon,
+  BubbleChatIcon,
+  Call02Icon,
+  CheckmarkCircle02Icon,
+  Clock01Icon,
+  InboxIcon,
+  Mail01Icon,
+  MailOpen02Icon,
+  PanelLeftIcon,
+  Search01Icon,
+  SentIcon,
+  ShoppingBag01Icon,
+  Tag01Icon,
+  TickDouble02Icon,
+  UndoIcon,
+  UserCheck01Icon,
+  UserRemove01Icon,
+  UserRoundIcon,
+} from '@hugeicons/core-free-icons'
 import { Avatar } from '../../components/avatar/Avatar'
 import { StatusBadge, type BadgeTone } from '../../components/badge/StatusBadge'
 import { Button } from '../../components/button/Button'
@@ -45,6 +46,8 @@ interface Message {
 interface Conversation {
   id: string
   customer: string
+  /** Customer photo URL; without one the avatar shows initials. */
+  photo?: string
   contact: string
   subject: string
   channel: Channel
@@ -63,6 +66,7 @@ const seed: Conversation[] = [
   {
     id: 'c1',
     customer: 'Juliana Costa',
+    photo: '/fotos/pessoas/juliana.webp',
     contact: 'juliana.costa@exemplo.com.br',
     subject: 'Pedido #48213 chegou com a caixa amassada',
     channel: 'email',
@@ -85,6 +89,7 @@ const seed: Conversation[] = [
   {
     id: 'c2',
     customer: 'Marcos Oliveira',
+    photo: '/fotos/pessoas/marcos.webp',
     contact: 'Chat do site',
     subject: 'Como emitir a segunda via do boleto?',
     channel: 'chat',
@@ -99,6 +104,7 @@ const seed: Conversation[] = [
   {
     id: 'c3',
     customer: 'Beatriz Santos',
+    photo: '/fotos/pessoas/beatriz.webp',
     contact: 'beatriz.santos@exemplo.com.br',
     subject: 'Trocar o tênis 38 por 39',
     channel: 'email',
@@ -118,6 +124,7 @@ const seed: Conversation[] = [
   {
     id: 'c4',
     customer: 'Thiago Almeida',
+    photo: '/fotos/pessoas/thiago.webp',
     contact: 'Chat do site',
     subject: 'O código de rastreio não atualiza',
     channel: 'chat',
@@ -135,6 +142,7 @@ const seed: Conversation[] = [
   {
     id: 'c5',
     customer: 'Fernanda Rocha',
+    photo: '/fotos/pessoas/fernanda.webp',
     contact: 'fernanda.rocha@exemplo.com.br',
     subject: 'Nota fiscal com o CPF errado',
     channel: 'email',
@@ -151,6 +159,7 @@ const seed: Conversation[] = [
   {
     id: 'c6',
     customer: 'Patrícia Gomes',
+    photo: '/fotos/pessoas/patricia.webp',
     contact: 'Chat do site',
     subject: 'O cupom PRIMEIRACOMPRA não funciona',
     channel: 'chat',
@@ -164,6 +173,7 @@ const seed: Conversation[] = [
   {
     id: 'c7',
     customer: 'Lucas Pereira',
+    photo: '/fotos/pessoas/lucas.webp',
     contact: '(11) 98765-4321',
     subject: 'Entregar em outro endereço',
     channel: 'phone',
@@ -186,6 +196,7 @@ const seed: Conversation[] = [
   {
     id: 'c8',
     customer: 'Camila Ribeiro',
+    photo: '/fotos/pessoas/camila.webp',
     contact: 'camila.ribeiro@exemplo.com.br',
     subject: 'Elogio ao atendimento',
     channel: 'email',
@@ -202,11 +213,11 @@ const seed: Conversation[] = [
 ]
 
 const folders: Array<{ id: Folder; label: string; icon: ReactNode; match: (c: Conversation) => boolean }> = [
-  { id: 'inbox', label: 'Caixa de entrada', icon: <InboxIcon />, match: (c) => c.status !== 'resolved' },
-  { id: 'mine', label: 'Atribuídas a mim', icon: <UserRound />, match: (c) => c.status !== 'resolved' && c.assignee === ME },
-  { id: 'unassigned', label: 'Sem responsável', icon: <UserX />, match: (c) => c.status !== 'resolved' && !c.assignee },
-  { id: 'pending', label: 'Aguardando cliente', icon: <Clock />, match: (c) => c.status === 'pending' },
-  { id: 'resolved', label: 'Resolvidas', icon: <CheckCheck />, match: (c) => c.status === 'resolved' },
+  { id: 'inbox', label: 'Caixa de entrada', icon: <HugeiconsIcon icon={InboxIcon} aria-hidden />, match: (c) => c.status !== 'resolved' },
+  { id: 'mine', label: 'Atribuídas a mim', icon: <HugeiconsIcon icon={UserRoundIcon} aria-hidden />, match: (c) => c.status !== 'resolved' && c.assignee === ME },
+  { id: 'unassigned', label: 'Sem responsável', icon: <HugeiconsIcon icon={UserRemove01Icon} aria-hidden />, match: (c) => c.status !== 'resolved' && !c.assignee },
+  { id: 'pending', label: 'Aguardando cliente', icon: <HugeiconsIcon icon={Clock01Icon} aria-hidden />, match: (c) => c.status === 'pending' },
+  { id: 'resolved', label: 'Resolvidas', icon: <HugeiconsIcon icon={TickDouble02Icon} aria-hidden />, match: (c) => c.status === 'resolved' },
 ]
 
 const tags: Record<TagId, { label: string; dot: string }> = {
@@ -216,10 +227,10 @@ const tags: Record<TagId, { label: string; dot: string }> = {
   duvida: { label: 'Dúvida', dot: 'bg-chart-4' },
 }
 
-const channels: Record<Channel, { label: string; icon: typeof Mail }> = {
-  email: { label: 'E-mail', icon: Mail },
-  chat: { label: 'Chat do site', icon: MessageCircle },
-  phone: { label: 'Telefone', icon: Phone },
+const channels: Record<Channel, { label: string; icon: typeof Mail01Icon }> = {
+  email: { label: 'E-mail', icon: Mail01Icon },
+  chat: { label: 'Chat do site', icon: BubbleChatIcon },
+  phone: { label: 'Telefone', icon: Call02Icon },
 }
 
 const statusInfo: Record<Status, { label: string; tone: BadgeTone }> = {
@@ -358,7 +369,7 @@ export default function InboxLayout() {
         >
           <div className="flex items-center gap-2 px-1">
             <Button size="icon-sm" variant="ghost" aria-label="Voltar para as conversas" className="@5xl:hidden" onClick={() => setPane('list')}>
-              <ArrowLeft />
+              <HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden />
             </Button>
             <span className="flex items-center gap-2 text-sm font-semibold">
               <span aria-hidden className="size-5 rounded-md bg-primary" />
@@ -409,14 +420,14 @@ export default function InboxLayout() {
           <header className="flex flex-col gap-3 border-b border-border p-3">
             <div className="flex items-center gap-2">
               <Button size="icon-sm" variant="ghost" aria-label="Mostrar pastas e etiquetas" className="@5xl:hidden" onClick={() => setPane('folders')}>
-                <PanelLeft />
+                <HugeiconsIcon icon={PanelLeftIcon} aria-hidden />
               </Button>
               <h1 className="min-w-0 flex-1 truncate text-md font-semibold tracking-tight">{viewLabel(view)}</h1>
               <span className="shrink-0 font-mono text-2xs text-fg-subtle tabular-nums">{visible.length} exibidas</span>
             </div>
             <div className="flex gap-2">
               <Input
-                leading={<Search />}
+                leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
                 inputSize="sm"
                 aria-label="Buscar conversas"
                 placeholder="Nome, assunto ou pedido"
@@ -431,7 +442,7 @@ export default function InboxLayout() {
           </header>
           {visible.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-              <InboxIcon className="size-5 text-fg-subtle" aria-hidden />
+              <HugeiconsIcon icon={InboxIcon} className="size-5 text-fg-subtle" aria-hidden />
               <p className="text-sm font-medium">Nenhuma conversa aqui</p>
               <p className="text-xs text-fg-muted">{query || unreadOnly ? 'Limpe a busca ou mostre também as lidas.' : 'Quando chegar uma mensagem nesta pasta, ela aparece aqui.'}</p>
             </div>
@@ -466,7 +477,7 @@ export default function InboxLayout() {
                       </span>
                       <span className={cx('truncate text-sm', c.unread ? 'text-fg' : 'text-fg-muted')}>{c.subject}</span>
                       <span className="flex items-center gap-2 text-xs text-fg-subtle">
-                        <ChannelIcon className="size-3.5 shrink-0" aria-hidden />
+                        <HugeiconsIcon icon={ChannelIcon} className="size-3.5 shrink-0" aria-hidden />
                         <span className="sr-only">{channels[c.channel].label}:</span>
                         <span className="min-w-0 flex-1 truncate">
                           {last.kind === 'note' ? 'Nota: ' : last.kind === 'agent' ? 'Você: ' : ''}
@@ -492,7 +503,7 @@ export default function InboxLayout() {
               <header className="flex flex-col gap-3 border-b border-border px-4 py-3 @3xl:px-5">
                 <div className="flex items-start gap-2">
                   <Button size="icon-sm" variant="ghost" aria-label="Voltar para as conversas" className="-ml-1 @2xl:hidden" onClick={() => setPane('list')}>
-                    <ArrowLeft />
+                    <HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden />
                   </Button>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <h2 className="text-md font-semibold tracking-tight text-balance">{current.subject}</h2>
@@ -501,7 +512,7 @@ export default function InboxLayout() {
                         {statusInfo[current.status].label}
                       </StatusBadge>
                       <span className="inline-flex items-center gap-1 text-xs text-fg-subtle">
-                        <Tag className="size-3" aria-hidden />
+                        <HugeiconsIcon icon={Tag01Icon} className="size-3" aria-hidden />
                         {tags[current.tag].label}
                       </span>
                     </div>
@@ -509,32 +520,32 @@ export default function InboxLayout() {
                 </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-fg-muted">
                   <span className="flex min-w-0 items-center gap-2">
-                    <Avatar name={current.customer} size="xs" />
+                    <Avatar name={current.customer} src={current.photo} size="xs" />
                     <span className="truncate">
                       <span className="font-medium text-fg">{current.customer}</span> · {current.contact}
                     </span>
                   </span>
                   {current.order && (
                     <span className="inline-flex items-center gap-1">
-                      <ShoppingBag className="size-3.5" aria-hidden />
+                      <HugeiconsIcon icon={ShoppingBag01Icon} className="size-3.5" aria-hidden />
                       {current.order}
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1">
-                    <UserRound className="size-3.5" aria-hidden />
+                    <HugeiconsIcon icon={UserRoundIcon} className="size-3.5" aria-hidden />
                     {current.assignee ? `Com ${current.assignee === ME ? 'você' : current.assignee}` : 'Sem responsável'}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {current.assignee !== ME && (
-                    <Button size="sm" variant="secondary" leftIcon={<UserCheck />} onClick={() => update(current.id, { assignee: ME })}>
+                    <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={UserCheck01Icon} aria-hidden />} onClick={() => update(current.id, { assignee: ME })}>
                       Atribuir a mim
                     </Button>
                   )}
                   <Button
                     size="sm"
                     variant="secondary"
-                    leftIcon={<MailOpen />}
+                    leftIcon={<HugeiconsIcon icon={MailOpen02Icon} aria-hidden />}
                     onClick={() => {
                       update(current.id, { unread: true })
                       setPane('list')
@@ -547,7 +558,7 @@ export default function InboxLayout() {
                     <Button
                       size="sm"
                       variant="secondary"
-                      leftIcon={<RotateCcw />}
+                      leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
                       onClick={() => {
                         update(current.id, { status: 'open' })
                         setAnnouncement('Conversa reaberta.')
@@ -558,7 +569,7 @@ export default function InboxLayout() {
                   ) : (
                     <Button
                       size="sm"
-                      leftIcon={<CircleCheck />}
+                      leftIcon={<HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden />}
                       onClick={() => {
                         update(current.id, { status: 'resolved' })
                         setAnnouncement('Conversa resolvida. Ela agora está na pasta Resolvidas.')
@@ -649,7 +660,7 @@ export default function InboxLayout() {
                   <span id={`${base}-reply-hint`} className="text-2xs text-fg-subtle">
                     Ctrl + Enter também envia
                   </span>
-                  <Button type="submit" size="sm" leftIcon={<Send />}>
+                  <Button type="submit" size="sm" leftIcon={<HugeiconsIcon icon={SentIcon} aria-hidden />}>
                     {mode === 'reply' ? 'Enviar resposta' : 'Salvar nota'}
                   </Button>
                 </div>
@@ -657,7 +668,7 @@ export default function InboxLayout() {
             </>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-              <InboxIcon className="size-6 text-fg-subtle" aria-hidden />
+              <HugeiconsIcon icon={InboxIcon} className="size-6 text-fg-subtle" aria-hidden />
               <p className="text-sm font-medium">Escolha uma conversa</p>
               <p className="text-xs text-fg-muted">A conversa aparece aqui. Use ↑ ↓ para percorrer a lista.</p>
             </div>

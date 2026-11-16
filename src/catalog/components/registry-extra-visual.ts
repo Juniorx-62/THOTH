@@ -83,7 +83,11 @@ export const extraVisualSandbox: Record<string, string> = {
     `import { BrowserFrame, PhoneFrame } from './DeviceFrame'`,
     `      <div className="flex w-full max-w-4xl flex-col items-center gap-8">
         <BrowserFrame url="cafeaurora.com.br" viewportWidth={1280} viewportHeight={720}>
-          <div className="grid h-full place-items-center bg-linear-to-br from-chart-2 to-chart-1 text-6xl font-bold text-white">Café Aurora</div>
+          <div className="relative grid h-full place-items-center">
+            <img src="/fotos/cafe/cafe-coado.webp" alt="Café passado no coador, ao lado de um pote de grãos" width={1200} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <span aria-hidden className="absolute inset-0 bg-black/45" />
+            <p className="relative text-6xl font-bold text-white">Café Aurora</p>
+          </div>
         </BrowserFrame>
         <PhoneFrame width={260}>
           <div className="p-6 text-2xl font-semibold">Olá, Rafael</div>
@@ -97,23 +101,25 @@ export const extraVisualSandbox: Record<string, string> = {
       </div>`,
     `  const [columns, setColumns] = useState<KanbanColumn[]>([
     { id: 'todo', title: 'A fazer', cards: [
-      { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', due: '2026-11-20' },
-      { id: 'cupom', title: 'Cupom de frete grátis', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Carlos Pereira' },
+      { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/juliana.webp', due: '2026-11-20' },
+      { id: 'cupom', title: 'Cupom de frete grátis', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Carlos Pereira', assigneePhoto: '/fotos/pessoas/carlos.webp' },
     ] },
     { id: 'doing', title: 'Em andamento', limit: 2, cards: [
-      { id: 'pix', title: 'Integrar o pagamento por Pix', tags: [{ label: 'Pagamentos', tone: 'success' }], assignee: 'Rafael Lima' },
+      { id: 'pix', title: 'Integrar o pagamento por Pix', tags: [{ label: 'Pagamentos', tone: 'success' }], assignee: 'Rafael Lima', assigneePhoto: '/fotos/pessoas/rafael.webp' },
     ] },
     { id: 'done', title: 'Concluído', done: true, cards: [] },
   ])`,
   ),
   carousel: wrap(
-    `import { Carousel } from './Carousel'\n\nconst slides = [\n  { title: 'Fernando de Noronha', text: '7 noites a partir de R$ 4.890', bg: 'from-chart-3 to-primary' },\n  { title: 'Chapada dos Veadeiros', text: '5 noites a partir de R$ 1.980', bg: 'from-chart-4 to-chart-3' },\n  { title: 'Gramado e Canela', text: '4 noites a partir de R$ 2.350', bg: 'from-accent to-chart-5' },\n]`,
+    `import { Carousel } from './Carousel'\n\nconst slides = [\n  { title: 'Fernando de Noronha', text: '7 noites a partir de R$ 4.890', image: '/fotos/viagens/fernando-de-noronha.webp', alt: 'Morro Dois Irmãos no mar azul-turquesa de Fernando de Noronha' },\n  { title: 'Chapada dos Veadeiros', text: '5 noites a partir de R$ 1.980', image: '/fotos/viagens/chapada-dos-veadeiros.webp', alt: 'Cachoeira entre rochas na Chapada dos Veadeiros' },\n  { title: 'Gramado e Canela', text: '4 noites a partir de R$ 2.350', image: '/fotos/viagens/gramado.webp', alt: 'Lago com pedalinhos ao pôr do sol em Gramado' },\n]`,
     `      <div className="w-full max-w-3xl">
         <Carousel label="Pacotes de viagem" autoplay loop>
           {slides.map((s) => (
-            <div key={s.title} className={'flex aspect-[16/9] flex-col justify-end rounded-2xl bg-linear-to-br p-6 text-white ' + s.bg}>
-              <h3 className="text-2xl font-semibold">{s.title}</h3>
-              <p>{s.text}</p>
+            <div key={s.title} className="relative flex aspect-[16/9] flex-col justify-end overflow-hidden rounded-2xl p-6 text-white">
+              <img src={s.image} alt={s.alt} width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+              <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+              <h3 className="relative text-2xl font-semibold">{s.title}</h3>
+              <p className="relative">{s.text}</p>
             </div>
           ))}
         </Carousel>

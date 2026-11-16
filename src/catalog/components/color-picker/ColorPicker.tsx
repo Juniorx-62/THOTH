@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { Check, Copy, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -384,7 +385,7 @@ export function ColorPicker({ label, value, onValueChange, alpha = false, preset
               copied === 'failed' && 'text-error',
             )}
           >
-            {copied === 'copied' ? <Check aria-hidden /> : copied === 'failed' ? <X aria-hidden /> : <Copy aria-hidden />}
+            {copied === 'copied' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : copied === 'failed' ? <HugeiconsIcon icon={Cancel01Icon} aria-hidden /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden />}
             {copied === 'copied' ? 'Copiado' : copied === 'failed' ? 'Falhou' : 'Copiar'}
           </button>
         )}
@@ -440,7 +441,7 @@ function Swatch({ label, color, current, ink, disabled, onClick }: { label: stri
       style={checker}
     >
       <span aria-hidden className="absolute inset-0" style={{ background: color }} />
-      {current && <Check aria-hidden strokeWidth={3} className={cx('relative size-3.5', ink)} />}
+      {current && <HugeiconsIcon icon={Tick02Icon} aria-hidden strokeWidth={3} className={cx('relative size-3.5', ink)} />}
     </button>
   )
 }

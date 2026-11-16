@@ -1,11 +1,23 @@
-import { ArrowDownLeft, ArrowUpRight, Barcode, Coffee, Eye, Leaf, QrCode, Smartphone, Truck, Zap } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  ArrowDownLeft01Icon,
+  ArrowUpRight01Icon,
+  BarCode01Icon,
+  Coffee03Icon,
+  FlashIcon,
+  Leaf01Icon,
+  QrCodeIcon,
+  SmartPhone01Icon,
+  TruckIcon,
+  ViewIcon,
+} from '@hugeicons/core-free-icons'
 import { defineComponent } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { BrowserFrame, PhoneFrame } from './DeviceFrame'
 
 /* ---------------------------------------------------------------------- */
-/* Demo content: a coffee shop landing page and a banking app screen.      */
-/* Built with tokens and gradients, no images, so it follows the theme.    */
+/* Demo content: a coffee shop landing page and a banking app screen,      */
+/* built with tokens plus photos from public/fotos (see CREDITOS.md).      */
 /* ---------------------------------------------------------------------- */
 
 function CoffeeLanding() {
@@ -13,7 +25,7 @@ function CoffeeLanding() {
     <div className="@container min-h-full bg-background text-fg">
       <header className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 @3xl:px-12 @3xl:py-5">
         <span className="flex items-center gap-2 font-semibold @3xl:text-lg">
-          <Coffee className="size-5 text-accent" aria-hidden />
+          <HugeiconsIcon icon={Coffee03Icon} className="size-5 text-accent" aria-hidden />
           Café Aurora
         </span>
         <div className="hidden gap-8 text-sm text-fg-muted @3xl:flex">
@@ -42,10 +54,16 @@ function CoffeeLanding() {
             </button>
           </div>
         </div>
-        <div aria-hidden className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-linear-to-br from-chart-2 via-accent/70 to-chart-1/70">
-          <span className="absolute -top-10 -right-10 size-48 rounded-full bg-white/15" />
-          <span className="absolute -bottom-16 -left-8 size-56 rounded-full bg-black/15" />
-          <span className="absolute top-8 left-8 size-20 rounded-full border-2 border-white/40" />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
+          <img
+            src="/fotos/cafe/cafe-coado.webp"
+            alt="Café passado no coador, com um pote de grãos ao lado"
+            width={1200}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
           <div className="surface-overlay absolute right-6 bottom-6 left-6 rounded-2xl p-4 @3xl:right-auto @3xl:w-72">
             <p className="text-xs text-fg-subtle">Café do mês</p>
             <p className="mt-1 font-semibold">Bourbon Amarelo, Carmo de Minas</p>
@@ -55,12 +73,12 @@ function CoffeeLanding() {
       </section>
       <section className="grid gap-4 px-5 pb-10 @3xl:grid-cols-3 @3xl:gap-6 @3xl:px-12 @3xl:pb-16">
         {[
-          { icon: Leaf, title: 'Direto do produtor', text: 'Compramos de seis sítios familiares e pagamos acima do mercado.' },
-          { icon: Truck, title: 'Entrega em 2 dias', text: 'Torrado na segunda, na sua casa até quarta, nas capitais.' },
-          { icon: Coffee, title: 'Moído do seu jeito', text: 'Em grãos, para coado, prensa francesa ou espresso.' },
+          { icon: Leaf01Icon, title: 'Direto do produtor', text: 'Compramos de seis sítios familiares e pagamos acima do mercado.' },
+          { icon: TruckIcon, title: 'Entrega em 2 dias', text: 'Torrado na segunda, na sua casa até quarta, nas capitais.' },
+          { icon: Coffee03Icon, title: 'Moído do seu jeito', text: 'Em grãos, para coado, prensa francesa ou espresso.' },
         ].map((f) => (
           <div key={f.title} className="rounded-2xl border border-border bg-surface p-5">
-            <f.icon className="size-5 text-primary-emphasis" aria-hidden />
+            <HugeiconsIcon icon={f.icon} className="size-5 text-primary-emphasis" aria-hidden />
             <p className="mt-3 font-medium">{f.title}</p>
             <p className="mt-1 text-sm text-fg-muted">{f.text}</p>
           </div>
@@ -88,26 +106,26 @@ function BankApp() {
           <p className="text-sm text-fg-muted">Olá,</p>
           <p className="text-xl font-semibold">Rafael Lima</p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-chart-1/20 font-semibold text-chart-1">RL</span>
+        <img src="/fotos/pessoas/rafael.webp" alt="" width={44} height={44} loading="lazy" decoding="async" className="size-11 rounded-full bg-muted object-cover" />
       </header>
       <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-primary via-chart-1 to-chart-3 p-5 text-white">
         <span aria-hidden className="absolute -top-12 -right-10 size-40 rounded-full bg-white/10" />
         <p className="flex items-center gap-2 text-sm text-white/80">
-          Saldo em conta <Eye className="size-4" aria-hidden />
+          Saldo em conta <HugeiconsIcon icon={ViewIcon} className="size-4" aria-hidden />
         </p>
         <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">R$ 4.218,30</p>
         <p className="mt-4 text-sm text-white/80">Rende 100% do CDI todos os dias</p>
       </section>
       <div role="group" aria-label="Ações rápidas" className="grid grid-cols-4 gap-3 text-center text-xs">
         {[
-          { icon: QrCode, label: 'Pix' },
-          { icon: Barcode, label: 'Pagar' },
-          { icon: ArrowUpRight, label: 'Transferir' },
-          { icon: Smartphone, label: 'Recarga' },
+          { icon: QrCodeIcon, label: 'Pix' },
+          { icon: BarCode01Icon, label: 'Pagar' },
+          { icon: ArrowUpRight01Icon, label: 'Transferir' },
+          { icon: SmartPhone01Icon, label: 'Recarga' },
         ].map((a) => (
           <button key={a.label} type="button" className="flex flex-col items-center gap-2 text-fg-muted">
             <span className="grid size-14 place-items-center rounded-2xl bg-muted text-fg">
-              <a.icon className="size-6" aria-hidden />
+              <HugeiconsIcon icon={a.icon} className="size-6" aria-hidden />
             </span>
             {a.label}
           </button>
@@ -116,13 +134,13 @@ function BankApp() {
       <section>
         <h2 className="mb-2 flex items-center justify-between text-base font-semibold">
           Últimas movimentações
-          <Zap className="size-4 text-accent" aria-hidden />
+          <HugeiconsIcon icon={FlashIcon} className="size-4 text-accent" aria-hidden />
         </h2>
         <ul className="divide-y divide-border">
           {movements.map((m) => (
             <li key={m.title + m.when} className="flex items-center gap-3 py-3">
               <span className={`grid size-10 shrink-0 place-items-center rounded-full ${m.value > 0 ? 'bg-success/15 text-success' : 'bg-muted text-fg-muted'}`}>
-                {m.value > 0 ? <ArrowDownLeft className="size-5" aria-hidden /> : <ArrowUpRight className="size-5" aria-hidden />}
+                {m.value > 0 ? <HugeiconsIcon icon={ArrowDownLeft01Icon} className="size-5" aria-hidden /> : <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-5" aria-hidden />}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-medium">{m.title}</span>

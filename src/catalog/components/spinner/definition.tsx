@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { FolderSearch, Plus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, FolderSearchIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, toneOptions } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
@@ -207,9 +208,7 @@ function AutoSkeletonDemo({ animation }: { animation: SkeletonAnimation }) {
       <SkeletonFrom loading={loading} animation={animation} label="Carregando perfil" className="w-full">
         <article className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4">
           <div className="flex items-center gap-3">
-            <span role="img" aria-label="Ana Souza" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/14 text-sm font-semibold text-primary-emphasis">
-              AS
-            </span>
+            <img src="/fotos/pessoas/ana.webp" alt="" width={40} height={40} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-full bg-muted object-cover" />
             <div className="flex min-w-0 flex-col gap-1">
               <span className="text-sm font-medium text-fg">Ana Souza</span>
               <span className="text-xs text-fg-muted">Líder de design · Recife</span>
@@ -265,13 +264,13 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
     <EmptyState
       className={variant === 'page' ? 'w-full' : 'w-[min(480px,100%)]'}
       variant={variant}
-      icon={<FolderSearch />}
+      icon={<HugeiconsIcon icon={FolderSearchIcon} aria-hidden />}
       title={title}
       description={description}
       actions={
         actions ? (
           <>
-            <Button leftIcon={<Plus />}>Nova referência</Button>
+            <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />}>Nova referência</Button>
             <Button variant="ghost">Importar</Button>
           </>
         ) : undefined
@@ -279,8 +278,8 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
     />
   ),
   usage: (p) =>
-    `import { EmptyState } from './EmptyState'\n\n` +
-    jsx('EmptyState', { variant: p.variant, title: p.title, description: p.description, icon: { __raw: '<FolderSearch />' }, actions: p.actions ? { __raw: '<Button>Nova referência</Button>' } : undefined }, { defaults: { variant: 'default' }, multiline: true }),
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { FolderSearchIcon } from '@hugeicons/core-free-icons'\nimport { EmptyState } from './EmptyState'\n\n` +
+    jsx('EmptyState', { variant: p.variant, title: p.title, description: p.description, icon: { __raw: '<HugeiconsIcon icon={FolderSearchIcon} aria-hidden />' }, actions: p.actions ? { __raw: '<Button>Nova referência</Button>' } : undefined }, { defaults: { variant: 'default' }, multiline: true }),
   a11y: [
     'O título é um cabeçalho de verdade, então quem navega por cabeçalhos encontra o aviso (h1 no nível de página).',
     'No nível "Na linha", o aviso é uma linha com role="status": quando um filtro esvazia a tabela, o leitor de tela anuncia.',

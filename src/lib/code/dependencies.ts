@@ -16,7 +16,8 @@ export const KNOWN_VERSIONS: Record<string, string> = {
   react: '19.3.1',
   'react-dom': '19.3.1',
   motion: '14.14.0',
-  'lucide-react': '1.72.0',
+  '@hugeicons/react': '1.1.10',
+  '@hugeicons/core-free-icons': '4.4.0',
 }
 
 const IMPORT_RE =

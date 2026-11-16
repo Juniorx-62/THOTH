@@ -1,56 +1,152 @@
 import { useEffect } from 'react'
-import { useMediaQuery } from '~/lib/use-media-query'
+import { flushSync } from 'react-dom'
 import { MotionConfig } from 'motion/react'
 import type { ReactNode } from 'react'
-import { useSettings } from '~/data/stores/settings'
+import { updateSettings, useSetting, useSettingsStatus } from '~/data/stores/settings'
+import type { ThemePreference } from '~/data/types'
+import { useMediaQuery } from '~/lib/use-media-query'
 
-/** Resolved theme ('dark' | 'light') after applying the "system" preference. */
-export function useResolvedTheme(): 'dark' | 'light' {
-  const { data } = useSettings()
-  const prefersLight = useMediaQuery('(prefers-color-scheme: light)')
-  if (data.theme === 'system') return prefersLight ? 'light' : 'dark'
-  return data.theme
+type Theme = 'dark' | 'light'
+
+const LIGHT_QUERY = '(prefers-color-scheme: light)'
+const THEME_COLOR: Record<Theme, string> = { dark: '#0B0B0A', light: '#F7F6F2' }
+
+export function resolveTheme(preference: ThemePreference): Theme {
+  if (preference !== 'system') return preference
+  return typeof matchMedia === 'function' && matchMedia(LIGHT_QUERY).matches ? 'light' : 'dark'
+}
+
+/**
+ * Resolved theme ('dark' | 'light') after applying the "system" preference.
+ * Subscribes to the theme only: other settings changing (sidebar, code wrap…)
+ * don't re-render the components that read it.
+ */
+export function useResolvedTheme(): Theme {
+  const preference = useSetting('theme')
+  const prefersLight = useMediaQuery(LIGHT_QUERY)
+  if (preference === 'system') return prefersLight ? 'light' : 'dark'
+  return preference
 }
 
 export function useReducedMotionPreference(): boolean {
-  const { data } = useSettings()
+  const motion = useSetting('motion')
   const osReduce = useMediaQuery('(prefers-reduced-motion: reduce)')
-  return data.motion === 'reduce' || (data.motion === 'system' && osReduce)
+  return motion === 'reduce' || (motion === 'system' && osReduce)
+}
+
+/**
+ * Paints a theme on <html> and, in the same frame, on everything that can't
+ * inherit it: same-origin frames that follow the app (Kit HTML demos, marked
+ * `data-follow-theme`) and sandboxed previews (`data-theme-channel`, which get
+ * a message).
+ */
+function paintTheme(theme: Theme) {
+  const root = document.documentElement
+  root.dataset.theme = theme
+  root.style.colorScheme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe[data-follow-theme]')) {
+    try {
+      const html = frame.contentDocument?.documentElement
+      if (html) html.dataset.theme = theme
+    } catch {
+      /* not same-origin: it follows through its own channel */
+    }
+  }
+}
+
+const onScreen = (el: Element) => {
+  const r = el.getBoundingClientRect()
+  return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && r.width > 0
+}
+
+/**
+ * Waits (briefly) for what changes asynchronously with the theme, so it is
+ * part of the same picture: theme-specific images on screen (`data-theme-image`,
+ * e.g. Kit HTML thumbnails) finish decoding and sandboxed previews confirm they
+ * repainted.
+ */
+function settle(theme: Theme): Promise<void> {
+  const waits: Promise<unknown>[] = []
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-theme-image]')) {
+    if (onScreen(img)) waits.push(img.decode().catch(() => {}))
+  }
+  const cleanups: (() => void)[] = []
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe[data-theme-channel]')) {
+    const target = frame.contentWindow
+    if (!target || !onScreen(frame)) continue
+    waits.push(
+      new Promise<void>((resolve) => {
+        const onMessage = (e: MessageEvent) => {
+          if (e.source === target && e.data?.__thothThemeAck === theme) resolve()
+        }
+        addEventListener('message', onMessage)
+        cleanups.push(() => removeEventListener('message', onMessage))
+        target.postMessage({ __thothTheme: theme }, '*')
+      }),
+    )
+  }
+  if (!waits.length) return Promise.resolve()
+  return Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 450))]).then(() => cleanups.forEach((c) => c()))
+}
+
+/**
+ * Switches the theme with every part of the page changing in the same frame.
+ *
+ * The view transition starts BEFORE anything changes, so its "before" picture
+ * is the old theme everywhere. Inside it, React renders the new theme
+ * synchronously (images, frames and charts that depend on it), <html> gets the
+ * new tokens, component transitions are frozen (buttons and inputs would
+ * otherwise fade in late), and the async parts settle. Then the whole page
+ * cross-fades once.
+ */
+export function setThemePreference(preference: ThemePreference) {
+  const root = document.documentElement
+  const next = resolveTheme(preference)
+  const save = () => updateSettings({ theme: preference })
+  if (root.dataset.theme === next) return save()
+
+  const commit = () => {
+    root.setAttribute('data-theme-switching', '')
+    flushSync(save)
+    paintTheme(next)
+  }
+  // Unfreeze after the new colours were painted (one extra frame).
+  const release = () => requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')))
+
+  const animate =
+    typeof document.startViewTransition === 'function' && root.dataset.motion !== 'reduce' && document.visibilityState === 'visible'
+  if (!animate) {
+    commit()
+    release()
+    return
+  }
+  const transition = document.startViewTransition(async () => {
+    commit()
+    await settle(next)
+  })
+  transition.finished.finally(release)
+}
+
+/** Light ⇄ dark from whatever is showing now. */
+export function toggleTheme() {
+  setThemePreference(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
 }
 
 /**
  * Applies theme and motion preferences to <html> and configures Motion.
- * The initial theme is set before paint by the inline boot script in __root.
+ * The initial theme is set before paint by the inline boot script in __root;
+ * user switches go through setThemePreference. This effect only catches the
+ * other cases (saved settings loading, the system theme changing).
  */
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const { status } = useSettings()
+  const status = useSettingsStatus()
   const theme = useResolvedTheme()
   const reduced = useReducedMotionPreference()
 
   useEffect(() => {
     if (status === 'loading') return
-    const root = document.documentElement
-    const apply = () => {
-      root.dataset.theme = theme
-      root.style.colorScheme = theme
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0B0A' : '#F7F6F2')
-    }
-    // First run: the boot script already painted this theme.
-    if (root.dataset.theme === theme) return apply()
-
-    // Switching themes. Components carry their own colour transitions
-    // (buttons, inputs…), so a plain swap repaints the page instantly while
-    // those elements fade in late. Freeze every transition for the swap and
-    // let a single view transition cross-fade the whole page at once.
-    root.setAttribute('data-theme-switching', '')
-    const release = () =>
-      requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')))
-    if (root.dataset.motion !== 'reduce' && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(apply).finished.finally(release)
-    } else {
-      apply()
-      release()
-    }
+    if (document.documentElement.dataset.theme !== theme) paintTheme(theme)
   }, [theme, status])
 
   useEffect(() => {

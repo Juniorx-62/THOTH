@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type DragEvent, type ReactNode } from 'react'
-import { UploadCloud } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { CloudUploadIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -89,7 +90,7 @@ export function Dropzone({ onFiles, accept, maxSize, multiple = true, label = 'A
       )}
     >
       <span aria-hidden className={cx('grid size-10 place-items-center rounded-xl border bg-surface transition-transform', over ? 'scale-110 border-primary text-primary-emphasis' : 'border-border-strong text-fg-muted')}>
-        <UploadCloud className="size-5" />
+        <HugeiconsIcon icon={CloudUploadIcon} aria-hidden className="size-5" />
       </span>
       <label htmlFor={id} className={cx('text-sm font-medium text-fg', !disabled && 'cursor-pointer after:absolute after:inset-0')}>
         {over ? 'Solte para enviar' : label}

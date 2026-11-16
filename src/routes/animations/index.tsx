@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MousePointerClick, Play, Pointer, Repeat, ScrollText } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { HandGripIcon, MousePointerClickIcon, PlayIcon, PointerIcon, RepeatIcon, ScrollIcon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
 import { animationCategories, findAnimationCategory } from '~/catalog/categories'
 import type { AnimationDefinition } from '~/catalog/types'
@@ -21,10 +22,11 @@ export const Route = createFileRoute('/animations/')({
 })
 
 const triggerInfo = {
-  timeline: { icon: Play, label: 'Automática', hint: 'Passe o mouse para repetir' },
-  hover: { icon: Pointer, label: 'Ao passar o mouse', hint: 'Passe o mouse no exemplo' },
-  press: { icon: MousePointerClick, label: 'Ao clicar', hint: 'Clique no exemplo' },
-  scroll: { icon: ScrollText, label: 'Ao rolar', hint: 'Role dentro do exemplo' },
+  timeline: { icon: PlayIcon, label: 'Automática', hint: 'Passe o mouse para repetir' },
+  hover: { icon: PointerIcon, label: 'Ao passar o mouse', hint: 'Passe o mouse no exemplo' },
+  press: { icon: MousePointerClickIcon, label: 'Ao clicar', hint: 'Clique no exemplo' },
+  drag: { icon: HandGripIcon, label: 'Ao arrastar', hint: 'Arraste no exemplo' },
+  scroll: { icon: ScrollIcon, label: 'Ao rolar', hint: 'Role dentro do exemplo' },
 }
 
 function AnimationLab() {
@@ -119,20 +121,38 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, auto])
 
-  useEffect(() => () => clearTimeout(parkTimer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(parkTimer.current)
+      clearTimeout(intentTimer.current)
+    },
+    [],
+  )
 
+  // Hover intent: the loop starts only when the mouse rests on the card, so
+  // sweeping across the grid doesn't restart (and flash) every card it crosses.
+  const intentTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const loopStart = useRef(0)
   const onEnter = () => {
     setHover(true)
     if (!auto) return
-    clearTimeout(parkTimer.current)
-    if (continuous) setRun((r) => ({ ...r, playing: true, loop: true }))
-    else setRun((r) => ({ playing: true, loop: true, iteration: r.iteration + 1 }))
+    clearTimeout(intentTimer.current)
+    intentTimer.current = setTimeout(() => {
+      clearTimeout(parkTimer.current)
+      loopStart.current = performance.now()
+      if (continuous) setRun((r) => ({ ...r, playing: true, loop: true }))
+      else setRun((r) => ({ playing: true, loop: true, iteration: r.iteration + 1 }))
+    }, 180)
   }
   const onLeave = () => {
     setHover(false)
+    clearTimeout(intentTimer.current)
     if (!auto) return
-    if (continuous) setRun((r) => ({ ...r, playing: inView }))
-    else park()
+    if (continuous) return setRun((r) => ({ ...r, playing: inView }))
+    if (!run.loop) return
+    // Let the first run finish instead of cutting it off mid-way.
+    clearTimeout(parkTimer.current)
+    parkTimer.current = setTimeout(park, Math.max(0, runLength(def) - (performance.now() - loopStart.current)))
   }
 
   const Demo = def.Demo
@@ -144,14 +164,14 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
       ref={ref}
       onPointerEnter={(e) => e.pointerType === 'mouse' && onEnter()}
       onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave()}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+      className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
       {/* Interactive demos sit above the card link while the mouse is over them, so hovering
           and clicking reach the demo; keyboard and touch users go through the link instead. */}
       <div
         inert={!live}
         aria-hidden
-        className={cn('relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
+        className={cn('still-preview relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
       >
         <div className={cn('scale-[0.8]', !live && 'pointer-events-none')}>
           <Demo params={def.defaults} playing={timeline ? run.playing : false} iteration={run.iteration} loop={run.loop} />
@@ -160,10 +180,10 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
           <span
             className={cn(
               'pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-3xs text-fg-subtle backdrop-blur transition-opacity pointer-coarse:hidden',
-              hover && timeline && 'opacity-0',
+              hover && 'opacity-0',
             )}
           >
-            {timeline ? <Repeat className="size-2.5" /> : <trig.icon className="size-2.5" />} {trig.hint}
+            {timeline ? <HugeiconsIcon icon={RepeatIcon} aria-hidden className="size-2.5" /> : <HugeiconsIcon icon={trig.icon} aria-hidden className="size-2.5" />} {trig.hint}
           </span>
         )}
       </div>
@@ -178,7 +198,7 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <span className="inscription mr-0.5 text-fg-subtle">{findAnimationCategory(def.category)?.name}</span>
             <Badge mono>
-              <trig.icon /> {trig.label}
+              <HugeiconsIcon icon={trig.icon} aria-hidden /> {trig.label}
             </Badge>
             <Badge mono>
               {def.engine === 'css' ? 'CSS' : 'Motion'}

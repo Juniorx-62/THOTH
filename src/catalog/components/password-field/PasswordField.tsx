@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
-import { Check, Eye, EyeOff, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Tick02Icon, ViewIcon, ViewOffSlashIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -83,7 +84,7 @@ export function PasswordField({
           aria-controls={id}
           className="grid size-7 place-items-center rounded text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
         >
-          {visible ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
+          {visible ? <HugeiconsIcon icon={ViewOffSlashIcon} className="size-4" aria-hidden /> : <HugeiconsIcon icon={ViewIcon} className="size-4" aria-hidden />}
         </button>
       </div>
 
@@ -104,7 +105,7 @@ export function PasswordField({
             const ok = r.test(value)
             return (
               <li key={r.label} className={cx('flex items-center gap-1.5', ok ? 'text-success' : 'text-fg-subtle')}>
-                {ok ? <Check className="size-3.5" aria-hidden /> : <X className="size-3.5" aria-hidden />}
+                {ok ? <HugeiconsIcon icon={Tick02Icon} className="size-3.5" aria-hidden /> : <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />}
                 {r.label}
                 <span className="sr-only">{ok ? ' (atendida)' : ' (não atendida)'}</span>
               </li>

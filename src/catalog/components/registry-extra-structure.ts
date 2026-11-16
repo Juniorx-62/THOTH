@@ -27,7 +27,8 @@ export const extraStructure: ComponentDefinition<any>[] = [
 /** Runnable App.tsx per component id for "Abrir no editor de código" (optional). */
 export const extraStructureSandbox: Record<string, string> = {
   sidebar: `import { useState } from 'react'
-import { FolderKanban, House, Inbox, Settings } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FolderKanbanIcon, Home01Icon, InboxIcon, Settings01Icon } from '@hugeicons/core-free-icons'
 import { Sidebar, SidebarLayout, SidebarTrigger, type SidebarGroup } from './Sidebar'
 
 const groups: SidebarGroup[] = [
@@ -35,15 +36,15 @@ const groups: SidebarGroup[] = [
     id: 'geral',
     label: 'Geral',
     items: [
-      { id: 'inicio', label: 'Início', icon: <House /> },
-      { id: 'caixa', label: 'Caixa de entrada', icon: <Inbox />, badge: 4, badgeLabel: '4 mensagens não lidas' },
-      { id: 'projetos', label: 'Projetos', icon: <FolderKanban />, items: [
+      { id: 'inicio', label: 'Início', icon: <HugeiconsIcon icon={Home01Icon} aria-hidden /> },
+      { id: 'caixa', label: 'Caixa de entrada', icon: <HugeiconsIcon icon={InboxIcon} aria-hidden />, badge: 4, badgeLabel: '4 mensagens não lidas' },
+      { id: 'projetos', label: 'Projetos', icon: <HugeiconsIcon icon={FolderKanbanIcon} aria-hidden />, items: [
         { id: 'site', label: 'Site institucional' },
         { id: 'app', label: 'App de pedidos' },
       ] },
     ],
   },
-  { id: 'conta', label: 'Conta', items: [{ id: 'config', label: 'Configurações', icon: <Settings /> }] },
+  { id: 'conta', label: 'Conta', items: [{ id: 'config', label: 'Configurações', icon: <HugeiconsIcon icon={Settings01Icon} aria-hidden /> }] },
 ]
 
 export default function App() {
@@ -227,7 +228,8 @@ export default function App() {
 }
 `,
   'action-bar': `import { useState } from 'react'
-import { Archive, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArchiveIcon, Delete02Icon } from '@hugeicons/core-free-icons'
 import { ActionBar } from './ActionBar'
 
 const rows = ['Pedido 10482', 'Pedido 10481', 'Pedido 10480', 'Pedido 10479']
@@ -253,8 +255,8 @@ export default function App() {
         onSelectAll={() => setSelected(rows)}
         onClear={() => setSelected([])}
         actions={[
-          { id: 'arquivar', label: 'Arquivar', icon: <Archive />, onSelect: () => console.log('arquivar', selected) },
-          { id: 'excluir', label: 'Excluir', icon: <Trash2 />, destructive: true, onSelect: () => setSelected([]) },
+          { id: 'arquivar', label: 'Arquivar', icon: <HugeiconsIcon icon={ArchiveIcon} aria-hidden />, onSelect: () => console.log('arquivar', selected) },
+          { id: 'excluir', label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: () => setSelected([]) },
         ]}
       />
     </main>

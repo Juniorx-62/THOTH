@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useMemo, useState, type ReactNode } from 'react'
-import { ArrowRight, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight02Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { CodeBlock } from '~/components/code/CodeBlock'
 import { Button, CopyButton, Input, Tabs } from '~/components/ui'
 import type { ButtonSize, ButtonVariant } from '~/components/ui'
@@ -75,7 +76,7 @@ export function HowItWorks() {
                 <CodeBlock code={code} language="tsx" lineNumbers={false} />
               </div>
               <Link to="/components/$componentId" params={{ componentId: 'button' }} className="inline-flex items-center gap-1 text-sm text-primary-emphasis hover:underline">
-                Ver o Botão completo <ArrowRight className="size-3.5" aria-hidden />
+                Ver o Botão completo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
               </Link>
             </div>
           </Step>
@@ -107,7 +108,7 @@ function FindDemo() {
   const results = useMemo(() => (q.trim() ? globalSearch(q, refs.items).filter((r) => r.kind !== 'category').slice(0, 4) : []), [q, refs.items])
   return (
     <div className="flex flex-col gap-3">
-      <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Digite: menu, tabela, botão…" aria-label="Buscar na biblioteca" leading={<Search />} />
+      <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Digite: menu, tabela, botão…" aria-label="Buscar na biblioteca" leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />} />
       {q.trim() ? (
         results.length ? (
           <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-lg border border-border">

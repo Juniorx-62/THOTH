@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -52,7 +53,7 @@ export function Pagination({
         aria-label="Página anterior"
         className={cx(cell, 'gap-1 text-fg-muted hover:bg-muted hover:text-fg')}
       >
-        <ChevronLeft className="size-4" aria-hidden />
+        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" aria-hidden />
       </button>
       {variant === 'simple' ? (
         <span className="px-2 text-sm text-fg-muted tabular-nums" aria-live="polite">
@@ -88,7 +89,7 @@ export function Pagination({
         aria-label="Próxima página"
         className={cx(cell, 'text-fg-muted hover:bg-muted hover:text-fg')}
       >
-        <ChevronRight className="size-4" aria-hidden />
+        <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden />
       </button>
     </nav>
   )

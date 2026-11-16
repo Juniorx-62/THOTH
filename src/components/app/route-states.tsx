@@ -1,12 +1,13 @@
 import { Link, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
-import { Compass, RotateCcw, TriangleAlert } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, CompassIcon, UndoIcon } from '@hugeicons/core-free-icons'
 import { Button, EmptyState, Spinner, buttonClasses } from '~/components/ui'
 
 export function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
       <EmptyState
-        icon={<Compass />}
+        icon={<HugeiconsIcon icon={CompassIcon} aria-hidden />}
         title="Página não encontrada"
         description="O endereço pode ter sido digitado errado, ou o item mudou de nome. Procure pelo nome na busca (Ctrl K, ou ⌘K no Mac) ou volte para o Início."
         actions={
@@ -25,7 +26,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
   return (
     <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
       <EmptyState
-        icon={<TriangleAlert className="text-error" />}
+        icon={<HugeiconsIcon icon={Alert02Icon} aria-hidden className="text-error" />}
         title="Algo deu errado ao abrir esta página"
         description={
           <>
@@ -41,7 +42,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
           <>
             <Button
               variant="secondary"
-              leftIcon={<RotateCcw className="size-4" />}
+              leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden className="size-4" />}
               onClick={() => {
                 reset()
                 void router.invalidate()

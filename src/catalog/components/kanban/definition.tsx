@@ -12,9 +12,9 @@ function board(scenario: Scenario, limits: boolean): KanbanColumn[] {
       id: 'todo',
       title: 'A fazer',
       cards: [
-        { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', due: '2026-11-20' },
-        { id: 'fotos', title: 'Fotos novas do cardápio de Natal', tags: [{ label: 'Design', tone: 'info' }], assignee: 'Beatriz Santos', due: '2026-11-25' },
-        { id: 'cupom', title: 'Cupom de frete grátis para o Nordeste', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Carlos Pereira', due: '2026-11-18' },
+        { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/juliana.webp', due: '2026-11-20' },
+        { id: 'fotos', title: 'Fotos novas do cardápio de Natal', tags: [{ label: 'Design', tone: 'info' }], assignee: 'Beatriz Santos', assigneePhoto: '/fotos/pessoas/beatriz.webp', due: '2026-11-25' },
+        { id: 'cupom', title: 'Cupom de frete grátis para o Nordeste', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Carlos Pereira', assigneePhoto: '/fotos/pessoas/carlos.webp', due: '2026-11-18' },
       ],
     },
     {
@@ -22,10 +22,10 @@ function board(scenario: Scenario, limits: boolean): KanbanColumn[] {
       title: 'Em andamento',
       limit: limits ? 3 : undefined,
       cards: [
-        { id: 'pix', title: 'Integrar o pagamento por Pix', tags: [{ label: 'Pagamentos', tone: 'success' }], assignee: 'Rafael Lima', due: '2026-11-15' },
-        { id: 'frete', title: 'Corrigir o cálculo do frete para Manaus', tags: [{ label: 'Erro', tone: 'error' }], assignee: 'Ana Souza', due: '2026-11-13' },
+        { id: 'pix', title: 'Integrar o pagamento por Pix', tags: [{ label: 'Pagamentos', tone: 'success' }], assignee: 'Rafael Lima', assigneePhoto: '/fotos/pessoas/rafael.webp', due: '2026-11-15' },
+        { id: 'frete', title: 'Corrigir o cálculo do frete para Manaus', tags: [{ label: 'Erro', tone: 'error' }], assignee: 'Ana Souza', assigneePhoto: '/fotos/pessoas/ana.webp', due: '2026-11-13' },
         ...(scenario === 'over'
-          ? [{ id: 'busca', title: 'Busca por ingrediente no cardápio', tags: [{ label: 'Loja', tone: 'warning' as const }], assignee: 'Marcos Oliveira', due: '2026-11-21' }]
+          ? [{ id: 'busca', title: 'Busca por ingrediente no cardápio', tags: [{ label: 'Loja', tone: 'warning' as const }], assignee: 'Marcos Oliveira', assigneePhoto: '/fotos/pessoas/marcos.webp', due: '2026-11-21' }]
           : []),
       ],
     },
@@ -37,8 +37,8 @@ function board(scenario: Scenario, limits: boolean): KanbanColumn[] {
         scenario === 'empty'
           ? []
           : [
-              { id: 'a11y', title: 'Testes de acessibilidade no checkout', tags: [{ label: 'Acessibilidade', tone: 'info' }], assignee: 'Marcos Oliveira', due: '2026-11-16' },
-              { id: 'email', title: 'E-mail de carrinho abandonado', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Juliana Ribeiro', due: '2026-11-19' },
+              { id: 'a11y', title: 'Testes de acessibilidade no checkout', tags: [{ label: 'Acessibilidade', tone: 'info' }], assignee: 'Marcos Oliveira', assigneePhoto: '/fotos/pessoas/marcos.webp', due: '2026-11-16' },
+              { id: 'email', title: 'E-mail de carrinho abandonado', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/juliana.webp', due: '2026-11-19' },
             ],
     },
     {
@@ -46,8 +46,8 @@ function board(scenario: Scenario, limits: boolean): KanbanColumn[] {
       title: 'Concluído',
       done: true,
       cards: [
-        { id: 'login', title: 'Entrar com a conta Google', tags: [{ label: 'Conta' }], assignee: 'Rafael Lima', due: '2026-11-10' },
-        { id: 'trocas', title: 'Página de trocas e devoluções', tags: [{ label: 'Conteúdo' }], assignee: 'Ana Souza', due: '2026-11-08' },
+        { id: 'login', title: 'Entrar com a conta Google', tags: [{ label: 'Conta' }], assignee: 'Rafael Lima', assigneePhoto: '/fotos/pessoas/rafael.webp', due: '2026-11-10' },
+        { id: 'trocas', title: 'Página de trocas e devoluções', tags: [{ label: 'Conteúdo' }], assignee: 'Ana Souza', assigneePhoto: '/fotos/pessoas/ana.webp', due: '2026-11-08' },
       ],
     },
   ]
@@ -117,7 +117,7 @@ export const kanbanDefinition = defineComponent<KanbanDemoProps>({
   usage: (p) =>
     `import { useState } from 'react'\nimport { Kanban, type KanbanColumn } from './Kanban'\n\n` +
     `const [columns, setColumns] = useState<KanbanColumn[]>([\n` +
-    `  { id: 'todo', title: 'A fazer', cards: [{ id: 'pix', title: 'Integrar o pagamento por Pix', assignee: 'Rafael Lima', due: '2026-11-20' }] },\n` +
+    `  { id: 'todo', title: 'A fazer', cards: [{ id: 'pix', title: 'Integrar o pagamento por Pix', assignee: 'Rafael Lima', assigneePhoto: '/fotos/pessoas/rafael.webp', due: '2026-11-20' }] },\n` +
     `  { id: 'doing', title: 'Em andamento',${p.limits ? ' limit: 3,' : ''} cards: [] },\n` +
     `  { id: 'done', title: 'Concluído', done: true, cards: [] },\n])\n\n` +
     jsx(

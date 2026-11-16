@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react'
-import { LoaderCircle, Lock } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { LoaderCircleIcon, SquareLock01Icon } from '@hugeicons/core-free-icons'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'
@@ -96,7 +97,7 @@ export function Button({
       className={buttonClasses(variant, size, cx('group/btn', fullWidth && 'w-full', blocked && 'cursor-not-allowed opacity-60 active:translate-y-0', className))}
       {...props}
     >
-      {loading ? <LoaderCircle className="animate-spin" aria-hidden /> : blocked ? <Lock aria-hidden /> : leftIcon}
+      {loading ? <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" aria-hidden /> : blocked ? <HugeiconsIcon icon={SquareLock01Icon} aria-hidden /> : leftIcon}
       {children}
       {rightIcon}
       {blocked && (

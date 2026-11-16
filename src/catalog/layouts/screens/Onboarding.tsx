@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { ArrowRight, Check, GitBranch, Rocket, UserPlus, Palette } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight02Icon, GitBranchIcon, PaintBoardIcon, Rocket01Icon, Tick02Icon, UserAdd01Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Progress } from '../../components/progress/Progress'
 
 const tasks = [
-  { id: 'repo', title: 'Conectar um repositório', desc: 'Importe do GitHub ou do GitLab para ativar as prévias.', icon: GitBranch },
-  { id: 'brand', title: 'Definir as cores da marca', desc: 'Os tokens chegam a todas as páginas geradas.', icon: Palette },
-  { id: 'team', title: 'Convidar a equipe', desc: 'Editores podem publicar; leitores podem comentar.', icon: UserPlus },
-  { id: 'deploy', title: 'Fazer a primeira publicação', desc: 'Envie para a branch main e acompanhe o build.', icon: Rocket },
+  { id: 'repo', title: 'Conectar um repositório', desc: 'Importe do GitHub ou do GitLab para ativar as prévias.', icon: GitBranchIcon },
+  { id: 'brand', title: 'Definir as cores da marca', desc: 'Os tokens chegam a todas as páginas geradas.', icon: PaintBoardIcon },
+  { id: 'team', title: 'Convidar a equipe', desc: 'Editores podem publicar; leitores podem comentar.', icon: UserAdd01Icon },
+  { id: 'deploy', title: 'Fazer a primeira publicação', desc: 'Envie para a branch main e acompanhe o build.', icon: Rocket01Icon },
 ]
 
 /** Onboarding checklist: welcome header, progress, actionable steps. */
@@ -33,7 +34,7 @@ export default function OnboardingLayout() {
                 className={`flex items-center gap-4 rounded-xl border p-4 transition-colors ${next ? 'border-primary/50 bg-primary/6' : 'border-border bg-surface'}`}
               >
                 <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${complete ? 'bg-success/15 text-success' : 'bg-muted text-fg-muted'}`}>
-                  {complete ? <Check className="size-4" /> : <t.icon className="size-4" />}
+                  {complete ? <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-4" /> : <HugeiconsIcon icon={t.icon} aria-hidden className="size-4" />}
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className={`text-sm font-medium ${complete ? 'text-fg-muted line-through' : ''}`}>{t.title}</span>
@@ -44,7 +45,7 @@ export default function OnboardingLayout() {
                     Desfazer
                   </button>
                 ) : (
-                  <Button size="sm" variant={next ? 'primary' : 'secondary'} rightIcon={<ArrowRight />} onClick={() => setDone((d) => [...d, t.id])}>
+                  <Button size="sm" variant={next ? 'primary' : 'secondary'} rightIcon={<HugeiconsIcon icon={ArrowRight02Icon} aria-hidden />} onClick={() => setDone((d) => [...d, t.id])}>
                     {next ? 'Começar' : 'Fazer'}
                   </Button>
                 )}

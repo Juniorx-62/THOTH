@@ -1,4 +1,5 @@
-import { Building2, Cloud, Server, Users } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Building03Icon, CloudIcon, ServerStack01Icon, UserMultipleIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { NumberField } from './NumberField'
@@ -279,14 +280,14 @@ export const choiceCardsDefinition = defineComponent<ChoiceDemoProps>({
     const opts =
       set === 'plan'
         ? [
-            { value: 'personal', title: 'Pessoal', description: 'Só você, para projetos paralelos.', icon: <Users /> },
-            { value: 'team', title: 'Equipe', description: 'Projetos compartilhados e permissões por pessoa.', icon: <Building2 />, badge: 'Recomendado' },
-            { value: 'enterprise', title: 'Empresa', description: 'SSO, registro de auditoria e SLA.', icon: <Server />, disabledReason: disabled ? 'Fale com a equipe de vendas para ativar.' : undefined },
+            { value: 'personal', title: 'Pessoal', description: 'Só você, para projetos paralelos.', icon: <HugeiconsIcon icon={UserMultipleIcon} aria-hidden /> },
+            { value: 'team', title: 'Equipe', description: 'Projetos compartilhados e permissões por pessoa.', icon: <HugeiconsIcon icon={Building03Icon} aria-hidden />, badge: 'Recomendado' },
+            { value: 'enterprise', title: 'Empresa', description: 'SSO, registro de auditoria e SLA.', icon: <HugeiconsIcon icon={ServerStack01Icon} aria-hidden />, disabledReason: disabled ? 'Fale com a equipe de vendas para ativar.' : undefined },
           ]
         : [
-            { value: 'us', title: 'Estados Unidos', description: 'Virgínia · menor latência para as Américas.', icon: <Cloud /> },
-            { value: 'eu', title: 'União Europeia', description: 'Frankfurt · os dados ficam na UE.', icon: <Cloud />, badge: 'GDPR' },
-            { value: 'sa', title: 'América do Sul', description: 'São Paulo.', icon: <Cloud />, disabledReason: disabled ? 'Disponível a partir de janeiro.' : undefined },
+            { value: 'us', title: 'Estados Unidos', description: 'Virgínia · menor latência para as Américas.', icon: <HugeiconsIcon icon={CloudIcon} aria-hidden /> },
+            { value: 'eu', title: 'União Europeia', description: 'Frankfurt · os dados ficam na UE.', icon: <HugeiconsIcon icon={CloudIcon} aria-hidden />, badge: 'GDPR' },
+            { value: 'sa', title: 'América do Sul', description: 'São Paulo.', icon: <HugeiconsIcon icon={CloudIcon} aria-hidden />, disabledReason: disabled ? 'Disponível a partir de janeiro.' : undefined },
           ]
     return (
       <div className="w-[min(720px,100%)]">

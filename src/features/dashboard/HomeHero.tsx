@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowDown, Search, Send } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown02Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
 import { Avatar } from '~/catalog/components/avatar/Avatar'
 import { useShell } from '~/components/app/shell-context'
@@ -32,7 +33,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
           <Link to="/components" className={buttonClasses('primary', 'lg')}>
             Explorar componentes
           </Link>
-          <Button variant="secondary" size="lg" rightIcon={<ArrowDown />} onClick={onHowTo}>
+          <Button variant="secondary" size="lg" rightIcon={<HugeiconsIcon icon={ArrowDown02Icon} aria-hidden />} onClick={onHowTo}>
             Como funciona
           </Button>
           <button
@@ -40,7 +41,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
             onClick={() => setPaletteOpen(true)}
             className="inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm text-fg-muted transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <Search className="size-4" aria-hidden />
+            <HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />
             Buscar tudo
             <Kbd keys="mod+k" className="pointer-coarse:hidden" />
           </button>
@@ -101,7 +102,7 @@ function LiveScene() {
         <div className="grid gap-5 p-4 sm:p-5">
           <Labelled label="Avatar e selo">
             <div className="flex items-center gap-3">
-              <Avatar name="Ana Souza" status="online" />
+              <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" status="online" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-sm font-medium text-fg">Ana Souza</span>
                 <span className="truncate text-xs text-fg-subtle">Designer · São Paulo</span>
@@ -117,7 +118,7 @@ function LiveScene() {
           </Labelled>
           <Labelled label="Botões">
             <div className="flex flex-wrap gap-2">
-              <Button leftIcon={<Send />} loading={publishing} onClick={publish}>
+              <Button leftIcon={<HugeiconsIcon icon={SentIcon} aria-hidden />} loading={publishing} onClick={publish}>
                 Publicar
               </Button>
               <Button variant="secondary" disabled={publishing} onClick={() => setProgress(64)}>

@@ -1,4 +1,5 @@
-import { CircleCheck, Upload } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { CheckmarkCircle02Icon, Upload01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, optionLabel, options } from '../../define'
 import { Button } from '../button/Button'
 import { ToastProvider, useToast, type ToastPosition, type ToastVariant } from './Toast'
@@ -25,7 +26,7 @@ function Trigger(p: ToastDemoProps) {
       <div className="flex flex-col items-center gap-3">
         <Button
           variant="secondary"
-          leftIcon={<Upload />}
+          leftIcon={<HugeiconsIcon icon={Upload01Icon} aria-hidden />}
           onClick={() =>
             promise(upload(), {
               loading: { title: 'Enviando 24 referências…', description: 'Você pode continuar trabalhando.' },
@@ -44,7 +45,7 @@ function Trigger(p: ToastDemoProps) {
     <div className="flex flex-col items-center gap-3">
       <Button
         variant="secondary"
-        leftIcon={<CircleCheck />}
+        leftIcon={<HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden />}
         onClick={() =>
           toast({
             title: p.title,

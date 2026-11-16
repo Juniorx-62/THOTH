@@ -9,7 +9,8 @@ import {
   type ReactNode,
 } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, AlertCircleIcon, Cancel01Icon, CheckmarkCircle02Icon, InformationCircleIcon, LoaderCircleIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -63,11 +64,11 @@ export function useToast(): ToastApi {
 
 const icons: Record<ToastVariant, ReactNode> = {
   neutral: null,
-  loading: <LoaderCircle className="animate-spin text-fg-muted" aria-hidden />,
-  success: <CircleCheck className="text-success" aria-hidden />,
-  error: <CircleAlert className="text-error" aria-hidden />,
-  warning: <TriangleAlert className="text-warning" aria-hidden />,
-  info: <Info className="text-info" aria-hidden />,
+  loading: <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin text-fg-muted" aria-hidden />,
+  success: <HugeiconsIcon icon={CheckmarkCircle02Icon} className="text-success" aria-hidden />,
+  error: <HugeiconsIcon icon={AlertCircleIcon} className="text-error" aria-hidden />,
+  warning: <HugeiconsIcon icon={Alert02Icon} className="text-warning" aria-hidden />,
+  info: <HugeiconsIcon icon={InformationCircleIcon} className="text-info" aria-hidden />,
 }
 
 /* The region is a [popover]; the UA stylesheet gives popovers `inset: 0`,
@@ -233,7 +234,7 @@ function ToastCard({ item, onDismiss, fromTop }: { item: ToastItem; onDismiss: (
         aria-label="Fechar aviso"
         className="grid size-6 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <X className="size-3.5" aria-hidden />
+        <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
       </button>
     </motion.li>
   )

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from 'react'
 import type { PreviewTheme, PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { cn } from '~/lib/utils'
 
@@ -13,6 +13,11 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
  * box is the right size before hydration. The scale needs a measurement: it is
  * taken synchronously before the first client paint and the frame stays hidden
  * until then, instead of rendering at scale(1) and overflowing the host.
+ *
+ * Resizes (window, sidebar opening and closing) write the scale straight to
+ * the DOM: the screen inside never re-renders while its box changes size.
+ * Without `theme` the frame follows the app theme by inheritance, so a theme
+ * switch doesn't re-render it either.
  */
 export function LayoutFrame({
   Component,
@@ -24,39 +29,48 @@ export function LayoutFrame({
 }: {
   Component: ComponentType
   viewport?: PreviewViewport
-  theme: PreviewTheme
+  /** Pin a theme for this screen only. Omit to follow the app. */
+  theme?: PreviewTheme
   height?: number
+  /** false: a still picture (galleries) — not focusable, no scrolling inside. */
   interactive?: boolean
   className?: string
 }) {
   const host = useRef<HTMLDivElement>(null)
-  const [available, setAvailable] = useState(0)
-  useIsoLayoutEffect(() => {
-    const el = host.current
-    if (!el) return
-    setAvailable(el.getBoundingClientRect().width)
-    const ro = new ResizeObserver(([e]) => setAvailable(e.contentRect.width))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
+  const frame = useRef<HTMLDivElement>(null)
   const width = widths[viewport]
-  const scale = available ? Math.min(1, available / width) : 0
+
+  useIsoLayoutEffect(() => {
+    const box = host.current
+    const screen = frame.current
+    if (!box || !screen) return
+    const fit = (available: number) => {
+      const scale = available ? Math.min(1, available / width) : 0
+      screen.style.transform = `translateX(-50%) scale(${scale || 1})`
+      screen.style.visibility = scale ? 'visible' : 'hidden'
+    }
+    fit(box.getBoundingClientRect().width)
+    const ro = new ResizeObserver(([entry]) => fit(entry.contentRect.width))
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [width])
+
+  // Same element on every render: React skips the whole screen when only the frame updates.
+  const screen = useMemo(() => <Component />, [Component])
 
   return (
     <div ref={host} className={cn('relative w-full overflow-hidden', className)} style={{ aspectRatio: `${width} / ${height}`, maxHeight: height }}>
       <div
+        ref={frame}
         data-theme={theme}
         inert={!interactive || undefined}
-        className="absolute top-0 left-1/2 overflow-y-auto rounded-lg border border-border-strong bg-background font-sans text-fg shadow-lg"
-        style={{
-          width,
-          height,
-          transform: `translateX(-50%) scale(${scale || 1})`,
-          transformOrigin: 'top center',
-          visibility: scale ? undefined : 'hidden',
-        }}
+        className={cn(
+          'absolute top-0 left-1/2 rounded-lg border border-border-strong bg-background font-sans text-fg shadow-lg',
+          interactive ? 'overflow-y-auto' : 'still-preview overflow-hidden',
+        )}
+        style={{ width, height, transformOrigin: 'top center', visibility: 'hidden' }}
       >
-        <Component />
+        {screen}
       </div>
     </div>
   )

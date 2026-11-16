@@ -1,23 +1,24 @@
 import { useState, type ReactNode } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  Archive,
-  CalendarClock,
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Download,
-  FileSpreadsheet,
-  FileText,
-  FolderInput,
-  Link2,
-  Mail,
-  Pencil,
-  Save,
-  Send,
-  Trash2,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react'
+  ArchiveIcon,
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  CalendarClockIcon,
+  Copy01Icon,
+  Delete02Icon,
+  Download01Icon,
+  File02Icon,
+  FileSpreadsheetIcon,
+  FloppyDiskIcon,
+  FolderImportIcon,
+  Link02Icon,
+  Mail01Icon,
+  PencilEdit01Icon,
+  SearchAddIcon,
+  SearchMinusIcon,
+  SentIcon,
+} from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { ButtonGroup, ButtonGroupItem, type ButtonGroupVariant } from './ButtonGroup'
@@ -53,13 +54,13 @@ function GroupDemo({ content, orientation, variant, size, fullWidth, disabledIte
     return (
       <div className={wrap}>
         <ButtonGroup label="Navegar pelo calendário" {...common}>
-          <ButtonGroupItem icon={<ChevronLeft />} onClick={() => setOffset((o) => o - 1)}>
+          <ButtonGroupItem icon={<HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />} onClick={() => setOffset((o) => o - 1)}>
             Anterior
           </ButtonGroupItem>
           <ButtonGroupItem onClick={() => setOffset(0)} disabled={disabledItem}>
             Hoje
           </ButtonGroupItem>
-          <ButtonGroupItem endIcon={<ChevronRight />} onClick={() => setOffset((o) => o + 1)}>
+          <ButtonGroupItem endIcon={<HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />} onClick={() => setOffset((o) => o + 1)}>
             Próximo
           </ButtonGroupItem>
         </ButtonGroup>
@@ -73,13 +74,13 @@ function GroupDemo({ content, orientation, variant, size, fullWidth, disabledIte
     return (
       <div className={wrap}>
         <ButtonGroup label="Zoom" {...common}>
-          <ButtonGroupItem iconOnly icon={<ZoomOut />} disabled={zoom <= 50} onClick={() => setZoom((z) => Math.max(50, z - 25))}>
+          <ButtonGroupItem iconOnly icon={<HugeiconsIcon icon={SearchMinusIcon} aria-hidden />} disabled={zoom <= 50} onClick={() => setZoom((z) => Math.max(50, z - 25))}>
             Diminuir o zoom
           </ButtonGroupItem>
           <ButtonGroupItem onClick={() => setZoom(100)} disabled={disabledItem} aria-label={`Zoom em ${zoom}%. Voltar a 100%`} className="tabular-nums">
             {zoom}%
           </ButtonGroupItem>
-          <ButtonGroupItem iconOnly icon={<ZoomIn />} disabled={zoom >= 200} onClick={() => setZoom((z) => Math.min(200, z + 25))}>
+          <ButtonGroupItem iconOnly icon={<HugeiconsIcon icon={SearchAddIcon} aria-hidden />} disabled={zoom >= 200} onClick={() => setZoom((z) => Math.min(200, z + 25))}>
             Aumentar o zoom
           </ButtonGroupItem>
         </ButtonGroup>
@@ -87,10 +88,10 @@ function GroupDemo({ content, orientation, variant, size, fullWidth, disabledIte
     )
 
   const actions = [
-    { label: 'Editar', icon: <Pencil /> },
-    { label: 'Duplicar', icon: <Copy /> },
-    { label: 'Mover', icon: <FolderInput /> },
-    { label: 'Arquivar', icon: <Archive /> },
+    { label: 'Editar', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden /> },
+    { label: 'Duplicar', icon: <HugeiconsIcon icon={Copy01Icon} aria-hidden /> },
+    { label: 'Mover', icon: <HugeiconsIcon icon={FolderImportIcon} aria-hidden /> },
+    { label: 'Arquivar', icon: <HugeiconsIcon icon={ArchiveIcon} aria-hidden /> },
   ]
   return (
     <div className={wrap}>
@@ -150,11 +151,12 @@ export const buttonGroupDefinition = defineComponent<GroupDemoProps>({
   usage: (p) => {
     const items =
       p.content === 'calendar'
-        ? `  <ButtonGroupItem icon={<ChevronLeft />} onClick={anterior}>Anterior</ButtonGroupItem>\n  <ButtonGroupItem onClick={hoje}>Hoje</ButtonGroupItem>\n  <ButtonGroupItem endIcon={<ChevronRight />} onClick={proximo}>Próximo</ButtonGroupItem>`
+        ? `  <ButtonGroupItem icon={<HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />} onClick={anterior}>Anterior</ButtonGroupItem>\n  <ButtonGroupItem onClick={hoje}>Hoje</ButtonGroupItem>\n  <ButtonGroupItem endIcon={<HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />} onClick={proximo}>Próximo</ButtonGroupItem>`
         : p.content === 'zoom'
-          ? `  <ButtonGroupItem iconOnly icon={<ZoomOut />} onClick={diminuir}>Diminuir o zoom</ButtonGroupItem>\n  <ButtonGroupItem onClick={redefinir}>100%</ButtonGroupItem>\n  <ButtonGroupItem iconOnly icon={<ZoomIn />} onClick={aumentar}>Aumentar o zoom</ButtonGroupItem>`
-          : `  <ButtonGroupItem icon={<Pencil />} onClick={editar}>Editar</ButtonGroupItem>\n  <ButtonGroupItem icon={<Copy />} onClick={duplicar}>Duplicar</ButtonGroupItem>\n  <ButtonGroupItem icon={<Archive />} onClick={arquivar}>Arquivar</ButtonGroupItem>`
-    const icons = p.content === 'calendar' ? 'ChevronLeft, ChevronRight' : p.content === 'zoom' ? 'ZoomIn, ZoomOut' : 'Archive, Copy, Pencil'
+          ? `  <ButtonGroupItem iconOnly icon={<HugeiconsIcon icon={SearchMinusIcon} aria-hidden />} onClick={diminuir}>Diminuir o zoom</ButtonGroupItem>\n  <ButtonGroupItem onClick={redefinir}>100%</ButtonGroupItem>\n  <ButtonGroupItem iconOnly icon={<HugeiconsIcon icon={SearchAddIcon} aria-hidden />} onClick={aumentar}>Aumentar o zoom</ButtonGroupItem>`
+          : `  <ButtonGroupItem icon={<HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />} onClick={editar}>Editar</ButtonGroupItem>\n  <ButtonGroupItem icon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={duplicar}>Duplicar</ButtonGroupItem>\n  <ButtonGroupItem icon={<HugeiconsIcon icon={ArchiveIcon} aria-hidden />} onClick={arquivar}>Arquivar</ButtonGroupItem>`
+    const icons =
+      p.content === 'calendar' ? 'ArrowLeft01Icon, ArrowRight01Icon' : p.content === 'zoom' ? 'SearchAddIcon, SearchMinusIcon' : 'ArchiveIcon, Copy01Icon, PencilEdit01Icon'
     const open = jsx(
       'ButtonGroup',
       {
@@ -166,7 +168,7 @@ export const buttonGroupDefinition = defineComponent<GroupDemoProps>({
       },
       { defaults: { orientation: 'horizontal', variant: 'outline', size: 'md' }, children: '\u0000' },
     ).replace('\u0000', `\n${items}\n`)
-    return `import { ${icons} } from 'lucide-react'\nimport { ButtonGroup, ButtonGroupItem } from './ButtonGroup'\n\n` + open
+    return `import { HugeiconsIcon } from '@hugeicons/react'\nimport { ${icons} } from '@hugeicons/core-free-icons'\nimport { ButtonGroup, ButtonGroupItem } from './ButtonGroup'\n\n` + open
   },
   a11y: [
     'O bloco tem role="group" e um nome (aria-label), que o leitor de tela lê ao entrar nele; cada botão continua sendo uma parada do Tab.',
@@ -190,15 +192,15 @@ interface SplitDemoProps {
 
 /** Icons by name, so the usage code can import exactly what the demo shows. */
 const icons: Record<string, ReactNode> = {
-  Send: <Send />,
-  CalendarClock: <CalendarClock />,
-  FileText: <FileText />,
-  Link2: <Link2 />,
-  Trash2: <Trash2 />,
-  Download: <Download />,
-  FileSpreadsheet: <FileSpreadsheet />,
-  Mail: <Mail />,
-  Save: <Save />,
+  SentIcon: <HugeiconsIcon icon={SentIcon} aria-hidden />,
+  CalendarClockIcon: <HugeiconsIcon icon={CalendarClockIcon} aria-hidden />,
+  File02Icon: <HugeiconsIcon icon={File02Icon} aria-hidden />,
+  Link02Icon: <HugeiconsIcon icon={Link02Icon} aria-hidden />,
+  Delete02Icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />,
+  Download01Icon: <HugeiconsIcon icon={Download01Icon} aria-hidden />,
+  FileSpreadsheetIcon: <HugeiconsIcon icon={FileSpreadsheetIcon} aria-hidden />,
+  Mail01Icon: <HugeiconsIcon icon={Mail01Icon} aria-hidden />,
+  FloppyDiskIcon: <HugeiconsIcon icon={FloppyDiskIcon} aria-hidden />,
 }
 
 interface DemoAction {
@@ -214,31 +216,31 @@ interface DemoAction {
 const splitSets: Record<SplitDemoProps['content'], { label: string; icon: string; done: string; menuLabel: string; actions: Array<DemoAction | null> }> = {
   publish: {
     label: 'Publicar',
-    icon: 'Send',
+    icon: 'SentIcon',
     done: 'Post publicado agora',
     menuLabel: 'Mais opções de publicação',
     actions: [
-      { label: 'Agendar publicação', icon: 'CalendarClock', description: 'Escolha o dia e a hora', done: 'Publicação agendada para 18/11, às 9h' },
-      { label: 'Salvar como rascunho', icon: 'FileText', done: 'Rascunho salvo' },
-      { label: 'Copiar link de prévia', icon: 'Link2', done: 'Link de prévia copiado' },
+      { label: 'Agendar publicação', icon: 'CalendarClockIcon', description: 'Escolha o dia e a hora', done: 'Publicação agendada para 18/11, às 9h' },
+      { label: 'Salvar como rascunho', icon: 'File02Icon', done: 'Rascunho salvo' },
+      { label: 'Copiar link de prévia', icon: 'Link02Icon', done: 'Link de prévia copiado' },
       null,
-      { label: 'Descartar alterações', icon: 'Trash2', destructive: true, done: 'Alterações descartadas' },
+      { label: 'Descartar alterações', icon: 'Delete02Icon', destructive: true, done: 'Alterações descartadas' },
     ],
   },
   export: {
     label: 'Exportar PDF',
-    icon: 'Download',
+    icon: 'Download01Icon',
     done: 'Relatório exportado em PDF',
     menuLabel: 'Outros formatos de exportação',
     actions: [
-      { label: 'Planilha do Excel (.xlsx)', icon: 'FileSpreadsheet', done: 'Relatório exportado em .xlsx' },
-      { label: 'Arquivo CSV', icon: 'FileText', done: 'Relatório exportado em CSV' },
-      { label: 'Enviar por e-mail', icon: 'Mail', description: 'Para ana.souza@empresa.com.br', done: 'Relatório enviado por e-mail' },
+      { label: 'Planilha do Excel (.xlsx)', icon: 'FileSpreadsheetIcon', done: 'Relatório exportado em .xlsx' },
+      { label: 'Arquivo CSV', icon: 'File02Icon', done: 'Relatório exportado em CSV' },
+      { label: 'Enviar por e-mail', icon: 'Mail01Icon', description: 'Para ana.souza@empresa.com.br', done: 'Relatório enviado por e-mail' },
     ],
   },
   save: {
     label: 'Salvar',
-    icon: 'Save',
+    icon: 'FloppyDiskIcon',
     done: 'Cliente salvo',
     menuLabel: 'Mais opções de salvar',
     actions: [
@@ -318,7 +320,7 @@ export const splitButtonDefinition = defineComponent<SplitDemoProps>({
         if (!a) return '    null,'
         const parts = [
           `label: '${a.label}'`,
-          a.icon ? `icon: <${a.icon} />` : '',
+          a.icon ? `icon: <HugeiconsIcon icon={${a.icon}} aria-hidden />` : '',
           a.description ? `description: '${a.description}'` : '',
           a.destructive ? 'destructive: true' : '',
           a.disabled ? 'disabled: true' : '',
@@ -328,13 +330,14 @@ export const splitButtonDefinition = defineComponent<SplitDemoProps>({
       })
       .join('\n')
     return (
-      `import { ${[...new Set(names)].sort().join(', ')} } from 'lucide-react'\n` +
+      `import { HugeiconsIcon } from '@hugeicons/react'\n` +
+      `import { ${[...new Set(names)].sort().join(', ')} } from '@hugeicons/core-free-icons'\n` +
       `import { SplitButton } from './SplitButton'\n\n` +
       jsx(
         'SplitButton',
         {
           label: set.label,
-          icon: raw(`<${set.icon} />`),
+          icon: raw(`<HugeiconsIcon icon={${set.icon}} aria-hidden />`),
           onClick: raw('() => {}'),
           menuLabel: set.menuLabel,
           actions: raw(`[\n${list}\n  ]`),

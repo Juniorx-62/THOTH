@@ -1,0 +1,79 @@
+/** A value written into the code exactly as given (an expression, not a string). */
+export const raw = (code: string) => ({ raw: code })
+
+type DefaultValue = string | number | boolean | { raw: string }
+
+const literal = (v: DefaultValue) =>
+  typeof v === 'object' ? v.raw : typeof v === 'string' ? `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'` : String(v)
+
+/**
+ * The real source of an interactive effect, with the lab's current settings as
+ * the component's default props. Each default sits on its own line in the
+ * source (`  name = value,`), so the first such line is rewritten.
+ */
+export function withDefaults(source: LazySource | string, values: Record<string, DefaultValue>) {
+  const text = typeof source === 'string' ? source : source.get()
+  if (text === undefined) return LOADING_CODE
+  let out = text.replace(/\r\n/g, '\n')
+  for (const [name, value] of Object.entries(values)) {
+    out = out.replace(new RegExp(`^(\\s+${name} = ).*?(,?)$`, 'm'), (_, head: string, comma: string) => `${head}${literal(value)}${comma}`)
+  }
+  return out
+}
+
+/* ------------------------------------------------------------------ lazy */
+
+/** Shown for the instant between opening an effect and its source arriving. */
+export const LOADING_CODE = '// Carregando o código…'
+
+const listeners = new Set<() => void>()
+const starters = new Set<() => void>()
+let version = 0
+
+export interface LazySource {
+  /** The source text once loaded, else undefined. Never starts a download by itself. */
+  get(): string | undefined
+}
+
+/**
+ * Source text of an effect, kept out of the main bundle (`import('….tsx?raw')`
+ * becomes its own small chunk).
+ *
+ * Downloads start only from `lazySources.loadAll()`, called in an effect on the
+ * effect's page: the server and the first client render (hydration) both show
+ * LOADING_CODE, then the page re-renders through `lazySources` with the code.
+ * Starting it during render would let the server (which keeps modules between
+ * requests) send the full code while the browser still renders the placeholder.
+ */
+export function lazySource(load: () => Promise<{ default: string }>): LazySource {
+  let text: string | undefined
+  let started = false
+  starters.add(() => {
+    if (started || text !== undefined) return
+    started = true
+    void load().then(
+      (m) => {
+        text = m.default
+        version++
+        listeners.forEach((l) => l())
+      },
+      () => {
+        started = false
+      },
+    )
+  })
+  return { get: () => text }
+}
+
+/** Changes whenever a lazy source finishes loading (for useSyncExternalStore). */
+export const lazySources = {
+  subscribe(listener: () => void) {
+    listeners.add(listener)
+    return () => {
+      listeners.delete(listener)
+    }
+  },
+  version: () => version,
+  /** Starts every pending download (they are small; the page shows the code as each arrives). */
+  loadAll: () => starters.forEach((start) => start()),
+}

@@ -1,23 +1,23 @@
 import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import {
-  Check,
-  ChevronRight,
-  File,
-  FileArchive,
-  FileAudio,
-  FileCode2,
-  FileImage,
-  FileJson,
-  FileLock,
-  FileSpreadsheet,
-  FileText,
-  FileVideo,
-  Folder,
-  FolderOpen,
-  Minus,
-  type LucideIcon,
-} from 'lucide-react'
+  ArrowRight01Icon,
+  File02Icon,
+  FileBracesIcon,
+  FileCodeIcon,
+  FileEmpty02Icon,
+  FileImageIcon,
+  FileLockedIcon,
+  FileMusicIcon,
+  FileSpreadsheetIcon,
+  FileVideoIcon,
+  FileZipIcon,
+  Folder01Icon,
+  FolderOpenIcon,
+  MinusSignIcon,
+  Tick02Icon,
+} from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -62,16 +62,16 @@ interface Visible {
   parentId: string | null
 }
 
-const extIcons: Array<[RegExp, LucideIcon, string]> = [
-  [/\.(tsx?|jsx?|mjs|css|scss|html?|vue|svelte|py|rb|go|rs|java|php)$/i, FileCode2, 'text-chart-1'],
-  [/\.json$/i, FileJson, 'text-chart-2'],
-  [/\.(png|jpe?g|gif|svg|webp|avif|ico)$/i, FileImage, 'text-chart-3'],
-  [/\.(csv|xlsx?|ods|numbers)$/i, FileSpreadsheet, 'text-chart-4'],
-  [/\.(zip|rar|7z|tar|gz)$/i, FileArchive, 'text-chart-5'],
-  [/\.(mp4|mov|webm|mkv)$/i, FileVideo, 'text-chart-3'],
-  [/\.(mp3|wav|ogg|flac)$/i, FileAudio, 'text-chart-3'],
-  [/(^|\.)env(\.|$)|\.(pem|key)$/i, FileLock, 'text-warning'],
-  [/\.(md|mdx|txt|pdf|docx?|odt|rtf)$/i, FileText, 'text-fg-muted'],
+const extIcons: Array<[RegExp, IconSvgElement, string]> = [
+  [/\.(tsx?|jsx?|mjs|css|scss|html?|vue|svelte|py|rb|go|rs|java|php)$/i, FileCodeIcon, 'text-chart-1'],
+  [/\.json$/i, FileBracesIcon, 'text-chart-2'],
+  [/\.(png|jpe?g|gif|svg|webp|avif|ico)$/i, FileImageIcon, 'text-chart-3'],
+  [/\.(csv|xlsx?|ods|numbers)$/i, FileSpreadsheetIcon, 'text-chart-4'],
+  [/\.(zip|rar|7z|tar|gz)$/i, FileZipIcon, 'text-chart-5'],
+  [/\.(mp4|mov|webm|mkv)$/i, FileVideoIcon, 'text-chart-3'],
+  [/\.(mp3|wav|ogg|flac)$/i, FileMusicIcon, 'text-chart-3'],
+  [/(^|\.)env(\.|$)|\.(pem|key)$/i, FileLockedIcon, 'text-warning'],
+  [/\.(md|mdx|txt|pdf|docx?|odt|rtf)$/i, File02Icon, 'text-fg-muted'],
 ]
 
 const isFolder = (n: TreeNode) => n.type === 'folder' || (n.type === undefined && !!n.children)
@@ -80,12 +80,12 @@ const hasChildren = (n: TreeNode) => !!n.children?.length
 /** Default icon: an open or closed folder, or a file icon picked by extension. */
 function defaultIcon(node: TreeNode, open: boolean) {
   if (isFolder(node)) {
-    const Icon = open ? FolderOpen : Folder
-    return <Icon className="text-primary-emphasis" />
+    const Icon = open ? FolderOpenIcon : Folder01Icon
+    return <HugeiconsIcon icon={Icon} aria-hidden className="text-primary-emphasis" />
   }
   const match = extIcons.find(([re]) => re.test(node.label))
-  const Icon = match?.[1] ?? File
-  return <Icon className={match?.[2] ?? 'text-fg-subtle'} />
+  const Icon = match?.[1] ?? FileEmpty02Icon
+  return <HugeiconsIcon icon={Icon} aria-hidden className={match?.[2] ?? 'text-fg-subtle'} />
 }
 
 // Typing "a" also finds "Área".
@@ -326,7 +326,7 @@ export function TreeView({
                 }}
                 className="-ml-1 grid size-5 shrink-0 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
               >
-                <ChevronRight className={cx('size-3.5 transition-transform duration-150 motion-reduce:transition-none', open && 'rotate-90')} />
+                <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className={cx('size-3.5 transition-transform duration-150 motion-reduce:transition-none', open && 'rotate-90')} />
               </span>
             ) : (
               <span aria-hidden className="-ml-1 size-5 shrink-0" />
@@ -339,8 +339,8 @@ export function TreeView({
                   check === 'unchecked' ? 'border-border-strong bg-surface' : 'border-primary bg-primary text-primary-fg',
                 )}
               >
-                {check === 'checked' && <Check className="size-3" strokeWidth={3} />}
-                {check === 'mixed' && <Minus className="size-3" strokeWidth={3} />}
+                {check === 'checked' && <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-3" strokeWidth={3} />}
+                {check === 'mixed' && <HugeiconsIcon icon={MinusSignIcon} aria-hidden className="size-3" strokeWidth={3} />}
               </span>
             )}
             <span aria-hidden className="grid size-4 shrink-0 place-items-center [&>svg]:size-4">

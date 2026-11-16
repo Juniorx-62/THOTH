@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Check, Sparkles } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { SparklesIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { Button, Tooltip, useToast } from '~/components/ui'
 import { copyText } from '~/lib/utils'
 
@@ -22,7 +23,7 @@ export function CopyForAi({ getText, className }: { getText: () => string | Prom
   }
   return (
     <Tooltip content="Copia a descrição, o modo de usar e o código num texto pronto para colar num assistente de IA">
-      <Button variant="ghost" leftIcon={done ? <Check /> : <Sparkles />} onClick={copy} className={className}>
+      <Button variant="ghost" leftIcon={done ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={SparklesIcon} aria-hidden />} onClick={copy} className={className}>
         {done ? 'Copiado' : 'Copiar para IA'}
       </Button>
     </Tooltip>

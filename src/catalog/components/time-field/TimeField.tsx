@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type ClipboardEvent, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
-import { CircleAlert, Clock, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon, Cancel01Icon, Clock01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -277,7 +278,7 @@ export function TimeField({
           disabled && 'pointer-events-none opacity-50',
         )}
       >
-        <Clock aria-hidden className="mr-2 size-4 shrink-0 text-fg-subtle" />
+        <HugeiconsIcon icon={Clock01Icon} aria-hidden className="mr-2 size-4 shrink-0 text-fg-subtle" />
         {segments.map((seg, i) => {
           const n = parts[seg]
           const isPeriod = seg === 'period'
@@ -336,14 +337,14 @@ export function TimeField({
             }}
             className="ml-1.5 grid size-6 shrink-0 place-items-center rounded-sm text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <X className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
           </button>
         )}
         {!(clearable && filled && !disabled) && <span className="w-1.5" />}
       </div>
       {(message || hint) && (
         <p id={msgId} aria-live="polite" className={cx('flex items-start gap-1.5 text-xs', message ? 'text-error' : 'text-fg-subtle')}>
-          {message && <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />}
+          {message && <HugeiconsIcon icon={AlertCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />}
           {message || hint}
         </p>
       )}

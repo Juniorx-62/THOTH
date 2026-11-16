@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, Copy, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -46,7 +47,7 @@ export function CopyButton({
     timer.current = setTimeout(() => setStatus('idle'), 1600)
   }
 
-  const Icon = status === 'copied' ? Check : status === 'failed' ? X : Copy
+  const Icon = status === 'copied' ? Tick02Icon : status === 'failed' ? Cancel01Icon : Copy01Icon
   const text = status === 'copied' ? 'Copiado' : status === 'failed' ? 'Falhou' : label
 
   return (
@@ -77,7 +78,7 @@ export function CopyButton({
             transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             className="absolute inset-0 grid place-items-center"
           >
-            <Icon className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={Icon} className="size-3.5" aria-hidden />
           </motion.span>
         </AnimatePresence>
       </span>

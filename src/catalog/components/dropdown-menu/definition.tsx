@@ -1,4 +1,5 @@
-import { Archive, ChevronDown, Copy, FolderInput, Pencil, Share2, Trash2 } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArchiveIcon, ArrowDown01Icon, Copy01Icon, Delete02Icon, FolderImportIcon, PencilEdit01Icon, Share08Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
@@ -47,14 +48,14 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
     const k = (s: string) => (shortcuts ? s : undefined)
     const items: MenuEntry[] = [
       { type: 'label', label: 'Projeto' },
-      { label: 'Renomear', icon: <Pencil />, shortcut: k('R'), onSelect: () => setLast('Renomear') },
-      { label: 'Duplicar', icon: <Copy />, shortcut: k('⌘D'), onSelect: () => setLast('Duplicar') },
+      { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: k('R'), onSelect: () => setLast('Renomear') },
+      { label: 'Duplicar', icon: <HugeiconsIcon icon={Copy01Icon} aria-hidden />, shortcut: k('⌘D'), onSelect: () => setLast('Duplicar') },
       ...(submenus
         ? ([
             {
               type: 'submenu',
               label: 'Mover para',
-              icon: <FolderInput />,
+              icon: <HugeiconsIcon icon={FolderImportIcon} aria-hidden />,
               items: [
                 { type: 'label', label: 'Pastas' },
                 { label: 'Design', onSelect: () => setLast('Mover para Design') },
@@ -66,7 +67,7 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
             {
               type: 'submenu',
               label: 'Compartilhar',
-              icon: <Share2 />,
+              icon: <HugeiconsIcon icon={Share08Icon} aria-hidden />,
               items: [
                 { label: 'Copiar link', onSelect: () => setLast('Copiar link') },
                 { label: 'Convidar pessoas…', onSelect: () => setLast('Convidar pessoas') },
@@ -74,7 +75,7 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
               ],
             },
           ] as MenuEntry[])
-        : ([{ label: 'Compartilhar', icon: <Share2 />, onSelect: () => setLast('Compartilhar') }] as MenuEntry[])),
+        : ([{ label: 'Compartilhar', icon: <HugeiconsIcon icon={Share08Icon} aria-hidden />, onSelect: () => setLast('Compartilhar') }] as MenuEntry[])),
       ...(checkboxes
         ? ([
             { type: 'separator' },
@@ -83,13 +84,13 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
           ] as MenuEntry[])
         : []),
       { type: 'separator' },
-      { label: 'Arquivar', icon: <Archive />, disabled: true, onSelect: () => {} },
-      { label: 'Excluir', icon: <Trash2 />, shortcut: k('⌫'), destructive: true, onSelect: () => setLast('Excluir') },
+      { label: 'Arquivar', icon: <HugeiconsIcon icon={ArchiveIcon} aria-hidden />, disabled: true, onSelect: () => {} },
+      { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, shortcut: k('⌫'), destructive: true, onSelect: () => setLast('Excluir') },
     ]
     return (
       <div className="flex flex-col items-center gap-3">
         <DropdownMenu items={items} side={side} align={align}>
-          <Button variant="secondary" rightIcon={<ChevronDown />}>
+          <Button variant="secondary" rightIcon={<HugeiconsIcon icon={ArrowDown01Icon} aria-hidden />}>
             Ações
           </Button>
         </DropdownMenu>
@@ -100,7 +101,7 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
     )
   },
   usage: (p) =>
-    `import { DropdownMenu, type MenuEntry } from './DropdownMenu'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <Pencil />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n  { label: 'Excluir', icon: <Trash2 />, destructive: true, onSelect: remove },\n]\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n  { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: remove },\n]\n\n` +
     jsx('DropdownMenu', { items: raw('items'), side: p.side, align: p.align }, { defaults: { side: 'bottom', align: 'start' }, children: '<Button>Ações</Button>' }),
   a11y: [
     '↑ ↓ Home End movem, Enter ou Espaço acionam e Esc fecha um nível, devolvendo o foco para onde você estava.',

@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
-import { X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -141,7 +142,7 @@ export function Dialog({
                   aria-label="Fechar"
                   className="-mt-0.5 -mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <X className="size-4" aria-hidden />
+                  <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
                 </button>
                 )}
               </header>

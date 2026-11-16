@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowLeft, ChevronDown, ChevronUp, Inbox, Paperclip, Search } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon, ArrowLeft02Icon, ArrowUp01Icon, AttachmentIcon, InboxIcon, Search01Icon } from '@hugeicons/core-free-icons'
 import { Avatar as PersonAvatar } from '../../components/avatar/Avatar'
 import { StatusBadge, type BadgeTone } from '../../components/badge/StatusBadge'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -13,6 +14,8 @@ interface Request {
   id: string
   subject: string
   requester: string
+  /** Requester photo URL; without one the avatar shows initials. */
+  photo?: string
   company: string
   status: Status
   age: string
@@ -26,6 +29,7 @@ const requests: Request[] = [
     id: 'R-1042',
     subject: 'Notas fiscais saem com o CNPJ errado',
     requester: 'Juliana Costa',
+    photo: '/fotos/pessoas/juliana.webp',
     company: 'Contabilidade Ramos',
     status: 'open',
     age: '12 min',
@@ -39,6 +43,7 @@ const requests: Request[] = [
     id: 'R-1041',
     subject: 'Login com SSO sempre volta para a tela de entrada',
     requester: 'Marcos Oliveira',
+    photo: '/fotos/pessoas/marcos.webp',
     company: 'Clínica Bem Viver',
     status: 'open',
     age: '1 h',
@@ -49,6 +54,7 @@ const requests: Request[] = [
     id: 'R-1039',
     subject: 'A exportação em CSV está sem a coluna “equipe”',
     requester: 'Beatriz Santos',
+    photo: '/fotos/pessoas/beatriz.webp',
     company: 'Escola Horizonte',
     status: 'waiting',
     age: '3 h',
@@ -61,6 +67,7 @@ const requests: Request[] = [
     id: 'R-1036',
     subject: 'Pedido: tema escuro no portal do cliente',
     requester: 'Fernanda Rocha',
+    photo: '/fotos/pessoas/fernanda.webp',
     company: 'Agência Maré',
     status: 'waiting',
     age: '1 dia',
@@ -70,6 +77,7 @@ const requests: Request[] = [
     id: 'R-1031',
     subject: 'Webhook para de tentar depois de 3 falhas',
     requester: 'Thiago Almeida',
+    photo: '/fotos/pessoas/thiago.webp',
     company: 'Transportes Serra',
     status: 'resolved',
     age: '2 dias',
@@ -83,6 +91,7 @@ const requests: Request[] = [
     id: 'R-1027',
     subject: 'Incluir um segundo contato de cobrança',
     requester: 'Patrícia Gomes',
+    photo: '/fotos/pessoas/patricia.webp',
     company: 'Editora Farol',
     status: 'resolved',
     age: '4 dias',
@@ -150,7 +159,7 @@ export default function MasterDetailLayout() {
               <span className="font-mono text-2xs text-fg-subtle tabular-nums">{visible.length} exibidos</span>
             </div>
             <label className="flex h-8 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-sm focus-within:border-ring">
-              <Search className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+              <HugeiconsIcon icon={Search01Icon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
               <span className="sr-only">Buscar chamados</span>
               <input
                 value={query}
@@ -175,7 +184,7 @@ export default function MasterDetailLayout() {
           </header>
           {visible.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-              <Inbox className="size-5 text-fg-subtle" aria-hidden />
+              <HugeiconsIcon icon={InboxIcon} className="size-5 text-fg-subtle" aria-hidden />
               <p className="text-sm font-medium">Nenhum chamado encontrado</p>
               <p className="text-xs text-fg-muted">Escolha outra situação ou limpe a busca.</p>
             </div>
@@ -205,7 +214,7 @@ export default function MasterDetailLayout() {
                         <span className="truncate">
                           {r.requester} · {r.company}
                         </span>
-                        {r.attachments ? <Paperclip className="size-3 shrink-0 text-fg-subtle" aria-label={`Anexos: ${r.attachments}`} /> : null}
+                        {r.attachments ? <HugeiconsIcon icon={AttachmentIcon} className="size-3 shrink-0 text-fg-subtle" aria-label={`Anexos: ${r.attachments}`} /> : null}
                         <span className="ml-auto shrink-0">
                           <StatusBadge tone={statusInfo[r.status].tone} dot>
                             {r.status === 'waiting' ? 'Pendente' : statusInfo[r.status].label}
@@ -231,7 +240,7 @@ export default function MasterDetailLayout() {
                   aria-label="Voltar para os chamados"
                   className="-ml-1 grid size-8 shrink-0 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg @3xl:hidden"
                 >
-                  <ArrowLeft className="size-4" />
+                  <HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden className="size-4" />
                 </button>
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <span className="font-mono text-2xs text-fg-subtle">{current.id}</span>
@@ -251,7 +260,7 @@ export default function MasterDetailLayout() {
                     onClick={() => select(visible[index - 1].id)}
                     className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg disabled:opacity-35"
                   >
-                    <ChevronUp className="size-4" />
+                    <HugeiconsIcon icon={ArrowUp01Icon} aria-hidden className="size-4" />
                   </button>
                   <button
                     type="button"
@@ -260,14 +269,14 @@ export default function MasterDetailLayout() {
                     onClick={() => select(visible[index + 1].id)}
                     className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg disabled:opacity-35"
                   >
-                    <ChevronDown className="size-4" />
+                    <HugeiconsIcon icon={ArrowDown01Icon} aria-hidden className="size-4" />
                   </button>
                 </div>
               </header>
 
               <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 @3xl:px-6">
                 <div className="mb-5 flex items-center gap-3">
-                  <PersonAvatar name={current.requester} size="md" />
+                  <PersonAvatar name={current.requester} src={current.photo} size="md" />
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate text-sm font-medium">{current.requester}</span>
                     <span className="truncate text-xs text-fg-subtle">{current.company} · aberto há {current.age}</span>
@@ -312,7 +321,7 @@ export default function MasterDetailLayout() {
             </>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-              <Inbox className="size-6 text-fg-subtle" aria-hidden />
+              <HugeiconsIcon icon={InboxIcon} className="size-6 text-fg-subtle" aria-hidden />
               <p className="text-sm font-medium">Selecione um chamado</p>
               <p className="text-xs text-fg-muted">A conversa aparece aqui. Use ↑ ↓ para percorrer a lista.</p>
             </div>

@@ -1,5 +1,6 @@
 import { Fragment, useState, type ReactNode } from 'react'
-import { ChevronRight, Ellipsis } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight01Icon, MoreHorizontalIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -29,7 +30,7 @@ export function Breadcrumbs({ items, separator = 'chevron', maxItems = 0, render
 
   const sep =
     separator === 'chevron' ? (
-      <ChevronRight className="size-3.5 text-fg-subtle/70" aria-hidden />
+      <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 text-fg-subtle/70" aria-hidden />
     ) : (
       <span aria-hidden className="text-fg-subtle/70">
         {separator === 'slash' ? '/' : '·'}
@@ -51,7 +52,7 @@ export function Breadcrumbs({ items, separator = 'chevron', maxItems = 0, render
                     aria-label="Mostrar o caminho completo"
                     className="grid size-6 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                   >
-                    <Ellipsis className="size-4" aria-hidden />
+                    <HugeiconsIcon icon={MoreHorizontalIcon} className="size-4" aria-hidden />
                   </button>
                 ) : last || !crumb.href ? (
                   <span

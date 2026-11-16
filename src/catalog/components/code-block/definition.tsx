@@ -83,7 +83,7 @@ const html = `<!doctype html>
 
 const terminal = `# Instale as dependências e rode o projeto
 bun install
-bun add motion lucide-react
+bun add motion @hugeicons/react @hugeicons/core-free-icons
 bun run dev --port 3000
 `
 

@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Database, Download, HardDrive, History, RotateCcw, Trash2, Upload } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { DatabaseIcon, Delete02Icon, Download01Icon, HardDriveIcon, HistoryIcon, UndoIcon, Upload01Icon } from '@hugeicons/core-free-icons'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { ThothLogo } from '~/components/brand/Logo'
 import { Button, Dialog, Progress, RadioGroup, Switch, useToast } from '~/components/ui'
@@ -8,6 +9,7 @@ import { createBackup, estimateStorage, resetAllData, restoreBackup } from '~/da
 import { getBackend } from '~/data/persistence'
 import { clearHistory, useHistory } from '~/data/stores/history'
 import { clearSeededReferences, useReferences } from '~/data/stores/references'
+import { setThemePreference } from '~/components/app/preferences'
 import { updateSettings, useSettings } from '~/data/stores/settings'
 import type { MotionPreference, PreviewBackground, ThemePreference } from '~/data/types'
 import { downloadFile, formatBytes, pluralize } from '~/lib/utils'
@@ -95,7 +97,7 @@ function SettingsPage() {
           orientation="horizontal"
           variant="cards"
           value={settings.theme}
-          onValueChange={(v) => updateSettings({ theme: v as ThemePreference })}
+          onValueChange={(v) => setThemePreference(v as ThemePreference)}
           options={[
             { value: 'dark', label: 'Escuro', description: 'Carvão e papiro' },
             { value: 'light', label: 'Claro', description: 'Papiro e tinta' },
@@ -144,7 +146,7 @@ function SettingsPage() {
       <Section title="Dados" description="Tudo o que você cria no THOTH fica guardado neste navegador. Para levar seus dados a outro navegador ou computador, exporte uma cópia de segurança.">
         <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
           <div className="flex items-center gap-3">
-            <Database className="size-4 text-fg-subtle" aria-hidden />
+            <HugeiconsIcon icon={DatabaseIcon} className="size-4 text-fg-subtle" aria-hidden />
             <span className="text-sm text-fg">Armazenamento</span>
             <span className="ml-auto font-mono text-xs text-fg-muted">{driver}</span>
           </div>
@@ -159,17 +161,17 @@ function SettingsPage() {
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button leftIcon={<Download />} onClick={() => void exportData()} loading={busy}>
+          <Button leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => void exportData()} loading={busy}>
             Exportar cópia de segurança
           </Button>
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void importData(e.target.files?.[0])} />
-          <Button variant="secondary" leftIcon={<Upload />} onClick={() => fileRef.current?.click()} disabled={busy}>
+          <Button variant="secondary" leftIcon={<HugeiconsIcon icon={Upload01Icon} aria-hidden />} onClick={() => fileRef.current?.click()} disabled={busy}>
             Restaurar cópia de segurança
           </Button>
         </div>
         <div className="flex flex-col divide-y divide-border rounded-xl border border-border">
           <div className="flex flex-wrap items-center gap-3 p-3">
-            <History className="size-4 text-fg-subtle" aria-hidden />
+            <HugeiconsIcon icon={HistoryIcon} className="size-4 text-fg-subtle" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="text-sm text-fg">Histórico do que você abriu</span>
               <span className="text-xs text-fg-subtle">
@@ -181,7 +183,7 @@ function SettingsPage() {
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-3 p-3">
-            <HardDrive className="size-4 text-fg-subtle" aria-hidden />
+            <HugeiconsIcon icon={HardDriveIcon} className="size-4 text-fg-subtle" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="text-sm text-fg">Referências de exemplo</span>
               <span className="text-xs text-fg-subtle">{pluralize(seeded, 'referência que já vem', 'referências que já vêm')} com o THOTH, em Inspirações.</span>
@@ -191,12 +193,12 @@ function SettingsPage() {
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-3 p-3">
-            <RotateCcw className="size-4 text-error" aria-hidden />
+            <HugeiconsIcon icon={UndoIcon} className="size-4 text-error" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="text-sm text-fg">Voltar o THOTH ao padrão</span>
               <span className="text-xs text-fg-subtle">Apaga favoritos, referências, imagens, trechos salvos, conjuntos de tokens e configurações.</span>
             </div>
-            <Button variant="destructive" size="sm" leftIcon={<Trash2 />} onClick={() => setConfirmReset(true)}>
+            <Button variant="destructive" size="sm" leftIcon={<HugeiconsIcon icon={Delete02Icon} aria-hidden />} onClick={() => setConfirmReset(true)}>
               Voltar ao padrão…
             </Button>
           </div>

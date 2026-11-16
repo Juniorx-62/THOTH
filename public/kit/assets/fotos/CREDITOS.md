@@ -21,3 +21,7 @@ Arquivos: `nome.jpg` (1400 × 933, lightbox e carrossel), `nome-p.jpg` (480 × 3
 | arvore-lago | [Árvore dentro do lago](https://unsplash.com/photos/KonWFWUaAuk) | Ken Cheung |
 | canyon-estrelas | [Cânion sob as estrelas](https://unsplash.com/photos/03Pv2Ikm5Hk) | John Fowler |
 | baloes | [Balões na Capadócia](https://unsplash.com/photos/t7YycgAoVSw) | Daniela Cuevas |
+
+## Miniaturas no THOTH
+
+No THOTH, as miniaturas `nome-p.jpg` têm 960 × 640 (o dobro das originais), reduzidas de `nome.jpg` com o filtro Lanczos e qualidade de JPEG perto de 80, para ficarem nítidas em telas de alta densidade. O enquadramento é o mesmo.

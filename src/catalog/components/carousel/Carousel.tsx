@@ -1,5 +1,6 @@
 import { Children, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, ArrowRight01Icon, PauseIcon, PlayIcon } from '@hugeicons/core-free-icons'
 import { useReducedMotionConfig } from 'motion/react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -212,16 +213,16 @@ export function Carousel({
           <div className="min-w-0 flex-1">{title}</div>
           {autoplay && pages > 1 && (
             <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pausar a troca automática' : 'Retomar a troca automática'} className={button}>
-              {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
+              {playing ? <HugeiconsIcon icon={PauseIcon} aria-hidden /> : <HugeiconsIcon icon={PlayIcon} aria-hidden />}
             </button>
           )}
           {showArrows && pages > 1 && (
             <>
               <button type="button" aria-controls={`${uid}-track`} aria-label="Slide anterior" disabled={atStart} onClick={() => goTo(index - 1)} className={button}>
-                <ChevronLeft aria-hidden />
+                <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />
               </button>
               <button type="button" aria-controls={`${uid}-track`} aria-label="Próximo slide" disabled={atEnd} onClick={() => goTo(index + 1)} className={button}>
-                <ChevronRight aria-hidden />
+                <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />
               </button>
             </>
           )}

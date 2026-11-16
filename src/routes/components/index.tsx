@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { useMemo, type ReactNode } from 'react'
-import { Search, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
 import { componentCategories } from '~/catalog/categories'
 import { Page, PageHeader } from '~/components/app/PageHeader'
@@ -70,7 +71,7 @@ function LibraryPage() {
               <li key={c.id}>
                 <CategoryButton
                   label={c.name}
-                  icon={<c.icon className="size-3.5" aria-hidden />}
+                  icon={<HugeiconsIcon icon={c.icon} className="size-3.5" aria-hidden />}
                   count={counts.get(c.id) ?? 0}
                   active={category === c.id}
                   onClick={() => setSearch({ category: c.id })}
@@ -88,7 +89,7 @@ function LibraryPage() {
               onChange={(e) => setSearch({ q: e.target.value || undefined })}
               placeholder={activeCategory ? `Buscar em ${activeCategory.name}…` : 'Buscar por nome, etiqueta ou descrição…'}
               aria-label="Buscar componentes"
-              leading={<Search />}
+              leading={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
               trailing={
                 q ? (
                   <button
@@ -97,7 +98,7 @@ function LibraryPage() {
                     onClick={() => setSearch({ q: undefined })}
                     className="grid size-6 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
                   >
-                    <X className="size-3.5" />
+                    <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3.5" />
                   </button>
                 ) : undefined
               }
@@ -116,7 +117,7 @@ function LibraryPage() {
           {results.length === 0 ? (
             <EmptyState
               variant="dashed"
-              icon={<Search />}
+              icon={<HugeiconsIcon icon={Search01Icon} aria-hidden />}
               title={q ? `Nenhum componente encontrado para “${q}”` : 'Ainda não há componentes nesta categoria'}
               description={
                 q

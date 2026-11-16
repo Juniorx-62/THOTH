@@ -226,6 +226,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Cards in long grids of live previews: while off screen they skip style,
+   layout and paint, so theme switches and sidebar resizes only pay for the
+   cards you can see. `auto` remembers each card's last rendered height. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+/* Scaled-down previews inside cards are pictures, not places to scroll:
+   no scrollbars, even when the demo inside has its own scroll area. */
+.still-preview,
+.still-preview * {
+  scrollbar-width: none !important;
+}
+.still-preview::-webkit-scrollbar,
+.still-preview *::-webkit-scrollbar {
+  display: none;
+}
+
 @utility text-balance {
   text-wrap: balance;
 }

@@ -1,6 +1,8 @@
-import { useId } from 'react'
+import { useId, type PointerEvent } from 'react'
 import type { Control } from '~/catalog/types'
 import { Input, Select, Switch, Tabs } from '~/components/ui'
+import { beginScrub } from '~/features/inspector/scrub'
+import { ScrubInput } from '~/features/inspector/ScrubInput'
 import { cn } from '~/lib/utils'
 
 interface ControlFieldProps {
@@ -28,9 +30,23 @@ export function ControlField({ name, control, value, onChange }: ControlFieldPro
     )
   }
 
+  // Numbers change by dragging the label sideways (Shift ×10, Alt ×0.1), like Figma.
+  const number = control.type === 'number' ? control : null
+  const step = number?.step ?? 1
+  const sensitivity = number ? Math.min(8, Math.max(1, 240 / Math.max(1, (number.max - number.min) / step))) : 2
+  const scrubLabel = (e: PointerEvent<HTMLLabelElement>) => {
+    if (!number || (e.pointerType === 'mouse' && e.button !== 0)) return
+    beginScrub(e.nativeEvent, e.currentTarget, { value: () => Number(value), onChange, step, min: number.min, max: number.max, sensitivity })
+  }
+
   const label = (
     <div className="flex items-baseline justify-between gap-2">
-      <label htmlFor={id} className="text-sm text-fg">
+      <label
+        htmlFor={id}
+        onPointerDown={number ? scrubLabel : undefined}
+        title={number ? 'Arraste para os lados para mudar o valor' : undefined}
+        className={cn('text-sm text-fg', number && 'cursor-ew-resize touch-pan-y select-none')}
+      >
         {control.label}
       </label>
       <code className="font-mono text-2xs text-fg-subtle">{name}</code>
@@ -69,11 +85,20 @@ export function ControlField({ name, control, value, onChange }: ControlFieldPro
             onChange={(e) => onChange(Number(e.target.value))}
             className="h-1.5 min-w-0 flex-1 cursor-pointer accent-primary"
           />
-          <span className="w-16 shrink-0 text-right font-mono text-xs text-fg-muted tabular-nums">
-            {Number(value)}
-            {/* Unidades com letras levam espaço ("300 ms"); símbolos ficam colados ("50%", "45°"). */}
-            {control.unit ? (/^[a-z]/i.test(control.unit) ? ` ${control.unit}` : control.unit) : ''}
-          </span>
+          <ScrubInput
+            value={Number(value)}
+            unit={control.unit}
+            suffix={control.unit}
+            min={control.min}
+            max={control.max}
+            step={step}
+            sensitivity={sensitivity}
+            comma
+            onChange={onChange}
+            aria-label={`${control.label}: valor exato`}
+            title="Digite o valor, arraste para os lados ou use as setas ↑ ↓"
+            className={control.unit ? 'w-20 shrink-0' : 'w-16 shrink-0'}
+          />
         </div>
       )}
       {control.type === 'color' && (

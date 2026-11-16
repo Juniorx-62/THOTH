@@ -1,4 +1,5 @@
-import { CircleCheck, Clock3, Rocket, TriangleAlert } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, CheckmarkCircle02Icon, Clock01Icon, Rocket01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, toneOptions, useSyncedState } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { StatusBadge, type BadgeAppearance, type BadgeTone } from './StatusBadge'
@@ -19,12 +20,12 @@ interface BadgeDemoProps {
   icon: boolean
 }
 
-const badgeIcons: Partial<Record<BadgeTone, typeof CircleCheck>> = {
-  success: CircleCheck,
-  warning: TriangleAlert,
-  error: TriangleAlert,
-  info: Clock3,
-  primary: Rocket,
+const badgeIcons: Partial<Record<BadgeTone, typeof CheckmarkCircle02Icon>> = {
+  success: CheckmarkCircle02Icon,
+  warning: Alert02Icon,
+  error: Alert02Icon,
+  info: Clock01Icon,
+  primary: Rocket01Icon,
 }
 
 export const statusBadgeDefinition = defineComponent<BadgeDemoProps>({
@@ -58,9 +59,9 @@ export const statusBadgeDefinition = defineComponent<BadgeDemoProps>({
     { name: 'Contorno', props: { appearance: 'outline' } },
   ],
   Preview: ({ label, tone, appearance, size, dot, icon }) => {
-    const Icon = badgeIcons[tone] ?? Clock3
+    const Icon = badgeIcons[tone] ?? Clock01Icon
     return (
-      <StatusBadge tone={tone} appearance={appearance} size={size} dot={!icon && dot !== 'none' ? (dot === 'pulse' ? 'pulse' : true) : undefined} icon={icon ? <Icon /> : undefined}>
+      <StatusBadge tone={tone} appearance={appearance} size={size} dot={!icon && dot !== 'none' ? (dot === 'pulse' ? 'pulse' : true) : undefined} icon={icon ? <HugeiconsIcon icon={Icon} aria-hidden /> : undefined}>
         {label}
       </StatusBadge>
     )
@@ -92,14 +93,20 @@ interface AvatarDemoProps {
   max: number
 }
 
-/* A generated portrait placeholder — no third-party photos. */
-const portrait =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E4FA3"/><stop offset="1" stop-color="#C9973B"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="25" r="11" fill="#F2EDE2" fill-opacity=".9"/><path d="M12 64c2-14 10-21 20-21s18 7 20 21z" fill="#F2EDE2" fill-opacity=".9"/></svg>`,
-  )
+/* Demo photos (public/fotos/pessoas). Pedro has none, so the group also shows the initials fallback. */
+const team = [
+  { name: 'Ana Souza', src: '/fotos/pessoas/ana.webp' },
+  { name: 'Rafael Lima', src: '/fotos/pessoas/rafael.webp' },
+  { name: 'Beatriz Costa', src: '/fotos/pessoas/beatriz.webp' },
+  { name: 'Lucas Oliveira', src: '/fotos/pessoas/lucas.webp' },
+  { name: 'Mariana Alves', src: '/fotos/pessoas/mariana.webp' },
+  { name: 'Pedro Santos' },
+  { name: 'Juliana Rocha', src: '/fotos/pessoas/juliana.webp' },
+  { name: 'Thiago Martins', src: '/fotos/pessoas/thiago.webp' },
+]
 
-const team = ['Ana Souza', 'Rafael Lima', 'Beatriz Costa', 'Lucas Oliveira', 'Mariana Alves', 'Pedro Santos', 'Juliana Rocha', 'Thiago Martins']
+/** Photo of the person typed in the Name control (by first name); anyone else gets Ana's. */
+const photoFor = (name: string) => team.find((p) => p.src && p.name.split(' ')[0] === name.trim().split(' ')[0])?.src ?? team[0].src
 
 export const avatarDefinition = defineComponent<AvatarDemoProps>({
   id: 'avatar',
@@ -110,7 +117,7 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
   addedAt: '2026-11-15T09:05:00Z',
   files: [{ name: 'Avatar.tsx', path: 'components/avatar/Avatar.tsx' }],
   reference: { label: 'MDN: role="img"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/img_role' },
-  defaultProps: { name: 'Ana Souza', size: 'lg', shape: 'circle', status: 'online', image: 'none', stack: false, max: 4 },
+  defaultProps: { name: 'Ana Souza', size: 'lg', shape: 'circle', status: 'online', image: 'photo', stack: false, max: 4 },
   controls: {
     name: { type: 'text', label: 'Nome' },
     size: { type: 'segmented', label: 'Tamanho', options: options('xs', 'sm', 'md', 'lg', 'xl') },
@@ -124,7 +131,7 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
     { name: 'Iniciais', props: { image: 'none', status: 'none' } },
     { name: 'Foto e presença', props: { image: 'photo', status: 'online' } },
     { name: 'Imagem quebrada', props: { image: 'broken', status: 'away' } },
-    { name: 'Empresa (quadrado)', props: { name: 'Estúdio Norte', shape: 'square', status: 'none' } },
+    { name: 'Empresa (quadrado)', props: { name: 'Estúdio Norte', shape: 'square', status: 'none', image: 'none' } },
     { name: 'Grupo da equipe', props: { stack: true, size: 'sm', max: 4 } },
   ],
   states: [
@@ -138,7 +145,7 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
     if (stack) {
       return (
         <AvatarStack
-          people={team.map((n, i) => ({ name: n, src: image === 'photo' && i % 3 === 0 ? portrait : undefined }))}
+          people={team.map((p) => ({ name: p.name, src: image === 'photo' ? p.src : image === 'broken' ? '/does-not-exist.png' : undefined }))}
           max={more ? team.length : max}
           size={size}
           onMore={() => setMore(true)}
@@ -146,7 +153,7 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
         />
       )
     }
-    const src = image === 'photo' ? portrait : image === 'broken' ? '/does-not-exist.png' : undefined
+    const src = image === 'photo' ? photoFor(name) : image === 'broken' ? '/does-not-exist.png' : undefined
     return <Avatar name={name || 'Sem nome'} src={src} size={size} shape={shape} status={status === 'none' ? undefined : status} />
   },
   usage: (p) =>

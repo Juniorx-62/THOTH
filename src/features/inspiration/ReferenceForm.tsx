@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react'
-import { ImagePlus, Link2, Trash2, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Delete02Icon, ImageAdd01Icon, Link02Icon } from '@hugeicons/core-free-icons'
 import { referenceCategories } from '~/catalog/categories'
 import { Button, Dialog, Field, Input, Select, Textarea, useToast } from '~/components/ui'
 import { createReference, deleteAsset, storeReferenceImage, updateReference, type ReferenceInput } from '~/data/stores/references'
@@ -39,7 +40,7 @@ function TagInput({ value, onChange, id, describedBy }: { value: string[]; onCha
         <span key={t} className="inline-flex h-5 items-center gap-1 rounded bg-muted pr-0.5 pl-1.5 text-xs text-fg">
           {t}
           <button type="button" aria-label={`Remover a etiqueta ${t}`} onClick={() => onChange(value.filter((x) => x !== t))} className="grid size-4 place-items-center rounded text-fg-subtle hover:text-fg">
-            <X className="size-3" />
+            <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3" />
           </button>
         </span>
       ))}
@@ -181,7 +182,7 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
           {(f) => <Input {...f} data-autofocus invalid={!!errors.title} value={values.title} onChange={(e) => set('title', e.target.value)} placeholder="Linear: lista de tarefas" />}
         </Field>
         <Field label="Link da página" required error={errors.url}>
-          {(f) => <Input {...f} invalid={!!errors.url} type="url" leading={<Link2 />} value={values.url} onChange={(e) => set('url', e.target.value)} placeholder="https://" />}
+          {(f) => <Input {...f} invalid={!!errors.url} type="url" leading={<HugeiconsIcon icon={Link02Icon} aria-hidden />} value={values.url} onChange={(e) => set('url', e.target.value)} placeholder="https://" />}
         </Field>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
@@ -217,7 +218,7 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
                     type="button"
                     size="sm"
                     variant="secondary"
-                    leftIcon={<Trash2 />}
+                    leftIcon={<HugeiconsIcon icon={Delete02Icon} aria-hidden />}
                     className="absolute top-2 right-2"
                     onClick={() => set('image', undefined)}
                   >
@@ -226,7 +227,7 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
                 </>
               ) : (
                 <button type="button" onClick={() => fileRef.current?.click()} className="flex flex-col items-center gap-1.5 p-6 text-center text-sm text-fg-muted hover:text-fg">
-                  <ImagePlus className="size-5" aria-hidden />
+                  <HugeiconsIcon icon={ImageAdd01Icon} className="size-5" aria-hidden />
                   {uploading ? 'Processando…' : 'Arraste uma imagem, cole uma captura de tela (Ctrl/⌘ V) ou clique para escolher um arquivo'}
                   <span className="text-xs text-fg-subtle">PNG, JPG, WebP, GIF ou SVG · até 15 MB · fica guardada só neste navegador</span>
                 </button>

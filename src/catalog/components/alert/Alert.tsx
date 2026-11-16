@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, AlertCircleIcon, Cancel01Icon, CheckmarkCircle02Icon, InformationCircleIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -39,11 +40,11 @@ const appearances: Record<AlertAppearance, Record<AlertTone, string>> = {
 }
 
 const defaultIcons: Record<AlertTone, ReactNode> = {
-  info: <Info />,
-  success: <CircleCheck />,
-  warning: <TriangleAlert />,
-  error: <CircleAlert />,
-  neutral: <Info />,
+  info: <HugeiconsIcon icon={InformationCircleIcon} aria-hidden />,
+  success: <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden />,
+  warning: <HugeiconsIcon icon={Alert02Icon} aria-hidden />,
+  error: <HugeiconsIcon icon={AlertCircleIcon} aria-hidden />,
+  neutral: <HugeiconsIcon icon={InformationCircleIcon} aria-hidden />,
 }
 
 export interface AlertProps {
@@ -110,7 +111,7 @@ export function Alert({
             !compact && '-mt-0.5',
           )}
         >
-          <X className="size-3.5" aria-hidden />
+          <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
         </button>
       )}
     </div>

@@ -1,7 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useDragControls } from 'motion/react'
-import { ChevronDown, ChevronUp, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon, ArrowUp01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -183,10 +184,10 @@ export function Drawer({
                   <div className="-my-0.5 flex shrink-0 items-center gap-0.5">
                     {position && <span className="mr-1 font-mono text-2xs text-fg-subtle tabular-nums">{position}</span>}
                     <button type="button" aria-label="Item anterior" disabled={!onPrevious} onClick={onPrevious} className={stepButton}>
-                      <ChevronUp className="size-4" aria-hidden />
+                      <HugeiconsIcon icon={ArrowUp01Icon} className="size-4" aria-hidden />
                     </button>
                     <button type="button" aria-label="Próximo item" disabled={!onNext} onClick={onNext} className={stepButton}>
-                      <ChevronDown className="size-4" aria-hidden />
+                      <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" aria-hidden />
                     </button>
                     <span aria-hidden className="mx-1 h-4 w-px bg-border" />
                   </div>
@@ -198,7 +199,7 @@ export function Drawer({
                   aria-label="Fechar"
                   className="-mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <X className="size-4" aria-hidden />
+                  <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
                 </button>
                 )}
               </header>

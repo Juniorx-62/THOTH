@@ -88,7 +88,7 @@ TanStack Start, com file routes em `src/routes` (`routeTree.gen.ts` é gerado au
 | `index.tsx` | `/` | Início: o que é o THOTH, como funciona, vitrine ao vivo e o espaço pessoal |
 | `components/index.tsx`, `components/$componentId.tsx` | `/components`, `/components/:id` | `?category=&q=` validados |
 | `kit/index.tsx`, `kit/$kitId.tsx` | `/kit`, `/kit/:id` | Kit HTML; `?group=&q=` |
-| `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | Área de testes; `?props=` guarda as propriedades alteradas, então o link reabre a mesma configuração |
+| `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | Área de testes; `?props=` guarda as propriedades alteradas e `?w=&h=` o tamanho da prévia, então o link reabre a mesma configuração. O inspetor fica em `src/features/inspector/` |
 | `animations/index.tsx`, `animations/$animationId.tsx` | `/animations` | `?category=` |
 | `design-system.tsx` | `/design-system` | `?tab=colors\|typography\|spacing\|appearance` |
 | `layouts/index.tsx`, `layouts/$layoutId.tsx` | `/layouts` | |
@@ -103,7 +103,7 @@ Rotas dinâmicas usam `loader` (404 real via `notFound()` para ids inexistentes)
 Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio UI kit do app**: `src/components/ui/index.ts` os reexporta. Isso significa que:
 
 - o código exibido na biblioteca é exatamente o que roda no app;
-- cada arquivo é autocontido (importa só `react`, `lucide-react`, `motion/react` e, nos flutuantes, `../_shared/floating`), então pode ser copiado para outro projeto;
+- cada arquivo é autocontido (importa só `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e, nos flutuantes, `../_shared/floating`), então pode ser copiado para outro projeto;
 - as dependências mostradas são detectadas lendo os imports reais (`lib/code/dependencies.ts`).
 
 `definition.tsx` contém apenas os metadados do catálogo: descrição, categoria, tags, schema de controles, variantes, estados, gerador de snippet, referência e notas de acessibilidade.

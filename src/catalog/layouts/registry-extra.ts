@@ -141,7 +141,7 @@ export const extraLayouts: LayoutDefinition[] = [
     addedAt: ADDED_BATCH_7,
     grid: 'Até 1152 px · galeria e compra em 2 colunas a partir de 672 px (1,1fr / 1fr a partir de 1024 px) · relacionados em 4 colunas ou rolagem horizontal',
     structure: [
-      { name: 'Galeria', detail: 'Foto principal com anterior e próxima e quatro miniaturas; a foto acompanha a cor escolhida.' },
+      { name: 'Galeria', detail: 'Foto principal com anterior e próxima e uma miniatura para cada foto; cada cor tem as próprias fotos.' },
       { name: 'Preço', detail: 'Preço antigo, desconto, preço atual, parcelas sem juros e o valor no Pix.' },
       { name: 'Cor, tamanho e quantidade', detail: 'Tamanhos esgotados ficam riscados e bloqueados; sem tamanho, Adicionar à sacola mostra o erro e leva o foco até ele. O estoque baixo aparece em destaque.' },
       { name: 'Frete por CEP', detail: 'Máscara 00000-000, validação, carregamento e opções de entrega por região, com frete grátis acima de R$ 299,00.' },

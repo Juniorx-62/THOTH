@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { createPersistentStore, useStore } from '../store'
 import type { Settings } from '../types'
 
@@ -40,6 +41,28 @@ export function updateSettings(patch: Partial<Settings>) {
   }
 }
 
+/** Every setting. Re-renders on any change: prefer useSetting for a single value. */
 export function useSettings() {
   return useStore(settingsStore)
+}
+
+/**
+ * One setting. The component re-renders only when this value changes, so
+ * toggling the sidebar doesn't re-render everything that reads the theme.
+ */
+export function useSetting<K extends keyof Settings>(key: K): Settings[K] {
+  return useSyncExternalStore(
+    settingsStore.subscribe,
+    () => settingsStore.getSnapshot().data[key],
+    () => settingsStore.getServerSnapshot().data[key],
+  )
+}
+
+/** Whether the saved settings finished loading ('loading' | 'ready' | 'error'). */
+export function useSettingsStatus() {
+  return useSyncExternalStore(
+    settingsStore.subscribe,
+    () => settingsStore.getSnapshot().status,
+    () => settingsStore.getServerSnapshot().status,
+  )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Bold, Italic, Link2, Settings2, Underline } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FilterHorizontalIcon, Link02Icon, TextBoldIcon, TextItalicIcon, TextUnderlineIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button } from '../button/Button'
@@ -45,10 +46,10 @@ export const tooltipDefinition = defineComponent<TooltipDemoProps>({
   ],
   Preview: ({ side, delay, shortcut, content, skipDelay }) => {
     const tools = [
-      { icon: <Bold />, label: content || 'Negrito', key: 'Ctrl B' },
-      { icon: <Italic />, label: 'Itálico', key: 'Ctrl I' },
-      { icon: <Underline />, label: 'Sublinhado', key: 'Ctrl U' },
-      { icon: <Link2 />, label: 'Inserir link', key: 'Ctrl K' },
+      { icon: <HugeiconsIcon icon={TextBoldIcon} aria-hidden />, label: content || 'Negrito', key: 'Ctrl B' },
+      { icon: <HugeiconsIcon icon={TextItalicIcon} aria-hidden />, label: 'Itálico', key: 'Ctrl I' },
+      { icon: <HugeiconsIcon icon={TextUnderlineIcon} aria-hidden />, label: 'Sublinhado', key: 'Ctrl U' },
+      { icon: <HugeiconsIcon icon={Link02Icon} aria-hidden />, label: 'Inserir link', key: 'Ctrl K' },
     ]
     return (
       <div role="toolbar" aria-label="Formatação" className="flex gap-0.5 rounded-lg border border-border bg-surface p-1 shadow-sm">
@@ -63,10 +64,10 @@ export const tooltipDefinition = defineComponent<TooltipDemoProps>({
     )
   },
   usage: (p) =>
-    `import { Tooltip } from './Tooltip'\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { TextBoldIcon } from '@hugeicons/core-free-icons'\nimport { Tooltip } from './Tooltip'\n\n` +
     jsx('Tooltip', { content: p.content, side: p.side, delay: p.delay, skipDelay: p.skipDelay, shortcut: p.shortcut ? 'Ctrl B' : undefined }, {
       defaults: { side: 'top', delay: 350, skipDelay: 400 },
-      children: '<Button size="icon" aria-label="Negrito"><Bold /></Button>',
+      children: '<Button size="icon" aria-label="Negrito"><HugeiconsIcon icon={TextBoldIcon} aria-hidden /></Button>',
     }),
   a11y: [
     'Nunca coloque uma informação essencial só numa dica.',
@@ -133,7 +134,7 @@ export const popoverDefinition = defineComponent<PopoverDemoProps>({
           </div>
         )}
       >
-        <Button variant="secondary" leftIcon={<Settings2 />}>
+        <Button variant="secondary" leftIcon={<HugeiconsIcon icon={FilterHorizontalIcon} aria-hidden />}>
           Ajustes da prévia
         </Button>
       </Popover>

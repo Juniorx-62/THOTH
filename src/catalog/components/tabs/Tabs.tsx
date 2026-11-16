@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -124,7 +125,7 @@ export function Tabs({
         // Zero-width sticky slot pinned to the left edge of the scrolling list.
         <span aria-hidden className="sticky left-0 z-10 -mr-1 w-0 shrink-0 self-stretch">
           <button type="button" tabIndex={-1} onClick={() => scrollBy(-1)} className={cx(edgeButton, 'left-0.5')}>
-            <ChevronLeft className="size-3.5" />
+            <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden className="size-3.5" />
           </button>
         </span>
       )}
@@ -188,7 +189,7 @@ export function Tabs({
       {overflow.end && (
         <span aria-hidden className="sticky right-0 z-10 -ml-1 w-0 shrink-0 self-stretch">
           <button type="button" tabIndex={-1} onClick={() => scrollBy(1)} className={cx(edgeButton, 'right-0.5')}>
-            <ChevronRight className="size-3.5" />
+            <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5" />
           </button>
         </span>
       )}

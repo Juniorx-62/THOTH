@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -167,13 +168,13 @@ export function Calendar(props: CalendarProps) {
     <div className={cx('w-[17.5rem] select-none', className)}>
       <div className="mb-2 flex items-center justify-between gap-2">
         <button type="button" aria-label="Mês anterior" className={navButton} onClick={() => shiftMonth(-1)}>
-          <ChevronLeft className="size-4" aria-hidden />
+          <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" aria-hidden />
         </button>
         <h2 aria-live="polite" className="text-sm font-medium text-fg first-letter:uppercase">
           {fmt.caption.format(month)}
         </h2>
         <button type="button" aria-label="Próximo mês" className={navButton} onClick={() => shiftMonth(1)}>
-          <ChevronRight className="size-4" aria-hidden />
+          <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden />
         </button>
       </div>
       <table ref={gridRef} role="grid" aria-label={fmt.caption.format(month)} className="w-full border-collapse" onPointerLeave={() => setHover(null)}>

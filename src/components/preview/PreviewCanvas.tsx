@@ -1,5 +1,18 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Grid3x3, Monitor, Moon, Smartphone, Square, SquareDashed, Sun, Tablet, Grip } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  Cancel01Icon,
+  ComputerIcon,
+  DragDropIcon,
+  GridTableIcon,
+  Moon02Icon,
+  SmartPhone01Icon,
+  SquareDashedIcon,
+  SquareDashedMousePointerIcon,
+  SquareIcon,
+  Sun03Icon,
+  Tablet01Icon,
+} from '@hugeicons/core-free-icons'
 import { Tooltip } from '~/components/ui'
 import type { PreviewBackground } from '~/data/types'
 import { cn } from '~/lib/utils'
@@ -24,6 +37,12 @@ interface PreviewCanvasProps {
   label?: string
   /** Dashed outline around every element (spacing check). */
   outline?: boolean
+  /** Custom size from the resize handles; overrides the viewport preset. */
+  frameSize?: { width?: number; height?: number } | null
+  /** Rendered inside the frame, over the content (resize handles). */
+  frameAddon?: ReactNode
+  /** Rendered over the whole canvas (inspector overlay). */
+  overlay?: ReactNode
 }
 
 const bg: Record<PreviewBackground, string> = {
@@ -61,8 +80,12 @@ export function PreviewCanvas({
   allowMotion,
   label = 'Prévia ao vivo',
   outline,
+  frameSize,
+  frameAddon,
+  overlay,
 }: PreviewCanvasProps) {
-  const width = viewportWidth[viewport]
+  const width = frameSize?.width ?? viewportWidth[viewport]
+  const height = frameSize?.height
   return (
     <section
       aria-label={label}
@@ -72,21 +95,30 @@ export function PreviewCanvas({
       className={cn('relative isolate flex overflow-auto rounded-xl border border-border text-fg', bg[background], className)}
     >
       <RegistrationMarks />
+      {/* The frame takes the viewport width; the inner box holds the padding and, with a custom height, scrolls like a device screen. */}
       <div
-        className={cn(
-          'relative mx-auto flex w-full font-sans transition-[max-width] duration-300 ease-emphasized',
-          layout === 'center' && 'items-center justify-center p-8 sm:p-10',
-          layout === 'top' && 'items-start justify-center p-6 sm:p-8',
-          layout === 'fill' && 'items-stretch p-4 sm:p-6',
-          width !== null && 'border-x border-dashed border-border-strong/70',
-          outline && 'preview-outline',
-        )}
-        style={{ maxWidth: width ?? undefined }}
+        data-preview-frame
+        className="relative mx-auto flex w-full transition-[max-width] duration-300 ease-emphasized"
+        style={{ maxWidth: width ?? undefined, height }}
       >
-        <div className={cn('min-w-0', layout === 'fill' ? 'w-full' : 'w-full max-w-full', layout === 'center' && 'flex justify-center')}>
-          {children}
+        <div
+          className={cn(
+            'relative flex w-full font-sans',
+            layout === 'center' && 'items-center justify-center p-8 sm:p-10',
+            layout === 'top' && 'items-start justify-center p-6 sm:p-8',
+            layout === 'fill' && 'items-stretch p-4 sm:p-6',
+            width != null && 'border-x border-dashed border-border-strong/70',
+            height !== undefined && 'overflow-auto',
+            outline && 'preview-outline',
+          )}
+        >
+          <div className={cn('min-w-0', layout === 'fill' ? 'w-full' : 'w-full max-w-full', layout === 'center' && 'flex justify-center')}>
+            {children}
+          </div>
         </div>
+        {frameAddon}
       </div>
+      {overlay}
     </section>
   )
 }
@@ -100,6 +132,12 @@ interface ToolbarProps {
   onViewportChange?: (v: PreviewViewport) => void
   outline?: boolean
   onOutlineChange?: (on: boolean) => void
+  /** Custom size set by dragging the frame; shown as "W × H" with a reset button. */
+  customSize?: { width?: number; height?: number } | null
+  onCustomSizeReset?: () => void
+  /** Inspector toggle (Área de testes). */
+  inspect?: boolean
+  onInspectChange?: (on: boolean) => void
   children?: ReactNode
   className?: string
 }
@@ -151,6 +189,10 @@ export function PreviewToolbar({
   onViewportChange,
   outline,
   onOutlineChange,
+  customSize,
+  onCustomSizeReset,
+  inspect,
+  onInspectChange,
   children,
   className,
 }: ToolbarProps) {
@@ -158,42 +200,80 @@ export function PreviewToolbar({
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
       <Group label="Tema da prévia">
         <ToolButton label="Prévia escura" pressed={theme === 'dark'} onClick={() => onThemeChange('dark')}>
-          <Moon />
+          <HugeiconsIcon icon={Moon02Icon} aria-hidden />
         </ToolButton>
         <ToolButton label="Prévia clara" pressed={theme === 'light'} onClick={() => onThemeChange('light')}>
-          <Sun />
+          <HugeiconsIcon icon={Sun03Icon} aria-hidden />
         </ToolButton>
       </Group>
       <Group label="Fundo da prévia">
         <ToolButton label="Fundo em grade" pressed={background === 'grid'} onClick={() => onBackgroundChange('grid')}>
-          <Grip />
+          <HugeiconsIcon icon={DragDropIcon} aria-hidden />
         </ToolButton>
         <ToolButton label="Fundo liso" pressed={background === 'plain'} onClick={() => onBackgroundChange('plain')}>
-          <Square />
+          <HugeiconsIcon icon={SquareIcon} aria-hidden />
         </ToolButton>
         <ToolButton label="Fundo xadrez" pressed={background === 'checker'} onClick={() => onBackgroundChange('checker')}>
-          <Grid3x3 />
+          <HugeiconsIcon icon={GridTableIcon} aria-hidden />
         </ToolButton>
       </Group>
       {viewport && onViewportChange && (
         <Group label="Largura da tela">
-          <ToolButton label="Largura total" pressed={viewport === 'full'} onClick={() => onViewportChange('full')}>
-            <Monitor />
+          <ToolButton label="Largura total" pressed={!customSize && viewport === 'full'} onClick={() => onViewportChange('full')}>
+            <HugeiconsIcon icon={ComputerIcon} aria-hidden />
           </ToolButton>
-          <ToolButton label="Tablet · 768 px" pressed={viewport === 'tablet'} onClick={() => onViewportChange('tablet')}>
-            <Tablet />
+          <ToolButton label="Tablet · 768 px" pressed={!customSize && viewport === 'tablet'} onClick={() => onViewportChange('tablet')}>
+            <HugeiconsIcon icon={Tablet01Icon} aria-hidden />
           </ToolButton>
-          <ToolButton label="Celular · 375 px" pressed={viewport === 'mobile'} onClick={() => onViewportChange('mobile')}>
-            <Smartphone />
+          <ToolButton label="Celular · 375 px" pressed={!customSize && viewport === 'mobile'} onClick={() => onViewportChange('mobile')}>
+            <HugeiconsIcon icon={SmartPhone01Icon} aria-hidden />
           </ToolButton>
+          {customSize && (
+            <span className="flex h-7 items-center gap-0.5 rounded-md bg-surface-elevated pl-2 font-mono text-2xs text-fg tabular-nums ring-1 ring-border-strong">
+              <span aria-live="polite">
+                <span className="sr-only">Tamanho da prévia: </span>
+                {customSize.width ?? 'auto'} × {customSize.height ?? 'auto'}
+              </span>
+              {onCustomSizeReset && (
+                <Tooltip content="Voltar à largura total">
+                  <button
+                    type="button"
+                    onClick={onCustomSizeReset}
+                    aria-label="Voltar à largura total"
+                    className="grid size-7 place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
+                  </button>
+                </Tooltip>
+              )}
+            </span>
+          )}
         </Group>
       )}
       {onOutlineChange && (
         <Group label="Contornos">
           <ToolButton label={outline ? 'Esconder os contornos' : 'Mostrar o contorno de cada elemento (confere espaçamentos)'} pressed={!!outline} onClick={() => onOutlineChange(!outline)}>
-            <SquareDashed />
+            <HugeiconsIcon icon={SquareDashedIcon} aria-hidden />
           </ToolButton>
         </Group>
+      )}
+      {onInspectChange && (
+        <Tooltip content={inspect ? 'Parar de inspecionar' : 'Inspecionar: passe o mouse para ver as medidas; clique para editar'} shortcut="I">
+          <button
+            type="button"
+            aria-pressed={!!inspect}
+            onClick={() => onInspectChange(!inspect)}
+            className={cn(
+              'inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-3.5',
+              inspect
+                ? 'border-primary/60 bg-primary/12 text-primary-emphasis'
+                : 'border-border bg-background-subtle text-fg-muted hover:border-border-strong hover:text-fg',
+            )}
+          >
+            <HugeiconsIcon icon={SquareDashedMousePointerIcon} aria-hidden />
+            Inspecionar
+          </button>
+        </Tooltip>
       )}
       {children}
     </div>

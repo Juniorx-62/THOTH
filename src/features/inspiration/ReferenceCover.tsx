@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ImageOff } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ImageNotFound01Icon } from '@hugeicons/core-free-icons'
 import { useAssetUrl } from '~/data/stores/references'
 import type { Reference } from '~/data/types'
 import { cn, hashString, hostname } from '~/lib/utils'
@@ -29,7 +30,7 @@ export function ReferenceCover({ reference, className }: { reference: Pick<Refer
       </div>
       {(failed || asset.status === 'missing') && (
         <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-3xs text-fg-subtle">
-          <ImageOff className="size-3" /> imagem indisponível
+          <HugeiconsIcon icon={ImageNotFound01Icon} aria-hidden className="size-3" /> imagem indisponível
         </span>
       )}
     </div>

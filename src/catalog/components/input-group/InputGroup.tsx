@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
-import { Check, CircleAlert, Copy, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon, Cancel01Icon, Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -120,7 +121,7 @@ export function InputGroup({
         </div>
         {(error || hint) && (
           <p id={msgId} className={cx('flex items-start gap-1.5 text-xs', error ? 'text-error' : 'text-fg-subtle')}>
-            {error && <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />}
+            {error && <HugeiconsIcon icon={AlertCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />}
             {error || hint}
           </p>
         )}
@@ -199,7 +200,7 @@ export function InputCopyButton({ value, label = 'Copiar', iconOnly = true, onCo
     <>
       <InputGroupButton
         label={status === 'copied' ? 'Copiado' : status === 'failed' ? 'Não copiou' : label}
-        icon={status === 'copied' ? <Check /> : status === 'failed' ? <X /> : <Copy />}
+        icon={status === 'copied' ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : status === 'failed' ? <HugeiconsIcon icon={Cancel01Icon} aria-hidden /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden />}
         iconOnly={iconOnly}
         onClick={copy}
         className={cx(status === 'copied' && 'text-success!', status === 'failed' && 'text-error!')}

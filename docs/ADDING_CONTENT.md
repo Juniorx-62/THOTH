@@ -8,7 +8,7 @@ Todo texto que aparece na tela (nome, descrição, rótulos dos controles, conte
 
 1. Crie a pasta `src/catalog/components/<id>/`.
 2. **`Nome.tsx`**: a implementação real, que é o código que as pessoas copiam. Regras:
-   - importe só `react`, `lucide-react`, `motion/react` (e `../_shared/floating` se for flutuante);
+   - importe só `react`, `@hugeicons/react` + `@hugeicons/core-free-icons` (ícones: `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`), `motion/react` (e `../_shared/floating` se for flutuante);
    - use tokens (`bg-surface`, `text-fg-muted`, `border-border`…), nunca cores fixas;
    - declare um `cx` local em vez de importar helpers do app, para o arquivo continuar copiável;
    - siga o padrão WAI-ARIA correspondente e escreva os textos padrão em português (`aria-label="Fechar"`, "Carregando…").
@@ -56,10 +56,11 @@ Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `sel
 - `options('sm', 'md')` gera os rótulos em português a partir de um dicionário em `src/catalog/define.ts` ("Pequeno", "Médio"). Para um valor fora do dicionário, passe `{ value, label }` direto.
 - Use `useSyncedState(prop)` dentro de `Preview` para estados internos da demo (ex.: `checked`) que devem reiniciar quando o controle muda.
 - Cada página de componente roda uma **verificação automática de acessibilidade** na prévia (nomes de botões, rótulos de campos, `alt`, foco, ids repetidos). Um componente novo deve sair sem pontos para revisar.
+- **Fotos reais:** quando a demo mostra uma pessoa, um produto, um lugar ou uma capa, use uma foto de verdade em `public/fotos/<categoria>/` (WebP, no dobro do tamanho em que aparece) e anote fotógrafo e link em `public/fotos/CREDITOS.md`. A URL vai nos dados ou nas propriedades da demo (nunca importada no JS), com `width`, `height`, `loading="lazy"`, `decoding="async"` e `alt` em português.
 
 ## Nova categoria
 
-Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/categories.ts`, com `id`, `name`, `description` e um ícone Lucide. Os filtros, a tela inicial e a busca já a incluem. Categorias de modelos de tela são os textos de `layoutCategories`.
+Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/categories.ts`, com `id`, `name`, `description` e um ícone do Hugeicons (`icon: Search01Icon`, importado de `@hugeicons/core-free-icons`). Os filtros, a tela inicial e a busca já a incluem. Categorias de modelos de tela são os textos de `layoutCategories`.
 
 ## Nova animação
 
@@ -94,6 +95,7 @@ export const pop = defineAnimation({
 - `useTimeline` liga a demo aos botões Reproduzir, Pausar, Reiniciar e Repetir.
 - Para CSS, use `cssAnimation(name, params, loop, playing)` e `key={iteration}`.
 - `code(params)` precisa refletir os parâmetros atuais, porque é isso que a pessoa copia.
+- Efeitos que se arrastam usam `trigger: 'drag'` (o cartão mostra "Arraste no exemplo"). Para mostrar o arquivo real do efeito no código, use `lazySource(() => import('../interactive/Efeito.tsx?raw'))` com `withDefaults` (veja `definitions/code-defaults.ts`): o texto só é baixado quando a página do efeito abre.
 - Na lista de animações, cada cartão toca a demo uma vez quando aparece na tela e repete enquanto o mouse estiver em cima. Se uma execução dura mais que `delay + duration` (listas em cascata, digitação), informe `cycle: (p) => …` em milissegundos. Se a animação é contínua por natureza (fundos, carregamento), use `continuous: true`.
 
 ## Novo modelo de tela
@@ -124,8 +126,8 @@ bun run kit:thumbs
 ```
 
 - `kit:import` abre o site de documentação do Orthos UI num Chrome sem janela e grava `public/kit/orthos.{css,js}`, as fotos usadas pelas demos, `src/catalog/kit/items.json` (lista) e `src/catalog/kit/data/<id>.json` (detalhe de cada componente). A pasta de origem só é lida.
-- `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro. Passe ids para gerar só alguns (`bun run kit:thumbs menu dialog`).
-- O vídeo da demo do player é grande demais para o repositório. `bun run kit:video C:/caminho/para/orthos-ui` grava uma versão leve de 20 segundos; `bun run kit:video --fix` só corrige a duração do arquivo já gravado.
+- `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro, em dobro da resolução para ficarem nítidas em telas retina. Passe ids para gerar só alguns (`bun run kit:thumbs menu dialog`).
+- O vídeo da demo do player não vem do Orthos UI (o de lá tem 81 MB e não tem som). O THOTH usa um trecho de *Sintel* com som, fala, legendas em português e capa, em `public/kit/assets/video/`. O `kit:import` não mexe nesses arquivos e ajusta a demo para usá-los; o `CREDITOS.md` dessa pasta diz como o trecho foi cortado e como refazê-lo.
 - Os scripts usam o Chrome (ou o Edge) instalado; se ele estiver em outro lugar, defina `CHROME_PATH`.
 
 ## Referências

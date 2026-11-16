@@ -13,7 +13,8 @@ import {
   type Ref,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronRight } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { portalTarget, useDismiss, useFloating, type Align, type Side } from '../_shared/floating'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -334,7 +335,7 @@ function MenuPanel({
             )}
           >
             {isCheck ? (
-              <Check className={cx('text-primary-emphasis', !entry.checked && 'invisible')} aria-hidden />
+              <HugeiconsIcon icon={Tick02Icon} className={cx('text-primary-emphasis', !entry.checked && 'invisible')} aria-hidden />
             ) : (
               entry.icon && <span className={destructive ? '' : 'text-fg-muted'}>{entry.icon}</span>
             )}
@@ -342,7 +343,7 @@ function MenuPanel({
             {entry.type !== 'checkbox' && entry.type !== 'submenu' && entry.shortcut && (
               <kbd className="font-mono text-2xs tracking-wide text-fg-subtle">{entry.shortcut}</kbd>
             )}
-            {isSub && <ChevronRight className="text-fg-subtle" aria-hidden />}
+            {isSub && <HugeiconsIcon icon={ArrowRight01Icon} className="text-fg-subtle" aria-hidden />}
           </div>
         )
         if (!isSub) return <div key={i} role="none">{item}</div>

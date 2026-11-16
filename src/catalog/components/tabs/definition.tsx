@@ -1,4 +1,5 @@
-import { Activity, Code2, Eye, Settings } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Pulse01Icon, Settings01Icon, SourceCodeIcon, ViewIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { TabPanel, Tabs, type TabsVariant } from './Tabs'
@@ -14,10 +15,10 @@ interface TabsDemoProps {
 }
 
 const items = [
-  { id: 'preview', label: 'Prévia', icon: <Eye /> },
-  { id: 'code', label: 'Código', icon: <Code2 /> },
-  { id: 'activity', label: 'Atividade', icon: <Activity />, badge: 3 },
-  { id: 'settings', label: 'Configurações', icon: <Settings /> },
+  { id: 'preview', label: 'Prévia', icon: <HugeiconsIcon icon={ViewIcon} aria-hidden /> },
+  { id: 'code', label: 'Código', icon: <HugeiconsIcon icon={SourceCodeIcon} aria-hidden /> },
+  { id: 'activity', label: 'Atividade', icon: <HugeiconsIcon icon={Pulse01Icon} aria-hidden />, badge: 3 },
+  { id: 'settings', label: 'Configurações', icon: <HugeiconsIcon icon={Settings01Icon} aria-hidden /> },
 ]
 
 const manyItems = ['Visão geral', 'Membros', 'Funções', 'Cobrança', 'Notas fiscais', 'Uso', 'Integrações', 'Webhooks', 'Chaves de API', 'Registro de auditoria', 'Segurança', 'Avançado'].map(

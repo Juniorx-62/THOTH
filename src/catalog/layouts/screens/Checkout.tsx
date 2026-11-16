@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react'
-import { ChevronDown, CircleCheck, CreditCard, Lock, Tag } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon, CheckmarkCircle02Icon, CreditCardIcon, SquareLock01Icon, Tag01Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { TextField } from '../../components/input/Input'
 
@@ -132,7 +133,7 @@ export default function CheckoutLayout() {
         )}
         {applied && (
           <p className="flex items-center gap-1.5 text-xs text-success">
-            <Tag className="size-3" aria-hidden /> {COUPON} aplicado: 20% de desconto
+            <HugeiconsIcon icon={Tag01Icon} className="size-3" aria-hidden /> {COUPON} aplicado: 20% de desconto
           </p>
         )}
       </div>
@@ -164,7 +165,7 @@ export default function CheckoutLayout() {
       <div className="@container grid min-h-[640px] place-items-center bg-background p-6 text-fg">
         <div role="status" className="flex max-w-sm flex-col items-center gap-3 text-center">
           <span className="grid size-12 place-items-center rounded-full bg-success/14 text-success">
-            <CircleCheck className="size-6" aria-hidden />
+            <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-6" aria-hidden />
           </span>
           <h1 className="text-xl font-semibold tracking-tight">Pagamento recebido</h1>
           <p className="text-sm text-fg-muted">
@@ -191,7 +192,7 @@ export default function CheckoutLayout() {
           >
             <span className="flex items-center gap-1.5 font-medium">
               {summaryOpen ? 'Ocultar' : 'Mostrar'} resumo do pedido
-              <ChevronDown className={cx('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden />
+              <HugeiconsIcon icon={ArrowDown01Icon} className={cx('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden />
             </span>
             <span className="font-semibold tabular-nums">{money(total)}</span>
           </button>
@@ -214,7 +215,7 @@ export default function CheckoutLayout() {
 
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-2 flex items-center gap-2 text-sm font-medium">
-              Pagamento <Lock className="size-3 text-fg-subtle" aria-label="Criptografado" />
+              Pagamento <HugeiconsIcon icon={SquareLock01Icon} className="size-3 text-fg-subtle" aria-label="Criptografado" />
             </legend>
             <TextField label="Nome impresso no cartão" name="name" autoComplete="cc-name" value={values.name} onChange={(e) => set('name', e.target.value)} error={errors.name} required />
             <div className="relative">
@@ -230,7 +231,7 @@ export default function CheckoutLayout() {
                 hint={brand ? `Bandeira ${brand} identificada` : 'Para testar, use 4242 4242 4242 4242'}
                 required
               />
-              <CreditCard className={cx('pointer-events-none absolute top-[34px] right-3 size-4', brand ? 'text-primary-emphasis' : 'text-fg-subtle')} aria-hidden />
+              <HugeiconsIcon icon={CreditCardIcon} className={cx('pointer-events-none absolute top-[34px] right-3 size-4', brand ? 'text-primary-emphasis' : 'text-fg-subtle')} aria-hidden />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <TextField label="Validade" name="expiry" inputMode="numeric" autoComplete="cc-exp" placeholder="MM/AA" value={values.expiry} onChange={(e) => set('expiry', groupExpiry(e.target.value))} error={errors.expiry} required />

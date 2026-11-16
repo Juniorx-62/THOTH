@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { CalendarPlus, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon, ArrowRight01Icon, CalendarAdd01Icon, Cancel01Icon, Location01Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { Checkbox } from '../../components/checkbox/Checkbox'
 import { Field, Input, TextField } from '../../components/input/Input'
@@ -120,7 +121,7 @@ function DayEvents({ events, empty }: { events: CalendarEvent[]; empty: string }
             </span>
             {e.place && (
               <span className="flex items-center gap-1 text-xs text-fg-subtle">
-                <MapPin className="size-3 shrink-0" aria-hidden />
+                <HugeiconsIcon icon={Location01Icon} className="size-3 shrink-0" aria-hidden />
                 {e.place}
               </span>
             )}
@@ -241,7 +242,7 @@ export default function MonthCalendarLayout() {
     <div className="@container flex min-h-full flex-col bg-background text-fg">
       <div className="flex min-h-[640px] flex-1 flex-col @5xl:flex-row">
         <aside aria-label="Agendas e dia selecionado" className="hidden w-64 shrink-0 flex-col gap-6 border-r border-border bg-background-subtle p-4 @5xl:flex">
-          <Button leftIcon={<CalendarPlus />} onClick={openForm} fullWidth>
+          <Button leftIcon={<HugeiconsIcon icon={CalendarAdd01Icon} aria-hidden />} onClick={openForm} fullWidth>
             Novo evento
           </Button>
           <fieldset className="flex flex-col gap-2.5">
@@ -277,16 +278,16 @@ export default function MonthCalendarLayout() {
             </h1>
             <div className="flex items-center">
               <Button size="icon-sm" variant="ghost" aria-label="Mês anterior" onClick={() => goMonth(-1)}>
-                <ChevronLeft />
+                <HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden />
               </Button>
               <Button size="icon-sm" variant="ghost" aria-label="Próximo mês" onClick={() => goMonth(1)}>
-                <ChevronRight />
+                <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden />
               </Button>
             </div>
             <Button size="sm" variant="secondary" onClick={() => selectDay(TODAY)}>
               Hoje
             </Button>
-            <Button size="sm" leftIcon={<CalendarPlus />} onClick={openForm} className="ml-auto @5xl:hidden">
+            <Button size="sm" leftIcon={<HugeiconsIcon icon={CalendarAdd01Icon} aria-hidden />} onClick={openForm} className="ml-auto @5xl:hidden">
               Novo evento
             </Button>
           </header>
@@ -325,7 +326,7 @@ export default function MonthCalendarLayout() {
                   Novo evento
                 </h2>
                 <Button size="icon-sm" variant="ghost" aria-label="Fechar sem salvar" onClick={closeForm}>
-                  <X />
+                  <HugeiconsIcon icon={Cancel01Icon} aria-hidden />
                 </Button>
               </div>
               <div className="grid gap-3 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">

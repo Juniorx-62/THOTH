@@ -1,11 +1,11 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Download, FileCode2 } from 'lucide-react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type SyntheticEvent } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Download01Icon, HtmlFile01Icon } from '@hugeicons/core-free-icons'
 import { findKitGroup, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { CopyButton } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { useElementWidth } from '~/lib/use-element-width'
 import { useInView } from '~/lib/use-in-view'
 import { cn } from '~/lib/utils'
 import { buildKitDocument } from './KitFrame'
@@ -20,10 +20,10 @@ export function KitDownloads({ className }: { className?: string }) {
   return (
     <div className={cn('flex flex-wrap gap-2', className)}>
       <a href="/kit/orthos.css" download className={file}>
-        <Download className="size-3.5 text-fg-subtle" aria-hidden /> orthos.css
+        <HugeiconsIcon icon={Download01Icon} className="size-3.5 text-fg-subtle" aria-hidden /> orthos.css
       </a>
       <a href="/kit/orthos.js" download className={file}>
-        <Download className="size-3.5 text-fg-subtle" aria-hidden /> orthos.js
+        <HugeiconsIcon icon={Download01Icon} className="size-3.5 text-fg-subtle" aria-hidden /> orthos.js
       </a>
     </div>
   )
@@ -48,26 +48,38 @@ export const isAnimatedKitItem = (item: KitItem) => item.group === 'Movimento' |
 /**
  * Card in the kit list: real screenshot of the demo (light or dark, following
  * the app). Animated items play live while the card is on screen and restart
- * when the mouse enters, so it is clear what the animation does.
+ * when the mouse rests on the card, so it is clear what the animation does.
+ *
+ * Nothing else moves on hover (no zoom): only the border lights up. The
+ * thumbnail is marked data-theme-image so a theme switch waits for the other
+ * picture to decode and both change in the same frame as the rest of the page.
  */
 export function KitCard({ item }: { item: KitItem }) {
   const theme = useResolvedTheme()
   const group = findKitGroup(item.group)
   const [broken, setBroken] = useState(false)
-  const Icon = group?.icon ?? FileCode2
+  const Icon = group?.icon ?? HtmlFile01Icon
   const [stage, inView] = useInView<HTMLDivElement>({ threshold: 0.35 })
   const [replay, setReplay] = useState(0)
   const reduced = useReducedMotionPreference()
   const live = isAnimatedKitItem(item) && inView && !reduced
+  // Hover intent: sweeping the mouse across the grid doesn't restart every card it crosses.
+  const intent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(intent.current), [])
   return (
     <article
-      onPointerEnter={(e) => e.pointerType === 'mouse' && live && setReplay((n) => n + 1)}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse' || !live) return
+        clearTimeout(intent.current)
+        intent.current = setTimeout(() => setReplay((n) => n + 1), 180)
+      }}
+      onPointerLeave={() => clearTimeout(intent.current)}
+      className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
-      <div ref={stage} aria-hidden className="relative h-44 overflow-hidden border-b border-border bg-construction">
+      <div ref={stage} aria-hidden className="still-preview relative h-44 overflow-hidden border-b border-border bg-construction">
         {broken ? (
           <div className="grid h-full place-items-center text-fg-subtle">
-            <Icon className="size-8" />
+            <HugeiconsIcon icon={Icon} aria-hidden className="size-8" />
           </div>
         ) : (
           <img
@@ -75,8 +87,9 @@ export function KitCard({ item }: { item: KitItem }) {
             alt=""
             loading="lazy"
             decoding="async"
+            data-theme-image
             onError={() => setBroken(true)}
-            className="size-full object-cover object-center transition-transform duration-500 ease-emphasized group-hover:scale-[1.03]"
+            className="size-full object-cover object-center"
           />
         )}
         {live && <LivePoster item={item} theme={theme} replay={replay} />}
@@ -103,12 +116,25 @@ export function KitCard({ item }: { item: KitItem }) {
 const POSTER_W = 800
 const POSTER_H = 500
 
-/** The real demo, scaled down over the thumbnail; it fades in once loaded. */
+/**
+ * The real demo, scaled down over the thumbnail.
+ *
+ * - Replays load a fresh copy behind the one on screen and swap once it is
+ *   ready, so the card never shows an empty frame.
+ * - Theme switches are applied inside the running demo (no reload), like
+ *   KitFrame; data-follow-theme lets setThemePreference repaint it in the
+ *   same frame as the page.
+ * - The scale is written straight to the DOM on resize, so opening and
+ *   closing the sidebar doesn't re-render the card.
+ */
 function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'light'; replay: number }) {
   const box = useRef<HTMLDivElement>(null)
-  const width = useElementWidth(box)
+  const themeRef = useRef(theme)
+  themeRef.current = theme
   const [detail, setDetail] = useState<KitDetail | null>(null)
-  const [ready, setReady] = useState(false)
+  /** Copies on stage, oldest first; the newest fades in over the previous one when loaded. */
+  const [frames, setFrames] = useState<{ key: number; ready: boolean }[]>(() => [{ key: replay, ready: false }])
+
   useEffect(() => {
     let alive = true
     void loadKitDetail(item.id).then((d) => alive && setDetail(d), () => {})
@@ -116,24 +142,62 @@ function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'l
       alive = false
     }
   }, [item.id])
+
+  useEffect(() => {
+    setFrames((list) => (list.some((f) => f.key === replay) ? list : [...list.filter((f) => f.ready).slice(-1), { key: replay, ready: false }]))
+  }, [replay])
+
+  // Built once per demo; the theme of the moment is painted on load and on every switch.
   const doc = useMemo(
-    () => (detail ? buildKitDocument(item, detail, { theme, base: '/kit/', minHeight: POSTER_H }) : ''),
-    [item, detail, theme],
+    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: POSTER_H }) : ''),
+    [item, detail],
   )
-  const scale = width ? width / POSTER_W : 0
+
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const fit = (width: number) => el.style.setProperty('--poster-scale', String(width / POSTER_W))
+    fit(el.getBoundingClientRect().width)
+    const ro = new ResizeObserver(([entry]) => fit(entry.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
+    for (const frame of box.current?.querySelectorAll('iframe') ?? []) {
+      const html = frame.contentDocument?.documentElement
+      if (html) html.dataset.theme = theme
+    }
+  }, [theme])
+
+  const onLoad = (key: number) => (e: SyntheticEvent<HTMLIFrameElement>) => {
+    const html = e.currentTarget.contentDocument?.documentElement
+    if (html) {
+      html.dataset.theme = themeRef.current
+      // A still picture: no scrollbars even when the demo is taller than the poster.
+      html.style.overflow = 'hidden'
+    }
+    setFrames((list) => {
+      const at = list.findIndex((f) => f.key === key)
+      return at < 0 ? list : list.slice(at).map((f) => (f.key === key ? { ...f, ready: true } : f))
+    })
+  }
+
   return (
     <div ref={box} className="pointer-events-none absolute inset-0">
-      {doc && scale > 0 && (
-        <iframe
-          key={replay}
-          title=""
-          tabIndex={-1}
-          srcDoc={doc}
-          onLoad={() => setReady(true)}
-          className={cn('absolute left-0 border-0 transition-opacity duration-300', ready ? 'opacity-100' : 'opacity-0')}
-          style={{ width: POSTER_W, height: POSTER_H, top: (176 - POSTER_H * scale) / 2, transform: `scale(${scale})`, transformOrigin: 'top left' }}
-        />
-      )}
+      {doc &&
+        frames.map((f) => (
+          <iframe
+            key={f.key}
+            title=""
+            tabIndex={-1}
+            data-follow-theme
+            srcDoc={doc}
+            onLoad={onLoad(f.key)}
+            className={cn('absolute top-1/2 left-0 border-0 transition-opacity duration-300', f.ready ? 'opacity-100' : 'opacity-0')}
+            style={{ width: POSTER_W, height: POSTER_H, transform: 'translateY(-50%) scale(var(--poster-scale, 0))', transformOrigin: 'left center' }}
+          />
+        ))}
     </div>
   )
 }

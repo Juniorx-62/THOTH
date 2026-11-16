@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import { Check } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Tick02Icon } from '@hugeicons/core-free-icons'
 import { useReducedMotionConfig } from 'motion/react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -100,7 +101,7 @@ export function ProgressRing({
     children ??
     (showValue && size !== 'sm' && !indeterminate ? (
       done && doneIcon ? (
-        <Check className={cx(icon, 'text-current')} strokeWidth={2.5} />
+        <HugeiconsIcon icon={Tick02Icon} aria-hidden className={cx(icon, 'text-current')} strokeWidth={2.5} />
       ) : (
         <span className={cx(text, 'font-semibold text-fg tabular-nums')}>{spokenValue}</span>
       )

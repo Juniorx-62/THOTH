@@ -13,6 +13,9 @@ const sizes: Record<AvatarSize, string> = {
   xl: 'size-16 text-lg',
 }
 
+/* Rendered size in CSS pixels, given to the <img> so the layout never shifts while it loads. */
+const pixels: Record<AvatarSize, number> = { xs: 24, sm: 32, md: 40, lg: 48, xl: 64 }
+
 const statusSize: Record<AvatarSize, string> = {
   xs: 'size-1.5',
   sm: 'size-2',
@@ -93,7 +96,17 @@ export function Avatar({ name, src, size = 'md', shape = 'circle', status, ring,
         )}
       >
         {showImage ? (
-          <img src={src} alt="" className="size-full object-cover" onError={() => setFailed(src)} draggable={false} />
+          <img
+            src={src}
+            alt=""
+            width={pixels[size]}
+            height={pixels[size]}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover"
+            onError={() => setFailed(src)}
+            draggable={false}
+          />
         ) : (
           <span aria-hidden>{initials(name)}</span>
         )}

@@ -28,7 +28,7 @@ function hidden(el: Element) {
 }
 
 /** Accessible name, close enough for the common cases (aria-labelledby, aria-label, label, alt, title, text). */
-function accessibleName(el: Element): string {
+export function accessibleName(el: Element): string {
   const by = el.getAttribute('aria-labelledby')
   if (by) {
     const txt = by

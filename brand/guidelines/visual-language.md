@@ -37,7 +37,7 @@ Raios: `xs 4` · `sm 6` · `md 8` (controles) · `lg 10` · `xl 14` (cards, dial
 
 ## Iconografia
 
-Lucide, traço padrão de 2 px, em 14–16 px na UI. Ícones nunca carregam sozinhos um significado essencial: todo botão só de ícone tem `aria-label` e, no desktop, tooltip.
+Hugeicons, conjunto gratuito no estilo traço arredondado, com o traço padrão de 1,5 px, em 14–16 px na UI. Ícones nunca carregam sozinhos um significado essencial: todo botão só de ícone tem `aria-label` e, no desktop, tooltip.
 
 ## Movimento
 

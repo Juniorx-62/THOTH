@@ -1,48 +1,47 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useRouter } from '@tanstack/react-router'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import {
-  ArrowRight,
-  Blocks,
-  Code2,
-  CornerDownLeft,
-  FileCode2,
-  FlaskConical,
-  Folder,
-  History,
-  Lightbulb,
-  Moon,
-  PanelsTopLeft,
-  Plus,
-  Search,
-  Sun,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+  Add01Icon,
+  ArrowRight02Icon,
+  Cancel01Icon,
+  ComponentIcon,
+  CornerDownLeftIcon,
+  Folder01Icon,
+  HistoryIcon,
+  HtmlFile01Icon,
+  Idea01Icon,
+  LayoutTemplateIcon,
+  Moon02Icon,
+  Motion02Icon,
+  Search01Icon,
+  SourceCodeIcon,
+  Sun03Icon,
+} from '@hugeicons/core-free-icons'
 import { Dialog, Kbd } from '~/components/ui'
 import { useShell } from './shell-context'
 import { allNavItems } from './navigation'
-import { useResolvedTheme } from './preferences'
-import { updateSettings } from '~/data/stores/settings'
+import { toggleTheme, useResolvedTheme } from './preferences'
 import { useHistory } from '~/data/stores/history'
 import { useReferences } from '~/data/stores/references'
 import { catalogEntries, globalSearch, kindLabels, referenceEntries, type SearchEntry, type SearchKind } from '~/features/search/search-index'
 import { cn } from '~/lib/utils'
 
-const kindIcon: Record<SearchKind, LucideIcon> = {
-  page: ArrowRight,
-  component: Blocks,
-  kit: FileCode2,
-  animation: FlaskConical,
-  layout: PanelsTopLeft,
-  example: Code2,
-  reference: Lightbulb,
-  category: Folder,
+const kindIcon: Record<SearchKind, IconSvgElement> = {
+  page: ArrowRight02Icon,
+  component: ComponentIcon,
+  kit: HtmlFile01Icon,
+  animation: Motion02Icon,
+  layout: LayoutTemplateIcon,
+  example: SourceCodeIcon,
+  reference: Idea01Icon,
+  category: Folder01Icon,
 }
 
 interface Command {
   key: string
   title: string
-  icon: LucideIcon
+  icon: IconSvgElement
   run: () => void
   hint?: string
 }
@@ -77,19 +76,19 @@ export function CommandPalette() {
       {
         key: 'theme',
         title: theme === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro',
-        icon: theme === 'dark' ? Sun : Moon,
+        icon: theme === 'dark' ? Sun03Icon : Moon02Icon,
         hint: 'T',
         run: () => {
-          updateSettings({ theme: theme === 'dark' ? 'light' : 'dark' })
           close()
+          toggleTheme()
         },
       },
-      { key: 'new-ref', title: 'Adicionar uma referência em Inspirações', icon: Plus, run: () => go('/inspiration?new=1') },
-      { key: 'new-snippet', title: 'Criar um trecho no Editor de código', icon: Code2, run: () => go('/code?new=1') },
+      { key: 'new-ref', title: 'Adicionar uma referência em Inspirações', icon: Add01Icon, run: () => go('/inspiration?new=1') },
+      { key: 'new-snippet', title: 'Criar um trecho no Editor de código', icon: SourceCodeIcon, run: () => go('/code?new=1') },
       {
         key: 'shortcuts',
         title: 'Ver os atalhos de teclado',
-        icon: CornerDownLeft,
+        icon: CornerDownLeftIcon,
         hint: '?',
         run: () => {
           close()
@@ -163,7 +162,7 @@ export function CommandPalette() {
     <Dialog open={paletteOpen} onOpenChange={setPaletteOpen} title="Buscar no THOTH" hideHeader size="lg" className="self-start mt-[12dvh]">
       <div className="-mx-5 -my-4 flex max-h-[min(560px,70dvh)] flex-col">
         <div className="flex items-center gap-3 border-b border-border px-4">
-          <Search className="size-4 shrink-0 text-fg-subtle" aria-hidden />
+          <HugeiconsIcon icon={Search01Icon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
           <input
             data-autofocus
             value={query}
@@ -184,7 +183,7 @@ export function CommandPalette() {
             className="-mr-1.5 grid min-h-8 min-w-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
             <Kbd keys="Esc" className="pointer-coarse:hidden" />
-            <X className="hidden size-4 pointer-coarse:block" aria-hidden />
+            <HugeiconsIcon icon={Cancel01Icon} className="hidden size-4 pointer-coarse:block" aria-hidden />
           </button>
         </div>
         <div ref={listRef} id="palette-results" role="listbox" aria-label="Resultados" className="min-h-0 flex-1 overflow-y-auto p-2">
@@ -197,7 +196,7 @@ export function CommandPalette() {
           {rows.map((row, i) => {
             const showGroup = row.group !== lastGroup
             lastGroup = row.group
-            const Icon = row.type === 'command' ? row.command.icon : row.group === 'Recentes' ? History : kindIcon[row.entry.kind]
+            const Icon = row.type === 'command' ? row.command.icon : row.group === 'Recentes' ? HistoryIcon : kindIcon[row.entry.kind]
             const title = row.type === 'command' ? row.command.title : row.entry.title
             const subtitle = row.type === 'command' ? null : row.entry.subtitle
             return (
@@ -221,12 +220,12 @@ export function CommandPalette() {
                       i === active && 'border-border-strong text-fg',
                     )}
                   >
-                    <Icon className="size-3.5" aria-hidden />
+                    <HugeiconsIcon icon={Icon} className="size-3.5" aria-hidden />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-fg">{title}</span>
                   {subtitle && <span className="hidden shrink-0 truncate text-xs text-fg-subtle sm:block">{subtitle}</span>}
                   {row.type === 'command' && row.command.hint && <Kbd keys={row.command.hint} />}
-                  {i === active && <CornerDownLeft className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />}
+                  {i === active && <HugeiconsIcon icon={CornerDownLeftIcon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />}
                 </div>
               </div>
             )

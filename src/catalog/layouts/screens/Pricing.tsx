@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Check, Minus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { Accordion } from '../../components/accordion/Accordion'
 import { Button } from '../../components/button/Button'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -110,7 +111,7 @@ export default function PricingLayout() {
                 <ul className="flex flex-col gap-2 border-t border-border pt-4 text-sm">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                      <HugeiconsIcon icon={Tick02Icon} className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
                       {f}
                     </li>
                   ))}
@@ -146,9 +147,9 @@ export default function PricingLayout() {
                     {row.values.map((v, i) => (
                       <td key={i} className="px-4 py-2.5 text-center">
                         {v === true ? (
-                          <Check className="mx-auto size-4 text-success" aria-label="Incluído" />
+                          <HugeiconsIcon icon={Tick02Icon} className="mx-auto size-4 text-success" aria-label="Incluído" />
                         ) : v === false ? (
-                          <Minus className="mx-auto size-4 text-fg-subtle" aria-label="Não incluído" />
+                          <HugeiconsIcon icon={MinusSignIcon} className="mx-auto size-4 text-fg-subtle" aria-label="Não incluído" />
                         ) : (
                           v
                         )}

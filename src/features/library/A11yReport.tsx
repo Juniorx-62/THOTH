@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react'
-import { AlertTriangle, CheckCircle2, ChevronDown, Crosshair, Info } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Alert02Icon, ArrowDown01Icon, CheckmarkCircle02Icon, CrosshairIcon, InformationCircleIcon } from '@hugeicons/core-free-icons'
 import { Tooltip } from '~/components/ui'
 import { cn } from '~/lib/utils'
 import { auditElement, type A11yIssue } from './a11y-check'
@@ -48,14 +49,14 @@ export function A11yReport({ root, className }: { root: RefObject<HTMLElement | 
   return (
     <div className={cn('rounded-lg border border-border bg-background-subtle text-sm', className)}>
       <div className="flex items-center gap-2 px-3 py-2">
-        {ok ? <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden /> : <AlertTriangle className={cn('size-4 shrink-0', errors ? 'text-error' : 'text-warning')} aria-hidden />}
+        {ok ? <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-success" aria-hidden /> : <HugeiconsIcon icon={Alert02Icon} className={cn('size-4 shrink-0', errors ? 'text-error' : 'text-warning')} aria-hidden />}
         <p className="min-w-0 flex-1 text-fg-muted" aria-live="polite">
           <strong className="font-medium text-fg">Acessibilidade:</strong>{' '}
           {ok ? 'nenhum problema nas verificações automáticas.' : `${issues.length} ${issues.length === 1 ? 'ponto para revisar' : 'pontos para revisar'}.`}
         </p>
         <Tooltip content="Confere nomes de botões, rótulos de campos, texto alternativo de imagens, foco e ids repetidos. Não substitui um teste com leitor de tela.">
           <span tabIndex={0} aria-label="O que é verificado" className="grid size-6 place-items-center rounded text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
-            <Info className="size-3.5" aria-hidden />
+            <HugeiconsIcon icon={InformationCircleIcon} className="size-3.5" aria-hidden />
           </span>
         </Tooltip>
         {!ok && (
@@ -65,7 +66,7 @@ export function A11yReport({ root, className }: { root: RefObject<HTMLElement | 
             onClick={() => setOpen((o) => !o)}
             className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
-            {open ? 'Esconder' : 'Ver'} <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} aria-hidden />
+            {open ? 'Esconder' : 'Ver'} <HugeiconsIcon icon={ArrowDown01Icon} className={cn('size-3.5 transition-transform', open && 'rotate-180')} aria-hidden />
           </button>
         )}
       </div>
@@ -89,7 +90,7 @@ export function A11yReport({ root, className }: { root: RefObject<HTMLElement | 
                 onClick={() => show(i.node)}
                 className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
               >
-                <Crosshair className="size-3.5" aria-hidden /> Mostrar
+                <HugeiconsIcon icon={CrosshairIcon} className="size-3.5" aria-hidden /> Mostrar
               </button>
             </li>
           ))}

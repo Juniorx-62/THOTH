@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { Check, Minus } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -38,7 +39,7 @@ export function Checkbox({
 
   const box = size === 'sm' ? 'size-3.5 rounded-[4px]' : 'size-4 rounded-[5px]'
   const on = checked || indeterminate
-  const Icon = indeterminate ? Minus : Check
+  const Icon = indeterminate ? MinusSignIcon : Tick02Icon
 
   return (
     <div className={cx('flex items-start gap-2.5', className)}>
@@ -62,7 +63,7 @@ export function Checkbox({
             box,
           )}
         />
-        <Icon
+        <HugeiconsIcon icon={Icon}
           aria-hidden
           strokeWidth={3}
           className={cx(

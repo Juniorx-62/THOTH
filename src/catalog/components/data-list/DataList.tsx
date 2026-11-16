@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, Copy, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -62,7 +63,7 @@ function CopyValue({ text, label }: { text: string; label: string }) {
     timer.current = setTimeout(() => setStatus('idle'), 1600)
   }
 
-  const Icon = status === 'copied' ? Check : status === 'failed' ? X : Copy
+  const Icon = status === 'copied' ? Tick02Icon : status === 'failed' ? Cancel01Icon : Copy01Icon
   return (
     <button
       type="button"
@@ -75,7 +76,7 @@ function CopyValue({ text, label }: { text: string; label: string }) {
         status === 'copied' ? 'text-success' : status === 'failed' ? 'text-error' : 'text-fg-subtle hover:bg-muted hover:text-fg',
       )}
     >
-      <Icon className="size-3.5" aria-hidden />
+      <HugeiconsIcon icon={Icon} className="size-3.5" aria-hidden />
       <span className="sr-only" aria-live="polite">
         {status === 'copied' ? `${label} copiado` : status === 'failed' ? 'Não foi possível copiar. Copie o texto manualmente.' : ''}
       </span>

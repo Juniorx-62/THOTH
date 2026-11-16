@@ -1,6 +1,7 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, Search, X } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Cancel01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { portalTarget, useDismiss, useFloating } from '../_shared/floating'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -88,7 +89,7 @@ export function Combobox({
 
   return (
     <div ref={anchorRef} className={cx('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
+      <HugeiconsIcon icon={Search01Icon} className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
       <input
         role="combobox"
         aria-label={ariaLabel}
@@ -123,7 +124,7 @@ export function Combobox({
           }}
           className="absolute top-1/2 right-1.5 grid size-5 -translate-y-1/2 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
         >
-          <X className="size-3.5" aria-hidden />
+          <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
         </button>
       )}
       {open &&
@@ -152,7 +153,7 @@ export function Combobox({
               >
                 <span className="flex-1 truncate">{opt.label}</span>
                 {opt.hint && <span className="text-xs text-fg-subtle">{opt.hint}</span>}
-                <Check className={cx('size-3.5 text-primary-emphasis', opt.value !== value && 'invisible')} aria-hidden />
+                <HugeiconsIcon icon={Tick02Icon} className={cx('size-3.5 text-primary-emphasis', opt.value !== value && 'invisible')} aria-hidden />
               </li>
             ))}
             {canCreate && (
@@ -250,7 +251,7 @@ export function MultiCombobox({
 
   return (
     <div ref={anchorRef} className={cx('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
+      <HugeiconsIcon icon={Search01Icon} className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
       <input
         role="combobox"
         aria-label={ariaLabel}
@@ -310,7 +311,7 @@ export function MultiCombobox({
                         on ? 'border-primary bg-primary text-primary-fg' : 'border-border-strong bg-surface',
                       )}
                     >
-                      {on && <Check className="size-3" strokeWidth={3} />}
+                      {on && <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-3" strokeWidth={3} />}
                     </span>
                     <span className="flex-1 truncate">{opt.label}</span>
                     {opt.hint && <span className="text-xs text-fg-subtle tabular-nums">{opt.hint}</span>}

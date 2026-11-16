@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react'
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDownRight01Icon, ArrowRight02Icon, ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -96,7 +97,7 @@ function DeltaText({ delta, locale }: { delta: StatDelta; locale: string }) {
   const flat = Math.abs(value) < 0.05
   const up = value > 0
   const good = flat ? null : up === (goodWhen === 'up')
-  const Icon = flat ? ArrowRight : up ? ArrowUpRight : ArrowDownRight
+  const Icon = flat ? ArrowRight02Icon : up ? ArrowUpRight01Icon : ArrowDownRight01Icon
   const formatted = `${up ? '+' : flat ? '±' : '−'}${Math.abs(value).toLocaleString(locale, { maximumFractionDigits: 1 })}%`
   const spoken = flat ? 'Sem variação' : `${up ? 'Alta de' : 'Queda de'} ${Math.abs(value).toLocaleString(locale, { maximumFractionDigits: 1 })}%`
   return (
@@ -107,7 +108,7 @@ function DeltaText({ delta, locale }: { delta: StatDelta; locale: string }) {
           good === null ? 'text-fg-muted' : good ? 'text-success' : 'text-error',
         )}
       >
-        <Icon className="size-3.5" aria-hidden />
+        <HugeiconsIcon icon={Icon} className="size-3.5" aria-hidden />
         <span aria-hidden>{formatted}</span>
         <span className="sr-only">{spoken}</span>
       </span>

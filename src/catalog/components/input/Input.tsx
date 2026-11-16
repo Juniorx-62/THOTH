@@ -1,5 +1,6 @@
 import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref, type TextareaHTMLAttributes } from 'react'
-import { CircleAlert } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { AlertCircleIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -99,7 +100,7 @@ export function Field({ label, hint, error, required, aside, className, children
       {children({ id, 'aria-describedby': descId, 'aria-invalid': error ? true : undefined, required })}
       {(error || hint) && (
         <p id={descId} className={cx('flex items-start gap-1.5 text-xs', error ? 'text-error' : 'text-fg-subtle')}>
-          {error && <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden />}
+          {error && <HugeiconsIcon icon={AlertCircleIcon} className="mt-px size-3.5 shrink-0" aria-hidden />}
           {error || hint}
         </p>
       )}

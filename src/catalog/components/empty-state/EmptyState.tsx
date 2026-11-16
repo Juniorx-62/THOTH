@@ -5,7 +5,7 @@ const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean)
 export interface EmptyStateProps {
   title: string
   description?: ReactNode
-  /** Lucide icon or any small graphic. Defaults to the concentric "disc" motif. */
+  /** An icon (e.g. `<HugeiconsIcon icon={InboxIcon} />`) or any small graphic. Defaults to the concentric "disc" motif. */
   icon?: ReactNode
   /** Primary and secondary actions. */
   actions?: ReactNode

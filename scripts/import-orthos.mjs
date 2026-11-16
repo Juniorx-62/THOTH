@@ -14,9 +14,9 @@
  *   src/catalog/kit/items.json                     lista leve (busca e listagem)
  *   src/catalog/kit/data/<id>.json                 detalhe de cada componente
  *
- * O vídeo da demo do player não vem do Orthos UI (lá ele tem ≈ 80 MB e não tem
- * som): o THOTH usa um trecho de Sintel com som, fala, legendas e capa, que fica
- * em public/kit/assets/video/. Veja o "Ajuste do THOTH" mais abaixo.
+ * O vídeo da demo do player não vem do Orthos UI (lá ele tem ≈ 80 MB): o THOTH
+ * usa "Floresta no outono", montagem em 4K com vídeos do Pexels, e a capa dela,
+ * que ficam em public/kit/assets/video/. Veja o "Ajuste do THOTH" mais abaixo.
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import http from 'node:http'
@@ -111,20 +111,23 @@ if (failed.length) throw new Error('Sem Markdown para: ' + failed.join(', '))
 /* ------------------------------------------- ajuste do THOTH: o vídeo */
 
 /*
- * A demo do player (`video`) do Orthos UI usa praia-tropical.mp4: 81 MB, sem som
- * e sem fala, então não mostra o volume nem as legendas. No THOTH ela usa um
- * trecho de 67 s de Sintel (Blender Foundation, CC BY 3.0), com música, diálogo,
- * legendas em português e capa. Esses arquivos são do THOTH e ficam em
- * public/kit/assets/video/ (corte, licença e legendas no CREDITOS.md de lá); este
- * import não os cria nem os apaga. Aqui só trocamos o vídeo na demo, no código e
- * no texto do componente. Se a demo mudar no Orthos UI, o import para com um
- * erro: revise as trocas abaixo.
+ * A demo do player (`video`) do Orthos UI usa praia-tropical.mp4: 81 MB, sem capa
+ * e com link genérico para o YouTube. No THOTH ela usa "Floresta no outono", uma
+ * montagem de 31 s em 4K (3840 × 2160, 24 qps, sem som) com cinco vídeos do
+ * Pexels, e a capa dela. Esses arquivos são do THOTH e ficam em
+ * public/kit/assets/video/ (origem de cada cena, licença e como refazer no
+ * CREDITOS.md de lá); este import não os cria nem os apaga. Aqui só trocamos o
+ * vídeo na demo, no código e no texto do componente. A montagem não está no
+ * YouTube, então a demo fica sem data-youtube (o botão "Assistir no YouTube" só
+ * aparece com ele). Se a demo mudar no Orthos UI, o import para com um erro:
+ * revise as trocas abaixo.
  */
-const THOTH_VIDEO_FILES = ['assets/video/sintel.mp4', 'assets/video/sintel-capa.webp', 'assets/video/sintel-legendas-pt-br.vtt']
+const THOTH_VIDEO_FILES = ['assets/video/floresta-outono.mp4', 'assets/video/floresta-outono-capa.webp']
 const THOTH_VIDEO_SWAPS = [
-  ['data-title="Praia tropical"', 'data-title="Sintel"'],
-  // Página oficial do filme no canal da Blender (conferida pelo oEmbed do YouTube em 15/11/2026).
-  ['data-youtube="https://www.youtube.com/"', 'data-youtube="https://www.youtube.com/watch?v=eRsGyueVLvQ"'],
+  ['data-title="Praia tropical"', 'data-title="Floresta no outono"'],
+  [' data-youtube="https://www.youtube.com/"', ''],
+  // A classe já no HTML reserva o quadro 16:9 antes do orthos.js iniciar o player (sem ela, a página "pula" ao carregar).
+  ['<div data-ac="video" ', '<div class="ac-video" data-ac="video" '],
   // "Os arquivos (…) são exemplos do site" e "Recursos", no Markdown.
   ['`assets/video/praia-tropical.mp4`', THOTH_VIDEO_FILES.map((f) => `\`${f}\``).join(', ')],
 ]
@@ -133,10 +136,7 @@ function thothVideo(text, where) {
     (t, [from, to]) => t.replaceAll(from, to),
     text.replace(
       /^([ \t]*)<video src="assets\/video\/praia-tropical\.mp4#t=0\.1" preload="metadata" playsinline><\/video>/gm,
-      (_, pad) =>
-        `${pad}<video src="assets/video/sintel.mp4" poster="assets/video/sintel-capa.webp" preload="metadata" playsinline>\n` +
-        `${pad}  <track kind="captions" src="assets/video/sintel-legendas-pt-br.vtt" srclang="pt-BR" label="Português">\n` +
-        `${pad}</video>`,
+      (_, pad) => `${pad}<video src="assets/video/floresta-outono.mp4" poster="assets/video/floresta-outono-capa.webp" preload="metadata" playsinline></video>`,
     ),
   )
   if (/praia-tropical|Praia tropical/.test(out)) throw new Error(`Ajuste do THOTH: a demo do vídeo mudou no Orthos UI (${where}). Revise scripts/import-orthos.mjs.`)

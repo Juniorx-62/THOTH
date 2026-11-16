@@ -127,7 +127,7 @@ bun run kit:thumbs
 
 - `kit:import` abre o site de documentação do Orthos UI num Chrome sem janela e grava `public/kit/orthos.{css,js}`, as fotos usadas pelas demos, `src/catalog/kit/items.json` (lista) e `src/catalog/kit/data/<id>.json` (detalhe de cada componente). A pasta de origem só é lida.
 - `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro, em dobro da resolução para ficarem nítidas em telas retina. Passe ids para gerar só alguns (`bun run kit:thumbs menu dialog`).
-- O vídeo da demo do player não vem do Orthos UI (o de lá tem 81 MB e não tem som). O THOTH usa um trecho de *Sintel* com som, fala, legendas em português e capa, em `public/kit/assets/video/`. O `kit:import` não mexe nesses arquivos e ajusta a demo para usá-los; o `CREDITOS.md` dessa pasta diz como o trecho foi cortado e como refazê-lo.
+- O vídeo da demo do player não vem do Orthos UI (o de lá tem 81 MB). O THOTH usa *Floresta no outono*, montagem de 31 s em 4K com cinco vídeos do Pexels, e a capa dela, em `public/kit/assets/video/`. O `kit:import` não mexe nesses arquivos e ajusta a demo para usá-los; o `CREDITOS.md` dessa pasta diz de onde vem cada cena e como refazer a montagem.
 - Os scripts usam o Chrome (ou o Edge) instalado; se ele estiver em outro lugar, defina `CHROME_PATH`.
 
 ## Referências

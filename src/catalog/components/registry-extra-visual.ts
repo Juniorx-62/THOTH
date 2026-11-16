@@ -86,7 +86,7 @@ export const extraVisualSandbox: Record<string, string> = {
           <div className="relative grid h-full place-items-center">
             <img src="/fotos/cafe/cafe-coado.webp" alt="Café passado no coador, ao lado de um pote de grãos" width={1200} height={900} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
             <span aria-hidden className="absolute inset-0 bg-black/45" />
-            <p className="relative text-6xl font-bold text-white">Café Aurora</p>
+            <p className="relative text-4xl font-bold text-white">Café Aurora</p>
           </div>
         </BrowserFrame>
         <PhoneFrame width={260}>

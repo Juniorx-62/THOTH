@@ -189,7 +189,7 @@ function Studio() {
           </div>
         </div>
         <aside aria-label="Prévia ao vivo dos tokens" className="min-w-0 xl:sticky xl:top-[calc(var(--layout-header)+1.5rem)] xl:self-start">
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
             <span className="inscription text-fg-subtle">Prévia ao vivo · tema {editTheme === 'dark' ? 'escuro' : 'claro'}</span>
             <span className="text-xs text-fg-subtle">Componentes reais da biblioteca</span>
           </div>

@@ -183,7 +183,7 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
         {(interactive || (timeline && !continuous)) && !reduced && (
           <span
             className={cn(
-              'pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-3xs text-fg-subtle backdrop-blur transition-opacity pointer-coarse:hidden',
+              'pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-2xs text-fg-subtle backdrop-blur transition-opacity pointer-coarse:hidden',
               hover && 'opacity-0',
             )}
           >

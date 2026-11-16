@@ -165,7 +165,7 @@ export default function MasterDetailLayout() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar assunto, pessoa, ID…"
-                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-subtle"
+                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-subtle pointer-coarse:text-md"
               />
             </label>
             <SegmentedControl<Filter>
@@ -309,7 +309,7 @@ export default function MasterDetailLayout() {
                   id="md-reply"
                   rows={2}
                   placeholder={`Responder a ${current.requester.split(' ')[0]}…`}
-                  className="w-full resize-none rounded-md border border-border bg-surface px-3 py-2 text-sm outline-none placeholder:text-fg-subtle focus:border-ring"
+                  className="w-full resize-none rounded-md border border-border bg-surface px-3 py-2 text-sm outline-none pointer-coarse:text-md placeholder:text-fg-subtle focus:border-ring"
                 />
                 <div className="flex flex-wrap justify-end gap-2">
                   <Button size="sm" variant="ghost">

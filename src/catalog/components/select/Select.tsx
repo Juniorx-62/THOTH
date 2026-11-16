@@ -242,7 +242,7 @@ export function Select({
               return (
                 <li key={si} role="presentation">
                   <ul role="group" aria-labelledby={`${listId}-g${si}`}>
-                    <li id={`${listId}-g${si}`} role="presentation" className="px-2 pt-2 pb-1 font-mono text-3xs tracking-inscription text-fg-subtle uppercase">
+                    <li id={`${listId}-g${si}`} role="presentation" className="px-2 pt-2 pb-1 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">
                       {section.group}
                     </li>
                     {rows}

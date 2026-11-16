@@ -28,8 +28,8 @@ export interface EditableProps {
 }
 
 const text = {
-  sm: 'text-sm leading-5',
-  md: 'text-base leading-6',
+  sm: 'text-sm leading-5 pointer-coarse:text-md pointer-coarse:leading-6',
+  md: 'text-base leading-6 pointer-coarse:text-md',
   lg: 'text-xl leading-7 font-semibold tracking-tight',
 }
 

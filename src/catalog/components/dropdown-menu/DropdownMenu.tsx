@@ -307,7 +307,7 @@ function MenuPanel({
         if (entry.type === 'separator') return <div key={i} role="separator" className="-mx-1 my-1 h-px bg-border" />
         if (entry.type === 'label')
           return (
-            <div key={i} role="presentation" className="px-2 pt-1.5 pb-1 font-mono text-3xs tracking-inscription text-fg-subtle uppercase">
+            <div key={i} role="presentation" className="px-2 pt-1.5 pb-1 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">
               {entry.label}
             </div>
           )

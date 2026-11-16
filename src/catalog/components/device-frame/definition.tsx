@@ -41,7 +41,7 @@ function CoffeeLanding() {
       <section className="grid items-center gap-8 px-5 py-8 @3xl:grid-cols-2 @3xl:gap-12 @3xl:px-12 @3xl:py-16">
         <div>
           <p className="text-sm font-medium text-accent">Torrefação artesanal em Belo Horizonte</p>
-          <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance @3xl:text-5xl">Café fresco na sua porta, toda semana</h2>
+          <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance @3xl:text-4xl">Café fresco na sua porta, toda semana</h2>
           <p className="mt-4 text-fg-muted @3xl:text-lg">
             Grãos do Sul de Minas torrados sob encomenda. Assinatura a partir de R$ 39,90 por mês, com frete grátis para todo o Brasil.
           </p>
@@ -132,7 +132,7 @@ function BankApp() {
         ))}
       </div>
       <section>
-        <h2 className="mb-2 flex items-center justify-between text-base font-semibold">
+        <h2 className="mb-2 flex items-center justify-between text-md font-semibold">
           Últimas movimentações
           <HugeiconsIcon icon={FlashIcon} className="size-4 text-accent" aria-hidden />
         </h2>
@@ -143,12 +143,12 @@ function BankApp() {
                 {m.value > 0 ? <HugeiconsIcon icon={ArrowDownLeft01Icon} className="size-5" aria-hidden /> : <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-5" aria-hidden />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-medium">{m.title}</span>
+                <span className="block truncate text-base font-medium">{m.title}</span>
                 <span className="block truncate text-sm text-fg-muted">
                   {m.detail} · {m.when}
                 </span>
               </span>
-              <span className={`text-[15px] font-medium tabular-nums ${m.value > 0 ? 'text-success' : 'text-fg'}`}>
+              <span className={`text-base font-medium tabular-nums ${m.value > 0 ? 'text-success' : 'text-fg'}`}>
                 {m.value > 0 ? '+' : '−'}
                 {brl(Math.abs(m.value))}
               </span>

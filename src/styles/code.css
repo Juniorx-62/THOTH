@@ -4,7 +4,8 @@
 .code-surface {
   color: var(--syntax-fg);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  /* Same step as the dense UI around it (13 px); the editor uses it too. */
+  font-size: var(--text-sm);
   line-height: 1.7;
   tab-size: 2;
   font-variant-ligatures: none;

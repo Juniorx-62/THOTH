@@ -203,7 +203,7 @@ export default function AdminTableLayout() {
               value={filters.query}
               onChange={(e) => update({ query: e.target.value })}
               placeholder="Buscar número ou cliente"
-              className="h-control-md w-full rounded-md border border-border-strong bg-surface pr-2 pl-8 text-sm shadow-xs placeholder:text-fg-subtle focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none"
+              className="h-control-md w-full rounded-md border border-border-strong bg-surface pr-2 pl-8 text-sm shadow-xs placeholder:text-fg-subtle pointer-coarse:text-md focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none"
             />
           </label>
           <div className="hidden items-center gap-2 @3xl:flex">

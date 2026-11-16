@@ -22,7 +22,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
     <section aria-labelledby="home-title" className="grid items-center gap-10 pt-2 pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 lg:pt-6 lg:pb-16">
       <div className="flex min-w-0 flex-col gap-5">
         <span className="inscription text-primary-emphasis">Laboratório de front-end</span>
-        <h1 id="home-title" className="text-3xl leading-[1.1] font-semibold tracking-tight text-balance text-fg sm:text-4xl">
+        <h1 id="home-title" className="text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl">
           Encontre, teste e copie peças de interface prontas.
         </h1>
         <p className="max-w-xl text-base text-pretty text-fg-muted sm:text-md">
@@ -136,7 +136,7 @@ function LiveScene() {
 function Labelled({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className={cn('relative rounded-xl border border-dashed border-border-strong/70 p-3 pt-4', className)}>
-      <span className="absolute -top-2 left-3 rounded bg-surface px-1.5 font-mono text-3xs text-primary-emphasis">{label}</span>
+      <span className="absolute -top-2 left-3 rounded bg-surface px-1.5 font-mono text-2xs text-primary-emphasis">{label}</span>
       {children}
     </div>
   )

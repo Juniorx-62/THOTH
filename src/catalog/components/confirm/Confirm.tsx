@@ -153,7 +153,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   onKeyDown={(e) => e.key === 'Enter' && onConfirm()}
                   autoComplete="off"
                   spellCheck={false}
-                  className="h-control-md rounded-md border border-border-strong bg-background px-3 font-mono text-sm text-fg outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                  className="h-control-md rounded-md border border-border-strong bg-background px-3 font-mono text-sm text-fg outline-none pointer-coarse:text-md focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                 />
               </label>
             )}

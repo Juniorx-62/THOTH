@@ -179,7 +179,7 @@ export function DataStatesGuide() {
           </div>
 
           <aside aria-label="O que este estado significa" className="flex flex-col gap-3 lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:self-start">
-            <h3 className="text-md font-semibold tracking-tight">{info.title}</h3>
+            <h3 className="text-base font-semibold tracking-tight">{info.title}</h3>
             <p className="text-sm text-fg-muted">{info.rule}</p>
             {retrying && <p className="font-mono text-xs text-fg-subtle">Tentando de novo… em instantes, vira Pronto.</p>}
           </aside>

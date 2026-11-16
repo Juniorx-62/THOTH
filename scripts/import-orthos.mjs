@@ -126,8 +126,10 @@ const THOTH_VIDEO_FILES = ['assets/video/floresta-outono.mp4', 'assets/video/flo
 const THOTH_VIDEO_SWAPS = [
   ['data-title="Praia tropical"', 'data-title="Floresta no outono"'],
   [' data-youtube="https://www.youtube.com/"', ''],
-  // A classe já no HTML reserva o quadro 16:9 antes do orthos.js iniciar o player (sem ela, a página "pula" ao carregar).
+  // A classe e a proporção já no HTML reservam o quadro 16:9 antes do orthos.css e do orthos.js chegarem
+  // (sem elas, a demonstração "pula" ao carregar numa rede lenta).
   ['<div data-ac="video" ', '<div class="ac-video" data-ac="video" '],
+  ['data-glass="liquid" style="width:100%"', 'data-glass="liquid" style="width:100%;aspect-ratio:16/9"'],
   // "Os arquivos (…) são exemplos do site" e "Recursos", no Markdown.
   ['`assets/video/praia-tropical.mp4`', THOTH_VIDEO_FILES.map((f) => `\`${f}\``).join(', ')],
 ]

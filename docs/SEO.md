@@ -146,7 +146,11 @@ Hipóteses construídas a partir do conteúdo real de cada página e da observa�
 
 **P1-7. Documentação do Kit HTML no HTML do servidor.** O loader da rota carrega a parte leve (quando usar, quando evitar, boas práticas, API, acessibilidade, referência: de 1 a 3 KB) e a página a desenha já no servidor. Demonstração e código continuam carregando no navegador. Se o carregamento falhar, a página volta ao comportamento anterior. *Arquivo:* `src/routes/kit/$kitId.tsx`. *Benefício:* conteúdo completo para o Google na primeira leitura e para robôs de IA que não executam JavaScript.
 
-**P1-8. CLS de `/kit/video`.** O `<video>` não tinha tamanho até o `orthos.js` iniciar o player. A classe `ac-video` (que a biblioteca já usa, com `aspect-ratio: 16/9`) passou a vir no HTML, como as outras peças do kit fazem. O botão "Copiar para IA" agora aparece desde o início (antes surgia depois e empurrava os outros botões). *Arquivos:* `src/catalog/kit/data/video.json`, `scripts/import-orthos.mjs`, `src/routes/kit/$kitId.tsx`.
+**P1-8. CLS de `/kit/video` e das demonstrações do Kit.** Três causas, três correções:
+- o `<video>` não tinha tamanho até o `orthos.js` iniciar o player: a caixa da demo passou a vir com a classe `ac-video` e `aspect-ratio: 16/9` no próprio HTML;
+- o iframe de cada demonstração (montado com `srcdoc`) chegava a pintar antes de o `orthos.css` carregar e depois "pulava" para o lugar com os estilos: agora o conteúdo fica invisível até a folha de estilos carregar (ou falhar), sem o piscar sem estilo, nas 85 peças;
+- o botão "Copiar para IA" aparecia depois e empurrava os outros botões: agora está lá desde o início.
+*Arquivos:* `src/catalog/kit/data/video.json`, `scripts/import-orthos.mjs`, `src/features/kit/KitFrame.tsx`, `src/routes/kit/$kitId.tsx`. *Validação:* com rede lenta (150 ms, 1,6 Mbit/s) e CPU 4×, o deslocamento dentro da demo caiu de 0,0745 para 0; o verificador de páginas passou nas 86 páginas do Kit (172 verificações).
 
 **P1-9. CLS de `/layouts`.** A galeria decidia entre a prévia de celular e a de computador com `useMediaQuery`, que no servidor sempre responde "computador": no celular, a caixa crescia 270 px depois de carregar. Agora o servidor manda uma caixa vazia já no tamanho certo para cada largura (CSS) e a tela é desenhada dentro dela no navegador. De quebra, o HTML da página caiu de 951 KB para 138 KB e os 25 H1 das telas de exemplo saíram do HTML inicial. *Arquivo:* `src/routes/layouts/index.tsx`.
 

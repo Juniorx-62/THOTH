@@ -43,8 +43,10 @@ export function buildKitDocument(item: KitItem, d: KitDetail, { theme, base, min
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="${base}">
 <title>${item.name}</title>
-<link rel="stylesheet" href="/kit/orthos.css">
+<link rel="stylesheet" href="/kit/orthos.css" onload="document.documentElement.dataset.ready=''" onerror="document.documentElement.dataset.ready=''">
 <style>
+/* A srcdoc frame may paint before orthos.css arrives: the demo would show unstyled, then jump into place. */
+html:not([data-ready]) body { visibility: hidden; }
 ${d.frameCss}
 html, body { height: auto; }
 .canvas { border: 0; border-radius: 0; min-height: ${minHeight}px; }

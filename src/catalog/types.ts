@@ -110,6 +110,17 @@ export interface AnimationDefinition {
   continuous?: boolean
   Demo: ComponentType<AnimationDemoProps>
   code: (params: AnimationParams) => string
+  /**
+   * Example markup in plain HTML that uses the classes of `code` (CSS
+   * animations): it turns the CSS into a page that works on its own in the
+   * HTML and React exports.
+   */
+  html?: (params: AnimationParams) => string
+  /**
+   * JSX that renders the component of `code` with its required props, for the
+   * React export's example (only when `code` is a module that needs props).
+   */
+  example?: (params: AnimationParams) => string
   reference?: SourceReference
 }
 

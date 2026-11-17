@@ -26,6 +26,12 @@ export interface LoadedFile {
   source: string
 }
 
+/** Whether a catalogue file exists (path inside src/catalog, with extension). */
+export const hasSource = (path: string) => `./${path}` in loaders
+
+/** Every catalogue file that can be shown as code (paths inside src/catalog). */
+export const sourcePaths = () => Object.keys(loaders).map((k) => k.slice(2))
+
 export function loadSource(path: string): Promise<string> {
   const load = loaders[`./${path}`]
   return load ? load() : Promise.reject(new Error(`Arquivo de código não encontrado: ${path}`))

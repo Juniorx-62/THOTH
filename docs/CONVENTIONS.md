@@ -34,7 +34,7 @@
 
 ## Componentes do catálogo
 
-- Um arquivo por componente, copiável: dependências apenas `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react`.
+- Um arquivo por componente, copiável: dependências apenas `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e arquivos do catálogo por caminho relativo (nunca `~/…`). Fora do THOTH, ele funciona com Tailwind CSS 4 e o `thoth-theme.css` que a exportação inclui; `bun run check:exports` prova isso num projeto limpo.
 - Ícones do Hugeicons (conjunto gratuito, traço arredondado): `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`. Ícones guardados em dados têm o tipo `IconSvgElement`, de `@hugeicons/react`. Código antigo com `lucide-react` se converte com `node scripts/migrate-icons.mjs`.
 - Props controladas (`value` + `onValueChange`, `checked` + `onCheckedChange`, `open` + `onOpenChange`).
 - `className` sempre aceito e aplicado por último.

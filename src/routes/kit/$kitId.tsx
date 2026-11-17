@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowRight02Icon,
@@ -14,13 +14,15 @@ import {
   UndoIcon,
 } from '@hugeicons/core-free-icons'
 import { neighbours } from '~/catalog'
-import { findKitGroup, getKitItem, kitFullPage, kitItems, kitStandalonePage, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
+import { findKitGroup, getKitItem, kitItems, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
-import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
 import { Badge, Button, buttonClasses, EmptyState, Skeleton, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
+import { ExportDetails } from '~/features/export/ExportDetails'
+import { ExportPanel } from '~/features/export/ExportPanel'
+import { useExportState, type ExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { KitFrame, openKitInNewTab } from '~/features/kit/KitFrame'
 import { KitDownloads, KitInstallSnippet } from '~/features/kit/KitParts'
@@ -60,6 +62,7 @@ function KitDetailPage() {
   const groupName = (g: string) => findKitGroup(g)?.name ?? g
   const { status, detail, retry } = useKitDetail(id)
   const docs: KitDocsData | undefined = detail ?? loadedDocs
+  const exp = useExportState({ kind: 'kit', id }, { defaultTech: 'html' })
 
   useEffect(() => recordView('kit', id), [id])
 
@@ -91,7 +94,7 @@ function KitDetailPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {/* Always present, so the buttons beside it don't move when the details arrive; a click before that waits for them. */}
-            <CopyForAi getText={async () => (detail ?? (await loadKitDetail(id))).markdown} />
+            <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
             <FavoriteButton kind="kit" id={item.id} name={item.name} withLabel hotkey />
             <Link to="/code" search={{ kit: item.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SourceCodeIcon} className="size-4" aria-hidden />
@@ -109,10 +112,10 @@ function KitDetailPage() {
           actions={<Button onClick={retry}>Tentar de novo</Button>}
         />
       ) : (
-        <KitWorkbench item={item} detail={detail} />
+        <KitWorkbench item={item} detail={detail} exp={exp} />
       )}
 
-      {docs && <KitDocs item={item} docs={docs} />}
+      {docs && <KitDocs item={item} docs={docs} exp={exp} />}
 
       {siblings.length > 1 && (
         <RelatedItems
@@ -139,7 +142,7 @@ function KitDetailPage() {
 
 /* ------------------------------------------------------------ preview + código */
 
-function KitWorkbench({ item, detail }: { item: KitItem; detail?: KitDetail }) {
+function KitWorkbench({ item, detail, exp }: { item: KitItem; detail?: KitDetail; exp: ExportState }) {
   const appTheme = useResolvedTheme()
   const hydrated = useHydrated()
   const [theme, setTheme] = useState<'dark' | 'light' | null>(null)
@@ -151,18 +154,6 @@ function KitWorkbench({ item, detail }: { item: KitItem; detail?: KitDetail }) {
     setViewport('full')
     setReloadKey(0)
   }, [item.id])
-
-  const files = useMemo<CodeFile[]>(() => {
-    if (!detail) return []
-    return [
-      { name: `${item.id}.html`, label: 'HTML', code: detail.code.html },
-      ...(detail.code.script ? [{ name: `${item.id}-demo.js`, label: 'Script da demo', code: detail.code.script }] : []),
-      { name: 'pagina.html', label: 'Página pronta', code: kitFullPage(item, detail) },
-      { name: `${item.id}.css`, label: 'CSS isolado', code: detail.css },
-      { name: `${item.id}.js`, label: 'JS isolado', code: detail.js },
-      { name: `${item.id}-arquivo-unico.html`, label: 'Arquivo único', code: kitStandalonePage(item, detail) },
-    ]
-  }, [item, detail])
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -213,13 +204,11 @@ function KitWorkbench({ item, detail }: { item: KitItem; detail?: KitDetail }) {
         </div>
       </section>
 
-      {detail ? (
-        <CodePanel
-          files={files}
-          maxHeight="min(560px, 70dvh)"
-          ariaLabel="Arquivos de código"
-          actions={
-            <Tooltip content="Baixar a documentação completa (.md)">
+      <ExportPanel
+        state={exp}
+        actions={
+          detail && (
+            <Tooltip content="Baixar a documentação completa do Kit HTML (.md)">
               <button
                 type="button"
                 aria-label="Baixar a documentação completa"
@@ -229,11 +218,9 @@ function KitWorkbench({ item, detail }: { item: KitItem; detail?: KitDetail }) {
                 <HugeiconsIcon icon={BookOpenTextIcon} className="size-3.5" aria-hidden />
               </button>
             </Tooltip>
-          }
-        />
-      ) : (
-        <Skeleton height={320} />
-      )}
+          )
+        }
+      />
     </div>
   )
 }
@@ -267,7 +254,7 @@ function Tool({ label, pressed, onClick, children }: { label: string; pressed: b
 
 /* ------------------------------------------------------------ documentação */
 
-function KitDocs({ item, docs }: { item: KitItem; docs: KitDocsData }) {
+function KitDocs({ item, docs, exp }: { item: KitItem; docs: KitDocsData; exp: ExportState }) {
   const g = docs.guide
   return (
     <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -332,6 +319,8 @@ function KitDocs({ item, docs }: { item: KitItem; docs: KitDocsData }) {
             </div>
           </section>
         )}
+
+        <ExportDetails state={exp} />
       </div>
 
       <div className="flex min-w-0 flex-col gap-8">

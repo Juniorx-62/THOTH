@@ -1,20 +1,16 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { BoxIcon, CommandLineIcon, FileCodeIcon, LinkSquare02Icon, PackageIcon, PaintBoardIcon, UndoIcon } from '@hugeicons/core-free-icons'
-import { useSources } from '~/catalog/sources'
+import { BoxIcon, LinkSquare02Icon, UndoIcon } from '@hugeicons/core-free-icons'
 import type { ComponentDefinition, ControlSchema } from '~/catalog/types'
-import { CodePanel } from '~/components/code/CodePanel'
 import { ControlField } from '~/components/preview/ControlField'
 import { PreviewCanvas, PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
-import { Badge, Button, CopyButton, Skeleton, Tooltip } from '~/components/ui'
+import { Badge, Button } from '~/components/ui'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { useResolvedTheme } from '~/components/app/preferences'
 import type { InspectorController } from '~/features/inspector/controller'
 import { InspectorOverlay } from '~/features/inspector/InspectorOverlay'
 import { useInspecting } from '~/features/inspector/use-inspector'
 import { ViewportResizer, type FrameSize } from '~/features/inspector/ViewportResizer'
-import { detectDependencies } from '~/lib/code/dependencies'
 import { cn, isTypingTarget } from '~/lib/utils'
 import { A11yReport } from './A11yReport'
 
@@ -198,125 +194,6 @@ export function PropsPanel({
           control ? <ControlField key={key} name={key} control={control} value={props[key]} onChange={(v) => onChange(key, v)} /> : null,
         )}
       </div>
-    </div>
-  )
-}
-
-/** Usage + source tabs. */
-export function ComponentCode({
-  def,
-  props,
-  maxHeight,
-  className,
-}: {
-  def: AnyDef
-  props: Record<string, unknown>
-  maxHeight?: string
-  className?: string
-}) {
-  const usage = useMemo(() => def.usage(props), [def, props])
-  // Source text loads on demand; the tabs exist from the start.
-  const sources = useSources(def.files)
-  const files = [
-    { name: 'usage.tsx', label: 'Como usar', code: usage },
-    ...(sources ?? def.files.map((f) => ({ name: f.name, source: '// Carregando o código…' }))).map((f) => ({ name: f.name, code: f.source })),
-  ]
-  return (
-    <CodePanel
-      key={def.id}
-      className={className}
-      files={files}
-      maxHeight={maxHeight}
-      ariaLabel={`Código: ${def.name}`}
-      actions={
-        <Tooltip content="Abrir no editor de código">
-          <Link
-            to="/code"
-            search={{ component: def.id }}
-            aria-label="Abrir no editor de código"
-            className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <HugeiconsIcon icon={CommandLineIcon} className="size-3.5" aria-hidden />
-          </Link>
-        </Tooltip>
-      }
-    />
-  )
-}
-
-/** Dependencies derived from the real source files. */
-export function DependencyList({ def }: { def: AnyDef }) {
-  const sources = useSources(def.files)
-  const deps = useMemo(() => {
-    const all = (sources ?? []).flatMap((f) => detectDependencies(f.source))
-    const map = new Map<string, (typeof all)[number]>()
-    for (const d of all) {
-      const existing = map.get(d.name)
-      map.set(d.name, existing ? { ...existing, imported: [...new Set([...existing.imported, ...d.imported])] } : d)
-    }
-    return [...map.values()]
-  }, [sources])
-  const packages = deps.filter((d) => d.kind === 'package')
-  const local = deps.filter((d) => d.kind === 'local')
-  const install = `bun add ${packages.filter((p) => !['react', 'react-dom'].includes(p.name)).map((p) => p.name).join(' ')}`.trim()
-
-  if (!sources)
-    return (
-      <div className="flex flex-col gap-2" role="status" aria-label="Carregando as dependências">
-        <Skeleton height={44} />
-        <Skeleton height={44} />
-      </div>
-    )
-
-  return (
-    <div className="flex flex-col gap-3">
-      <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
-        {packages.map((d) => (
-          <li key={d.name} className="flex items-start gap-3 px-3 py-2.5">
-            <HugeiconsIcon icon={PackageIcon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <div className="flex items-baseline gap-2">
-                <a
-                  href={`https://www.npmjs.com/package/${d.name}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-mono text-sm text-fg hover:text-primary-emphasis hover:underline"
-                >
-                  {d.name}
-                </a>
-                {d.version && <span className="font-mono text-xs text-fg-subtle">{d.version}</span>}
-              </div>
-              {d.imported.length > 0 && <span className="truncate font-mono text-xs text-fg-subtle">{d.imported.join(', ')}</span>}
-            </div>
-          </li>
-        ))}
-        {local.map((d) => (
-          <li key={d.name} className="flex items-center gap-3 px-3 py-2.5">
-            <HugeiconsIcon icon={FileCodeIcon} className="size-4 shrink-0 text-fg-subtle" aria-hidden />
-            <span className="font-mono text-sm text-fg-muted">{d.name}</span>
-            <Badge className="ml-auto">incluído</Badge>
-          </li>
-        ))}
-        <li className="flex items-start gap-3 px-3 py-2.5">
-          <HugeiconsIcon icon={PaintBoardIcon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
-          <div className="flex flex-col gap-0.5">
-            <span className="text-sm text-fg">Tokens de design do THOTH (cores, fontes e espaçamentos)</span>
-            <span className="text-xs text-fg-subtle">
-              Tailwind CSS 4 + <code className="font-mono">brand/tokens/tailwind.css</code> (exporte o arquivo no{' '}
-              <Link to="/design-system" className="text-primary-emphasis hover:underline">
-                Sistema de design
-              </Link>
-              )
-            </span>
-          </div>
-        </li>
-      </ul>
-      {install !== 'bun add' && (
-        <div className="flex items-center gap-2 rounded-lg border border-border bg-background-subtle py-1 pr-1 pl-3">
-          <code className="min-w-0 flex-1 truncate font-mono text-xs text-fg-muted">{install}</code>
-          <CopyButton size="sm" value={install} label="Copiar o comando de instalação" />
-        </div>
-      )}
     </div>
   )
 }

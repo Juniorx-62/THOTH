@@ -820,6 +820,7 @@ export const sparklesText = defineAnimation({
     color: { type: 'color', label: 'Cor', options: effectTones },
   },
   Demo: Sparkles,
+  example: () => `<SparklesText>Novidade</SparklesText>`,
   code: (p) => `import { useEffect, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 

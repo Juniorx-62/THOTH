@@ -8,8 +8,8 @@ Todo texto que aparece na tela (nome, descrição, rótulos dos controles, conte
 
 1. Crie a pasta `src/catalog/components/<id>/`.
 2. **`Nome.tsx`**: a implementação real, que é o código que as pessoas copiam. Regras:
-   - importe só `react`, `@hugeicons/react` + `@hugeicons/core-free-icons` (ícones: `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`), `motion/react` (e `../_shared/floating` se for flutuante);
-   - use tokens (`bg-surface`, `text-fg-muted`, `border-border`…), nunca cores fixas;
+   - importe só `react`, `@hugeicons/react` + `@hugeicons/core-free-icons` (ícones: `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`), `motion/react` e outros arquivos do catálogo por caminho relativo (`../_shared/floating`, `../button/Button`). Nunca `~/…`: a exportação segue os imports relativos e leva os arquivos junto, nas mesmas pastas;
+   - use tokens (`bg-surface`, `text-fg-muted`, `border-border`…), nunca cores fixas. Um utilitário, variante ou animação nova que o componente use vai em `src/styles/catalog.css`, que entra no `thoth-theme.css` exportado (a validação aponta classes que o THOTH gera e o projeto exportado não);
    - declare um `cx` local em vez de importar helpers do app, para o arquivo continuar copiável;
    - siga o padrão WAI-ARIA correspondente e escreva os textos padrão em português (`aria-label="Fechar"`, "Carregando…").
 3. **`definition.tsx`**:
@@ -48,8 +48,9 @@ export const badgeDefinition = defineComponent<DemoProps>({
 ```
 
 4. Registre em `src/catalog/components/registry.ts` (ou num dos arquivos de lote `registry-extra-*.ts`, que entram no mesmo registry).
-5. *(Opcional)* Adicione um `App.tsx` executável em `sandbox-apps.ts` (ou no `…Sandbox` do lote) para o botão **Abrir no editor de código**.
+5. Adicione um `App.tsx` executável em `sandbox-apps.ts` (ou no `…Sandbox` do lote). Ele abre no **editor de código** e é o exemplo da exportação React (e o que a validação compila): precisa passar no TypeScript estrito (`useState<Date | null>(null)`, não `useState(null)`) e caber em 375 px (`max-w-full` junto de larguras fixas). Sem ele, o exemplo é montado a partir de `usage`.
 6. Se o componente também for usado pelo app, reexporte-o em `src/components/ui/index.ts`.
+7. Se o Kit HTML tiver o mesmo padrão, ligue os dois em `src/features/export/counterparts.ts` (veja [Exportação](#exportação-react-html-e-markdown-para-ia)).
 
 Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `select`, `segmented` e `color` (opções de token mostradas como amostras).
 
@@ -95,6 +96,8 @@ export const pop = defineAnimation({
 - `useTimeline` liga a demo aos botões Reproduzir, Pausar, Reiniciar e Repetir.
 - Para CSS, use `cssAnimation(name, params, loop, playing)` e `key={iteration}`.
 - `code(params)` precisa refletir os parâmetros atuais, porque é isso que a pessoa copia.
+- Animações em CSS: informe também `html: (p) => '<div class="…">…</div>'`, uma marcação de exemplo que usa as classes do `code`. Com ela, a exportação HTML vira uma página que funciona sozinha e a React ganha o exemplo em JSX.
+- Para a exportação React virar um componente pronto, `code` deve ser um módulo completo (imports + `export function`) ou um único `<motion.x … />` sem variáveis de fora. Trechos que dependem do componente onde entram continuam aparecendo, marcados como trecho.
 - Efeitos que se arrastam usam `trigger: 'drag'` (o cartão mostra "Arraste no exemplo"). Para mostrar o arquivo real do efeito no código, use `lazySource(() => import('../interactive/Efeito.tsx?raw'))` com `withDefaults` (veja `definitions/code-defaults.ts`): o texto só é baixado quando a página do efeito abre.
 - Na lista de animações, cada cartão toca a demo uma vez quando aparece na tela e repete enquanto o mouse estiver em cima. Se uma execução dura mais que `delay + duration` (listas em cascata, digitação), informe `cycle: (p) => …` em milissegundos. Se a animação é contínua por natureza (fundos, carregamento), use `continuous: true`.
 
@@ -130,6 +133,16 @@ bun run kit:thumbs
 - O vídeo da demo do player não vem do Orthos UI (o de lá tem 81 MB). O THOTH usa *Floresta no outono*, montagem de 31 s em 4K com cinco vídeos do Pexels, e a capa dela, em `public/kit/assets/video/`. O `kit:import` não mexe nesses arquivos e ajusta a demo para usá-los; o `CREDITOS.md` dessa pasta diz de onde vem cada cena e como refazer a montagem.
 - Os scripts usam o Chrome (ou o Edge) instalado; se ele estiver em outro lugar, defina `CHROME_PATH`.
 
+## Exportação (React, HTML e Markdown para IA)
+
+A exportação é montada a partir do que o item já tem, então um item novo já sai em React (ou HTML, no Kit) sem passo extra. O que você pode acrescentar:
+
+- **Implementação HTML de um componente React:** quando um item do Kit HTML implementa o mesmo padrão, ligue os dois em `componentToKit` (ou `layoutToKit`, para telas) em `src/features/export/counterparts.ts`. Só ligue quando o item do kit cobre o comportamento principal; escreva em `note` o que muda além do visual. A página mostra o código como **equivalente, não idêntico**.
+- **Implementação HTML de uma animação em CSS:** o campo `html` da definição (acima).
+- **Dependências:** os pacotes vêm dos imports. A versão sai de `KNOWN_VERSIONS` (`src/lib/code/dependencies.ts`, também usada pelo editor) e a explicação de `PACKAGE_REASON` (`src/features/export/build.ts`): um pacote novo precisa entrar nos dois.
+- **Markdown para IA:** cada categoria cai num perfil (formulário, sobreposição, gráfico…) em `src/features/export/markdown.ts` (`COMPONENT_PROFILE`, `KIT_GROUP_PROFILE`, `KIT_ID_PROFILE`). Categoria nova: diga qual perfil ela usa.
+- **Validação:** rode `bun run check:exports` (ou só o que mudou: `node scripts/check-exports.mjs --only=component:meu-id,kit:outro`) e faça commit do `src/features/export/report.json`. A primeira execução instala os pacotes numa pasta temporária (precisa de internet); as seguintes reaproveitam.
+
 ## Referências
 
 - **Pela interface:** Inspirações → **Nova referência** (ou a tecla `n`). Aceita envio de arquivo, colagem (Ctrl/⌘ V) e URL de imagem.
@@ -154,3 +167,9 @@ bun run check:pages
 ```
 
 `check:pages` abre todas as páginas (com o servidor de desenvolvimento ou o `preview` rodando) no desktop e no celular e aponta erros no console e conteúdo que passa da largura da tela.
+
+```bash
+bun run check:exports
+```
+
+`check:exports` leva cada exportação para fora do THOTH (projeto React limpo ou página HTML), compila, executa e grava o resultado mostrado nas páginas. Veja [ARCHITECTURE.md](ARCHITECTURE.md#validação).

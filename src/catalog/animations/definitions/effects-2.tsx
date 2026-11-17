@@ -403,6 +403,7 @@ export const scrollTextReveal = defineAnimation({
     dim: { type: 'number', label: 'Opacidade antes de acender', min: 0.05, max: 0.6, step: 0.01 },
   },
   Demo: ScrollTextReveal,
+  example: () => `<ScrollTextReveal text="O texto se acende palavra por palavra enquanto você rola esta caixa, e apaga de novo quando você volta." />`,
   code: (p) => `import { Fragment, useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 
@@ -661,6 +662,7 @@ export const statefulButton = defineAnimation({
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 },
   },
   Demo: StatefulButton,
+  example: () => `<SaveButton save={() => new Promise<void>((resolve) => setTimeout(resolve, 1200))} />`,
   code: (p) => `import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { HugeiconsIcon } from '@hugeicons/react'
@@ -840,6 +842,7 @@ export const holdToConfirm = defineAnimation({
     tone: { type: 'color', label: 'Cor', options: holdTones },
   },
   Demo: HoldToConfirm,
+  example: () => `<HoldToDelete onConfirm={() => console.log('Excluído')} />`,
   code: (p) => `import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 
@@ -1010,6 +1013,7 @@ export const numberRoll = defineAnimation({
     stagger: { type: 'number', label: 'Intervalo entre algarismos', min: 0, max: 200, step: 5, unit: 'ms' },
   },
   Demo: NumberRoll,
+  example: () => `<RollingNumber value={12847.9} />`,
   code: (p) => `import { motion } from 'motion/react'
 
 const format = ${p.format === 'currency' ? `new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })` : `new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })`}

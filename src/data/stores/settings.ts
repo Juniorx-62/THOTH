@@ -10,6 +10,7 @@ export const defaultSettings: Settings = {
   previewOutline: false,
   sidebarCollapsed: false,
   autoRunCode: true,
+  exportTech: null,
 }
 
 export const settingsStore = createPersistentStore<Settings>({

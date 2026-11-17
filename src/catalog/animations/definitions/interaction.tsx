@@ -142,6 +142,7 @@ export const underline = defineAnimation({
   defaults: { duration: 280, delay: 0, easing: 'emphasized', origin: 'left' },
   controls: { origin: { type: 'segmented', label: 'Ponto de partida', options: [{ value: 'left', label: 'Esquerda' }, { value: 'center', label: 'Centro' }, { value: 'right', label: 'Direita' }] } },
   Demo: Underline,
+  html: () => `<a class="link" href="#" style="color: inherit; text-decoration: none; padding-bottom: 3px">Ver todos os projetos</a>`,
   code: (p) => `.link { position: relative; }
 .link::after {
   content: '';

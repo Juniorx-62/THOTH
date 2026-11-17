@@ -20,16 +20,31 @@ A interface é em português e foi escrita para que até quem não programa ente
 | Área | Rota | O que faz |
 | --- | --- | --- |
 | **Início** | `/` | Explica o que é o THOTH e como usar ("Encontre, Teste, Copie", com demonstrações que funcionam), mostra uma vitrine ao vivo e o seu espaço: o que você viu por último, favoritos e sugestões |
-| **Componentes** | `/components` | 79 componentes React em 28 categorias. Cada um tem prévia ao vivo, variações, estados, propriedades, código-fonte, dependências, referência e favoritos, além de verificação automática de acessibilidade e **Copiar para IA** |
-| **Kit HTML** | `/kit` | 85 componentes e telas em HTML, CSS e JavaScript puro (biblioteca Orthos UI). Cada um traz demonstração isolada, código pronto (HTML, página completa, CSS e JS só do componente, arquivo único), opções, guia de uso e acessibilidade. Serve para qualquer site, sem React |
+| **Componentes** | `/components` | 79 componentes React em 28 categorias. Cada um tem prévia ao vivo, variações, estados, propriedades, código em **React, HTML ou Markdown para IA**, dependências, portabilidade, validação fora do THOTH, referência e favoritos, além de verificação automática de acessibilidade |
+| **Kit HTML** | `/kit` | 85 componentes e telas em HTML, CSS e JavaScript puro (biblioteca Orthos UI). Cada um traz demonstração isolada, código pronto (HTML, página completa, CSS e JS só do componente, arquivo único) e a versão para React, opções, guia de uso e acessibilidade. Serve para qualquer site, sem React |
 | **Área de testes** | `/playground/:id` | Prévia em destaque e painel de propriedades (números mudam digitando ou arrastando). **Inspecionar**, no estilo do DevTools: medidas, cores, contraste e caixa (margem, borda, espaço interno) de cada pedaço, edição por arraste ou digitação, texto editado na própria prévia, classes, distâncias com Alt e a lista de alterações com **Copiar CSS**. A largura da prévia muda arrastando a borda. O link guarda a configuração e o tamanho |
-| **Animações** | `/animations` | 63 animações em 11 categorias, entre elas efeitos 3D e de mouse (cartão holográfico, carrossel em anel, cubo de fotos, página que vira, lupa, cursor que gruda…). Cada uma toca sozinha ao aparecer na tela e repete com o mouse parado em cima. Tem reproduzir, pausar e reiniciar, duração, atraso, curva de aceleração e código ao vivo, e respeita o movimento reduzido |
-| **Modelos de tela** | `/layouts` | 25 telas completas (painéis, login, loja, apresentação, calendário, caixa de entrada…), responsivas por container queries, com anatomia e código |
+| **Animações** | `/animations` | 63 animações em 11 categorias, entre elas efeitos 3D e de mouse (cartão holográfico, carrossel em anel, cubo de fotos, página que vira, lupa, cursor que gruda…). Cada uma toca sozinha ao aparecer na tela e repete com o mouse parado em cima. Tem reproduzir, pausar e reiniciar, duração, atraso, curva de aceleração e código ao vivo (React, HTML nas de CSS e Markdown para IA), e respeita o movimento reduzido |
+| **Modelos de tela** | `/layouts` | 25 telas completas (painéis, login, loja, apresentação, calendário, caixa de entrada…), responsivas por container queries, com anatomia e código em React (com os componentes que a tela usa), HTML quando o Kit tem a mesma tela, e Markdown para IA |
 | **Guias** | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
 | **Editor de código** | `/code` | CodeMirror com vários arquivos e execução isolada: HTML/CSS/JS funciona offline, React/TSX via sucrase + esm.sh. Tem console, dependências detectadas e trechos salvos. Abre componentes React e do Kit HTML |
 | **Sistema de design** | `/design-system` | Edição de cores (com verificação de contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com prévia em componentes reais. Exporta CSS ou JSON |
 | **Inspirações** | `/inspiration` | Referências com URL, imagem (envio, colagem ou URL), categoria, etiquetas, descrição e notas, com busca, filtros e favoritos |
 | **Favoritos** · **Configurações** | `/favorites` · `/settings` | Favoritos de tudo; tema, movimento, código, cópia de segurança, restauração e volta ao padrão |
+
+## Levar para outro projeto
+
+Componentes, itens do Kit HTML, animações e modelos de tela têm o mesmo painel de código, com três opções:
+
+- **React:** os arquivos reais, nas pastas que os imports esperam, com o `thoth-theme.css` (tokens e utilitários do THOTH para Tailwind CSS 4), um exemplo e o `.zip` de um projeto Vite pronto para `npm install` e `npm run dev`. No Kit HTML, o mesmo componente montado pelo React.
+- **HTML:** HTML, CSS e JavaScript puro. Para um componente React, aparece o equivalente do Kit HTML quando existe, marcado como "equivalente, não idêntico"; quando não existe, o painel diz por quê.
+- **Markdown para IA:** uma especificação completa para colar no Claude, no ChatGPT ou em outra IA e pedir a implementação no projeto de destino, em React ou em HTML, com objetivo, visual, comportamento, propriedades, acessibilidade, dependências e o código de referência. O botão **Copiar para IA** copia o mesmo texto.
+
+Cada implementação mostra as dependências, o passo a passo, a portabilidade (portátil, portátil com dependências, adaptável) e o resultado da validação fora do THOTH:
+
+- `bun run check:exports` cria um projeto limpo para cada exportação, instala só as dependências declaradas, roda `tsc` e `vite build` e abre o resultado no Chrome (console, cliques, acessibilidade básica, 375 px);
+- **Validar agora**, na página, roda a exportação no ambiente isolado do editor, sem nada do THOTH.
+
+Detalhes em [ARCHITECTURE.md](docs/ARCHITECTURE.md#exportação-react-html-e-markdown-para-ia).
 
 Também em todo o THOTH:
 
@@ -85,8 +100,9 @@ bun run preview
 | `kit:import` | Importa o Kit HTML de uma pasta do Orthos UI (`bun run kit:import <pasta>`) |
 | `kit:thumbs` | Gera as miniaturas do Kit HTML nos temas claro e escuro |
 | `check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo vazando da tela |
+| `check:exports` | Valida cada exportação (React e HTML) fora do THOTH e grava `src/features/export/report.json` |
 
-Os scripts `kit:*` e `check:pages` usam o Chrome (ou o Edge) instalado no computador. Se ele estiver em outro lugar, defina `CHROME_PATH`.
+Os scripts `kit:*`, `check:pages` e `check:exports` usam o Chrome (ou o Edge) instalado no computador. Se ele estiver em outro lugar, defina `CHROME_PATH`. O `check:exports` também usa o npm e precisa de internet na primeira vez.
 
 ## Deploy
 
@@ -107,6 +123,7 @@ scripts/
   generate-brand.ts         Gerador de todos os artefatos de marca
   import-orthos.mjs         Importador do Kit HTML; kit-thumbs.mjs gera as miniaturas
   check-pages.mjs           Varredura de páginas (console e largura) no desktop e no celular
+  check-exports.mjs         Validação das exportações em projetos limpos (npm, tsc, Vite, Chrome)
   migrate-icons.mjs         Troca imports do lucide-react pelo Hugeicons (usa icon-map.json); pode rodar de novo
   lib/chrome.mjs            Cliente mínimo do Chrome DevTools Protocol, sem dependências
 public/                     favicon, ícones e manifest
@@ -131,8 +148,9 @@ src/
     code/  preview/         CodeBlock, CodePanel, PreviewCanvas, ControlField
     brand/                  <ThothSymbol/>, <ThothLogo/>
   features/                 Lógica e partes de cada área (dashboard, kit, library, code-playground…)
+    export/                 Exportação React/HTML, Markdown para IA, portabilidade e validação
   lib/                      Utilitários: busca, cor/contraste, atalhos, JSX, dependências, colorização, in-view
-  styles/                   app.css (Tailwind + tokens + utilitários da marca), code.css
+  styles/                   app.css (Tailwind + tokens + utilitários do app), catalog.css (o que os componentes usam; vai no thoth-theme.css), code.css
 ```
 
 A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -169,7 +187,8 @@ Identidade visual completa em [brand/guidelines/brand-guidelines.md](brand/guide
 
 ## Limitações conhecidas
 
-- **Rodar React no Editor de código precisa de internet:** React, Motion, Hugeicons e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos HTML/CSS/JS rodam offline.
+- **Rodar React no Editor de código precisa de internet:** React, Motion, Hugeicons e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos HTML/CSS/JS rodam offline. O mesmo vale para **Validar agora** numa exportação React.
+- **Exportação:** a versão HTML de um componente React é o equivalente do Kit HTML (mesmo padrão e comportamento, outro visual e outros nomes de opção), e existe para 51 dos 79 componentes; para os demais, o caminho é o Markdown para IA. Animações em Motion só saem em React, e as que são trechos de um componente (usam estado de fora) não viram componente pronto. Os componentes React exportados precisam de Tailwind CSS 4; o `thoth-theme.css` ajusta as escalas que o Tailwind também tem (`text-base` = 14 px).
 - O posicionamento flutuante (dica, balão, menu, lista de opções) é próprio. Ele vira de lado e se mantém dentro da tela, mas não segue elementos dentro de áreas com rolagem aninhada durante transformações complexas.
 - Imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px em WebP, e o uso aparece em Configurações.
 - Sem sincronização entre dispositivos (por escolha, nesta versão): use a cópia de segurança em JSON.

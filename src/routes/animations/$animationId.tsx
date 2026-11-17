@@ -11,14 +11,17 @@ import type { AnimationParams, Control } from '~/catalog/types'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page } from '~/components/app/PageHeader'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
-import { CodePanel } from '~/components/code/CodePanel'
 import { ControlField } from '~/components/preview/ControlField'
 import { PreviewCanvas, PreviewToolbar, type PreviewTheme } from '~/components/preview/PreviewCanvas'
 import { Badge, Button, Kbd, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { EasingCurve } from '~/features/animations/EasingCurve'
+import { ExportDetails } from '~/features/export/ExportDetails'
+import { ExportPanel } from '~/features/export/ExportPanel'
+import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { CopyForAi } from '~/features/library/CopyForAi'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 import { animationHead } from '~/features/seo/page-heads'
@@ -90,6 +93,9 @@ function AnimationPage({ id }: { id: string }) {
   const sourcesLoaded = useSyncExternalStore(lazySources.subscribe, lazySources.version, () => 0)
   useEffect(() => lazySources.loadAll(), [])
   const code = useMemo(() => def.code(params), [def, params, sourcesLoaded])
+  // The export follows the parameters on the page (and re-runs once lazy sources arrive).
+  const exportParams = useMemo(() => ({ ...params, __loaded: sourcesLoaded }) as AnimationParams, [params, sourcesLoaded])
+  const exp = useExportState({ kind: 'animation', id: def.id }, { params: exportParams, defaultTech: def.engine === 'css' ? 'html' : 'react' })
   const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
   const category = findAnimationCategory(def.category)
   const siblings = animationsInCategory(def.category)
@@ -128,7 +134,10 @@ function AnimationPage({ id }: { id: string }) {
             ))}
           </div>
         </div>
-        <FavoriteButton kind="animation" id={def.id} name={def.name} withLabel hotkey />
+        <div className="flex flex-wrap items-center gap-2">
+          <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
+          <FavoriteButton kind="animation" id={def.id} name={def.name} withLabel hotkey />
+        </div>
       </header>
 
       {reduced && (
@@ -212,11 +221,14 @@ function AnimationPage({ id }: { id: string }) {
               )}
             </div>
 
-            <CodePanel
-              key={def.id}
+            <ExportPanel
+              state={exp}
               className="mt-3"
-              files={[{ name: def.engine === 'css' ? 'animation.css' : 'animation.tsx', label: def.engine === 'css' ? 'CSS' : 'Motion (React)', code }]}
               maxHeight="420px"
+              // The page's own code stays available where there is no export (snippets of a component).
+              fallback={{
+                react: [{ name: def.engine === 'css' ? 'animation.css' : 'animation.tsx', label: def.engine === 'css' ? 'CSS' : 'Trecho (Motion para React)', code }],
+              }}
             />
           </div>
 
@@ -257,6 +269,10 @@ function AnimationPage({ id }: { id: string }) {
             </div>
           </aside>
         </div>
+      </div>
+
+      <div className="mt-12 max-w-3xl">
+        <ExportDetails state={exp} />
       </div>
 
       {siblings.length > 1 && category && (

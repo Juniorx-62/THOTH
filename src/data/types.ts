@@ -44,6 +44,8 @@ export interface Settings {
   previewOutline: boolean
   sidebarCollapsed: boolean
   autoRunCode: boolean
+  /** Technology picked in the export panels (React or HTML); null until the person picks one. */
+  exportTech: 'react' | 'html' | null
 }
 
 export type SnippetMode = 'html' | 'react'

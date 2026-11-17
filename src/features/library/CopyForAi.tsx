@@ -4,11 +4,15 @@ import { SparklesIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { Button, Tooltip, useToast } from '~/components/ui'
 import { copyText } from '~/lib/utils'
 
+const TARGET = { react: 'React', html: 'HTML' } as const
+
 /**
- * Copies a Markdown description of the item (what it is, how to use it and the
- * code) to paste into an AI assistant such as ChatGPT or Claude, or into docs.
+ * Copies the item's Markdown spec (objective, visual context, behaviour,
+ * properties, accessibility, dependencies and reference code) to paste into
+ * an AI assistant such as Claude or ChatGPT. The target technology follows
+ * the one picked in the code panel; "Markdown para IA" there shows the text.
  */
-export function CopyForAi({ getText, className }: { getText: () => string | Promise<string>; className?: string }) {
+export function CopyForAi({ getText, target, className }: { getText: () => string | Promise<string>; target?: keyof typeof TARGET; className?: string }) {
   const { toast } = useToast()
   const [done, setDone] = useState(false)
   const copy = async () => {
@@ -16,13 +20,19 @@ export function CopyForAi({ getText, className }: { getText: () => string | Prom
       await copyText(await getText())
       setDone(true)
       setTimeout(() => setDone(false), 2000)
-      toast({ title: 'Copiado para colar numa IA', description: 'Descrição, modo de usar e código, em Markdown.', variant: 'success' })
+      toast({
+        title: 'Copiado para colar numa IA',
+        description: `Especificação em Markdown${target ? ` para implementar em ${TARGET[target]}` : ''}, com o código de referência.`,
+        variant: 'success',
+      })
     } catch {
       toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' })
     }
   }
   return (
-    <Tooltip content="Copia a descrição, o modo de usar e o código num texto pronto para colar num assistente de IA">
+    <Tooltip
+      content={`Copia uma especificação em Markdown${target ? ` (destino: ${TARGET[target]})` : ''} para colar no Claude, no ChatGPT ou em outra IA e pedir a implementação no seu projeto`}
+    >
       <Button variant="ghost" leftIcon={done ? <HugeiconsIcon icon={Tick02Icon} aria-hidden /> : <HugeiconsIcon icon={SparklesIcon} aria-hidden />} onClick={copy} className={className}>
         {done ? 'Copiado' : 'Copiar para IA'}
       </Button>

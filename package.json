@@ -13,7 +13,8 @@
     "start": "node .output/server/index.mjs",
     "kit:import": "node scripts/import-orthos.mjs",
     "kit:thumbs": "node scripts/kit-thumbs.mjs",
-    "check:pages": "node scripts/check-pages.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "check:exports": "node scripts/check-exports.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

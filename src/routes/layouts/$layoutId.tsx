@@ -1,16 +1,19 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import { catalog, getLayout, neighbours } from '~/catalog'
-import { useSources, type LoadedFile } from '~/catalog/sources'
+import { useSources } from '~/catalog/sources'
 import { ItemPager, RelatedItems } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
-import { CodePanel } from '~/components/code/CodePanel'
 import { PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
-import { Badge, Skeleton } from '~/components/ui'
+import { Badge } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
+import { ExportDetails } from '~/features/export/ExportDetails'
+import { ExportPanel } from '~/features/export/ExportPanel'
+import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { CopyForAi } from '~/features/library/CopyForAi'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 import { componentsUsedBy } from '~/features/layouts/parts-used'
 import { useMediaMatch } from '~/lib/use-media-query'
@@ -50,6 +53,7 @@ function LayoutDetail() {
   const sources = useSources(def.files)
   const parts = useMemo(() => (sources ? componentsUsedBy(def.files, sources) : []), [def.files, sources])
   const { index, prev, next } = neighbours(catalog.layouts, def.id)
+  const exp = useExportState({ kind: 'layout', id: def.id }, { defaultTech: 'react' })
   useEffect(() => recordView('layout', def.id), [def.id])
 
   return (
@@ -67,7 +71,10 @@ function LayoutDetail() {
             ))}
           </div>
         </div>
-        <FavoriteButton kind="layout" id={def.id} name={def.name} withLabel hotkey />
+        <div className="flex flex-wrap items-center gap-2">
+          <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
+          <FavoriteButton kind="layout" id={def.id} name={def.name} withLabel hotkey />
+        </div>
       </header>
 
       <PreviewToolbar
@@ -109,9 +116,13 @@ function LayoutDetail() {
           </ol>
         </section>
         <section className="min-w-0">
-          <SectionHeader title="Código-fonte" />
-          <LayoutCode sources={sources} />
+          <SectionHeader title="Código" />
+          <ExportPanel state={exp} maxHeight="560px" />
         </section>
+      </div>
+
+      <div className="mt-10 max-w-3xl">
+        <ExportDetails state={exp} />
       </div>
 
       <RelatedItems
@@ -128,10 +139,4 @@ function LayoutDetail() {
       />
     </Page>
   )
-}
-
-/** Source files of the screen; the text loads when the page opens, outside the main bundle. */
-function LayoutCode({ sources }: { sources: LoadedFile[] | null }) {
-  if (!sources) return <Skeleton height={320} />
-  return <CodePanel files={sources.map((f) => ({ name: f.name, code: f.source }))} maxHeight="560px" />
 }

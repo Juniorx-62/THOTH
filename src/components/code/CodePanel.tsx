@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Download01Icon, FileCodeIcon, TextWrapIcon } from '@hugeicons/core-free-icons'
+import { Download01Icon, FileCodeIcon, FolderCodeIcon, TextWrapIcon } from '@hugeicons/core-free-icons'
 import { CopyButton, Tabs, Tooltip, useToast } from '~/components/ui'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { languageFromFilename } from '~/lib/code/highlighter'
@@ -12,6 +12,8 @@ export interface CodeFile {
   code: string
   /** Optional label for the tab (defaults to the file name). */
   label?: string
+  /** Where the file goes in a project (src/components/…); shown above the code when it differs from the name. */
+  path?: string
 }
 
 interface CodePanelProps {
@@ -84,6 +86,13 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
           />
         </div>
       </div>
+      {file.path && file.path !== file.name && (
+        <div className="flex items-center gap-1.5 border-b border-border px-3 py-1 font-mono text-2xs text-fg-subtle" title="Caminho no projeto">
+          <HugeiconsIcon icon={FolderCodeIcon} className="size-3 shrink-0" aria-hidden />
+          <span className="sr-only">Caminho no projeto: </span>
+          <span className="truncate">{file.path}</span>
+        </div>
+      )}
       <CodeBlock code={file.code} language={languageFromFilename(file.name)} wrap={codeWrap} maxHeight={maxHeight} className="min-h-0 flex-1" />
     </div>
   )

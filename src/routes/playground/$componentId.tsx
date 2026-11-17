@@ -13,7 +13,9 @@ import { InspectorPanel } from '~/features/inspector/InspectorPanel'
 import { InspectorSheet } from '~/features/inspector/InspectorSheet'
 import { useInspecting, useInspectorController } from '~/features/inspector/use-inspector'
 import { parseFrameSize, type FrameSize } from '~/features/inspector/ViewportResizer'
-import { ComponentCode, ComponentStage, PropsPanel, VariantStrip } from '~/features/library/ComponentParts'
+import { ExportPanel } from '~/features/export/ExportPanel'
+import { useExportState } from '~/features/export/use-export'
+import { ComponentStage, PropsPanel, VariantStrip } from '~/features/library/ComponentParts'
 import { changedProps, useComponentProps } from '~/features/library/use-component-props'
 import { useElementWidth } from '~/lib/use-element-width'
 import { cn, copyText } from '~/lib/utils'
@@ -59,6 +61,7 @@ function Playground() {
   const search = Route.useSearch()
   const { toast } = useToast()
   const state = useComponentProps(def, search.props)
+  const exp = useExportState({ kind: 'component', id: def.id }, { props: state.props, defaultTech: 'react' })
   const [side, setSide] = useState<'props' | 'element' | 'code'>('props')
   const [codeDock, setCodeDock] = useState<'side' | 'bottom'>('bottom')
   const [frame, setFrame] = useState<FrameSize | null>(() => parseFrameSize(search.w, search.h))
@@ -196,7 +199,7 @@ function Playground() {
           />
           {codeDock === 'bottom' && (
             <div className="hidden @4xl:block">
-              <ComponentCode def={def} props={state.props} maxHeight="420px" />
+              <ExportPanel state={exp} maxHeight="420px" detailsHref={`/components/${def.id}#usar-fora`} />
             </div>
           )}
         </div>
@@ -233,7 +236,7 @@ function Playground() {
               />
             ) : (
               <div className="p-3">
-                <ComponentCode def={def} props={state.props} maxHeight="none" />
+                <ExportPanel state={exp} maxHeight="none" detailsHref={`/components/${def.id}#usar-fora`} />
               </div>
             )}
           </div>

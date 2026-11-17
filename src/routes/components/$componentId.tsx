@@ -2,17 +2,19 @@ import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
 import { catalog, componentsInCategory, getComponent, neighbours } from '~/catalog'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
-import { Badge, buttonClasses } from '~/components/ui'
+import { Badge, buttonClasses, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { ComponentCode, ComponentStage, DependencyList, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
-import { componentMarkdown } from '~/features/library/ai-prompt'
+import { ExportDetails } from '~/features/export/ExportDetails'
+import { ExportPanel } from '~/features/export/ExportPanel'
+import { useExportState } from '~/features/export/use-export'
+import { ComponentStage, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
 import { CopyForAi } from '~/features/library/CopyForAi'
 import { useComponentProps } from '~/features/library/use-component-props'
 import { componentHead } from '~/features/seo/page-heads'
@@ -37,6 +39,7 @@ function ComponentDetail() {
   const { prev, next } = neighbours(catalog.components, def.id)
   const siblings = componentsInCategory(def.category)
   const categoryName = (id: string) => findComponentCategory(id)?.name
+  const exp = useExportState({ kind: 'component', id: def.id }, { props: state.props, defaultTech: 'react' })
 
   useEffect(() => recordView('component', def.id), [def.id])
 
@@ -67,7 +70,7 @@ function ComponentDetail() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <CopyForAi getText={() => componentMarkdown(def, state.props)} />
+            <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
             <FavoriteButton kind="component" id={def.id} name={def.name} withLabel hotkey />
             <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
@@ -89,24 +92,38 @@ function ComponentDetail() {
         </div>
         {/* On xl the panel is absolutely filled, so only the stage sets the row height. */}
         <div className={cn('relative order-3 min-w-0', !wide && 'xl:order-2')}>
-          <ComponentCode def={def} props={state.props} maxHeight="min(560px, 70dvh)" className={wide ? undefined : 'xl:absolute xl:inset-0'} />
+          <ExportPanel
+            state={exp}
+            className={wide ? undefined : 'xl:absolute xl:inset-0'}
+            actions={
+              <Tooltip content="Abrir no editor de código">
+                <Link
+                  to="/code"
+                  search={{ component: def.id }}
+                  aria-label="Abrir no editor de código"
+                  className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <HugeiconsIcon icon={CommandLineIcon} className="size-3.5" aria-hidden />
+                </Link>
+              </Tooltip>
+            }
+          />
         </div>
         <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} className={cn('order-2', !wide && 'xl:order-3 xl:col-span-2')} />
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <section aria-labelledby="props-h" className="min-w-0">
-          <SectionHeader id="props-h" title="Propriedades" />
-          <PropsTable def={def} />
-          <p className="mt-2 text-xs text-fg-subtle">
-            Estas são as propriedades que você pode mudar na prévia. A lista completa, com os tipos em TypeScript, está no código-fonte do componente.
-          </p>
-        </section>
-        <div className="flex min-w-0 flex-col gap-8">
-          <section>
-            <SectionHeader title="Dependências (pacotes que o código usa)" />
-            <DependencyList def={def} />
+        <div className="flex min-w-0 flex-col gap-10">
+          <section aria-labelledby="props-h" className="min-w-0">
+            <SectionHeader id="props-h" title="Propriedades" />
+            <PropsTable def={def} />
+            <p className="mt-2 text-xs text-fg-subtle">
+              Estas são as propriedades que você pode mudar na prévia. A lista completa, com os tipos em TypeScript, está no código-fonte do componente.
+            </p>
           </section>
+          <ExportDetails state={exp} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-8">
           <section>
             <SectionHeader title="Referência" />
             <ReferenceLink def={def} />

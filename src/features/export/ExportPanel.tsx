@@ -1,0 +1,338 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Link } from '@tanstack/react-router'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  AiMagicIcon,
+  Alert02Icon,
+  CheckmarkCircle02Icon,
+  Copy01Icon,
+  Download01Icon,
+  Html5Icon,
+  InformationCircleIcon,
+  ReactIcon,
+  ZipIcon,
+} from '@hugeicons/core-free-icons'
+import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
+import { Badge, Button, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
+import { cn, copyText, downloadFile } from '~/lib/utils'
+import { STATUS_LABEL } from './report'
+import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability } from './types'
+import type { ExportState } from './use-export'
+
+const TECH_LABEL: Record<ExportFormat, string> = { react: 'React', html: 'HTML' }
+
+const PORTABILITY_TONE: Record<Portability, 'success' | 'info' | 'warning' | 'error'> = {
+  portable: 'success',
+  'portable-deps': 'info',
+  adaptable: 'warning',
+  'not-portable': 'error',
+}
+
+const fileName = (path: string) => path.split('/').pop() ?? path
+
+/** Files a person copies: the implementation and the example, not the project scaffolding. */
+export const visibleFiles = (impl: ExportImplementation) => impl.files.filter((f) => f.role !== 'project')
+
+function toCodeFiles(files: ExportFile[]): CodeFile[] {
+  const names = new Map<string, number>()
+  for (const f of files) names.set(fileName(f.path), (names.get(fileName(f.path)) ?? 0) + 1)
+  return files.map((f) => {
+    const name = fileName(f.path)
+    return { name: (names.get(name) ?? 0) > 1 ? f.path : name, label: f.label, code: f.code, path: f.path }
+  })
+}
+
+/**
+ * The implementation in one text, each file under its path (to paste into an AI or a gist): the code,
+ * styles, scripts and markup, plus the runnable example — not the alternatives that repeat them
+ * (single-file page, full-library page, demo-only script) nor the project scaffolding.
+ */
+export function joinFiles(impl: ExportImplementation) {
+  return impl.files
+    .filter((f) => ['source', 'style', 'script', 'markup'].includes(f.role) || (f.role === 'example' && f.zip !== false && !f.path.endsWith('arquivo-unico.html')))
+    .map((f) => {
+      const comment = /\.(html|md)$/.test(f.path) ? [`<!-- ${f.path} -->`] : /\.css$/.test(f.path) ? [`/* ${f.path} */`] : [`// ${f.path}`]
+      return [...comment, f.code.replace(/\n$/, '')].join('\n')
+    })
+    .join('\n\n')
+}
+
+/** The ready-to-run project as a .zip: files plus the example photos, fetched from THOTH. */
+export async function downloadZip(impl: ExportImplementation) {
+  const { createZip } = await import('./zip')
+  const files = impl.files.filter((f) => f.zip !== false).map((f) => ({ path: `${impl.slug}/${f.path}`, data: f.code }))
+  const assets = await Promise.all(
+    impl.assets.map(async (a) => {
+      const res = await fetch(a.url)
+      if (!res.ok) throw new Error(`Não foi possível baixar ${a.url}`)
+      return { path: `${impl.slug}/${a.path}`, data: new Uint8Array(await res.arrayBuffer()) }
+    }),
+  )
+  downloadFile(`${impl.slug}.zip`, createZip([...files, ...assets]))
+}
+
+export function PortabilityBadge({ value }: { value: Portability }) {
+  return (
+    <Tooltip content={PORTABILITY_HELP[value]}>
+      <span tabIndex={0} className="rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">
+        <Badge tone={PORTABILITY_TONE[value]}>{PORTABILITY_LABEL[value]}</Badge>
+      </span>
+    </Tooltip>
+  )
+}
+
+export function ValidationBadge({ state, href = '#usar-fora' }: { state: ExportState; href?: string }) {
+  const v = state.validation
+  const date = state.report?.generatedAt ? new Date(state.report.generatedAt).toLocaleDateString('pt-BR') : null
+  const tone = !v ? 'neutral' : v.status === 'fail' ? 'error' : 'success'
+  const label = !v ? 'Não validado' : STATUS_LABEL[v.status]
+  return (
+    <Tooltip content={v ? `Validação fora do THOTH${date ? ` em ${date}` : ''}: veja os detalhes em “Usar em outro projeto”.` : 'Ainda não passou pela validação automática fora do THOTH.'}>
+      <a href={href} className="rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">
+        <Badge tone={tone}>
+          {v && <HugeiconsIcon icon={v.status === 'fail' ? Alert02Icon : CheckmarkCircle02Icon} className="size-3" aria-hidden />}
+          {label}
+        </Badge>
+      </a>
+    </Tooltip>
+  )
+}
+
+/**
+ * Code of a catalogue item in the technology the person picks (React or HTML),
+ * or the Markdown spec for an AI assistant. Unavailable formats say why and
+ * point to the Markdown; nothing is presented as equivalent when it is not.
+ */
+export function ExportPanel({
+  state,
+  maxHeight = 'min(560px, 70dvh)',
+  className,
+  actions,
+  fallback,
+  detailsHref = '#usar-fora',
+}: {
+  state: ExportState
+  maxHeight?: string
+  className?: string
+  /** Extra toolbar items next to the copy and download buttons of the code. */
+  actions?: ReactNode
+  /** Code still worth showing when a format has no export (an animation snippet). */
+  fallback?: Partial<Record<ExportFormat, CodeFile[]>>
+  /** Where "Usar em outro projeto" lives (another page when this one has no such section). */
+  detailsHref?: string
+}) {
+  const { bundle, error, tech, view } = state
+  const impl = bundle?.[tech]
+  const tab = view === 'markdown' ? 'markdown' : tech
+
+  return (
+    <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
+      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/60 px-2 py-1.5">
+        <Tabs
+          aria-label="Formato do código"
+          variant="segmented"
+          size="sm"
+          value={tab}
+          onValueChange={(v) => {
+            if (v === 'markdown') state.setView('markdown')
+            else {
+              state.setView('code')
+              state.setTech(v as ExportFormat)
+            }
+          }}
+          items={[
+            { id: 'react', label: 'React', icon: <HugeiconsIcon icon={ReactIcon} aria-hidden /> },
+            { id: 'html', label: 'HTML', icon: <HugeiconsIcon icon={Html5Icon} aria-hidden /> },
+            { id: 'markdown', label: 'Markdown para IA', icon: <HugeiconsIcon icon={AiMagicIcon} aria-hidden /> },
+          ]}
+        />
+      </div>
+      {view === 'code' && isAvailable(impl) && (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border px-3 py-1.5">
+          <span className="mr-auto min-w-0 truncate font-mono text-2xs text-fg-subtle">{impl.stack}</span>
+          <PortabilityBadge value={impl.portability} />
+          <ValidationBadge state={state} href={detailsHref} />
+        </div>
+      )}
+
+      {error ? (
+        <div className="flex flex-col items-start gap-3 p-4 text-sm text-fg-muted" role="alert">
+          Não foi possível montar o código para exportação. {error.message}
+          <Button size="sm" variant="secondary" onClick={state.retry}>
+            Tentar de novo
+          </Button>
+        </div>
+      ) : !bundle ? (
+        <div className="flex flex-col gap-2 p-3" role="status" aria-label="Montando o código para exportação">
+          <Skeleton height={28} />
+          <Skeleton height={240} />
+        </div>
+      ) : view === 'markdown' ? (
+        <MarkdownView state={state} maxHeight={maxHeight} />
+      ) : isAvailable(impl) ? (
+        <CodeView state={state} impl={impl} maxHeight={maxHeight} actions={actions} />
+      ) : fallback?.[tech]?.length ? (
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex items-start gap-2.5 border-b border-border px-3 py-3 text-sm">
+            <HugeiconsIcon icon={InformationCircleIcon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
+            <div className="flex flex-col items-start gap-2">
+              <p className="text-fg-muted">
+                <strong className="font-medium text-fg">{impl?.title ?? `Sem implementação em ${TECH_LABEL[tech]}.`} </strong>
+                {impl?.reason}
+              </p>
+              <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={AiMagicIcon} aria-hidden />} onClick={() => state.setView('markdown')}>
+                Ver o Markdown para {TECH_LABEL[tech]}
+              </Button>
+            </div>
+          </div>
+          <CodePanel key={`fallback-${tech}`} files={fallback[tech]!} maxHeight={maxHeight} actions={actions} className="min-h-0 flex-1 rounded-none border-0" ariaLabel="Trecho de código" />
+        </div>
+      ) : (
+        <div className="flex min-h-56 flex-1 flex-col items-center justify-center gap-3 px-6 py-8 text-center">
+          <HugeiconsIcon icon={tech === 'html' ? Html5Icon : ReactIcon} className="size-6 text-fg-subtle" aria-hidden />
+          <p className="max-w-md text-sm text-fg-muted">
+            <strong className="block font-medium text-fg">{impl?.title ?? `Sem implementação em ${TECH_LABEL[tech]}.`}</strong>
+            {impl?.reason}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button size="sm" leftIcon={<HugeiconsIcon icon={AiMagicIcon} aria-hidden />} onClick={() => state.setView('markdown')}>
+              Ver o Markdown para {TECH_LABEL[tech]}
+            </Button>
+            {isAvailable(bundle[tech === 'html' ? 'react' : 'html']) && (
+              <Button size="sm" variant="secondary" onClick={() => state.setTech(tech === 'html' ? 'react' : 'html')}>
+                Ver o código em {TECH_LABEL[tech === 'html' ? 'react' : 'html']}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; impl: ExportImplementation; maxHeight: string; actions?: ReactNode }) {
+  const { toast } = useToast()
+  const [zipping, setZipping] = useState(false)
+  const files = useMemo(() => toCodeFiles(visibleFiles(impl)), [impl])
+  const copyAll = () =>
+    copyText(joinFiles(impl)).then(
+      () => toast({ title: 'Arquivos copiados', description: 'Cada arquivo vem com o caminho dele no projeto.', variant: 'success' }),
+      () => toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' }),
+    )
+  const zip = async () => {
+    setZipping(true)
+    try {
+      await downloadZip(impl)
+    } catch (e) {
+      toast({ title: 'Não foi possível montar o .zip', description: (e as Error).message, variant: 'error' })
+    } finally {
+      setZipping(false)
+    }
+  }
+  return (
+    <>
+      {impl.relation !== 'native' && (
+        <p className="flex items-start gap-2 border-b border-border px-3 py-2 text-xs text-fg-muted">
+          <HugeiconsIcon icon={InformationCircleIcon} className="mt-px size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+          <span>
+            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : 'Mesmo componente, montado pelo React. '}</strong>
+            {impl.relation === 'counterpart' && impl.counterpart ? (
+              <>
+                Esta é a implementação do Kit HTML “{impl.counterpart.name}”: mesmo padrão e comportamento, com o visual do Kit HTML.{' '}
+                <Link to={impl.counterpart.href} className="text-primary-emphasis hover:underline">
+                  Ver no Kit HTML
+                </Link>
+              </>
+            ) : (
+              <>
+                O HTML, o CSS e o JS do Kit HTML, iniciados pelo React.
+                {impl.counterpart && (
+                  <>
+                    {' '}
+                    Há também um componente React nativo:{' '}
+                    <Link to={impl.counterpart.href} className="text-primary-emphasis hover:underline">
+                      {impl.counterpart.name}
+                    </Link>
+                    .
+                  </>
+                )}
+              </>
+            )}
+          </span>
+        </p>
+      )}
+      <CodePanel key={`${state.tech}-${impl.slug}`} files={files} maxHeight={maxHeight} actions={actions} ariaLabel={`Arquivos em ${TECH_LABEL[impl.format]}`} className="min-h-0 flex-1 rounded-none border-0" />
+      <div className="flex flex-wrap items-center justify-end gap-1.5 border-t border-border px-2 py-1.5">
+        <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele">
+          <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
+            Copiar arquivos
+          </Button>
+        </Tooltip>
+        <Tooltip content="Projeto pronto para rodar, com os arquivos nas pastas certas">
+          <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={ZipIcon} aria-hidden />} onClick={zip} loading={zipping}>
+            Baixar .zip
+          </Button>
+        </Tooltip>
+      </div>
+    </>
+  )
+}
+
+function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: string }) {
+  const { toast } = useToast()
+  const [text, setText] = useState<string | null>(null)
+  const { tech, markdown } = state
+  useEffect(() => {
+    let alive = true
+    setText(null)
+    markdown(tech).then(
+      (t) => alive && setText(t),
+      (e: Error) => alive && setText(`Não foi possível gerar o Markdown: ${e.message}`),
+    )
+    return () => {
+      alive = false
+    }
+  }, [markdown, tech])
+  const name = `implementar-${state.item.id}-${tech}.md`
+  const copy = () =>
+    text &&
+    copyText(text).then(
+      () => toast({ title: 'Markdown copiado', description: 'Cole no Claude, no ChatGPT ou em outra IA, dentro do projeto de destino.', variant: 'success' }),
+      () => toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' }),
+    )
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
+        <span className="text-xs text-fg-muted">Para implementar em</span>
+        <Tabs
+          aria-label="Tecnologia de destino do Markdown"
+          variant="segmented"
+          size="sm"
+          value={tech}
+          onValueChange={(v) => state.setTech(v as ExportFormat)}
+          items={[
+            { id: 'react', label: 'React' },
+            { id: 'html', label: 'HTML' },
+          ]}
+        />
+        <p className="basis-full text-xs text-fg-subtle">Especificação completa (objetivo, visual, comportamento, propriedades, acessibilidade, dependências e código de referência) para colar numa IA.</p>
+      </div>
+      {text === null ? (
+        <div className="p-3" role="status" aria-label="Gerando o Markdown">
+          <Skeleton height={240} />
+        </div>
+      ) : (
+        <CodePanel key={name} files={[{ name, label: 'Markdown', code: text }]} maxHeight={maxHeight} ariaLabel="Markdown para IA" className="min-h-0 flex-1 rounded-none border-0" />
+      )}
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-border px-2 py-1.5">
+        <span className="mr-auto pl-1 text-2xs text-fg-subtle">{text ? `${Math.round(text.length / 1000)} mil caracteres` : ''}</span>
+        <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => text && downloadFile(name, text, 'text/markdown')} disabled={!text}>
+          Baixar .md
+        </Button>
+        <Button size="sm" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copy} disabled={!text}>
+          Copiar Markdown
+        </Button>
+      </div>
+    </>
+  )
+}

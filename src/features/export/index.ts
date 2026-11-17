@@ -1,0 +1,51 @@
+/**
+ * Export layer entry point. Pages load it on demand (it carries the builders,
+ * the example apps and the theme file), so it stays out of the main bundle.
+ *
+ *   const bundle = await loadExport({ kind: 'component', id: 'button' }, { props })
+ *   bundle.react / bundle.html → ExportImplementation | Unavailable
+ */
+import { getKitItem } from '~/catalog/kit'
+import type { AnimationParams } from '~/catalog/types'
+import { animationHtml, animationReact, componentHtml, componentReact, getAnimation, getComponent, getLayout, kitHtml, kitReact, layoutHtml, layoutReact } from './build'
+import type { ExportBundle, ResourceRef } from './types'
+
+export interface ExportOptions {
+  /** Component props shown in "Como usar" (defaults when absent). */
+  props?: Record<string, unknown>
+  /** Animation parameters set on the page (defaults when absent). */
+  params?: AnimationParams
+}
+
+export async function loadExport(ref: ResourceRef, opts: ExportOptions = {}): Promise<ExportBundle> {
+  switch (ref.kind) {
+    case 'component': {
+      const def = getComponent(ref.id)
+      if (!def) throw new Error(`Componente não encontrado: ${ref.id}`)
+      const [react, html] = await Promise.all([componentReact(def, opts.props), componentHtml(def)])
+      return { ref, name: def.name, react, html }
+    }
+    case 'kit': {
+      const item = getKitItem(ref.id)
+      if (!item) throw new Error(`Componente do Kit HTML não encontrado: ${ref.id}`)
+      const [html, react] = await Promise.all([kitHtml(item), kitReact(item)])
+      return { ref, name: item.name, react, html }
+    }
+    case 'animation': {
+      const def = getAnimation(ref.id)
+      if (!def) throw new Error(`Animação não encontrada: ${ref.id}`)
+      const [react, html] = await Promise.all([animationReact(def, opts.params), animationHtml(def, opts.params)])
+      return { ref, name: def.name, react, html }
+    }
+    case 'layout': {
+      const def = getLayout(ref.id)
+      if (!def) throw new Error(`Modelo de tela não encontrado: ${ref.id}`)
+      const [react, html] = await Promise.all([layoutReact(def), layoutHtml(def)])
+      return { ref, name: def.name, react, html }
+    }
+  }
+}
+
+export * from './types'
+export { THEME_FILE } from './theme'
+export { exportMarkdown, type MarkdownOptions } from './markdown'

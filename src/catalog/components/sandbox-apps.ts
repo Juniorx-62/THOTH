@@ -218,7 +218,8 @@ export default function App() {
         <div className="flex items-center gap-3">
           <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" status="online" size="lg" />
           <Avatar name="Rafael Lima" src="/fotos/pessoas/rafael.webp" status="away" size="lg" />
-          <Avatar name="Imagem Quebrada" src="/missing.png" status="busy" size="lg" />
+          {/* Uma imagem que não carrega: o avatar mostra as iniciais no lugar. */}
+          <Avatar name="Imagem Quebrada" src="data:image/png;base64,AAAA" status="busy" size="lg" />
         </div>
         <AvatarStack people={[
           { name: 'Ana Souza', src: '/fotos/pessoas/ana.webp' },
@@ -291,12 +292,12 @@ export default function App() {
     `  const [values, setValues] = useState({ name: 'Ana Souza' })\n  const { dirty, changed, baseline, commit } = useDirty(values)\n  const [saving, setSaving] = useState(false)`,
   ),
   'date-picker': wrap(
-    `import { useState } from 'react'\nimport { DatePicker } from './DatePicker'`,
+    `import { useState } from 'react'\nimport { DatePicker } from './DatePicker'\nimport type { DateRange } from './Calendar'`,
     `      <div className="flex w-72 flex-col gap-4">
         <DatePicker label="Data de entrega" value={date} onChange={setDate} />
         <DatePicker mode="range" label="Período do relatório" value={range} onChange={setRange} />
       </div>`,
-    `  const [date, setDate] = useState(null)\n  const [range, setRange] = useState(null)`,
+    `  const [date, setDate] = useState<Date | null>(null)\n  const [range, setRange] = useState<DateRange | null>(null)`,
   ),
   'number-field': wrap(
     `import { useState } from 'react'\nimport { NumberField } from './NumberField'`,

@@ -39,6 +39,8 @@ export const dotsWave = defineAnimation({
     height: { type: 'number', label: 'Altura', min: 2, max: 24, unit: 'px' },
   },
   Demo: OrbitDots,
+  html: () =>
+    `<div role="status" aria-label="Carregando" style="display: flex; gap: 6px; color: #8EA6FF">${'<span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: currentColor"></span>'.repeat(5)}</div>`,
   code: (p) => `@keyframes wave {
   0%, 100% { transform: translateY(0); opacity: .4; }
   50% { transform: translateY(-${p.height}px); opacity: 1; }
@@ -81,6 +83,12 @@ export const shimmer = defineAnimation({
   trigger: 'timeline',
   defaults: { duration: 1600, delay: 0, easing: 'linear' },
   Demo: Shimmer,
+  html: () =>
+    `<div aria-hidden="true" style="display: grid; gap: 10px; width: min(300px, 100%)">
+  <div class="skeleton" style="height: 14px; width: 60%; border-radius: 6px"></div>
+  <div class="skeleton" style="height: 12px; border-radius: 6px"></div>
+  <div class="skeleton" style="height: 12px; width: 85%; border-radius: 6px"></div>
+</div>`,
   code: (p) => `@keyframes shimmer {
   from { background-position: 150% 0; }
   to { background-position: -50% 0; }
@@ -119,6 +127,13 @@ export const stylusLoader = defineAnimation({
   trigger: 'timeline',
   defaults: { duration: 1400, delay: 0, easing: 'emphasized' },
   Demo: StylusLoader,
+  html: () =>
+    `<div role="status" aria-label="Carregando">
+  <svg viewBox="0 0 28 28" width="64" height="64" aria-hidden="true">
+    <path class="stylus" d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z" fill="#8EA6FF"/>
+    <path fill-rule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z" fill="#EDEBE5"/>
+  </svg>
+</div>`,
   code: (p) => `@keyframes write {
   0% { transform: scaleX(0); opacity: 0; }
   35% { opacity: 1; }

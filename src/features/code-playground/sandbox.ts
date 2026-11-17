@@ -13,17 +13,18 @@ import brandColors from '@brand/tokens/colors.css?raw'
 import brandType from '@brand/tokens/typography.css?raw'
 import brandTokens from '@brand/tokens/design-tokens.css?raw'
 import appCss from '~/styles/app.css?raw'
+import catalogCss from '~/styles/catalog.css?raw'
 
 export const TAILWIND_BROWSER = 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5'
 const REACT = KNOWN_VERSIONS.react
 
-const stripImports = (css: string) => css.replace(/^@import[^;]+;\s*$/gm, '').replace(/^@source[^;]+;\s*$/gm, '')
+export const stripImports = (css: string) => css.replace(/^@import[^;]+;\s*$/gm, '').replace(/^@source[^;]+;\s*$/gm, '')
 
 /** Plain CSS variables (works without Tailwind — HTML mode). */
 const tokenCss = [brandColors, brandType, stripImports(brandTokens)].join('\n')
 
-/** Tailwind source for the browser build: brand @theme + THOTH utilities. */
-const tailwindSource = [stripImports(brandTailwind), tokenCss, stripImports(appCss)].join('\n')
+/** Tailwind source for the browser build: brand @theme + the components' utilities + THOTH's app utilities. */
+const tailwindSource = [stripImports(brandTailwind), tokenCss, catalogCss, stripImports(appCss)].join('\n')
 
 export interface ResolvedDependency {
   specifier: string
@@ -101,7 +102,7 @@ export async function compileReact(files: SnippetFile[]): Promise<CompileResult>
   return { ok: true, modules, dependencies }
 }
 
-const consoleBridge = `(() => {
+export const consoleBridge = `(() => {
   const seen = new WeakSet();
   const fmt = (v) => {
     if (typeof v === 'string') return v;

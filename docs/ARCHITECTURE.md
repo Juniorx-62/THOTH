@@ -103,7 +103,7 @@ Rotas dinâmicas usam `loader` (404 real via `notFound()` para ids inexistentes)
 Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio UI kit do app**: `src/components/ui/index.ts` os reexporta. Isso significa que:
 
 - o código exibido na biblioteca é exatamente o que roda no app;
-- cada arquivo é autocontido (importa só `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e, nos flutuantes, `../_shared/floating`), então pode ser copiado para outro projeto;
+- cada arquivo importa só `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e arquivos do próprio catálogo (`../_shared/floating`, `../dialog/Dialog`…). Para levar um componente a outro projeto, a [camada de exportação](#exportação-react-html-e-markdown-para-ia) segue esses imports e entrega todos os arquivos, nas pastas certas, com o tema;
 - as dependências mostradas são detectadas lendo os imports reais (`lib/code/dependencies.ts`).
 
 `definition.tsx` contém apenas os metadados do catálogo: descrição, categoria, tags, schema de controles, variantes, estados, gerador de snippet, referência e notas de acessibilidade.
@@ -121,6 +121,74 @@ orthos-ui (só leitura) ──kit:import──► public/kit/orthos.{css,js} + f
 - O detalhe guarda o Markdown que o próprio site do Orthos UI gera para cada componente. `loadKitDetail` separa dele o HTML, o CSS e o JS recortados, o script da demo e a moldura do site; nada é duplicado no repositório.
 - A prévia (`features/kit/KitFrame.tsx`) é um `<iframe srcdoc>` com a biblioteca inteira, para que os estilos e scripts globais do kit nunca toquem o THOTH. A altura acompanha o conteúdo e o tema muda sem recarregar. As URLs da biblioteca e das fotos são absolutas a partir da raiz (`/kit/…`), porque o leitor antecipado do Chrome resolve URLs de `srcdoc` pela página pai e ignora o `<base>`.
 - As miniaturas (`public/kit/thumbs`) são fotos reais das demos, nos dois temas, geradas por `kit:thumbs`. Itens animados (grupo Movimento e carregadores) trocam a foto pela demo ao vivo enquanto o cartão está na tela.
+
+## Exportação: React, HTML e Markdown para IA
+
+Cada componente, item do Kit HTML, animação e modelo de tela pode sair do THOTH em **React** ou em **HTML**, ou virar uma **especificação em Markdown** para uma IA implementar no projeto de destino. Tudo é montado sob demanda a partir do que o catálogo já tem; não há uma segunda cópia do código.
+
+```
+src/features/export/
+  types.ts         ExportImplementation (arquivos, mídia, dependências, passos, portabilidade) | Unavailable (motivo)
+  index.ts         loadExport({ kind, id }, { props, params }) → { react, html }   (carregado sob demanda)
+  build.ts         um montador por tipo e formato
+  graph.ts         segue os imports relativos dos arquivos do catálogo (fecho transitivo)
+  theme.ts         thoth-theme.css: tokens + src/styles/catalog.css, para Tailwind 4
+  project.ts       o projeto pronto em volta (Vite + React + TS, ou página HTML)
+  counterparts.ts  a única tabela feita à mão: componente React ↔ item do Kit HTML
+  markdown.ts      especificação para IA, com perfis por tipo de recurso
+  check.ts         "Validar agora": roda a exportação no sandbox, como projeto limpo
+  report.json      resultado de scripts/check-exports.mjs (gerado)
+  use-export.ts · ExportPanel.tsx · ExportDetails.tsx   estado e interface
+```
+
+### O que cada formato entrega
+
+| Recurso | React | HTML |
+| --- | --- | --- |
+| Componente | Os arquivos reais com as pastas (`src/components/combobox/Combobox.tsx`, `src/components/_shared/floating.ts`), `thoth-theme.css`, "Como usar" com as propriedades atuais e o `App.tsx` de exemplo | O equivalente do Kit HTML, quando existe (`counterparts.ts`), marcado como **equivalente, não idêntico**; senão, indisponível com o motivo |
+| Item do Kit HTML | Invólucro: o mesmo HTML, CSS e JS montados pelo React e iniciados por `Orthos.init` | Nativo: HTML, CSS e JS isolados, página pronta e arquivo único |
+| Animação | Módulo completo; elemento `<motion.x>` vira componente com `children`; CSS com exemplo em JSX. Trechos que dependem do componente onde entram ficam indisponíveis (o trecho continua visível) | Só as animações em CSS (com a marcação de `html` na definição); as de Motion para React ficam indisponíveis |
+| Modelo de tela | A tela e todos os componentes que ela importa, o tema e o exemplo | A tela pronta do Kit HTML equivalente (painel, entrada, pagamento, preços, erro); senão, indisponível |
+
+O `.zip` traz o projeto pronto para rodar (`package.json` com só as dependências declaradas, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/main.tsx`, `src/index.css` e as fotos de exemplo, baixadas do próprio THOTH). É o mesmo projeto que a validação compila.
+
+### Portabilidade
+
+Calculada pelo montador, nunca escrita à mão:
+
+| Classe | Quando |
+| --- | --- |
+| Portátil | Não precisa de nada além dos arquivos (Kit HTML, animações em CSS) |
+| Portátil com dependências | Precisa dos pacotes npm e dos arquivos declarados (componentes React: Tailwind 4 + `thoth-theme.css`) |
+| Adaptável | Funciona, mas usa fotos de exemplo ou precisa de marcação/valores do projeto |
+| Não portátil | Algum import não tem arquivo (o grafo não achou); hoje nenhum recurso cai aqui |
+
+### O tema exportado (`thoth-theme.css`)
+
+Os componentes usam classes de token (`bg-surface`, `text-fg`, `h-control-md`, `inscription`, `animate-scale-in`) que um Tailwind 4 padrão não gera. `theme.ts` monta um arquivo a partir de `brand/tokens/*.css` e de `src/styles/catalog.css` (variantes, animações, utilitários e base da página que os componentes usam; o `app.css` importa o mesmo arquivo, então os dois nunca divergem). Os `--color-*: initial` do app ficam de fora: o tema **acrescenta** as cores do THOTH sem apagar as do projeto. Os nomes que os dois têm (`text-sm`, `rounded-lg`, `shadow-md`, `font-sans`) passam a valer como no THOTH, e o painel avisa.
+
+### Markdown para IA
+
+`exportMarkdown(bundle, { target })` escreve: objetivo, contexto visual (tabela de cores com os valores dos dois temas, lida das classes do código), tecnologia de destino (e se há implementação pronta, equivalente ou nenhuma), comportamento (variações, estados, guia do Kit, tempos e curva das animações), propriedades, responsividade, acessibilidade, dependências, o código de referência e as instruções de implementação. Um **perfil** por tipo de recurso (formulário, sobreposição, navegação, dados, gráfico, aviso, carregamento, ação, mídia, animação, tela) acrescenta o que aquele tipo precisa acertar. Sem implementação no destino, o código do outro formato entra como referência de comportamento.
+
+### Validação
+
+| | Script (`node scripts/check-exports.mjs`) | No app ("Validar agora") |
+| --- | --- | --- |
+| Onde roda | Projetos npm reais numa pasta temporária, Chrome sem janela | O sandbox do Editor de código (iframe sem `allow-same-origin`) |
+| React | Um projeto por exportação; `npm install` só do que os projetos declaram; arquivos e imports; dependências declaradas; classes (o que o THOTH gera, o projeto exportado também gera); `tsc --noEmit` estrito; `vite build` | Só os arquivos exportados; imports pelo caminho real; só os pacotes do `package.json` (do esm.sh); Tailwind só com o `thoth-theme.css`; transpilação pelo sucrase (sem checar tipos) |
+| HTML | Página só com os arquivos exportados | Igual, com CSS e JS embutidos no documento |
+| Em execução | Renderiza, console, cliques nos controles, acessibilidade básica (`a11y-check.ts`), sem React e sem recursos externos (HTML), sem rolagem lateral em 375 px | Os mesmos |
+| Resultado | `report.json` (versionado), mostrado em cada página | Na hora, sem gravar nada |
+
+Status: **Aprovado** (portátil e sem falhas), **Aprovado com dependências** (sem falhas, com dependências declaradas) ou **Com problemas** (algum teste falhou; cada problema vem com o motivo e como resolver). O editor de código continua injetando o tema inteiro do THOTH, de propósito: ele é para experimentar; a validação é para provar que funciona fora.
+
+### Um formato novo
+
+1. Acrescente o formato em `ExportFormat` (`types.ts`) e no seletor (`ExportPanel.tsx`).
+2. Escreva os montadores em `build.ts` (um por tipo de recurso; devolva `Unavailable` com o motivo quando não houver implementação) e, se for preciso, o projeto em volta em `project.ts`.
+3. Ensine o script de validação a montar e rodar o projeto do formato (`scripts/check-exports.mjs`) e, se fizer sentido, o `check.ts`.
+4. O Markdown já aceita qualquer `target` que tenha um rótulo em `TARGET` (`markdown.ts`).
 
 ## Verificação automática
 

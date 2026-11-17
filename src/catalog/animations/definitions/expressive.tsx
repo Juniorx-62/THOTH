@@ -148,6 +148,7 @@ export const textShimmer = defineAnimation({
     spread: { type: 'number', label: 'Largura do brilho', min: 6, max: 60, unit: '%' },
   },
   Demo: TextShimmer,
+  html: () => `<p class="text-shimmer" style="margin: 0; font-size: 20px; font-weight: 500">Pensando…</p>`,
   code: (p) => `@keyframes text-shimmer {
   from { background-position: 100% 0; }
   to   { background-position: 0% 0; }

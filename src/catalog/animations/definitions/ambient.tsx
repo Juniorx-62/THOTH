@@ -77,6 +77,17 @@ export const marquee = defineAnimation({
     },
   },
   Demo: Marquee,
+  html: () => {
+    const items = ['Ateliê Norte', 'Café Serra', 'Lumen', 'Orla Studio', 'Pixel e Cia', 'Rota Sul']
+      .map((n) => `<span style="padding: 6px 14px; border: 1px solid #363531; border-radius: 999px; white-space: nowrap">${n}</span>`)
+      .join('')
+    return `<div class="marquee" style="width: min(560px, 100%)">
+  <div class="marquee__track">
+    <div style="display: flex; gap: 40px">${items}</div>
+    <div style="display: flex; gap: 40px" aria-hidden="true">${items}</div>
+  </div>
+</div>`
+  },
   code: (p) => `@keyframes marquee { to { transform: translateX(-50%); } }
 
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
@@ -129,6 +140,12 @@ export const aurora = defineAnimation({
     blur: { type: 'number', label: 'Desfoque', min: 20, max: 120, step: 5, unit: 'px' },
   },
   Demo: Aurora,
+  html: () =>
+    `<div class="aurora" style="display: grid; place-items: center; width: min(560px, 100%); height: 280px; border-radius: 20px; background: #0B0B0A; color: #EDEBE5">
+  <span class="aurora__blob" style="background: #3F63E6; left: 15%; top: 10%"></span>
+  <span class="aurora__blob" style="background: #D4AA5E; right: 15%; bottom: 10%"></span>
+  <h2 style="margin: 0; font-size: 28px">Seu próximo projeto</h2>
+</div>`,
   code: (p) => `@keyframes aurora-a { 0%,100% { transform: translate(-30%,-20%) scale(1); } 50% { transform: translate(25%,10%) scale(1.25); } }
 @keyframes aurora-b { 0%,100% { transform: translate(30%,25%) scale(1.1); } 50% { transform: translate(-20%,-15%) scale(.85); } }
 
@@ -178,6 +195,10 @@ export const retroGrid = defineAnimation({
     cell: { type: 'number', label: 'Tamanho da célula', min: 16, max: 80, step: 4, unit: 'px' },
   },
   Demo: RetroGrid,
+  html: () =>
+    `<div class="retro" style="--grid-line: rgb(91 127 245 / 0.45); width: min(560px, 100%); height: 260px; border-radius: 20px; background: #0B0B0A">
+  <div class="retro__plane"></div>
+</div>`,
   code: (p) => `@keyframes retro-grid { to { background-position: 0 ${p.cell}px; } }
 
 .retro { position: relative; overflow: hidden; perspective: 220px; }

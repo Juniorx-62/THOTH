@@ -16,6 +16,7 @@ import {
   HandIcon,
   HierarchyFilesIcon,
   HourglassIcon,
+  Image01Icon,
   InboxIcon,
   InformationCircleIcon,
   InputCursorTextIcon,
@@ -74,6 +75,7 @@ export const componentCategories: Category[] = [
   { id: 'empty-states', name: 'Estados vazios', description: 'Quando ainda não há nada, e o que fazer em seguida.', icon: InboxIcon },
   { id: 'charts', name: 'Gráficos', description: 'Gráficos em SVG, sem bibliotecas extras.', icon: ChartColumnIcon },
   { id: 'data-display', name: 'Exibição de dados', description: 'Árvores, listas de dados, blocos de código, quadros e carrosséis.', icon: HierarchyFilesIcon },
+  { id: 'media', name: 'Mídia', description: 'Imagens e galerias: comparar duas versões, abrir uma foto entre várias.', icon: Image01Icon },
   { id: 'layout', name: 'Estrutura', description: 'Painéis redimensionáveis, áreas de rolagem e molduras de dispositivo.', icon: Layout3ColumnIcon },
 ]
 

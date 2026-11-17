@@ -1,6 +1,7 @@
 import { extraFormsSandbox } from './registry-extra-forms'
 import { extraStructureSandbox } from './registry-extra-structure'
 import { extraVisualSandbox } from './registry-extra-visual'
+import { extra21stSandbox } from './registry-extra-21st'
 
 /**
  * Runnable App.tsx for each component, used by "Open in Code Playground".
@@ -388,4 +389,4 @@ export default function App() {
 }
 
 /** Every runnable App.tsx, by component id: the original set plus the new batches. */
-export const sandboxApps: Record<string, string> = { ...baseApps, ...extraFormsSandbox, ...extraStructureSandbox, ...extraVisualSandbox }
+export const sandboxApps: Record<string, string> = { ...baseApps, ...extraFormsSandbox, ...extraStructureSandbox, ...extraVisualSandbox, ...extra21stSandbox }

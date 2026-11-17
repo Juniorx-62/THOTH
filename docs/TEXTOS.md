@@ -78,6 +78,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | Nome no código | Nome na tela |
 |---|---|
 | Accordion | Acordeão |
+| ActivityHeatmap | Mapa de calor de atividade |
 | Alert | Alerta |
 | Avatar | Avatar |
 | Badge (Status Badge) | Selo de status |
@@ -90,6 +91,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | Checkbox | Caixa de seleção |
 | ChoiceCards | Escolha em cartões |
 | Combobox | Busca com lista |
+| CompareSlider | Comparação antes e depois |
 | Confirm & Alert | Confirmar e alertar |
 | ContextMenu | Menu de contexto |
 | DataTable | Tabela de dados |
@@ -99,15 +101,19 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | DropdownMenu | Menu suspenso |
 | Dropzone | Envio de arquivos |
 | EmptyState | Estado vazio |
+| Globe | Globo interativo |
 | HoverCard | Cartão de prévia |
+| ImageAccordion | Galeria em sanfona |
 | Input (Text Field) | Campo de texto |
 | LineChart | Gráfico de linha e área |
 | MoneyInput | Campo de dinheiro |
+| NotificationCenter | Central de notificações |
 | NumberField | Campo numérico |
 | OtpInput | Código de verificação |
 | PasswordField | Campo de senha |
 | Popover | Balão |
 | Progress | Barra de progresso |
+| PromptInput | Campo de mensagem para IA |
 | RadioGroup | Botões de opção |
 | SaveBar | Barra de alterações não salvas |
 | Segmented | Controle segmentado |
@@ -128,7 +134,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 
 ## Categorias
 
-**Componentes:** Botões · Campos · Datas · Padrões de formulário · Listas de opções · Caixas de seleção · Botões de opção · Interruptores · Selos e avatares · Alertas · Cartões · Janelas · Painéis laterais · Dicas · Balões · Avisos rápidos · Tabelas · Abas · Acordeões · Menus suspensos · Navegação · Carregamento · Esqueletos · Estados vazios · Gráficos.
+**Componentes:** Botões · Campos · Datas · Padrões de formulário · Listas de opções · Caixas de seleção · Botões de opção · Interruptores · Selos e avatares · Alertas · Cartões · Janelas · Painéis laterais · Dicas · Balões · Avisos rápidos · Tabelas · Abas · Acordeões · Menus suspensos · Navegação · Carregamento · Esqueletos · Estados vazios · Gráficos · Mídia.
 
 **Animações:** Entrada · Saída · Ao passar o mouse · Ao clicar · Carregamento · Troca de página · Texto · Rolagem · Microinterações · 3D e profundidade · Fundos e ambiente.
 

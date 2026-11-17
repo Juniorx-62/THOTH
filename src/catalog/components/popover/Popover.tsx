@@ -69,9 +69,14 @@ export function Popover({
 
   useEffect(() => {
     if (!open) return
-    const el = floatingRef.current
-    // First control; on a touch screen, the panel itself if that control is a text field (no keyboard on open).
-    if (el) initialFocus(el, el).focus({ preventScroll: true })
+    // useFloating keeps the panel hidden (visibility: hidden) until it has measured it, and
+    // focus() on a hidden element does nothing: wait one frame, when the panel is placed.
+    const frame = requestAnimationFrame(() => {
+      const el = floatingRef.current
+      // First control; on a touch screen, the panel itself if that control is a text field (no keyboard on open).
+      if (el) initialFocus(el, el).focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
   }, [open, floatingRef])
 
   const childProps = children.props as Record<string, (e: unknown) => void>

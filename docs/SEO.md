@@ -10,7 +10,7 @@ Convenções deste documento: **medido** é o que foi observado com ferramenta (
 
 ### O produto
 
-O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: 73 componentes React (Tailwind CSS), 85 componentes em HTML, CSS e JavaScript puro (Kit HTML), 63 animações, 25 modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
+O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: 79 componentes React (Tailwind CSS), 85 componentes em HTML, CSS e JavaScript puro (Kit HTML), 63 animações, 25 modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
 
 **Público:** pessoas que desenvolvem e desenham interfaces e leem em português, de iniciantes (a interface explica os termos) a profissionais que querem copiar uma peça pronta e acessível.
 

@@ -23,6 +23,7 @@ import { bannerQueueDefinition, contextMenuDefinition, hoverCardDefinition, time
 import { extraForms } from './registry-extra-forms'
 import { extraStructure } from './registry-extra-structure'
 import { extraVisual } from './registry-extra-visual'
+import { extra21st } from './registry-extra-21st'
 
 /**
  * Every component in the library, in catalogue order.
@@ -82,4 +83,5 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   ...extraForms,
   ...extraStructure,
   ...extraVisual,
+  ...extra21st,
 ]

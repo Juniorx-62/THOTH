@@ -1,0 +1,124 @@
+import type { ComponentDefinition } from '../types'
+import { compareSliderDefinition } from './compare-slider/definition'
+import { promptInputDefinition } from './prompt-input/definition'
+import { notificationCenterDefinition } from './notification-center/definition'
+import { activityHeatmapDefinition } from './activity-heatmap/definition'
+import { globeDefinition } from './globe/definition'
+import { imageAccordionDefinition } from './image-accordion/definition'
+
+/**
+ * New components (batch "21st"): patterns found while exploring the 21st.dev
+ * catalogue, rebuilt for THOTH (tokens, Portuguese, accessibility, no new
+ * dependencies). Each definition's `reference` links the original. Each one
+ * lives in its own folder, src/catalog/components/<id>/, like the rest of the library.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const extra21st: ComponentDefinition<any>[] = [compareSliderDefinition, promptInputDefinition, notificationCenterDefinition, activityHeatmapDefinition, globeDefinition, imageAccordionDefinition]
+
+/* Same shape as sandbox-apps.ts; kept local so this file has no import cycle with it. */
+const wrap = (imports: string, body: string, hooks = '') => `${imports}
+
+export default function App() {${hooks ? `\n${hooks}\n` : ''}
+  return (
+    <main className="grid min-h-screen place-items-center p-8">
+${body}
+    </main>
+  )
+}
+`
+
+/** Runnable App.tsx per component id for "Abrir no editor de código". */
+export const extra21stSandbox: Record<string, string> = {
+  'compare-slider': wrap(
+    `import { useState } from 'react'\nimport { CompareSlider } from './CompareSlider'`,
+    `      <div className="w-full max-w-3xl space-y-3">
+        <CompareSlider
+          before={<img src="/fotos/viagens/lencois-maranhenses.webp" alt="Foto sem tratamento" draggable={false} className="size-full object-cover" style={{ filter: 'saturate(0.3) contrast(0.82)' }} />}
+          after={{ src: '/fotos/viagens/lencois-maranhenses.webp', alt: 'A mesma foto com as cores tratadas' }}
+          labels={['Sem tratamento', 'Tratada']}
+          value={value}
+          onValueChange={setValue}
+        />
+        <p className="text-sm text-fg-muted">Divisor em {Math.round(value)}%</p>
+      </div>`,
+    `  const [value, setValue] = useState(50)`,
+  ),
+  'prompt-input': wrap(
+    `import { useState } from 'react'\nimport { PromptInput, type PromptSubmission } from './PromptInput'`,
+    `      <div className="flex w-full max-w-xl flex-col items-center gap-3">
+        <ul className="w-full space-y-1 text-sm text-fg-muted">
+          {sent.map((m, i) => (
+            <li key={i}>
+              {m.text} · {m.model} · esforço {m.effort}{m.attachments.length ? ' · ' + m.attachments.length + ' imagem(ns)' : ''}
+            </li>
+          ))}
+        </ul>
+        <PromptInput onSubmit={(prompt) => setSent((list) => [...list, prompt])} />
+      </div>`,
+    `  const [sent, setSent] = useState<PromptSubmission[]>([])`,
+  ),
+  'notification-center': wrap(
+    `import { useState } from 'react'
+import { NotificationBell, NotificationCenter, type AppNotification } from './NotificationCenter'
+
+const agora = Date.now()
+const ha = (min: number) => new Date(agora - min * 60_000).toISOString()`,
+    `      <div className="flex w-full max-w-xl flex-col gap-4">
+        <div className="flex justify-end">
+          <NotificationBell items={items} onItemsChange={setItems} onOpen={(n) => console.log('abrir', n.id)} />
+        </div>
+        <NotificationCenter items={items} onItemsChange={setItems} />
+      </div>`,
+    `  const [items, setItems] = useState<AppNotification[]>([
+    { id: '1', kind: 'comment', actor: { name: 'Juliana Ribeiro', avatar: '/fotos/pessoas/juliana.webp' }, action: 'comentou em', target: 'Painel de vendas', content: 'Ficou ótimo!', createdAt: ha(30), read: false },
+    { id: '2', kind: 'invite', actor: { name: 'Camila Rocha', avatar: '/fotos/pessoas/camila.webp' }, action: 'convidou você para', target: 'Redesenho do blog', createdAt: ha(90), read: false, invite: 'pending' },
+    { id: '3', kind: 'mention', actor: { name: 'Lucas Martins' }, action: 'mencionou você em', target: 'Projeto Alfa', content: 'Pode revisar as telas?', createdAt: ha(60 * 24), read: true },
+  ])`,
+  ),
+  'activity-heatmap': wrap(
+    `import { useMemo, useState } from 'react'
+import { ActivityHeatmap, type HeatmapDay } from './ActivityHeatmap'
+
+/** Um ano de exemplo, terminando hoje. */
+function anoDeExemplo(): HeatmapDay[] {
+  const hoje = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())
+  return Array.from({ length: 365 }, (_, i) => {
+    const t = hoje - (364 - i) * 86_400_000
+    const r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1
+    return { date: new Date(t).toISOString().slice(0, 10), count: r > 0.7 ? Math.floor(r * 10) : r > 0.4 ? Math.floor(r * 3) : 0 }
+  })
+}`,
+    `      <div className="w-full max-w-3xl rounded-xl border border-border bg-surface p-5">
+        <ActivityHeatmap days={dias} label="Contribuições nos últimos 12 meses" period="nos últimos 12 meses" selectedDate={dia} onSelectDate={setDia} />
+      </div>`,
+    `  const dias = useMemo(anoDeExemplo, [])
+  const [dia, setDia] = useState<string | null>(null)`,
+  ),
+  globe: wrap(
+    `import { Globe } from './Globe'
+
+const locais = [
+  { id: 'sp', lat: -23.55, lon: -46.63, label: 'São Paulo' },
+  { id: 'lis', lat: 38.72, lon: -9.14, label: 'Lisboa' },
+  { id: 'ny', lat: 40.71, lon: -74.01, label: 'Nova York' },
+  { id: 'tok', lat: 35.68, lon: 139.69, label: 'Tóquio' },
+]
+const conexoes = [{ from: 'sp', to: 'lis' }, { from: 'sp', to: 'ny' }, { from: 'lis', to: 'tok' }]`,
+    `      <div className="w-full max-w-md">
+        <Globe markers={locais} arcs={conexoes} label="Onde estamos" />
+      </div>`,
+  ),
+  'image-accordion': wrap(
+    `import { ImageAccordion } from './ImageAccordion'
+
+const destinos = [
+  { id: 'noronha', title: 'Fernando de Noronha', description: 'Mergulho com tartarugas e golfinhos.', image: '/fotos/viagens/fernando-de-noronha.webp', alt: 'Morro Dois Irmãos no mar de Fernando de Noronha' },
+  { id: 'chapada', title: 'Chapada dos Veadeiros', description: 'Cachoeiras e trilhas no cerrado.', image: '/fotos/viagens/chapada-dos-veadeiros.webp', alt: 'Cachoeira entre rochas na Chapada dos Veadeiros' },
+  { id: 'lencois', title: 'Lençóis Maranhenses', description: 'Dunas brancas e lagoas.', image: '/fotos/viagens/lencois-maranhenses.webp', alt: 'Lagoa entre dunas nos Lençóis Maranhenses' },
+  { id: 'gramado', title: 'Gramado', description: 'Serra gaúcha com lagos e pôr do sol.', image: '/fotos/viagens/gramado.webp', alt: 'Lago com pedalinhos em Gramado' },
+]`,
+    `      <div className="w-full max-w-5xl">
+        <ImageAccordion label="Destinos de viagem" items={destinos} onValueChange={(i) => console.log('aberto', destinos[i].title)} />
+      </div>`,
+  ),
+}

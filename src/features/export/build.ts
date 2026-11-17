@@ -478,9 +478,10 @@ export async function animationReact(def: AnimationDefinition, params: Animation
     const packages = packagesOf(code).map((p) => p.name).filter((p) => p !== 'react' && p !== 'react-dom')
     const usesTailwind = /className=/.test(code)
     const tokens = tokenBlock(code)
-    const assets = publicAssets(assetUrls(code))
     // Components with required props say how to render them (definition `example`); the rest render bare.
     const usage = def.example?.(params) ?? `<${compName} />`
+    // Photos the example passes in (an image list, say) ship too, as in the component exports.
+    const assets = publicAssets([...new Set([...assetUrls(code), ...assetUrls(usage)])])
     const example = `import ${isDefault ? compName : `{ ${compName} }`} from './animations/${compName}'
 
 export default function App() {

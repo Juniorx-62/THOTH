@@ -33,30 +33,49 @@ Os seis foram reescritos para o THOTH, sem copiar código: tokens do tema, texto
 - **Globo:** os continentes vêm de uma máscara de 1° gerada do Natural Earth (domínio público, via `world-atlas`), embutida em 3 KB; a referência baixava o mapa da internet a cada visita e usava d3. Os nomes dos locais são desenhados no canvas: assim a animação não mexe no DOM a cada quadro (o que também impedia a verificação automática de acessibilidade de terminar).
 - **Sanfona:** troca entre lado a lado e empilhado pela largura do contêiner (container queries), não pela janela; cada faixa é um botão com `aria-expanded`, e as fechadas ficam `inert`.
 
+## Segunda rodada: três animações e três componentes
+
+Seis peças da lista de candidatas (e da conversa seguinte) entraram no catálogo. A referência técnica de novo veio do pacote público de cada demonstração (`cdn.21st.dev`): curvas, tempos, molas e medidas foram lidos do código compilado, e cada demonstração foi aberta e comparada com a versão do THOTH.
+
+| Peça no THOTH | Tipo | Referência (21st.dev) | Favoritos | Por que entrou |
+| --- | --- | --- | --- | --- |
+| [Tela que se endireita ao rolar](../src/catalog/animations/interactive/ContainerScroll.tsx) · `container-scroll` | Animação · Rolagem | [Container Scroll Animation](https://21st.dev/@manuarora700/components/container-scroll-animation) (@manuarora700, da Aceternity) | 10,6 mil | 2º item mais salvo do catálogo. O THOTH tinha efeitos de rolagem, nenhum em 3D |
+| [Trilha de fotos no cursor](../src/catalog/animations/interactive/ImageTrail.tsx) · `image-trail` | Animação · Ao passar o mouse | [Image Trail](https://21st.dev/@danielpetho/components/image-trail) (@danielpetho) | 1,4 mil | Efeito de cursor que faltava, comum em portfólios e vitrines |
+| [Letreiro que corre por uma curva](../src/catalog/animations/interactive/PathMarquee.tsx) · `path-marquee` | Animação · Fundos e ambiente | [Marquee Along SVG Path](https://21st.dev/@danielpetho/components/marquee-along-svg-path) (@danielpetho) | 1,5 mil | O letreiro do THOTH só andava em linha reta |
+| [Paleta de comandos](../src/catalog/components/command-palette/CommandPalette.tsx) · `command-palette` | Componente · Navegação | [Apple Spotlight](https://21st.dev/@samitkapoor/components/apple-spotlight) (@samitkapoor) e [Action Search Bar](https://21st.dev/@kokonutd/components/action-search-bar) (@kokonutd) | 1,3 mil | O Kit HTML tinha uma paleta; o React não |
+| [Abas que se expandem](../src/catalog/components/expandable-tabs/ExpandableTabs.tsx) · `expandable-tabs` | Componente · Abas | [Expandable Tabs](https://21st.dev/@victorwelander/components/expandable-tabs) (@victorwelander) | 3,5 mil | Barra compacta de ícones que continua dizendo onde você está |
+| [Seletor em roda](../src/catalog/components/wheel-picker/WheelPicker.tsx) · `wheel-picker` | Componente · Datas | [Date Wheel Picker](https://21st.dev/@osiris-balonga/components/date-wheel-picker) (@osiris-balonga) | 612 | Data e hora em rodas, como no celular; o THOTH só tinha calendário |
+
+O que mudou em relação a cada referência, e por quê:
+
+- **Tela que se endireita:** as mesmas curvas (20° → 0°, escala 1,05 → 1, ou 0,7 → 0,9 em espaço estreito, título subindo 100 px) e a mesma sombra de seis camadas. A moldura usa as cores do tema em vez de cinza fixo; "estreito" é medido pela largura do próprio bloco (container query), não pela janela; `scrollContainer` deixa o efeito seguir a rolagem de uma caixa; `lag` (o "Atraso" da página) faz a tela alcançar a rolagem com suavidade, como o `scrub` numérico do GSAP. A demonstração é uma página de tamanho real (notebook ou, em telas estreitas, celular) desenhada em escala, com um painel de loja feito com os tokens do tema, sem imagem.
+- **Trilha de fotos:** a mesma sequência (cresce até 1,2 em 0,1 s e some em 0,5 s), giro de até 15° e uma foto a cada 100 ms. A foto nasce centrada no cursor (na referência, no canto); funciona com o dedo (a página continua rolando na vertical); com movimento reduzido, nenhuma foto aparece.
+- **Letreiro em curva:** a mesma curva da demonstração e o mesmo ritmo (8 % do caminho por segundo, 0,3× com o mouse sobre um item, arrastar com sensibilidade 0,1 e deslize que perde 4 % por quadro, `z-index` que sobe ao longo do caminho, itens girando com a curva). Um único laço de quadros escreve as posições (na referência, um valor animado por item); ele para fora da tela, com a aba escondida, com o foco do teclado dentro e com Pausar da página. O `viewBox` aceita origem negativa (folga para as fotos que giram), as bordas somem com uma máscara, as cópias repetidas ficam fora dos leitores de tela e do Tab (`inert`), um arraste não abre o item que está embaixo e `delay` adia o começo.
+- **Paleta de comandos:** o visual é o do Spotlight (pílula grande, bolhas que se separam do campo como gotas, com o mesmo filtro SVG, texto do campo vazio que troca com desfoque, entrada com desfoque e mola 550/50); as linhas de resultado (descrição, tipo, atalho) vêm do Action Search Bar. O comportamento é o de uma paleta de verdade, que nenhuma das duas tinha: busca que ignora acentos e procura em sinônimos, ordem por relevância, setas, Enter, Esc em etapas, Ctrl K (⌘K), grupos que filtram (no Spotlight, as bolhas eram links), diálogo modal nativo, contagem de resultados anunciada e estado vazio. O campo fica no alto da tela; na referência ele ficava no centro e subia a cada letra.
+- **Abas que se expandem:** a mesma mola (sem quique, 0,6 s, depois de 0,1 s) e o mesmo desenho, agora como abas de verdade: sempre há uma escolhida, com painel ligado a ela, setas, Home e End. Na referência, um clique fora desmarcava tudo; aqui ele só recolhe o nome.
+- **Seletor em roda:** as mesmas medidas (linhas de 40 px, cinco à vista, ±45° em torno de um eixo 80 px atrás, escala 0,8, opacidade de 0,3 a 1) e a mesma mola (300/30), com o impulso do arraste projetado (velocidade × 0,2). Cada roda é uma lista de opções (na referência, um `spinbutton` cujo valor era a posição na lista, não o dia ou o ano). Um clique escolhe a linha desenhada mais perto do ponteiro (a rotação afasta as vizinhas do lugar e deixava vãos sem clique); soltar a roda sem mudar de linha a recentraliza (na referência ela podia parar entre duas linhas); no trackpad, ela anda uma linha por altura de linha (na referência, uma por evento, rápido demais); nas pontas, a rolagem passa para a página. Uma faixa contínua marca a linha escolhida, uma máscara substitui os degradês da cor do fundo, os meses vêm do `Intl` em português e há `TimeWheelPicker` para hora e um campo escondido para formulários.
+
 ## Selecionadas para uma próxima rodada
 
-Boas candidatas que ficaram fora desta rodada para manter a qualidade das seis:
+Boas candidatas que ainda ficaram de fora:
 
 | Referência | Favoritos | Ideia para o THOTH |
 | --- | --- | --- |
-| [Expandable Tabs](https://21st.dev/@victorwelander/components/expandable-tabs) | 3,5 mil | Barra de ícones em que só a aba ativa mostra o nome. Perto de Abas e Grupo de botões, por isso esperou |
 | [Project Showcase](https://21st.dev/@jatin-yadav05/components/project-showcase) | 2,3 mil | Lista de projetos com prévia de imagem que segue o cursor; animação da categoria "Ao passar o mouse" |
-| [Date Wheel Picker](https://21st.dev/@osiris-balonga/components/date-wheel-picker) | 612 | Seletor em roda, como no iPhone, para data e hora no celular |
 | [Stripe like gradient-shader](https://21st.dev/@meerbahadin10/components/stripe-like-gradient-shader) | 272 | Primeiro fundo em WebGL do laboratório, com as cores do tema |
 | [Sidebar News](https://21st.dev/@dubinc/components/sidebar-news) | 927 | Pilha de novidades no menu lateral, que se dispensa deslizando |
-| [Marquee Along SVG Path](https://21st.dev/@danielpetho/components/marquee-along-svg-path) | 1,5 mil | Letreiro que corre por um caminho curvo |
 | [Ink Reveal](https://21st.dev/@aayush-duhan/components/ink-reveal) | 1,3 mil | "Raspadinha": revelar o conteúdo pintando com o mouse ou o dedo |
 
 ## Formatos: React, HTML puro e Markdown
 
+Desde a camada de exportação do THOTH, toda peça sai pelo painel de código em três formatos. Para as doze peças das duas rodadas:
+
 | Formato | Situação |
 | --- | --- |
-| **React/TSX** | Os seis componentes. Cada arquivo importa só `react`, `motion/react` e Hugeicons; a central de notificações também usa `Popover.tsx`, `Tooltip.tsx`, `floating.ts` e `focus.ts` do catálogo, listados nos arquivos dela. As cores são tokens do THOTH (`bg-surface`, `text-fg`…): em outro projeto, troque pelas suas ou defina as variáveis `--color-*`. O mapa de calor usa essas variáveis no próprio CSS; o globo as lê em tempo de execução e cai em cores neutras quando não existem |
-| **Markdown para IA** | Já funciona: **Copiar para IA** monta o texto a partir da definição e do código real de cada componente |
-| **Editor de código** | Os seis abrem em **Abrir no editor de código** com um `App.tsx` de exemplo (React via esm.sh, precisa de internet) |
-| **HTML, CSS e JS puro** | **Não foi feito.** O Kit HTML é importado da biblioteca Orthos UI por `kit:import` e não tem lugar para peças escritas à mão; criar isso agora seria uma estrutura paralela |
-
-**Proposta para o HTML puro:** se o Kit HTML passar a aceitar peças próprias do THOTH, o caminho é uma pasta `src/catalog/kit-local/<id>/` com `index.html`, `style.css` e `script.js`, lida pelo mesmo `loadKitDetail` e mostrada pelo mesmo `KitFrame` (o `<iframe srcdoc>` isolado). Dos seis, os bons candidatos para uma versão sem React são a comparação (é um `clip-path` e uma mola em ~120 linhas), o mapa de calor (grade estática com CSS) e a sanfona (CSS quase todo). O globo também funciona, porque já é canvas puro.
+| **React/TSX** | Todas. Cada arquivo importa só `react`, `motion/react` e Hugeicons, mais os arquivos do próprio catálogo listados com a peça (a central de notificações usa `Popover.tsx`, `Tooltip.tsx`, `floating.ts` e `focus.ts`; a paleta de comandos usa `focus.ts`). As cores são tokens do THOTH e o .zip leva o `thoth-theme.css`; as fotos dos exemplos vão junto, na pasta `public/` (nas animações, isso passou a valer também para as fotos que o exemplo passa ao componente, como as da trilha e do letreiro) |
+| **HTML, CSS e JS puro** | Pelo equivalente do Kit HTML, quando ele cobre o comportamento principal: a paleta de comandos aponta para a Paleta de comandos do Kit (lista com grupos e Ctrl K, sem as bolhas e sem o efeito de gota). As demais não têm equivalente no Kit, e o painel diz isso. Uma versão própria sem React seria simples para a comparação, o mapa de calor, a sanfona, o globo (canvas puro) e o letreiro em curva (`offset-path` e um laço de quadros) |
+| **Markdown para IA** | Todas: **Copiar para IA** monta a especificação da definição e do código real |
+| **Editor de código** | Os componentes abrem na Área de testes com um `App.tsx` de exemplo, que o `check:exports` compila em TypeScript estrito |
 
 ## Correção encontrada no caminho
 
@@ -75,3 +94,16 @@ Em Chrome sem janela (Playwright), na prévia real de cada página, nos temas es
 - Verificação automática de acessibilidade de cada página sem pontos a revisar, nenhum erro no console, nenhuma rolagem horizontal; `tsc --noEmit` e `vite build` sem erros; `check:pages` no build de produção: 7 páginas × 2 larguras, 0 problemas.
 
 **Não deu para conferir sem janela:** o ditado com microfone e o serviço de fala reais (o Chrome sem janela congela os quadros ao liberar o microfone). O caminho foi testado com um reconhecedor de teste e o erro de permissão com o real.
+
+### Segunda rodada
+
+Em Chrome sem janela, pelo protocolo de depuração (o mesmo `scripts/lib/chrome.mjs` dos verificadores), na prévia real de cada página, no desktop e a 375 px, com a prévia escura e a clara:
+
+- **Tela que se endireita:** a inclinação e a subida do título medidas a cada quarto da rolagem (20° → 15° → 10° → 5° → 0°; título de 0 a −100 px), janela de notebook no desktop e de celular a 375 px, nenhuma rolagem horizontal.
+- **Trilha de fotos:** até cinco fotos ao mesmo tempo com o mouse andando, e nenhuma 0,9 s depois que ele para.
+- **Letreiro em curva:** 8 % do caminho por segundo, desacelera sobre um item e volta ao ritmo, arrastar com deslize depois de soltar, Pausar (Espaço) para tudo, 24 itens com as 16 cópias fora dos leitores de tela e do Tab, `z-index` de 1 a 10 ao longo da curva.
+- **Paleta de comandos:** abrir pelo botão, por Enter e por Ctrl K (sem abrir também a busca do THOTH), nome do grupo no campo ao passar o mouse na bolha, buscas "rel", "configuracoes" (sem acento) e "dark" (sinônimo), setas dando a volta, Enter executa e devolve o foco ao botão, Esc limpa e depois fecha, filtro por bolha com etiqueta removível e Backspace, estado vazio, clique fora, contagem anunciada, movimento reduzido sem desfoque nem deslocamento, bolhas sob o campo no celular.
+- **Abas que se expandem:** clique, setas dando a volta, Home, End, só a aba escolhida no Tab, painel ligado à aba, clique fora recolhe o nome sem trocar a aba nem fechar o painel.
+- **Seletor em roda:** setas, Page Down, End, troca de mês ajustando o dia (31 de maio → 30 de junho), um clique da roda do mouse anda um ano e 80 px de trackpad andam dois, arrastar 120 px devagar anda três linhas, um peteleco segue o impulso, clique na linha de cima.
+- Verificação automática de acessibilidade das três páginas de componente sem pontos a revisar, nenhum erro no console, `tsc --noEmit` sem erros. No build de produção: `check:pages` em todas as páginas de componentes e de animações (150 páginas × 2 larguras, 0 problemas) e `check:seo` (269 páginas do sitemap, nenhum erro). `check:exports` nas seis peças: as três animações e os três componentes passam em projetos React limpos (TypeScript estrito, build e Chrome a 375 px), e a paleta também na versão HTML do Kit.
+

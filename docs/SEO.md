@@ -10,7 +10,7 @@ Convenções deste documento: **medido** é o que foi observado com ferramenta (
 
 ### O produto
 
-O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: 79 componentes React (Tailwind CSS), 85 componentes em HTML, CSS e JavaScript puro (Kit HTML), 63 animações, 25 modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
+O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: 82 componentes React (Tailwind CSS), 85 componentes em HTML, CSS e JavaScript puro (Kit HTML), 66 animações, 25 modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
 
 **Público:** pessoas que desenvolvem e desenham interfaces e leem em português, de iniciantes (a interface explica os termos) a profissionais que querem copiar uma peça pronta e acessível.
 
@@ -104,7 +104,7 @@ Hipóteses construídas a partir do conteúdo real de cada página e da observa�
 | `/kit` | componentes HTML, CSS e JavaScript | componentes em html puro; ui kit html css; snippets html css js prontos | Transacional | Resultados em português são tutoriais, não peças prontas | P1 |
 | `/kit/:id` | [peça] em html css e javascript (ex.: player de vídeo html css js, menu dropdown html css, modal html css js, carrossel html css js) | [peça] sem framework; [peça] código pronto | Transacional | Cauda longa: 85 páginas; agora com a documentação no HTML | P1 |
 | `/animations` | animações para interface / animações css prontas | microinterações; efeito hover css; animação de texto; animação ao rolar a página | Informacional / transacional | Concorrência em português é de artigos (DreamHost, Alura, DIO) | P2 |
-| `/animations/:id` | [efeito] css/react (ex.: fundo aurora css, cartão holográfico, carrossel 3d, texto revelado pela rolagem) | efeito [nome] com código | Transacional | Cauda longa: 63 páginas | P2 |
+| `/animations/:id` | [efeito] css/react (ex.: fundo aurora css, cartão holográfico, carrossel 3d, texto revelado pela rolagem) | efeito [nome] com código | Transacional | Cauda longa: 66 páginas | P2 |
 | `/layouts` | modelos de tela em React | template dashboard react; tela de login react; página de checkout react; página de preços react | Investigação comercial | Templates gratuitos são inteiros e em inglês; aqui são telas avulsas, explicadas | P2 |
 | `/layouts/:id` | [tela] em react (ex.: tela de login react tailwind, kanban react, calendário mensal react, caixa de entrada react) | modelo de [tela]; exemplo de [tela] responsiva | Transacional | Cauda longa: 25 páginas | P2 |
 | `/guides/:id` | estados de carregamento, vazio e erro; hierarquia de mensagens na interface | boas práticas de feedback ux; como usar componente no projeto | Informacional | Base para um cluster de conteúdo (seção 10) | P3 |

@@ -91,6 +91,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | Checkbox | Caixa de seleção |
 | ChoiceCards | Escolha em cartões |
 | Combobox | Busca com lista |
+| CommandPalette | Paleta de comandos |
 | CompareSlider | Comparação antes e depois |
 | Confirm & Alert | Confirmar e alertar |
 | ContextMenu | Menu de contexto |
@@ -101,6 +102,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | DropdownMenu | Menu suspenso |
 | Dropzone | Envio de arquivos |
 | EmptyState | Estado vazio |
+| ExpandableTabs | Abas que se expandem |
 | Globe | Globo interativo |
 | HoverCard | Cartão de prévia |
 | ImageAccordion | Galeria em sanfona |
@@ -131,6 +133,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | ToggleGroup & Toolbar | Alternador e barra de ferramentas |
 | Tooltip | Dica |
 | Tour | Tour guiado |
+| WheelPicker | Seletor em roda |
 
 ## Categorias
 

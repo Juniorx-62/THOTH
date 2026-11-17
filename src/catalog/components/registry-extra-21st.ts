@@ -5,6 +5,9 @@ import { notificationCenterDefinition } from './notification-center/definition'
 import { activityHeatmapDefinition } from './activity-heatmap/definition'
 import { globeDefinition } from './globe/definition'
 import { imageAccordionDefinition } from './image-accordion/definition'
+import { commandPaletteDefinition } from './command-palette/definition'
+import { expandableTabsDefinition } from './expandable-tabs/definition'
+import { wheelPickerDefinition } from './wheel-picker/definition'
 
 /**
  * New components (batch "21st"): patterns found while exploring the 21st.dev
@@ -13,7 +16,17 @@ import { imageAccordionDefinition } from './image-accordion/definition'
  * lives in its own folder, src/catalog/components/<id>/, like the rest of the library.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const extra21st: ComponentDefinition<any>[] = [compareSliderDefinition, promptInputDefinition, notificationCenterDefinition, activityHeatmapDefinition, globeDefinition, imageAccordionDefinition]
+export const extra21st: ComponentDefinition<any>[] = [
+  compareSliderDefinition,
+  promptInputDefinition,
+  notificationCenterDefinition,
+  activityHeatmapDefinition,
+  globeDefinition,
+  imageAccordionDefinition,
+  commandPaletteDefinition,
+  expandableTabsDefinition,
+  wheelPickerDefinition,
+]
 
 /* Same shape as sandbox-apps.ts; kept local so this file has no import cycle with it. */
 const wrap = (imports: string, body: string, hooks = '') => `${imports}
@@ -120,5 +133,66 @@ const destinos = [
     `      <div className="w-full max-w-5xl">
         <ImageAccordion label="Destinos de viagem" items={destinos} onValueChange={(i) => console.log('aberto', destinos[i].title)} />
       </div>`,
+  ),
+  'command-palette': wrap(
+    `import { useState } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FlashIcon, Folder01Icon, GridViewIcon, Home01Icon, Moon02Icon, Pdf01Icon, Settings01Icon, ShoppingBag01Icon, UserAdd01Icon } from '@hugeicons/core-free-icons'
+import { CommandPalette, CommandPaletteTrigger, type CommandGroup, type CommandItem } from './CommandPalette'
+
+const icon = (i: typeof Home01Icon) => <HugeiconsIcon icon={i} strokeWidth={1.5} aria-hidden />
+
+const grupos: CommandGroup[] = [
+  { id: 'pages', label: 'Páginas', icon: icon(GridViewIcon) },
+  { id: 'files', label: 'Arquivos', icon: icon(Folder01Icon) },
+  { id: 'actions', label: 'Ações', icon: icon(FlashIcon) },
+]
+
+const itens: CommandItem[] = [
+  { id: 'home', group: 'pages', label: 'Início', description: 'Resumo do dia', icon: icon(Home01Icon), kind: 'Página', keywords: ['painel'] },
+  { id: 'orders', group: 'pages', label: 'Pedidos', description: 'Acompanhe os pedidos', icon: icon(ShoppingBag01Icon), kind: 'Página', keywords: ['vendas'] },
+  { id: 'settings', group: 'pages', label: 'Configurações', description: 'Loja e pagamentos', icon: icon(Settings01Icon), kind: 'Página', keywords: ['ajustes'] },
+  { id: 'report', group: 'files', label: 'Relatório de novembro.pdf', description: 'Atualizado hoje', icon: icon(Pdf01Icon), kind: 'Arquivo' },
+  { id: 'invite', group: 'actions', label: 'Convidar pessoa', description: 'Mandar um convite', icon: icon(UserAdd01Icon), kind: 'Comando' },
+  { id: 'theme', group: 'actions', label: 'Alternar tema', description: 'Escuro ou claro', icon: icon(Moon02Icon), kind: 'Comando', keywords: ['modo escuro'] },
+]`,
+    `      <div className="flex w-full max-w-sm flex-col items-center gap-3">
+        <CommandPaletteTrigger onClick={() => setOpen(true)} />
+        <p className="text-sm text-fg-muted">{chosen ? 'Você escolheu: ' + chosen : 'Clique ou use Ctrl K.'}</p>
+        <CommandPalette items={itens} groups={grupos} open={open} onOpenChange={setOpen} onSelect={(item) => setChosen(item.label)} />
+      </div>`,
+    `  const [open, setOpen] = useState(false)
+  const [chosen, setChosen] = useState<string | null>(null)`,
+  ),
+  'expandable-tabs': wrap(
+    `import { HugeiconsIcon } from '@hugeicons/react'
+import { DashboardSquare01Icon, Notification01Icon, SecurityCheckIcon, Settings01Icon } from '@hugeicons/core-free-icons'
+import { ExpandableTabs, type ExpandableTabsItem } from './ExpandableTabs'
+
+const icon = (i: typeof Settings01Icon) => <HugeiconsIcon icon={i} strokeWidth={1.75} aria-hidden />
+
+const abas: ExpandableTabsItem[] = [
+  { id: 'overview', title: 'Painel', icon: icon(DashboardSquare01Icon), panel: <p className="text-sm text-fg-muted">12 pedidos novos hoje.</p> },
+  { id: 'alerts', title: 'Notificações', icon: icon(Notification01Icon), panel: <p className="text-sm text-fg-muted">3 avisos não lidos.</p> },
+  { type: 'separator' },
+  { id: 'settings', title: 'Configurações', icon: icon(Settings01Icon), panel: <p className="text-sm text-fg-muted">Pagamentos e entrega.</p> },
+  { id: 'security', title: 'Segurança', icon: icon(SecurityCheckIcon), panel: <p className="text-sm text-fg-muted">Verificação em duas etapas ativa.</p> },
+]`,
+    `      <div className="w-full max-w-xl">
+        <ExpandableTabs label="Áreas da conta" tabs={abas} onValueChange={(id) => console.log('aba', id)} />
+      </div>`,
+  ),
+  'wheel-picker': wrap(
+    `import { useState } from 'react'
+import { DateWheelPicker, TimeWheelPicker } from './WheelPicker'`,
+    `      <div className="flex flex-col items-center gap-6">
+        <DateWheelPicker label="Data de nascimento" value={data} onValueChange={setData} minYear={1920} />
+        <TimeWheelPicker label="Horário" value={hora} onValueChange={setHora} />
+        <p className="text-sm text-fg-muted">
+          {data.toLocaleDateString('pt-BR')} às {hora}
+        </p>
+      </div>`,
+    `  const [data, setData] = useState(new Date(1990, 5, 15))
+  const [hora, setHora] = useState('09:30')`,
   ),
 }

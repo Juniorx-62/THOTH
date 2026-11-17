@@ -55,6 +55,10 @@ export const componentToKit: Record<string, KitCounterpart> = {
   'dropdown-menu': { kit: 'menu' },
   'context-menu': { kit: 'contextmenu' },
   'breadcrumbs-pagination': { kit: 'breadcrumb' },
+  'command-palette': {
+    kit: 'command',
+    note: 'No Kit HTML, a paleta é uma lista com grupos por título, sem as bolhas que filtram nem o efeito de gota; o atalho Ctrl K é registrado pela página.',
+  },
   stepper: { kit: 'stepper' },
   timeline: { kit: 'timeline' },
   sidebar: { kit: 'sidebar' },

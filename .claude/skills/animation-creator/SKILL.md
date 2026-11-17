@@ -1,0 +1,69 @@
+---
+name: animation-creator
+description: Cria ou ajusta animações do laboratório de Animações do THOTH (src/catalog/animations) - entrada, saída, passar o mouse, clique, carregamento, troca de página, texto, rolagem, microinterações, 3D e fundos - em Motion para React ou CSS puro, com parâmetros ao vivo (duração, atraso, curva, mola e controles próprios), reprodução, código exportável que acompanha os ajustes e respeito ao movimento reduzido. Use quando pedirem uma animação, transição, microinteração ou efeito novo, quando quiserem transformar o movimento de um componente numa peça reutilizável do laboratório, ou ajustar a demo, os controles ou o código de uma animação existente.
+argument-hint: "[efeito ou id da animação]"
+---
+
+# Criar ou ajustar uma animação
+
+Leia antes `.claude/skills/thoth-standards/SKILL.md`, `.claude/skills/thoth-standards/references/accessibility.md` (movimento reduzido) e `.claude/skills/thoth-standards/references/export-and-dependencies.md` (tipos de código de animação). Modelos prontos para copiar estão em [references/definition-patterns.md](references/definition-patterns.md), nesta skill.
+
+## 1. A animação precisa existir?
+
+Movimento no THOTH é retorno, orientação ou continuidade, não enfeite (`brand/guidelines/visual-language.md`). Antes de criar, responda:
+
+- **Que problema resolve?** Mostrar de onde algo veio, confirmar uma ação, indicar espera, guiar a atenção, explicar uma mudança de estado. Se a resposta for "fica bonito", proponha outra coisa ao usuário.
+- **Já existe?** `rg -i "<termo>|<termo em inglês>" src/catalog/animations src/catalog/components` (nomes, descrições, tags e movimentos embutidos em componentes, como o tremor de erro em `otp-input/OtpInput.tsx`). Ajustar ou estender uma animação existente é melhor que duplicar; um movimento que já existe num componente pode virar a peça do laboratório a partir dele.
+- **É do laboratório ou de um componente?** Por padrão, esta skill cria a peça do laboratório. Se o pedido é para um componente se mover num estado (um campo que treme no erro), pergunte se a pessoa quer a peça do laboratório, a mudança no componente (skill `component-creator`) ou as duas.
+- **Onde vai ser usada?** Numa interface: até 400 ms, `emphasized` na entrada, `exit` na saída. Como demonstração de efeito (3D, fundos): pode ser mais longa, mas precisa pausar fora da tela e parar com movimento reduzido.
+
+## 2. Escolha motor, gatilho e categoria
+
+| Decisão | Opções | Como escolher |
+| --- | --- | --- |
+| `engine` | `css` ou `motion` | CSS quando keyframes bastam: sai em HTML e React e é portátil. Motion para molas, sequências, gestos, layout compartilhado e valores que seguem o ponteiro. |
+| `trigger` | `timeline`, `hover`, `press`, `drag`, `scroll` | `timeline` toca sozinha e liga Reproduzir, Pausar, Reiniciar e Repetir. Os outros viram demos interativas (o cartão mostra a dica do gesto). |
+| `category` | ids de `animationCategories` em `src/catalog/categories.ts` | entrada, saída, mouse, clique, carregamento, troca de página, texto, rolagem, microinterações, 3D, fundos |
+
+Decida também o **tipo de código** que `code(params)` vai devolver, porque ele define a exportação: módulo completo (React pronto), um único `<motion.x … />` só com literais (vira componente), CSS (HTML e React) ou trecho (sem exportação; evite, a menos que o efeito só faça sentido dentro de um componente).
+
+## 3. Escreva a definição
+
+Num arquivo de `src/catalog/animations/definitions/` do mesmo tema (ou um novo, registrado), com `defineAnimation`:
+
+- `id` em kebab-case, `name` e `description` em português (a descrição diz quando usar), `tags`, `addedAt` ISO.
+- `defaults` sempre com `duration`, `delay` e `easing` (um id de `easings` em `runtime.ts`: `standard`, `emphasized`, `exit`, `in-out`, `back-out`, `linear`, `spring`), mais os parâmetros próprios. A página só oferece Duração entre 50 e 3000 ms; com `duration: 0` o controle some.
+- `controls` só para os parâmetros próprios; a página acrescenta Duração, Atraso e Curva sozinha (`src/routes/animations/$animationId.tsx`): Atraso some em `hover` com Motion; Curva some quando `duration` é 0 num efeito Motion sem `supportsSpring`; `bounce` só aparece com a curva Mola.
+- `cycle(params)` quando uma execução dura mais que `delay + duration` (cascatas, digitação); `continuous: true` para o que roda sem parar (carregadores e fundos já são tratados como contínuos pela categoria).
+- `code(params)` e a demo refletem **todos** os parâmetros que a página deixa mudar. Os próprios (`controls`) só entram se mudarem algo. Duração, Atraso e Curva são acrescentados pela página e não podem ser escondidos pela definição (Curva aparece sempre em CSS): use `transitionCode(p)` no Motion e `cssEasing(p.easing)`, `p.duration` e `p.delay` no CSS. Se o efeito precisa fixar um deles (um letreiro é sempre linear), diga isso na descrição e num comentário do código; o aviso do inspetor fica justificado.
+- CSS: `html(params)` com a marcação de exemplo que usa as classes do código. Módulo com propriedades obrigatórias: `example(params)` com o JSX que o renderiza.
+- Efeito com arquivo próprio: o componente em `src/catalog/animations/interactive/<Nome>.tsx`, mostrado por `lazySource(() => import('../interactive/<Nome>.tsx?raw'))` + `withDefaults` (cada propriedade padrão numa linha `  nome = valor,`). Nunca importe `?raw` estaticamente.
+
+## 4. Escreva a demo
+
+- `timeline` com Motion: `useTimeline((animate) => animate('[data-subject]', …, { ...toTransition(params), ...loopOptions(loop) }), { playing, iteration, loop, params })` e `ref={scope}` no contêiner. Em repouso a demo mostra o quadro natural, visível.
+- `timeline` com CSS: `style={cssAnimation(nome, params, loop, playing)}` e `key={iteration}`; keyframes com nome próprio (`thoth-…`).
+- Gatilhos interativos: a demo responde ao gesto de verdade e tem alternativa de teclado quando há controle.
+- Sujeito neutro: `Specimen` (`src/catalog/animations/specimen.tsx`) ou conteúdo plausível em português; só tokens; cabe no cartão e em 375 px.
+- Movimento reduzido: a regra CSS do app não para JavaScript; molas e `requestAnimationFrame` consultam `useReducedMotionConfig()`. O código exportado trata a preferência (`@media (prefers-reduced-motion: reduce)` no CSS; `useReducedMotion`/`MotionConfig` no Motion).
+- SSR: nada de `window` na renderização; nada de sorteio ou hora na saída.
+
+## 5. Registre
+
+Acrescente ao array de um dos arquivos `src/catalog/animations/registry*.ts`: o principal (`registry.ts`) ou o lote do mesmo tema (hoje `registry-extra.ts` para efeitos e `registry-3d.ts` para 3D e ponteiro; outros lotes podem existir). Lote novo precisa ser espalhado no array de `registry.ts`. A ordem na lista segue as categorias; dentro da categoria, a ordem do registro.
+
+## 6. Verifique de verdade
+
+Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
+
+1. Tipos (`bun run typecheck` ou `./node_modules/.bin/tsc.exe --noEmit`).
+2. `node .claude/skills/thoth-standards/scripts/inspect-element.mjs animation:<id>`: zero erros, e nenhum aviso de "código não muda" sem justificativa.
+3. `/animations/<id>`: Reproduzir, Pausar, Reiniciar e Repetir funcionam (ou o gesto, nos interativos); cada ajuste muda a demo **e** o código; "Voltar ao padrão" volta; console limpo.
+4. Movimento reduzido (`prefers-reduced-motion: reduce`): na lista, nenhum cartão toca sozinho; na página, uma demo `timeline` só toca depois de Reproduzir. Demos interativas (`hover`, `press`, `drag`, `scroll`) sempre se movem na página da animação, de propósito (`MotionConfig reducedMotion="never"` em `src/routes/animations/$animationId.tsx`): confira a preferência no cartão da lista e no código exportado (o componente consulta `useReducedMotionConfig()`/`useReducedMotion`, ou o CSS tem `@media (prefers-reduced-motion: reduce)`).
+5. Lista `/animations?category=<categoria>`: o cartão toca ao aparecer, repete com o mouse em cima e para; com `cycle`/`continuous`, o ritmo está certo.
+6. Temas claro e escuro, 375 px sem rolagem lateral.
+7. Exportação: painel React (e HTML, se for CSS) disponível como planejado; `node scripts/check-exports.mjs --only=animation:<id>` (grava o `report.json`; `--no-write` para só conferir).
+
+## 7. Entregue
+
+Arquivos alterados, motor, gatilho, tipo de código e por quê, evidências de cada verificação e o que ficou de fora. Sem commit, push ou deploy sem pedido.

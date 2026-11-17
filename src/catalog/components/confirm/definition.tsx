@@ -73,6 +73,7 @@ export const confirmDefinition = defineComponent<ConfirmDemoProps>({
   files: [
     { name: 'Confirm.tsx', path: 'components/confirm/Confirm.tsx' },
     { name: 'Dialog.tsx', path: 'components/dialog/Dialog.tsx' },
+    { name: 'focus.ts', path: 'components/_shared/focus.ts' },
     { name: 'Button.tsx', path: 'components/button/Button.tsx' },
   ],
   reference: { label: 'WAI-ARIA APG: diálogo de alerta', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/' },

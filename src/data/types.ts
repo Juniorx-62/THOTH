@@ -46,6 +46,8 @@ export interface Settings {
   autoRunCode: boolean
   /** Technology picked in the export panels (React or HTML); null until the person picks one. */
   exportTech: 'react' | 'html' | null
+  /** How Inspirações lists the references: cards with covers, or compact rows. */
+  inspirationView: 'grid' | 'list'
 }
 
 export type SnippetMode = 'html' | 'react'

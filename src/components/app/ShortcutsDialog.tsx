@@ -12,13 +12,14 @@ const general = [
 
 const contextual = [
   { keys: 'f', label: 'Marcar ou desmarcar como favorito (na página de um item)' },
-  { keys: 'j', label: 'Ir para o próximo item (na página de um item)' },
-  { keys: 'k', label: 'Voltar para o item anterior (na página de um item)' },
+  { keys: 'j', label: 'Ir para o próximo item (na página de um item ou numa referência aberta)' },
+  { keys: 'k', label: 'Voltar para o item anterior (na página de um item ou numa referência aberta)' },
   { keys: 'r', label: 'Reiniciar a animação (Animações)' },
   { keys: 'space', label: 'Reproduzir ou pausar a animação (Animações)' },
   { keys: 'mod+enter', label: 'Executar o código (Editor de código)' },
   { keys: 'mod+s', label: 'Salvar o trecho (Editor de código)' },
   { keys: 'n', label: 'Adicionar uma referência (Inspirações)' },
+  { keys: 'mod+v', label: 'Salvar o link ou a imagem copiada (Inspirações)' },
 ]
 
 function Group({ title, rows }: { title: string; rows: Array<{ keys: string; label: string }> }) {

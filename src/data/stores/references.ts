@@ -105,32 +105,79 @@ export async function deleteAsset(id: string) {
   }
 }
 
-/** Object URL for a stored asset; revoked on unmount. */
-export function useAssetUrl(assetId: string | undefined): { url: string | null; status: 'idle' | 'loading' | 'ready' | 'missing' } {
-  const [state, setState] = useState<{ url: string | null; status: 'idle' | 'loading' | 'ready' | 'missing' }>({
-    url: null,
-    status: assetId ? 'loading' : 'idle',
-  })
+export interface AssetUrl {
+  url: string | null
+  status: 'idle' | 'loading' | 'ready' | 'missing'
+}
+
+const IDLE: AssetUrl = { url: null, status: 'idle' }
+const LOADING: AssetUrl = { url: null, status: 'loading' }
+
+/**
+ * Object URLs of stored screenshots, shared by every cover that shows the same
+ * image and kept for a while after the last one goes away. Switching between
+ * grid and list, or a filter that hides a card and brings it back, reuses the
+ * URL instead of reading the image from IndexedDB again and flashing a
+ * placeholder in the meantime.
+ */
+interface AssetEntry {
+  value: AssetUrl
+  users: number
+  listeners: Set<() => void>
+  release?: ReturnType<typeof setTimeout>
+}
+
+const assetUrls = new Map<string, AssetEntry>()
+/** How long an unused URL stays alive (the image stays in memory as long). */
+const ASSET_KEEP_MS = 60_000
+
+function acquireAsset(id: string): AssetEntry {
+  let entry = assetUrls.get(id)
+  if (!entry) {
+    const e: AssetEntry = { value: LOADING, users: 0, listeners: new Set() }
+    const settle = (value: AssetUrl) => {
+      if (assetUrls.get(id) !== e) return
+      e.value = value
+      e.listeners.forEach((l) => l())
+    }
+    getBackend()
+      .then(({ assets }) => assets.get(id))
+      .then((blob) => settle(blob ? { url: URL.createObjectURL(blob), status: 'ready' } : { url: null, status: 'missing' }))
+      .catch(() => settle({ url: null, status: 'missing' }))
+    assetUrls.set(id, e)
+    entry = e
+  }
+  clearTimeout(entry.release)
+  entry.users++
+  return entry
+}
+
+function releaseAsset(id: string, entry: AssetEntry) {
+  entry.users--
+  if (entry.users > 0) return
+  entry.release = setTimeout(() => {
+    if (entry.users > 0 || assetUrls.get(id) !== entry) return
+    assetUrls.delete(id)
+    if (entry.value.url) URL.revokeObjectURL(entry.value.url)
+  }, ASSET_KEEP_MS)
+}
+
+/** Object URL for a stored asset, shared and cached (see assetUrls). */
+export function useAssetUrl(assetId: string | undefined): AssetUrl {
+  // A cover mounted again shows its image in the first frame when the URL is still cached.
+  const [state, setState] = useState<AssetUrl>(() => (assetId ? (assetUrls.get(assetId)?.value ?? LOADING) : IDLE))
   useEffect(() => {
     if (!assetId) {
-      setState({ url: null, status: 'idle' })
+      setState(IDLE)
       return
     }
-    let url: string | null = null
-    let cancelled = false
-    setState({ url: null, status: 'loading' })
-    getBackend()
-      .then(({ assets }) => assets.get(assetId))
-      .then((blob) => {
-        if (cancelled) return
-        if (!blob) return setState({ url: null, status: 'missing' })
-        url = URL.createObjectURL(blob)
-        setState({ url, status: 'ready' })
-      })
-      .catch(() => !cancelled && setState({ url: null, status: 'missing' }))
+    const entry = acquireAsset(assetId)
+    const sync = () => setState(entry.value)
+    sync()
+    entry.listeners.add(sync)
     return () => {
-      cancelled = true
-      if (url) URL.revokeObjectURL(url)
+      entry.listeners.delete(sync)
+      releaseAsset(assetId, entry)
     }
   }, [assetId])
   return state

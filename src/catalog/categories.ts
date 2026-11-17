@@ -1,14 +1,17 @@
 import type { IconSvgElement } from '@hugeicons/react'
 import {
   AlignHorizontalSpaceAroundIcon,
+  AppWindowIcon,
   ArrowDown01Icon,
   ArrowLeftFromLineIcon,
   ArrowRightToLineIcon,
+  BookOpen01Icon,
   BrowserIcon,
   Calendar03Icon,
   ChartColumnIcon,
   CheckmarkSquare02Icon,
   CircleDotIcon,
+  ColorsIcon,
   Comment01Icon,
   CompassIcon,
   FloppyDiskIcon,
@@ -24,8 +27,12 @@ import {
   Layout3ColumnIcon,
   ListCollapseIcon,
   Loading03Icon,
+  MoreHorizontalCircle01Icon,
+  Motion02Icon,
   MousePointerClickIcon,
   Notification01Icon,
+  PaintBoardIcon,
+  PaintBrush01Icon,
   PanelRightIcon,
   PointerIcon,
   RectangularIcon,
@@ -34,11 +41,14 @@ import {
   SparklesIcon,
   TableIcon,
   Tag01Icon,
+  TextFontIcon,
   TextIcon,
   ThreeDRotateIcon,
   ToggleOnIcon,
   UnfoldMoreIcon,
+  UniversalAccessIcon,
   WavesIcon,
+  WebDesign01Icon,
 } from '@hugeicons/core-free-icons'
 
 export interface Category {
@@ -118,19 +128,20 @@ export const layoutCategories = [
 export interface ReferenceCategory {
   id: string
   name: string
+  icon?: IconSvgElement
 }
 
 export const referenceCategories: ReferenceCategory[] = [
-  { id: 'product-ui', name: 'Interface de produto' },
-  { id: 'design-system', name: 'Sistema de design' },
-  { id: 'landing', name: 'Página de apresentação' },
-  { id: 'motion', name: 'Animação' },
-  { id: 'typography', name: 'Tipografia' },
-  { id: 'color', name: 'Cor' },
-  { id: 'accessibility', name: 'Acessibilidade' },
-  { id: 'documentation', name: 'Documentação' },
-  { id: 'illustration', name: 'Ilustração' },
-  { id: 'other', name: 'Outros' },
+  { id: 'product-ui', name: 'Interface de produto', icon: AppWindowIcon },
+  { id: 'design-system', name: 'Sistema de design', icon: PaintBoardIcon },
+  { id: 'landing', name: 'Página de apresentação', icon: WebDesign01Icon },
+  { id: 'motion', name: 'Animação', icon: Motion02Icon },
+  { id: 'typography', name: 'Tipografia', icon: TextFontIcon },
+  { id: 'color', name: 'Cor', icon: ColorsIcon },
+  { id: 'accessibility', name: 'Acessibilidade', icon: UniversalAccessIcon },
+  { id: 'documentation', name: 'Documentação', icon: BookOpen01Icon },
+  { id: 'illustration', name: 'Ilustração', icon: PaintBrush01Icon },
+  { id: 'other', name: 'Outros', icon: MoreHorizontalCircle01Icon },
 ]
 
 export const findComponentCategory = (id: string) => componentCategories.find((c) => c.id === id)

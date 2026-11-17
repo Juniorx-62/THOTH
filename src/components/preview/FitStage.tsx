@@ -124,6 +124,14 @@ export function FitStage({ children, mode = 'center', measure = 'visible', maxSc
   const stage = useRef<HTMLDivElement>(null)
   const clip = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
+  /**
+   * Last painted box of the piece, keyed by the piece's layout size. Walking a
+   * preview to find what is painted reads the style of every node, which is
+   * the expensive part of a card. A card that is hidden and shown again (a
+   * filter that comes and goes) has the same layout size, so it reuses the box
+   * instead of walking the piece again. Kept in a ref: it outlives the effect.
+   */
+  const painted = useRef<{ w: number; h: number; box: ReturnType<typeof visibleBox> } | null>(null)
 
   useIsoLayoutEffect(() => {
     const box = stage.current
@@ -161,7 +169,15 @@ export function FitStage({ children, mode = 'center', measure = 'visible', maxSc
       } else {
         // What you actually see, not the box: demos reserve room under them for menus
         // that open on click, and that empty room must not make the piece tiny.
-        const c = measure === 'box' ? layoutBox(piece) : visibleBox(piece)
+        let c: ReturnType<typeof layoutBox>
+        if (measure === 'box') c = layoutBox(piece)
+        else {
+          const w = piece.offsetWidth
+          const h = piece.offsetHeight
+          const last = painted.current
+          c = last && last.w === w && last.h === h ? last.box : visibleBox(piece)
+          painted.current = { w, h, box: c }
+        }
         if (!c) return
         s = Math.min(maxScale, (W - 2 * PAD) / c.w, Math.max((H - 2 * PAD) / c.h, minScale))
         cutY = c.h * s > H - 2 * PAD + 1

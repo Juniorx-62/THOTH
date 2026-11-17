@@ -6,13 +6,21 @@ import { Button, Dialog, Field, Input, Select, Textarea, useToast } from '~/comp
 import { createReference, deleteAsset, storeReferenceImage, updateReference, type ReferenceInput } from '~/data/stores/references'
 import type { Reference, ReferenceImage } from '~/data/types'
 import { cn, isValidUrl } from '~/lib/utils'
-import { ReferenceCover } from './ReferenceCover'
+import { ReferenceCover, siteName } from './ReferenceCover'
+
+/** What a quick add brings: a link and/or an image pasted or dropped on the board. */
+export interface ReferenceDraft {
+  url?: string
+  file?: File
+}
 
 interface ReferenceFormProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   /** Edit an existing reference; omit to create. */
   reference?: Reference | null
+  /** Start a new reference from a pasted or dropped link or image. */
+  draft?: ReferenceDraft | null
   onSaved?: (ref: Reference | null) => void
 }
 
@@ -58,7 +66,7 @@ function TagInput({ value, onChange, id, describedBy }: { value: string[]; onCha
   )
 }
 
-export function ReferenceForm({ open, onOpenChange, reference, onSaved }: ReferenceFormProps) {
+export function ReferenceForm({ open, onOpenChange, reference, draft, onSaved }: ReferenceFormProps) {
   const { toast } = useToast()
   const [values, setValues] = useState<ReferenceInput>(empty)
   const [errors, setErrors] = useState<Partial<Record<'title' | 'url' | 'image', string>>>({})
@@ -72,9 +80,11 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
   useEffect(() => {
     if (!open) return
     const base = reference ? { ...reference } : empty
+    // A pasted or dropped link fills the address and suggests the site's name.
+    const url = !reference && draft?.url ? draft.url : base.url
     setValues({
-      title: base.title,
-      url: base.url,
+      title: !reference && draft?.url ? siteName(draft.url) : base.title,
+      url,
       category: base.category,
       tags: [...base.tags],
       description: base.description,
@@ -85,9 +95,18 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
     setImageUrl(base.image?.kind === 'url' ? base.image.src : '')
     setErrors({})
     pendingAssets.current = []
-  }, [open, reference])
+    // A pasted or dropped image becomes the cover right away.
+    if (!reference && draft?.file) void acceptFile(draft.file)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, reference, draft])
 
   const set = <K extends keyof ReferenceInput>(k: K, v: ReferenceInput[K]) => setValues((s) => ({ ...s, [k]: v }))
+
+  /** Leaving the address field with no name yet: suggest the site's own ("Linear"). */
+  const suggestTitle = () => {
+    const url = values.url.trim()
+    if (!values.title.trim() && isValidUrl(url)) set('title', siteName(url))
+  }
 
   const acceptFile = async (file: File | undefined | null) => {
     if (!file) return
@@ -182,7 +201,18 @@ export function ReferenceForm({ open, onOpenChange, reference, onSaved }: Refere
           {(f) => <Input {...f} data-autofocus invalid={!!errors.title} value={values.title} onChange={(e) => set('title', e.target.value)} placeholder="Linear: lista de tarefas" />}
         </Field>
         <Field label="Link da página" required error={errors.url}>
-          {(f) => <Input {...f} invalid={!!errors.url} type="url" leading={<HugeiconsIcon icon={Link02Icon} aria-hidden />} value={values.url} onChange={(e) => set('url', e.target.value)} placeholder="https://" />}
+          {(f) => (
+            <Input
+              {...f}
+              invalid={!!errors.url}
+              type="url"
+              leading={<HugeiconsIcon icon={Link02Icon} aria-hidden />}
+              value={values.url}
+              onChange={(e) => set('url', e.target.value)}
+              onBlur={suggestTitle}
+              placeholder="https://"
+            />
+          )}
         </Field>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">

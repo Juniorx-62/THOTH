@@ -1,8 +1,10 @@
+import { memo, useMemo } from 'react'
 import { Link } from '@tanstack/react-router'
 import type { ComponentDefinition } from '~/catalog/types'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { FitStage } from '~/components/preview/FitStage'
+import { LazyMount } from '~/components/preview/LazyMount'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { cn } from '~/lib/utils'
 
@@ -11,30 +13,45 @@ import { cn } from '~/lib/utils'
  * not a static image. FitStage measures each piece and picks its own scale,
  * so small pieces stay legible and big ones fit instead of being cut off.
  *
- * The preview stays still on hover: zooming live content makes the browser
- * re-rasterize its text, which reads as a flicker. Off screen, the card skips
- * rendering work (cv-auto).
+ * The preview is rendered when the card comes near the screen (`eager` for the
+ * first ones, so the first paint is complete): a list of 80 live previews pays
+ * for the ones you can reach. It stays still on hover: zooming live content
+ * makes the browser re-rasterize its text, which reads as a flicker. Off
+ * screen, the card skips rendering work (cv-auto). Memoized, and the preview
+ * too: filtering the list (`hidden`) never re-renders a preview.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function ComponentCard({ def, className }: { def: ComponentDefinition<any>; className?: string }) {
-  const Preview = def.Preview
+export const ComponentCard = memo(function ComponentCard({
+  def,
+  eager = false,
+  hidden,
+  className,
+}: {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  def: ComponentDefinition<any>
+  eager?: boolean
+  hidden?: boolean
+  className?: string
+}) {
   const category = findComponentCategory(def.category)
+  const stage = useMemo(() => {
+    const Preview = def.Preview
+    return (
+      <LazyMount eager={eager} inert aria-hidden className="still-preview relative h-48 border-b border-border bg-construction">
+        <FitStage mode={def.layout === 'fill' ? 'fill' : 'center'} className="absolute inset-0" innerClassName="pointer-events-none">
+          <Preview {...def.defaultProps} />
+        </FitStage>
+      </LazyMount>
+    )
+  }, [def, eager])
   return (
     <article
+      hidden={hidden}
       className={cn(
         'group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring',
         className,
       )}
     >
-      <div inert aria-hidden>
-        <FitStage
-          mode={def.layout === 'fill' ? 'fill' : 'center'}
-          className="still-preview h-48 border-b border-border bg-construction"
-          innerClassName="pointer-events-none"
-        >
-          <Preview {...def.defaultProps} />
-        </FitStage>
-      </div>
+      {stage}
       <div className="flex items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex items-center gap-2">
@@ -56,4 +73,4 @@ export function ComponentCard({ def, className }: { def: ComponentDefinition<any
       </div>
     </article>
   )
-}
+})

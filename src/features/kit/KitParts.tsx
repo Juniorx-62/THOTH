@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type SyntheticEvent } from 'react'
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type SyntheticEvent } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Download01Icon, HtmlFile01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight01Icon, Download01Icon, HtmlFile01Icon } from '@hugeicons/core-free-icons'
 import { findKitGroup, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { CopyButton } from '~/components/ui'
@@ -42,6 +42,52 @@ export function KitInstallSnippet() {
   )
 }
 
+/**
+ * "Como usar no seu projeto" on the kit list: the two files and one sentence
+ * up front, the steps and the install lines one click away. Unfolded, it used
+ * to push the whole catalogue below the first screen on a phone.
+ */
+export function KitHowTo() {
+  return (
+    <section aria-labelledby="kit-howto" className="mb-2 rounded-xl border border-border bg-surface p-4 shadow-[var(--shadow-highlight),var(--shadow-xs)] sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex max-w-2xl min-w-0 flex-col gap-1">
+          <h2 id="kit-howto" className="text-md font-medium tracking-tight text-fg">
+            Como usar no seu projeto
+          </h2>
+          <p className="text-sm text-pretty text-fg-muted">
+            Baixe os dois arquivos da biblioteca, ligue-os na página e copie o HTML de cada componente. Não precisa instalar nada.
+          </p>
+        </div>
+        <KitDownloads />
+      </div>
+      <details className="group mt-3">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-medium text-primary-emphasis outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+          <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5 transition-transform duration-200 group-open:rotate-90" />
+          <span className="group-open:hidden">Ver o passo a passo</span>
+          <span className="hidden group-open:inline">Esconder o passo a passo</span>
+        </summary>
+        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <ol className="flex flex-col gap-2 text-sm text-fg-muted">
+            <li>
+              <strong className="text-fg">1. Baixe os dois arquivos da biblioteca</strong> e coloque-os na pasta do seu site.
+            </li>
+            <li>
+              <strong className="text-fg">2. Ligue os arquivos na página</strong> com as linhas ao lado e ponha <code className="font-mono text-xs text-fg">class="ac"</code> no{' '}
+              <code className="font-mono text-xs text-fg">&lt;body&gt;</code>.
+            </li>
+            <li>
+              <strong className="text-fg">3. Copie o HTML do componente</strong> na página dele e troque os textos pelos seus.
+            </li>
+            <li className="text-xs text-fg-subtle">Precisa de um só componente? Cada página também traz o CSS e o JS só dele e um arquivo único que funciona sozinho.</li>
+          </ol>
+          <KitInstallSnippet />
+        </div>
+      </details>
+    </section>
+  )
+}
+
 /** Kit items whose whole point is motion: their cards play live instead of showing a still. */
 const ANIMATED = new Set(['orbit', 'logo-loader', 'wait-long', 'sync', 'magnetic', 'morph-icons'])
 export const isAnimatedKitItem = (item: KitItem) => item.group === 'Movimento' || ANIMATED.has(item.id)
@@ -54,8 +100,9 @@ export const isAnimatedKitItem = (item: KitItem) => item.group === 'Movimento' |
  * Nothing else moves on hover (no zoom): only the border lights up. The
  * thumbnail is marked data-theme-image so a theme switch waits for the other
  * picture to decode and both change in the same frame as the rest of the page.
+ * Memoized: filtering the list never re-renders a card that stays.
  */
-export function KitCard({ item }: { item: KitItem }) {
+export const KitCard = memo(function KitCard({ item, hidden }: { item: KitItem; hidden?: boolean }) {
   const theme = useResolvedTheme()
   const group = findKitGroup(item.group)
   const [broken, setBroken] = useState(false)
@@ -69,6 +116,7 @@ export function KitCard({ item }: { item: KitItem }) {
   useEffect(() => () => clearTimeout(intent.current), [])
   return (
     <article
+      hidden={hidden}
       onPointerEnter={(e) => {
         if (e.pointerType !== 'mouse' || !live) return
         clearTimeout(intent.current)
@@ -115,7 +163,7 @@ export function KitCard({ item }: { item: KitItem }) {
       </div>
     </article>
   )
-}
+})
 
 /** Size of the demo page the thumbnails are shot on (scripts/kit-thumbs.mjs). */
 const pageSize = (item: KitItem) => (item.wide ? { w: 960, h: 600 } : { w: 640, h: 400 })

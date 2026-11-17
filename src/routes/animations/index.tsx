@@ -1,23 +1,24 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { HandGripIcon, MousePointerClickIcon, PlayIcon, PointerIcon, RepeatIcon, ScrollIcon } from '@hugeicons/core-free-icons'
+import { Css3Icon, HandGripIcon, MousePointerClickIcon, PlayIcon, PointerIcon, ReactIcon, RepeatIcon, ScrollIcon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
 import { animationCategories, findAnimationCategory } from '~/catalog/categories'
 import type { AnimationDefinition } from '~/catalog/types'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference } from '~/components/app/preferences'
 import { FitStage } from '~/components/preview/FitStage'
-import { Badge, EmptyState, Tabs } from '~/components/ui'
+import { LazyMount } from '~/components/preview/LazyMount'
+import { Badge } from '~/components/ui'
+import { Browse, EAGER_PREVIEWS } from '~/features/browse/Browse'
+import { parseBrowseParams, useBrowse, type BrowseConfig } from '~/features/browse/use-browse'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useInView } from '~/lib/use-in-view'
 import { cn } from '~/lib/utils'
 import { animationsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/animations/')({
-  validateSearch: (s: Record<string, unknown>): { category?: string } => ({
-    category: typeof s.category === 'string' ? s.category : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category', 'engine']),
   head: () => animationsHead(),
   staticData: { crumb: 'Animações', trail: [{ label: 'Biblioteca' }] },
   component: AnimationLab,
@@ -31,11 +32,37 @@ const triggerInfo = {
   scroll: { icon: ScrollIcon, label: 'Ao rolar', hint: 'Role dentro do exemplo' },
 }
 
+/** What the animation is made with: CSS works in any page (and in the HTML export); Motion needs React. */
+const engines = [
+  { id: 'css', name: 'CSS puro', icon: Css3Icon, description: 'Feitas só com CSS: funcionam em qualquer página, sem biblioteca, e também saem em HTML.' },
+  { id: 'motion', name: 'Motion (React)', icon: ReactIcon, description: 'Feitas com Motion, a biblioteca de animação para React que o THOTH usa.' },
+]
+
+const config: BrowseConfig<AnimationDefinition> = {
+  items: catalog.animations,
+  key: (a) => a.id,
+  noun: { one: 'animação', many: 'animações', feminine: true },
+  favorites: 'animation',
+  facets: [
+    { param: 'category', label: 'Categoria', allLabel: 'Todas', select: 'single', options: animationCategories, of: (a) => a.category },
+    { param: 'engine', label: 'Tecnologia', allLabel: 'Todas', select: 'single', options: engines, of: (a) => a.engine },
+  ],
+  fields: (a) => [
+    { value: a.name, weight: 4 },
+    { value: a.tags, weight: 2.5 },
+    { value: findAnimationCategory(a.category)?.name ?? '', weight: 2 },
+    { value: triggerInfo[a.trigger].label, weight: 1.5 },
+    { value: a.description, weight: 1 },
+  ],
+}
+
 function AnimationLab() {
-  const { category } = Route.useSearch()
+  const search = Route.useSearch()
   const navigate = useNavigate({ from: '/animations/' })
   const reduced = useReducedMotionPreference()
-  const list = useMemo(() => (category ? catalog.animations.filter((a) => a.category === category) : catalog.animations), [category])
+  const browse = useBrowse(config, search, (patch, { replace }) =>
+    navigate({ search: (s) => ({ ...s, ...(patch as Partial<typeof s>) }), replace, resetScroll: false }),
+  )
 
   return (
     <Page>
@@ -50,32 +77,12 @@ function AnimationLab() {
           <strong className="text-fg">Reproduzir</strong> para vê-la quando quiser.
         </p>
       )}
-      <Tabs
-        aria-label="Categorias de animação"
-        variant="pills"
-        // From lg up every category fits on two rows: a scroller there hid four of
-        // them (3D included) behind a drag. Phones keep the single scrolling row.
-        className="mb-6 lg:flex-wrap"
-        value={category ?? 'all'}
-        onValueChange={(v) => navigate({ search: { category: v === 'all' ? undefined : v }, replace: true })}
-        items={[
-          { id: 'all', label: 'Todas', badge: catalog.animations.length },
-          ...animationCategories.map((c) => ({
-            id: c.id,
-            label: c.name,
-            badge: catalog.animations.filter((a) => a.category === c.id).length,
-          })),
-        ]}
+      <Browse
+        browse={browse}
+        searchLabel="Buscar animações"
+        searchTip="Tente o efeito, como “entrada”, “mola” ou “3D”, ou o gesto, como “passar o mouse”."
+        renderItem={(a, i, hidden) => <AnimationCard def={a} reduced={reduced} hidden={hidden} eager={i >= 0 && i < EAGER_PREVIEWS} />}
       />
-      {list.length === 0 ? (
-        <EmptyState variant="dashed" title="Ainda não há animações nesta categoria" description="Adicione uma em src/catalog/animations/definitions." />
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {list.map((a) => (
-            <AnimationCard key={a.id} def={a} reduced={reduced} />
-          ))}
-        </div>
-      )}
     </Page>
   )
 }
@@ -95,8 +102,11 @@ interface Playback {
  * - automatic demos play once when the card scrolls into view and loop while hovered;
  * - continuous ones (loaders, backgrounds) run while the card is on screen;
  * - hover, click and scroll demos become interactive under the mouse.
+ *
+ * The demo itself renders when the card comes near the screen (`eager` for the
+ * first ones). Memoized: filtering the list never re-renders a card that stays.
  */
-function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: boolean }) {
+const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden }: { def: AnimationDefinition; reduced: boolean; eager: boolean; hidden: boolean }) {
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.5 })
   const [hover, setHover] = useState(false)
   const [run, setRun] = useState<Playback>({ playing: false, loop: false, iteration: 0 })
@@ -129,6 +139,8 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
     () => () => {
       clearTimeout(parkTimer.current)
       clearTimeout(intentTimer.current)
+      // Also runs when a filter hides the card: the mouse may never leave it.
+      setHover(false)
     },
     [],
   )
@@ -162,10 +174,17 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
   const Demo = def.Demo
   const trig = triggerInfo[def.trigger]
   const live = interactive && hover
+  const playing = timeline ? run.playing : false
+  // The same element while playback does not change: hiding the card (a filter) does not re-render the demo.
+  const demo = useMemo(
+    () => <Demo params={def.defaults} playing={playing} iteration={run.iteration} loop={run.loop} />,
+    [Demo, def.defaults, playing, run.iteration, run.loop],
+  )
 
   return (
     <article
       ref={ref}
+      hidden={hidden}
       onPointerEnter={(e) => e.pointerType === 'mouse' && onEnter()}
       onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave()}
       className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
@@ -177,9 +196,11 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
         aria-hidden
         className={cn('still-preview relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
       >
-        <FitStage measure="box" maxScale={1} minScale={0.5} className="absolute inset-0" innerClassName={cn(!live && 'pointer-events-none')}>
-          <Demo params={def.defaults} playing={timeline ? run.playing : false} iteration={run.iteration} loop={run.loop} />
-        </FitStage>
+        <LazyMount eager={eager} releaseMargin="800px 0px" className="absolute inset-0">
+          <FitStage measure="box" maxScale={1} minScale={0.5} className="absolute inset-0" innerClassName={cn(!live && 'pointer-events-none')}>
+            {demo}
+          </FitStage>
+        </LazyMount>
         {(interactive || (timeline && !continuous)) && !reduced && (
           <span
             className={cn(
@@ -216,4 +237,4 @@ function AnimationCard({ def, reduced }: { def: AnimationDefinition; reduced: bo
       </div>
     </article>
   )
-}
+})

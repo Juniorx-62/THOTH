@@ -11,6 +11,7 @@ export const defaultSettings: Settings = {
   sidebarCollapsed: false,
   autoRunCode: true,
   exportTech: null,
+  inspirationView: 'grid',
 }
 
 export const settingsStore = createPersistentStore<Settings>({

@@ -63,7 +63,7 @@ Medido no site publicado antes das mudanças (HTML servido, cabeçalhos HTTP e L
 | 13 | `/favicon.ico` 404 e nenhum favicon em múltiplo de 48 px (exigência do Google para aparecer nos resultados) | Ícone pode não aparecer na busca | P2 | Corrigido |
 | 14 | Manifest do app em inglês | Identidade inconsistente | P2 | Corrigido |
 | 15 | Fontes só descobertas depois do CSS; a troca tardia da Geist Mono deslocava `/kit` (CLS 0,144 no desktop) | Texto que muda de linha depois de aparecer | P2 | Corrigido |
-| 16 | JavaScript pesado nas páginas (catálogo 327 KB, realce de código 175 KB comprimidos); TBT de 1,2 s em `/components` | Performance no celular (Lighthouse 31 a 85) | P2 | Pendente (ver seção 9) |
+| 16 | JavaScript pesado nas páginas (catálogo 327 KB, realce de código 175 KB comprimidos, 770 KB de JS na home); TBT de 1,2 s em `/components` | Performance simulada no celular (Lighthouse 31 a 85); é o que segura o LCP simulado | P2 | Pendente (ver seção 9) |
 | 17 | `/code` sem H1 no HTML do servidor (o editor só desenha no navegador) | Página de ferramenta com pouco conteúdo para robôs | P2 | Pendente |
 | 18 | Sem mapa do site para IA (`llms.txt`) | Menos clareza para assistentes que leem texto puro | P3 | Corrigido |
 | 19 | Sem página "Sobre" com autoria e propósito | E-E-A-T: quem faz e por quê não está dito no site | P3 | Pendente (depende de informação do dono) |
@@ -204,8 +204,10 @@ Alterados:
 | --- | --- |
 | `tsc --noEmit` | Sem erros |
 | `vite build` | Sem erros |
-| `node scripts/check-seo.mjs` (dev e build de produção) | **257 páginas, 0 erros.** Títulos e descrições únicos, um canonical por página igual à URL do sitemap, Open Graph completo, JSON-LD válido, `lang="pt-BR"`, nenhuma imagem sem `alt`; `noindex` nas 4 páginas privadas; 404 nas rotas inexistentes |
-| Cabeçalhos no build de produção | Páginas 200 com `s-maxage=86400`; 404 sem cache; robots, sitemap e llms.txt com cache de 1 h no navegador e 1 dia na CDN |
+| `node scripts/check-seo.mjs` (dev, build de produção e **site publicado**) | **257 páginas, 0 erros.** Títulos e descrições únicos, um canonical por página igual à URL do sitemap, Open Graph completo, JSON-LD válido, `lang="pt-BR"`, nenhuma imagem sem `alt`; `noindex` nas 4 páginas privadas; 404 nas rotas inexistentes. Avisos que ficaram: `/code` sem H1 no HTML do servidor e `/design-system` sem JSON-LD |
+| Cabeçalhos no site publicado | Páginas 200 com cache na CDN (`X-Vercel-Cache: MISS` na primeira visita, `HIT` na seguinte, com resposta em ~0,15 s); 404 sem cache; robots, sitemap e llms.txt com cache de 1 h no navegador; vídeo servido com `206 Partial Content` (busca no vídeo funciona) |
+| [Schema Markup Validator](https://validator.schema.org/) no site publicado | `/`: WebSite, `/components`: CollectionPage + BreadcrumbList, `/code`: WebApplication, `/kit/video`: BreadcrumbList. **0 erros e 0 avisos** em todos |
+| [Teste de pesquisa aprimorada do Google](https://search.google.com/test/rich-results) em `/kit/video` | **1 item válido** (indicadores de localização, a trilha de navegação); rastreamento sem problemas |
 
 ### Deslocamento de layout (CLS), medido
 
@@ -227,19 +229,22 @@ Verificador de páginas do projeto (`node scripts/check-pages.mjs`) no mesmo bui
 
 ### Lighthouse (celular, configuração padrão), medido
 
-Antes: site publicado, 16/11/2026.
+Lighthouse 12.8 no site publicado, antes (16/11/2026, às 19 h) e depois do deploy (16/11/2026, às 21 h, com a CDN já aquecida). Depois: mediana de 3 execuções na home, as 2 execuções de `/kit/video` e 1 execução nas demais. "LCP observado" é o tempo real medido na carga, sem simulação; os outros tempos são a simulação de celular com 4G lento que o Lighthouse faz.
 
-| Página | Performance | Acessibilidade | Boas práticas | SEO | FCP | LCP | TBT | CLS |
+| Página | Performance | Acessibilidade | SEO | FCP (simulado) | LCP (simulado) | TBT | CLS | LCP observado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 85 | 92 | 100 | 100 | 1,7 s | 3,9 s | 84 ms | 0 |
-| `/components` | 57 | 94 | 100 | 100 | 1,8 s | 4,8 s | 1.246 ms | 0 |
-| `/components/button` | 78 | 88 | 100 | 100 | 1,4 s | 5,5 s | 133 ms | 0,009 |
-| `/kit/video` | 36 | 95 | 100 | 100 | 1,2 s | 5,1 s | 920 ms | 0,747 |
-| `/layouts` | 31 | 100 | 100 | 100 | 1,9 s | 4,9 s | 1.689 ms | 0,579 |
+| `/` | 85 → 69 (72, 68, 69) | 92 → **97** | 100 → 100 | 1,67 s → **1,25 s** | 3,92 s → 5,61 s | 84 → 427 ms | 0 → 0 | 2,19 s → **0,68 s** |
+| `/components` | 57 → **60** | 94 → 94 | 100 → 100 | 1,83 s → **1,53 s** | 4,83 s → 4,83 s | 1.246 → **971 ms** | 0 → 0 | 0,89 s → **0,50 s** |
+| `/components/button` | 78 → 75 | 88 → **93** | 100 → 100 | 1,41 s → **1,26 s** | 5,46 s → 5,61 s | 133 → 217 ms | 0,009 → 0,009 | 0,66 s → **0,54 s** |
+| `/kit/video` | 36 → **60 e 69** | 95 → **100** | 100 → 100 | 1,24 s → **1,09 s** | 5,14 s → 5,42 s | 920 → **446 a 869 ms** | 0,747 → **0** | 0,55 s → **0,51 s** |
+| `/layouts` | 31 → **62** | 100 → 100 | 100 → 100 | 1,86 s → **1,22 s** | 4,93 s → **4,51 s** | 1.689 → **1.039 ms** | 0,579 → **0** | 1,02 s → **0,43 s** |
 
-Depois: ver a seção "Resultados após o deploy" no fim deste documento.
+Boas práticas: 100 antes e depois em todas.
 
-> O SEO do Lighthouse já dava 100 antes: ele só confere o básico (título, descrição, links rastreáveis, robots válido). Ele não verifica canonical ausente, descrições repetidas entre páginas, sitemap ou dados estruturados, que eram os problemas reais.
+**Leitura dos números.**
+- **CLS** saiu de "ruim" para zero nas duas páginas que reprovavam; **FCP** e **LCP observado** melhoraram em todas as páginas (na home, o LCP real caiu de 2,19 s para 0,68 s: cache na CDN e fontes pré-carregadas).
+- **A nota de performance da home caiu (85 → 69)** por causa do **LCP simulado** (3,9 s → 5,6 s) e do TBT. O LCP simulado do Lighthouse refaz a carga em 4G lento contando tudo o que aconteceu antes do LCP observado. Com a página vindo da CDN, o navegador agora executa o JavaScript (770 KB comprimidos) antes da primeira pintura, e o simulador passa a somar todo esse JavaScript ao tempo do LCP. Na carga real, o LCP ficou 3,2 vezes mais rápido. A correção de fundo é a mesma de `/components/button`: menos JavaScript na página (pendência da seção 9).
+- O **SEO do Lighthouse** já dava 100 antes: ele só confere o básico (título, descrição, links rastreáveis, robots válido). Ele não verifica canonical ausente, descrições repetidas entre páginas, sitemap ou dados estruturados, que eram os problemas reais.
 
 ---
 
@@ -247,7 +252,7 @@ Depois: ver a seção "Resultados após o deploy" no fim deste documento.
 
 | Pendência | Por que ficou | Próximo passo |
 | --- | --- | --- |
-| JavaScript pesado (chunk do catálogo com 327 KB e realce de código com 175 KB, comprimidos) | Separar o catálogo por página e carregar o realce de código só quando o código aparece mexe na estrutura de todas as prévias; precisa de um ciclo próprio de testes | Dividir o registro do catálogo por seção, importar o `highlighter` sob demanda e medir TBT/INP de novo |
+| JavaScript pesado (chunk do catálogo com 327 KB e realce de código com 175 KB, comprimidos; 770 KB de JS na home) | Separar o catálogo por página e carregar o realce de código só quando o código aparece mexe na estrutura de todas as prévias; precisa de um ciclo próprio de testes | Dividir o registro do catálogo por seção, importar o `highlighter` sob demanda e medir de novo TBT, INP e o LCP simulado da home (85 → 69 no Lighthouse, apesar do LCP real 3,2× mais rápido) |
 | `/code` sem H1 e sem texto no HTML do servidor | O editor (CodeMirror) só roda no navegador | Renderizar no servidor um cabeçalho curto (H1 e uma frase) fora do editor |
 | Página "Sobre" (quem mantém, propósito, contato) | Depende de informações que só o dono do projeto tem | Criar `/sobre` e ligar no rodapé; depois, `Organization`/`Person` no JSON-LD com dados reais |
 | Domínio próprio | Decisão e custo do dono | Registrar o domínio, apontar na Vercel, definir `VITE_SITE_URL` e redirecionar `thoth-lab.vercel.app` com 308 |
@@ -298,7 +303,7 @@ Não se aplica: o THOTH não é um negócio local nem atende uma região. Não f
 
 1. Verificar a propriedade no **Google Search Console** (registro TXT no DNS ou arquivo HTML) e no **Bing Webmaster Tools**; enviar `https://thoth-lab.vercel.app/sitemap.xml` nos dois.
 2. Inspecionar 5 URLs (home, `/components`, um componente, um item do kit, um modelo) com a Inspeção de URL e pedir indexação.
-3. Validar o JSON-LD no [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results) e no [Schema Markup Validator](https://validator.schema.org/).
+3. Revalidar o JSON-LD no [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results) e no [Schema Markup Validator](https://validator.schema.org/) sempre que mudar `src/lib/seo.ts` (validado em 16/11/2026: 0 erros, trilha de navegação elegível).
 4. Rodar `node scripts/check-seo.mjs https://thoth-lab.vercel.app` depois de cada deploy.
 5. Decidir domínio próprio e licença do código.
 

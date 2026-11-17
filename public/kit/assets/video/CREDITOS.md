@@ -17,7 +17,7 @@ Cor: quase nada mudou. A cena 2 ganhou 5 % de saturação; a 3, 4 % de contraste
 
 Codificação: H.264 perfil High, nível 5.1, yuv420p, BT.709, duas passagens a 12,5 Mbit/s (máximo de 18 Mbit/s), um quadro-chave a cada 2 s no máximo (o avanço e o recuo de 10 s respondem na hora) e o índice no início do arquivo (começa a tocar antes de baixar tudo). Como a demo usa `preload="metadata"`, a página não baixa o vídeo até a pessoa dar play.
 
-`floresta-outono-capa.webp` (1920 × 1080, 263 KB): a capa do player. É o quadro de 8,6 s do vídeo da cena 6 (o sol aparecendo sobre as copas, 29,35 s da montagem), tirado do arquivo original, não do vídeo recodificado.
+`floresta-outono-capa.webp` (1920 × 1080, 443 KB): a capa do player. É o primeiro quadro do vídeo (cena 1: o drone sobre as copas vermelhas e laranja, com o sol aparecendo entre os galhos), tirado do arquivo original, não do vídeo recodificado. Como o vídeo começa nesse mesmo quadro, a imagem só ganha movimento quando a pessoa dá play, sem salto. As copas preenchem a imagem toda, por isso a capa pesa mais que uma de céu liso. Com qualidade 75, não há perda visível no tamanho em que o player aparece; a 80, ela passaria de 520 KB.
 
 ## Licença
 
@@ -44,7 +44,7 @@ X="-c:v libx264 -preset slow -tune film -profile:v high -level:v 5.1 -pix_fmt yu
    -x264-params keyint=48:min-keyint=12:aq-mode=3:rc-lookahead=30:bframes=3 -colorspace bt709 -color_primaries bt709 -color_trc bt709"
 ffmpeg -y "${IN[@]}" -filter_complex "$FC" -map "[v]" $X -pass 1 -an -f null -
 ffmpeg -y "${IN[@]}" -filter_complex "$FC" -map "[v]" $X -pass 2 -an -movflags +faststart floresta-outono.mp4
-ffmpeg -ss 8.6 -i 29143112-4k.mp4 -frames:v 1 -vf "scale=1920:1080:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 floresta-outono-capa.webp
+ffmpeg -i 29143112-4k.mp4 -frames:v 1 -vf "scale=1920:1080:flags=lanczos" -c:v libwebp -preset photo -quality 75 -compression_level 6 floresta-outono-capa.webp
 ```
 
 Antes de trocar este vídeo, confira a nitidez em tamanho real: mais resolução não recupera uma gravação borrada. O arquivo precisa ficar abaixo de 100 MB, o limite do GitHub. Depois de trocar, rode `node scripts/kit-thumbs.mjs video` para refazer as miniaturas do Kit.

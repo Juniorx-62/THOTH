@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight02Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
 import { catalog, componentsInCategory, getComponent, neighbours } from '~/catalog'
+import { findComponentMeta } from '~/catalog/catalog-index'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
@@ -21,7 +22,7 @@ import { componentHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/components/$componentId')({
   loader: ({ params }) => {
-    const def = getComponent(params.componentId)
+    const def = findComponentMeta(params.componentId)
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },

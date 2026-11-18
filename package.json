@@ -20,6 +20,7 @@
     "kit:import": "node scripts/import-orthos.mjs",
     "kit:thumbs": "node scripts/kit-thumbs.mjs",
     "check:catalog": "node scripts/check-catalog.mjs",
+    "catalog:index": "node scripts/check-catalog.mjs --write",
     "check:deps": "node scripts/check-deps.mjs",
     "check:brand": "node --import ./scripts/lib/register-ts.mjs scripts/generate-brand.ts --check",
     "check:pages": "node scripts/check-pages.mjs",

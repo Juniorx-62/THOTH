@@ -17,7 +17,7 @@
  *
  * Carrega o catálogo pelo Vite (SSR), como scripts/check-exports.mjs.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -43,6 +43,29 @@ try {
   const { hasSource, loadSource } = await vite.ssrLoadModule('/src/catalog/sources.ts')
   const { importSpecifiers, findSource, resolveRelative } = await vite.ssrLoadModule('/src/features/export/graph.ts')
   const { KNOWN_VERSIONS } = await vite.ssrLoadModule('/src/lib/code/dependencies.ts')
+  const { techName } = await vite.ssrLoadModule('/src/catalog/define.ts')
+
+  // The light index (src/catalog/catalog-index.json): what pages that do not show
+  // previews need (menu counts, search, page titles and descriptions, favourites),
+  // generated from the registries so it never becomes a second source of truth.
+  const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]))
+  const index = {
+    components: catalog.components.map((c) => ({ ...pick(c, ['id', 'name', 'description', 'category', 'tags', 'addedAt']), techName: techName(c) })),
+    animations: catalog.animations.map((a) => pick(a, ['id', 'name', 'description', 'category', 'tags', 'addedAt', 'engine'])),
+    layouts: catalog.layouts.map((l) => pick(l, ['id', 'name', 'description', 'category', 'tags', 'addedAt'])),
+    examples: catalog.examples.map((e) => pick(e, ['id', 'title', 'description', 'mode', 'tags'])),
+  }
+  const indexText = `{\n${Object.entries(index)
+    .map(([kind, items]) => `  ${JSON.stringify(kind)}: [\n${items.map((i) => `    ${JSON.stringify(i)}`).join(',\n')}\n  ]`)
+    .join(',\n')}\n}\n`
+  const indexPath = join(ROOT, 'src/catalog/catalog-index.json')
+  if (process.argv.includes('--write')) {
+    writeFileSync(indexPath, indexText)
+    console.log('Índice leve gravado em src/catalog/catalog-index.json.')
+  } else {
+    const current = existsSync(indexPath) ? readFileSync(indexPath, 'utf8').replace(/\r\n/g, '\n') : ''
+    if (current !== indexText) errors.push('src/catalog/catalog-index.json está desatualizado em relação aos registries: rode npm run catalog:index')
+  }
 
   const lists = {
     componente: catalog.components,

@@ -1,8 +1,7 @@
-import { catalog } from '~/catalog'
+import { catalogIndex } from '~/catalog/catalog-index'
 import { guides } from '~/catalog/guides'
 import { animationCategories, componentCategories, findReferenceCategory } from '~/catalog/categories'
 import { allNavItems } from '~/components/app/navigation'
-import { techName } from '~/catalog/define'
 import { findKitGroup, kitItems } from '~/catalog/kit'
 import type { ItemKind, Reference } from '~/data/types'
 import { searchItems, type SearchField } from '~/lib/search'
@@ -43,7 +42,7 @@ function buildCatalogEntries(): SearchEntry[] {
     description: n.description,
     to: n.to,
   }))
-  const components: SearchEntry[] = catalog.components.map((c) => {
+  const components: SearchEntry[] = catalogIndex.components.map((c) => {
     const cat = componentCategories.find((x) => x.id === c.category)
     return {
       key: `component:${c.id}`,
@@ -52,7 +51,7 @@ function buildCatalogEntries(): SearchEntry[] {
       subtitle: cat?.name ?? c.category,
       category: cat?.name,
       // The code name (Button) finds the Portuguese entry (Botão).
-      tags: [techName(c), ...c.tags],
+      tags: [c.techName, ...c.tags],
       description: c.description,
       to: `/components/${c.id}`,
     }
@@ -67,7 +66,7 @@ function buildCatalogEntries(): SearchEntry[] {
     description: k.description,
     to: `/kit/${k.id}`,
   }))
-  const animations: SearchEntry[] = catalog.animations.map((a) => {
+  const animations: SearchEntry[] = catalogIndex.animations.map((a) => {
     const cat = animationCategories.find((x) => x.id === a.category)
     return {
       key: `animation:${a.id}`,
@@ -80,7 +79,7 @@ function buildCatalogEntries(): SearchEntry[] {
       to: `/animations/${a.id}`,
     }
   })
-  const layouts: SearchEntry[] = catalog.layouts.map((l) => ({
+  const layouts: SearchEntry[] = catalogIndex.layouts.map((l) => ({
     key: `layout:${l.id}`,
     kind: 'layout',
     title: l.name,
@@ -90,7 +89,7 @@ function buildCatalogEntries(): SearchEntry[] {
     description: l.description,
     to: `/layouts/${l.id}`,
   }))
-  const examples: SearchEntry[] = catalog.examples.map((e) => ({
+  const examples: SearchEntry[] = catalogIndex.examples.map((e) => ({
     key: `example:${e.id}`,
     kind: 'example',
     title: e.title,

@@ -6,10 +6,9 @@
  * Writing rules (docs/TEXTOS.md): Portuguese for non-specialists, no em dash,
  * titles up to ~60 characters and descriptions up to 160.
  */
-import { catalog, getAnimation, getComponent, getLayout } from '~/catalog'
-import { techName } from '~/catalog/define'
+import { catalogIndex, findAnimationMeta, findComponentMeta, findLayoutMeta } from '~/catalog/catalog-index'
 import { getGuide, guides } from '~/catalog/guides'
-import { getKitItem } from '~/catalog/kit'
+import { getKitItem, kitItems } from '~/catalog/kit'
 import { breadcrumbLd, clip, collectionLd, pageHead, webAppLd, websiteLd, type Crumb } from '~/lib/seo'
 import { SITE_DESCRIPTION, SITE_NAME } from '~/lib/site'
 
@@ -67,32 +66,32 @@ export const componentsHead = () =>
   sectionHead(
     SECTIONS.components,
     'Componentes React com Tailwind CSS',
-    `${catalog.components.length} componentes de interface em React e Tailwind CSS, com prévia ao vivo, variações, propriedades editáveis e código pronto para copiar.`,
-    catalog.components.map((c) => ({ name: c.name, path: `/components/${c.id}` })),
+    `${catalogIndex.components.length} componentes de interface em React e Tailwind CSS, com prévia ao vivo, variações, propriedades editáveis e código pronto para copiar.`,
+    catalogIndex.components.map((c) => ({ name: c.name, path: `/components/${c.id}` })),
   )
 
 export const kitHead = () =>
   sectionHead(
     SECTIONS.kit,
     'Kit HTML: componentes em HTML, CSS e JavaScript',
-    `${catalog.kit.length} componentes em HTML, CSS e JavaScript puro, sem framework e sem instalar nada: copie a estrutura, os estilos e o comportamento de cada um.`,
-    catalog.kit.map((k) => ({ name: k.name, path: `/kit/${k.id}` })),
+    `${kitItems.length} componentes em HTML, CSS e JavaScript puro, sem framework e sem instalar nada: copie a estrutura, os estilos e o comportamento de cada um.`,
+    kitItems.map((k) => ({ name: k.name, path: `/kit/${k.id}` })),
   )
 
 export const animationsHead = () =>
   sectionHead(
     SECTIONS.animations,
     'Animações para interfaces com código pronto',
-    `${catalog.animations.length} animações e microinterações com prévia ao vivo: entrada e saída, texto, rolagem, hover, carregamento, 3D e fundos, com duração e curva ajustáveis.`,
-    catalog.animations.map((a) => ({ name: a.name, path: `/animations/${a.id}` })),
+    `${catalogIndex.animations.length} animações e microinterações com prévia ao vivo: entrada e saída, texto, rolagem, hover, carregamento, 3D e fundos, com duração e curva ajustáveis.`,
+    catalogIndex.animations.map((a) => ({ name: a.name, path: `/animations/${a.id}` })),
   )
 
 export const layoutsHead = () =>
   sectionHead(
     SECTIONS.layouts,
     'Modelos de tela em React: painel, login, checkout e mais',
-    `${catalog.layouts.length} telas completas em React, como painel administrativo, login, checkout, preços, agenda e caixa de entrada, com prévia ao vivo e código para copiar.`,
-    catalog.layouts.map((l) => ({ name: l.name, path: `/layouts/${l.id}` })),
+    `${catalogIndex.layouts.length} telas completas em React, como painel administrativo, login, checkout, preços, agenda e caixa de entrada, com prévia ao vivo e código para copiar.`,
+    catalogIndex.layouts.map((l) => ({ name: l.name, path: `/layouts/${l.id}` })),
   )
 
 export const guidesHead = () =>
@@ -106,9 +105,9 @@ export const guidesHead = () =>
 /* ---------------------------------------------------------------- items */
 
 export function componentHead(id: string | undefined) {
-  const def = id ? getComponent(id) : undefined
+  const def = id ? findComponentMeta(id) : undefined
   if (!def) return pageHead({ title: withSite('Componente'), description: SITE_DESCRIPTION, path: SECTIONS.components.path })
-  const code = techName(def)
+  const code = def.techName
   const label = code && code.toLowerCase() !== def.name.toLowerCase() ? `${def.name} (${code})` : def.name
   return itemHead(
     SECTIONS.components,
@@ -130,7 +129,7 @@ export function kitItemHead(id: string | undefined) {
 }
 
 export function animationHead(id: string | undefined) {
-  const def = id ? getAnimation(id) : undefined
+  const def = id ? findAnimationMeta(id) : undefined
   if (!def) return pageHead({ title: withSite('Animação'), description: SITE_DESCRIPTION, path: SECTIONS.animations.path })
   return itemHead(
     SECTIONS.animations,
@@ -141,7 +140,7 @@ export function animationHead(id: string | undefined) {
 }
 
 export function layoutHead(id: string | undefined) {
-  const def = id ? getLayout(id) : undefined
+  const def = id ? findLayoutMeta(id) : undefined
   if (!def) return pageHead({ title: withSite('Modelo de tela'), description: SITE_DESCRIPTION, path: SECTIONS.layouts.path })
   return itemHead(
     SECTIONS.layouts,
@@ -165,7 +164,7 @@ export function guideHead(id: string | undefined) {
 
 /** The Área de testes is a tool view of a component already indexed at /components/<id>. */
 export function playgroundHead(id: string | undefined) {
-  const def = id ? getComponent(id) : undefined
+  const def = id ? findComponentMeta(id) : undefined
   return pageHead({
     title: withSite(`${def?.name ?? 'Componente'} · Área de testes`),
     description: def

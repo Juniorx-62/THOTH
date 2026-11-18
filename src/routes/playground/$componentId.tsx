@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-ro
 import { useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File02Icon, Link02Icon, PanelBottomIcon, PanelRightIcon, SourceCodeIcon } from '@hugeicons/core-free-icons'
-import { catalog, getComponent } from '~/catalog'
+import { getComponent } from '~/catalog'
+import { catalogIndex, findComponentMeta } from '~/catalog/catalog-index'
 import { componentCategories } from '~/catalog/categories'
 import { Select, Tabs, Tooltip, useToast } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
@@ -39,7 +40,7 @@ export const Route = createFileRoute('/playground/$componentId')({
     }
   },
   loader: ({ params }) => {
-    const def = getComponent(params.componentId)
+    const def = findComponentMeta(params.componentId)
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },
@@ -48,7 +49,7 @@ export const Route = createFileRoute('/playground/$componentId')({
   component: Playground,
 })
 
-const componentOptions = catalog.components.map((c) => ({
+const componentOptions = catalogIndex.components.map((c) => ({
   value: c.id,
   label: c.name,
   description: componentCategories.find((x) => x.id === c.category)?.name,

@@ -1,11 +1,11 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { getAnimation } from '~/catalog'
+import { findAnimationMeta } from '~/catalog/catalog-index'
 import { animationHead } from '~/features/seo/page-heads'
 import { AnimationPage } from '~/features/animations/AnimationPage'
 
 export const Route = createFileRoute('/animations/$animationId')({
   loader: ({ params }) => {
-    const def = getAnimation(params.animationId)
+    const def = findAnimationMeta(params.animationId)
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },

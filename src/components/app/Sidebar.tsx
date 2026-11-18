@@ -4,7 +4,8 @@ import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import { Cancel01Icon, Moon02Icon, Search01Icon, SidebarLeftIcon, Sun03Icon } from '@hugeicons/core-free-icons'
 import { ThothSymbol, ThothWordmark } from '~/components/brand/Logo'
 import { Kbd, Tooltip } from '~/components/ui'
-import { catalog } from '~/catalog'
+import { catalogIndex } from '~/catalog/catalog-index'
+import { kitItems } from '~/catalog/kit'
 import { useFavorites } from '~/data/stores/favorites'
 import { useReferences } from '~/data/stores/references'
 import { updateSettings, useSetting } from '~/data/stores/settings'
@@ -39,10 +40,10 @@ function useCounts(): Record<string, number | undefined> {
   const { data: favs, status: favStatus } = useFavorites()
   const { data: refs, status: refStatus } = useReferences()
   return {
-    components: catalog.components.length,
-    kit: catalog.kit.length,
-    animations: catalog.animations.length,
-    layouts: catalog.layouts.length,
+    components: catalogIndex.components.length,
+    kit: kitItems.length,
+    animations: catalogIndex.animations.length,
+    layouts: catalogIndex.layouts.length,
     favorites: favStatus === 'loading' ? undefined : favs.items.length,
     inspiration: refStatus === 'loading' ? undefined : refs.items.length,
   }

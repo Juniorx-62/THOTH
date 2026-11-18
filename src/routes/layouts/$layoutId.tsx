@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import { catalog, getLayout, neighbours } from '~/catalog'
+import { findLayoutMeta } from '~/catalog/catalog-index'
 import { useSources } from '~/catalog/sources'
 import { ItemPager, RelatedItems } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
@@ -22,7 +23,7 @@ import { layoutHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/layouts/$layoutId')({
   loader: ({ params }) => {
-    const def = getLayout(params.layoutId)
+    const def = findLayoutMeta(params.layoutId)
     if (!def) throw notFound()
     return { id: def.id, crumb: def.name }
   },

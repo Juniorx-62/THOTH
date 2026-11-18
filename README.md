@@ -4,72 +4,103 @@
 
 <p align="center"><strong>Laboratório de front-end</strong> · componentes, animações, telas, tokens de design, código e referências num só lugar.</p>
 
----
+O THOTH reúne, numa interface em português, 82 componentes React, 85 componentes em HTML, CSS e JavaScript puro (o Kit HTML), 66 animações, 25 modelos de tela, guias de padrões, um editor de código e um editor de tokens de design. Cada peça tem prévia ao vivo e mostra o código que roda de verdade. Ela pode sair do THOTH em React, em HTML ou como especificação para uma IA. O que é seu (favoritos, histórico, referências, trechos e tokens) fica no seu navegador.
 
-O THOTH é um laboratório pessoal de front-end, que guarda tudo no próprio navegador (local-first). Tudo o que aparece nele funciona de verdade:
+Site: <https://thoth-lab.vercel.app>
 
-- as prévias mostram os componentes reais;
-- o código exibido é o arquivo-fonte de verdade, importado com `?raw`;
-- as animações têm controles ao vivo;
-- o Editor de código roda o seu código num ambiente isolado.
+## Princípios
 
-A interface é em português e foi escrita para que até quem não programa entenda cada tela (guia em [docs/TEXTOS.md](docs/TEXTOS.md)).
+- **O código mostrado é o que roda.** As prévias usam os componentes reais, e o código exibido é o próprio arquivo-fonte, importado com `?raw`. O THOTH é feito com os componentes que cataloga.
+- **Local-first.** Não há cadastro nem servidor de dados. Tudo fica no navegador, com cópia de segurança em JSON.
+- **Peças portáteis.** A exportação monta o projeto a partir dos mesmos arquivos e é validada fora do THOTH, em projetos limpos.
+- **Feito em casa.** Nenhuma biblioteca de componentes, de estado ou de gráficos. Posicionamento flutuante, tabelas, gráficos e stores são do próprio projeto.
+- **Para quem não programa também.** Cada tela é escrita para quem não é da área, seguindo o guia [docs/TEXTOS.md](docs/TEXTOS.md).
+- **Acessível por padrão.** Padrões WAI-ARIA, verificação automática de acessibilidade nas prévias e respeito ao movimento reduzido.
 
-## Áreas
+## Áreas do laboratório
 
-| Área | Rota | O que faz |
+| Área | Rota | O que tem |
 | --- | --- | --- |
-| **Início** | `/` | Explica o que é o THOTH e como usar ("Encontre, Teste, Copie", com demonstrações que funcionam), mostra uma vitrine ao vivo e o seu espaço: o que você viu por último, favoritos e sugestões |
-| **Componentes** | `/components` | 79 componentes React em 28 categorias. Cada um tem prévia ao vivo, variações, estados, propriedades, código em **React, HTML ou Markdown para IA**, dependências, portabilidade, validação fora do THOTH, referência e favoritos, além de verificação automática de acessibilidade |
-| **Kit HTML** | `/kit` | 85 componentes e telas em HTML, CSS e JavaScript puro (biblioteca Orthos UI). Cada um traz demonstração isolada, código pronto (HTML, página completa, CSS e JS só do componente, arquivo único) e a versão para React, opções, guia de uso e acessibilidade. Serve para qualquer site, sem React |
-| **Área de testes** | `/playground/:id` | Prévia em destaque e painel de propriedades (números mudam digitando ou arrastando). **Inspecionar**, no estilo do DevTools: medidas, cores, contraste e caixa (margem, borda, espaço interno) de cada pedaço, edição por arraste ou digitação, texto editado na própria prévia, classes, distâncias com Alt e a lista de alterações com **Copiar CSS**. A largura da prévia muda arrastando a borda. O link guarda a configuração e o tamanho |
-| **Animações** | `/animations` | 63 animações em 11 categorias, entre elas efeitos 3D e de mouse (cartão holográfico, carrossel em anel, cubo de fotos, página que vira, lupa, cursor que gruda…). Cada uma toca sozinha ao aparecer na tela e repete com o mouse parado em cima. Tem reproduzir, pausar e reiniciar, duração, atraso, curva de aceleração e código ao vivo (React, HTML nas de CSS e Markdown para IA), e respeita o movimento reduzido |
-| **Modelos de tela** | `/layouts` | 25 telas completas (painéis, login, loja, apresentação, calendário, caixa de entrada…), responsivas por container queries, com anatomia e código em React (com os componentes que a tela usa), HTML quando o Kit tem a mesma tela, e Markdown para IA |
-| **Guias** | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
-| **Editor de código** | `/code` | CodeMirror com vários arquivos e execução isolada: HTML/CSS/JS funciona offline, React/TSX via sucrase + esm.sh. Tem console, dependências detectadas e trechos salvos. Abre componentes React e do Kit HTML |
-| **Sistema de design** | `/design-system` | Edição de cores (com verificação de contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com prévia em componentes reais. Exporta CSS ou JSON |
-| **Inspirações** | `/inspiration` | Referências com URL, imagem (envio, colagem ou URL), categoria, etiquetas, descrição e notas, com busca, filtros e favoritos |
-| **Favoritos** · **Configurações** | `/favorites` · `/settings` | Favoritos de tudo; tema, movimento, código, cópia de segurança, restauração e volta ao padrão |
+| Início | `/` | O que é o THOTH e como usar, uma vitrine ao vivo e o seu espaço: vistos por último, favoritos e sugestões |
+| Componentes | `/components` | 82 componentes React em 28 categorias, com variações, estados, propriedades, código e verificação de acessibilidade |
+| Kit HTML | `/kit` | 85 componentes e telas da biblioteca [Orthos UI](https://orthos-ui.vercel.app/), com demonstração isolada, opções, guia de uso e versão para React |
+| Área de testes | `/playground/:id` | Propriedades editáveis, largura da prévia ajustável e um inspetor no estilo do DevTools (medidas, cores, contraste, caixa e **Copiar CSS**). O link guarda a configuração |
+| Animações | `/animations` | 66 animações em 11 categorias, com reproduzir, pausar, duração, atraso, curva de aceleração e código ao vivo |
+| Modelos de tela | `/layouts` | 25 telas completas, responsivas por container queries, com a anatomia e os componentes que cada uma usa |
+| Guias | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
+| Editor de código | `/code` | CodeMirror com vários arquivos, console e execução isolada: HTML, CSS e JS funcionam offline; React e TSX, pelo esm.sh |
+| Sistema de design | `/design-system` | Cores (com contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com exportação em CSS ou JSON |
+| Inspirações | `/inspiration` | Referências com link, imagem, categoria, etiquetas e notas, com busca, filtros e exibição em grade ou lista. Colar ou soltar um link ou uma imagem já abre o formulário preenchido |
+| Favoritos · Configurações | `/favorites` · `/settings` | Favoritos de tudo; tema, movimento, código, cópia de segurança e volta ao padrão |
 
-## Levar para outro projeto
+Em todo o laboratório há busca global (`Ctrl K` ou `⌘K`), atalhos de navegação (`g c`, `g k`, `g a`…; `?` mostra a lista) e Anterior/Próximo entre as peças, também pelas teclas `j` e `k`.
 
-Componentes, itens do Kit HTML, animações e modelos de tela têm o mesmo painel de código, com três opções:
+## Levar uma peça para outro projeto
 
-- **React:** os arquivos reais, nas pastas que os imports esperam, com o `thoth-theme.css` (tokens e utilitários do THOTH para Tailwind CSS 4), um exemplo e o `.zip` de um projeto Vite pronto para `npm install` e `npm run dev`. No Kit HTML, o mesmo componente montado pelo React.
-- **HTML:** HTML, CSS e JavaScript puro. Para um componente React, aparece o equivalente do Kit HTML quando existe, marcado como "equivalente, não idêntico"; quando não existe, o painel diz por quê.
-- **Markdown para IA:** uma especificação completa para colar no Claude, no ChatGPT ou em outra IA e pedir a implementação no projeto de destino, em React ou em HTML, com objetivo, visual, comportamento, propriedades, acessibilidade, dependências e o código de referência. O botão **Copiar para IA** copia o mesmo texto.
+Componentes, itens do Kit HTML, animações e modelos de tela têm o mesmo painel de código, com três saídas:
 
-Cada implementação mostra as dependências, o passo a passo, a portabilidade (portátil, portátil com dependências, adaptável) e o resultado da validação fora do THOTH:
-
-- `bun run check:exports` cria um projeto limpo para cada exportação, instala só as dependências declaradas, roda `tsc` e `vite build` e abre o resultado no Chrome (console, cliques, acessibilidade básica, 375 px);
-- **Validar agora**, na página, roda a exportação no ambiente isolado do editor, sem nada do THOTH.
-
-Detalhes em [ARCHITECTURE.md](docs/ARCHITECTURE.md#exportação-react-html-e-markdown-para-ia).
-
-Também em todo o THOTH:
-
-- Busca global (Ctrl K / ⌘K) e atalhos de teclado (`g c`, `g k`, `g a`…; `?` mostra a lista).
-- Anterior e Próximo no fim de cada peça (componentes, Kit HTML, animações, modelos de tela e guias), na ordem da lista, com as teclas `j` e `k`; as outras peças da mesma categoria ("Mais em Campos", por exemplo) e, nos modelos de tela e guias, links para os componentes usados.
-- Trilha de navegação, avisos, esqueletos de carregamento, estados vazios e navegação por teclado.
-- Blocos de código que quebram as linhas longas em vez de rolar para o lado.
-
-## Stack
-
-React 19 · TypeScript · TanStack Start (SSR, file routes) · Vite 8 · Tailwind CSS 4 · Bun · Motion · Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`)
-
-Dependências adicionais, cada uma com motivo:
-
-| Pacote | Por quê |
+| Saída | O que entrega |
 | --- | --- |
-| `codemirror` + `@codemirror/*` | Editor real (desfazer, indentação, busca, autocompletar) no Editor de código |
-| `@lezer/*` | O mesmo analisador do editor colore todos os blocos de código estáticos |
-| `sucrase` | Transpila TSX/JSX no navegador para rodar React no ambiente isolado (carregado sob demanda) |
-| `@fontsource-variable/geist(-mono)` | Fontes da marca empacotadas: funcionam offline |
-| `nitro` | Adaptador de deploy do TanStack Start (gera o servidor para Node, Vercel e outros) |
+| **React** | Os arquivos reais, nas pastas que os imports esperam, o `thoth-theme.css` (tokens e utilitários para Tailwind CSS 4), um exemplo e o `.zip` de um projeto Vite pronto para rodar |
+| **HTML** | HTML, CSS e JavaScript puro. Para um componente React, o equivalente do Kit HTML quando existe, marcado como "equivalente, não idêntico" |
+| **Markdown para IA** | Uma especificação completa (objetivo, visual, comportamento, propriedades, acessibilidade e código de referência) para pedir a implementação a uma IA. O botão **Copiar para IA** copia o mesmo texto |
 
-Não há bibliotecas de componentes, de gráficos nem de estado: tudo isso foi implementado no projeto. O Kit HTML é a biblioteca Orthos UI (HTML, CSS e JS puro), servida como arquivos estáticos em `public/kit/`.
+Num projeto com Tailwind CSS 4, o tema exportado entra logo depois do Tailwind:
 
-## Executar
+```css
+@import "tailwindcss";
+@import "./thoth-theme.css";
+```
+
+Cada exportação mostra as dependências, o passo a passo, a portabilidade e o resultado da validação fora do THOTH. O script `check:exports` monta um projeto limpo para cada exportação, compila e executa no Chrome. Na página, **Validar agora** roda a exportação no ambiente isolado do editor. Os detalhes estão em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#exportação-react-html-e-markdown-para-ia).
+
+## Tecnologias
+
+| Camada | O que usa |
+| --- | --- |
+| Interface | React 19, TypeScript, Tailwind CSS 4, Motion, Hugeicons (`@hugeicons/react` e `@hugeicons/core-free-icons`) e as fontes Geist empacotadas, que funcionam offline |
+| Aplicação | TanStack Start (SSR e rotas por arquivo), Vite 8 e Nitro, que gera o servidor para a Vercel, para Node e para outros ambientes |
+| Editor de código | CodeMirror 6; Lezer, que também colore os blocos de código estáticos; Sucrase, que transpila TSX no navegador e só carrega quando é usado |
+| Dados | IndexedDB, com localStorage e memória como reserva, sem bibliotecas |
+| Kit HTML | Orthos UI, servido como arquivos estáticos em `public/kit/` |
+| Ferramentas | Bun (pacotes), Node.js (scripts) e Chrome ou Edge (verificações e miniaturas) |
+| Publicação | Vercel |
+
+## Arquitetura em resumo
+
+- **Catálogo** (`src/catalog`): o conteúdo é código versionado, organizado em registries tipados. As páginas leem o catálogo por `src/catalog/index.ts`.
+- **Dados do usuário** (`src/data`): stores com uma API por domínio (`toggleFavorite`, `createReference`…) sobre um driver de persistência (IndexedDB → localStorage → memória). A interface nunca acessa o armazenamento direto.
+- **Exportação** (`src/features/export`): montada sob demanda a partir dos arquivos do catálogo, seguindo os imports reais. Não existe uma segunda cópia do código.
+- **Isolamento:** o código do editor roda num iframe com `sandbox` e sem `allow-same-origin`, sem acesso ao DOM nem aos dados do THOTH. As demos do Kit HTML ficam em iframes próprios, para que os estilos globais da biblioteca não alcancem o app.
+- **Tokens:** `brand/tokens/source.ts` gera o CSS da marca nos namespaces do Tailwind 4. A paleta padrão do Tailwind é removida, então só existem as cores da marca.
+
+A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). O diagnóstico mais recente, com o plano de evolução, está em [docs/audits/ARCHITECTURE_REVIEW.md](docs/audits/ARCHITECTURE_REVIEW.md).
+
+## Estrutura
+
+```
+THOTH/
+├── brand/          identidade visual: geometria do logo, tokens (fonte e CSS gerado) e diretrizes
+├── docs/           arquitetura, convenções, como adicionar conteúdo, textos, SEO e auditorias
+├── public/         ícones, manifest, fotos dos exemplos e o Kit HTML (orthos.css, orthos.js, mídia e miniaturas)
+├── scripts/        geração da marca, importação do Kit HTML, miniaturas e verificações
+└── src/
+    ├── routes/     páginas (rotas por arquivo) e as rotas de servidor de sitemap, robots e llms.txt
+    ├── catalog/    componentes, Kit HTML, animações, modelos de tela, guias e exemplos do editor
+    ├── features/   lógica e partes de cada área: exportação, inspetor, editor, busca, SEO…
+    ├── components/ casca do app, UI kit (reexporta o catálogo), blocos de código e prévias
+    ├── data/       stores, drivers de persistência, cópia de segurança e conteúdo inicial
+    ├── lib/        utilitários: busca, cor e contraste, atalhos, análise de código, SEO
+    └── styles/     app.css, catalog.css (vai junto no tema exportado) e code.css
+```
+
+## Requisitos
+
+- [Bun](https://bun.sh) para instalar os pacotes. O `bun.lock` é o lockfile do projeto, e é com ele que a Vercel instala.
+- Node.js 22.22 ou mais recente, a versão mínima do Nitro.
+- Chrome ou Edge, para os scripts `kit:*` e `check:*`. Se o navegador estiver em outro lugar, defina `CHROME_PATH`.
+
+## Executar localmente
 
 ```bash
 bun install
@@ -79,118 +110,85 @@ bun install
 bun run dev
 ```
 
-Abra http://localhost:3000.
+Abra <http://localhost:3000>.
+
+Sem o Bun, `npm install` e `npm run dev` também funcionam. A diferença é que as versões vêm das faixas do `package.json`, não do `bun.lock`, e o script `brand` continua exigindo o Bun.
+
+## Scripts
+
+| Comando | O que faz |
+| --- | --- |
+| `bun run dev` | Servidor de desenvolvimento com SSR e recarga automática, na porta 3000 |
+| `bun run build` | Build de produção (cliente e servidor) |
+| `bun run preview` | Serve o build de produção |
+| `bun run start` | Roda o servidor Node gerado em `.output/` (a variável `PORT` define a porta) |
+| `bun run typecheck` | Confere os tipos (`tsc --noEmit`). O `build` não faz essa conferência |
+| `bun run brand` | Regenera logos, ícones e tokens a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
+| `bun run kit:import <pasta>` | Importa o Kit HTML de uma cópia do Orthos UI (a pasta de origem só é lida) |
+| `bun run kit:thumbs [ids]` | Gera as miniaturas do Kit HTML nos temas claro e escuro |
+| `bun run check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo que passa da tela. Precisa do servidor rodando |
+| `bun run check:exports` | Valida cada exportação fora do THOTH e grava `src/features/export/report.json`. Usa o npm e precisa de internet na primeira vez; `--only=` limita a alguns itens |
+
+Scripts sem atalho no `package.json`:
+
+| Comando | O que faz |
+| --- | --- |
+| `node scripts/check-seo.mjs [origem]` | Confere o SEO técnico de todas as páginas do sitemap |
+| `node scripts/og-image.mjs` | Gera a imagem de compartilhamento (`public/og/thoth.jpg`) |
+| `node scripts/migrate-icons.mjs [caminhos]` | Troca imports do `lucide-react` pelo Hugeicons, útil para código trazido de fora |
+
+## Build e publicação
 
 ```bash
 bun run build
 ```
 
-```bash
-bun run preview
-```
+O Nitro detecta onde o build roda:
 
-| Script | Descrição |
+- **Vercel:** use a predefinição **TanStack Start** e mantenha build, saída e instalação no padrão. A Vercel instala com Bun, roda `bun run build`, e o Nitro gera `.vercel/output`. Cada push na `main` publica o site.
+- **Node (VPS, Docker):** `bun run build` e depois `bun run start`.
+
+O endereço usado nos links canônicos, no sitemap e no Open Graph vem de `VITE_SITE_URL` (o padrão é `https://thoth-lab.vercel.app`). Depois de publicar, confira o SEO com `node scripts/check-seo.mjs https://thoth-lab.vercel.app`, como descreve [docs/SEO.md](docs/SEO.md).
+
+## Desenvolver
+
+1. Rode `bun run dev` e confira a mudança nos temas claro e escuro, em 375 px e no desktop.
+2. Antes de commitar, rode `bun run typecheck` e `bun run build`.
+3. Antes de publicar, rode `bun run check:pages`. Se mudou algo que é exportado, rode também `bun run check:exports` e faça commit do `report.json`.
+4. Para incluir conteúdo, siga [docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md). Para o estilo do código, siga [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
+
+## Documentação
+
+| Documento | Conteúdo |
 | --- | --- |
-| `dev` | Servidor de desenvolvimento com SSR e HMR |
-| `build` | Build de produção (cliente + SSR) |
-| `preview` | Serve o build de produção |
-| `start` | Roda o servidor Node gerado em `.output/` |
-| `typecheck` | `tsc --noEmit` |
-| `brand` | Regenera logos, ícones e tokens a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
-| `kit:import` | Importa o Kit HTML de uma pasta do Orthos UI (`bun run kit:import <pasta>`) |
-| `kit:thumbs` | Gera as miniaturas do Kit HTML nos temas claro e escuro |
-| `check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo vazando da tela |
-| `check:exports` | Valida cada exportação (React e HTML) fora do THOTH e grava `src/features/export/report.json` |
+| [Arquitetura](docs/ARCHITECTURE.md) | Camadas, catálogo, dados, rotas, Kit HTML, exportação, tokens e isolamento |
+| [Adicionar conteúdo](docs/ADDING_CONTENT.md) | Componentes, categorias, animações, telas, exemplos, Kit HTML e referências, passo a passo |
+| [Convenções](docs/CONVENTIONS.md) | Tokens, componentes copiáveis, acessibilidade, dados e nomes |
+| [Textos da interface](docs/TEXTOS.md) | Como escrever para quem não é da área |
+| [SEO](docs/SEO.md) | Metadados, sitemap, dados estruturados e conferência depois do deploy |
+| [Marca](brand/guidelines/brand-guidelines.md) | Identidade visual, uso do logo e linguagem visual |
+| [Revisão de arquitetura](docs/audits/ARCHITECTURE_REVIEW.md) | Diagnóstico de novembro de 2026, com o plano de evolução |
+| [Auditoria de elementos](docs/audits/ELEMENTS_AUDIT.md) | As 255 peças testadas uma a uma, com evidências e as correções aplicadas |
 
-Os scripts `kit:*`, `check:pages` e `check:exports` usam o Chrome (ou o Edge) instalado no computador. Se ele estiver em outro lugar, defina `CHROME_PATH`. O `check:exports` também usa o npm e precisa de internet na primeira vez.
-
-## Deploy
-
-O build usa o **Nitro**, que detecta o ambiente de hospedagem:
-
-- **Vercel:** importe o repositório e escolha a predefinição **TanStack Start**. Mantenha build, saída e instalação no padrão: a Vercel instala com Bun (por causa do `bun.lock`), roda `bun run build` e o Nitro gera `.vercel/output` automaticamente.
-- **Node (VPS, Docker):** `bun run build` e depois `bun run start` (porta definida por `PORT`).
-
-## Estrutura
-
-```
-brand/                      Identidade visual (fonte de verdade da marca)
-  geometry.ts               Geometria do símbolo e do logotipo
-  tokens/source.ts          Tokens → gera colors.css, typography.css, design-tokens.css, tailwind.css, tokens.json
-  logo/  icons/             SVGs gerados (+ concepts/ com as direções exploradas)
-  guidelines/               brand-guidelines.md, logo-usage.md, visual-language.md
-scripts/
-  generate-brand.ts         Gerador de todos os artefatos de marca
-  import-orthos.mjs         Importador do Kit HTML; kit-thumbs.mjs gera as miniaturas
-  check-pages.mjs           Varredura de páginas (console e largura) no desktop e no celular
-  check-exports.mjs         Validação das exportações em projetos limpos (npm, tsc, Vite, Chrome)
-  migrate-icons.mjs         Troca imports do lucide-react pelo Hugeicons (usa icon-map.json); pode rodar de novo
-  lib/chrome.mjs            Cliente mínimo do Chrome DevTools Protocol, sem dependências
-public/                     favicon, ícones e manifest
-  kit/                      orthos.css, orthos.js, fotos e miniaturas do Kit HTML
-docs/                       ARCHITECTURE.md, ADDING_CONTENT.md, CONVENTIONS.md, TEXTOS.md
-src/
-  routes/                   Rotas (TanStack file routes); code.lazy.tsx separa o editor
-  catalog/                  Conteúdo estático: registries de componentes, Kit HTML, animações, telas e exemplos
-    components/<id>/        Componente.tsx (código real, copiável) + definition.tsx (metadados, controles, variações)
-    kit/                    items.json (lista) + data/<id>.json (detalhe sob demanda)
-    animations/             runtime.ts (curvas, reprodução) + definitions/
-    layouts/                screens/ + parts.tsx + registry.ts
-    examples/               Projetos iniciais do Editor de código
-  data/                     Camada de dados local-first
-    persistence/            Drivers: IndexedDB → localStorage → memória
-    stores/                 favoritos, histórico, referências (+ imagens), configurações, trechos, token sets
-    models/token-set.ts     Modelo de token set, conversão para CSS vars, exportação
-    backup.ts               Exportar, restaurar e voltar ao padrão
-  components/
-    ui/                     UI kit do app (reexporta os componentes do catálogo)
-    app/                    Estrutura: menu lateral, cabeçalho, busca, atalhos, preferências
-    code/  preview/         CodeBlock, CodePanel, PreviewCanvas, ControlField
-    brand/                  <ThothSymbol/>, <ThothLogo/>
-  features/                 Lógica e partes de cada área (dashboard, kit, library, code-playground…)
-    export/                 Exportação React/HTML, Markdown para IA, portabilidade e validação
-  lib/                      Utilitários: busca, cor/contraste, atalhos, JSX, dependências, colorização, in-view
-  styles/                   app.css (Tailwind + tokens + utilitários do app), catalog.css (o que os componentes usam; vai no thoth-theme.css), code.css
-```
-
-A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Dados e persistência
-
-Favoritos, histórico, referências (com imagens no IndexedDB), trechos salvos, token sets e preferências ficam no navegador. A interface nunca acessa o armazenamento diretamente: ela usa *stores* com uma API de domínio, que falam com um `PersistenceDriver`. Para ter um servidor no futuro, basta implementar um driver HTTP (veja [ARCHITECTURE.md](docs/ARCHITECTURE.md#backend-futuro)). A cópia de segurança completa (JSON, com as imagens) fica em **Configurações → Dados**.
-
-## Como adicionar conteúdo
-
-[docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md) mostra passo a passo como adicionar:
-
-- componentes e categorias
-- animações
-- modelos de tela
-- exemplos do Editor de código
-- a atualização do Kit HTML
-- referências (pela interface, ou como conteúdo inicial)
-
-## Convenções
-
-[docs/CONVENTIONS.md](docs/CONVENTIONS.md) trata de tokens em vez de cores fixas, componentes copiáveis, acessibilidade, nomenclatura e estrutura de arquivos. Os textos da interface seguem [docs/TEXTOS.md](docs/TEXTOS.md).
-
-## Marca
-
-Identidade visual completa em [brand/guidelines/brand-guidelines.md](brand/guidelines/brand-guidelines.md).
-
-## Créditos
-
-- **Ícones:** Hugeicons, conjunto gratuito (traço arredondado de 1,5 px), sob a licença MIT. A troca do Lucide para o Hugeicons é feita por `scripts/migrate-icons.mjs`, com a tabela de equivalências em `scripts/icon-map.json`.
-- **Kit HTML:** biblioteca Orthos UI. Os ícones das demos são do Hugeicons (MIT).
-- **Fotos:** Unsplash, sob a Licença da Unsplash: as do Kit HTML ([créditos](public/kit/assets/fotos/CREDITOS.md)) e as dos exemplos React ([créditos](public/fotos/CREDITOS.md)).
-- **Vídeo:** *Floresta no outono*, montagem de 31 segundos em 4K com cinco vídeos do Pexels, de uso livre pela [Licença do Pexels](https://www.pexels.com/pt-br/license/) ([créditos](public/kit/assets/video/CREDITOS.md)).
+Os demais arquivos de `docs/` são registros de auditorias e melhorias anteriores.
 
 ## Limitações conhecidas
 
-- **Rodar React no Editor de código precisa de internet:** React, Motion, Hugeicons e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos HTML/CSS/JS rodam offline. O mesmo vale para **Validar agora** numa exportação React.
-- **Exportação:** a versão HTML de um componente React é o equivalente do Kit HTML (mesmo padrão e comportamento, outro visual e outros nomes de opção), e existe para 51 dos 79 componentes; para os demais, o caminho é o Markdown para IA. Animações em Motion só saem em React, e as que são trechos de um componente (usam estado de fora) não viram componente pronto. Os componentes React exportados precisam de Tailwind CSS 4; o `thoth-theme.css` ajusta as escalas que o Tailwind também tem (`text-base` = 14 px).
-- O posicionamento flutuante (dica, balão, menu, lista de opções) é próprio. Ele vira de lado e se mantém dentro da tela, mas não segue elementos dentro de áreas com rolagem aninhada durante transformações complexas.
-- Imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px em WebP, e o uso aparece em Configurações.
-- Sem sincronização entre dispositivos (por escolha, nesta versão): use a cópia de segurança em JSON.
-- O bundle principal inclui o catálogo React (e os ícones que ele usa). O detalhe de cada item do Kit HTML, o código-fonte mostrado nas abas, o editor e o transpilador só são carregados quando usados.
-- A verificação de acessibilidade das prévias é automática e cobre os erros mais comuns. Não substitui um teste com leitor de tela.
+- Rodar React no Editor de código, e **Validar agora** numa exportação React, precisa de internet: React, Motion, Hugeicons e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos em HTML, CSS e JS rodam offline.
+- A versão HTML de um componente React é o equivalente do Kit HTML (mesmo padrão e comportamento, com outro visual e outros nomes de opção). Ela existe para 52 dos 82 componentes; para os demais, use o Markdown para IA. Animações em Motion só saem em React.
+- Os componentes React exportados precisam do Tailwind CSS 4. O `thoth-theme.css` ajusta as escalas que o Tailwind também tem (`text-base` passa a ter 14 px).
+- O catálogo React vai inteiro no pacote principal. O detalhe do Kit HTML, o código-fonte das abas, o editor e o transpilador só carregam quando são usados.
+- Não há sincronização entre dispositivos. Para levar os dados, use a cópia de segurança em JSON (Configurações → Dados).
+- A cópia de segurança ainda não é validada ao restaurar (item D2 da [revisão de arquitetura](docs/audits/ARCHITECTURE_REVIEW.md)). Um arquivo editado à mão ou corrompido pode derrubar a página e zerar a parte afetada. Restaure só arquivos baixados em Configurações → Dados, sem editar.
+- As imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px, em WebP, e o uso aparece em Configurações.
+- O posicionamento flutuante (dica, balão, menu, lista de opções) é próprio. Ele não acompanha elementos dentro de áreas com rolagem aninhada durante transformações complexas.
+- A verificação automática de acessibilidade cobre os erros mais comuns. Ela não substitui um teste com leitor de tela.
+
+## Créditos e licenças
+
+- **Ícones:** Hugeicons, conjunto gratuito (traço arredondado de 1,5 px), sob a licença MIT.
+- **Kit HTML:** biblioteca Orthos UI. Os ícones das demos também são do Hugeicons (MIT).
+- **Fotos:** Unsplash, sob a Licença da Unsplash: as do [Kit HTML](public/kit/assets/fotos/CREDITOS.md) e as dos [exemplos React](public/fotos/CREDITOS.md).
+- **Vídeo:** *Floresta no outono*, montagem de 31 segundos em 4K com cinco vídeos do Pexels, sob a [Licença do Pexels](https://www.pexels.com/pt-br/license/) ([créditos](public/kit/assets/video/CREDITOS.md)).
+
+O repositório ainda não tem um arquivo de licença para o código do THOTH.

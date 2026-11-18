@@ -8,19 +8,27 @@
 | Fora do escopo | Acessibilidade e responsividade peça a peça: estão em [ELEMENTS_AUDIT.md](ELEMENTS_AUDIT.md), feita em paralelo |
 | Alterações de código | Nenhuma. Só este documento (e o README, num pedido separado) |
 
-## Situação depois das entregas de 17 de novembro
+## Situação em 18 de novembro
 
-Este relatório descreve o commit `358eb34`. As entregas feitas em paralelo no mesmo dia, publicadas junto com ele, já resolvem parte do que vem a seguir:
+Este relatório descreve o commit `358eb34`. As entregas de 17 e 18 de novembro executaram o plano da seção 9; o que segue é o estado de cada item.
 
-| Item | Situação | Commit |
+| Item | Situação | Onde |
 | --- | --- | --- |
-| D1 e D3 (P0) | **Resolvidos.** Uma escrita feita durante a carga entra por cima do valor salvo, e uma escrita numa store que ninguém abriu dispara a carga. A auditoria de elementos verificou no build de produção: o histórico acumula, a cópia restaurada continua lá depois de recarregar e os favoritos não se perdem | `1f4c2bc` |
-| D2 (P1) | **Aberto.** A restauração ainda não valida nem migra o arquivo | — |
-| A3 | **Resolvido em Inspirações**, cuja rota tem 17 linhas, com a tela em `src/features/inspiration/InspirationBoard.tsx`. As outras três rotas continuam como descritas | `eff9033` |
-| C1 | **Aberto e maior:** 1.438 KB (421 KB comprimido) com as 6 peças novas. As prévias das listas agora só renderizam perto da tela (`LazyMount`), o que reduz o trabalho do navegador, mas não o download | `c41e4c9`, `eff9033` |
-| Exportação | Fora deste relatório, a auditoria de elementos pôs o `MotionConfig` nos projetos exportados e corrigiu o "Como usar" de três componentes. O `report.json` só vai refletir isso depois de uma rodada completa do `check:exports` | `baa7205`, `3d4af87` |
+| D1, D3 (P0) | ✅ Escritas feitas durante a carga entram por cima do valor salvo (auditoria de elementos, verificado no build de produção) e, depois, toda escrita não gravada passou a ser reaplicada também ao recarregar por outra aba | `1f4c2bc`, `d4ec448` |
+| D2 (P1) | ✅ Cópia de segurança versão 2, conferida inteira antes de aplicar, lida pelo `migrate` de cada store, só imagens embutidas; restaurar e apagar tudo só terminam depois de gravar | `d4ec448` |
+| D4, D5, D6 (P2, P3) | ✅ `flush()` antes de recarregar e ao fechar a página; `onversionchange` e bloqueio do banco avisados sem cair para o localStorage; espelho do tema em dia | `d4ec448` |
+| Q1, Q2, C2, T1 (P1) | ✅ `npm run verify` (tipos, 12 testes, `check:deps`, `check:brand`, `check:catalog`), sem dependência nova | `945627d` |
+| C1 (P2) | ✅ Índice leve gerado dos registries (`catalog-index.json`, cerca de 68 KB): Configurações, Inspirações, Favoritos e Sistema de design não baixam mais o catálogo de 1,3 MB (medido no build de produção) | `2c6b515` |
+| C3 (P3) | Decidido: definições agrupadas mudam quando a peça for alterada; nada de novos arquivos de lote ([DECISIONS/0008](../DECISIONS/0008-itens-que-ficam-como-estao.md)) | docs |
+| A1, A2 (P3) | ✅ `ScrubInput` em `components/preview`; `a11y-check` em `lib/`; sandbox em `features/sandbox/` com os atributos nomeados | `945627d`, `4e8739a` |
+| A3 (P3) | ✅ Inspirações, Kit HTML, página inicial e animações: as rotas ficam com rota, `head` e `loader` | `eff9033`, `4e8739a` |
+| S1, S2 (P3) | ✅ Fronteira de confiança do Kit registrada; `nosniff`, `Referrer-Policy` e `X-Frame-Options` em toda página, sem CSP de propósito | `4e8739a`, docs |
+| T2, Q6 (P3) | ✅ Cores da marca lidas dos tokens (meta, manifest, imagem de compartilhamento); `engines`, `check:seo`, `og`; nenhum script exige Bun | `945627d`, `4e8739a` |
+| Q3, Q4 (P3) | Decidido: sem ESLint por ora; arquivos grandes divididos na próxima alteração ([DECISIONS/0008](../DECISIONS/0008-itens-que-ficam-como-estao.md)) | docs |
+| Q5, DOC1, DOC2, DOC3 (P2, P3) | ✅ `DEVELOPMENT.md`, `TESTING.md`, `DECISIONS/`, histórico em `docs/history/`, ARCHITECTURE, CONVENTIONS, ADDING_CONTENT e TEXTOS alinhados ao código | docs |
+| O1 (P3) | ✅ `.playwright-mcp/` ignorado e entrada antiga do `.gitignore` removida; worktree e branches já incorporadas removidas | `945627d` |
 
-Com isso, as próximas ações recomendadas são P1-1 (cópia de segurança validada e versionada) e P1-3 (portão antes do deploy).
+O que continua aberto depende de algo fora do repositório: confirmar no iPhone a sobra de 2 a 6 px da página inicial (S-24 da auditoria de elementos), testar com leitor de tela, Safari e Firefox, e as quatro correções do Kit HTML que são do projeto Orthos UI.
 
 ## Como ler
 

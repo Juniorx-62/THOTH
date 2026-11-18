@@ -1094,3 +1094,15 @@ Como foi verificado: `tsc --noEmit` e build de produção de uma cópia do `358e
 | Documentação | `docs/ARCHITECTURE.md` (como as stores carregam e gravam); `.claude/skills/thoth-standards/references/accessibility.md` |
 | Laudo | este arquivo; capturas `elements-audit/historico-corrigido.png` e `elements-audit/atualizado-recarregue.png` |
 
+### 14.5 Depois, em 18/11/2026
+
+Fechamento dos itens que a seção 14.2 deixou abertos, pela sessão da revisão de arquitetura ([ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md)):
+
+| Item | Situação |
+| --- | --- |
+| [S-17](#s-17) | ✅ Título de seção (para leitores de tela) antes da demonstração dos componentes, da lista de favoritos e de cada aba do Sistema de design; as listas já tinham o seu desde a reescrita da sessão Inspirações |
+| [S-18](#s-18) | ✅ A lista de avisos fica dentro de `<section aria-label="Avisos">` |
+| [S-16](#s-16), [C-05](#c-05) | Ficam como estão, por decisão registrada em [DECISIONS/0008](../DECISIONS/0008-itens-que-ficam-como-estao.md) |
+| [S-24](#s-24) | Aberto: depende de um iPhone |
+| K-02 a K-05 e S-22 no Kit | Abertos: são do projeto Orthos UI |
+| Laudo do Confirmar e alertar (skill `element-auditor`) | ✅ Foco preso no botão durante a ação demorada (o Botão em carregamento não fica mais `disabled`), papel `alertdialog`, "Fechar" que balança a janela durante a ação, contraste do botão destrutivo em todas as superfícies, "Ação falha" independente da espera, "Como usar" e demo coerentes com o tom, descrição mais curta |

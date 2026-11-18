@@ -4,7 +4,7 @@
 
 ```
 ┌──────────────────────────────── routes/ (TanStack Start) ────────────────────────────────┐
-│  páginas finas: leem o catálogo e as stores, compõem features/                           │
+│  rotas: loader, head e o componente da página, que vem de features/                     │
 └───────────────┬──────────────────────────────┬───────────────────────────┬───────────────┘
                 │                              │                           │
         features/<módulo>              components/ (app, ui,         lib/ (busca, cor,
@@ -20,8 +20,22 @@
 
 Há duas fontes de dados, e elas não se misturam:
 
-1. **Catálogo** (`src/catalog`): conteúdo que é *código*. São componentes, Kit HTML, animações, modelos de tela e exemplos, versionados no repositório e organizados em *registries* tipados. Nada fica espalhado pelas páginas: as páginas acessam o catálogo por `src/catalog/index.ts` (`getComponent`, `componentsInCategory`, `recentlyAdded` …).
+1. **Catálogo** (`src/catalog`): conteúdo que é *código*. São componentes, Kit HTML, animações, modelos de tela e exemplos, versionados no repositório e organizados em *registries* tipados. Nada fica espalhado pelas páginas: as páginas que mostram prévias acessam o catálogo por `src/catalog/index.ts` (`getComponent`, `componentsInCategory`, `recentlyAdded` …); as que só precisam de nomes, descrições e contagens leem o [índice leve](#índice-leve-do-catálogo).
 2. **Dados do usuário** (`src/data`): favoritos, histórico, referências, imagens, snippets, token sets e preferências. Ficam persistidos localmente.
+
+## Regras de dependência
+
+As pastas de `src/` dependem umas das outras numa direção só. `npm run check:deps` confere as regras (e a ausência de ciclos) a cada `npm run verify`:
+
+1. `lib/` não importa nada de `src/` fora de `lib/`.
+2. `data/` importa só `data/`, `lib/` e `brand/`.
+3. `catalog/` não importa `features/`, `components/`, `data/` nem `routes/`.
+4. Arquivos copiáveis do catálogo (componentes, telas, efeitos interativos) importam só arquivos relativos do catálogo e os pacotes `react`, `react-dom`, `motion` e `@hugeicons/*`. Definições e registries podem usar `lib/`.
+5. `components/ui`, `code`, `preview` e `brand` não importam `features/` nem `routes/` (podem ler `data/`, que fica abaixo). `components/app` é a casca do app e pode compor `features/`.
+6. Uma funcionalidade pode usar outra, sem ciclos. Infraestrutura que várias usam sai das funcionalidades: o verificador de acessibilidade está em `lib/a11y-check.ts` e o sandbox em `features/sandbox/`.
+7. Nada importa `routes/`, exceto o `routeTree.gen.ts` gerado.
+
+As rotas ficam com o que é de rota (`loader`, `head`, `validateSearch`) e o componente da página; a interface que só a página usa pode morar nela, e vai para `features/` quando for reaproveitada ou passar de cerca de 250 linhas.
 
 ## Camada de dados
 
@@ -45,6 +59,8 @@ interface AssetStore { put(id, blob); get(id); delete(id); keys() }
 | 2 | localStorage | Sem imagens (`degraded`) |
 | 3 | Memória | Nada persiste; o app avisa com um toast |
 
+Se outra aba, numa versão antiga, impede a atualização do banco (`onblocked`), a página fica na memória e avisa por quê, em vez de passar a gravar no localStorage (o que dividiria os dados em dois lugares). Uma versão nova do banco aberta em outra aba fecha esta conexão (`onversionchange`) e pede para recarregar.
+
 O status aparece em Configurações (seção de dados).
 
 ### Stores (`src/data/store.ts`)
@@ -53,10 +69,25 @@ O status aparece em Configurações (seção de dados).
 
 - estado em memória + `useSyncExternalStore` (SSR-safe: o servidor sempre vê `status: 'loading'` e os valores iniciais, então não há divergência na hidratação);
 - hidrata do driver na primeira assinatura (ou na primeira escrita, se nada assinou ainda) e escreve no driver com debounce (120 ms);
-- escritas feitas antes de a carga terminar (registrar uma visita ao abrir a página, restaurar uma cópia de segurança) entram numa fila e são reaplicadas **sobre** o valor salvo, nunca no lugar dele;
+- toda escrita ainda não gravada fica numa fila e é reaplicada **sobre** o valor salvo sempre que ele é lido: na primeira carga (uma visita registrada ao abrir a página, uma cópia restaurada numa store que ninguém abriu) e ao recarregar porque outra aba gravou. Nenhuma das duas abas perde a sua alteração;
+- `flush()` grava na hora o que espera o debounce; fechar ou esconder a página chama `flush()` em todas as stores;
+- `accept(dados, versão)` lê um valor vindo de fora (a cópia de segurança) pelo mesmo `migrate`;
 - usa um envelope versionado `{ v, data, updatedAt }`, e `migrate` cuida de mudanças de schema;
 - sincroniza entre abas via `BroadcastChannel('thoth-sync')`;
-- erros (cota cheia, storage bloqueado) viram toasts pelo `dataEvents`, sem que a camada de dados importe a UI.
+- erros (cota cheia, storage bloqueado) viram toasts pelo `dataEvents`, sem que a camada de dados importe a UI;
+- o tema também é copiado para `localStorage` (`thoth:theme-preference`), onde o script de inicialização o lê antes do React carregar. Restaurar e apagar tudo mantêm essa cópia em dia.
+
+### Versões e cópia de segurança
+
+Há três níveis de versão, cada um com o seu caminho de migração:
+
+| Nível | Onde | Como muda |
+| --- | --- | --- |
+| Banco | `DB_VERSION` em `persistence/indexeddb.ts` (hoje 1) | `onupgradeneeded` cria o que faltar; outras abas são avisadas |
+| Store | `version` + `migrate` em cada `stores/<domínio>.ts` | `migrate(dados, versãoAntiga)` devolve o formato novo, descarta entradas inválidas ou `undefined` |
+| Cópia de segurança | `version` em `backup.ts` (hoje 2) | cada store vai com a sua versão (`{ v, data }`); arquivos da versão 1 (só dados) continuam sendo lidos |
+
+`restoreBackup` confere o arquivo inteiro antes de aplicar qualquer parte: cada store passa pelo seu `migrate` (`accept`), os anexos precisam ser imagens embutidas (`data:image/…`) e, se alguma parte estiver danificada, nada muda. Ela só resolve depois de tudo gravado (`flush`). Os testes de `src/data/*.test.ts` cobrem esses casos.
 
 Cada domínio expõe uma **API de repositório**, e é só ela que a UI chama:
 
@@ -97,17 +128,29 @@ TanStack Start, com file routes em `src/routes` (`routeTree.gen.ts` é gerado au
 | `inspiration.tsx` | `/inspiration` | `?ref=` abre o drawer; `?new=1` abre o formulário |
 | `favorites.tsx`, `settings.tsx` | | |
 
-Rotas dinâmicas usam `loader` (404 real via `notFound()` para ids inexistentes) e devolvem `crumb`. O breadcrumb do header combina `staticData.trail` com o `crumb`.
+Rotas dinâmicas usam `loader` (404 real via `notFound()` para ids inexistentes) e devolvem `crumb`. O breadcrumb do header combina `staticData.trail` com o `crumb`. Os `loader` e os `head` ficam no pacote de entrada (só o componente é separado por rota), então leem o [índice leve](#índice-leve-do-catálogo), nunca o catálogo inteiro.
+
+### Servidor
+
+| Arquivo | O que faz |
+| --- | --- |
+| `src/start.ts` | Middleware de requisição: cache de borda só para HTML 200 (`s-maxage=86400`), proteção CSRF das server functions e os cabeçalhos `X-Content-Type-Options`, `Referrer-Policy` e `X-Frame-Options` em toda página. Não há `Content-Security-Policy`, de propósito ([DECISIONS/0004](DECISIONS/0004-sandbox-sem-same-origin.md)) |
+| `routes/sitemap[.]xml.ts`, `robots[.]txt.ts`, `llms[.]txt.ts` | Rotas de servidor geradas a partir do catálogo ([SEO.md](SEO.md)) |
+| `features/seo/page-heads.ts` | Título, descrição, canonical, Open Graph e JSON-LD de cada página |
 
 ## UI kit e o catálogo
 
-Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio UI kit do app**: `src/components/ui/index.ts` os reexporta. Isso significa que:
+Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio UI kit do app**: `src/components/ui/index.ts` reexporta 23 deles. Isso significa que:
 
-- o código exibido na biblioteca é exatamente o que roda no app;
-- cada arquivo importa só `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e arquivos do próprio catálogo (`../_shared/floating`, `../dialog/Dialog`…). Para levar um componente a outro projeto, a [camada de exportação](#exportação-react-html-e-markdown-para-ia) segue esses imports e entrega todos os arquivos, nas pastas certas, com o tema;
+- o código exibido na biblioteca é exatamente o que roda no app, nesses componentes. O app também tem primitivas próprias, que não estão no catálogo porque dependem dele: `components/ui/Badge.tsx` e `Kbd.tsx` (atalhos que mudam entre Mac e Windows depois da hidratação), `components/code/CodeBlock.tsx` (realce com o Lezer do editor) e `components/app/CommandPalette.tsx` (a busca do app). As peças de mesmo nome no catálogo são para levar a outros projetos;
+- cada arquivo importa só `react`, `react-dom` (portais, nos flutuantes), `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e arquivos do próprio catálogo (`../_shared/floating`, `../dialog/Dialog`…). Para levar um componente a outro projeto, a [camada de exportação](#exportação-react-html-e-markdown-para-ia) segue esses imports e entrega todos os arquivos, nas pastas certas, com o tema;
 - as dependências mostradas são detectadas lendo os imports reais (`lib/code/dependencies.ts`).
 
-`definition.tsx` contém apenas os metadados do catálogo: descrição, categoria, tags, schema de controles, variantes, estados, gerador de snippet, referência e notas de acessibilidade.
+`definition.tsx` contém os metadados do catálogo: descrição, categoria, tags, a lista `files` (`{ name, path }`, com `path` relativo a `src/catalog`; o texto é carregado sob demanda por `catalog/sources.ts`), schema de controles, variantes, estados, gerador de snippet, referência e notas de acessibilidade. `files` lista todos os arquivos do catálogo que o componente importa, porque o Editor de código só recebe esses (`check:catalog` confere). Nos primeiros lotes, componentes parecidos dividem um `definition.tsx` (por exemplo, `alert` e `avatar` em `badge/definition.tsx`); componentes novos têm o seu, na própria pasta.
+
+### Índice leve do catálogo
+
+`src/catalog/catalog-index.json` guarda nome, descrição, categoria, etiquetas e data de cada componente, animação, tela e exemplo, sem prévias nem código. Ele é **gerado** a partir dos registries (`npm run catalog:index`), e `npm run check:catalog` falha quando fica desatualizado. O menu lateral, a busca global, os `head` e os `loader` das rotas, os favoritos e o histórico leem esse índice (`src/catalog/catalog-index.ts`). Assim, páginas que não mostram prévias (Configurações, Inspirações, Favoritos, Sistema de design) baixam cerca de 68 KB em vez do catálogo inteiro (cerca de 1,3 MB).
 
 ## Kit HTML
 
@@ -120,8 +163,12 @@ orthos-ui (só leitura) ──kit:import──► public/kit/orthos.{css,js} + f
 ```
 
 - O detalhe guarda o Markdown que o próprio site do Orthos UI gera para cada componente. `loadKitDetail` separa dele o HTML, o CSS e o JS recortados, o script da demo e a moldura do site; nada é duplicado no repositório.
-- A prévia (`features/kit/KitFrame.tsx`) é um `<iframe srcdoc>` com a biblioteca inteira, para que os estilos e scripts globais do kit nunca toquem o THOTH. A altura acompanha o conteúdo e o tema muda sem recarregar. As URLs da biblioteca e das fotos são absolutas a partir da raiz (`/kit/…`), porque o leitor antecipado do Chrome resolve URLs de `srcdoc` pela página pai e ignora o `<base>`.
+- A prévia (`features/kit/KitFrame.tsx`) é um `<iframe srcdoc>` com a biblioteca inteira, para que os estilos e scripts globais do kit nunca toquem o THOTH. É **isolamento de estilo, não de segurança**: o iframe não tem `sandbox` e é da mesma origem, porque o app lê o `contentDocument` para medir a altura e trocar o tema. Por isso só `kit:import` alimenta o `KitFrame`; código de quem usa o THOTH vai sempre para o sandbox do editor ([DECISIONS/0005](DECISIONS/0005-kit-html-em-srcdoc.md)). A altura acompanha o conteúdo e o tema muda sem recarregar. As URLs da biblioteca e das fotos são absolutas a partir da raiz (`/kit/…`), porque o leitor antecipado do Chrome resolve URLs de `srcdoc` pela página pai e ignora o `<base>`.
 - As miniaturas (`public/kit/thumbs`) são fotos reais das demos, nos dois temas, geradas por `kit:thumbs`. Itens animados (grupo Movimento e carregadores) trocam a foto pela demo ao vivo enquanto o cartão está na tela.
+
+## Inspetor
+
+A Área de testes e a página de cada componente têm um inspetor no estilo do DevTools (`src/features/inspector/`): `overlay-engine.ts` desenha medidas, distâncias e a caixa (margem, borda, espaço interno) sobre a prévia; `controller.ts` guarda a seleção e as edições; `describe.ts` lê cores, contraste e nome acessível (com `lib/a11y-check.ts`); `InspectorPanel.tsx` e `fields.tsx` editam por arraste ou digitação, e **Copiar CSS** gera o CSS das alterações. O campo numérico de arrastar (`components/preview/ScrubInput.tsx`) é o mesmo do painel de propriedades.
 
 ## Exportação: React, HTML e Markdown para IA
 
@@ -193,23 +240,27 @@ Status: **Aprovado** (portátil e sem falhas), **Aprovado com dependências** (s
 
 ## Verificação automática
 
-- **Acessibilidade na prévia** (`features/library/a11y-check.ts`): a cada mudança no DOM da prévia, confere nomes de controles, rótulos de campos, `alt`, foco escondido em `aria-hidden`, `tabindex` positivo e ids repetidos. Não substitui um teste com leitor de tela.
+- **Portão antes do push** (`npm run verify`, menos de um minuto): tipos, testes, regras de dependência, marca e catálogo. Os detalhes de cada verificação, o que cobrem e quando rodar estão em [TESTING.md](TESTING.md).
+- **Acessibilidade na prévia** (`lib/a11y-check.ts`): a cada mudança no DOM da prévia, confere nomes de controles, rótulos de campos, `alt`, foco escondido em `aria-hidden`, `tabindex` positivo e ids repetidos. Não substitui um teste com leitor de tela.
 - **Varredura de páginas** (`scripts/check-pages.mjs`): abre todas as rotas num Chrome sem janela (`scripts/lib/chrome.mjs`, cliente CDP sem dependências), no desktop e no celular, e aponta erros no console e conteúdo mais largo que a tela.
 
 ## Tokens e temas
 
 ```
-brand/tokens/source.ts ──(bun run brand)──► colors.css · typography.css · design-tokens.css   (CSS puro)
+brand/tokens/source.ts ──(npm run brand)──► colors.css · typography.css · design-tokens.css   (CSS puro)
                                          └► tailwind.css (@theme: registra os utilitários)
-                                         └► tokens.json
+                                         └► tokens.json · cores do manifest.webmanifest
 ```
 
 - Os nomes seguem os namespaces do Tailwind 4 (`--color-*`, `--text-*`, `--radius-*`, `--shadow-*`, `--spacing`). Os utilitários referenciam variáveis, então **sobrescrever uma variável numa subárvore muda tudo dentro dela**. É assim que:
   - `[data-theme='light']` cria um preview claro dentro do app escuro;
   - o Sistema de design aplica um token set inteiro como `style` inline no canvas.
 - A paleta padrão do Tailwind é removida (`--color-*: initial`): só existem cores da marca.
+- Os gerados não são editados à mão: `npm run check:brand` (parte do `verify`) falha quando um deles diverge da fonte. A cor do navegador (`theme-color`), a pintura antes do React e a imagem de compartilhamento também leem `colors` de `source.ts`.
 
 ## Editor de código: isolamento
+
+O sandbox fica em `features/sandbox/sandbox.ts`, usado pelo Editor de código e pelo "Validar agora" (`features/export/check.ts`). Os atributos de cada iframe estão em constantes nomeadas: `SANDBOX_PLAYGROUND` (`allow-scripts allow-modals`) e `SANDBOX_VALIDATION` (`allow-scripts`).
 
 - `<iframe sandbox="allow-scripts allow-modals" srcdoc=…>` **sem** `allow-same-origin`: o código roda numa origem opaca, sem acesso ao DOM, cookies, localStorage ou IndexedDB do THOTH.
 - A saída volta só via `postMessage`. O app aceita mensagens apenas se `event.source === iframe.contentWindow` e se tiverem a marca `__thoth`.
@@ -226,5 +277,6 @@ brand/tokens/source.ts ──(bun run brand)──► colors.css · typography.c
 ## Performance
 
 - O editor (CodeMirror) e o transpilador (sucrase) ficam fora do bundle principal (`code.lazy.tsx` + `import('sucrase')`).
-- Os highlights são memorizados por bloco, e a busca percorre o catálogo sem índice (< 1 ms).
+- Os highlights são memorizados por bloco, e a busca percorre o índice leve sem estrutura extra (< 1 ms).
+- Páginas sem prévias não baixam o catálogo (veja o [índice leve](#índice-leve-do-catálogo)); nas listas, as prévias só montam perto da tela (`components/preview/LazyMount.tsx`).
 - As imagens são reduzidas no upload (máx. 1600 px, WebP 0,86) e servidas como object URLs revogadas ao desmontar.

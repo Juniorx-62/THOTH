@@ -17,7 +17,7 @@ Só classes de token. O `@theme` do app zera a paleta padrão (`--color-*: initi
 
 - Opacidade por modificador: `bg-primary/14`, `fill-success/15`, `border-error/30`.
 - **A tinta é rara:** azul (`primary`) em ação, seleção e foco; ocre (`accent`) só em favoritos e rubricas. Uma cor de destaque por bloco.
-- Valor que nenhum token cobre: proponha um token em `brand/tokens/source.ts` e peça aprovação antes, porque ele muda a marca inteira e o `thoth-theme.css`. Depois rode `bun run brand`.
+- Valor que nenhum token cobre: proponha um token em `brand/tokens/source.ts` e peça aprovação antes, porque ele muda a marca inteira e o `thoth-theme.css`. Depois rode `npm run brand`.
 - Hex no código só onde a cor não importa (máscaras `#000` em `mask-image`) ou quando o componente manipula valores de cor (seletor de cor, globo que lê tokens).
 
 ## Temas

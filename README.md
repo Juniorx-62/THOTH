@@ -81,13 +81,13 @@ A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). O 
 ```
 THOTH/
 ├── brand/          identidade visual: geometria do logo, tokens (fonte e CSS gerado) e diretrizes
-├── docs/           arquitetura, convenções, como adicionar conteúdo, textos, SEO e auditorias
+├── docs/           arquitetura, desenvolvimento, testes, decisões, convenções, textos, SEO, auditorias e histórico
 ├── public/         ícones, manifest, fotos dos exemplos e o Kit HTML (orthos.css, orthos.js, mídia e miniaturas)
-├── scripts/        geração da marca, importação do Kit HTML, miniaturas e verificações
+├── scripts/        geração da marca, importação do Kit HTML, miniaturas e verificações (verify, check:*)
 └── src/
     ├── routes/     páginas (rotas por arquivo) e as rotas de servidor de sitemap, robots e llms.txt
-    ├── catalog/    componentes, Kit HTML, animações, modelos de tela, guias e exemplos do editor
-    ├── features/   lógica e partes de cada área: exportação, inspetor, editor, busca, SEO…
+    ├── catalog/    componentes, Kit HTML, animações, modelos de tela, guias, exemplos e o índice leve
+    ├── features/   lógica e partes de cada área: exportação, sandbox, inspetor, editor, busca, SEO…
     ├── components/ casca do app, UI kit (reexporta o catálogo), blocos de código e prévias
     ├── data/       stores, drivers de persistência, cópia de segurança e conteúdo inicial
     ├── lib/        utilitários: busca, cor e contraste, atalhos, análise de código, SEO
@@ -96,9 +96,9 @@ THOTH/
 
 ## Requisitos
 
-- [Bun](https://bun.sh) para instalar os pacotes. O `bun.lock` é o lockfile do projeto, e é com ele que a Vercel instala.
 - Node.js 22.22 ou mais recente, a versão mínima do Nitro.
-- Chrome ou Edge, para os scripts `kit:*` e `check:*`. Se o navegador estiver em outro lugar, defina `CHROME_PATH`.
+- [Bun](https://bun.sh), opcional: o `bun.lock` é o lockfile do projeto, e é com ele que a Vercel instala. Nenhum script exige Bun.
+- Chrome ou Edge, para os scripts `kit:*`, `og`, `check:pages` e `check:exports`. Se o navegador estiver em outro lugar, defina `CHROME_PATH`.
 
 ## Executar localmente
 
@@ -107,79 +107,79 @@ bun install
 ```
 
 ```bash
-bun run dev
+npm run dev
 ```
 
-Abra <http://localhost:3000>.
-
-Sem o Bun, `npm install` e `npm run dev` também funcionam. A diferença é que as versões vêm das faixas do `package.json`, não do `bun.lock`, e o script `brand` continua exigindo o Bun.
+Abra <http://localhost:3000>. Sem o Bun, `npm install` também funciona; a diferença é que as versões vêm das faixas do `package.json`, não do `bun.lock`.
 
 ## Scripts
 
 | Comando | O que faz |
 | --- | --- |
-| `bun run dev` | Servidor de desenvolvimento com SSR e recarga automática, na porta 3000 |
-| `bun run build` | Build de produção (cliente e servidor) |
-| `bun run preview` | Serve o build de produção |
-| `bun run start` | Roda o servidor Node gerado em `.output/` (a variável `PORT` define a porta) |
-| `bun run typecheck` | Confere os tipos (`tsc --noEmit`). O `build` não faz essa conferência |
-| `bun run brand` | Regenera logos, ícones e tokens a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
-| `bun run kit:import <pasta>` | Importa o Kit HTML de uma cópia do Orthos UI (a pasta de origem só é lida) |
-| `bun run kit:thumbs [ids]` | Gera as miniaturas do Kit HTML nos temas claro e escuro |
-| `bun run check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo que passa da tela. Precisa do servidor rodando |
-| `bun run check:exports` | Valida cada exportação fora do THOTH e grava `src/features/export/report.json`. Usa o npm e precisa de internet na primeira vez; `--only=` limita a alguns itens |
+| `npm run dev` | Servidor de desenvolvimento com SSR e recarga automática, na porta 3000 |
+| `npm run build` | Build de produção (cliente e servidor). Não confere tipos |
+| `npm run preview` · `npm run start` | Serve o build de produção (`start` roda o servidor Node de `.output/`; `PORT` define a porta) |
+| `npm run verify` | O portão antes do push, em menos de um minuto: tipos, testes, regras de dependência, marca e catálogo |
+| `npm test` | Testes automatizados (`src/**/*.test.ts`) |
+| `npm run brand` | Regenera logos, ícones, tokens e as cores do manifest a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
+| `npm run catalog:index` | Regenera o índice leve do catálogo depois de incluir ou renomear peças |
+| `npm run kit:import <pasta>` · `npm run kit:thumbs [ids]` | Importa o Kit HTML de uma cópia do Orthos UI; gera as miniaturas nos dois temas |
+| `npm run check:pages` | Abre todas as páginas no desktop e no celular e aponta erros no console e conteúdo que passa da tela |
+| `npm run check:exports` | Valida cada exportação fora do THOTH e grava `src/features/export/report.json` |
+| `npm run check:seo` | Confere o SEO técnico de todas as páginas do sitemap |
+| `npm run og` | Gera a imagem de compartilhamento (`public/og/thoth.jpg`) |
 
-Scripts sem atalho no `package.json`:
-
-| Comando | O que faz |
-| --- | --- |
-| `node scripts/check-seo.mjs [origem]` | Confere o SEO técnico de todas as páginas do sitemap |
-| `node scripts/og-image.mjs` | Gera a imagem de compartilhamento (`public/og/thoth.jpg`) |
-| `node scripts/migrate-icons.mjs [caminhos]` | Troca imports do `lucide-react` pelo Hugeicons, útil para código trazido de fora |
+A lista completa, com as variáveis de ambiente, está em [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). `bun run <script>` também funciona.
 
 ## Build e publicação
 
 ```bash
-bun run build
+npm run verify
+```
+
+```bash
+npm run build
 ```
 
 O Nitro detecta onde o build roda:
 
 - **Vercel:** use a predefinição **TanStack Start** e mantenha build, saída e instalação no padrão. A Vercel instala com Bun, roda `bun run build`, e o Nitro gera `.vercel/output`. Cada push na `main` publica o site.
-- **Node (VPS, Docker):** `bun run build` e depois `bun run start`.
+- **Node (VPS, Docker):** `npm run build` e depois `npm run start`.
 
-O endereço usado nos links canônicos, no sitemap e no Open Graph vem de `VITE_SITE_URL` (o padrão é `https://thoth-lab.vercel.app`). Depois de publicar, confira o SEO com `node scripts/check-seo.mjs https://thoth-lab.vercel.app`, como descreve [docs/SEO.md](docs/SEO.md).
+O endereço usado nos links canônicos, no sitemap e no Open Graph vem de `VITE_SITE_URL` (o padrão é `https://thoth-lab.vercel.app`). Depois de publicar, confira o SEO com `npm run check:seo -- https://thoth-lab.vercel.app`, como descreve [docs/SEO.md](docs/SEO.md).
 
 ## Desenvolver
 
-1. Rode `bun run dev` e confira a mudança nos temas claro e escuro, em 375 px e no desktop.
-2. Antes de commitar, rode `bun run typecheck` e `bun run build`.
-3. Antes de publicar, rode `bun run check:pages`. Se mudou algo que é exportado, rode também `bun run check:exports` e faça commit do `report.json`.
+1. Rode `npm run dev` e confira a mudança nos temas claro e escuro, em 375 px e no desktop.
+2. Antes de cada push, rode `npm run verify`.
+3. Se mudou algo que aparece nas páginas, rode `npm run check:pages` no build de produção. Se mudou algo que é exportado, rode `npm run check:exports` e faça commit do `report.json`. O que cada verificação cobre está em [docs/TESTING.md](docs/TESTING.md).
 4. Para incluir conteúdo, siga [docs/ADDING_CONTENT.md](docs/ADDING_CONTENT.md). Para o estilo do código, siga [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
 
 ## Documentação
 
 | Documento | Conteúdo |
 | --- | --- |
-| [Arquitetura](docs/ARCHITECTURE.md) | Camadas, catálogo, dados, rotas, Kit HTML, exportação, tokens e isolamento |
+| [Arquitetura](docs/ARCHITECTURE.md) | Camadas e regras de dependência, catálogo e índice leve, dados, rotas, Kit HTML, exportação, tokens e isolamento |
+| [Desenvolvimento](docs/DEVELOPMENT.md) | Ambiente, scripts, variáveis, publicação e trabalho em paralelo |
+| [Testes e verificações](docs/TESTING.md) | O portão `verify`, as verificações lentas e o que cada uma cobre |
 | [Adicionar conteúdo](docs/ADDING_CONTENT.md) | Componentes, categorias, animações, telas, exemplos, Kit HTML e referências, passo a passo |
 | [Convenções](docs/CONVENTIONS.md) | Tokens, componentes copiáveis, acessibilidade, dados e nomes |
+| [Decisões](docs/DECISIONS/README.md) | Por que o THOTH é como é: local-first, catálogo como código, sandbox, Kit HTML |
 | [Textos da interface](docs/TEXTOS.md) | Como escrever para quem não é da área |
 | [SEO](docs/SEO.md) | Metadados, sitemap, dados estruturados e conferência depois do deploy |
 | [Marca](brand/guidelines/brand-guidelines.md) | Identidade visual, uso do logo e linguagem visual |
-| [Revisão de arquitetura](docs/audits/ARCHITECTURE_REVIEW.md) | Diagnóstico de novembro de 2026, com o plano de evolução |
-| [Auditoria de elementos](docs/audits/ELEMENTS_AUDIT.md) | As 255 peças testadas uma a uma, com evidências e as correções aplicadas |
+| [Revisão de arquitetura](docs/audits/ARCHITECTURE_REVIEW.md) · [Auditoria de elementos](docs/audits/ELEMENTS_AUDIT.md) | As auditorias de novembro de 2026, com evidências e o que foi corrigido |
+| [Skills do Claude Code](.claude/skills/) | Padrões compartilhados e fluxos para criar componentes, itens do Kit HTML, animações e modelos de tela, e para auditar qualquer peça com evidências |
 
-Os demais arquivos de `docs/` são registros de auditorias e melhorias anteriores.
+Registros de auditorias e melhorias anteriores ficam em [docs/history/](docs/history/README.md).
 
 ## Limitações conhecidas
 
 - Rodar React no Editor de código, e **Validar agora** numa exportação React, precisa de internet: React, Motion, Hugeicons e o Tailwind do ambiente isolado vêm do esm.sh e do jsDelivr. Projetos em HTML, CSS e JS rodam offline.
 - A versão HTML de um componente React é o equivalente do Kit HTML (mesmo padrão e comportamento, com outro visual e outros nomes de opção). Ela existe para 52 dos 82 componentes; para os demais, use o Markdown para IA. Animações em Motion só saem em React.
 - Os componentes React exportados precisam do Tailwind CSS 4. O `thoth-theme.css` ajusta as escalas que o Tailwind também tem (`text-base` passa a ter 14 px).
-- O catálogo React vai inteiro no pacote principal. O detalhe do Kit HTML, o código-fonte das abas, o editor e o transpilador só carregam quando são usados.
-- Não há sincronização entre dispositivos. Para levar os dados, use a cópia de segurança em JSON (Configurações → Dados).
-- A cópia de segurança ainda não é validada ao restaurar (item D2 da [revisão de arquitetura](docs/audits/ARCHITECTURE_REVIEW.md)). Um arquivo editado à mão ou corrompido pode derrubar a página e zerar a parte afetada. Restaure só arquivos baixados em Configurações → Dados, sem editar.
+- As páginas que mostram prévias (componentes, animações, telas, início) carregam o catálogo React inteiro. As demais, o menu e a busca usam um índice leve; o detalhe do Kit HTML, o código-fonte das abas, o editor e o transpilador só carregam quando são usados.
+- Não há sincronização entre dispositivos. Para levar os dados, use a cópia de segurança em JSON (Configurações → Dados). Ao restaurar, o arquivo inteiro é conferido antes: se alguma parte estiver danificada, nada muda.
 - As imagens de referência ocupam a cota de armazenamento do navegador. Elas são reduzidas para no máximo 1600 px, em WebP, e o uso aparece em Configurações.
 - O posicionamento flutuante (dica, balão, menu, lista de opções) é próprio. Ele não acompanha elementos dentro de áreas com rolagem aninhada durante transformações complexas.
 - A verificação automática de acessibilidade cobre os erros mais comuns. Ela não substitui um teste com leitor de tela.

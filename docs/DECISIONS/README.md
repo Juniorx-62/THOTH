@@ -1,0 +1,14 @@
+# Decisões de arquitetura
+
+Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e o que ela implica. Uma decisão nova ganha o próximo número; uma decisão revista ganha um registro novo, que aponta para o antigo.
+
+| Nº | Decisão |
+| --- | --- |
+| [0001](0001-local-first-com-driver.md) | Dados do usuário só no navegador, atrás de um driver de persistência |
+| [0002](0002-catalogo-como-codigo.md) | O catálogo é código; o código mostrado é o arquivo real; um índice leve gerado |
+| [0003](0003-exportacao-dos-arquivos-reais.md) | A exportação é montada a partir dos arquivos reais e validada fora do THOTH |
+| [0004](0004-sandbox-sem-same-origin.md) | Código de quem usa roda num sandbox sem `allow-same-origin`; sem CSP |
+| [0005](0005-kit-html-em-srcdoc.md) | O Kit HTML roda em iframes `srcdoc` da mesma origem: isolamento de estilo |
+| [0006](0006-sem-bibliotecas-de-interface.md) | Nenhuma biblioteca de componentes, de estado ou de gráficos; interface em português |
+| [0007](0007-testes-sem-dependencia-nova.md) | Testes com o executor do Node e um portão rápido antes do push |
+| [0008](0008-itens-que-ficam-como-estao.md) | Itens das auditorias que ficam como estão, e por quê |

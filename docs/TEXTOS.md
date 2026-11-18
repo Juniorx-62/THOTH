@@ -137,11 +137,11 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 
 ## Categorias
 
-**Componentes:** Botões · Campos · Datas · Padrões de formulário · Listas de opções · Caixas de seleção · Botões de opção · Interruptores · Selos e avatares · Alertas · Cartões · Janelas · Painéis laterais · Dicas · Balões · Avisos rápidos · Tabelas · Abas · Acordeões · Menus suspensos · Navegação · Carregamento · Esqueletos · Estados vazios · Gráficos · Mídia.
+**Componentes:** Botões · Campos · Datas · Padrões de formulário · Listas de opções · Caixas de seleção · Botões de opção · Interruptores · Selos e avatares · Alertas · Cartões · Janelas · Painéis laterais · Dicas · Balões · Avisos rápidos · Tabelas · Abas · Acordeões · Menus suspensos · Navegação · Carregamento · Esqueletos · Estados vazios · Gráficos · Exibição de dados · Mídia · Estrutura.
 
 **Animações:** Entrada · Saída · Ao passar o mouse · Ao clicar · Carregamento · Troca de página · Texto · Rolagem · Microinterações · 3D e profundidade · Fundos e ambiente.
 
-**Modelos de tela:** Painéis · Configurações · Usuários · Formulários · Entrada e cadastro · Tabelas administrativas · Permissões · Primeiros passos · Perfil · Análises · Estrutura de aplicativo · Lista e detalhe · Loja · Estados da tela.
+**Modelos de tela:** Painéis · Configurações · Usuários · Formulários · Entrada e cadastro · Tabelas administrativas · Permissões · Primeiros passos · Perfil · Análises · Estrutura de aplicativo · Lista e detalhe · Loja · Estados da tela · Marketing · Produtividade · Conta e assinatura · Agendamento · Atendimento.
 
 ## Conteúdo das demonstrações
 

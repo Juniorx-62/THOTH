@@ -4,19 +4,22 @@ Como provar que uma peça funciona. As skills criadoras usam isto para conferir 
 
 ## Comandos
 
-| O quê | Com bun | Sem bun (caso desta máquina Windows) |
+| O quê | Comando | Observação |
 | --- | --- | --- |
-| Tipos | `bun run typecheck` | `./node_modules/.bin/tsc.exe --noEmit` (o `npx tsc` falha aqui) |
-| Build de produção | `bun run build` | `node node_modules/vite/bin/vite.js build` |
-| Servir o build | `bun run start` | `PORT=4173 node .output/server/index.mjs` |
-| Servidor de desenvolvimento | `bun run dev` (porta 3000) | configuração `thoth-node` de `.claude/launch.json` |
-| Varredura de páginas | `bun run check:pages` | `node scripts/check-pages.mjs <origem> --only=/components/<id>` |
-| Exportações | `bun run check:exports` | `node scripts/check-exports.mjs --only=<tipo>:<id>` (`--no-write` para não gravar) |
-| Miniaturas do Kit | `bun run kit:thumbs <id>` | `node scripts/kit-thumbs.mjs <id>` |
-| Tokens e marca (grava arquivos) | `bun run brand` | `npx --yes bun@1.2 scripts/generate-brand.ts` (o mesmo script; não executado nesta validação) |
-| Contratos de uma peça | | `node .claude/skills/thoth-standards/scripts/inspect-element.mjs <tipo>:<id> [mais alvos]` (carrega o catálogo inteiro: de 35 s a mais de 4 min, conforme a carga da máquina; sai com código 1 quando há `[ERRO]`) |
+| Portão antes do push | `npm run verify` | Tipos, testes, regras de dependência, marca e catálogo, em menos de um minuto |
+| Tipos | `npm run typecheck` | O `npx tsc` falha nesta máquina; o script usa o `tsc` do projeto |
+| Testes | `npm test` | `src/**/*.test.ts` no `node:test` |
+| Build de produção | `npm run build` | Não confere tipos |
+| Servir o build | `npm run start` | `PORT` define a porta; outra sessão pode estar na 3000 |
+| Servidor de desenvolvimento | `npm run dev` (porta 3000) | Ou a configuração `thoth-node` de `.claude/launch.json` |
+| Varredura de páginas | `npm run check:pages -- <origem> --only=/components/<id>` | No build de produção |
+| Exportações | `npm run check:exports -- --only=<tipo>:<id>` | `--no-write` para não gravar o `report.json` |
+| Catálogo e índice leve | `npm run check:catalog` · `npm run catalog:index` | O índice precisa ser gerado de novo ao incluir ou renomear peças |
+| Miniaturas do Kit | `npm run kit:thumbs -- <id>` | |
+| Tokens e marca (grava arquivos) | `npm run brand` | `npm run check:brand` confere sem gravar |
+| Contratos de uma peça | `node .claude/skills/thoth-standards/scripts/inspect-element.mjs <tipo>:<id> [mais alvos]` | Carrega o catálogo inteiro: de 35 s a mais de 4 min, conforme a carga da máquina; sai com código 1 quando há `[ERRO]` |
 
-Instalar dependências sem bun: `npx --yes bun@1.2 install` e depois `git checkout bun.lock` (ele reescreve o lock). Os scripts `check:*` e `kit:*` usam o Chrome ou o Edge instalado (`CHROME_PATH` se estiver em outro lugar).
+Instalar dependências: `bun install` (o lockfile do projeto é o `bun.lock`); sem Bun, `npm install` também funciona. Os scripts `check:*`, `kit:*` e `og` usam o Chrome ou o Edge instalado (`CHROME_PATH` se estiver em outro lugar).
 
 ## Servidor de desenvolvimento
 

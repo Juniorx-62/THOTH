@@ -34,7 +34,7 @@ O que conferir em cada tipo, como obter a evidência e o critério estão em [re
 3. **Contratos e código**: rode o inspetor para a peça e para os consumidores relevantes, numa execução só (ele carrega o catálogo inteiro: de 35 s a mais de 4 min, conforme a carga da máquina; sai com código 1 quando há `[ERRO]`):
    `node .claude/skills/thoth-standards/scripts/inspect-element.mjs <tipo>:<id> [<consumidor>…]`.
    Leia também o código-fonte inteiro da peça e do fecho dos imports: o inspetor acha violações de contrato, não erros de lógica. Consumidores que não são peças do catálogo (guias, partes do app) são abertos pela rota (`/guides/<id>`, tabela em `verification.md`).
-4. **Tipos**: `bun run typecheck` (ou `./node_modules/.bin/tsc.exe --noEmit`).
+4. **Tipos**: `npm run verify` (tipos, testes, dependências, marca e catálogo; só os tipos: `npm run typecheck`).
 5. **Navegador**: página da peça, controles um a um, variações e estados, temas, 375 px, teclado, movimento reduzido, console, painel de código, editor. Cada checagem com sua evidência.
 6. **Fora do THOTH**: `node scripts/check-exports.mjs --only=<tipo>:<id> --no-write` (e consumidores); compare com o `report.json` guardado.
 7. **Regressões**: consumidores verificados; o que mudou não quebrou o que já funcionava (compare com a versão publicada em `https://thoth-lab.vercel.app/<rota>` quando a peça já existia).
@@ -44,7 +44,7 @@ Pulou um passo (sem internet, navegador ocupado, porta indisponível)? Registre 
 
 ## Prioridades e veredito
 
-Mesma escala das auditorias em `docs/` (`docs/auditoria-geral-02.md`):
+Mesma escala das auditorias em `docs/` (`docs/history/auditoria-geral-02.md`):
 
 | Prioridade | Quando |
 | --- | --- |

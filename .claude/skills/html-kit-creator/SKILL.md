@@ -59,7 +59,7 @@ node scripts/import-orthos.mjs C:/wamp64/www/Orthos-UI
 node scripts/kit-thumbs.mjs <id>
 ```
 
-(`bun run kit:import <pasta>` e `bun run kit:thumbs <id>` onde houver bun.) O importador abre o site do Orthos UI num Chrome sem janela e regrava tudo o que é gerado; o script de miniaturas fotografa a demo nos dois temas e atualiza `thumb-frames.json`. Logo depois, confira `git diff --stat -- public/kit src/catalog/kit`: devem mudar só as peças que você alterou (mais `orthos.css`/`orthos.js`). Itens sumindo ou mudando sem motivo indicam origem desatualizada: pare e avise.
+(`npm run kit:import -- <pasta>` e `npm run kit:thumbs -- <id>`.) O importador abre o site do Orthos UI num Chrome sem janela e regrava tudo o que é gerado; o script de miniaturas fotografa a demo nos dois temas e atualiza `thumb-frames.json`. Logo depois, confira `git diff --stat -- public/kit src/catalog/kit`: devem mudar só as peças que você alterou (mais `orthos.css`/`orthos.js`). Itens sumindo ou mudando sem motivo indicam origem desatualizada: pare e avise.
 
 ## 5. Integre ao laboratório
 

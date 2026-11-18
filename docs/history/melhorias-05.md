@@ -13,7 +13,7 @@ Registro da quinta rodada de melhorias.
 | **Vídeo do Kit HTML** | Regravação de 960 × 540, sem som e borrada | Trecho de 67 s de *Sintel* (Blender, CC BY 3.0) em 1920 × 818, com som, falas, legendas em português, capa e link do YouTube: usa todos os recursos do player |
 | **Miniaturas do Kit HTML** | 480 × 300 (borradas em telas retina) | 960 × 600, fotografadas em densidade 2× |
 | **Fotos das demos do Kit HTML** | Miniaturas `-p` de 480 × 320 | 960 × 640, reduzidas das fotos grandes |
-| **Fotos reais** | Gradientes, iniciais e blocos coloridos no lugar de produtos, pessoas e lugares | Fotos reais da Unsplash nos exemplos de componentes, telas e na página inicial ([créditos](../public/fotos/CREDITOS.md)) |
+| **Fotos reais** | Gradientes, iniciais e blocos coloridos no lugar de produtos, pessoas e lugares | Fotos reais da Unsplash nos exemplos de componentes, telas e na página inicial ([créditos](../../public/fotos/CREDITOS.md)) |
 | **Animações** | 51 em 10 categorias | 63 em 11: nova categoria **3D e profundidade** e efeitos de mouse (cartão holográfico, carrossel em anel 3D, cubo de fotos, paralaxe em camadas, página que vira, esfera de etiquetas, cartões em leque, botão com profundidade, grade de pontos, cursor que gruda, letras que reagem e lupa) |
 | **Área de testes** | Propriedades e prévia | **Inspecionar** no estilo do DevTools (medidas, cores, contraste, caixa editável, classes, texto editável na prévia, distâncias com Alt, alterações com Copiar CSS), números que mudam arrastando e prévia redimensionável pela borda |
 

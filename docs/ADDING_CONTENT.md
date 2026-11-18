@@ -1,14 +1,14 @@
 # Adicionando conteúdo
 
-O catálogo é código versionado. Cada tipo de item tem um *registry*: adicionar algo é criar o arquivo e listá-lo. A busca global, as contagens, a tela inicial, os favoritos e o histórico passam a reconhecer o item sozinhos.
+O catálogo é código versionado. Cada tipo de item tem um *registry*: adicionar algo é criar o arquivo e listá-lo. Depois, `npm run catalog:index` atualiza o índice leve, e a busca global, as contagens, a tela inicial, os favoritos e o histórico passam a reconhecer o item. `npm run verify` confere tudo (ids, categorias, arquivos, pares com o Kit).
 
 Todo texto que aparece na tela (nome, descrição, rótulos dos controles, conteúdo das demonstrações) é escrito em português do Brasil, para quem não é da área. Siga o guia [TEXTOS.md](TEXTOS.md) antes de escrever.
 
 ## Novo componente
 
-1. Crie a pasta `src/catalog/components/<id>/`.
+1. Crie a pasta `src/catalog/components/<id>/`, com a implementação e o seu `definition.tsx` (nos primeiros lotes, componentes parecidos dividiam um `definition.tsx`; não faça mais assim).
 2. **`Nome.tsx`**: a implementação real, que é o código que as pessoas copiam. Regras:
-   - importe só `react`, `@hugeicons/react` + `@hugeicons/core-free-icons` (ícones: `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`), `motion/react` e outros arquivos do catálogo por caminho relativo (`../_shared/floating`, `../button/Button`). Nunca `~/…`: a exportação segue os imports relativos e leva os arquivos junto, nas mesmas pastas;
+   - importe só `react`, `react-dom` (portais), `@hugeicons/react` + `@hugeicons/core-free-icons` (ícones: `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`), `motion/react` e outros arquivos do catálogo por caminho relativo (`../_shared/floating`, `../button/Button`). Nunca `~/…`: a exportação segue os imports relativos e leva os arquivos junto, nas mesmas pastas;
    - use tokens (`bg-surface`, `text-fg-muted`, `border-border`…), nunca cores fixas. Um utilitário, variante ou animação nova que o componente use vai em `src/styles/catalog.css`, que entra no `thoth-theme.css` exportado (a validação aponta classes que o THOTH gera e o projeto exportado não);
    - declare um `cx` local em vez de importar helpers do app, para o arquivo continuar copiável;
    - siga o padrão WAI-ARIA correspondente e escreva os textos padrão em português (`aria-label="Fechar"`, "Carregando…").
@@ -18,7 +18,6 @@ Todo texto que aparece na tela (nome, descrição, rótulos dos controles, conte
 import { defineComponent, options } from '../../define'
 import { jsx } from '~/lib/code/jsx'
 import { Badge } from './Badge'
-import source from './Badge.tsx?raw'
 
 interface DemoProps {
   label: string
@@ -32,7 +31,7 @@ export const badgeDefinition = defineComponent<DemoProps>({
   category: 'badges',                          // id de componentCategories
   tags: ['situação', 'rótulo', 'badge'],
   addedAt: '2026-11-20T10:00:00Z',             // ordena "Adicionados recentemente"
-  files: [{ name: 'Badge.tsx', source }],      // fonte REAL via ?raw
+  files: [{ name: 'Badge.tsx', path: 'components/badge/Badge.tsx' }], // caminho em src/catalog; o texto carrega sob demanda
   reference: { label: 'Origem do padrão', url: 'https://…' },
   defaultProps: { label: 'Novo', tone: 'primary' },
   controls: {                                  // gera o painel de propriedades
@@ -47,10 +46,12 @@ export const badgeDefinition = defineComponent<DemoProps>({
 })
 ```
 
-4. Registre em `src/catalog/components/registry.ts` (ou num dos arquivos de lote `registry-extra-*.ts`, que entram no mesmo registry).
+   `files` lista o arquivo de entrada primeiro e **todos** os arquivos do catálogo que ele importa (`../dialog/Dialog`, `../_shared/focus`…): o Editor de código só recebe os listados, e `check:catalog` acusa o que faltar.
+4. Registre em `src/catalog/components/registry.ts`. Os arquivos de lote (`registry-extra-*.ts`) continuam valendo para as peças que já estão neles; não crie novos. A ordem dentro de cada categoria segue a ordem do registry.
 5. Adicione um `App.tsx` executável em `sandbox-apps.ts` (ou no `…Sandbox` do lote). Ele abre no **editor de código** e é o exemplo da exportação React (e o que a validação compila): precisa passar no TypeScript estrito (`useState<Date | null>(null)`, não `useState(null)`) e caber em 375 px (`max-w-full` junto de larguras fixas). Sem ele, o exemplo é montado a partir de `usage`.
 6. Se o componente também for usado pelo app, reexporte-o em `src/components/ui/index.ts`.
 7. Se o Kit HTML tiver o mesmo padrão, ligue os dois em `src/features/export/counterparts.ts` (veja [Exportação](#exportação-react-html-e-markdown-para-ia)).
+8. Rode `npm run catalog:index` e `npm run verify`.
 
 Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `select`, `segmented` e `color` (opções de token mostradas como amostras).
 
@@ -65,7 +66,7 @@ Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/cat
 
 ## Nova animação
 
-Crie ou edite um arquivo em `src/catalog/animations/definitions/` e registre em `src/catalog/animations/registry.ts` (ou em `registry-extra.ts`).
+Crie ou edite um arquivo em `src/catalog/animations/definitions/` e registre em `src/catalog/animations/registry.ts`. Declare em `settings` os ajustes básicos que o código usa (duração, atraso, curva): o painel, o código e o Markdown para IA mostram só esses.
 
 ```tsx
 function Pop({ params, playing, iteration, loop }: AnimationDemoProps) {
@@ -104,7 +105,7 @@ export const pop = defineAnimation({
 ## Novo modelo de tela
 
 1. Crie `src/catalog/layouts/screens/Nome.tsx` com `export default`. Use `@container` e as variantes `@md:` / `@3xl:` (não `md:`) para responder à largura da moldura. Peças compartilhadas estão em `layouts/parts.tsx`.
-2. Registre em `src/catalog/layouts/registry.ts` (ou `registry-extra.ts`) com `defineLayout({ …, structure, grid, Component, files })`, importando a fonte com `?raw`.
+2. Registre em `src/catalog/layouts/registry.ts` com `defineLayout({ …, structure, grid, Component, files })`, com `files: [{ name: 'Nome.tsx', path: 'layouts/screens/Nome.tsx' }]` (e `parts.tsx`, quando a tela usa, via `withParts`).
 
 ## Exemplo do Editor de código
 
@@ -118,18 +119,18 @@ No modo React, `App.tsx` precisa ter `export default`. Imports sem caminho (`mot
 
 ## Kit HTML (componentes em HTML, CSS e JS puro)
 
-O Kit HTML vem da biblioteca Orthos UI e é importado, não escrito à mão. Para trazer uma versão nova:
+O Kit HTML vem da biblioteca Orthos UI e é importado, não escrito à mão: peças novas e correções são feitas no projeto Orthos UI, com as regras de lá (skill `html-kit-creator`). Para trazer uma versão nova:
 
 ```bash
-bun run kit:import C:/caminho/para/orthos-ui
+npm run kit:import -- C:/caminho/para/orthos-ui
 ```
 
 ```bash
-bun run kit:thumbs
+npm run kit:thumbs
 ```
 
 - `kit:import` abre o site de documentação do Orthos UI num Chrome sem janela e grava `public/kit/orthos.{css,js}`, as fotos usadas pelas demos, `src/catalog/kit/items.json` (lista) e `src/catalog/kit/data/<id>.json` (detalhe de cada componente). A pasta de origem só é lida.
-- `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro, em dobro da resolução para ficarem nítidas em telas retina. Passe ids para gerar só alguns (`bun run kit:thumbs menu dialog`).
+- `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro, em dobro da resolução para ficarem nítidas em telas retina. Passe ids para gerar só alguns (`npm run kit:thumbs -- menu dialog`).
 - O vídeo da demo do player não vem do Orthos UI (o de lá tem 81 MB). O THOTH usa *Floresta no outono*, montagem de 31 s em 4K com cinco vídeos do Pexels, e a capa dela, em `public/kit/assets/video/`. O `kit:import` não mexe nesses arquivos e ajusta a demo para usá-los; o `CREDITOS.md` dessa pasta diz de onde vem cada cena e como refazer a montagem.
 - Os scripts usam o Chrome (ou o Edge) instalado; se ele estiver em outro lugar, defina `CHROME_PATH`.
 
@@ -141,7 +142,7 @@ A exportação é montada a partir do que o item já tem, então um item novo j�
 - **Implementação HTML de uma animação em CSS:** o campo `html` da definição (acima).
 - **Dependências:** os pacotes vêm dos imports. A versão sai de `KNOWN_VERSIONS` (`src/lib/code/dependencies.ts`, também usada pelo editor) e a explicação de `PACKAGE_REASON` (`src/features/export/build.ts`): um pacote novo precisa entrar nos dois.
 - **Markdown para IA:** cada categoria cai num perfil (formulário, sobreposição, gráfico…) em `src/features/export/markdown.ts` (`COMPONENT_PROFILE`, `KIT_GROUP_PROFILE`, `KIT_ID_PROFILE`). Categoria nova: diga qual perfil ela usa.
-- **Validação:** rode `bun run check:exports` (ou só o que mudou: `node scripts/check-exports.mjs --only=component:meu-id,kit:outro`) e faça commit do `src/features/export/report.json`. A primeira execução instala os pacotes numa pasta temporária (precisa de internet); as seguintes reaproveitam.
+- **Validação:** rode `npm run check:exports` (ou só o que mudou: `node scripts/check-exports.mjs --only=component:meu-id,kit:outro`) e faça commit do `src/features/export/report.json`. A primeira execução instala os pacotes numa pasta temporária (precisa de internet); as seguintes reaproveitam.
 
 ## Referências
 
@@ -153,23 +154,13 @@ A exportação é montada a partir do que o item já tem, então um item novo j�
 Edite `brand/tokens/source.ts` ou `brand/geometry.ts` e rode:
 
 ```bash
-bun run brand
+npm run brand
 ```
 
 ## Conferir antes de publicar
 
 ```bash
-bun run typecheck
+npm run verify
 ```
 
-```bash
-bun run check:pages
-```
-
-`check:pages` abre todas as páginas (com o servidor de desenvolvimento ou o `preview` rodando) no desktop e no celular e aponta erros no console e conteúdo que passa da largura da tela.
-
-```bash
-bun run check:exports
-```
-
-`check:exports` leva cada exportação para fora do THOTH (projeto React limpo ou página HTML), compila, executa e grava o resultado mostrado nas páginas. Veja [ARCHITECTURE.md](ARCHITECTURE.md#validação).
+Depois, conforme a mudança: `npm run check:pages` (no build de produção) para o que aparece nas páginas e `npm run check:exports` para o que sai na exportação. O que cada um cobre e quanto tempo leva está em [TESTING.md](TESTING.md).

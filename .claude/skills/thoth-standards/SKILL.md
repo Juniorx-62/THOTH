@@ -26,7 +26,7 @@ Não invente convenções. Quando um caso não estiver coberto aqui, procure dua
 | Exemplos do editor | `src/catalog/examples/registry.ts` | mesmo | `/code?example=:id` |
 | Categorias | `src/catalog/categories.ts` (componentes, animações, telas, referências) | | |
 | Acesso ao catálogo | `src/catalog/index.ts` (`getComponent`, `catalog.components`…) | | |
-| Tokens | `brand/tokens/source.ts` gera `brand/tokens/*.css` e `tokens.json` | `bun run brand` | `/design-system` |
+| Tokens | `brand/tokens/source.ts` gera `brand/tokens/*.css` e `tokens.json` | `npm run brand` | `/design-system` |
 | Classes utilitárias, variantes e keyframes dos componentes (CSS) | `src/styles/catalog.css` (vai no `thoth-theme.css` exportado) | | |
 | Auxiliares de código compartilhados pelos componentes | `src/catalog/components/_shared/` (`floating.ts`, `focus.ts`); hook de uma peça fica na pasta dela (`save-bar/use-dirty.ts`) | | |
 | Utilitários do app (não copiáveis) | `src/lib/` (busca, cor, atalhos, `src/lib/code/jsx.ts`, `src/lib/code/dependencies.ts`) | | |
@@ -53,7 +53,7 @@ O caminho completo de uma peça (definição → registro → `src/catalog/index
 | Arquivo | Quem gera | Como mudar |
 | --- | --- | --- |
 | `src/routeTree.gen.ts` | plugin do TanStack Router | criando ou renomeando arquivos em `src/routes/` |
-| `brand/tokens/colors.css`, `typography.css`, `design-tokens.css`, `tailwind.css`, `tokens.json`, SVGs de `brand/logo` e `brand/icons` | `scripts/generate-brand.ts` | editando `brand/tokens/source.ts` ou `brand/geometry.ts` e rodando `bun run brand` |
+| `brand/tokens/colors.css`, `typography.css`, `design-tokens.css`, `tailwind.css`, `tokens.json`, SVGs de `brand/logo` e `brand/icons` | `scripts/generate-brand.ts` | editando `brand/tokens/source.ts` ou `brand/geometry.ts` e rodando `npm run brand` |
 | `public/kit/orthos.css`, `public/kit/orthos.js`, `src/catalog/kit/items.json`, `src/catalog/kit/data/*.json`, fotos em `public/kit/assets/` | `scripts/import-orthos.mjs` | no projeto Orthos UI, depois `kit:import` (skill `html-kit-creator`) |
 | `public/kit/thumbs/*.webp`, `src/catalog/kit/thumb-frames.json` | `scripts/kit-thumbs.mjs` | rodando o script para os ids que mudaram |
 | `src/features/export/report.json` | `scripts/check-exports.mjs` | rodando o script (com `--only=` para um subconjunto) |

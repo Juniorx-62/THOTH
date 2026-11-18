@@ -4,14 +4,15 @@
 
 - TypeScript estrito. Sem `any`, exceto nos *registries* heterogêneos, e mesmo ali com comentário.
 - Comentários e identificadores em inglês. A documentação e **toda a interface** ficam em português do Brasil, escritas para quem não é da área: siga o guia [TEXTOS.md](TEXTOS.md).
-- Páginas (`src/routes`) ficam finas e compõem `features/` e `components/`.
+- Rotas (`src/routes`) ficam com o que é de rota (`loader`, `head`, `validateSearch`) e o componente da página. A interface que só a página usa pode morar na rota; vai para `features/` quando for reaproveitada ou passar de cerca de 250 linhas.
+- As pastas de `src/` seguem as [regras de dependência](ARCHITECTURE.md#regras-de-dependência), conferidas por `npm run check:deps`.
 - Nada de dados de demonstração apresentados como métricas do usuário. Dados de exemplo nas prévias são identificados como tal ("dados de exemplo").
 - Nenhum botão sem ação, nenhum controle decorativo.
 
 ## Estilo
 
 - **Só tokens.** Use `bg-surface`, `text-fg-muted`, `border-border`, `bg-primary`… A paleta padrão do Tailwind foi removida, então uma cor fixa nem compila como utilitário.
-- Quando um token não serve, crie um em `brand/tokens/source.ts` e rode `bun run brand`.
+- Quando um token não serve, crie um em `brand/tokens/source.ts` e rode `npm run brand`.
 - Espaçamento múltiplo de 4 px (`--spacing`). Raio `md` para controles, `xl` para cards e dialogs.
 - Texto: só a escala `text-*`, de `text-3xs` (10 px) a `text-4xl` (48 px). Não há nada acima de `text-4xl`: `text-5xl` em diante não gera CSS e o texto cai para o tamanho herdado. **Nada de valores arbitrários** (`text-[11px]`, `leading-[1.1]`, `tracking-[0.08em]`). Cada papel tem um tamanho:
 
@@ -34,7 +35,7 @@
 
 ## Componentes do catálogo
 
-- Um arquivo por componente, copiável: dependências apenas `react`, `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e arquivos do catálogo por caminho relativo (nunca `~/…`). Fora do THOTH, ele funciona com Tailwind CSS 4 e o `thoth-theme.css` que a exportação inclui; `bun run check:exports` prova isso num projeto limpo.
+- Um arquivo por componente, copiável: dependências apenas `react`, `react-dom` (portais), `@hugeicons/react`, `@hugeicons/core-free-icons`, `motion/react` e arquivos do catálogo por caminho relativo (nunca `~/…`). Fora do THOTH, ele funciona com Tailwind CSS 4 e o `thoth-theme.css` que a exportação inclui; `npm run check:exports` prova isso num projeto limpo.
 - Ícones do Hugeicons (conjunto gratuito, traço arredondado): `<HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />`. Ícones guardados em dados têm o tipo `IconSvgElement`, de `@hugeicons/react`. Código antigo com `lucide-react` se converte com `node scripts/migrate-icons.mjs`.
 - Props controladas (`value` + `onValueChange`, `checked` + `onCheckedChange`, `open` + `onOpenChange`).
 - `className` sempre aceito e aplicado por último.
@@ -68,11 +69,7 @@
 ## Antes de commitar
 
 ```bash
-bun run typecheck
+npm run verify
 ```
 
-```bash
-bun run build
-```
-
-Teste as mudanças no navegador nos temas claro e escuro, em 375 px e no desktop.
+Teste as mudanças no navegador nos temas claro e escuro, em 375 px e no desktop. O que rodar além disso, e quando, está em [TESTING.md](TESTING.md).

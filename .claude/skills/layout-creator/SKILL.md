@@ -47,7 +47,7 @@ Em `src/catalog/layouts/registry.ts` ou `registry-extra.ts`, com `defineLayout`:
 
 Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 
-1. Tipos (`bun run typecheck` ou `./node_modules/.bin/tsc.exe --noEmit`).
+1. Tipos (`npm run verify`; só os tipos: `npm run typecheck`).
 2. `node .claude/skills/thoth-standards/scripts/inspect-element.mjs layout:<id>`: zero erros (renderização no servidor, container queries, arquivos, exportação).
 3. `/layouts/<id>` em 1280, 768 e 375 px e nos dois temas: nada vaza, nada some, leitura em ordem.
 4. Use a tela: cada filtro, aba, botão, campo e passo faz o que promete; os estados que os fluxos produzem (vazio, envio, erro, sucesso, alterações não salvas) aparecem quando devem; teclado e Esc funcionam.

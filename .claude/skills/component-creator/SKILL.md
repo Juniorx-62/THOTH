@@ -83,7 +83,7 @@ Busca, contagens, início, SEO, favoritos e páginas vizinhas reconhecem o compo
 
 Não declare pronto só porque compila. Mecânica dos comandos e do navegador em `.claude/skills/thoth-standards/references/verification.md`.
 
-1. **Tipos**: `bun run typecheck` (ou `./node_modules/.bin/tsc.exe --noEmit`).
+1. **Tipos**: `npm run verify` (tipos, testes, dependências, marca e catálogo; só os tipos: `npm run typecheck`).
 2. **Contratos**: `node .claude/skills/thoth-standards/scripts/inspect-element.mjs component:<id>`. Zero erros; leia cada aviso e resolva ou justifique. O aviso "Relatório atualizado?" é esperado enquanto a mudança não for commitada, se o `report.json` foi gravado antes da última edição: rode o `check:exports` de novo no fim.
 3. **Página** `/components/<id>`: console sem erros; "Acessibilidade: nenhum problema nas verificações automáticas."; cada variação aplicada muda a prévia; o painel de código mostra React (e HTML, se houver equivalente) e o Markdown para IA.
 4. **Área de testes** `/playground/<id>`: mude cada controle e confirme que a prévia responde; "Voltar ao padrão" volta.

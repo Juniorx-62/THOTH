@@ -56,7 +56,7 @@ Acrescente ao array de um dos arquivos `src/catalog/animations/registry*.ts`: o 
 
 Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 
-1. Tipos (`bun run typecheck` ou `./node_modules/.bin/tsc.exe --noEmit`).
+1. Tipos (`npm run verify`; só os tipos: `npm run typecheck`).
 2. `node .claude/skills/thoth-standards/scripts/inspect-element.mjs animation:<id>`: zero erros, e nenhum aviso de "código não muda" sem justificativa.
 3. `/animations/<id>`: Reproduzir, Pausar, Reiniciar e Repetir funcionam (ou o gesto, nos interativos); cada ajuste muda a demo **e** o código; "Voltar ao padrão" volta; console limpo.
 4. Movimento reduzido (`prefers-reduced-motion: reduce`): na lista, nenhum cartão toca sozinho; na página, uma demo `timeline` só toca depois de Reproduzir. Demos interativas (`hover`, `press`, `drag`, `scroll`) sempre se movem na página da animação, de propósito (`MotionConfig reducedMotion="never"` em `src/routes/animations/$animationId.tsx`): confira a preferência no cartão da lista e no código exportado (o componente consulta `useReducedMotionConfig()`/`useReducedMotion`, ou o CSS tem `@media (prefers-reduced-motion: reduce)`).

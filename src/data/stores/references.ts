@@ -14,7 +14,12 @@ export const referencesStore = createPersistentStore<ReferencesState>({
   key: 'references',
   version: 1,
   initial: () => ({ items: referenceSeed() }),
-  migrate: (data) => (Array.isArray((data as ReferencesState)?.items) ? (data as ReferencesState) : undefined),
+  migrate: (data) => {
+    const items = (data as ReferencesState)?.items
+    return Array.isArray(items)
+      ? { items: items.filter((r: Reference) => !!r && typeof r.id === 'string' && typeof r.title === 'string' && typeof r.url === 'string' && Array.isArray(r.tags)) }
+      : undefined
+  },
 })
 
 export type ReferenceInput = Omit<Reference, 'id' | 'createdAt' | 'updatedAt' | 'seeded'>

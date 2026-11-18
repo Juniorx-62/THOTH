@@ -19,7 +19,7 @@ function DataNotifications() {
   useEffect(() => {
     const off = dataEvents.on('error', ({ message }) => toast({ title: message, variant: 'error' }))
     void getBackend().then((b) => {
-      if (b.driver.name === 'memory')
+      if (b.driver.name === 'memory' && !b.blocked)
         toast({
           title: 'O navegador está bloqueando o armazenamento',
           description: 'O que você fizer aqui será perdido ao fechar esta aba. Nas configurações do navegador, permita que este site guarde dados.',

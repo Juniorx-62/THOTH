@@ -1,6 +1,7 @@
 import type { PersistenceBackend } from './driver'
 import { createLocalStorageDriver, createMemoryAssets, createMemoryDriver } from './fallbacks'
-import { createIndexedDbAssets, createIndexedDbDriver, openDatabase } from './indexeddb'
+import { dataEvents } from '../events'
+import { DatabaseBlockedError, createIndexedDbAssets, createIndexedDbDriver, openDatabase } from './indexeddb'
 
 export type { AssetStore, PersistenceBackend, PersistenceDriver } from './driver'
 
@@ -19,7 +20,14 @@ export function getBackend(): Promise<PersistenceBackend> {
     try {
       const db = await openDatabase()
       return { driver: createIndexedDbDriver(db), assets: createIndexedDbAssets(db), degraded: false }
-    } catch {
+    } catch (cause) {
+      // Blocked by another tab: the data is fine, just not reachable now.
+      // Saving to localStorage instead would split it in two places, so this
+      // page keeps changes in memory and says why.
+      if (cause instanceof DatabaseBlockedError) {
+        dataEvents.emit('error', { message: cause.message, cause })
+        return { driver: createMemoryDriver(), assets: createMemoryAssets(), degraded: true, blocked: true }
+      }
       try {
         const probe = '__thoth_probe__'
         window.localStorage.setItem(probe, '1')

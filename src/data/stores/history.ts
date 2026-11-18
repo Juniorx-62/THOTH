@@ -12,7 +12,16 @@ export const historyStore = createPersistentStore<HistoryState>({
   key: 'history',
   version: 1,
   initial: () => ({ entries: [] }),
-  migrate: (data) => (Array.isArray((data as HistoryState)?.entries) ? (data as HistoryState) : undefined),
+  migrate: (data) => {
+    const entries = (data as HistoryState)?.entries
+    return Array.isArray(entries)
+      ? {
+          entries: entries.filter(
+            (e: HistoryEntry) => !!e && typeof e.kind === 'string' && typeof e.id === 'string' && typeof e.viewedAt === 'string',
+          ),
+        }
+      : undefined
+  },
 })
 
 /** Moves the item to the front of the "recently viewed" list. */

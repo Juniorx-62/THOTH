@@ -24,4 +24,6 @@ export interface PersistenceBackend {
   assets: AssetStore
   /** True when we had to fall back to a non-durable or size-limited backend. */
   degraded: boolean
+  /** IndexedDB exists but another tab blocks its upgrade: changes stay in memory until a reload. */
+  blocked?: boolean
 }

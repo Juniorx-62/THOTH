@@ -1,4 +1,4 @@
-import { BRAND_TOKEN_SET_ID, createBrandTokenSet, type TokenSet } from '../models/token-set'
+import { BRAND_TOKEN_SET_ID, createBrandTokenSet, isTokenSet, type TokenSet } from '../models/token-set'
 import { createPersistentStore, useStore } from '../store'
 import { createId, nowIso } from '~/lib/utils'
 
@@ -16,7 +16,10 @@ export const tokenSetsStore = createPersistentStore<TokenSetsState>({
   initial: () => ({ activeId: BRAND_TOKEN_SET_ID, sets: [] }),
   migrate: (data) => {
     const d = data as TokenSetsState
-    return Array.isArray(d?.sets) ? d : undefined
+    if (!Array.isArray(d?.sets)) return undefined
+    const sets = d.sets.filter((s) => isTokenSet(s) && typeof s.id === 'string')
+    const activeId = typeof d.activeId === 'string' && sets.some((s) => s.id === d.activeId) ? d.activeId : BRAND_TOKEN_SET_ID
+    return { activeId, sets }
   },
 })
 

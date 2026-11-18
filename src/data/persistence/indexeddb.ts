@@ -1,3 +1,4 @@
+import { dataEvents } from '../events'
 import type { AssetStore, PersistenceDriver } from './driver'
 
 const DB_NAME = 'thoth'
@@ -24,10 +25,27 @@ export function openDatabase(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(KV)) db.createObjectStore(KV)
       if (!db.objectStoreNames.contains(ASSETS)) db.createObjectStore(ASSETS)
     }
-    req.onsuccess = () => resolve(req.result)
+    req.onsuccess = () => {
+      const db = req.result
+      // A newer THOTH (in another tab) needs to upgrade the database: let it,
+      // and tell the person this tab stopped saving until it reloads.
+      db.onversionchange = () => {
+        db.close()
+        dataEvents.emit('error', { message: 'O THOTH foi atualizado em outra aba. Recarregue esta página para continuar salvando.' })
+      }
+      resolve(db)
+    }
     req.onerror = () => reject(req.error ?? new Error('Não foi possível abrir o armazenamento do navegador (IndexedDB).'))
-    req.onblocked = () => reject(new Error('Outra aba do THOTH está impedindo a atualização do armazenamento. Feche as outras abas e recarregue a página.'))
+    req.onblocked = () => reject(new DatabaseBlockedError())
   })
+}
+
+/** Another tab, on an older version, keeps the database open and blocks the upgrade. */
+export class DatabaseBlockedError extends Error {
+  constructor() {
+    super('Outra aba do THOTH está impedindo a atualização do armazenamento. Feche as outras abas do THOTH e recarregue esta página.')
+    this.name = 'DatabaseBlockedError'
+  }
 }
 
 function storeApi(db: IDBDatabase, name: string) {

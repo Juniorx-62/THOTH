@@ -17,6 +17,8 @@ interface Envelope<T> {
 
 export interface PersistentStore<T> {
   readonly key: string
+  /** Version of the persisted shape (see StoreOptions.version). */
+  readonly version: number
   getSnapshot(): StoreSnapshot<T>
   getServerSnapshot(): StoreSnapshot<T>
   subscribe(listener: () => void): () => void
@@ -28,6 +30,13 @@ export interface PersistentStore<T> {
   reset(): void
   /** Reload from the backend (used by cross-tab sync and imports). */
   reload(): Promise<void>
+  /** Saves now whatever is still waiting for the debounce. */
+  flush(): Promise<void>
+  /**
+   * Reads a value that came from outside (a backup file) the way a persisted
+   * one is read: through `migrate`. Undefined when it is not valid.
+   */
+  accept(data: unknown, fromVersion: number): T | undefined
 }
 
 export interface StoreOptions<T> {
@@ -39,14 +48,23 @@ export interface StoreOptions<T> {
 }
 
 const SAVE_DELAY = 120
-const channel: BroadcastChannel | null =
-  typeof window !== 'undefined' && 'BroadcastChannel' in window ? new BroadcastChannel('thoth-sync') : null
+const isBrowser = typeof window !== 'undefined'
+const channel: BroadcastChannel | null = isBrowser && 'BroadcastChannel' in window ? new BroadcastChannel('thoth-sync') : null
 const registry = new Map<string, PersistentStore<unknown>>()
 
 if (channel) {
   channel.onmessage = (event: MessageEvent<{ key: string }>) => {
     void registry.get(event.data?.key)?.reload()
   }
+}
+
+/** Closing or hiding the page saves what is still waiting for the debounce. */
+if (isBrowser && typeof addEventListener === 'function' && typeof document !== 'undefined') {
+  const flushAll = () => registry.forEach((store) => void store.flush())
+  addEventListener('pagehide', flushAll)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushAll()
+  })
 }
 
 export function createPersistentStore<T>(options: StoreOptions<T>): PersistentStore<T> {
@@ -57,14 +75,13 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
   let loading: Promise<T> | null = null
   let saveTimer: ReturnType<typeof setTimeout> | null = null
   /**
-   * Writes made before the saved value arrived, in order. They are replayed on
-   * top of the saved value once it loads, so an early write (a view recorded
-   * on mount, a backup restored into a store nothing has opened yet) adds to
-   * what was saved instead of replacing it.
+   * Writes not saved yet, in order. Whenever the saved value is read (the
+   * first load, or a reload after another tab saved), they are replayed on top
+   * of it: an early write (a view recorded on mount, a backup restored into a
+   * store nothing has opened yet) and a write still waiting for the debounce
+   * add to what was saved instead of replacing it.
    */
-  let early: Array<(prev: T) => T> = []
-  /** The data the early writes started from: what "nothing saved yet" means. */
-  let earlyBase: { data: T } | null = null
+  let unsaved: Array<(prev: T) => T> = []
 
   const emit = () => listeners.forEach((l) => l())
 
@@ -80,32 +97,42 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
     try {
       const { driver } = await getBackend()
       const stored = decode(await driver.get<Envelope<unknown>>(key))
-      // Writes made while loading go on top of what was saved, never in its place.
-      const writes = early
-      const base = stored ?? (earlyBase ? earlyBase.data : snapshot.data)
-      early = []
-      earlyBase = null
-      const data = writes.reduce((acc, write) => write(acc), base)
+      const writes = unsaved.length
+      const data = unsaved.reduce((acc, write) => write(acc), stored ?? initial())
       snapshot = { status: 'ready', data }
-      if (writes.length) schedulePersist()
+      if (writes) schedulePersist()
       emit()
       return data
     } catch (cause) {
-      early = []
-      earlyBase = null
       snapshot = { status: 'error', data: snapshot.data }
       emit()
       dataEvents.emit('error', { message: `Não foi possível carregar os dados salvos neste navegador (${key}). Recarregue a página para tentar de novo.`, cause })
       return snapshot.data
+    } finally {
+      loading = null
     }
   }
 
+  const startLoad = () => {
+    if (!loading && isBrowser) loading = load()
+    return loading
+  }
+
   const persist = async () => {
+    if (saveTimer) clearTimeout(saveTimer)
     saveTimer = null
+    if (snapshot.status !== 'ready') return
+    // A reload is reading what another tab saved: save after it, on top of it.
+    if (loading) {
+      await loading
+      if (snapshot.status !== 'ready') return
+    }
+    const sent = unsaved.length
     try {
       const { driver } = await getBackend()
       const env: Envelope<T> = { v: version, data: snapshot.data, updatedAt: new Date().toISOString() }
       await driver.set(key, env)
+      unsaved.splice(0, sent)
       channel?.postMessage({ key })
     } catch (cause) {
       const quota = cause instanceof DOMException && cause.name === 'QuotaExceededError'
@@ -125,49 +152,57 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
 
   const store: PersistentStore<T> = {
     key,
+    version,
     getSnapshot: () => snapshot,
     getServerSnapshot: () => serverSnapshot,
     subscribe(listener) {
       listeners.add(listener)
-      if (!loading && typeof window !== 'undefined') loading = load()
+      if (snapshot.status === 'loading') startLoad()
       return () => listeners.delete(listener)
     },
     set(updater) {
       const write = typeof updater === 'function' ? (updater as (p: T) => T) : () => updater
       const next = write(snapshot.data)
       if (Object.is(next, snapshot.data)) return
-      if (snapshot.status === 'loading') {
-        if (typeof window !== 'undefined') {
-          if (!early.length) earlyBase = { data: snapshot.data }
-          early.push(write)
-          // Nothing may have opened this store yet (a detail page records the
-          // view, a backup restore fills every store): load it so the write is saved.
-          if (!loading) loading = load()
-        }
-        snapshot = { status: 'loading', data: next }
+      if (isBrowser) unsaved.push(write)
+      if (snapshot.status === 'ready') {
+        snapshot = { status: 'ready', data: next }
         emit()
+        schedulePersist()
         return
       }
-      snapshot = { status: 'ready', data: next }
+      // Not loaded yet (or the last load failed): the write waits in `unsaved`
+      // and lands on top of the saved value. Nothing may have opened this store
+      // yet (a detail page records the view, a backup restore fills every
+      // store), so start the load here.
+      snapshot = { status: snapshot.status, data: next }
       emit()
-      schedulePersist()
+      startLoad()
     },
     ready() {
-      if (!loading && typeof window !== 'undefined') loading = load()
+      if (snapshot.status !== 'ready') startLoad()
       return loading ?? Promise.resolve(snapshot.data)
     },
     reset() {
       store.set(initial())
     },
     async reload() {
-      // Still on the first load: it already reads the latest saved value and
-      // replays the early writes; a second load alongside could drop them.
-      if (snapshot.status === 'loading' && loading) {
+      // A load already running reads the latest saved value and replays the
+      // unsaved writes; a second one alongside could finish first with less.
+      if (loading) {
         await loading
         return
       }
+      if (!isBrowser) return
       loading = load()
       await loading
+    },
+    async flush() {
+      if (loading) await loading
+      if (saveTimer || (unsaved.length && snapshot.status === 'ready')) await persist()
+    },
+    accept(data, fromVersion) {
+      return decode({ v: fromVersion, data })
     },
   }
   registry.set(key, store as PersistentStore<unknown>)

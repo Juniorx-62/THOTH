@@ -32,15 +32,26 @@ export const settingsStore = createPersistentStore<Settings>({
 /** Mirrors the theme to localStorage so the inline boot script can paint without a flash. */
 export const THEME_STORAGE_KEY = 'thoth:theme-preference'
 
+/** Copies the theme where the boot script reads it (before React and the stores load). */
+export function mirrorTheme(theme: Settings['theme']) {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme)
+  } catch {
+    /* private mode — theme still applies for this session */
+  }
+}
+
+export function clearThemeMirror() {
+  try {
+    localStorage.removeItem(THEME_STORAGE_KEY)
+  } catch {
+    /* nothing to clear */
+  }
+}
+
 export function updateSettings(patch: Partial<Settings>) {
   settingsStore.set((s) => ({ ...s, ...patch }))
-  if (patch.theme) {
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, patch.theme)
-    } catch {
-      /* private mode — theme still applies for this session */
-    }
-  }
+  if (patch.theme) mirrorTheme(patch.theme)
 }
 
 /** Every setting. Re-renders on any change: prefer useSetting for a single value. */

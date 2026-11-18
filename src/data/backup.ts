@@ -1,22 +1,30 @@
 import { getBackend } from './persistence'
-import { allStores } from './store'
+import { allStores, type PersistentStore } from './store'
 import { favoritesStore } from './stores/favorites'
 import { historyStore } from './stores/history'
 import { referencesStore } from './stores/references'
-import { settingsStore } from './stores/settings'
+import { clearThemeMirror, mirrorTheme, settingsStore } from './stores/settings'
 import { snippetsStore } from './stores/snippets'
 import { tokenSetsStore } from './stores/token-sets'
 
-/** Everything the user owns, in one portable JSON document. */
+/**
+ * Everything the user owns, in one portable JSON document.
+ *
+ * Version 2 keeps each store's own version next to its data, so a backup made
+ * today still goes through `migrate` after the stored shape changes. Version 1
+ * files (data only) are read as written by the current store versions.
+ */
 export interface BackupFile {
   app: 'thoth'
-  version: 1
+  version: 2
   exportedAt: string
-  stores: Record<string, unknown>
+  stores: Record<string, { v: number; data: unknown }>
   assets: Record<string, string>
 }
 
-const stores = [favoritesStore, historyStore, referencesStore, settingsStore, snippetsStore, tokenSetsStore]
+const stores: PersistentStore<unknown>[] = [favoritesStore, historyStore, referencesStore, settingsStore, snippetsStore, tokenSetsStore] as PersistentStore<unknown>[]
+
+const NOT_A_BACKUP = 'Este arquivo não é uma cópia de segurança do THOTH. Escolha o arquivo thoth-backup (.json) que você baixou em Configurações.'
 
 function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -37,26 +45,52 @@ export async function createBackup(): Promise<BackupFile> {
   }
   return {
     app: 'thoth',
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
-    stores: Object.fromEntries(stores.map((s) => [s.key, s.getSnapshot().data])),
+    stores: Object.fromEntries(stores.map((s) => [s.key, { v: s.version, data: s.getSnapshot().data }])),
     assets: assetEntries,
   }
 }
 
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+
+/** Only images embedded in the file itself: a backup never makes THOTH fetch an address. */
+const isImageDataUrl = (v: unknown) => typeof v === 'string' && /^data:image\/[\w.+-]+(;[\w=-]+)*;base64,/.test(v)
+
+/**
+ * Checks the whole file first and applies it only if every part is valid, so a
+ * hand-edited or truncated file changes nothing. Resolves once everything is
+ * saved in this browser.
+ */
 export async function restoreBackup(file: unknown): Promise<void> {
-  const backup = file as BackupFile
-  if (!backup || backup.app !== 'thoth' || typeof backup.stores !== 'object') {
-    throw new Error('Este arquivo não é uma cópia de segurança do THOTH. Escolha o arquivo thoth-backup (.json) que você baixou em Configurações.')
+  if (!isObject(file) || file.app !== 'thoth' || !isObject(file.stores)) throw new Error(NOT_A_BACKUP)
+  if (file.version !== 1 && file.version !== 2) {
+    throw new Error('Esta cópia de segurança foi feita por uma versão mais nova do THOTH. Atualize a página e tente de novo.')
   }
-  const { assets } = await getBackend()
-  for (const [id, dataUrl] of Object.entries(backup.assets ?? {})) {
-    const blob = await (await fetch(dataUrl)).blob()
-    await assets.put(id, blob)
+  const assets = file.assets ?? {}
+  if (!isObject(assets) || !Object.values(assets).every(isImageDataUrl)) {
+    throw new Error('As imagens desta cópia de segurança estão num formato que o THOTH não aceita. Nada foi alterado.')
   }
+
+  const accepted: Array<[PersistentStore<unknown>, unknown]> = []
   for (const store of stores) {
-    if (store.key in backup.stores) (store.set as (v: unknown) => void)(backup.stores[store.key])
+    if (!(store.key in file.stores)) continue
+    const entry = file.stores[store.key]
+    const raw = file.version === 2 && isObject(entry) && 'v' in entry ? entry : { v: store.version, data: entry }
+    const value = typeof raw.v === 'number' ? store.accept(raw.data, raw.v) : undefined
+    if (value === undefined) throw new Error(`A parte "${store.key}" desta cópia de segurança está danificada. Nada foi alterado.`)
+    accepted.push([store, value])
   }
+
+  const backend = await getBackend()
+  for (const [id, dataUrl] of Object.entries(assets)) {
+    const blob = await (await fetch(dataUrl as string)).blob()
+    await backend.assets.put(id, blob)
+  }
+  await Promise.all(stores.map((s) => s.ready()))
+  for (const [store, value] of accepted) store.set(value)
+  await Promise.all(stores.map((s) => s.flush()))
+  mirrorTheme(settingsStore.getSnapshot().data.theme)
 }
 
 export async function resetAllData(): Promise<void> {
@@ -64,6 +98,8 @@ export async function resetAllData(): Promise<void> {
   for (const id of await assets.keys()) await assets.delete(id)
   for (const key of await driver.keys()) await driver.delete(key)
   for (const store of allStores()) store.reset()
+  await Promise.all(allStores().map((s) => s.flush()))
+  clearThemeMirror()
 }
 
 export async function estimateStorage(): Promise<{ usage: number; quota: number } | null> {

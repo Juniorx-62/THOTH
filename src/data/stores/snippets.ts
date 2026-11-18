@@ -21,7 +21,12 @@ export const snippetsStore = createPersistentStore<SnippetsState>({
   initial: () => ({ items: [], draft: null }),
   migrate: (data) => {
     const d = data as SnippetsState
-    return Array.isArray(d?.items) ? { items: d.items, draft: d.draft ?? null } : undefined
+    const isFiles = (f: unknown) => Array.isArray(f) && f.every((x) => !!x && typeof x.name === 'string' && typeof x.content === 'string')
+    if (!Array.isArray(d?.items)) return undefined
+    return {
+      items: d.items.filter((s) => !!s && typeof s.id === 'string' && typeof s.title === 'string' && isFiles(s.files)),
+      draft: d.draft && isFiles(d.draft.files) ? d.draft : null,
+    }
   },
 })
 

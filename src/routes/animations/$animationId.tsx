@@ -108,13 +108,16 @@ function AnimationPage({ id }: { id: string }) {
     .map((e) => ({ value: e.id, label: e.label }))
 
   const range = def.durationRange ?? { min: 50, max: 3000, step: 10 }
+  // Base settings this page offers for the animation. The panel and the line under
+  // the preview show the same ones, so nothing on screen is a setting the code ignores.
+  const showDuration = def.defaults.duration > 0 && usesSetting(def, 'duration')
+  const showDelay = (def.trigger !== 'hover' || def.engine === 'css') && usesSetting(def, 'delay')
+  const showEasing = usesSetting(def, 'easing') && (def.defaults.duration > 0 || def.engine === 'css' || !!def.supportsSpring)
   const baseControls: Record<string, Control> = {
-    ...(def.defaults.duration > 0 && usesSetting(def, 'duration')
+    ...(showDuration
       ? { duration: { type: 'number', label: 'Duração', min: range.min, max: range.max, step: range.step ?? 10, unit: 'ms' } as Control }
       : {}),
-    ...((def.trigger !== 'hover' || def.engine === 'css') && usesSetting(def, 'delay')
-      ? { delay: { type: 'number', label: 'Atraso', min: 0, max: 2000, step: 10, unit: 'ms' } as Control }
-      : {}),
+    ...(showDelay ? { delay: { type: 'number', label: 'Atraso', min: 0, max: 2000, step: 10, unit: 'ms' } as Control } : {}),
   }
   // Loaders and backgrounds run non-stop by nature: "Repetir" would change nothing.
   const continuous = def.continuous ?? (def.category === 'loading' || def.category === 'ambient')
@@ -211,24 +214,30 @@ function AnimationPage({ id }: { id: string }) {
               </PreviewCanvas>
             </MotionConfig>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle">
-              {params.duration > 0 && (
-                <span>
-                  duração <span className="text-fg">{params.duration} ms</span>
-                </span>
-              )}
-              <span>
-                atraso <span className="text-fg">{params.delay} ms</span>
-              </span>
-              <span>
-                curva <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `mola (bounce ${params.bounce ?? 0.3})`}</span>
-              </span>
-              {timeline && (
-                <span className="ml-auto hidden items-center gap-1.5 lg:inline-flex">
-                  <Kbd keys="space" /> reproduzir/pausar <Kbd keys="r" /> reiniciar
-                </span>
-              )}
-            </div>
+            {(showDuration || showDelay || showEasing || timeline) && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle">
+                {showDuration && params.duration > 0 && (
+                  <span>
+                    duração <span className="text-fg">{params.duration} ms</span>
+                  </span>
+                )}
+                {showDelay && (
+                  <span>
+                    atraso <span className="text-fg">{params.delay} ms</span>
+                  </span>
+                )}
+                {showEasing && (
+                  <span>
+                    curva <span className="text-fg">{easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')})` : `mola (bounce ${params.bounce ?? 0.3})`}</span>
+                  </span>
+                )}
+                {timeline && (
+                  <span className="ml-auto hidden items-center gap-1.5 lg:inline-flex">
+                    <Kbd keys="space" /> reproduzir/pausar <Kbd keys="r" /> reiniciar
+                  </span>
+                )}
+              </div>
+            )}
 
             <ExportPanel
               state={exp}
@@ -261,7 +270,7 @@ function AnimationPage({ id }: { id: string }) {
               {Object.entries(baseControls).map(([k, c]) => (
                 <ControlField key={k} name={k} control={c} value={params[k]} onChange={(v) => set(k, v)} />
               ))}
-              {usesSetting(def, 'easing') && (def.defaults.duration > 0 || def.engine === 'css' || def.supportsSpring) ? (
+              {showEasing ? (
                 <div className="flex flex-col gap-2">
                   <ControlField
                     name="easing"

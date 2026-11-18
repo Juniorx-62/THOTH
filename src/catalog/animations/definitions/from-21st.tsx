@@ -160,6 +160,8 @@ export const containerScroll = defineAnimation({
   engine: 'motion',
   trigger: 'scroll',
   defaults: { duration: 0, delay: 0, easing: 'linear', tilt: 20, rise: 100 },
+  // The page's delay becomes `lag`; the scroll sets the timing, so no duration or curve.
+  settings: ['delay'],
   controls: {
     tilt: { type: 'number', label: 'Inclinação inicial', min: 0, max: 45, unit: '°', description: 'Quanto a tela começa deitada para trás.' },
     rise: { type: 'number', label: 'Subida do título', min: 0, max: 200, step: 10, unit: 'px' },
@@ -220,6 +222,8 @@ export const imageTrail = defineAnimation({
   engine: 'motion',
   trigger: 'hover',
   defaults: { duration: 0, delay: 0, easing: 'linear', interval: 100, size: 96, rotation: 15, newOnTop: true },
+  // Fixed pop timings; interval, size and turn are its own controls.
+  settings: [],
   controls: {
     interval: { type: 'number', label: 'Intervalo entre fotos', min: 40, max: 300, step: 10, unit: 'ms', description: 'Valores baixos deixam a trilha mais cheia.' },
     size: { type: 'number', label: 'Tamanho das fotos', min: 48, max: 160, step: 4, unit: 'px' },
@@ -305,6 +309,8 @@ export const pathMarquee = defineAnimation({
   trigger: 'timeline',
   continuous: true,
   defaults: { duration: 0, delay: 0, easing: 'linear', speed: 8, direction: 'normal', repeat: 3, rotate: true, hoverSpeed: 0.3, showPath: false },
+  // The delay holds the start; speed is its own control and the run is linear.
+  settings: ['delay'],
   controls: {
     speed: { type: 'number', label: 'Velocidade', min: 2, max: 30, unit: '%/s', description: 'Quanto da curva os itens percorrem por segundo.' },
     direction: {

@@ -32,7 +32,7 @@ import type { SnippetFile } from '~/data/types'
 import { detectDependencies } from '~/lib/code/dependencies'
 import { cn, copyText, downloadFile, formatRelativeTime } from '~/lib/utils'
 import { CodeEditor } from './CodeEditor'
-import { buildHtmlDocument, buildReactDocument, cdnUrl, compileReact, type ResolvedDependency } from './sandbox'
+import { SANDBOX_PLAYGROUND, buildHtmlDocument, buildReactDocument, cdnUrl, compileReact, type ResolvedDependency } from '~/features/sandbox/sandbox'
 
 interface LogEntry {
   id: number
@@ -537,7 +537,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                 data-theme-channel={previewTheme ? undefined : ''}
                 title="Prévia do código"
                 srcDoc={doc}
-                sandbox="allow-scripts allow-modals"
+                sandbox={SANDBOX_PLAYGROUND}
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 size-full border-0 bg-background"
               />

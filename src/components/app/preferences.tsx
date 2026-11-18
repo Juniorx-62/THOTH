@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { flushSync } from 'react-dom'
 import { MotionConfig } from 'motion/react'
+import { colors } from '@brand/tokens/source'
 import type { ReactNode } from 'react'
 import { THEME_STORAGE_KEY, updateSettings, useSetting, useSettingsStatus } from '~/data/stores/settings'
 import type { ThemePreference } from '~/data/types'
@@ -9,7 +10,7 @@ import { useMediaQuery } from '~/lib/use-media-query'
 type Theme = 'dark' | 'light'
 
 const LIGHT_QUERY = '(prefers-color-scheme: light)'
-const THEME_COLOR: Record<Theme, string> = { dark: '#0B0B0A', light: '#F7F6F2' }
+const THEME_COLOR: Record<Theme, string> = { dark: colors.dark.background, light: colors.light.background }
 
 export function resolveTheme(preference: ThemePreference): Theme {
   if (preference !== 'system') return preference

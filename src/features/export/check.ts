@@ -13,8 +13,8 @@
  * It complements scripts/check-exports.mjs (which also type-checks and builds
  * with Vite in real npm projects); here the code is transpiled by sucrase.
  */
-import a11ySource from '~/features/library/a11y-check.ts?raw'
-import { compileReact, consoleBridge, stripImports, TAILWIND_BROWSER } from '~/features/code-playground/sandbox'
+import a11ySource from '~/lib/a11y-check.ts?raw'
+import { SANDBOX_VALIDATION, compileReact, consoleBridge, stripImports, TAILWIND_BROWSER } from '~/features/sandbox/sandbox'
 import { packageName } from '~/lib/code/dependencies'
 import { importSpecifiers, resolveRelative } from './graph'
 import type { CheckId, CheckResult, FormatValidation, ValidationIssue } from './report'
@@ -78,7 +78,7 @@ interface RunResult {
 function runDocument(doc: string, width: number, interact: boolean, settle = 1800): Promise<RunResult> {
   return new Promise((resolve) => {
     const frame = document.createElement('iframe')
-    frame.setAttribute('sandbox', 'allow-scripts')
+    frame.setAttribute('sandbox', SANDBOX_VALIDATION)
     frame.setAttribute('aria-hidden', 'true')
     frame.tabIndex = -1
     // In the viewport (throttled frames would not run timers), but invisible and out of the way.

@@ -1,11 +1,17 @@
 /**
- * Builds the sandboxed document for the Code Playground.
+ * The sandbox where code that is not THOTH's runs: the Code Playground and
+ * "Validar agora" (src/features/export/check.ts) build their documents here.
  *
- * Isolation: the iframe uses sandbox="allow-scripts" WITHOUT allow-same-origin,
- * so it runs in an opaque origin — no access to THOTH's DOM, cookies,
- * localStorage or IndexedDB. Output reaches the app only via postMessage,
- * and the app only accepts messages whose source is that iframe.
+ * Isolation: both iframes leave out allow-same-origin, so the code runs in an
+ * opaque origin with no access to THOTH's DOM, cookies, localStorage or
+ * IndexedDB. Output reaches the app only via postMessage, and the app only
+ * accepts messages whose source is that iframe. Never add allow-same-origin.
  */
+
+/** Code Playground: scripts, plus alert/confirm/prompt that people's code may call. */
+export const SANDBOX_PLAYGROUND = 'allow-scripts allow-modals'
+/** "Validar agora": scripts only; the probe answers alert and confirm itself. */
+export const SANDBOX_VALIDATION = 'allow-scripts'
 import type { SnippetFile } from '~/data/types'
 import { KNOWN_VERSIONS, detectDependencies, packageName } from '~/lib/code/dependencies'
 import brandTailwind from '@brand/tokens/tailwind.css?raw'

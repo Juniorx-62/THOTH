@@ -13,6 +13,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { launch } from './lib/chrome.mjs'
+import { colors } from '../brand/tokens/source.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const file = (p) => pathToFileURL(join(root, p)).href
@@ -23,7 +24,7 @@ const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><sty
 @font-face { font-family: Geist; src: url(${file('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { font-family: Geist, system-ui, sans-serif; color: #EDEBE5; background: #0B0B0A;
+body { font-family: Geist, system-ui, sans-serif; color: ${colors.dark.fg}; background: ${colors.dark.background};
   background-image: radial-gradient(rgb(237 235 229 / .07) 1px, transparent 1.5px), radial-gradient(60% 70% at 85% 10%, rgb(91 127 245 / .22), transparent 70%);
   background-size: 24px 24px, 100% 100%; display: grid; grid-template-columns: 540px 1fr; gap: 44px; padding: 64px 56px 64px 68px; }
 .text { display: flex; flex-direction: column; justify-content: space-between; }

@@ -3,7 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Alert02Icon, ArrowDown01Icon, CheckmarkCircle02Icon, CrosshairIcon, InformationCircleIcon } from '@hugeicons/core-free-icons'
 import { Tooltip } from '~/components/ui'
 import { cn } from '~/lib/utils'
-import { auditElement, type A11yIssue } from './a11y-check'
+import { auditElement, type A11yIssue } from '~/lib/a11y-check'
 
 /**
  * Live accessibility report for a preview: re-runs whenever the preview's DOM

@@ -8,6 +8,18 @@ import { createCsrfMiddleware, createMiddleware, createStart } from '@tanstack/r
  * new deploy starts with an empty CDN cache, so nobody sees an old version.
  * Only successful page responses are cached; errors and 404s are not.
  */
+/**
+ * Basic protection for every page. Deliberately no Content-Security-Policy:
+ * srcdoc frames inherit it, and the code sandbox needs esm.sh, jsDelivr,
+ * Google Fonts and inline scripts (see docs/DECISIONS). X-Frame-Options only
+ * covers this document, never the preview frames inside it.
+ */
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'SAMEORIGIN',
+}
+
 const cachePages = createMiddleware({ type: 'request' }).server(async ({ next, request, handlerType }) => {
   const result = await next()
   const { response } = result
@@ -19,6 +31,9 @@ const cachePages = createMiddleware({ type: 'request' }).server(async ({ next, r
     !response.headers.has('cache-control')
   ) {
     response.headers.set('cache-control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800')
+  }
+  if (handlerType === 'router' && response.headers.get('content-type')?.startsWith('text/html')) {
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) if (!response.headers.has(name)) response.headers.set(name, value)
   }
   return result
 })

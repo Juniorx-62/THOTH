@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from 'react'
+import { useMemo, useRef, type ComponentType } from 'react'
+import { useIsoLayoutEffect } from '~/lib/use-iso-layout-effect'
 import type { PreviewTheme, PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { cn } from '~/lib/utils'
 
 const widths: Record<PreviewViewport, number> = { full: 1280, tablet: 768, mobile: 375 }
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /**
  * Renders a layout at a real device width and scales it down to fit the

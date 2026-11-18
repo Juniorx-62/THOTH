@@ -16,7 +16,7 @@
     "test": "node --import ./scripts/lib/register-ts.mjs --test \"src/**/*.test.ts\"",
     "verify": "node scripts/verify.mjs",
     "brand": "node --import ./scripts/lib/register-ts.mjs scripts/generate-brand.ts",
-    "og": "node scripts/og-image.mjs",
+    "og": "node --import ./scripts/lib/register-ts.mjs scripts/og-image.mjs",
     "kit:import": "node scripts/import-orthos.mjs",
     "kit:thumbs": "node scripts/kit-thumbs.mjs",
     "check:catalog": "node scripts/check-catalog.mjs",

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useIsoLayoutEffect } from '~/lib/use-iso-layout-effect'
 import { createPortal } from 'react-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowDown01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
@@ -10,7 +11,6 @@ import { InspectorPanel } from './InspectorPanel'
 import { formatSize } from './measure'
 import { useInspectorState } from './use-inspector'
 
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /**
  * On narrow screens the "Elemento" panel is a bottom sheet that does not block

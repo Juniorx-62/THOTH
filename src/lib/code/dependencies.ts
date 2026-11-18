@@ -6,12 +6,16 @@
 export interface DetectedDependency {
   name: string
   kind: 'package' | 'local' | 'css'
-  /** Version pinned by THOTH (from package.json at build time), when known. */
+  /** Version THOTH runs (KNOWN_VERSIONS), when known. */
   version?: string
   imported: string[]
 }
 
-/** Versions THOTH itself ships with — used for display and the sandbox CDN. */
+/**
+ * Versions THOTH itself ships with: shown in the panels, pinned in exported
+ * package.json files and in the sandbox CDN. Kept by hand; npm run check:catalog
+ * fails when one differs from what is installed.
+ */
 export const KNOWN_VERSIONS: Record<string, string> = {
   react: '19.3.1',
   'react-dom': '19.3.1',

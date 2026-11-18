@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { useIsoLayoutEffect } from '~/lib/use-iso-layout-effect'
 import { cn } from '~/lib/utils'
 
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /** Breathing room around centred pieces (px of the card, not of the piece). */
 const PAD = 20

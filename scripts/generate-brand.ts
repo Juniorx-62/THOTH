@@ -374,10 +374,22 @@ ${ease}
   out('brand/tokens/tokens.json', JSON.stringify(json, null, 2) + '\n')
 }
 
+/** The app manifest keeps its own text; only the colours come from the tokens (dark is the default theme). */
+function generateManifest() {
+  console.log('Manifest')
+  const rel = 'public/manifest.webmanifest'
+  const current = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n')
+  const next = current
+    .replace(/("background_color":\s*")#[0-9A-Fa-f]{6}(")/, `$1${colors.dark.background}$2`)
+    .replace(/("theme_color":\s*")#[0-9A-Fa-f]{6}(")/, `$1${colors.dark.background}$2`)
+  out(rel, next)
+}
+
 if (check) console.log = () => {}
 generateLogos()
 generateIcons()
 generateTokens()
+generateManifest()
 if (check) {
   if (stale.length) {
     console.error(`Arquivos de marca desatualizados em relação à fonte (rode npm run brand):\n  ${stale.join('\n  ')}`)

@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { HeadContent, Outlet, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { colors } from '@brand/tokens/source'
 import { AppShell } from '~/components/app/AppShell'
 import { themeBootScript } from '~/components/app/preferences'
 import { NotFound } from '~/components/app/route-states'
@@ -17,7 +18,7 @@ export const Route = createRootRoute({
       // Fallbacks for pages without their own head (e.g. "not found"); every page sets its own via ~/features/seo.
       { title: `${SITE_NAME} · ${SITE_TAGLINE}` },
       { name: 'description', content: SITE_DESCRIPTION },
-      { name: 'theme-color', content: '#0B0B0A' },
+      { name: 'theme-color', content: colors.dark.background },
       { name: 'color-scheme', content: 'dark light' },
     ],
     links: [

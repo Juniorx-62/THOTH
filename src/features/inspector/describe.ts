@@ -2,7 +2,7 @@
  * Readable names for elements of a live preview: labels, breadcrumbs, a CSS
  * selector for "Copiar CSS", roles and whether the text can be edited in place.
  */
-import { accessibleName } from '~/features/library/a11y-check'
+import { accessibleName } from '~/lib/a11y-check'
 
 export type Inspectable = HTMLElement | SVGElement
 

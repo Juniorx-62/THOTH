@@ -182,6 +182,7 @@ function Studio() {
             ]}
           />
           <div role="tabpanel" id={`studio-panel-${tab}`} aria-labelledby={`studio-tab-${tab}`}>
+            <h2 className="sr-only">{{ colors: 'Cores', typography: 'Fontes', spacing: 'Espaçamento', appearance: 'Cantos e sombras' }[tab]}</h2>
             {tab === 'colors' && <ColorsEditor {...editorProps} />}
             {tab === 'typography' && <TypographyEditor {...editorProps} />}
             {tab === 'spacing' && <SpacingEditor {...editorProps} />}

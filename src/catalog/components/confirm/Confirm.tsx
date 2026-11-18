@@ -104,9 +104,11 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog
         open={open}
-        // Escape and the backdrop cancel — except while the action is running.
+        // Escape, the backdrop and the close button cancel, except while the
+        // action is running: then they nudge the panel (busy).
         onOpenChange={(o) => !o && !busy && finish(false)}
-        dismissible={!busy}
+        busy={busy}
+        role="alertdialog"
         title={
           <span className="flex items-center gap-2">
             {danger && <HugeiconsIcon icon={Alert02Icon} className="size-4 shrink-0 text-error" aria-hidden />}
@@ -122,7 +124,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             </Button>
           ) : (
             <>
-              <Button variant="ghost" onClick={() => finish(false)} disabled={busy} data-autofocus={danger ? true : undefined}>
+              <Button variant="ghost" onClick={() => finish(false)} disabledReason={busy ? 'Aguarde a ação terminar.' : undefined} data-autofocus={danger ? true : undefined}>
                 {confirmRequest?.cancelLabel ?? 'Cancelar'}
               </Button>
               <Button

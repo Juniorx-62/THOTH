@@ -75,6 +75,7 @@ function FavoritesPage() {
           badge: k.id === 'all' ? data.items.length : data.items.filter((f) => f.kind === k.id).length || undefined,
         }))}
       />
+      <h2 className="sr-only">{current.label}</h2>
       {status === 'loading' ? (
         <div className="flex flex-col gap-2" role="status" aria-label="Carregando os favoritos">
           {[0, 1, 2, 3].map((i) => (

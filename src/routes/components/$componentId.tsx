@@ -86,6 +86,8 @@ function ComponentDetail() {
           so variant chips stay next to the preview they change. */}
       {/* Wide components (tables, charts, banners) need the full width to show their
           desktop form, so they stack: stage → variants → code at every size. */}
+      {/* Section heading for screen readers: the demo's own headings (h3) come right after it. */}
+      <h2 className="sr-only">Demonstração e código</h2>
       <div className={cn('grid min-w-0 gap-x-6 gap-y-4', !wide && 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]')}>
         <div className="order-1 min-w-0">
           <ComponentStage def={def} props={state.props} revision={state.revision} />

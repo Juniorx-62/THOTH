@@ -11,7 +11,7 @@ const base =
   'relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-medium ' +
   'transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-standard ' +
   'outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring ' +
-  'disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-wait active:translate-y-px ' +
+  'disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-wait aria-busy:active:translate-y-0 active:translate-y-px ' +
   '[&_svg]:pointer-events-none [&_svg]:shrink-0'
 
 const variants: Record<ButtonVariant, string> = {
@@ -19,7 +19,8 @@ const variants: Record<ButtonVariant, string> = {
   secondary: 'border border-border bg-secondary text-secondary-fg shadow-highlight hover:bg-secondary-hover',
   outline: 'border border-border-strong text-fg hover:border-fg-subtle hover:bg-muted',
   ghost: 'text-fg-muted hover:bg-muted hover:text-fg',
-  destructive: 'border border-error/30 bg-error/12 text-error hover:border-error/50 hover:bg-error/20',
+  // The tint stays light so the red text keeps 4.5:1 on every surface, also on hover.
+  destructive: 'border border-error/30 bg-error/8 text-error hover:border-error/60',
   link: 'h-auto! px-0! text-primary-emphasis underline-offset-4 hover:underline',
 }
 
@@ -77,6 +78,13 @@ export function Button({
   }, [explain])
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    // Busy, not disabled: a disabled button drops the keyboard focus to the
+    // page while the action runs. It stays focusable and ignores clicks
+    // (and form submission) until it finishes.
+    if (loading) {
+      e.preventDefault()
+      return
+    }
     if (blocked) {
       e.preventDefault()
       setExplain(true)
@@ -88,9 +96,9 @@ export function Button({
   return (
     <button
       type={type}
-      disabled={disabled || loading}
+      disabled={disabled}
       aria-busy={loading || undefined}
-      aria-disabled={blocked || undefined}
+      aria-disabled={blocked || loading || undefined}
       aria-describedby={blocked ? reasonId : undefined}
       onClick={handleClick}
       onBlur={() => setExplain(false)}

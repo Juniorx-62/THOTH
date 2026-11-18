@@ -33,8 +33,9 @@ function ConfirmDemo({ kind, tone, typeToConfirm, async, fail }: ConfirmDemoProp
       setResult('Alerta fechado')
       return
     }
+    const danger = tone === 'danger'
     const ok = await confirm({
-      title: tone === 'danger' ? 'Excluir “Campanha de Natal”?' : 'Publicar as alterações?',
+      title: danger ? 'Excluir “Campanha de Natal”?' : 'Publicar as alterações?',
       description:
         tone === 'danger'
           ? 'O projeto, as 12 telas e todos os comentários serão excluídos para todos. Não é possível desfazer.'
@@ -42,12 +43,14 @@ function ConfirmDemo({ kind, tone, typeToConfirm, async, fail }: ConfirmDemoProp
       confirmLabel: tone === 'danger' ? 'Excluir projeto' : 'Publicar',
       tone,
       confirmText: typeToConfirm ? 'Campanha de Natal' : undefined,
-      onConfirm: async
-        ? async () => {
-            await wait(1200)
-            if (fail) throw new Error('O servidor não respondeu. Nada foi excluído; tente de novo.')
-          }
-        : undefined,
+      // "Ação falha" works on its own too: the error shows at once, without the wait.
+      onConfirm:
+        async || fail
+          ? async () => {
+              if (async) await wait(1200)
+              if (fail) throw new Error(danger ? 'O servidor não respondeu. Nada foi excluído; tente de novo.' : 'O servidor não respondeu. Nada foi publicado; tente de novo.')
+            }
+          : undefined,
     })
     setResult(ok ? 'Confirmado' : 'Cancelado')
   }
@@ -66,7 +69,7 @@ function ConfirmDemo({ kind, tone, typeToConfirm, async, fail }: ConfirmDemoProp
 export const confirmDefinition = defineComponent<ConfirmDemoProps>({
   id: 'confirm',
   name: 'Confirmar e alertar',
-  description: 'Janela que pede confirmação antes de uma ação importante, como excluir, ou que só dá um aviso. Pode exigir que a pessoa digite um nome para confirmar e continua aberta, mostrando o erro, se a ação falhar.',
+  description: 'Janela que pede confirmação antes de uma ação importante, ou só avisa. Pode pedir que a pessoa digite um nome e mostra o erro se a ação falhar.',
   category: 'modals',
   tags: ['confirmação', 'destrutivo', 'excluir', 'promise', 'assíncrono', 'diálogo'],
   addedAt: '2026-11-15T09:30:00Z',
@@ -83,7 +86,7 @@ export const confirmDefinition = defineComponent<ConfirmDemoProps>({
     tone: { type: 'segmented', label: 'Tom', options: options('default', 'danger') },
     typeToConfirm: { type: 'boolean', label: 'Digitar para confirmar' },
     async: { type: 'boolean', label: 'Ação demorada', description: 'Espera 1,2 s com o botão em carregamento' },
-    fail: { type: 'boolean', label: 'Ação falha', description: 'O erro aparece dentro da janela, que continua aberta' },
+    fail: { type: 'boolean', label: 'Ação falha', description: 'O erro aparece dentro da janela, que continua aberta (com ou sem a espera)' },
   },
   variants: [
     { name: 'Destrutivo', props: {} },
@@ -101,15 +104,19 @@ export const confirmDefinition = defineComponent<ConfirmDemoProps>({
     p.kind === 'alert'
       ? `import { useConfirm } from './Confirm'\n\nconst { alert } = useConfirm()\n\nawait alert({ title: 'Exportação concluída', description: '1.284 linhas exportadas.' })`
       : `import { ConfirmProvider, useConfirm } from './Confirm'\n\n// uma vez, perto da raiz: <ConfirmProvider>{app}</ConfirmProvider>\n\nconst { confirm } = useConfirm()\n\n` +
-        `const ok = await confirm({\n  title: 'Excluir “Campanha de Natal”?',\n  description: 'Não é possível desfazer.',\n  confirmLabel: 'Excluir projeto',\n` +
-        (p.tone === 'danger' ? `  tone: 'danger',\n` : '') +
+        (p.tone === 'danger'
+          ? `const ok = await confirm({\n  title: 'Excluir “Campanha de Natal”?',\n  description: 'Não é possível desfazer.',\n  confirmLabel: 'Excluir projeto',\n  tone: 'danger',\n`
+          : `const ok = await confirm({\n  title: 'Publicar as alterações?',\n  description: 'Todas as pessoas com acesso verão a nova versão na hora.',\n  confirmLabel: 'Publicar',\n`) +
         (p.typeToConfirm ? `  confirmText: 'Campanha de Natal',\n` : '') +
-        (p.async ? `  onConfirm: () => api.deleteProject(id), // se falhar, o erro aparece e a janela continua aberta\n` : '') +
+        (p.async || p.fail
+          ? `  onConfirm: () => api.${p.tone === 'danger' ? 'deleteProject' : 'publish'}(id), // se falhar, o erro aparece e a janela continua aberta\n`
+          : '') +
         `})`,
   a11y: [
     'Usa o <dialog> modal nativo: o foco fica preso na janela, o resto da página fica inativo e Esc cancela.',
     'Em confirmações destrutivas, o foco começa em Cancelar; nas neutras, no botão de confirmar.',
-    'Enquanto a ação roda, o botão de confirmar fica com aria-busy, e Esc ou clique fora são ignorados.',
+    'Usa o papel alertdialog: a janela interrompe para pedir confirmação ou avisar.',
+    'Enquanto a ação roda, o botão de confirmar continua com o foco e fica com aria-busy; Esc, clique fora e Fechar só balançam a janela.',
     'Falhas são anunciadas com role="alert" dentro da janela.',
   ],
 })

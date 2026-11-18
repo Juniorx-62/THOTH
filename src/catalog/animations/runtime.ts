@@ -116,6 +116,20 @@ export function useTimeline(
 /** Whether the lab shows a base setting for this animation (see `settings` in the definition). */
 export const usesSetting = (def: Pick<AnimationDefinition, 'settings'>, setting: AnimationSetting) => !def.settings || def.settings.includes(setting)
 
+/**
+ * The base settings the animation page offers, and so the ones the copied
+ * code and the Markdown for AI talk about: one rule for every place.
+ * A Motion hover reacts at once (no delay), and an animation without a
+ * duration has no curve unless it is a spring.
+ */
+export function offeredSettings(def: Pick<AnimationDefinition, 'settings' | 'defaults' | 'trigger' | 'engine' | 'supportsSpring'>) {
+  return {
+    duration: def.defaults.duration > 0 && usesSetting(def, 'duration'),
+    delay: (def.trigger !== 'hover' || def.engine === 'css') && usesSetting(def, 'delay'),
+    easing: usesSetting(def, 'easing') && (def.defaults.duration > 0 || def.engine === 'css' || !!def.supportsSpring),
+  }
+}
+
 /** Repeat options for looping demos. */
 export const loopOptions = (loop: boolean, repeatDelay = 0.6) => (loop ? { repeat: Infinity, repeatDelay, repeatType: 'loop' as const } : {})
 

@@ -95,7 +95,7 @@ export interface ToastProviderProps {
 export function ToastProvider({ children, position = 'bottom-right', limit = 4 }: ToastProviderProps) {
   const [items, setItems] = useState<ToastItem[]>([])
   const seq = useRef(0)
-  const regionRef = useRef<HTMLOListElement>(null)
+  const regionRef = useRef<HTMLElement>(null)
 
   const dismiss = useCallback((id: number) => setItems((all) => all.filter((t) => t.id !== id)), [])
 
@@ -119,7 +119,7 @@ export function ToastProvider({ children, position = 'bottom-right', limit = 4 }
 
   // Re-show the popover on every change so it stays above later top-layer elements.
   useEffect(() => {
-    const el = regionRef.current as (HTMLOListElement & { showPopover?: () => void; hidePopover?: () => void }) | null
+    const el = regionRef.current as (HTMLElement & { showPopover?: () => void; hidePopover?: () => void }) | null
     if (!el?.showPopover) return
     try {
       if (el.matches(':popover-open')) el.hidePopover?.()
@@ -158,22 +158,23 @@ export function ToastProvider({ children, position = 'bottom-right', limit = 4 }
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <ol
+      <section
         ref={regionRef}
         popover="manual"
         aria-label="Avisos"
         className={cx(
-          'pointer-events-none fixed m-0 flex w-[min(380px,calc(100vw-2rem))] flex-col gap-2 overflow-visible border-0 bg-transparent p-0',
+          'pointer-events-none fixed m-0 flex w-[min(380px,calc(100vw-2rem))] flex-col overflow-visible border-0 bg-transparent p-0',
           positions[position],
-          fromTop && 'flex-col-reverse',
         )}
       >
-        <AnimatePresence initial={false}>
-          {items.map((t) => (
-            <ToastCard key={t.id} item={t} onDismiss={() => dismiss(t.id)} fromTop={fromTop} />
-          ))}
-        </AnimatePresence>
-      </ol>
+        <ol className={cx('m-0 flex w-full list-none flex-col gap-2 p-0', position.endsWith('right') ? 'items-end' : 'items-center', fromTop && 'flex-col-reverse')}>
+          <AnimatePresence initial={false}>
+            {items.map((t) => (
+              <ToastCard key={t.id} item={t} onDismiss={() => dismiss(t.id)} fromTop={fromTop} />
+            ))}
+          </AnimatePresence>
+        </ol>
+      </section>
     </ToastContext.Provider>
   )
 }

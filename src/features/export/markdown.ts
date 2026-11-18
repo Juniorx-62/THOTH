@@ -11,7 +11,7 @@ import { getAnimation, getComponent, getLayout } from '~/catalog'
 import { findAnimationCategory, findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { findKitGroup, getKitItem, loadKitDetail } from '~/catalog/kit'
-import { getEasing, usesSetting } from '~/catalog/animations/runtime'
+import { getEasing, offeredSettings } from '~/catalog/animations/runtime'
 import type { AnimationParams, Control, ControlSchema } from '~/catalog/types'
 import { THEME_FILE } from './theme'
 import { isAvailable, PORTABILITY_LABEL, type ExportBundle, type ExportFile, type ExportFormat, type ExportImplementation } from './types'
@@ -382,11 +382,12 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
       `Categoria “${findAnimationCategory(def.category)?.name ?? def.category}” do THOTH. Feita com ${def.engine === 'css' ? 'CSS puro (keyframes)' : 'Motion para React'}; o resultado esperado é o mesmo movimento, com os mesmos tempos e a mesma curva.`,
     ]
     visual = ['Movimento discreto, pensado para interfaces: distâncias pequenas, durações curtas e curvas que freiam no fim.']
+    const offered = offeredSettings(def)
     behaviour = [
       `- Gatilho: ${{ timeline: 'ao aparecer (toca sozinha; pode repetir)', hover: 'passar o mouse (e foco do teclado, quando houver controle)', press: 'clique ou toque', drag: 'arrastar (com alternativa pelo teclado)', scroll: 'rolagem da página ou da área' }[def.trigger]}.`,
-      ...(p.duration && usesSetting(def, 'duration') ? [`- Duração: ${p.duration} ms.`] : []),
-      ...(usesSetting(def, 'delay') ? [`- Atraso: ${p.delay} ms.`] : []),
-      ...(usesSetting(def, 'easing')
+      ...(p.duration && offered.duration ? [`- Duração: ${p.duration} ms.`] : []),
+      ...(offered.delay ? [`- Atraso: ${p.delay} ms.`] : []),
+      ...(offered.easing
         ? [`- Curva: ${easing.bezier ? `cubic-bezier(${easing.bezier.join(', ')}) (${easing.label})` : `mola (bounce ${p.bounce ?? 0.3}); em CSS, a aproximação é cubic-bezier(0.34, 1.56, 0.64, 1)`}.`]
         : []),
       ...(props.length ? [`- Propriedades animadas: ${props.join(', ')}.`] : []),

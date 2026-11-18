@@ -30,6 +30,14 @@ export interface DialogProps {
    * so the click visibly did something without losing work.
    */
   dismissible?: boolean
+  /**
+   * An action is running and cannot be stopped: Escape, the backdrop and the
+   * close button nudge the panel instead of closing, and the close button
+   * reads as unavailable.
+   */
+  busy?: boolean
+  /** 'alertdialog' for dialogs that interrupt to confirm or warn (WAI-ARIA alert dialog pattern). */
+  role?: 'dialog' | 'alertdialog'
   /** Hide the visible header (title is still announced). The close button goes too: render a visible one of your own. */
   hideHeader?: boolean
   className?: string
@@ -49,6 +57,8 @@ export function Dialog({
   footer,
   size = 'md',
   dismissible = true,
+  busy = false,
+  role = 'dialog',
   hideHeader,
   className,
   children,
@@ -91,11 +101,14 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
+      role={role === 'alertdialog' ? 'alertdialog' : undefined}
+      aria-busy={busy || undefined}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
       onCancel={(e) => {
         e.preventDefault()
-        onOpenChange(false)
+        if (busy) nudge()
+        else onOpenChange(false)
       }}
       className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none place-items-center open:grid overflow-y-auto bg-transparent p-4 outline-none backdrop:bg-transparent"
     >
@@ -110,7 +123,7 @@ export function Dialog({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              onClick={() => (dismissible ? onOpenChange(false) : nudge())}
+              onClick={() => (dismissible && !busy ? onOpenChange(false) : nudge())}
             />
             <motion.div
               key="panel"
@@ -139,9 +152,10 @@ export function Dialog({
                 {!hideHeader && (
                 <button
                   type="button"
-                  onClick={() => onOpenChange(false)}
+                  onClick={() => (busy ? nudge() : onOpenChange(false))}
                   aria-label="Fechar"
-                  className="-mt-0.5 -mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                  aria-disabled={busy || undefined}
+                  className="-mt-0.5 -mr-1.5 grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent"
                 >
                   <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
                 </button>

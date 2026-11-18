@@ -1,0 +1,141 @@
+/**
+ * Integridade do catálogo, em segundos e sem navegador: confere as ligações
+ * que o código mantém à mão e que só quebrariam ao abrir uma página.
+ *
+ *   node scripts/check-catalog.mjs
+ *
+ * Erros (código de saída 1):
+ * - id repetido em componentes, Kit HTML, animações, telas ou exemplos;
+ * - categoria que não existe em src/catalog/categories.ts;
+ * - par React ↔ Kit HTML (src/features/export/counterparts.ts) com id que não existe;
+ * - app de exemplo (sandbox-apps.ts e lotes) de um componente que não existe;
+ * - arquivo de `files` que não existe, ou import relativo de um arquivo listado
+ *   que ficou fora de `files` (o editor de código só recebe os arquivos listados);
+ * - versão em KNOWN_VERSIONS (src/lib/code/dependencies.ts) diferente da instalada.
+ * Avisos: componente, item do Kit ou tela sem resultado em
+ * src/features/export/report.json (rode check:exports).
+ *
+ * Carrega o catálogo pelo Vite (SSR), como scripts/check-exports.mjs.
+ */
+import { readFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const errors = []
+const warnings = []
+
+const { createServer } = await import('vite')
+const vite = await createServer({
+  root: ROOT,
+  configFile: false,
+  logLevel: 'error',
+  appType: 'custom',
+  server: { middlewareMode: true, hmr: false, watch: null },
+  resolve: { alias: { '~': join(ROOT, 'src'), '@brand': join(ROOT, 'brand') } },
+})
+
+try {
+  const { catalog } = await vite.ssrLoadModule('/src/catalog/index.ts')
+  const { componentCategories, animationCategories } = await vite.ssrLoadModule('/src/catalog/categories.ts')
+  const { componentToKit, layoutToKit } = await vite.ssrLoadModule('/src/features/export/counterparts.ts')
+  const { sandboxApps } = await vite.ssrLoadModule('/src/catalog/components/sandbox-apps.ts')
+  const { hasSource, loadSource } = await vite.ssrLoadModule('/src/catalog/sources.ts')
+  const { importSpecifiers, findSource, resolveRelative } = await vite.ssrLoadModule('/src/features/export/graph.ts')
+  const { KNOWN_VERSIONS } = await vite.ssrLoadModule('/src/lib/code/dependencies.ts')
+
+  const lists = {
+    componente: catalog.components,
+    'item do Kit HTML': catalog.kit,
+    animação: catalog.animations,
+    tela: catalog.layouts,
+    exemplo: catalog.examples,
+  }
+  for (const [label, items] of Object.entries(lists)) {
+    const seen = new Set()
+    for (const { id } of items) {
+      if (seen.has(id)) errors.push(`${label} com id repetido: ${id}`)
+      seen.add(id)
+    }
+  }
+
+  const ids = (items) => new Set(items.map((i) => i.id))
+  const components = ids(catalog.components)
+  const kit = ids(catalog.kit)
+  const layouts = ids(catalog.layouts)
+
+  const componentCats = new Set(componentCategories.map((c) => c.id))
+  for (const c of catalog.components) if (!componentCats.has(c.category)) errors.push(`componente ${c.id}: categoria "${c.category}" não existe em componentCategories`)
+  const animationCats = new Set(animationCategories.map((c) => c.id))
+  for (const a of catalog.animations) if (!animationCats.has(a.category)) errors.push(`animação ${a.id}: categoria "${a.category}" não existe em animationCategories`)
+
+  for (const [id, pair] of Object.entries(componentToKit)) {
+    if (!components.has(id)) errors.push(`counterparts.ts: componente "${id}" não existe`)
+    if (!kit.has(pair.kit)) errors.push(`counterparts.ts: item do Kit "${pair.kit}" (par de ${id}) não existe`)
+  }
+  for (const [id, pair] of Object.entries(layoutToKit)) {
+    if (!layouts.has(id)) errors.push(`counterparts.ts: tela "${id}" não existe`)
+    if (!kit.has(pair.kit)) errors.push(`counterparts.ts: item do Kit "${pair.kit}" (par da tela ${id}) não existe`)
+  }
+  for (const id of Object.keys(sandboxApps)) if (!components.has(id)) errors.push(`app de exemplo de "${id}", que não é um componente`)
+
+  // `files`: every listed file exists, and every catalogue file they import is listed.
+  for (const [label, items] of [['componente', catalog.components], ['tela', catalog.layouts]]) {
+    // Screens list only what their code tabs show; the export follows the imports itself.
+    const complete = label === 'componente'
+    for (const item of items) {
+      const listed = new Set(item.files.map((f) => f.path))
+      for (const path of listed) if (!hasSource(path)) errors.push(`${label} ${item.id}: arquivo listado não existe: ${path}`)
+      const queue = [...listed].filter(hasSource)
+      const seen = new Set(queue)
+      while (queue.length) {
+        const path = queue.shift()
+        for (const spec of importSpecifiers(await loadSource(path))) {
+          if (!spec.startsWith('.')) continue
+          const target = findSource(resolveRelative(path, spec))
+          if (!target) {
+            if (!/\.(css|scss)$/.test(spec)) errors.push(`${label} ${item.id}: ${path} importa "${spec}", que não existe no catálogo`)
+            continue
+          }
+          if (seen.has(target)) continue
+          seen.add(target)
+          queue.push(target)
+          if (complete && !listed.has(target)) errors.push(`${label} ${item.id}: ${target} (importado por ${path}) não está em files; o editor de código não vai achá-lo`)
+        }
+      }
+    }
+  }
+
+  for (const [name, version] of Object.entries(KNOWN_VERSIONS)) {
+    try {
+      const installed = JSON.parse(readFileSync(join(ROOT, 'node_modules', name, 'package.json'), 'utf8')).version
+      if (installed !== version) errors.push(`KNOWN_VERSIONS: ${name} ${version}, mas o instalado é ${installed} (src/lib/code/dependencies.ts)`)
+    } catch {
+      errors.push(`KNOWN_VERSIONS: ${name} não está instalado`)
+    }
+  }
+
+  const report = JSON.parse(readFileSync(join(ROOT, 'src/features/export/report.json'), 'utf8'))
+  // Components, Kit items and screens always export; an animation that is only a
+  // snippet has no export, so it has no result either.
+  const refs = [
+    ...catalog.components.map((c) => `component:${c.id}`),
+    ...catalog.kit.map((c) => `kit:${c.id}`),
+    ...catalog.layouts.map((c) => `layout:${c.id}`),
+  ]
+  const missing = refs.filter((r) => !report.results[r])
+  if (missing.length) warnings.push(`${missing.length} peça(s) sem resultado no report.json (rode check:exports --only=${missing.slice(0, 3).join(',')}${missing.length > 3 ? ',…' : ''})`)
+
+  console.log(
+    `Catálogo: ${catalog.components.length} componentes, ${catalog.kit.length} itens do Kit HTML, ${catalog.animations.length} animações, ${catalog.layouts.length} telas, ${catalog.examples.length} exemplos.`,
+  )
+} finally {
+  await vite.close()
+}
+
+for (const w of warnings) console.log(`aviso: ${w}`)
+if (errors.length) {
+  console.error(`\n${errors.length} erro(s):\n  ${errors.join('\n  ')}`)
+  process.exit(1)
+}
+console.log('Nenhum erro.')

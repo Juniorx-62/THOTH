@@ -13,7 +13,7 @@ import { describeColor, formatRatio, parseColor, textContrast } from './color'
 import type { InspectorController, InspectorState } from './controller'
 import { canEditText, classesOf, describeRole, hasText, isFocusable, isInspectable, nameOf, shortLabel, tagOf, truncate, type Inspectable } from './describe'
 import { boxRects, distanceGuides, formatPx, formatSize, readBox, type Rect } from './measure'
-import { lockPointerStyle } from './scrub'
+import { lockPointerStyle } from '~/components/preview/scrub'
 
 type HandleKind = 'padding-top' | 'padding-right' | 'padding-bottom' | 'padding-left' | 'size'
 

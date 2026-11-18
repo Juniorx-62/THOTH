@@ -5,8 +5,8 @@ import { Tooltip } from '~/components/ui'
 import { cn } from '~/lib/utils'
 import { parseColor, toHex } from './color'
 import type { Inspectable, InspectorController } from './controller'
-import { ScrubInput } from './ScrubInput'
-import { formatNumber, parseCssNumber } from './scrub'
+import { ScrubInput } from '~/components/preview/ScrubInput'
+import { formatNumber, parseCssNumber } from '~/components/preview/scrub'
 
 /** Reads and writes the selected element's styles for the panel fields. */
 export interface StyleBinding {

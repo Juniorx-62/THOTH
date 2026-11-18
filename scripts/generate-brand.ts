@@ -3,9 +3,10 @@
  *   brand/geometry.ts      → brand/logo/*.svg, brand/icons/*.svg, public/*.svg
  *   brand/tokens/source.ts → brand/tokens/{colors,typography,design-tokens,tailwind}.css + tokens.json
  *
- * Run with: bun run brand
+ * Run with: npm run brand. With --check it writes nothing and fails when a
+ * generated file is out of date with its source (part of npm run verify).
  */
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -41,8 +42,15 @@ import {
 } from '../brand/tokens/source'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const check = process.argv.includes('--check')
+const stale: string[] = []
+const lf = (text: string) => text.replace(/\r\n/g, '\n')
 const out = (rel: string, content: string) => {
   const file = join(root, rel)
+  if (check) {
+    if (!existsSync(file) || lf(readFileSync(file, 'utf8')) !== lf(content)) stale.push(rel)
+    return
+  }
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, content)
   console.log('  ✓', rel)
@@ -366,7 +374,14 @@ ${ease}
   out('brand/tokens/tokens.json', JSON.stringify(json, null, 2) + '\n')
 }
 
+if (check) console.log = () => {}
 generateLogos()
 generateIcons()
 generateTokens()
-console.log('Done.')
+if (check) {
+  if (stale.length) {
+    console.error(`Arquivos de marca desatualizados em relação à fonte (rode npm run brand):\n  ${stale.join('\n  ')}`)
+    process.exit(1)
+  }
+  process.stdout.write('Marca: arquivos gerados em dia com brand/geometry.ts e brand/tokens/source.ts.\n')
+} else console.log('Done.')

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { HugeiconsIcon } from '@hugeicons/react'
 import { DragDropVerticalIcon } from '@hugeicons/core-free-icons'
 import { cn } from '~/lib/utils'
-import { lockPointerStyle } from './scrub'
+import { lockPointerStyle } from '~/components/preview/scrub'
 
 /** Custom preview size set with the resize handles (DevTools device mode). */
 export interface FrameSize {

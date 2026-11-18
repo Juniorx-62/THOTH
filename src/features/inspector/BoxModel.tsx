@@ -2,8 +2,8 @@ import { useRef, type ReactNode } from 'react'
 import { cn } from '~/lib/utils'
 import { CssNumberField, type StyleBinding } from './fields'
 import { boxRects, formatSize, readBox } from './measure'
-import { formatNumber } from './scrub'
-import { ScrubInput } from './ScrubInput'
+import { formatNumber } from '~/components/preview/scrub'
+import { ScrubInput } from '~/components/preview/ScrubInput'
 
 type Side = 'top' | 'right' | 'bottom' | 'left'
 

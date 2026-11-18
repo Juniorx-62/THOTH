@@ -1,8 +1,8 @@
 import { useId, type PointerEvent } from 'react'
 import type { Control } from '~/catalog/types'
 import { Input, Select, Switch, Tabs } from '~/components/ui'
-import { beginScrub } from '~/features/inspector/scrub'
-import { ScrubInput } from '~/features/inspector/ScrubInput'
+import { beginScrub } from './scrub'
+import { ScrubInput } from './ScrubInput'
 import { cn } from '~/lib/utils'
 
 interface ControlFieldProps {

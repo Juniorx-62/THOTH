@@ -11,6 +11,11 @@ interface CodeBlockProps {
   className?: string
   /** Max height before scrolling (CSS length). */
   maxHeight?: string
+  /**
+   * Names the code area (e.g. "Código de Button.tsx") and puts it in the Tab
+   * order, so the arrow keys can scroll it. Pass it when the block can scroll.
+   */
+  label?: string
 }
 
 /** Columns of leading whitespace (tabs count as the 2-column tab size). */
@@ -28,12 +33,21 @@ export const CodeBlock = memo(function CodeBlock({
   wrap = true,
   className,
   maxHeight,
+  label,
 }: CodeBlockProps) {
   const lines = useMemo(() => highlightLines(code.replace(/\n$/, ''), language), [code, language])
   const gutter = String(lines.length).length
 
   return (
-    <div className={cn(wrap ? 'overflow-x-hidden overflow-y-auto' : 'overflow-auto', className)} style={{ maxHeight }}>
+    <div
+      className={cn(
+        wrap ? 'overflow-x-hidden overflow-y-auto' : 'overflow-auto',
+        label && 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+        className,
+      )}
+      style={{ maxHeight }}
+      {...(label ? { tabIndex: 0, role: 'region', 'aria-label': label } : {})}
+    >
       <pre translate="no" className={cn('code-surface m-0 py-3', wrap ? 'whitespace-pre-wrap' : 'w-max min-w-full')}>
         <code className="block">
           {lines.map((tokens, i) => {

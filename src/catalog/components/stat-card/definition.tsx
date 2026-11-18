@@ -71,7 +71,7 @@ export const statCardDefinition = defineComponent<StatDemoProps>({
     { name: 'Cancelamentos em queda (bom)', props: { label: 'Cancelamentos', value: '2,1%', delta: -0.8, goodWhen: 'down', tone: 'success' } },
     { name: 'Erros em alta (ruim)', props: { label: 'Pagamentos recusados', value: '37', delta: 18, goodWhen: 'down', tone: 'error' } },
     { name: 'Linha de painel', props: { grid: true } },
-    { name: 'Carregando', props: { loading: true } },
+    { name: 'Esqueleto ao carregar', props: { loading: true } },
   ],
   states: [
     { name: 'Padrão', props: {} },

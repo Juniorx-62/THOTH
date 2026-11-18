@@ -55,9 +55,9 @@ export function A11yReport({ root, className }: { root: RefObject<HTMLElement | 
           {ok ? 'nenhum problema nas verificações automáticas.' : `${issues.length} ${issues.length === 1 ? 'ponto para revisar' : 'pontos para revisar'}.`}
         </p>
         <Tooltip content="Confere nomes de botões, rótulos de campos, texto alternativo de imagens, foco e ids repetidos. Não substitui um teste com leitor de tela.">
-          <span tabIndex={0} aria-label="O que é verificado" className="grid size-6 place-items-center rounded text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+          <button type="button" aria-label="O que é verificado" className="grid size-6 place-items-center rounded text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
             <HugeiconsIcon icon={InformationCircleIcon} className="size-3.5" aria-hidden />
-          </span>
+          </button>
         </Tooltip>
         {!ok && (
           <button

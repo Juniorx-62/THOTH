@@ -272,8 +272,11 @@ export const toggleGroupDefinition = defineComponent<ToolbarDemoProps>({
       </div>
     )
   },
-  usage: () =>
-    `import { Toolbar, ToolbarSeparator, ToggleGroup } from './ToggleGroup'\n\n<Toolbar label="Formatação do texto">\n  <ToggleGroup type="multiple" label="Estilo" value={marks} onValueChange={setMarks} items={styleItems} iconOnly />\n  <ToolbarSeparator />\n  <ToggleGroup type="single" label="Alinhamento" value={align} onValueChange={setAlign} items={alignItems} iconOnly />\n</Toolbar>`,
+  usage: (p) => {
+    // The two settings of the panel ("Tamanho" and "Só ícones"), as the preview uses them.
+    const extra = `${p.size !== 'md' ? ` size="${p.size}"` : ''}${p.iconOnly ? ' iconOnly' : ''}`
+    return `import { Toolbar, ToolbarSeparator, ToggleGroup } from './ToggleGroup'\n\n<Toolbar label="Formatação do texto">\n  <ToggleGroup type="multiple" label="Estilo" value={marks} onValueChange={setMarks} items={styleItems}${extra} />\n  <ToolbarSeparator />\n  <ToggleGroup type="single" label="Alinhamento" value={align} onValueChange={setAlign} items={alignItems}${extra} />\n</Toolbar>`
+  },
   a11y: [
     'Cada botão usa aria-pressed; os que mostram só o ícone mantêm o texto como nome acessível.',
     'Com role="toolbar", a barra é uma só parada do Tab: ←/→ andam entre todos os controles, e Home/End vão às pontas.',

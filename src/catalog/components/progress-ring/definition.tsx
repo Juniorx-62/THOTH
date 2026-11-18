@@ -62,7 +62,7 @@ export const progressRingDefinition = defineComponent<RingDemoProps>({
   },
   variants: [
     { name: 'Envio de arquivos', props: { example: 'upload', simulate: true } },
-    { name: 'Indeterminado', props: { example: 'upload', indeterminate: true } },
+    { name: 'Envio sem porcentagem', props: { example: 'upload', indeterminate: true } },
     { name: 'Painel de metas', props: { example: 'goals' } },
     { name: 'Tamanhos', props: { example: 'sizes', showLabel: false } },
     { name: 'Traço grosso', props: { size: 'xl', thickness: 12, tone: 'accent', showLabel: false } },

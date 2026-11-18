@@ -161,9 +161,9 @@ export default function AppShellLayout() {
     <button
       type="button"
       className="flex h-11 shrink-0 items-center gap-2.5 border-b border-border px-3 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-      aria-label="Trocar de espaço de trabalho (Northwind)"
     >
-      <span className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-2xs font-semibold text-primary-fg">N</span>
+      <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-md bg-primary text-2xs font-semibold text-primary-fg">N</span>
+      {mode === 'rail' && <span className="sr-only">Northwind</span>}
       {mode === 'full' && (
         <>
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -173,6 +173,7 @@ export default function AppShellLayout() {
           <HugeiconsIcon icon={UnfoldMoreIcon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
         </>
       )}
+      <span className="sr-only">, trocar de espaço de trabalho</span>
     </button>
   )
 

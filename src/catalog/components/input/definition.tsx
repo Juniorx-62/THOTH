@@ -63,7 +63,7 @@ export const inputDefinition = defineComponent<InputDemoProps>({
     { name: 'Contador de caracteres', props: { label: 'Nome de exibição', placeholder: 'Como os outros veem você', leading: 'none', maxLength: 30, hint: 'Aparece nos comentários e nas avaliações.', required: false } },
   ],
   states: [
-    { name: 'Padrão', props: {} },
+    { name: 'Normal', props: {} },
     { name: 'Inválido', props: { error: 'Este campo é obrigatório' } },
     { name: 'Desativado', props: { disabled: true } },
     { name: 'Somente leitura', props: { readOnly: true } },

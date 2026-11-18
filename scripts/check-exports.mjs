@@ -306,6 +306,10 @@ try {
       for (const c of ['render', 'console', 'interaction', 'a11y', 'responsive']) na(slug, c)
       continue
     }
+    // Under load (several jobs, npm installs running) the browser can stall on a
+    // page: a check that throws gets one more try, on a fresh page, before it
+    // counts against the export.
+    for (let attempt = 1; ; attempt++) {
     const page = await chrome.newPage({ width: 1280, height: 800 })
     try {
       await page.goto(urlFor(impl), { waitMs: impl.slug.startsWith('layout') ? 1500 : 1000 })
@@ -356,10 +360,14 @@ try {
       const consoleErrors = [...new Set([...loadErrors, ...mobileErrors])]
       if (consoleErrors.length) fail(slug, 'console', consoleErrors.slice(0, 2).map((e) => e.slice(0, 240)).join(' | '), 'Abra a página exportada com o console aberto e corrija o erro.')
       else pass(slug, 'console')
+      break
     } catch (e) {
+      if (attempt < 2) continue
       fail(slug, 'render', `A página não abriu: ${String(e.message ?? e).slice(0, 200)}`)
+      break
     } finally {
       await page.close()
+    }
     }
     if (++done % 25 === 0) log(`Chrome: ${done}/${reactImpls.length + htmlImpls.length}`)
   }

@@ -30,7 +30,7 @@ export default function DashboardLayout() {
           <Stat label="Taxa de erro" value="0,42%" delta="+0,05 p.p." positive={false} />
           <Stat label="Usuários ativos" value="8.912" delta="+4,1%" />
         </div>
-        <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <Panel title="Requisições">
             <LineChart
               title="Requisições por mês (exemplo)"

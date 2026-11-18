@@ -236,7 +236,7 @@ export default function App() {
     `      <div className="flex w-full max-w-xl flex-col gap-3">
         {open && (
           <Alert tone="warning" title="Seu plano será renovado em 3 dias" onDismiss={() => setOpen(false)}
-            actions={<button className="rounded-md bg-neutral-900 px-3 py-1.5 text-sm text-white">Atualizar cartão</button>}>
+            actions={<button className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-fg">Atualizar cartão</button>}>
             O cartão com final 4242 vence este mês.
           </Alert>
         )}
@@ -261,7 +261,7 @@ export default function App() {
           steps={[{ title: 'Conta', description: 'Nome e e-mail' }, { title: 'Espaço de trabalho', description: 'Equipe e endereço' }, { title: 'Revisão', description: 'Confirme e comece' }]} />
         <div className="flex justify-end gap-2">
           <button className="rounded-md px-3 py-1.5 text-sm" onClick={() => setStep(Math.max(0, step - 1))}>Voltar</button>
-          <button className="rounded-md bg-neutral-900 px-3 py-1.5 text-sm text-white" onClick={() => setStep(Math.min(3, step + 1))}>Avançar</button>
+          <button className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-fg" onClick={() => setStep(Math.min(3, step + 1))}>Avançar</button>
         </div>
       </div>`,
     `  const [step, setStep] = useState(1)`,
@@ -275,7 +275,7 @@ export default function App() {
       </div>`,
   ),
   confirm: wrap(
-    `import { useState } from 'react'\nimport { ConfirmProvider, useConfirm } from './Confirm'\n\nfunction DeleteButton() {\n  const { confirm } = useConfirm()\n  const [result, setResult] = useState('')\n  return (\n    <div className="flex flex-col items-center gap-3">\n      <button className="rounded-md bg-red-600 px-3 py-1.5 text-sm text-white" onClick={async () => {\n        const ok = await confirm({ title: 'Excluir projeto?', description: 'Essa ação não pode ser desfeita.', confirmLabel: 'Excluir', tone: 'danger',\n          onConfirm: () => new Promise((r) => setTimeout(r, 1000)) })\n        setResult(ok ? 'Excluído' : 'Cancelado')\n      }}>Excluir projeto</button>\n      <p className="text-sm opacity-70">{result}</p>\n    </div>\n  )\n}`,
+    `import { useState } from 'react'\nimport { ConfirmProvider, useConfirm } from './Confirm'\n\nfunction DeleteButton() {\n  const { confirm } = useConfirm()\n  const [result, setResult] = useState('')\n  return (\n    <div className="flex flex-col items-center gap-3">\n      <button className="rounded-md border border-error/30 bg-error/12 px-3 py-1.5 text-sm text-error" onClick={async () => {\n        const ok = await confirm({ title: 'Excluir projeto?', description: 'Essa ação não pode ser desfeita.', confirmLabel: 'Excluir', tone: 'danger',\n          onConfirm: () => new Promise((r) => setTimeout(r, 1000)) })\n        setResult(ok ? 'Excluído' : 'Cancelado')\n      }}>Excluir projeto</button>\n      <p className="text-sm opacity-70">{result}</p>\n    </div>\n  )\n}`,
     `      <ConfirmProvider>
         <DeleteButton />
       </ConfirmProvider>`,
@@ -363,7 +363,7 @@ export default function App() {
     `import { useState } from 'react'\nimport { Tour } from './Tour'`,
     `      <div className="flex flex-col items-center gap-4">
         <span id="step-a" className="rounded-md border px-3 py-2">Buscar</span>
-        <span id="step-b" className="rounded-md bg-neutral-900 px-3 py-2 text-white">Novo projeto</span>
+        <span id="step-b" className="rounded-md bg-primary px-3 py-2 text-primary-fg">Novo projeto</span>
         <button onClick={() => setOpen(true)}>Iniciar tour</button>
         <Tour open={open} onClose={() => setOpen(false)} steps={[
           { target: '#step-a', title: 'Encontre o que precisar', body: 'Busque pelo nome ou por uma etiqueta.' },

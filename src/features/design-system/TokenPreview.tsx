@@ -95,7 +95,7 @@ export function TokenPreview({ set, theme }: { set: TokenSet; theme: ThemeName }
         </Card>
         <p className="text-fg-muted">
           Texto de parágrafo em <code className="font-mono text-xs text-fg">text-sm</code> sobre a <span className="text-fg">superfície</span>; os links usam a{' '}
-          <a href="#" onClick={(e) => e.preventDefault()} className="text-primary-emphasis underline-offset-4 hover:underline">
+          <a href="#" onClick={(e) => e.preventDefault()} className="text-primary-emphasis underline underline-offset-4">
             ênfase da cor principal
           </a>
           .

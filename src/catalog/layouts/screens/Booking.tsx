@@ -218,12 +218,13 @@ export default function BookingLayout() {
         { icon: Calendar03Icon, label: 'Data e horário', value: time !== null ? `${dayShort(day.date)} às ${hhmm(time)}` : null, empty: 'Escolha dia e horário' },
         { icon: Location01Icon, label: 'Local', value: 'Studio Bem-Estar, Vila Madalena', empty: '' },
       ].map((row) => (
-        <div key={row.label} className="flex items-start gap-2.5">
-          <HugeiconsIcon icon={row.icon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
-          <div className="flex min-w-0 flex-col">
-            <dt className="text-xs text-fg-subtle">{row.label}</dt>
-            <dd className={cx(row.value ? 'font-medium' : 'text-fg-subtle italic')}>{row.value ?? row.empty}</dd>
-          </div>
+        // Each pair sits directly in its div (the only grouping a <dl> allows); the icon goes inside the <dt>.
+        <div key={row.label} className="relative flex min-w-0 flex-col pl-6.5">
+          <dt className="text-xs text-fg-subtle">
+            <HugeiconsIcon icon={row.icon} className="absolute top-0.5 left-0 size-4 text-fg-subtle" aria-hidden />
+            {row.label}
+          </dt>
+          <dd className={cx(row.value ? 'font-medium' : 'text-fg-subtle italic')}>{row.value ?? row.empty}</dd>
         </div>
       ))}
       <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">

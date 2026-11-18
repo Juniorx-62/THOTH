@@ -37,7 +37,7 @@ export function HowItWorks() {
         </h2>
         <p className="text-base text-fg-muted">
           Os quadros abaixo funcionam de verdade. Experimente. Para o passo a passo completo, veja o guia{' '}
-          <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} className="text-primary-emphasis hover:underline">
+          <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} className="text-primary-emphasis underline underline-offset-2">
             Como levar uma peça para o seu projeto
           </Link>
           .

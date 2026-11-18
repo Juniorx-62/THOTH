@@ -411,7 +411,6 @@ export default function MonthCalendarLayout() {
                             tabIndex={isSelected ? 0 : -1}
                             aria-pressed={isSelected}
                             aria-current={isToday ? 'date' : undefined}
-                            aria-label={`${d.getDate()} de ${MONTHS[d.getMonth()]}, ${WEEKDAYS_LONG[d.getDay()]}${isToday ? ', hoje' : ''}: ${spoken}`}
                             onClick={() => selectDay(key)}
                             className={cx(
                               'flex min-h-14 w-full flex-col items-center gap-1 p-1 text-left transition-colors @2xl:min-h-24 @2xl:items-stretch @2xl:p-1.5',
@@ -428,6 +427,8 @@ export default function MonthCalendarLayout() {
                             >
                               {d.getDate()}
                             </span>
+                            {/* The name comes from the content (number + this text), so it always holds the visible number. */}
+                            <span className="sr-only">{` de ${MONTHS[d.getMonth()]}, ${WEEKDAYS_LONG[d.getDay()]}${isToday ? ', hoje' : ''}: ${spoken}`}</span>
                             {list.length > 0 && (
                               <span aria-hidden className="hidden min-w-0 flex-col gap-0.5 @2xl:flex">
                                 {list.slice(0, MAX_CHIPS).map((e) => (

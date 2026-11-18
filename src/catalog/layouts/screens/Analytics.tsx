@@ -66,12 +66,12 @@ export default function AnalyticsLayout() {
             ]}
           />
         </header>
-        <div className="grid gap-3 @2xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-3">
           <Kpi label="Visitantes" value="10.700" delta="+14,2%" spark={r.a} />
           <Kpi label="Conversão" value="3,84%" delta="+0,4 p.p." spark={[3, 4, 3.6, 4.1, 4.4, 4.2, 4.8]} />
           <Kpi label="Sessão média" value="4 min 12 s" delta="+22 s" spark={[3.1, 3.4, 3.2, 3.9, 4.0, 4.3, 4.2]} />
         </div>
-        <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <Panel title="Visitantes">
             <LineChart
               key={range}

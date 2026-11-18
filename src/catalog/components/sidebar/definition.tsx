@@ -78,12 +78,12 @@ const buildGroups = ({ badges, nested, groupLabels }: Pick<SidebarDemoProps, 'ba
 const workspace = (collapsed: boolean) => (
   <button
     type="button"
-    aria-label="Trocar de espaço de trabalho (Aurora Design)"
     className="flex h-9 w-full min-w-0 items-center gap-2.5 rounded-md px-1.5 text-left transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
   >
     <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-fg">
       A
     </span>
+    {collapsed && <span className="sr-only">Aurora Design</span>}
     {!collapsed && (
       <>
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -93,6 +93,7 @@ const workspace = (collapsed: boolean) => (
         <HugeiconsIcon icon={UnfoldMoreIcon} aria-hidden className="size-3.5 shrink-0 text-fg-subtle" />
       </>
     )}
+    <span className="sr-only">, trocar de espaço de trabalho</span>
   </button>
 )
 

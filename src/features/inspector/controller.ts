@@ -272,7 +272,14 @@ export class InspectorController {
       const texts = this.state.changes.filter((c): c is TextChange => c.kind === 'text' && c.el === el)
       if (texts.length) lines.push(`  /* texto: “${truncate(texts[0].beforeText, 60)}” → “${truncate(texts[texts.length - 1].afterText, 60)}” */`)
       if (!lines.length) continue
-      blocks.push(`${readableSelector(root, el)} {\n${lines.join('\n')}\n}`)
+      const selector = readableSelector(root, el)
+      // A bare tag ("div") would hit every element of that kind once pasted:
+      // say which element it was, so people can write their own selector.
+      const cls = el.getAttribute('class')?.trim()
+      const note = /^[a-z][a-z0-9-]*$/i.test(selector)
+        ? `/* “${selector}” sozinho pega todo ${selector} da página: troque por um seletor do seu projeto. Elemento alterado: <${tagOf(el)}${cls ? ` class="${truncate(cls, 80)}"` : ''}> */\n`
+        : ''
+      blocks.push(`${note}${selector} {\n${lines.join('\n')}\n}`)
     }
     if (!blocks.length) return ''
     const head = `/* Alterações feitas no inspetor do THOTH${componentName ? ` (${componentName})` : ''}. Elas valem só na prévia: leve-as para o seu CSS ou para as classes do componente. */`

@@ -125,7 +125,7 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
     status: { type: 'select', label: 'Status', options: options('none', 'online', 'away', 'busy', 'offline') },
     image: { type: 'segmented', label: 'Imagem', options: [{ value: 'none', label: 'Sem imagem' }, { value: 'photo', label: 'Foto' }, { value: 'broken', label: 'Link quebrado' }], description: 'Com o link quebrado, aparecem as iniciais' },
     stack: { type: 'boolean', label: 'Grupo' },
-    max: { type: 'number', label: 'Máximo no grupo', min: 2, max: 8 },
+    max: { type: 'number', label: 'Máximo no grupo', min: 2, max: 8, description: 'Só com “Grupo” ligado.' },
   },
   variants: [
     { name: 'Iniciais', props: { image: 'none', status: 'none' } },

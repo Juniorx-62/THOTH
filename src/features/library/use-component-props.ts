@@ -1,17 +1,24 @@
 import { useCallback, useState } from 'react'
-import type { ComponentDefinition } from '~/catalog/types'
+import type { ComponentDefinition, Control } from '~/catalog/types'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyDef = ComponentDefinition<any>
 
-/** Keeps only known props whose type matches the default (URL input is untrusted). */
+/**
+ * Keeps only known props whose type matches the default (URL input is untrusted).
+ * A value one of the prop's own options offers is kept too: options are strings,
+ * so a numeric default (`columns: 3`) set to "1" comes back from the URL as "1".
+ */
 export function sanitizeProps(def: AnyDef, input?: Record<string, unknown>): Record<string, unknown> {
   if (!input || typeof input !== 'object') return {}
   return Object.fromEntries(
     Object.entries(input).filter(([k, v]) => {
       if (!(k in def.defaultProps)) return false
+      if (!['string', 'number', 'boolean'].includes(typeof v)) return false
       const d = def.defaultProps[k]
-      return ['string', 'number', 'boolean'].includes(typeof v) && (d === undefined || d === null || typeof d === typeof v)
+      const control = (def.controls as Record<string, Control | undefined>)[k]
+      const isOption = !!control && 'options' in control && control.options.some((o) => o.value === v)
+      return d === undefined || d === null || typeof d === typeof v || isOption
     }),
   )
 }
@@ -32,12 +39,14 @@ export function useComponentProps(def: AnyDef, initial?: Record<string, unknown>
   const [revision, setRevision] = useState(0)
   const [loadedFor, setLoadedFor] = useState(def)
 
-  // Switching to another component starts from its defaults. Adjusted during
-  // render (not in an effect), so the new preview never renders once with the
-  // previous component's props — a frame that could crash a stricter preview.
+  // Switching to another component starts from its defaults plus what the
+  // address carries (Back to an earlier configuration brings its props).
+  // Adjusted during render (not in an effect), so the new preview never renders
+  // once with the previous component's props — a frame that could crash a
+  // stricter preview.
   if (loadedFor !== def) {
     setLoadedFor(def)
-    setProps(def.defaultProps)
+    setProps({ ...def.defaultProps, ...sanitizeProps(def, initial) })
     setActiveVariant(null)
     setRevision((r) => r + 1)
   }

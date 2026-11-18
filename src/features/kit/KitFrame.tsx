@@ -75,7 +75,12 @@ interface KitFrameProps {
   className?: string
 }
 
-const MAX_HEIGHT = 2000
+/**
+ * Ceiling for the auto height, against content that grows with its own frame
+ * (heights in vh inside the demo). High enough for the tallest demo on a phone
+ * (Galeria e visualizador: about 4500 px at 390 px wide).
+ */
+const MAX_HEIGHT = 6000
 
 /**
  * Live demo in an iframe of its own, so the kit's global styles and scripts

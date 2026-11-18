@@ -120,7 +120,23 @@ export const sliderDefinition = defineComponent<SliderDemoProps>({
   },
   usage: (p) =>
     `import { Slider } from './Slider'\n\n` +
-    jsx('Slider', { label: 'Limite para alerta', value: raw('value'), onValueChange: raw('setValue'), step: p.step, format: raw(`(n) => \`\${n}${p.unit}\``) }, { defaults: { step: 1 }, multiline: true }),
+    jsx(
+      'Slider',
+      {
+        label: 'Limite para alerta',
+        value: raw('value'),
+        onValueChange: raw('setValue'),
+        min: p.min,
+        max: p.max,
+        step: p.step,
+        format: raw(`(n) => \`\${n}${p.unit}\``),
+        // The same marks the preview shows (start, middle and end).
+        marks: p.marks
+          ? raw(`[{ value: ${p.min}, label: '${p.min}${p.unit}' }, { value: ${(p.min + p.max) / 2}, label: 'Padrão' }, { value: ${p.max}, label: '${p.max}${p.unit}' }]`)
+          : undefined,
+      },
+      { defaults: { min: 0, max: 100, step: 1 }, multiline: true },
+    ),
   a11y: [
     'É um <input type="range"> de verdade: setas, PageUp/PageDown, Home/End e arrastar com o dedo funcionam sem código extra.',
     'O aria-valuetext lê o valor formatado (“60%”), e o número exibido é um <output> ligado ao controle.',

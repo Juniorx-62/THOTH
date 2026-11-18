@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnimationParams } from '~/catalog/types'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { loadReport, reportKey, type FormatValidation, type ValidationReport } from './report'
-import type { ExportBundle, ExportFormat, ResourceRef } from './types'
+import { isAvailable, type ExportBundle, type ExportFormat, type ResourceRef } from './types'
 
 export type ExportView = 'code' | 'markdown'
 
@@ -34,12 +34,33 @@ const load = () => import('./index')
  */
 export function useExportState(
   item: ResourceRef,
-  { props, params, defaultTech }: { props?: Record<string, unknown>; params?: AnimationParams; defaultTech: ExportFormat },
+  {
+    props,
+    params,
+    defaultTech,
+    fallbackFormats,
+  }: {
+    props?: Record<string, unknown>
+    params?: AnimationParams
+    defaultTech: ExportFormat
+    /** Formats the page shows code for even without an export (the animation snippet in React). */
+    fallbackFormats?: ExportFormat[]
+  },
 ): ExportState {
   const saved = useSetting('exportTech')
-  const tech = saved ?? defaultTech
   const [view, setView] = useState<ExportView>('code')
   const [bundle, setBundle] = useState<ExportBundle>()
+  // The format chosen on another page may not exist for this piece (a CSS
+  // animation with no HTML page): open the one that does, without changing
+  // the choice the next pieces will open with.
+  const preferred = saved ?? defaultTech
+  const other: ExportFormat = preferred === 'react' ? 'html' : 'react'
+  const shows = (f: ExportFormat) => !!bundle && (isAvailable(bundle[f]) || !!fallbackFormats?.includes(f))
+  // A tab clicked on this page always wins, even one with nothing to show (it
+  // explains why and links to the Markdown for that format).
+  const itemKey = `${item.kind}:${item.id}`
+  const [picked, setPicked] = useState<{ item: string; tech: ExportFormat } | null>(null)
+  const tech = picked?.item === itemKey ? picked.tech : bundle && !shows(preferred) && shows(other) ? other : preferred
   const [error, setError] = useState<Error>()
   const [report, setReport] = useState<ValidationReport>()
   const [attempt, setAttempt] = useState(0)
@@ -101,7 +122,10 @@ export function useExportState(
     bundle: bundle && bundle.ref.id === item.id && bundle.ref.kind === item.kind ? bundle : undefined,
     error,
     tech,
-    setTech: (t) => updateSettings({ exportTech: t }),
+    setTech: (t) => {
+      setPicked({ item: itemKey, tech: t })
+      updateSettings({ exportTech: t })
+    },
     view,
     setView,
     report,

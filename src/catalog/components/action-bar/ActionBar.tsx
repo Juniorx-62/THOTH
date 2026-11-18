@@ -246,14 +246,17 @@ export function ActionBar({
             <button
               type="button"
               onClick={onClear}
-              aria-label="Limpar seleção"
               aria-keyshortcuts={escapeToClear ? 'Escape' : undefined}
               title={escapeToClear ? 'Limpar seleção (Esc)' : 'Limpar seleção'}
               className={cx(button(), 'ml-auto gap-1 px-2 text-fg-muted hover:text-fg')}
               {...item()}
             >
+              {/* The name comes from this text; "Esc" is a key hint (aria-keyshortcuts says it), not part of the name. */}
+              <span className="sr-only">Limpar seleção</span>
               {escapeToClear && (
-                <kbd className="rounded border border-border px-1 font-mono text-3xs leading-4 text-fg-subtle @max-md/bar:hidden">Esc</kbd>
+                <kbd aria-hidden className="rounded border border-border px-1 font-mono text-3xs leading-4 text-fg-subtle @max-md/bar:hidden">
+                  Esc
+                </kbd>
               )}
               <HugeiconsIcon icon={Cancel01Icon} aria-hidden />
             </button>

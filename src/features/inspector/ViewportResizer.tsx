@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { DragDropVerticalIcon } from '@hugeicons/core-free-icons'
 import { cn } from '~/lib/utils'
@@ -50,6 +50,23 @@ export function ViewportResizer({
     const section = f?.parentElement
     return section ? section.clientWidth : (f?.getBoundingClientRect().width ?? 1200)
   }
+
+  // What the handles announce: the frame's real size, also at full width (no
+  // size chosen yet), and the widest it can get.
+  const [measured, setMeasured] = useState<{ width: number; height: number; max: number } | null>(null)
+  useEffect(() => {
+    const f = root.current?.parentElement
+    if (!f) return
+    const ro = new ResizeObserver(() => {
+      const r = f.getBoundingClientRect()
+      const next = { width: Math.round(r.width), height: Math.round(r.height), max: Math.round(available()) }
+      setMeasured((m) => (m && m.width === next.width && m.height === next.height && m.max === next.max ? m : next))
+    })
+    ro.observe(f)
+    if (f.parentElement) ro.observe(f.parentElement)
+    return () => ro.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const showReadout = (w: number, h: number) => {
     const r = readout.current
@@ -154,8 +171,9 @@ export function ViewportResizer({
         role="separator"
         aria-orientation="vertical"
         aria-label="Largura da prévia: arraste, ou use as setas; Enter volta à largura total"
-        aria-valuenow={size?.width}
+        aria-valuenow={size?.width ?? measured?.width}
         aria-valuemin={FRAME_MIN_WIDTH}
+        aria-valuemax={measured?.max}
         aria-valuetext={size?.width ? `${size.width} pixels` : 'largura total'}
         tabIndex={0}
         title="Arraste para mudar a largura. Dois cliques voltam à largura total."
@@ -174,8 +192,9 @@ export function ViewportResizer({
         role="separator"
         aria-orientation="horizontal"
         aria-label="Largura e altura da prévia: arraste o canto, ou use as setas; Enter volta ao tamanho normal"
-        aria-valuenow={size?.height}
+        aria-valuenow={size?.height ?? measured?.height}
         aria-valuemin={FRAME_MIN_HEIGHT}
+        aria-valuemax={FRAME_MAX}
         aria-valuetext={size?.height ? `${size.width ?? ''} por ${size.height} pixels` : 'altura automática'}
         tabIndex={0}
         title="Arraste o canto para mudar a largura e a altura. Dois cliques voltam ao tamanho normal."

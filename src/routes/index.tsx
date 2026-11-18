@@ -318,7 +318,7 @@ function Tips() {
             </h2>
             <p className="text-sm text-fg-muted">
               Tudo o que você salva fica neste navegador, sem conta e sem nuvem. Para não perder nada, faça uma cópia de segurança em{' '}
-              <Link to="/settings" className="text-primary-emphasis hover:underline">
+              <Link to="/settings" className="text-primary-emphasis underline underline-offset-2">
                 Configurações
               </Link>
               .

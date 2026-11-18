@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { defineComponent, options } from '../../define'
-import { jsx } from '~/lib/code/jsx'
+import { jsx, raw } from '~/lib/code/jsx'
 import { CompareSlider } from './CompareSlider'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -235,7 +235,8 @@ export const compareSliderDefinition = defineComponent<CompareDemoProps>({
         tone: p.tone,
         introSweep: p.introSweep,
         showLabels: p.showLabels,
-        snapTo: p.snap ? 50 : null,
+        // Off must be written out: the component's own default is 50 (double-click to centre).
+        snapTo: p.snap ? 50 : raw('null'),
         stiffness: p.stiffness,
         damping: p.damping,
       },

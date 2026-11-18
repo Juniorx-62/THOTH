@@ -8,18 +8,12 @@ import { Accordion, CopyButton } from '~/components/ui'
 import { KitDownloads, KitInstallSnippet } from '~/features/kit/KitParts'
 
 const install = 'npm install @hugeicons/react @hugeicons/core-free-icons motion'
-const tokens = `@import "tailwindcss";
+const theme = `@import "tailwindcss";
+@import "./thoth-theme.css";
 
-/* Cole aqui o CSS exportado em Sistema de design → Exportar tokens.
-   Ele define as cores que os componentes usam, por exemplo: */
-@theme {
-  --color-background: #0b0b0a;
-  --color-surface: #131312;
-  --color-fg: #f2efe8;
-  --color-primary: #3d5ce0;
-  /* … */
-}`
-const usage = `import { Button } from './components/Button'
+/* Opcional: as suas cores. Cole aqui, depois do tema, o CSS de
+   Sistema de design → Exportar tokens. */`
+const usage = `import { Button } from './components/button/Button'
 
 export function Salvar() {
   return <Button onClick={() => console.log('salvo')}>Salvar alterações</Button>
@@ -74,27 +68,32 @@ export function UseInProjectGuide() {
       <section aria-labelledby="g-react">
         <SectionHeader id="g-react" title="Componente React em quatro passos" />
         <ol className="flex flex-col gap-5">
-          <Step n={1} title="Copie o arquivo do componente">
+          <Step n={1} title="Pegue os arquivos no painel de código do componente">
             <p className="text-sm text-fg-muted">
-              Na página do componente, abra a aba com o nome do arquivo (por exemplo, <code className="font-mono text-xs text-fg">Button.tsx</code>), clique em copiar e salve com o mesmo nome no seu projeto.
+              Na página do componente, deixe o painel de código em React. <em>Baixar .zip</em> traz um projeto pronto para rodar (<code className="font-mono text-xs text-fg">npm install</code> e{' '}
+              <code className="font-mono text-xs text-fg">npm run dev</code>). <em>Copiar arquivos</em> copia todos os arquivos num texto só, cada um com o caminho dele no projeto.
             </p>
           </Step>
           <Step n={2} title="Instale as dependências que a página mostra">
-            <p className="text-sm text-fg-muted">A seção Dependências lista os pacotes que o código usa. Quase sempre são estes:</p>
+            <p className="text-sm text-fg-muted">Em “Usar em outro projeto”, a lista Dependências traz o comando de instalação. Quase sempre são estes pacotes:</p>
             <Snippet code={install} file="terminal" language="text" />
           </Step>
-          <Step n={3} title="Traga as cores (tokens) para o Tailwind CSS 4">
+          <Step n={3} title="Importe o tema do THOTH depois do Tailwind CSS 4">
             <p className="text-sm text-fg-muted">
-              Os componentes usam classes como <code className="font-mono text-xs text-fg">bg-surface</code> e <code className="font-mono text-xs text-fg">text-fg</code>. Em{' '}
-              <Link to="/design-system" className="text-primary-emphasis hover:underline">
+              Os componentes usam classes como <code className="font-mono text-xs text-fg">bg-surface</code> e <code className="font-mono text-xs text-fg">text-fg</code>, que vêm do arquivo{' '}
+              <code className="font-mono text-xs text-fg">thoth-theme.css</code>. Ele vem junto nos arquivos copiados e no .zip: importe-o no CSS de entrada, logo depois do Tailwind. Para usar as suas cores, mude-as em{' '}
+              <Link to="/design-system" className="text-primary-emphasis underline underline-offset-2">
                 Sistema de design
               </Link>
-              , exporte os tokens em CSS e cole no CSS principal do projeto, ou troque essas classes pelas cores que você já usa.
+              , exporte os tokens e cole o CSS depois do tema.
             </p>
-            <Snippet code={tokens} file="app.css" language="css" />
+            <Snippet code={theme} file="src/index.css" language="css" />
           </Step>
-          <Step n={4} title="Use no seu código">
-            <Snippet code={usage} file="Salvar.tsx" language="tsx" />
+          <Step n={4} title="Mantenha as pastas e use no seu código">
+            <p className="text-sm text-fg-muted">
+              Salve cada arquivo no caminho que ele mostra (por exemplo, <code className="font-mono text-xs text-fg">src/components/button/Button.tsx</code>): os arquivos se importam uns aos outros por caminhos relativos.
+            </p>
+            <Snippet code={usage} file="src/App.tsx" language="tsx" />
           </Step>
         </ol>
       </section>
@@ -116,7 +115,7 @@ export function UseInProjectGuide() {
             {
               id: 'colors',
               title: 'O componente apareceu sem cores no meu projeto. O que houve?',
-              content: 'Faltam os tokens de cor. Siga o passo 3 do React (exportar os tokens no Sistema de design) ou troque as classes como bg-surface pelas cores do seu projeto.',
+              content: 'Falta o tema. Importe o thoth-theme.css no CSS de entrada, logo depois do Tailwind (passo 3 do React). Ele vem junto em Copiar arquivos e no .zip do painel de código.',
             },
             {
               id: 'icons',

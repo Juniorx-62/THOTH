@@ -101,7 +101,7 @@ export const popoverDefinition = defineComponent<PopoverDemoProps>({
     side: { type: 'segmented', label: 'Lado', options: options('top', 'right', 'bottom', 'left') },
     align: { type: 'segmented', label: 'Alinhamento', options: options('start', 'center', 'end') },
     label: { type: 'text', label: 'Nome do balão', description: 'Lido pelos leitores de tela; na prévia, aparece também como título' },
-    sheetBelow: { type: 'number', label: 'Painel inferior abaixo de', min: 0, max: 1200, step: 40, unit: 'px', description: 'Largura de tela abaixo da qual ele abre como painel na parte de baixo. 0 = sempre preso ao botão.' },
+    sheetBelow: { type: 'number', label: 'Painel inferior abaixo de', min: 0, max: 4000, step: 40, unit: 'px', description: 'Largura de tela abaixo da qual ele abre como painel na parte de baixo. 0 = sempre preso ao botão.' },
   },
   variants: [
     { name: 'Embaixo', props: { side: 'bottom' } },

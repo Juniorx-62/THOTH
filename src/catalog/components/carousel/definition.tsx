@@ -126,7 +126,7 @@ export const carouselDefinition = defineComponent<CarouselDemoProps>({
     },
     peek: { type: 'boolean', label: 'Mostrar a ponta do próximo', description: 'Uma pista de que há mais slides' },
     autoplay: { type: 'boolean', label: 'Troca automática', description: 'Pausa com o mouse em cima e para quando o foco do teclado entra. Com movimento reduzido, começa pausada' },
-    interval: { type: 'number', label: 'Tempo em cada slide', min: 2000, max: 10000, step: 500, unit: 'ms' },
+    interval: { type: 'number', label: 'Tempo em cada slide', min: 2000, max: 10000, step: 500, unit: 'ms', description: 'Só com “Troca automática” ligada.' },
     loop: { type: 'boolean', label: 'Voltar ao início', description: 'Depois do último slide, o próximo é o primeiro' },
     showArrows: { type: 'boolean', label: 'Setas' },
     showDots: { type: 'boolean', label: 'Pontos' },

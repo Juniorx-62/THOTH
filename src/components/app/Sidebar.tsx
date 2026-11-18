@@ -85,7 +85,7 @@ function NavLink({
           />
           <span className={cn('min-w-0 flex-1 overflow-hidden', fade(collapsed))}>{item.label}</span>
           {count !== undefined && (
-            <span className={cn('font-mono text-2xs leading-none text-fg-subtle tabular-nums', fade(collapsed))}>{count}</span>
+            <span className={cn('font-mono text-2xs leading-none tabular-nums', active ? 'text-fg-muted' : 'text-fg-subtle', fade(collapsed))}>{count}</span>
           )}
         </Link>
       </Tooltip>
@@ -189,7 +189,7 @@ export function SidebarContent({
         {navGroups.map((group) => (
           <div key={group.label} className="mt-3 first:mt-1.5">
             <div className="relative mb-1.5 h-4">
-              <span className={cn('inscription absolute inset-x-2.5 top-0 overflow-hidden whitespace-nowrap text-fg-subtle/80', fade(collapsed))}>
+              <span className={cn('inscription absolute inset-x-2.5 top-0 overflow-hidden whitespace-nowrap text-fg-subtle', fade(collapsed))}>
                 {group.label}
               </span>
               <span

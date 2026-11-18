@@ -135,10 +135,10 @@ Definidos para os dois temas em `brand/tokens/source.ts` (os valores abaixo são
 | Border | `--color-border` | `#262623` | `#E3E1DA` |
 | Text Primary | `--color-fg` | `#EDEBE5` | `#1A1916` |
 | Text Secondary | `--color-fg-muted` | `#A19F97` | `#5C5A54` |
-| Success | `--color-success` | `#45B97C` | `#1F8A55` |
-| Warning | `--color-warning` | `#F08A3E` | `#B85A0A` |
-| Error | `--color-error` | `#F2555A` | `#D02F38` |
-| Info | `--color-info` | `#45B5D9` | `#0E7EA6` |
+| Success | `--color-success` | `#45B97C` | `#186C42` |
+| Warning | `--color-warning` | `#F08A3E` | `#954908` |
+| Error | `--color-error` | `#F2555A` | `#AF272F` |
+| Info | `--color-info` | `#45B5D9` | `#0B6585` |
 
 Também há `primary-hover`, `primary-emphasis` (primário usado como texto), `surface-overlay`, `muted`, `border-strong`, `fg-subtle`, `fg-disabled`, `ring`, `chart-1…5` e a paleta de sintaxe `--syntax-*`.
 

@@ -45,11 +45,12 @@ export const dotsWave = defineAnimation({
   0%, 100% { transform: translateY(0); opacity: .4; }
   50% { transform: translateY(-${p.height}px); opacity: 1; }
 }
-.dot { animation: wave ${p.duration}ms ${cssEasing(p.easing)} infinite both; }
-.dot:nth-child(2) { animation-delay: ${Number(p.stagger)}ms; }
-.dot:nth-child(3) { animation-delay: ${Number(p.stagger) * 2}ms; }
-.dot:nth-child(4) { animation-delay: ${Number(p.stagger) * 3}ms; }
-.dot:nth-child(5) { animation-delay: ${Number(p.stagger) * 4}ms; }`,
+.dot { animation: wave ${p.duration}ms ${cssEasing(p.easing)} ${Number(p.delay)}ms infinite both; }
+.dot:nth-child(2) { animation-delay: ${Number(p.delay) + Number(p.stagger)}ms; }
+.dot:nth-child(3) { animation-delay: ${Number(p.delay) + Number(p.stagger) * 2}ms; }
+.dot:nth-child(4) { animation-delay: ${Number(p.delay) + Number(p.stagger) * 3}ms; }
+.dot:nth-child(5) { animation-delay: ${Number(p.delay) + Number(p.stagger) * 4}ms; }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; opacity: 1; } }`,
 })
 
 function Shimmer({ params, playing, iteration }: AnimationDemoProps) {
@@ -96,8 +97,9 @@ export const shimmer = defineAnimation({
 .skeleton {
   background: linear-gradient(90deg, var(--color-muted) 0%, var(--color-surface-overlay) 50%, var(--color-muted) 100%);
   background-size: 200% 100%;
-  animation: shimmer ${p.duration}ms ${cssEasing(p.easing)} infinite;
-}`,
+  animation: shimmer ${p.duration}ms ${cssEasing(p.easing)}${p.delay ? ` ${p.delay}ms` : ''} infinite;
+}
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }`,
 })
 
 function StylusLoader({ params, playing, iteration }: AnimationDemoProps) {
@@ -141,8 +143,9 @@ export const stylusLoader = defineAnimation({
 }
 .stylus {
   transform-origin: 23.5px 14px; /* raiz do estilete, em unidades do símbolo */
-  animation: write ${p.duration}ms ${cssEasing(p.easing)} infinite;
-}`,
+  animation: write ${p.duration}ms ${cssEasing(p.easing)}${p.delay ? ` ${p.delay}ms` : ''} infinite;
+}
+@media (prefers-reduced-motion: reduce) { .stylus { animation: none; } }`,
 })
 
 /* ---------------------------------------------------------- Page transitions */
@@ -348,7 +351,8 @@ export const wordReveal = defineAnimation({
     stagger: { type: 'number', label: 'Intervalo por palavra', min: 0, max: 250, step: 5, unit: 'ms' },
   },
   Demo: WordReveal,
-  code: (p) => `const words = text.split(' ')
+  code: (p) => `const text = ${JSON.stringify(String(p.text))}
+const words = text.split(' ')
 
 <p aria-label={text}>
   {words.map((word, i) => (
@@ -392,7 +396,8 @@ function Typewriter({ params, playing, iteration, loop }: AnimationDemoProps) {
   return (
     <p className="font-mono text-lg text-fg" aria-label={text}>
       <span aria-hidden>{text.slice(0, count)}</span>
-      <span aria-hidden className="ml-0.5 inline-block h-5 w-2 translate-y-0.5 animate-pulse bg-primary-emphasis" />
+      {/* Paused with the lab, like the text: "Pausar" stops every movement. */}
+      <span aria-hidden className={`ml-0.5 inline-block h-5 w-2 translate-y-0.5 animate-pulse bg-primary-emphasis ${playing ? '' : '[animation-play-state:paused]'}`} />
     </p>
   )
 }
@@ -407,13 +412,15 @@ export const typewriter = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 0, delay: 200, easing: 'linear', speed: 45, text: 'bun create thoth-lab' },
+  settings: [],
   cycle: (p) => p.delay + Number(p.speed) * String(p.text).length,
   controls: {
     text: { type: 'text', label: 'Texto' },
     speed: { type: 'number', label: 'Tempo por caractere', min: 10, max: 200, step: 5, unit: 'ms' },
   },
   Demo: Typewriter,
-  code: (p) => `const [count, setCount] = useState(0)
+  code: (p) => `const text = ${JSON.stringify(String(p.text))}
+const [count, setCount] = useState(0)
 
 useEffect(() => {
   if (count >= text.length) return
@@ -427,26 +434,28 @@ useEffect(() => {
 </p>`,
 })
 
-function Counter({ params, playing, iteration }: AnimationDemoProps) {
+function Counter({ params, playing, iteration, loop }: AnimationDemoProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const target = Number(params.to)
   const controls = useRef<ReturnType<typeof animate> | null>(null)
   const parked = useRef(false)
-  const start = () =>
+  // "Repetir" counts again after a short pause.
+  const start = (repeat = loop) =>
     animate(0, target, {
       ...toTransition(params),
+      ...loopOptions(repeat, 1.2),
       onUpdate: (v) => {
         if (ref.current) ref.current.textContent = Math.round(v).toLocaleString('pt-BR')
       },
     })
   useEffect(() => {
-    controls.current = start()
     // Poster: show the final value until playback starts.
     parked.current = !playing
+    controls.current = start(!parked.current && loop)
     if (parked.current) controls.current.complete()
     return () => controls.current?.stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [iteration, JSON.stringify(params)])
+  }, [iteration, loop, JSON.stringify(params)])
   useEffect(() => {
     if (playing && parked.current) {
       parked.current = false
@@ -585,6 +594,7 @@ export const scrollProgress = defineAnimation({
   engine: 'motion',
   trigger: 'scroll',
   defaults: { duration: 0, delay: 0, easing: 'linear', smooth: true },
+  settings: [],
   controls: { smooth: { type: 'boolean', label: 'Suavizar com mola' } },
   Demo: ScrollProgress,
   code: (p) => `const { scrollYProgress } = useScroll()${p.smooth ? `\nconst progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 })` : ''}

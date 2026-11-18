@@ -156,7 +156,8 @@ export const underline = defineAnimation({
   transition: transform ${p.duration}ms ${cssEasing(p.easing)}${p.delay ? ` ${p.delay}ms` : ''};
 }
 .link:hover::after,
-.link:focus-visible::after { transform: scaleX(1); }`,
+.link:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .link::after { transition: none; } }`,
 })
 
 /* ------------------------------------------------------------------- Click */
@@ -185,6 +186,7 @@ export const pressScale = defineAnimation({
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 150, delay: 0, easing: 'spring', scale: 0.96, bounce: 0.4 },
+  settings: ['duration', 'easing'],
   controls: {
     scale: { type: 'number', label: 'Escala ao pressionar', min: 0.8, max: 1, step: 0.01 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
@@ -295,6 +297,7 @@ export const likeBurst = defineAnimation({
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 520, delay: 0, easing: 'spring', particles: 8, bounce: 0.55 },
+  settings: ['duration', 'easing'],
   controls: {
     particles: { type: 'number', label: 'Partículas', min: 0, max: 16 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
@@ -462,6 +465,7 @@ export const badgeBump = defineAnimation({
   trigger: 'press',
   supportsSpring: true,
   defaults: { duration: 400, delay: 0, easing: 'spring', scale: 1.5, bounce: 0.5 },
+  settings: ['duration', 'easing'],
   controls: {
     scale: { type: 'number', label: 'Escala inicial', min: 1, max: 2.5, step: 0.05 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },

@@ -5,7 +5,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Alert02Icon, ArrowRight02Icon, HandIcon, PauseIcon, PlayIcon, RepeatIcon, UndoIcon } from '@hugeicons/core-free-icons'
 import { animationsInCategory, catalog, getAnimation, neighbours } from '~/catalog'
 import { lazySources } from '~/catalog/animations/definitions/code-defaults'
-import { easings, getEasing } from '~/catalog/animations/runtime'
+import { easings, getEasing, usesSetting } from '~/catalog/animations/runtime'
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams, Control } from '~/catalog/types'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
@@ -95,7 +95,7 @@ function AnimationPage({ id }: { id: string }) {
   const code = useMemo(() => def.code(params), [def, params, sourcesLoaded])
   // The export follows the parameters on the page (and re-runs once lazy sources arrive).
   const exportParams = useMemo(() => ({ ...params, __loaded: sourcesLoaded }) as AnimationParams, [params, sourcesLoaded])
-  const exp = useExportState({ kind: 'animation', id: def.id }, { params: exportParams, defaultTech: def.engine === 'css' ? 'html' : 'react' })
+  const exp = useExportState({ kind: 'animation', id: def.id }, { params: exportParams, defaultTech: def.engine === 'css' ? 'html' : 'react', fallbackFormats: ['react'] })
   const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
   const category = findAnimationCategory(def.category)
   const siblings = animationsInCategory(def.category)
@@ -107,10 +107,17 @@ function AnimationPage({ id }: { id: string }) {
     .filter((e) => def.supportsSpring || e.id !== 'spring' || def.defaults.easing === 'spring')
     .map((e) => ({ value: e.id, label: e.label }))
 
+  const range = def.durationRange ?? { min: 50, max: 3000, step: 10 }
   const baseControls: Record<string, Control> = {
-    ...(def.defaults.duration > 0 ? { duration: { type: 'number', label: 'Duração', min: 50, max: 3000, step: 10, unit: 'ms' } as Control } : {}),
-    ...(def.trigger !== 'hover' || def.engine === 'css' ? { delay: { type: 'number', label: 'Atraso', min: 0, max: 2000, step: 10, unit: 'ms' } as Control } : {}),
+    ...(def.defaults.duration > 0 && usesSetting(def, 'duration')
+      ? { duration: { type: 'number', label: 'Duração', min: range.min, max: range.max, step: range.step ?? 10, unit: 'ms' } as Control }
+      : {}),
+    ...((def.trigger !== 'hover' || def.engine === 'css') && usesSetting(def, 'delay')
+      ? { delay: { type: 'number', label: 'Atraso', min: 0, max: 2000, step: 10, unit: 'ms' } as Control }
+      : {}),
   }
+  // Loaders and backgrounds run non-stop by nature: "Repetir" would change nothing.
+  const continuous = def.continuous ?? (def.category === 'loading' || def.category === 'ambient')
   const extra = Object.entries(def.controls ?? {}).filter(([k]) => k !== 'bounce' || params.easing === 'spring')
 
   return (
@@ -176,11 +183,13 @@ function AnimationPage({ id }: { id: string }) {
                         <HugeiconsIcon icon={UndoIcon} aria-hidden />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={loop ? 'Repetir: ligado' : 'Repetir: desligado (toca uma vez)'}>
-                      <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Repetir" aria-pressed={loop} onClick={() => setLoop(!loop)}>
-                        <HugeiconsIcon icon={RepeatIcon} aria-hidden className={cn(!loop && 'opacity-50')} />
-                      </Button>
-                    </Tooltip>
+                    {!continuous && (
+                      <Tooltip content={loop ? 'Repetir: ligado' : 'Repetir: desligado (toca uma vez)'}>
+                        <Button size="icon-sm" variant={loop ? 'secondary' : 'ghost'} aria-label="Repetir" aria-pressed={loop} onClick={() => setLoop(!loop)}>
+                          <HugeiconsIcon icon={RepeatIcon} aria-hidden className={cn(!loop && 'opacity-50')} />
+                        </Button>
+                      </Tooltip>
+                    )}
                   </>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 text-xs text-fg-subtle">
@@ -252,7 +261,7 @@ function AnimationPage({ id }: { id: string }) {
               {Object.entries(baseControls).map(([k, c]) => (
                 <ControlField key={k} name={k} control={c} value={params[k]} onChange={(v) => set(k, v)} />
               ))}
-              {def.defaults.duration > 0 || def.engine === 'css' || def.supportsSpring ? (
+              {usesSetting(def, 'easing') && (def.defaults.duration > 0 || def.engine === 'css' || def.supportsSpring) ? (
                 <div className="flex flex-col gap-2">
                   <ControlField
                     name="easing"

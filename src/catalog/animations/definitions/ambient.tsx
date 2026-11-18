@@ -65,6 +65,8 @@ export const marquee = defineAnimation({
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 18000, delay: 0, easing: 'linear', gap: 40, direction: 'left' },
+  settings: ['duration'],
+  durationRange: { min: 4000, max: 40000, step: 500 },
   controls: {
     gap: { type: 'number', label: 'Espaçamento', min: 16, max: 96, step: 4, unit: 'px' },
     direction: {
@@ -136,6 +138,8 @@ export const aurora = defineAnimation({
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 14000, delay: 0, easing: 'in-out', blur: 60 },
+  settings: ['duration'],
+  durationRange: { min: 4000, max: 30000, step: 500 },
   controls: {
     blur: { type: 'number', label: 'Desfoque', min: 20, max: 120, step: 5, unit: 'px' },
   },
@@ -191,6 +195,7 @@ export const retroGrid = defineAnimation({
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 1200, delay: 0, easing: 'linear', cell: 40 },
+  settings: ['duration'],
   controls: {
     cell: { type: 'number', label: 'Tamanho da célula', min: 16, max: 80, step: 4, unit: 'px' },
   },
@@ -282,6 +287,7 @@ export const flickeringGrid = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 0, delay: 0, easing: 'linear', square: 4, gap: 6, chance: 0.3 },
+  settings: [],
   controls: {
     square: { type: 'number', label: 'Quadrado', min: 2, max: 12, unit: 'px' },
     gap: { type: 'number', label: 'Espaçamento', min: 2, max: 16, unit: 'px' },

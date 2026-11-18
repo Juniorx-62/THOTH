@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useAnimate, type AnimationPlaybackControls, type Transition } from 'motion/react'
-import type { AnimationParams } from '../types'
+import type { AnimationDefinition, AnimationParams, AnimationSetting } from '../types'
 
 export interface Easing {
   id: string
@@ -112,6 +112,9 @@ export function useTimeline(
 
   return scope
 }
+
+/** Whether the lab shows a base setting for this animation (see `settings` in the definition). */
+export const usesSetting = (def: Pick<AnimationDefinition, 'settings'>, setting: AnimationSetting) => !def.settings || def.settings.includes(setting)
 
 /** Repeat options for looping demos. */
 export const loopOptions = (loop: boolean, repeatDelay = 0.6) => (loop ? { repeat: Infinity, repeatDelay, repeatType: 'loop' as const } : {})

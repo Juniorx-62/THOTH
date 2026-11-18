@@ -289,6 +289,7 @@ export const swipeDismiss = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 320, delay: 300, easing: 'exit' },
+  settings: ['duration', 'easing'],
   Demo: SwipeDismiss,
   code: (p) => `const [scope, animate] = useAnimate()
 

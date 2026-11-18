@@ -467,9 +467,9 @@ function CardStack({ params }: AnimationDemoProps) {
       <button
         type="button"
         onClick={() => setLeaving(true)}
-        aria-label={`Mostrar o próximo cartão. Na frente agora: ${front.title}`}
         className="relative h-[132px] w-[min(280px,85vw)] max-w-full rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
+        <span className="sr-only">{`Mostrar o próximo cartão. Na frente agora: ${front.title}`}</span>
         {stackCards.map((card, id) => {
           const i = order.indexOf(id) // 0 = front
           const out = leaving && i === 0
@@ -542,7 +542,8 @@ export function CardStack() {
   const [leaving, setLeaving] = useState(false)
 
   return (
-    <button type="button" onClick={() => setLeaving(true)} aria-label="Mostrar o próximo cartão" className="relative h-[132px] w-72">
+    <button type="button" onClick={() => setLeaving(true)} className="relative h-[132px] w-72">
+      <span className="sr-only">Mostrar o próximo cartão</span>
       {cards.map((title, id) => {
         const i = order.indexOf(id) // 0 = cartão da frente
         const out = leaving && i === 0

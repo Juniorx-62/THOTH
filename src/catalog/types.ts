@@ -89,6 +89,8 @@ export interface AnimationDemoProps {
   loop: boolean
 }
 
+export type AnimationSetting = 'duration' | 'delay' | 'easing'
+
 export interface AnimationDefinition {
   id: string
   name: string
@@ -102,6 +104,14 @@ export interface AnimationDefinition {
   defaults: AnimationParams
   /** Extra parameters beyond duration/delay/easing. */
   controls?: Record<string, Control>
+  /**
+   * Base settings the code uses (default: all three). One left out is hidden
+   * from the panel, so every setting on screen changes the code people copy:
+   * a background loop has no delay, a cursor spotlight no curve.
+   */
+  settings?: AnimationSetting[]
+  /** Range of the Duração slider, for an animation whose default is outside 50–3000 ms. */
+  durationRange?: { min: number; max: number; step?: number }
   /** Whether a spring easing makes sense for this animation. */
   supportsSpring?: boolean
   /** Length of one run in ms, when it is longer than delay + duration (staggers, typing). */

@@ -187,11 +187,11 @@ export function StickyCursor({
             <a
               href="#perfil"
               data-sticky
-              aria-label="Perfil de Ana Souza"
               onClick={(e) => e.preventDefault()}
               className="grid size-8 place-items-center rounded-full bg-primary text-2xs font-semibold text-primary-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              AS
+              <span aria-hidden>AS</span>
+              <span className="sr-only">Perfil de Ana Souza</span>
             </a>
           </Sticky>
         </span>

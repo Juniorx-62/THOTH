@@ -107,7 +107,25 @@ export default defineConfig({
     {
       path: 'src/main.tsx',
       role: 'project',
-      code: `import { StrictMode } from 'react'
+      // With Motion, reducedMotion="user" makes every animation follow the system's
+      // "reduce motion" setting (useReducedMotionConfig() reads it too), as in THOTH.
+      code: packages.includes('motion')
+        ? `import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { MotionConfig } from 'motion/react'
+import './index.css'
+import App from './App'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    {/* As animações seguem a opção "reduzir movimento" do sistema. */}
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
+  </StrictMode>,
+)
+`
+        : `import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'

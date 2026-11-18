@@ -125,7 +125,6 @@ export function FanCards({
               key={c.image + i}
               type="button"
               aria-pressed={isCover}
-              aria-label={`${c.title}${isCover ? ', capa do álbum' : ''}`}
               initial={false}
               animate={pose(i)}
               transition={t}

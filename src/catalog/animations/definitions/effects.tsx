@@ -814,6 +814,7 @@ export const sparklesText = defineAnimation({
   trigger: 'timeline',
   continuous: true,
   defaults: { duration: 1400, delay: 0, easing: 'in-out', count: 12, size: 24, color: 'accent' },
+  settings: ['duration', 'easing'],
   controls: {
     count: { type: 'number', label: 'Quantidade de estrelas', min: 3, max: 24 },
     size: { type: 'number', label: 'Tamanho máximo', min: 8, max: 32, unit: 'px' },

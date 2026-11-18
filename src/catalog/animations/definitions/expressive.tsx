@@ -70,6 +70,7 @@ export const textScramble = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 1100, delay: 0, easing: 'linear', text: 'Decifrando o THOTH', charset: 'glyphs' },
+  settings: ['duration'],
   controls: {
     text: { type: 'text', label: 'Texto' },
     charset: {
@@ -83,7 +84,8 @@ export const textScramble = defineAnimation({
     },
   },
   Demo: TextScramble,
-  code: (p) => `const pool = ${JSON.stringify(charsets[String(p.charset)] ?? charsets.glyphs)}
+  code: (p) => `const text = ${JSON.stringify(String(p.text))}
+const pool = ${JSON.stringify(charsets[String(p.charset)] ?? charsets.glyphs)}
 
 function useScramble(text: string, duration = ${p.duration}) {
   const [shown, setShown] = useState(text)
@@ -142,13 +144,14 @@ export const textShimmer = defineAnimation({
   engine: 'css',
   trigger: 'timeline',
   defaults: { duration: 2000, delay: 0, easing: 'linear', text: 'Pensando no seu layout…', spread: 24 },
+  settings: ['duration', 'delay'],
   continuous: true,
   controls: {
     text: { type: 'text', label: 'Texto' },
     spread: { type: 'number', label: 'Largura do brilho', min: 6, max: 60, unit: '%' },
   },
   Demo: TextShimmer,
-  html: () => `<p class="text-shimmer" style="margin: 0; font-size: 20px; font-weight: 500">Pensando…</p>`,
+  html: (p) => `<p class="text-shimmer" style="margin: 0; font-size: 20px; font-weight: 500">${String(p.text).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`,
   code: (p) => `@keyframes text-shimmer {
   from { background-position: 100% 0; }
   to   { background-position: 0% 0; }
@@ -217,6 +220,7 @@ export const flipWords = defineAnimation({
   trigger: 'timeline',
   supportsSpring: true,
   defaults: { duration: 500, delay: 0, easing: 'emphasized', interval: 1800, words: 'mais rápidas, acessíveis, mais calmas, bonitas', bounce: 0.25 },
+  settings: ['duration', 'easing'],
   continuous: true,
   controls: {
     words: { type: 'text', label: 'Palavras (separadas por vírgula)' },
@@ -310,10 +314,14 @@ export const tilt = defineAnimation({
 const py = useMotionValue(0.5)
 const rotateX = useSpring(useTransform(py, [0, 1], [${p.max}, -${p.max}]), { stiffness: 220, damping: 20 })
 const rotateY = useSpring(useTransform(px, [0, 1], [-${p.max}, ${p.max}]), { stiffness: 220, damping: 20 })
+// Reflexo: um brilho que acompanha o cursor (opacidade ${p.glare}).
+const glare = useTransform([px, py], ([x, y]: number[]) =>
+  \`radial-gradient(circle at ${'${x * 100}'}% ${'${y * 100}'}%, rgb(255 255 255 / ${p.glare}), transparent 55%)\`,
+)
 
 <div style={{ perspective: 900 }}>
   <motion.div
-    style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+    style={{ rotateX, rotateY, transformStyle: 'preserve-3d', position: 'relative' }}
     onPointerMove={(e) => {
       const r = e.currentTarget.getBoundingClientRect()
       px.set((e.clientX - r.left) / r.width)
@@ -322,6 +330,7 @@ const rotateY = useSpring(useTransform(px, [0, 1], [-${p.max}, ${p.max}]), { sti
     onPointerLeave={() => { px.set(0.5); py.set(0.5) }}
   >
     <h3 style={{ transform: 'translateZ(40px)' }}>Incline com o mouse</h3>
+    <motion.span aria-hidden style={{ background: glare, position: 'absolute', inset: 0, borderRadius: 'inherit', pointerEvents: 'none' }} />
   </motion.div>
 </div>`,
 })
@@ -336,19 +345,19 @@ function FlipCard({ params }: AnimationDemoProps) {
       <motion.button
         type="button"
         aria-pressed={flipped}
-        aria-label={flipped ? 'Mostrar a frente: nome do plano' : 'Mostrar o verso: detalhes do plano'}
         onClick={() => setFlipped((f) => !f)}
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={toTransition(params)}
         style={{ transformStyle: 'preserve-3d' }}
         className="relative h-44 w-64 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
-        <span className={`${face} bg-surface-elevated shadow-lg`}>
+        {/* Only the face on show is read, so the name is always the visible text. */}
+        <span aria-hidden={flipped} className={`${face} bg-surface-elevated shadow-lg`}>
           <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Plano</span>
           <span className="text-2xl font-semibold tracking-tight text-fg">Studio</span>
           <span className="text-xs text-fg-muted">Clique para ver o que está incluído</span>
         </span>
-        <span className={`${face} bg-primary text-primary-fg shadow-lg [transform:rotateY(180deg)]`}>
+        <span aria-hidden={!flipped} className={`${face} bg-primary text-primary-fg shadow-lg [transform:rotateY(180deg)]`}>
           <span className="font-mono text-2xs tracking-inscription uppercase opacity-80">Incluído</span>
           <span className="flex flex-col gap-1 text-sm">
             <span>Projetos ilimitados</span>
@@ -439,6 +448,7 @@ export const spotlight = defineAnimation({
   engine: 'css',
   trigger: 'hover',
   defaults: { duration: 300, delay: 0, easing: 'standard', size: 220, intensity: 28 },
+  settings: ['duration'],
   controls: {
     size: { type: 'number', label: 'Tamanho do brilho', min: 80, max: 400, step: 10, unit: 'px' },
     intensity: { type: 'number', label: 'Intensidade', min: 5, max: 60, unit: '%' },

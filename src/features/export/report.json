@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-17T19:42:08.773Z",
+ "generatedAt": "2026-11-18T10:10:21.935Z",
  "environment": {
   "node": "v24.4.1",
   "chrome": "Chrome/157.0.8103.79",
@@ -1228,6 +1228,54 @@
     "issues": []
    }
   },
+  "component:wheel-picker": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "4 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "43 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "393 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   }
+  },
   "component:save-bar": {
    "react": {
     "status": "pass-deps",
@@ -2438,7 +2486,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "49 elementos visíveis"
+      "detail": "40 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -2551,7 +2599,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "154 classes"
+      "detail": "152 classes"
      },
      "typecheck": {
       "ok": true,
@@ -2921,7 +2969,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "62 classes"
+      "detail": "60 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3296,6 +3344,54 @@
     "issues": []
    }
   },
+  "component:expandable-tabs": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "4 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "39 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "26 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "4 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   }
+  },
   "component:accordion": {
    "react": {
     "status": "pass-deps",
@@ -3609,7 +3705,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "78 classes"
+      "detail": "76 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3899,6 +3995,80 @@
      "interaction": {
       "ok": true,
       "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   }
+  },
+  "component:command-palette": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "5 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "111 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "9 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   },
+   "html": {
+    "status": "pass",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "6 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
      },
      "responsive": {
       "ok": true
@@ -4309,7 +4479,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "22 elementos visíveis"
+      "detail": "52 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -4332,7 +4502,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "57 elementos visíveis"
+      "detail": "61 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -4406,7 +4576,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "57 elementos visíveis"
+      "detail": "61 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -7636,7 +7806,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "17 elementos visíveis"
+      "detail": "19 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -9169,7 +9339,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "45 elementos visíveis"
+      "detail": "44 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -9192,7 +9362,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "49 elementos visíveis"
+      "detail": "40 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -9265,7 +9435,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "57 elementos visíveis"
+      "detail": "61 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -9972,7 +10142,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "15 elementos visíveis"
+      "detail": "8 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -9995,7 +10165,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "13 elementos visíveis"
+      "detail": "6 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -11090,7 +11260,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "161 elementos visíveis"
+      "detail": "153 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -11286,7 +11456,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "95 elementos visíveis"
+      "detail": "94 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -11705,7 +11875,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "54 classes"
+      "detail": "55 classes"
      },
      "typecheck": {
       "ok": true,
@@ -11717,7 +11887,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "20 elementos visíveis"
+      "detail": "22 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -11766,6 +11936,54 @@
      "render": {
       "ok": true,
       "detail": "8 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   }
+  },
+  "animation:image-trail": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "26 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "5 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -11896,7 +12114,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "11 classes"
+      "detail": "12 classes"
      },
      "typecheck": {
       "ok": true,
@@ -11908,7 +12126,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "6 elementos visíveis"
+      "detail": "7 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -12197,7 +12415,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "5 elementos visíveis"
+      "detail": "4 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -12441,6 +12659,54 @@
      "render": {
       "ok": true,
       "detail": "24 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   }
+  },
+  "animation:container-scroll": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "59 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "29 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -13164,7 +13430,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "3 elementos visíveis"
+      "detail": "25 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -13231,6 +13497,54 @@
     "issues": []
    }
   },
+  "animation:path-marquee": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "26 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "57 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": []
+   }
+  },
   "layout:app-shell": {
    "react": {
     "status": "pass-deps",
@@ -13260,7 +13574,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "136 elementos visíveis"
+      "detail": "137 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -13344,7 +13658,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "217 classes"
+      "detail": "218 classes"
      },
      "typecheck": {
       "ok": true,
@@ -13379,7 +13693,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "161 elementos visíveis"
+      "detail": "153 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -13828,7 +14142,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "189 classes"
+      "detail": "190 classes"
      },
      "typecheck": {
       "ok": true,
@@ -13840,7 +14154,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "119 elementos visíveis"
+      "detail": "179 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -14350,7 +14664,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "283 elementos visíveis"
+      "detail": "318 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -14530,7 +14844,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "290 classes"
+      "detail": "293 classes"
      },
      "typecheck": {
       "ok": true,
@@ -14542,7 +14856,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "164 elementos visíveis"
+      "detail": "160 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -14550,320 +14864,6 @@
      "interaction": {
       "ok": true,
       "detail": "6 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   }
-  },
-  "component:wheel-picker": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "4 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "43 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "393 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   }
-  },
-  "component:expandable-tabs": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "4 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "39 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "26 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "4 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   }
-  },
-  "component:command-palette": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "5 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "111 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "9 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   }
-  },
-  "animation:image-trail": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "26 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   }
-  },
-  "animation:container-scroll": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "59 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "29 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": []
-   }
-  },
-  "animation:path-marquee": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "26 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "57 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
      },
      "responsive": {
       "ok": true

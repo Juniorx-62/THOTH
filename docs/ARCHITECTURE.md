@@ -52,7 +52,8 @@ O status aparece em Configurações (seção de dados).
 `createPersistentStore({ key, version, initial, migrate })` cria uma store reativa:
 
 - estado em memória + `useSyncExternalStore` (SSR-safe: o servidor sempre vê `status: 'loading'` e os valores iniciais, então não há divergência na hidratação);
-- hidrata do driver na primeira assinatura e escreve no driver com debounce (120 ms);
+- hidrata do driver na primeira assinatura (ou na primeira escrita, se nada assinou ainda) e escreve no driver com debounce (120 ms);
+- escritas feitas antes de a carga terminar (registrar uma visita ao abrir a página, restaurar uma cópia de segurança) entram numa fila e são reaplicadas **sobre** o valor salvo, nunca no lugar dele;
 - usa um envelope versionado `{ v, data, updatedAt }`, e `migrate` cuida de mudanças de schema;
 - sincroniza entre abas via `BroadcastChannel('thoth-sync')`;
 - erros (cota cheia, storage bloqueado) viram toasts pelo `dataEvents`, sem que a camada de dados importe a UI.

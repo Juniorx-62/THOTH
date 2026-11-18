@@ -56,7 +56,15 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
   const listeners = new Set<() => void>()
   let loading: Promise<T> | null = null
   let saveTimer: ReturnType<typeof setTimeout> | null = null
-  let dirtyBeforeReady = false
+  /**
+   * Writes made before the saved value arrived, in order. They are replayed on
+   * top of the saved value once it loads, so an early write (a view recorded
+   * on mount, a backup restored into a store nothing has opened yet) adds to
+   * what was saved instead of replacing it.
+   */
+  let early: Array<(prev: T) => T> = []
+  /** The data the early writes started from: what "nothing saved yet" means. */
+  let earlyBase: { data: T } | null = null
 
   const emit = () => listeners.forEach((l) => l())
 
@@ -72,13 +80,19 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
     try {
       const { driver } = await getBackend()
       const stored = decode(await driver.get<Envelope<unknown>>(key))
-      // A write may have happened while we were loading — keep it.
-      const data = dirtyBeforeReady ? snapshot.data : (stored ?? snapshot.data)
+      // Writes made while loading go on top of what was saved, never in its place.
+      const writes = early
+      const base = stored ?? (earlyBase ? earlyBase.data : snapshot.data)
+      early = []
+      earlyBase = null
+      const data = writes.reduce((acc, write) => write(acc), base)
       snapshot = { status: 'ready', data }
-      if (dirtyBeforeReady) schedulePersist()
+      if (writes.length) schedulePersist()
       emit()
       return data
     } catch (cause) {
+      early = []
+      earlyBase = null
       snapshot = { status: 'error', data: snapshot.data }
       emit()
       dataEvents.emit('error', { message: `Não foi possível carregar os dados salvos neste navegador (${key}). Recarregue a página para tentar de novo.`, cause })
@@ -119,12 +133,24 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
       return () => listeners.delete(listener)
     },
     set(updater) {
-      const next = typeof updater === 'function' ? (updater as (p: T) => T)(snapshot.data) : updater
+      const write = typeof updater === 'function' ? (updater as (p: T) => T) : () => updater
+      const next = write(snapshot.data)
       if (Object.is(next, snapshot.data)) return
-      if (snapshot.status === 'loading') dirtyBeforeReady = true
-      snapshot = { status: snapshot.status === 'loading' ? 'loading' : 'ready', data: next }
+      if (snapshot.status === 'loading') {
+        if (typeof window !== 'undefined') {
+          if (!early.length) earlyBase = { data: snapshot.data }
+          early.push(write)
+          // Nothing may have opened this store yet (a detail page records the
+          // view, a backup restore fills every store): load it so the write is saved.
+          if (!loading) loading = load()
+        }
+        snapshot = { status: 'loading', data: next }
+        emit()
+        return
+      }
+      snapshot = { status: 'ready', data: next }
       emit()
-      if (snapshot.status !== 'loading') schedulePersist()
+      schedulePersist()
     },
     ready() {
       if (!loading && typeof window !== 'undefined') loading = load()
@@ -134,7 +160,12 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
       store.set(initial())
     },
     async reload() {
-      dirtyBeforeReady = false
+      // Still on the first load: it already reads the latest saved value and
+      // replays the early writes; a second load alongside could drop them.
+      if (snapshot.status === 'loading' && loading) {
+        await loading
+        return
+      }
       loading = load()
       await loading
     },

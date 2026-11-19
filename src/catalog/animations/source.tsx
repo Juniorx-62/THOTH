@@ -1,0 +1,187 @@
+import { useId, type ComponentType, type ReactNode } from 'react'
+import { motion } from 'motion/react'
+import type { AnimationDefinition, AnimationDemoProps, AnimationParams } from '../types'
+import { withDefaults, type LazySource } from './definitions/code-defaults'
+import { printTransition, printValue } from './print'
+import { loopOptions, useTimeline } from './runtime'
+import { Specimen } from './specimen'
+
+/*
+ * One source per animation: the demo runs exactly what the code panel shows and
+ * the export ships. A definition takes one of these instead of writing a Demo
+ * and a code string side by side:
+ *
+ * - fromSpec: Motion values on one element (entrance, hover, press). The demo
+ *   plays them and the code prints them, with the same transition.
+ * - fromCss: a CSS animation and its HTML. The demo renders that very HTML with
+ *   that very CSS, scoped to the demo; the lab only adds pause and restart.
+ * - fromFile: a real component file (state, pointer, timers). The demo renders
+ *   the component with props(p); the code is the file with props(p) written in
+ *   as its default values (withDefaults).
+ */
+
+export type AnimationSource = Pick<AnimationDefinition, 'Demo' | 'code'> & Partial<Pick<AnimationDefinition, 'html' | 'example'>>
+
+const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
+
+/* ------------------------------------------------------------------- spec */
+
+type MotionValues = Record<string, number | string | Array<number | string>>
+
+export interface ElementSpec {
+  /** The animated element: <motion.div> unless said otherwise. */
+  tag?: 'div' | 'button' | 'span' | 'a' | 'li'
+  /** Timeline: from the first value to the last (initial → animate in the code). */
+  keyframes?: MotionValues
+  whileHover?: MotionValues
+  whileTap?: MotionValues
+  /** The Motion transition, usually toTransition(p). */
+  transition: object
+  /** Classes on the animated element, in the demo and in the code. */
+  className?: string
+}
+
+/** What the demo puts inside the element (the exported component takes it as children). */
+export interface SpecStage {
+  className?: string
+  children?: ReactNode
+  /** Classes on the demo's frame around the element (a clipped edge to slide in from). */
+  frameClassName?: string
+}
+
+function splitKeyframes(keyframes: MotionValues) {
+  const initial: Record<string, unknown> = {}
+  const animate: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(keyframes)) {
+    if (!Array.isArray(v)) animate[k] = v
+    else if (v.length === 2) [initial[k], animate[k]] = v
+    else [initial[k], animate[k]] = [v[0], v]
+  }
+  return { initial, animate }
+}
+
+/** The element as code: `<motion.div initial={…} animate={…} transition={…} />`. */
+export function printSpec(s: ElementSpec) {
+  const attrs: string[] = []
+  if (s.keyframes) {
+    const { initial, animate } = splitKeyframes(s.keyframes)
+    attrs.push(`initial={${printValue(initial)}}`, `animate={${printValue(animate)}}`)
+  }
+  if (s.whileHover) attrs.push(`whileHover={${printValue(s.whileHover)}}`)
+  if (s.whileTap) attrs.push(`whileTap={${printValue(s.whileTap)}}`)
+  attrs.push(`transition={${printTransition(s.transition as Record<string, unknown>)}}`)
+  if (s.className) attrs.push(`className="${s.className}"`)
+  return `<motion.${s.tag ?? 'div'}\n${attrs.map((a) => `  ${a}`).join('\n')}\n/>`
+}
+
+export function fromSpec(spec: (p: AnimationParams) => ElementSpec, stage?: (p: AnimationParams) => SpecStage): AnimationSource {
+  function SpecDemo({ params, playing, iteration, loop }: AnimationDemoProps) {
+    const s = spec(params)
+    const st = stage?.(params) ?? {}
+    const keyframes = s.keyframes
+    const scope = useTimeline((animate) => (keyframes ? animate('[data-subject]', keyframes, { ...s.transition, ...loopOptions(loop, 0.8) }) : undefined), {
+      playing,
+      iteration,
+      loop,
+      params,
+    })
+    const Tag = motion[s.tag ?? 'div']
+    const element = (
+      <Tag
+        data-subject
+        whileHover={s.whileHover}
+        whileTap={s.whileTap}
+        transition={keyframes ? undefined : s.transition}
+        className={cx(s.className, st.className)}
+        {...(s.tag === 'button' ? { type: 'button' as const } : {})}
+      >
+        {st.children ?? <Specimen />}
+      </Tag>
+    )
+    return keyframes || st.frameClassName ? (
+      <div ref={scope} className={st.frameClassName}>
+        {element}
+      </div>
+    ) : (
+      element
+    )
+  }
+  return { Demo: SpecDemo, code: (p) => printSpec(spec(p)) }
+}
+
+/* -------------------------------------------------------------------- css */
+
+/** Top-level blocks of a stylesheet: [prelude, whole block text]. */
+function blocks(css: string) {
+  const out: Array<{ prelude: string; text: string }> = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === '{') depth++
+    else if (css[i] === '}' && --depth === 0) {
+      const text = css.slice(start, i + 1).trim()
+      out.push({ prelude: text.slice(0, text.indexOf('{')).trim(), text })
+      start = i + 1
+    }
+  }
+  return out
+}
+
+/**
+ * The animation's own CSS, for one demo: its rules scoped to the demo root,
+ * its keyframes renamed (they are global), and without its reduced-motion block
+ * (the lab already respects the preference and lets the person opt in).
+ */
+export function scopeCss(css: string, scope: string) {
+  const all = blocks(css.replace(/\/\*[\s\S]*?\*\//g, ''))
+  const names = all.map((b) => /^@keyframes\s+([\w-]+)/.exec(b.prelude)?.[1]).filter((n): n is string => !!n)
+  const rename = (text: string) => names.reduce((t, n) => t.replace(new RegExp(`(?<![\\w-])${n}(?![\\w-])`, 'g'), `${n}-${scope}`), text)
+  const kept = all.filter((b) => !/^@media[^{]*prefers-reduced-motion/.test(b.prelude))
+  const keyframes = kept.filter((b) => b.prelude.startsWith('@keyframes')).map((b) => rename(b.text))
+  const rules = kept.filter((b) => !b.prelude.startsWith('@keyframes')).map((b) => rename(b.text))
+  const root = `[data-anim="${scope}"]`
+  return [
+    ...keyframes,
+    `@scope (${root}) {\n${rules.join('\n')}\n}`,
+    `${root}[data-paused], ${root}[data-paused] *, ${root}[data-paused] *::before, ${root}[data-paused] *::after { animation-play-state: paused !important; }`,
+  ].join('\n')
+}
+
+export function fromCss({ css, html }: { css: (p: AnimationParams) => string; html: (p: AnimationParams) => string }): AnimationSource {
+  function CssDemo({ params, playing, iteration }: AnimationDemoProps) {
+    const scope = `a${useId().replace(/[^\w-]/g, '')}`
+    return (
+      <div key={iteration} data-anim={scope} data-paused={playing ? undefined : ''} className="w-full max-w-full">
+        <style>{scopeCss(css(params), scope)}</style>
+        <div dangerouslySetInnerHTML={{ __html: html(params) }} />
+      </div>
+    )
+  }
+  return { Demo: CssDemo, code: css, html }
+}
+
+/* ------------------------------------------------------------------- file */
+
+export interface FileSource<P> {
+  /** The component's own file (lazySource(() => import('../interactive/X.tsx?raw'))). */
+  source: LazySource
+  Component: ComponentType<P>
+  /** The props the demo passes, written into the code as the component's defaults. */
+  props: (p: AnimationParams) => Partial<P>
+  /** Props only the demo needs (layout classes, staging content): never in the code. */
+  stage?: (p: AnimationParams) => Partial<P>
+  /** Wraps the component in the demo (a scroll area, a status line). */
+  Frame?: ComponentType<{ params: AnimationParams; children: ReactNode }>
+  /** A timeline component's pause prop: the lab's Pausar drives it. */
+  paused?: keyof P & string
+  /** How the React export renders it, when it has required props. */
+  example?: (p: AnimationParams) => string
+}
+
+export function fromFile<P>({ source, Component, props, stage, Frame, paused, example }: FileSource<P>): AnimationSource {
+  function FileDemo({ params, playing, iteration }: AnimationDemoProps) {
+    const el = <Component key={iteration} {...(props(params) as P)} {...(stage?.(params) as P)} {...(paused ? { [paused]: !playing } : {})} />
+    return Frame ? <Frame params={params}>{el}</Frame> : el
+  }
+  return { Demo: FileDemo, code: (p) => withDefaults(source, props(p) as Record<string, unknown>), ...(example ? { example } : {}) }
+}

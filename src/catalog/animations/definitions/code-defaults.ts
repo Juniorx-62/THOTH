@@ -1,22 +1,33 @@
-/** A value written into the code exactly as given (an expression, not a string). */
-export const raw = (code: string) => ({ raw: code })
+import { printValue, raw } from '../print'
 
-type DefaultValue = string | number | boolean | { raw: string }
+export { raw }
 
-const literal = (v: DefaultValue) =>
-  typeof v === 'object' ? v.raw : typeof v === 'string' ? `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'` : String(v)
+/**
+ * Props the code could not write in: no `  name = value,` line in the file.
+ * The demo passes them and the copied code would not, so check:catalog fails
+ * on any (it reads this after generating every animation's code).
+ */
+const missing = new Set<string>()
+export const missingDefaults = () => [...missing]
 
 /**
  * The real source of an interactive effect, with the lab's current settings as
  * the component's default props. Each default sits on its own line in the
- * source (`  name = value,`), so the first such line is rewritten.
+ * source (`  name = value,`), so the first such line is rewritten. Values are
+ * printed as code (`printValue`): numbers, strings, arrays, objects or raw().
  */
-export function withDefaults(source: LazySource | string, values: Record<string, DefaultValue>) {
+export function withDefaults(source: LazySource | string, values: Record<string, unknown>) {
   const text = typeof source === 'string' ? source : source.get()
   if (text === undefined) return LOADING_CODE
   let out = text.replace(/\r\n/g, '\n')
+  const component = /export\s+(?:default\s+)?function\s+(\w+)/.exec(out)?.[1] ?? '?'
   for (const [name, value] of Object.entries(values)) {
-    out = out.replace(new RegExp(`^(\\s+${name} = ).*?(,?)$`, 'm'), (_, head: string, comma: string) => `${head}${literal(value)}${comma}`)
+    const line = new RegExp(`^(\\s+${name} = ).*?(,?)$`, 'm')
+    if (!line.test(out)) {
+      missing.add(`${component}: ${name}`)
+      continue
+    }
+    out = out.replace(line, (_, head: string, comma: string) => `${head}${printValue(value)}${comma}`)
   }
   return out
 }

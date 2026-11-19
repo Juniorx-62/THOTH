@@ -3,25 +3,13 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Copy01Icon, FavouriteIcon, Notification01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { defineAnimation } from '../../define'
+import { fromCss, fromSpec } from '../source'
 import { cssEasing, toTransition, transitionCode } from '../runtime'
-import { Specimen } from '../specimen'
 import type { AnimationDemoProps } from '../../types'
 
 const ADDED = '2026-11-14T12:30:00Z'
 
 /* ------------------------------------------------------------------- Hover */
-
-function HoverLift({ params }: AnimationDemoProps) {
-  return (
-    <motion.div
-      whileHover={{ y: -Number(params.lift), scale: Number(params.scale) }}
-      transition={toTransition({ ...params, delay: 0 })}
-      className="rounded-xl transition-shadow duration-300 hover:shadow-xl"
-    >
-      <Specimen />
-    </motion.div>
-  )
-}
 
 export const hoverLift = defineAnimation({
   id: 'hover-lift',
@@ -39,12 +27,11 @@ export const hoverLift = defineAnimation({
     scale: { type: 'number', label: 'Escala', min: 1, max: 1.1, step: 0.005 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: HoverLift,
-  code: (p) => `<motion.div
-  whileHover={{ y: -${p.lift}, scale: ${p.scale} }}
-  transition={${transitionCode({ ...p, delay: 0 })}}
-  className="hover:shadow-xl transition-shadow"
-/>`,
+  ...fromSpec((p) => ({
+    whileHover: { y: -Number(p.lift), scale: Number(p.scale) },
+    transition: toTransition({ ...p, delay: 0 }),
+    className: 'rounded-xl transition-shadow duration-300 hover:shadow-xl',
+  })),
 })
 
 function Magnetic({ params }: AnimationDemoProps) {
@@ -105,31 +92,6 @@ const sy = useSpring(y, { stiffness: 260, damping: 18 })
 />`,
 })
 
-function Underline({ params }: AnimationDemoProps) {
-  const origin = String(params.origin)
-  return (
-    <div className="flex gap-8 text-md">
-      {['Componentes', 'Animações', 'Tokens'].map((l) => (
-        <a
-          key={l}
-          href="#"
-          onClick={(e) => e.preventDefault()}
-          className="group relative pb-1 font-medium text-fg"
-        >
-          {l}
-          <span
-            className="absolute inset-x-0 bottom-0 h-0.5 scale-x-0 rounded-full bg-primary-emphasis group-hover:scale-x-100 group-focus-visible:scale-x-100"
-            style={{
-              transformOrigin: origin,
-              transition: `transform ${params.duration}ms ${cssEasing(params.easing)} ${params.delay}ms`,
-            }}
-          />
-        </a>
-      ))}
-    </div>
-  )
-}
-
 export const underline = defineAnimation({
   id: 'underline-grow',
   name: 'Sublinhado que cresce',
@@ -141,16 +103,26 @@ export const underline = defineAnimation({
   trigger: 'hover',
   defaults: { duration: 280, delay: 0, easing: 'emphasized', origin: 'left' },
   controls: { origin: { type: 'segmented', label: 'Ponto de partida', options: [{ value: 'left', label: 'Esquerda' }, { value: 'center', label: 'Centro' }, { value: 'right', label: 'Direita' }] } },
-  Demo: Underline,
-  html: () => `<a class="link" href="#" style="color: inherit; text-decoration: none; padding-bottom: 3px">Ver todos os projetos</a>`,
-  code: (p) => `.link { position: relative; }
+  ...fromCss({
+    html: () =>
+      ['Componentes', 'Animações', 'Tokens'].map((l) => `<a class="link" href="#" onclick="return false">${l}</a>`).join('\n'),
+    css: (p) => `.link {
+  position: relative;
+  display: inline-block;
+  margin-inline: 16px;
+  padding-bottom: 4px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
 .link::after {
   content: '';
   position: absolute;
   inset-inline: 0;
   bottom: 0;
   height: 2px;
-  background: var(--color-primary-emphasis);
+  border-radius: 999px;
+  background: var(--color-primary-emphasis, #3f63e6);
   transform: scaleX(0);
   transform-origin: ${p.origin};
   transition: transform ${p.duration}ms ${cssEasing(p.easing)}${p.delay ? ` ${p.delay}ms` : ''};
@@ -158,22 +130,10 @@ export const underline = defineAnimation({
 .link:hover::after,
 .link:focus-visible::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .link::after { transition: none; } }`,
+  }),
 })
 
 /* ------------------------------------------------------------------- Click */
-
-function PressScale({ params }: AnimationDemoProps) {
-  return (
-    <motion.button
-      type="button"
-      whileTap={{ scale: Number(params.scale) }}
-      transition={toTransition({ ...params, delay: 0 })}
-      className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-fg shadow-md"
-    >
-      Pressione e segure
-    </motion.button>
-  )
-}
 
 export const pressScale = defineAnimation({
   id: 'press-scale',
@@ -191,11 +151,10 @@ export const pressScale = defineAnimation({
     scale: { type: 'number', label: 'Escala ao pressionar', min: 0.8, max: 1, step: 0.01 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: PressScale,
-  code: (p) => `<motion.button
-  whileTap={{ scale: ${p.scale} }}
-  transition={${transitionCode({ ...p, delay: 0 })}}
-/>`,
+  ...fromSpec(
+    (p) => ({ tag: 'button', whileTap: { scale: Number(p.scale) }, transition: toTransition({ ...p, delay: 0 }) }),
+    () => ({ className: 'rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-fg shadow-md', children: 'Pressione e segure' }),
+  ),
 })
 
 function Ripple({ params }: AnimationDemoProps) {

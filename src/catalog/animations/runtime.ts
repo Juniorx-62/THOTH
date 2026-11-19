@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useAnimate, type AnimationPlaybackControls, type Transition } from 'motion/react'
 import type { AnimationDefinition, AnimationParams, AnimationSetting } from '../types'
+import { printTransition } from './print'
 
 export interface Easing {
   id: string
@@ -37,15 +38,12 @@ export function toTransition(p: AnimationParams, extra: Transition = {}): Transi
   return { ...base, delay: p.delay / 1000, ...extra }
 }
 
-/** Code fragment for the transition, e.g. `{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }`. */
+/**
+ * Code fragment for the transition, e.g. `{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }`:
+ * printed from `toTransition`, so the code and the demo can never disagree.
+ */
 export function transitionCode(p: AnimationParams, extra = ''): string {
-  const e = getEasing(p.easing)
-  const parts = e.bezier
-    ? [`duration: ${p.duration / 1000}`, e.id === 'linear' ? `ease: 'linear'` : `ease: [${e.bezier.join(', ')}]`]
-    : [`type: 'spring'`, `duration: ${p.duration / 1000}`, `bounce: ${Number(p.bounce ?? 0.3)}`]
-  if (p.delay) parts.push(`delay: ${p.delay / 1000}`)
-  if (extra) parts.push(extra)
-  return `{ ${parts.join(', ')} }`
+  return printTransition(toTransition(p) as Record<string, unknown>, extra)
 }
 
 type AnimateFn = ReturnType<typeof useAnimate>[1]

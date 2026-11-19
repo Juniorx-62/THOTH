@@ -1,5 +1,6 @@
 import { stagger } from 'motion/react'
 import { defineAnimation, options } from '../../define'
+import { fromSpec } from '../source'
 import { loopOptions, toTransition, transitionCode, useTimeline } from '../runtime'
 import { Specimen } from '../specimen'
 import type { AnimationDemoProps } from '../../types'
@@ -7,19 +8,6 @@ import type { AnimationDemoProps } from '../../types'
 const ADDED = '2026-11-14T12:00:00Z'
 
 /* ---------------------------------------------------------------- Entrance */
-
-function FadeUp({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const d = Number(params.distance)
-  const scope = useTimeline(
-    (animate) => animate('[data-subject]', { opacity: [0, 1], y: [d, 0] }, { ...toTransition(params), ...loopOptions(loop, 0.8) }),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <div ref={scope}>
-      <Specimen data-subject />
-    </div>
-  )
-}
 
 export const fadeUp = defineAnimation({
   id: 'fade-up',
@@ -36,27 +24,9 @@ export const fadeUp = defineAnimation({
     distance: { type: 'number', label: 'Distância', min: 0, max: 48, unit: 'px' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05, description: 'Só vale com a curva Mola.' },
   },
-  Demo: FadeUp,
-  code: (p) => `<motion.div
-  initial={{ opacity: 0, y: ${p.distance} }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={${transitionCode(p)}}
-/>`,
+  ...fromSpec((p) => ({ keyframes: { opacity: [0, 1], y: [Number(p.distance), 0] }, transition: toTransition(p) })),
   reference: { label: 'Motion: propriedade animate', url: 'https://motion.dev/docs/react-animation' },
 })
-
-function ScaleIn({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const from = Number(params.from)
-  const scope = useTimeline(
-    (animate) => animate('[data-subject]', { opacity: [0, 1], scale: [from, 1], filter: ['blur(4px)', 'blur(0px)'] }, { ...toTransition(params), ...loopOptions(loop, 0.8) }),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <div ref={scope}>
-      <Specimen data-subject />
-    </div>
-  )
-}
 
 export const scaleIn = defineAnimation({
   id: 'scale-in',
@@ -73,29 +43,8 @@ export const scaleIn = defineAnimation({
     from: { type: 'number', label: 'Escala inicial', min: 0.5, max: 1, step: 0.01 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: ScaleIn,
-  code: (p) => `<motion.div
-  initial={{ opacity: 0, scale: ${p.from}, filter: 'blur(4px)' }}
-  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-  transition={${transitionCode(p)}}
-/>`,
+  ...fromSpec((p) => ({ keyframes: { opacity: [0, 1], scale: [Number(p.from), 1], filter: ['blur(4px)', 'blur(0px)'] }, transition: toTransition(p) })),
 })
-
-function SlideIn({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const dir = String(params.direction)
-  const d = Number(params.distance)
-  const axis = dir === 'left' || dir === 'right' ? 'x' : 'y'
-  const sign = dir === 'left' || dir === 'up' ? -1 : 1
-  const scope = useTimeline(
-    (animate) => animate('[data-subject]', { opacity: [0, 1], [axis]: [sign * d, 0] }, { ...toTransition(params), ...loopOptions(loop, 0.8) }),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <div ref={scope} className="overflow-hidden p-4">
-      <Specimen data-subject />
-    </div>
-  )
-}
 
 export const slideIn = defineAnimation({
   id: 'slide-in',
@@ -113,16 +62,15 @@ export const slideIn = defineAnimation({
     distance: { type: 'number', label: 'Distância', min: 8, max: 200, unit: 'px' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: SlideIn,
-  code: (p) => {
-    const axis = p.direction === 'left' || p.direction === 'right' ? 'x' : 'y'
-    const sign = p.direction === 'left' || p.direction === 'up' ? '-' : ''
-    return `<motion.div
-  initial={{ opacity: 0, ${axis}: ${sign}${p.distance} }}
-  animate={{ opacity: 1, ${axis}: 0 }}
-  transition={${transitionCode(p)}}
-/>`
-  },
+  ...fromSpec(
+    (p) => {
+      const axis = p.direction === 'left' || p.direction === 'right' ? 'x' : 'y'
+      const sign = p.direction === 'left' || p.direction === 'up' ? -1 : 1
+      return { keyframes: { opacity: [0, 1], [axis]: [sign * Number(p.distance), 0] }, transition: toTransition(p) }
+    },
+    // The demo slides in from beyond a clipped edge, as a panel would.
+    () => ({ frameClassName: 'overflow-hidden p-4' }),
+  ),
 })
 
 const listItems = ['Tokens exportados', 'Prévia atualizada', 'Trecho salvo', 'Referência adicionada', 'Tema alterado']

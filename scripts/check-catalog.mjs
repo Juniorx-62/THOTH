@@ -160,6 +160,11 @@ try {
   const ex = await vite.ssrLoadModule('/src/features/export/index.ts')
   const lazy = await vite.ssrLoadModule('/src/catalog/animations/definitions/code-defaults.ts')
   await lazy.lazySources.loadAll()
+  // A real-file effect (fromFile) writes the demo's props into its code: one it cannot write is a gap.
+  for (const a of catalog.animations) a.code(a.defaults)
+  for (const m of lazy.missingDefaults())
+    errors.push(`animação ${m}: a prévia passa essa propriedade, mas o arquivo não tem a linha "  nome = valor," que o código copiado reescreveria (code-defaults.ts, withDefaults)`)
+
   const stale = new Set()
   for (const key of [...refs, ...catalog.animations.map((a) => `animation:${a.id}`)]) {
     const stored = report.results[key]

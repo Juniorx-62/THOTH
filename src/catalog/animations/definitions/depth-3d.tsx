@@ -3,6 +3,7 @@ import { defineAnimation, toneOptions } from '../../define'
 import { toTransition, transitionCode } from '../runtime'
 import type { AnimationDemoProps } from '../../types'
 import { lazySource, raw, withDefaults } from './code-defaults'
+import { fromFile } from '../source'
 import { Button3D } from '../interactive/Button3D'
 import { DepthParallax } from '../interactive/DepthParallax'
 import { FanCards } from '../interactive/FanCards'
@@ -43,21 +44,6 @@ const art = (id: string) => holoArt[id] ?? holoArt['canyon-estrelas']
 
 /* ----------------------------------------------------------- Holo card */
 
-function HoloDemo({ params }: AnimationDemoProps) {
-  const id = String(params.photo)
-  return (
-    <HoloCard
-      image={holoImage(id)}
-      alt={art(id).alt}
-      title={art(id).title}
-      maxTilt={Number(params.max)}
-      foil={Number(params.foil)}
-      glare={Number(params.glare)}
-      className="@3xl:w-52"
-    />
-  )
-}
-
 export const holoCard = defineAnimation({
   id: 'holo-card',
   name: 'Cartão holográfico',
@@ -75,9 +61,10 @@ export const holoCard = defineAnimation({
     glare: { type: 'number', label: 'Reflexo de luz', min: 0, max: 1, step: 0.05, description: 'Mancha de luz que fica sob o cursor.' },
     photo: { type: 'select', label: 'Foto', options: Object.entries(holoArt).map(([value, a]) => ({ value, label: a.label })) },
   },
-  Demo: HoloDemo,
-  code: (p) =>
-    withDefaults(holoSource, {
+  ...fromFile({
+    source: holoSource,
+    Component: HoloCard,
+    props: (p) => ({
       image: holoImage(String(p.photo)),
       alt: art(String(p.photo)).alt,
       title: art(String(p.photo)).title,
@@ -85,6 +72,8 @@ export const holoCard = defineAnimation({
       foil: Number(p.foil),
       glare: Number(p.glare),
     }),
+    stage: () => ({ className: '@3xl:w-52' }),
+  }),
   reference: { label: 'MDN: mix-blend-mode', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/mix-blend-mode' },
 })
 

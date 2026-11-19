@@ -8,6 +8,7 @@
 - As pastas de `src/` seguem as [regras de dependência](ARCHITECTURE.md#regras-de-dependência), conferidas por `npm run check:deps`.
 - Nada de dados de demonstração apresentados como métricas do usuário. Dados de exemplo nas prévias são identificados como tal ("dados de exemplo").
 - Nenhum botão sem ação, nenhum controle decorativo.
+- Os documentos que continuam valendo (README, `docs/` e skills) não citam contagens do catálogo ("N componentes", "N categorias"): descreva o que existe, não quanto existe. Quando a interface ou o SEO precisam de um número, ele é calculado do catálogo. Números que registram uma medição (auditorias, histórico, resultados de uma verificação) ficam como estão, porque mostram como o projeto estava numa data.
 
 ## Estilo
 

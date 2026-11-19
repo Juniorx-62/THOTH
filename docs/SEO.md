@@ -10,7 +10,7 @@ Convenções deste documento: **medido** é o que foi observado com ferramenta (
 
 ### O produto
 
-O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: 82 componentes React (Tailwind CSS), 85 componentes em HTML, CSS e JavaScript puro (Kit HTML), 66 animações, 25 modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
+O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: componentes React (Tailwind CSS), componentes em HTML, CSS e JavaScript puro (Kit HTML), animações, modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
 
 **Público:** pessoas que desenvolvem e desenham interfaces e leem em português, de iniciantes (a interface explica os termos) a profissionais que querem copiar uma peça pronta e acessível.
 
@@ -84,7 +84,7 @@ Medido no site publicado antes das mudanças (HTML servido, cabeçalhos HTTP e L
 
 ## 4. Estratégia adotada
 
-- **O catálogo é a fonte da verdade.** Título, descrição, canonical, dados estruturados, sitemap e `llms.txt` são gerados dos próprios registros do catálogo (`src/features/seo`). Uma peça nova já entra no sitemap com título e descrição próprios; nada fica desatualizado e as contagens ("73 componentes") são calculadas.
+- **O catálogo é a fonte da verdade.** Título, descrição, canonical, dados estruturados, sitemap e `llms.txt` são gerados dos próprios registros do catálogo (`src/features/seo`). Uma peça nova já entra no sitemap com título e descrição próprios; nada fica desatualizado e as contagens ("N componentes") são calculadas.
 - **Uma intenção por página, sem canibalização.** As seções miram termos amplos ("componentes react", "componentes html css js", "animações", "modelos de tela"); cada item mira "nome da peça + tecnologia". React (`/components`) e HTML puro (`/kit`) se separam pelo modificador de tecnologia, e a Área de testes sai do índice para não competir com a página do componente.
 - **Técnico primeiro.** Descoberta e canonicalização (P0/P1), depois Core Web Vitals, depois conteúdo e GEO.
 - **Nada inventado.** Os dados estruturados só descrevem o que está visível na página. Sem avaliações, preços, autoria ou volumes de busca inventados.

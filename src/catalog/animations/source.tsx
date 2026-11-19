@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import type { AnimationDefinition, AnimationDemoProps, AnimationParams } from '../types'
+import type { AnimationDemoProps, AnimationParams, AnimationSource } from '../types'
 import { withDefaults, type LazySource } from './definitions/code-defaults'
 import { printTransition, printValue } from './print'
 import { loopOptions, useTimeline } from './runtime'
@@ -20,7 +20,7 @@ import { Specimen } from './specimen'
  *   as its default values (withDefaults).
  */
 
-export type AnimationSource = Pick<AnimationDefinition, 'Demo' | 'code'> & Partial<Pick<AnimationDefinition, 'html' | 'example'>>
+export type { AnimationSource }
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -106,7 +106,7 @@ export function fromSpec(spec: (p: AnimationParams) => ElementSpec, stage?: (p: 
       element
     )
   }
-  return { Demo: SpecDemo, code: (p) => printSpec(spec(p)) }
+  return { Demo: SpecDemo, code: (p) => printSpec(spec(p)) } as AnimationSource
 }
 
 /* -------------------------------------------------------------------- css */
@@ -161,7 +161,7 @@ export function fromCss({ css, html }: { css: (p: AnimationParams) => string; ht
       </div>
     )
   }
-  return { Demo: CssDemo, code: css, html }
+  return { Demo: CssDemo, code: css, html } as AnimationSource
 }
 
 /* ------------------------------------------------------------------- file */
@@ -190,7 +190,7 @@ export function fromFile<P>({ source, Component, props, stage, Frame, paused, lo
     const el = <Component key={iteration} {...(props(params) as P)} {...(stage?.(params) as P)} {...lab} />
     return Frame ? <Frame params={params}>{el}</Frame> : el
   }
-  return { Demo: FileDemo, code: (p) => withDefaults(source, props(p) as Record<string, unknown>), ...(example ? { example } : {}) }
+  return { Demo: FileDemo, code: (p) => withDefaults(source, props(p) as Record<string, unknown>), ...(example ? { example } : {}) } as AnimationSource
 }
 
 /* ----------------------------------------------------------------- repeat */

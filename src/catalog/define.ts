@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
-import type { AnimationDefinition, ComponentDefinition, ControlOption, LayoutDefinition } from './types'
+import type { AnimationDefinition, AnimationInput, ComponentDefinition, ControlOption, LayoutDefinition } from './types'
 
 /** Identity helpers — give definitions full type inference for their props. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function defineComponent<P extends Record<string, any>>(def: ComponentDefinition<P>): ComponentDefinition<P> {
   return def
 }
-export const defineAnimation = (def: AnimationDefinition) => def
+/** An animation with one source (animations/source.tsx): the demo runs the code people copy. */
+export const defineAnimation = (def: AnimationInput): AnimationDefinition => def
 export const defineLayout = (def: LayoutDefinition) => def
 
 /**

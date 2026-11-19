@@ -149,6 +149,19 @@ export interface AnimationDefinition {
 /* Layouts                                                                 */
 /* ---------------------------------------------------------------------- */
 
+declare const animationSource: unique symbol
+
+/**
+ * What fromSpec, fromCss and fromFile (animations/source.tsx) return: the demo
+ * and the code made from one source. Only they produce it, so a definition
+ * cannot write a Demo and a code string side by side.
+ */
+export type AnimationSource = Pick<AnimationDefinition, 'Demo' | 'code'> &
+  Partial<Pick<AnimationDefinition, 'html' | 'example'>> & { readonly [animationSource]: true }
+
+/** What defineAnimation takes: everything but the demo and the code, plus one source. */
+export type AnimationInput = Omit<AnimationDefinition, 'Demo' | 'code' | 'html' | 'example'> & AnimationSource
+
 export interface LayoutRegion {
   name: string
   detail: string

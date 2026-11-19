@@ -1,17 +1,17 @@
-import { useState } from 'react'
+import { cloneElement, isValidElement, useState, type ReactNode } from 'react'
 import { defineAnimation, toneOptions } from '../../define'
-import { toTransition, transitionCode } from '../runtime'
-import type { AnimationDemoProps } from '../../types'
-import { lazySource, raw, withDefaults } from './code-defaults'
+import { toTransition } from '../runtime'
+import type { AnimationParams } from '../../types'
+import { lazySource } from './code-defaults'
 import { fromFile } from '../source'
-import { Button3D } from '../interactive/Button3D'
+import { Button3D, type Button3DProps } from '../interactive/Button3D'
 import { DepthParallax } from '../interactive/DepthParallax'
 import { FanCards } from '../interactive/FanCards'
 import { HoloCard } from '../interactive/HoloCard'
 import { PageTurn } from '../interactive/PageTurn'
 import { PhotoCube } from '../interactive/PhotoCube'
-import { RingCarousel, defaultPhotos as ringPhotos } from '../interactive/RingCarousel'
-import { TagSphere, defaultTags as sphereTags } from '../interactive/TagSphere'
+import { RingCarousel } from '../interactive/RingCarousel'
+import { TagSphere } from '../interactive/TagSphere'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const buttonSource = lazySource(() => import('../interactive/Button3D.tsx?raw'))
@@ -31,6 +31,12 @@ const sphereSource = lazySource(() => import('../interactive/TagSphere.tsx?raw')
  */
 
 const ADDED = '2026-11-15T23:00:00Z'
+
+/** The page's transition without a zero delay, so the code reads like the component's own default. */
+function transitionOf(p: AnimationParams) {
+  const { delay, ...rest } = toTransition(p)
+  return delay ? { ...rest, delay } : rest
+}
 
 /** Portrait photos (600 × 800) for the holographic card. */
 const holoArt: Record<string, { label: string; title: string; alt: string }> = {
@@ -79,19 +85,6 @@ export const holoCard = defineAnimation({
 
 /* ------------------------------------------------------- Ring carousel */
 
-function RingDemo({ params }: AnimationDemoProps) {
-  return (
-    <RingCarousel
-      photos={ringPhotos.slice(0, Number(params.count))}
-      perspective={Number(params.perspective)}
-      tilt={Number(params.tilt)}
-      inertia={Boolean(params.inertia)}
-      transition={toTransition(params)}
-      className="@3xl:w-[540px]"
-    />
-  )
-}
-
 export const ringCarousel = defineAnimation({
   id: 'ring-carousel',
   name: 'Carrossel em anel 3D',
@@ -111,25 +104,22 @@ export const ringCarousel = defineAnimation({
     inertia: { type: 'boolean', label: 'Inércia ao soltar', description: 'Depois de um arraste rápido, o anel gira mais um pouco antes de parar.' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 },
   },
-  Demo: RingDemo,
-  code: (p) =>
-    withDefaults(ringSource, {
-      photos: raw(`defaultPhotos.slice(0, ${Number(p.count)})`),
+  ...fromFile({
+    source: ringSource,
+    Component: RingCarousel,
+    props: (p) => ({
+      count: Number(p.count),
       perspective: Number(p.perspective),
       tilt: Number(p.tilt),
       inertia: Boolean(p.inertia),
-      transition: raw(transitionCode(p)),
+      transition: transitionOf(p),
     }),
+    stage: () => ({ className: '@3xl:w-[540px]' }),
+  }),
   reference: { label: 'MDN: transform-style', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/transform-style' },
 })
 
 /* --------------------------------------------------------------- Cube */
-
-function CubeDemo({ params }: AnimationDemoProps) {
-  return (
-    <PhotoCube size={Number(params.size)} perspective={Number(params.perspective)} inertia={Boolean(params.inertia)} transition={toTransition(params)} />
-  )
-}
 
 export const photoCube = defineAnimation({
   id: 'cube-3d',
@@ -149,22 +139,20 @@ export const photoCube = defineAnimation({
     inertia: { type: 'boolean', label: 'Inércia ao soltar', description: 'Depois de um arraste rápido, o cubo gira mais um pouco antes de parar.' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 },
   },
-  Demo: CubeDemo,
-  code: (p) =>
-    withDefaults(cubeSource, {
+  ...fromFile({
+    source: cubeSource,
+    Component: PhotoCube,
+    props: (p) => ({
       size: Number(p.size),
       perspective: Number(p.perspective),
       inertia: Boolean(p.inertia),
-      transition: raw(transitionCode(p)),
+      transition: transitionOf(p),
     }),
+  }),
   reference: { label: 'MDN: backface-visibility', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/backface-visibility' },
 })
 
 /* ------------------------------------------------------ Depth parallax */
-
-function ParallaxDemo({ params }: AnimationDemoProps) {
-  return <DepthParallax depth={Number(params.depth)} tilt={Number(params.tilt)} className="@3xl:w-[440px]" />
-}
 
 export const depthParallax = defineAnimation({
   id: 'depth-parallax',
@@ -181,16 +169,16 @@ export const depthParallax = defineAnimation({
     depth: { type: 'number', label: 'Profundidade', min: 0, max: 24, unit: 'px', description: 'Quanto a camada da frente se desloca. O fundo anda no sentido contrário, e é essa diferença que dá a profundidade.' },
     tilt: { type: 'number', label: 'Inclinação da cena', min: 0, max: 12, unit: '°' },
   },
-  Demo: ParallaxDemo,
-  code: (p) => withDefaults(parallaxSource, { depth: Number(p.depth), tilt: Number(p.tilt) }),
+  ...fromFile({
+    source: parallaxSource,
+    Component: DepthParallax,
+    props: (p) => ({ depth: Number(p.depth), tilt: Number(p.tilt) }),
+    stage: () => ({ className: '@3xl:w-[440px]' }),
+  }),
   reference: { label: 'Motion: useSpring', url: 'https://motion.dev/docs/react-use-spring' },
 })
 
 /* ------------------------------------------------------------ Page turn */
-
-function PageDemo({ params }: AnimationDemoProps) {
-  return <PageTurn perspective={Number(params.perspective)} shadow={Number(params.shadow)} transition={toTransition(params)} className="@3xl:w-[400px]" />
-}
 
 export const pageTurn = defineAnimation({
   id: 'page-turn',
@@ -209,16 +197,16 @@ export const pageTurn = defineAnimation({
     shadow: { type: 'number', label: 'Sombra da página', min: 0, max: 1, step: 0.05, description: 'Sombra que a folha projeta enquanto vira.' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 },
   },
-  Demo: PageDemo,
-  code: (p) => withDefaults(pageSource, { perspective: Number(p.perspective), shadow: Number(p.shadow), transition: raw(transitionCode(p)) }),
+  ...fromFile({
+    source: pageSource,
+    Component: PageTurn,
+    props: (p) => ({ perspective: Number(p.perspective), shadow: Number(p.shadow), transition: transitionOf(p) }),
+    stage: () => ({ className: '@3xl:w-[400px]' }),
+  }),
   reference: { label: 'MDN: perspective', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/perspective' },
 })
 
 /* ----------------------------------------------------------- Tag sphere */
-
-function SphereDemo({ params }: AnimationDemoProps) {
-  return <TagSphere tags={sphereTags.slice(0, Number(params.count))} radius={Number(params.radius)} speed={Number(params.speed)} />
-}
 
 export const tagSphere = defineAnimation({
   id: 'tag-sphere',
@@ -236,17 +224,15 @@ export const tagSphere = defineAnimation({
     speed: { type: 'number', label: 'Velocidade', min: 0.2, max: 2.5, step: 0.1 },
     count: { type: 'number', label: 'Quantidade de etiquetas', min: 8, max: 24 },
   },
-  Demo: SphereDemo,
-  code: (p) =>
-    withDefaults(sphereSource, { tags: raw(`defaultTags.slice(0, ${Number(p.count)})`), radius: Number(p.radius), speed: Number(p.speed) }),
+  ...fromFile({
+    source: sphereSource,
+    Component: TagSphere,
+    props: (p) => ({ count: Number(p.count), radius: Number(p.radius), speed: Number(p.speed) }),
+  }),
   reference: { label: 'MDN: requestAnimationFrame', url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/Window/requestAnimationFrame' },
 })
 
 /* ------------------------------------------------------------ Fan cards */
-
-function FanDemo({ params }: AnimationDemoProps) {
-  return <FanCards spread={Number(params.spread)} lift={Number(params.lift)} twist={Number(params.twist)} transition={toTransition(params)} />
-}
 
 export const fanCards = defineAnimation({
   id: 'fan-cards',
@@ -266,25 +252,22 @@ export const fanCards = defineAnimation({
     twist: { type: 'number', label: 'Giro em 3D', min: 0, max: 20, unit: '°', description: 'Quanto cada cartão vira de lado, como numa mão de cartas.' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.6, step: 0.05 },
   },
-  Demo: FanDemo,
-  code: (p) =>
-    withDefaults(fanSource, { spread: Number(p.spread), lift: Number(p.lift), twist: Number(p.twist), transition: raw(transitionCode({ ...p, delay: 0 })) }),
+  ...fromFile({
+    source: fanSource,
+    Component: FanCards,
+    props: (p) => ({ spread: Number(p.spread), lift: Number(p.lift), twist: Number(p.twist), transition: transitionOf(p) }),
+  }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })
 
 /* ------------------------------------------------------------ 3D button */
 
-function ButtonDemo({ params }: AnimationDemoProps) {
+/** The demo's cart: each press of the button adds an item, and a status line reads the count. */
+function CartFrame({ children }: { children: ReactNode }) {
   const [items, setItems] = useState(0)
   return (
     <div className="flex flex-col items-center gap-4">
-      <Button3D
-        depth={Number(params.depth)}
-        tone={String(params.tone) as 'primary' | 'accent' | 'secondary'}
-        tilt={Boolean(params.tilt)}
-        transition={toTransition(params)}
-        onPress={() => setItems((n) => n + 1)}
-      />
+      {isValidElement<Button3DProps>(children) ? cloneElement(children, { onPress: () => setItems((n) => n + 1) }) : children}
       <p role="status" className="text-sm text-fg-muted tabular-nums">
         {items === 0 ? 'Carrinho vazio' : items === 1 ? '1 item no carrinho' : `${items} itens no carrinho`}
       </p>
@@ -310,8 +293,16 @@ export const button3d = defineAnimation({
     tilt: { type: 'boolean', label: 'Inclinar onde você aperta', description: 'A face afunda mais do lado em que o dedo ou o mouse apertou.' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: ButtonDemo,
-  code: (p) =>
-    withDefaults(buttonSource, { depth: Number(p.depth), tone: String(p.tone), tilt: Boolean(p.tilt), transition: raw(transitionCode(p)) }),
+  ...fromFile({
+    source: buttonSource,
+    Component: Button3D,
+    props: (p) => ({
+      depth: Number(p.depth),
+      tone: String(p.tone) as Button3DProps['tone'],
+      tilt: Boolean(p.tilt),
+      transition: transitionOf(p),
+    }),
+    Frame: CartFrame,
+  }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })

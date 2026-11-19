@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { cloneElement, isValidElement, useEffect, useRef, useState, type ReactNode } from 'react'
 import { defineAnimation } from '../../define'
-import type { AnimationDemoProps } from '../../types'
-import { lazySource, withDefaults } from './code-defaults'
-import { ContainerScroll } from '../interactive/ContainerScroll'
+import { lazySource } from './code-defaults'
+import { fromFile } from '../source'
+import { printValue } from '../print'
+import { ContainerScroll, type ContainerScrollProps } from '../interactive/ContainerScroll'
 import { ImageTrail, type TrailImage } from '../interactive/ImageTrail'
 import { PathMarquee } from '../interactive/PathMarquee'
 
@@ -16,24 +17,42 @@ const pathMarqueeSource = lazySource(() => import('../interactive/PathMarquee.ts
  * screen that straightens up with the scroll, photos that trail the cursor
  * and a marquee that runs along a curve. Like the 3D batch, each demo
  * renders the self-contained component that the code panel shows, with the
- * current settings as its defaults.
+ * current settings as its defaults. The usage examples print the very data
+ * the demos stage (photos, texts, figures), so the two cannot drift apart.
  */
 
 const ADDED = '2026-11-17T18:00:00Z'
 
+/** A list as code, one item per line; `pad` is the indentation of the closing bracket. */
+const printList = (items: unknown[], pad: string) => `[\n${items.map((item) => `${pad}  ${printValue(item)},`).join('\n')}\n${pad}]`
+
 /* --------------------------------------------------- Container scroll */
 
-const SALES = [38, 52, 45, 61, 58, 72, 66, 80, 74, 88, 83, 95]
+/** What the demo's screen shows: a small store dashboard. */
+const DASHBOARD = {
+  label: 'Painel de uma loja: receita, pedidos e vendas por mês',
+  store: 'Loja Aurora',
+  nav: ['Início', 'Pedidos', 'Produtos', 'Clientes', 'Relatórios'],
+  greeting: 'Bom dia, Ana',
+  period: 'Resumo de novembro',
+  kpis: [
+    ['Receita', 'R$ 48,3 mil', '+18%'],
+    ['Pedidos', '1.284', '+9%'],
+    ['Ticket médio', 'R$ 37,60', '+4%'],
+  ],
+  chart: 'Vendas por mês',
+  sales: [38, 52, 45, 61, 58, 72, 66, 80, 74, 88, 83, 95],
+}
 
-/** A small live dashboard for the screen: theme tokens, so it follows light and dark. */
+/** A small live dashboard for the screen: theme tokens, so it follows light and dark. DASHBOARD_JSX is its code. */
 function DashboardScreen() {
   return (
-    <div role="img" aria-label="Painel de uma loja: receita, pedidos e vendas por mês" className="@container flex size-full gap-4 bg-background p-4 text-left text-fg">
+    <div role="img" aria-label={DASHBOARD.label} className="@container flex size-full gap-4 bg-background p-4 text-left text-fg">
       <div className="hidden w-40 shrink-0 flex-col gap-1 @2xl:flex">
         <span className="mb-3 flex items-center gap-2 text-sm font-semibold">
-          <span className="size-6 rounded-md bg-primary" /> Loja Aurora
+          <span className="size-6 rounded-md bg-primary" /> {DASHBOARD.store}
         </span>
-        {['Início', 'Pedidos', 'Produtos', 'Clientes', 'Relatórios'].map((label, i) => (
+        {DASHBOARD.nav.map((label, i) => (
           <span key={label} className={`rounded-md px-2 py-1.5 text-sm ${i === 0 ? 'bg-muted font-medium text-fg' : 'text-fg-muted'}`}>
             {label}
           </span>
@@ -41,15 +60,11 @@ function DashboardScreen() {
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div>
-          <p className="text-lg font-semibold">Bom dia, Ana</p>
-          <p className="text-xs text-fg-muted">Resumo de novembro</p>
+          <p className="text-lg font-semibold">{DASHBOARD.greeting}</p>
+          <p className="text-xs text-fg-muted">{DASHBOARD.period}</p>
         </div>
         <div className="grid grid-cols-2 gap-3 @xl:grid-cols-3">
-          {[
-            ['Receita', 'R$ 48,3 mil', '+18%'],
-            ['Pedidos', '1.284', '+9%'],
-            ['Ticket médio', 'R$ 37,60', '+4%'],
-          ].map(([label, value, delta], i) => (
+          {DASHBOARD.kpis.map(([label, value, delta], i) => (
             <div key={label} className={`rounded-xl border border-border bg-surface p-3 ${i === 2 ? 'hidden @xl:block' : ''}`}>
               <p className="text-xs text-fg-muted">{label}</p>
               <p className="mt-1 text-lg font-semibold tabular-nums">{value}</p>
@@ -58,9 +73,9 @@ function DashboardScreen() {
           ))}
         </div>
         <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-border bg-surface p-3">
-          <p className="text-xs text-fg-muted">Vendas por mês</p>
+          <p className="text-xs text-fg-muted">{DASHBOARD.chart}</p>
           <div className="mt-3 flex min-h-0 flex-1 items-end gap-1.5">
-            {SALES.map((h, i) => (
+            {DASHBOARD.sales.map((h, i) => (
               <span key={i} className="flex-1 rounded-t-sm bg-primary" style={{ height: `${h}%`, opacity: 0.45 + (h / 100) * 0.55 }} />
             ))}
           </div>
@@ -70,45 +85,55 @@ function DashboardScreen() {
   )
 }
 
-const DASHBOARD_JSX = `<div className="@container flex size-full gap-4 bg-background p-4 text-left text-fg">
+/** DashboardScreen as code for the usage example: the same markup, printed from the same data. */
+const DASHBOARD_JSX = `<div role="img" aria-label="${DASHBOARD.label}" className="@container flex size-full gap-4 bg-background p-4 text-left text-fg">
+    <div className="hidden w-40 shrink-0 flex-col gap-1 @2xl:flex">
+      <span className="mb-3 flex items-center gap-2 text-sm font-semibold">
+        <span className="size-6 rounded-md bg-primary" /> ${DASHBOARD.store}
+      </span>
+      {${printValue(DASHBOARD.nav)}.map((label, i) => (
+        <span key={label} className={\`rounded-md px-2 py-1.5 text-sm \${i === 0 ? 'bg-muted font-medium text-fg' : 'text-fg-muted'}\`}>
+          {label}
+        </span>
+      ))}
+    </div>
     <div className="flex min-w-0 flex-1 flex-col gap-3">
       <div>
-        <p className="text-lg font-semibold">Bom dia, Ana</p>
-        <p className="text-xs text-fg-muted">Resumo de novembro</p>
+        <p className="text-lg font-semibold">${DASHBOARD.greeting}</p>
+        <p className="text-xs text-fg-muted">${DASHBOARD.period}</p>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-border bg-surface p-3">
-          <p className="text-xs text-fg-muted">Receita</p>
-          <p className="mt-1 text-lg font-semibold">R$ 48,3 mil</p>
-        </div>
-        <div className="rounded-xl border border-border bg-surface p-3">
-          <p className="text-xs text-fg-muted">Pedidos</p>
-          <p className="mt-1 text-lg font-semibold">1.284</p>
-        </div>
-      </div>
-      <div className="flex flex-1 items-end gap-1.5 rounded-xl border border-border bg-surface p-3">
-        {[38, 52, 45, 61, 58, 72, 66, 80, 74, 88, 83, 95].map((h, i) => (
-          <span key={i} className="flex-1 rounded-t-sm bg-primary" style={{ height: \`\${h}%\` }} />
+      <div className="grid grid-cols-2 gap-3 @xl:grid-cols-3">
+        {${printList(DASHBOARD.kpis, '        ')}.map(([label, value, delta], i) => (
+          <div key={label} className={\`rounded-xl border border-border bg-surface p-3 \${i === 2 ? 'hidden @xl:block' : ''}\`}>
+            <p className="text-xs text-fg-muted">{label}</p>
+            <p className="mt-1 text-lg font-semibold tabular-nums">{value}</p>
+            <p className="text-xs text-success">{delta}</p>
+          </div>
         ))}
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-border bg-surface p-3">
+        <p className="text-xs text-fg-muted">${DASHBOARD.chart}</p>
+        <div className="mt-3 flex min-h-0 flex-1 items-end gap-1.5">
+          {${printValue(DASHBOARD.sales)}.map((h, i) => (
+            <span key={i} className="flex-1 rounded-t-sm bg-primary" style={{ height: \`\${h}%\`, opacity: 0.45 + (h / 100) * 0.55 }} />
+          ))}
+        </div>
       </div>
     </div>
   </div>`
 
-const SCROLL_TITLE = (
-  <h2 className="pb-12 text-2xl font-semibold text-fg-muted">
-    Conheça o poder das
-    <span className="mt-1 block text-4xl font-bold tracking-tight text-fg">animações com rolagem</span>
-  </h2>
-)
+const SCROLL_TITLE = { lead: 'Conheça o poder das', main: 'animações com rolagem' }
+const SCROLL_TITLE_CLASS = { h2: 'pb-12 text-2xl font-semibold text-fg-muted', span: 'mt-1 block text-4xl font-bold tracking-tight text-fg' }
 
 /** Layout size of the page shown in the preview: a laptop window, or a phone on narrow stages. */
 const WINDOW = { wide: { w: 1280, h: 800 }, narrow: { w: 390, h: 640 } }
 
 /**
  * The effect belongs to a whole page, so the preview is a small window: a
- * page of real size (with its own scroll) drawn at the scale that fits.
+ * page of real size (with its own scroll) drawn at the scale that fits. The
+ * component follows that page's scroll instead of the browser window's.
  */
-function ContainerScrollDemo({ params }: AnimationDemoProps) {
+function PreviewWindow({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null)
   const page = useRef<HTMLDivElement>(null)
   const [view, setView] = useState({ ...WINDOW.wide, k: 0.4375 })
@@ -141,9 +166,7 @@ function ContainerScrollDemo({ params }: AnimationDemoProps) {
         className="absolute top-0 left-0 origin-top-left overflow-y-auto outline-none"
         style={{ width: view.w, height: view.h, transform: `scale(${view.k})` }}
       >
-        <ContainerScroll title={SCROLL_TITLE} tilt={Number(params.tilt)} rise={Number(params.rise)} lag={params.delay} scrollContainer={page}>
-          <DashboardScreen />
-        </ContainerScroll>
+        {isValidElement<ContainerScrollProps>(children) ? cloneElement(children, { scrollContainer: page }) : children}
       </div>
     </div>
   )
@@ -166,18 +189,31 @@ export const containerScroll = defineAnimation({
     tilt: { type: 'number', label: 'Inclinação inicial', min: 0, max: 45, unit: '°', description: 'Quanto a tela começa deitada para trás.' },
     rise: { type: 'number', label: 'Subida do título', min: 0, max: 200, step: 10, unit: 'px' },
   },
-  Demo: ContainerScrollDemo,
-  example: () => `<ContainerScroll
+  ...fromFile({
+    source: containerScrollSource,
+    Component: ContainerScroll,
+    props: (p) => ({ tilt: Number(p.tilt), rise: Number(p.rise), lag: Number(p.delay) }),
+    stage: () => ({
+      title: (
+        <h2 className={SCROLL_TITLE_CLASS.h2}>
+          {SCROLL_TITLE.lead}
+          <span className={SCROLL_TITLE_CLASS.span}>{SCROLL_TITLE.main}</span>
+        </h2>
+      ),
+      children: <DashboardScreen />,
+    }),
+    Frame: PreviewWindow,
+    example: () => `<ContainerScroll
   title={
-    <h2 className="pb-12 text-2xl font-semibold text-fg-muted">
-      Conheça o poder das
-      <span className="mt-1 block text-4xl font-bold tracking-tight text-fg">animações com rolagem</span>
+    <h2 className="${SCROLL_TITLE_CLASS.h2}">
+      ${SCROLL_TITLE.lead}
+      <span className="${SCROLL_TITLE_CLASS.span}">${SCROLL_TITLE.main}</span>
     </h2>
   }
 >
   ${DASHBOARD_JSX}
 </ContainerScroll>`,
-  code: (p) => withDefaults(containerScrollSource, { tilt: Number(p.tilt), rise: Number(p.rise), lag: Number(p.delay) }),
+  }),
   reference: { label: '21st.dev: Container Scroll Animation', url: 'https://21st.dev/@manuarora700/components/container-scroll-animation' },
 })
 
@@ -193,22 +229,12 @@ const TRAIL_PHOTOS: TrailImage[] = [
   { src: '/fotos/produtos/camiseta-areia-frente-p.webp' },
 ]
 
-function ImageTrailDemo({ params }: AnimationDemoProps) {
-  return (
-    <ImageTrail
-      images={TRAIL_PHOTOS}
-      interval={Number(params.interval)}
-      size={Number(params.size)}
-      rotation={Number(params.rotation)}
-      newOnTop={Boolean(params.newOnTop)}
-      className="grid h-72 w-[min(560px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface"
-    >
-      <p className="px-6 text-center select-none">
-        <span className="block text-sm font-medium text-fg-muted">Coleção 2027</span>
-        <span className="block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-4xl font-bold tracking-tight text-transparent">Novidades</span>
-      </p>
-    </ImageTrail>
-  )
+/** The area the photos trail over, and the title on top of it. */
+const TRAIL_AREA = 'grid h-72 w-[min(560px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface'
+const TRAIL_TITLE = {
+  p: 'px-6 text-center select-none',
+  kicker: { text: 'Coleção 2027', className: 'block text-sm font-medium text-fg-muted' },
+  title: { text: 'Novidades', className: 'block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-4xl font-bold tracking-tight text-transparent' },
 }
 
 export const imageTrail = defineAnimation({
@@ -230,26 +256,30 @@ export const imageTrail = defineAnimation({
     rotation: { type: 'number', label: 'Giro', min: 0, max: 45, unit: '°', description: 'Cada foto gira até esse ângulo, para um lado ou para o outro.' },
     newOnTop: { type: 'boolean', label: 'Fotos novas por cima' },
   },
-  Demo: ImageTrailDemo,
-  example: () => `<ImageTrail
-  images={[
-    { src: '/fotos/produtos/relogio-p.webp' },
-    { src: '/fotos/produtos/camiseta-azul-anil-frente-p.webp' },
-    { src: '/fotos/produtos/oculos-de-sol-p.webp' },
-    { src: '/fotos/produtos/caneca-p.webp' },
-    { src: '/fotos/produtos/mochila-p.webp' },
-  ]}
-  className="grid h-72 w-full max-w-xl place-items-center rounded-2xl border border-border bg-surface"
->
-  <p className="text-4xl font-bold tracking-tight text-fg">Novidades</p>
-</ImageTrail>`,
-  code: (p) =>
-    withDefaults(imageTrailSource, {
-      interval: Number(p.interval),
-      size: Number(p.size),
-      rotation: Number(p.rotation),
-      newOnTop: Boolean(p.newOnTop),
+  ...fromFile({
+    source: imageTrailSource,
+    Component: ImageTrail,
+    props: (p) => ({ interval: Number(p.interval), size: Number(p.size), rotation: Number(p.rotation), newOnTop: Boolean(p.newOnTop) }),
+    stage: () => ({
+      images: TRAIL_PHOTOS,
+      className: TRAIL_AREA,
+      children: (
+        <p className={TRAIL_TITLE.p}>
+          <span className={TRAIL_TITLE.kicker.className}>{TRAIL_TITLE.kicker.text}</span>
+          <span className={TRAIL_TITLE.title.className}>{TRAIL_TITLE.title.text}</span>
+        </p>
+      ),
     }),
+    example: () => `<ImageTrail
+  images={${printList(TRAIL_PHOTOS, '  ')}}
+  className="${TRAIL_AREA}"
+>
+  <p className="${TRAIL_TITLE.p}">
+    <span className="${TRAIL_TITLE.kicker.className}">${TRAIL_TITLE.kicker.text}</span>
+    <span className="${TRAIL_TITLE.title.className}">${TRAIL_TITLE.title.text}</span>
+  </p>
+</ImageTrail>`,
+  }),
   reference: { label: '21st.dev: Image Trail', url: 'https://21st.dev/@danielpetho/components/image-trail' },
 })
 
@@ -260,6 +290,7 @@ const KNOT_PATH =
   'M1 209.434C58.5872 255.935 387.926 325.938 482.583 209.434C600.905 63.8051 525.516 -43.2211 427.332 19.9613C329.149 83.1436 352.902 242.723 515.041 267.302C644.752 286.966 943.56 181.94 995 156.5'
 /** Room above and below the curve for the photos, which turn with it. */
 const KNOT_VIEWBOX = '0 -40 996 360'
+const MARQUEE_CLASS = 'w-[min(680px,90vw)] max-w-full'
 
 const MARQUEE_PHOTOS = [
   { src: '/fotos/colecoes/verao-2027.webp', alt: 'Coleção Verão 2027' },
@@ -272,29 +303,10 @@ const MARQUEE_PHOTOS = [
   { src: '/fotos/colecoes/liquidacao.webp', alt: 'Liquidação' },
 ]
 
-function PathMarqueeDemo({ params, playing, iteration }: AnimationDemoProps) {
-  return (
-    <PathMarquee
-      key={iteration}
-      path={KNOT_PATH}
-      viewBox={KNOT_VIEWBOX}
-      speed={Number(params.speed)}
-      direction={params.direction === 'reverse' ? 'reverse' : 'normal'}
-      repeat={Number(params.repeat)}
-      rotate={Boolean(params.rotate)}
-      hoverSpeed={Number(params.hoverSpeed)}
-      showPath={Boolean(params.showPath)}
-      delay={params.delay}
-      paused={!playing}
-      className="w-[min(680px,90vw)] max-w-full"
-    >
-      {MARQUEE_PHOTOS.map((photo) => (
-        <div key={photo.src} className="h-12 w-16 overflow-hidden rounded-md shadow-md transition-transform duration-300 ease-in-out hover:scale-150">
-          <img src={photo.src} alt={photo.alt} draggable={false} className="size-full object-cover" />
-        </div>
-      ))}
-    </PathMarquee>
-  )
+/** Each photo on the curve: it grows under the mouse. */
+const MARQUEE_ITEM = {
+  box: 'h-12 w-16 overflow-hidden rounded-md shadow-md transition-transform duration-300 ease-in-out hover:scale-150',
+  img: 'size-full object-cover',
 }
 
 export const pathMarquee = defineAnimation({
@@ -328,34 +340,40 @@ export const pathMarquee = defineAnimation({
     rotate: { type: 'boolean', label: 'Girar com a curva' },
     showPath: { type: 'boolean', label: 'Mostrar a curva' },
   },
-  Demo: PathMarqueeDemo,
-  example: () => `<PathMarquee
-  path="${KNOT_PATH}"
-  viewBox="${KNOT_VIEWBOX}"
-  className="w-full max-w-3xl"
->
-  {[
-    { src: '/fotos/colecoes/verao-2027.webp', alt: 'Coleção Verão 2027' },
-    { src: '/fotos/colecoes/acessorios.webp', alt: 'Acessórios' },
-    { src: '/fotos/colecoes/calcados.webp', alt: 'Calçados' },
-    { src: '/fotos/colecoes/fitness.webp', alt: 'Fitness' },
-    { src: '/fotos/colecoes/basicos.webp', alt: 'Básicos' },
-    { src: '/fotos/colecoes/liquidacao.webp', alt: 'Liquidação' },
-  ].map((photo) => (
-    <div key={photo.src} className="h-12 w-16 overflow-hidden rounded-md shadow-md transition-transform duration-300 hover:scale-150">
-      <img src={photo.src} alt={photo.alt} draggable={false} className="size-full object-cover" />
-    </div>
-  ))}
-</PathMarquee>`,
-  code: (p) =>
-    withDefaults(pathMarqueeSource, {
+  ...fromFile({
+    source: pathMarqueeSource,
+    Component: PathMarquee,
+    props: (p) => ({
       speed: Number(p.speed),
-      direction: String(p.direction),
+      direction: p.direction === 'reverse' ? ('reverse' as const) : ('normal' as const),
       repeat: Number(p.repeat),
       rotate: Boolean(p.rotate),
       hoverSpeed: Number(p.hoverSpeed),
       showPath: Boolean(p.showPath),
       delay: Number(p.delay),
     }),
+    stage: () => ({
+      path: KNOT_PATH,
+      viewBox: KNOT_VIEWBOX,
+      className: MARQUEE_CLASS,
+      children: MARQUEE_PHOTOS.map((photo) => (
+        <div key={photo.src} className={MARQUEE_ITEM.box}>
+          <img src={photo.src} alt={photo.alt} draggable={false} className={MARQUEE_ITEM.img} />
+        </div>
+      )),
+    }),
+    paused: 'paused',
+    example: () => `<PathMarquee
+  path="${KNOT_PATH}"
+  viewBox="${KNOT_VIEWBOX}"
+  className="${MARQUEE_CLASS}"
+>
+  {${printList(MARQUEE_PHOTOS, '  ')}.map((photo) => (
+    <div key={photo.src} className="${MARQUEE_ITEM.box}">
+      <img src={photo.src} alt={photo.alt} draggable={false} className="${MARQUEE_ITEM.img}" />
+    </div>
+  ))}
+</PathMarquee>`,
+  }),
   reference: { label: '21st.dev: Marquee Along SVG Path', url: 'https://21st.dev/@danielpetho/components/marquee-along-svg-path' },
 })

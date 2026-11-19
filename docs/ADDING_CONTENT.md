@@ -85,7 +85,8 @@ export const pop = defineAnimation({
   tags: ['escala', 'scale'],
   addedAt: '2026-11-20T10:00:00Z',
   engine: 'motion',              // ou 'css'
-  trigger: 'timeline',           // 'hover' | 'press' | 'scroll' para demos interativas
+  trigger: 'timeline',           // 'hover' | 'press' | 'drag' | 'scroll' para demos interativas
+  // gestures: ['hover'],        // só se a demo toca sozinha e também reage ao mouse (regra abaixo)
   supportsSpring: true,
   defaults: { duration: 300, delay: 0, easing: 'emphasized', bounce: 0.3 },
   controls: { bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 } },
@@ -101,6 +102,18 @@ export const pop = defineAnimation({
 - Para a exportação React virar um componente pronto, `code` deve ser um módulo completo (imports + `export function`) ou um único `<motion.x … />` sem variáveis de fora. Trechos que dependem do componente onde entram continuam aparecendo, marcados como trecho.
 - Efeitos que se arrastam usam `trigger: 'drag'` (o cartão mostra "Arraste no exemplo"). Para mostrar o arquivo real do efeito no código, use `lazySource(() => import('../interactive/Efeito.tsx?raw'))` com `withDefaults` (veja `definitions/code-defaults.ts`): o texto só é baixado quando a página do efeito abre.
 - Na lista de animações, cada cartão toca a demo uma vez quando aparece na tela e repete enquanto o mouse estiver em cima. Se uma execução dura mais que `delay + duration` (listas em cascata, digitação), informe `cycle: (p) => …` em milissegundos. Se a animação é contínua por natureza (fundos, carregamento), use `continuous: true`.
+
+### Regra: se a demo reage ao mouse, ela reage também no cartão da lista
+
+Na lista de animações, o cartão inteiro é um link para a página da animação. Ele só entrega o mouse à demo quando a definição declara um gesto; sem isso, a demo fica inerte embaixo do link: passar o mouse, clicar ou arrastar nela não faz nada, e o clique abre a página. Toda animação nova segue isto:
+
+- **Demo que só se move com um gesto:** use o gesto como `trigger` (`'hover'`, `'press'`, `'drag'` ou `'scroll'`). O cartão mostra a dica ("Passe o mouse no exemplo", "Arraste no exemplo"…).
+- **Demo que toca sozinha (`trigger: 'timeline'`) e também reage ao ponteiro** (desacelera ou pausa com o mouse em cima, se arrasta, tem itens que crescem ou que se clicam): declare em `gestures` tudo o que ela aceita. O primeiro gesto da lista dá a dica do cartão, e a demo continua tocando sozinha. Exemplos: `gestures: ['drag', 'hover']` no letreiro em curva (`path-marquee`) e `gestures: ['hover']` no letreiro rolante (`marquee`), que pausa com o mouse em cima.
+- **O gesto precisa funcionar de verdade na demo**, e não só no código exportado. Duas armadilhas já vistas:
+  - `cssAnimation` grava `animation-play-state` no próprio elemento, e esse estilo vence classes: uma pausa por classe só vale com `!` no fim (`group-hover:[animation-play-state:paused]!`).
+  - Cópias repetidas de conteúdo (letreiros) ficam fora do leitor de tela com `aria-hidden` e fora do Tab com `tabIndex={-1}` nos elementos focáveis, nunca com `inert`: `inert` também faz a cópia ignorar o mouse e o clique.
+- **Confira no navegador:** em `/animations?category=<categoria>`, pare o mouse sobre o cartão e use o gesto na demo. Ela precisa responder como na página dela, sem abrir a página. O inspetor da skill `thoth-standards` (`node .claude/skills/thoth-standards/scripts/inspect-element.mjs animation:<id>`) avisa em "Gestos no cartão" quando uma demo automática parece reagir ao ponteiro e não declara `gestures`.
+- **No Kit HTML** a regra é a mesma, com a lista `GESTURES` (seção [Kit HTML](#kit-html-componentes-em-html-css-e-js-puro)). Nos Componentes, não: o cartão mostra a peça parada e o lugar de testar é a página dela e a Área de testes.
 
 ## Novo modelo de tela
 
@@ -131,6 +144,7 @@ npm run kit:thumbs
 
 - `kit:import` abre o site de documentação do Orthos UI num Chrome sem janela e grava `public/kit/orthos.{css,js}`, as fotos usadas pelas demos, `src/catalog/kit/items.json` (lista) e `src/catalog/kit/data/<id>.json` (detalhe de cada componente). A pasta de origem só é lida.
 - `kit:thumbs` gera as miniaturas da lista nos temas claro e escuro, em dobro da resolução para ficarem nítidas em telas retina. Passe ids para gerar só alguns (`npm run kit:thumbs -- menu dialog`).
+- **Peça animada que reage ao mouse:** a regra das animações vale aqui ([se a demo reage ao mouse, ela reage também no cartão](#regra-se-a-demo-reage-ao-mouse-ela-reage-também-no-cartão-da-lista)). O cartão mostra a demo ao vivo das peças animadas (grupo Movimento e o conjunto `ANIMATED` de `src/features/kit/KitParts.tsx`), mas só entrega o mouse a ela se o id estiver em `GESTURES`, no mesmo arquivo, com os gestos que a demo aceita (`'hover'`, `'press'`, `'drag'`; o primeiro dá a dica do cartão). Conta o efeito reagir ao ponteiro (um botão que segue o cursor, um cartão que vira no clique, uma esfera que gira ao arrastar); botões de apoio da página de demonstração (enviar um logo, tela cheia) não contam. Rolagem fica de fora: dentro do iframe do cartão, a roda do mouse continua rolando a página.
 - O vídeo da demo do player não vem do Orthos UI (o de lá tem 81 MB). O THOTH usa *Floresta no outono*, montagem de 31 s em 4K com cinco vídeos do Pexels, e a capa dela, em `public/kit/assets/video/`. O `kit:import` não mexe nesses arquivos e ajusta a demo para usá-los; o `CREDITOS.md` dessa pasta diz de onde vem cada cena e como refazer a montagem.
 - Os scripts usam o Chrome (ou o Edge) instalado; se ele estiver em outro lugar, defina `CHROME_PATH`.
 

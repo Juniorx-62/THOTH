@@ -621,6 +621,36 @@ function findBatchFile(defId) {
 
 /* ============================================================ animations */
 
+/**
+ * The gallery card hands the mouse only to demos with a gesture: their trigger, or
+ * `gestures` on an automatic one. Any other demo stays inert under the card's link.
+ * (Constants live inside: the inspection runs before the module reaches top-level ones.)
+ */
+function checkCardGestures(def, d) {
+  const GESTURES = ['hover', 'press', 'drag', 'scroll']
+  // Signs, in the demo's markup at rest, that it answers the pointer.
+  const POINTER_MARKUP = [
+    ['cursor de arrastar ou de clique', /cursor-(?:grab|grabbing|pointer|move)\b/],
+    ['estilo de hover', /(?:^|[\s"])(?:[\w-]+:)*(?:group-|peer-)?hover:/],
+    ['controle (botão, link ou campo)', /<(?:button|a|input|select|textarea)\b/],
+  ]
+  // Pointer props in the demo's own code (React events and Motion gestures).
+  const POINTER_PROPS = /\b(?:on(?:Pointer|Mouse|Touch)\w+|onClick|onWheel|onDrag\w*|whileHover|whileTap|whileDrag|onHoverStart|onTap)\s*[:=]/
+  const unknown = (def.gestures ?? []).filter((g) => !GESTURES.includes(g))
+  if (unknown.length) return err('Gestos no cartão', `gesto desconhecido em gestures: ${unknown.join(', ')} (use ${GESTURES.join(', ')})`)
+  const gestures = [...(def.trigger === 'timeline' ? [] : [def.trigger]), ...(def.gestures ?? [])]
+  if (gestures.length) return ok('Gestos no cartão', `o cartão da lista entrega o mouse à demo (${gestures.join(', ')}); a dica do cartão é a de "${gestures[0]}"`)
+  const html = ssr(React.createElement(def.Demo, { params: d, playing: false, iteration: 0, loop: false })).html ?? ''
+  const signs = POINTER_MARKUP.filter(([, re]) => re.test(html)).map(([label]) => label)
+  if (POINTER_PROPS.test(String(def.Demo))) signs.push('eventos de ponteiro no código da demo')
+  if (signs.length)
+    warn(
+      'Gestos no cartão',
+      `a demo parece reagir ao ponteiro (${signs.join('; ')}), mas é "timeline" sem gestures: no cartão da lista ela fica inerte sob o link e o mouse não chega nela. Se ela reage, declare gestures (docs/ADDING_CONTENT.md, "Nova animação")`,
+    )
+  else info('Gestos no cartão', 'só automática: no cartão a demo fica sob o link, e o clique abre a página')
+}
+
 async function inspectAnimation(m, def, report, loadBundle, load) {
   const runtime = await load('/src/catalog/animations/runtime.ts')
   const build = await load('/src/features/export/build.ts')
@@ -699,6 +729,7 @@ async function inspectAnimation(m, def, report, loadBundle, load) {
 
   // Demo renders at rest on the server
   if (checkRender('demo parada', () => React.createElement(def.Demo, { params: d, playing: false, iteration: 0, loop: false }))) ok('Renderiza no servidor (SSR)', 'Demo com os parâmetros padrão, parada')
+  checkCardGestures(def, d)
   if (def.cycle) info('Ciclo', `${def.cycle(d)} ms por execução (cycle)`)
   const continuousDefault = def.category === 'loading' || def.category === 'ambient'
   info('Contínua', def.continuous !== undefined ? `continuous: ${def.continuous}` : continuousDefault ? 'contínua por padrão (categoria)' : 'não')
@@ -769,6 +800,30 @@ async function inspectLayout(m, def, report, loadBundle, load) {
 
 /* ================================================================== kit */
 
+/**
+ * The list card plays a live copy of an animated item's demo; the ones in
+ * GESTURES (src/features/kit/KitParts.tsx) also take the mouse. An animated demo
+ * whose description says it answers the pointer, but that is missing from
+ * GESTURES, stays inert under the card's link. Scrolling stays out of the Kit cards.
+ */
+function checkKitCard(item, animated, kitParts) {
+  const block = /const GESTURES[^=]*=\s*\{([\s\S]*?)\n\}/.exec(kitParts)?.[1] ?? ''
+  const entry = new RegExp(`^\\s*'?${item.id}'?\\s*:\\s*\\[([^\\]]*)\\]`, 'm').exec(block)
+  const gestures = entry ? [...entry[1].matchAll(/'(\w+)'/g)].map((x) => x[1]) : []
+  const cue = /(?:^|[^\p{L}])(mouse|cursor|arrast\p{L}*|cli(?:c|qu)\p{L}*)(?!\p{L})/iu.exec(item.description ?? '')?.[1]
+  if (!animated)
+    return gestures.length
+      ? warn('Cartão da lista', 'está em GESTURES, mas o cartão mostra só a miniatura (não é item animado): o gesto não tem efeito')
+      : info('Cartão da lista', 'mostra a miniatura (item parado)')
+  if (gestures.length) return ok('Cartão da lista', `demo ao vivo que recebe o mouse (${gestures.join(', ')}); a dica do cartão é a de "${gestures[0]}"`)
+  if (cue)
+    return warn(
+      'Cartão da lista',
+      `a descrição fala em "${cue}", mas o item não está em GESTURES (src/features/kit/KitParts.tsx): no cartão, a demo ao vivo fica inerte sob o link e o mouse não chega nela. Se a demo reage ao ponteiro, declare o gesto (docs/ADDING_CONTENT.md, seção Kit HTML)`,
+    )
+  info('Cartão da lista', 'troca a miniatura pela demo ao vivo quando visível; sem gesto, o clique abre a página')
+}
+
 async function inspectKit(m, item, report, loadBundle) {
   const group = m.kit.kitGroups.find((g) => g.id === item.group)
   group ? ok('Grupo', item.group) : err('Grupo', `"${item.group}" não está em kitGroups (src/catalog/kit/index.ts)`)
@@ -799,9 +854,10 @@ async function inspectKit(m, item, report, loadBundle) {
   noThumb.length ? err('Miniaturas', `faltam ${noThumb.join(', ')}: rode node scripts/kit-thumbs.mjs ${item.id}`) : ok('Miniaturas', 'tema escuro e claro')
   const frames = JSON.parse(read('src/catalog/kit/thumb-frames.json'))
   frames[item.id] ? ok('Enquadramento da miniatura', JSON.stringify(frames[item.id])) : warn('Enquadramento da miniatura', 'sem entrada em thumb-frames.json (rode kit-thumbs para o id)')
-  const animatedSet = /ANIMATED = new Set\(\[([^\]]*)\]\)/.exec(read('src/features/kit/KitParts.tsx'))?.[1] ?? ''
+  const kitParts = read('src/features/kit/KitParts.tsx')
+  const animatedSet = /ANIMATED = new Set\(\[([^\]]*)\]\)/.exec(kitParts)?.[1] ?? ''
   const animated = item.group === 'Movimento' || animatedSet.includes(`'${item.id}'`)
-  info('Cartão da lista', animated ? 'troca a miniatura pela demo ao vivo quando visível' : 'mostra a miniatura (item parado)')
+  checkKitCard(item, animated, kitParts)
   const kitProfile = profileKeys('KIT_ID_PROFILE').has(item.id) ? 'por id (KIT_ID_PROFILE)' : profileKeys('KIT_GROUP_PROFILE').has(item.group) ? `pelo grupo ${item.group}` : null
   kitProfile ? ok('Perfil do Markdown para IA', kitProfile) : warn('Perfil do Markdown para IA', 'sem perfil (cai em display)')
   const react = m.counterparts.reactForKit(item.id)

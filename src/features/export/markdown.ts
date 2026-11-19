@@ -385,6 +385,9 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     const offered = offeredSettings(def)
     behaviour = [
       `- Gatilho: ${{ timeline: 'ao aparecer (toca sozinha; pode repetir)', hover: 'passar o mouse (e foco do teclado, quando houver controle)', press: 'clique ou toque', drag: 'arrastar (com alternativa pelo teclado)', scroll: 'rolagem da página ou da área' }[def.trigger]}.`,
+      ...(def.gestures?.length
+        ? [`- Além de tocar sozinha, responde a: ${def.gestures.map((g) => ({ hover: 'passar o mouse', press: 'clique ou toque', drag: 'arrastar', scroll: 'rolagem' })[g]).join(', ')}.`]
+        : []),
       ...(p.duration && offered.duration ? [`- Duração: ${p.duration} ms.`] : []),
       ...(offered.delay ? [`- Atraso: ${p.delay} ms.`] : []),
       ...(offered.easing

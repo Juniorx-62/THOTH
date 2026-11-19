@@ -123,7 +123,26 @@ export const efeito = defineAnimation({
 - O texto só é baixado quando a página do efeito abre (`lazySources.loadAll()`); até lá a página mostra "// Carregando o código…".
 - Propriedades obrigatórias no componente? Informe `example: (p) => '<Efeito itens={…} />'` para a exportação montar o `App.tsx`.
 
-## E. Clique com estado (`press`)
+## E. Automática que também responde ao ponteiro (`path-marquee`, `definitions/from-21st.tsx`)
+
+Toca sozinha (`trigger: 'timeline'`, com Reproduzir e Pausar na página) e também reage ao mouse: desacelera com o mouse em cima e se arrasta. Declare o que ela aceita em `gestures`, senão o cartão da lista a deixa inerte sob o link e o mouse nunca chega nela.
+
+```tsx
+export const letreiro = defineAnimation({
+  // …
+  trigger: 'timeline',
+  continuous: true,
+  // Runs by itself, but slows under the mouse and can be pushed: the gallery card hands it the mouse.
+  gestures: ['drag', 'hover'],
+  // …
+})
+```
+
+- O primeiro gesto dá a dica do cartão ("Arraste no exemplo"); a demo continua tocando sozinha enquanto recebe o mouse.
+- Uma pausa só por CSS (o `marquee` pausa com o mouse em cima) também conta como gesto: `gestures: ['hover']`. Como `cssAnimation` grava `animation-play-state` no elemento, a classe de pausa precisa de `!`: `group-hover:[animation-play-state:paused]!`.
+- Conteúdo repetido para fechar a volta: `aria-hidden` nas cópias e `tabIndex={-1}` nos focáveis delas, nunca `inert` (que também tira o mouse e o clique das cópias).
+
+## F. Clique com estado (`press`)
 
 Demo com `useState` na própria demo, e `code` como módulo completo quando o efeito precisa do estado (um botão que confirma, um coração que pulsa). Se o código depender de variáveis do componente onde entra, ele vira "trecho" e fica sem exportação: prefira um módulo com `export function` e propriedades.
 

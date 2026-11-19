@@ -22,7 +22,7 @@ Movimento no THOTH é retorno, orientação ou continuidade, não enfeite (`bran
 | Decisão | Opções | Como escolher |
 | --- | --- | --- |
 | `engine` | `css` ou `motion` | CSS quando keyframes bastam: sai em HTML e React e é portátil. Motion para molas, sequências, gestos, layout compartilhado e valores que seguem o ponteiro. |
-| `trigger` | `timeline`, `hover`, `press`, `drag`, `scroll` | `timeline` toca sozinha e liga Reproduzir, Pausar, Reiniciar e Repetir. Os outros viram demos interativas (o cartão mostra a dica do gesto). |
+| `trigger` | `timeline`, `hover`, `press`, `drag`, `scroll` | `timeline` toca sozinha e liga Reproduzir, Pausar, Reiniciar e Repetir. Os outros viram demos interativas (o cartão mostra a dica do gesto). Uma `timeline` que também reage ao ponteiro declara `gestures` (seção 3). |
 | `category` | ids de `animationCategories` em `src/catalog/categories.ts` | entrada, saída, mouse, clique, carregamento, troca de página, texto, rolagem, microinterações, 3D, fundos |
 
 Decida também o **tipo de código** que `code(params)` vai devolver, porque ele define a exportação: módulo completo (React pronto), um único `<motion.x … />` só com literais (vira componente), CSS (HTML e React) ou trecho (sem exportação; evite, a menos que o efeito só faça sentido dentro de um componente).
@@ -35,6 +35,7 @@ Num arquivo de `src/catalog/animations/definitions/` do mesmo tema (ou um novo, 
 - `defaults` sempre com `duration`, `delay` e `easing` (um id de `easings` em `runtime.ts`: `standard`, `emphasized`, `exit`, `in-out`, `back-out`, `linear`, `spring`), mais os parâmetros próprios. A página só oferece Duração entre 50 e 3000 ms; com `duration: 0` o controle some.
 - `controls` só para os parâmetros próprios; a página acrescenta Duração, Atraso e Curva sozinha (`src/routes/animations/$animationId.tsx`): Atraso some em `hover` com Motion; Curva some quando `duration` é 0 num efeito Motion sem `supportsSpring`; `bounce` só aparece com a curva Mola.
 - `cycle(params)` quando uma execução dura mais que `delay + duration` (cascatas, digitação); `continuous: true` para o que roda sem parar (carregadores e fundos já são tratados como contínuos pela categoria).
+- **Regra do cartão: demo que reage ao mouse reage também no cartão da lista.** O cartão é um link e só entrega o mouse à demo quando ela declara um gesto: o `trigger` interativo ou, numa `timeline` que também reage ao ponteiro (desacelera ou pausa com o mouse em cima, se arrasta, tem itens que crescem ou que se clicam), `gestures` com tudo o que ela aceita, o primeiro dando a dica do cartão (`gestures: ['drag', 'hover']` em `path-marquee`, `['hover']` em `marquee`). Sem isso, a demo fica inerte sob o link do cartão e o mouse nunca chega nela. Regra completa em `docs/ADDING_CONTENT.md` ("Nova animação").
 - `code(params)` e a demo refletem **todos** os parâmetros que a página deixa mudar. Os próprios (`controls`) só entram se mudarem algo. Duração, Atraso e Curva são acrescentados pela página e não podem ser escondidos pela definição (Curva aparece sempre em CSS): use `transitionCode(p)` no Motion e `cssEasing(p.easing)`, `p.duration` e `p.delay` no CSS. Se o efeito precisa fixar um deles (um letreiro é sempre linear), diga isso na descrição e num comentário do código; o aviso do inspetor fica justificado.
 - CSS: `html(params)` com a marcação de exemplo que usa as classes do código. Módulo com propriedades obrigatórias: `example(params)` com o JSX que o renderiza.
 - Efeito com arquivo próprio: o componente em `src/catalog/animations/interactive/<Nome>.tsx`, mostrado por `lazySource(() => import('../interactive/<Nome>.tsx?raw'))` + `withDefaults` (cada propriedade padrão numa linha `  nome = valor,`). Nunca importe `?raw` estaticamente.
@@ -43,7 +44,7 @@ Num arquivo de `src/catalog/animations/definitions/` do mesmo tema (ou um novo, 
 
 - `timeline` com Motion: `useTimeline((animate) => animate('[data-subject]', …, { ...toTransition(params), ...loopOptions(loop) }), { playing, iteration, loop, params })` e `ref={scope}` no contêiner. Em repouso a demo mostra o quadro natural, visível.
 - `timeline` com CSS: `style={cssAnimation(nome, params, loop, playing)}` e `key={iteration}`; keyframes com nome próprio (`thoth-…`).
-- Gatilhos interativos: a demo responde ao gesto de verdade e tem alternativa de teclado quando há controle.
+- Gatilhos interativos (e `gestures`): a demo responde ao gesto de verdade e tem alternativa de teclado quando há controle. Armadilhas: `cssAnimation` grava `animation-play-state` no elemento, então uma pausa por classe precisa de `!` (`group-hover:[animation-play-state:paused]!`); cópias repetidas (letreiros) usam `aria-hidden` e `tabIndex={-1}` nos focáveis, nunca `inert`, que também tira o mouse e o clique.
 - Sujeito neutro: `Specimen` (`src/catalog/animations/specimen.tsx`) ou conteúdo plausível em português; só tokens; cabe no cartão e em 375 px.
 - Movimento reduzido: a regra CSS do app não para JavaScript; molas e `requestAnimationFrame` consultam `useReducedMotionConfig()`. O código exportado trata a preferência (`@media (prefers-reduced-motion: reduce)` no CSS; `useReducedMotion`/`MotionConfig` no Motion).
 - SSR: nada de `window` na renderização; nada de sorteio ou hora na saída.
@@ -57,10 +58,10 @@ Acrescente ao array de um dos arquivos `src/catalog/animations/registry*.ts`: o 
 Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 
 1. Tipos (`npm run verify`; só os tipos: `npm run typecheck`).
-2. `node .claude/skills/thoth-standards/scripts/inspect-element.mjs animation:<id>`: zero erros, e nenhum aviso de "código não muda" sem justificativa.
+2. `node .claude/skills/thoth-standards/scripts/inspect-element.mjs animation:<id>`: zero erros, e nenhum aviso de "código não muda" ou de "Gestos no cartão" sem justificativa.
 3. `/animations/<id>`: Reproduzir, Pausar, Reiniciar e Repetir funcionam (ou o gesto, nos interativos); cada ajuste muda a demo **e** o código; "Voltar ao padrão" volta; console limpo.
 4. Movimento reduzido (`prefers-reduced-motion: reduce`): na lista, nenhum cartão toca sozinho; na página, uma demo `timeline` só toca depois de Reproduzir. Demos interativas (`hover`, `press`, `drag`, `scroll`) sempre se movem na página da animação, de propósito (`MotionConfig reducedMotion="never"` em `src/routes/animations/$animationId.tsx`): confira a preferência no cartão da lista e no código exportado (o componente consulta `useReducedMotionConfig()`/`useReducedMotion`, ou o CSS tem `@media (prefers-reduced-motion: reduce)`).
-5. Lista `/animations?category=<categoria>`: o cartão toca ao aparecer, repete com o mouse em cima e para; com `cycle`/`continuous`, o ritmo está certo.
+5. Lista `/animations?category=<categoria>`: o cartão toca ao aparecer, repete com o mouse em cima e para; com `cycle`/`continuous`, o ritmo está certo. Se a demo reage ao ponteiro, pare o mouse sobre o cartão e use o gesto: ela responde como na página dela, sem abrir a página, e a dica do canto nomeia o gesto.
 6. Temas claro e escuro, 375 px sem rolagem lateral.
 7. Exportação: painel React (e HTML, se for CSS) disponível como planejado; `node scripts/check-exports.mjs --only=animation:<id>` (grava o `report.json`; `--no-write` para só conferir).
 

@@ -66,6 +66,7 @@ node scripts/kit-thumbs.mjs <id>
 Detalhes em [references/thoth-integration.md](references/thoth-integration.md).
 
 - Peça animada fora do grupo Movimento (carregadores, ícones que mudam): acrescente o id ao conjunto `ANIMATED` de `src/features/kit/KitParts.tsx`, para o cartão mostrar a demo ao vivo.
+- **Regra do cartão: peça animada que reage ao mouse reage também no cartão.** Se a demo segue o cursor, pausa com o mouse em cima, vira ou troca no clique ou gira ao arrastar, acrescente o id a `GESTURES` (mesmo arquivo) com os gestos que ela aceita (`'hover'`, `'press'`, `'drag'`; o primeiro dá a dica do cartão). Sem isso, a demo ao vivo fica inerte sob o link do cartão. Botões de apoio da página de demonstração (enviar um logo, tela cheia) não contam, e rolagem fica de fora (a roda do mouse não chega a uma caixa rolável dentro do iframe do cartão). Regra completa em `docs/ADDING_CONTENT.md`.
 - Mesmo padrão de um componente React ou de uma tela: ligue em `componentToKit` ou `layoutToKit` (`counterparts.ts`) só se a peça cobre o comportamento principal, com `note` sobre o que muda.
 - Perfil do Markdown para IA errado para o grupo: exceção em `KIT_ID_PROFILE` (`src/features/export/markdown.ts`).
 
@@ -75,7 +76,7 @@ Busca, listas, SEO e o editor de código reconhecem a peça sozinhos.
 
 1. `node .claude/skills/thoth-standards/scripts/inspect-element.mjs kit:<id>` sem erros (miniaturas, guia, API, mídia, perfil, exportação).
 2. `/kit/<id>`: a demo no iframe renderiza sem erro no console, acompanha a altura do conteúdo e troca de tema sem recarregar ("Prévia escura" e "Prévia clara"); "Reiniciar" remonta o comportamento; em "Celular · 375 px" não há rolagem lateral; as abas de código (HTML, CSS isolado, JS isolado, página pronta, arquivo único) aparecem; "Opções (API)", "Quando usar", "Quando evitar", "Boas práticas" e "Teclado e leitores de tela" completos.
-3. Cartão em `/kit`: miniatura nítida nos dois temas (ou demo ao vivo, se animada).
+3. Cartão em `/kit`: miniatura nítida nos dois temas (ou demo ao vivo, se animada). Se a demo animada reage ao ponteiro, pare o mouse sobre o cartão e use o gesto: ela responde como na página, sem abrir a página, e a dica do canto nomeia o gesto.
 4. `/code?kit=<id>`: o projeto HTML roda isolado.
 5. `node scripts/check-exports.mjs --only=kit:<id>` (e os componentes React ligados a ele). Mudou `orthos.css` ou `orthos.js` de forma ampla? Rode `--kinds=kit` e refaça as miniaturas das peças afetadas.
 6. Para um conjunto de páginas: `node scripts/check-pages.mjs <origem> --only=/kit/<id>` (com `MSYS_NO_PATHCONV=1` no Git Bash).

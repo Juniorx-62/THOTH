@@ -49,7 +49,7 @@ Mesma escala das auditorias em `docs/` (`docs/history/auditoria-geral-02.md`):
 | Prioridade | Quando |
 | --- | --- |
 | **P0** | a peça ou a página quebra: erro de renderização ou de hidratação, exceção no console que impede o uso, exportação que não compila ou não roda, conteúdo inalcançável por teclado |
-| **P1** | algo prometido não funciona: controle sem efeito em qualquer configuração, estado inalcançável, editor de código que falha, erro na verificação automática de acessibilidade, rolagem lateral em 375 px, tema quebrado, movimento que ignora a preferência reduzida na página do THOTH |
+| **P1** | algo prometido não funciona: controle sem efeito em qualquer configuração, estado inalcançável, editor de código que falha, erro na verificação automática de acessibilidade, rolagem lateral em 375 px, tema quebrado, movimento que ignora a preferência reduzida na página do THOTH, demo que reage ao ponteiro na página mas fica inerte no cartão da lista |
 | **P2** | desvio de convenção com efeito real: cor fora dos tokens, texto fora da escala, contraste abaixo do AA num texto secundário, controle que só funciona combinado com outro sem o painel avisar, metadado incompleto ou incoerente, código copiado que não reflete os ajustes, movimento reduzido que só falha no código exportado, relatório de validação desatualizado |
 | **P3** | polimento: descrição longa demais para a meta description, nota de acessibilidade vaga, detalhe visual |
 

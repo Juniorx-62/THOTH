@@ -49,6 +49,7 @@ Cada linha diz o que conferir, como obter a evidência e quando passa. Itens mar
 | 375 px | "Celular · 375 px" | sem rolagem lateral dentro da demo |
 | Documentação da página | seções "Como usar no seu projeto", "Opções (API)", "Quando usar", "Quando evitar", "Boas práticas", "Teclado e leitores de tela" | completas e coerentes com a demo |
 | Miniaturas | cartão em `/kit` nos dois temas | nítidas, enquadradas, correspondem à demo atual |
+| Gesto no cartão **(obrigatória quando a demo animada reage ao ponteiro)** | pare o mouse sobre o cartão em `/kit` e use o gesto na demo ao vivo; inspetor, linha "Cartão da lista" | a demo responde como na página dela, sem abrir a página, e a dica do canto nomeia o gesto; o id está em `GESTURES` (`src/features/kit/KitParts.tsx`), senão a demo fica inerte sob o link do cartão |
 | Editor | `/code?kit=<id>` | roda isolado sem erro |
 | Exportação HTML **(obrigatória)** | `check-exports --only=kit:<id> --no-write` | inclui "isolation" ok (sem React e sem recursos externos) |
 
@@ -61,6 +62,7 @@ Cada linha diz o que conferir, como obter a evidência e quando passa. Itens mar
 | Valores do painel | inspetor ("Parâmetros padrão") e o painel | padrões dentro das faixas dos controles |
 | Movimento reduzido **(obrigatória)** | `prefers-reduced-motion: reduce` | nos cartões da lista nada toca sozinho; na página, demo `timeline` só toca depois de Reproduzir (demos interativas se movem sempre na página, de propósito); o código exportado trata a preferência |
 | Cartão da lista | `/animations?category=<categoria>` | toca ao aparecer, repete com o mouse em cima, para fora da tela; ritmo coerente com `cycle`/`continuous` |
+| Gesto no cartão **(obrigatória quando a demo reage ao ponteiro)** | pare o mouse sobre o cartão e use o gesto na demo (passar o mouse, clicar, arrastar, rolar); inspetor, linha "Gestos no cartão" | a demo responde como na página dela, sem abrir a página, e a dica do canto nomeia o gesto; uma demo `timeline` que reage ao ponteiro declara `gestures` (senão fica inerte sob o link do cartão) |
 | Propósito | descrição, categoria e a própria demo | o movimento tem função (retorno, orientação, continuidade); sem enfeite gratuito; duração adequada ao uso |
 | Exportação | painel e `check-exports --no-write` | formatos esperados para o tipo de código (módulo, elemento, CSS); trecho só quando inevitável |
 

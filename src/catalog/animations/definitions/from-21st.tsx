@@ -308,6 +308,8 @@ export const pathMarquee = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   continuous: true,
+  // Runs by itself, but slows under the mouse and can be pushed: the gallery card hands it the mouse.
+  gestures: ['drag', 'hover'],
   defaults: { duration: 0, delay: 0, easing: 'linear', speed: 8, direction: 'normal', repeat: 3, rotate: true, hoverSpeed: 0.3, showPath: false },
   // The delay holds the start; speed is its own control and the run is linear.
   settings: ['delay'],

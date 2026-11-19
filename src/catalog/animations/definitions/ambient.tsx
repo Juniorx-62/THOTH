@@ -34,9 +34,10 @@ function Marquee({ params, playing }: AnimationDemoProps) {
       role="img"
     >
       <style>{`@keyframes thoth-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
+      {/* `!` lets the hover pause win over the inline play state that Pausar/Reproduzir writes. */}
       <div
         aria-hidden
-        className="flex w-max group-hover:[animation-play-state:paused]"
+        className="flex w-max group-hover:[animation-play-state:paused]!"
         style={{
           gap: `${params.gap}px`,
           ...cssAnimation('thoth-marquee', { ...params, easing: 'linear' }, true, playing),
@@ -64,6 +65,8 @@ export const marquee = defineAnimation({
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
+  // Hovering pauses it: the gallery card hands it the mouse.
+  gestures: ['hover'],
   defaults: { duration: 18000, delay: 0, easing: 'linear', gap: 40, direction: 'left' },
   settings: ['duration'],
   durationRange: { min: 4000, max: 40000, step: 500 },

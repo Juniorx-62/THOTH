@@ -39,12 +39,16 @@ const wrap = (v: number) => ((v % 100) + 100) % 100
 /** Decays are tuned per 60 fps frame and scaled by the real frame time. */
 const FRAME = 1000 / 60
 
+/** What the keyboard could reach inside an item (links, buttons, fields). */
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, iframe, [contenteditable="true"], [tabindex]'
+
 /**
  * Items that run along any curve, turning with it (CSS `offset-path`). The
  * further an item is along the curve, the higher it sits, so overlaps always
  * read the same way. Hovering an item slows the run down; dragging pushes it
  * and lets it glide. Keyboard focus inside pauses it, and with reduced motion
- * it only moves when dragged. Repeated copies are hidden from screen readers.
+ * it only moves when dragged. Repeated copies answer the mouse like the first
+ * one, but stay hidden from screen readers and out of the tab order.
  */
 export function PathMarquee({
   children,
@@ -273,10 +277,11 @@ export function PathMarquee({
                 key={`${r}-${i}`}
                 ref={(node) => {
                   items.current[index] = node
+                  // The first copy is the content; the repeats are decoration that still answers the
+                  // mouse (inert would make them ignore hover and clicks), so only the tab order skips them.
+                  if (node && r > 0) node.querySelectorAll<HTMLElement>(FOCUSABLE).forEach((el) => (el.tabIndex = -1))
                 }}
-                // The first copy is the content; the repeats are only decoration.
                 aria-hidden={r > 0 || undefined}
-                inert={r > 0 || undefined}
                 onPointerEnter={hover(true)}
                 onPointerLeave={hover(false)}
                 className="absolute top-0 left-0"

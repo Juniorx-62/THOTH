@@ -91,6 +91,9 @@ export interface AnimationDemoProps {
 
 export type AnimationSetting = 'duration' | 'delay' | 'easing'
 
+/** Something people do to a demo (an animation, a live Kit HTML card): pass the mouse over it, click, drag or scroll it. */
+export type Gesture = 'hover' | 'press' | 'drag' | 'scroll'
+
 export interface AnimationDefinition {
   id: string
   name: string
@@ -100,7 +103,15 @@ export interface AnimationDefinition {
   addedAt: string
   engine: 'motion' | 'css'
   /** How the demo is driven: timeline (play/pause/restart) or user interaction. */
-  trigger: 'timeline' | 'hover' | 'press' | 'drag' | 'scroll'
+  trigger: 'timeline' | Gesture
+  /**
+   * Gestures a `timeline` demo also answers while it plays (a marquee that
+   * slows under the mouse and can be dragged). Required whenever an automatic
+   * demo reacts to the pointer: the gallery card hands the mouse only to demos
+   * with a gesture, and keeps every other one inert under its link. The first
+   * one names the hint on the card.
+   */
+  gestures?: Gesture[]
   defaults: AnimationParams
   /** Extra parameters beyond duration/delay/easing. */
   controls?: Record<string, Control>

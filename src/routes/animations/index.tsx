@@ -1,14 +1,15 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Css3Icon, HandGripIcon, MousePointerClickIcon, PlayIcon, PointerIcon, ReactIcon, RepeatIcon, ScrollIcon } from '@hugeicons/core-free-icons'
+import { Css3Icon, PlayIcon, ReactIcon, RepeatIcon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
 import { animationCategories, findAnimationCategory } from '~/catalog/categories'
-import type { AnimationDefinition } from '~/catalog/types'
+import type { AnimationDefinition, Gesture } from '~/catalog/types'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference } from '~/components/app/preferences'
 import { FitStage } from '~/components/preview/FitStage'
 import { LazyMount } from '~/components/preview/LazyMount'
+import { gestureInfo, PreviewCue } from '~/components/preview/PreviewCue'
 import { Badge } from '~/components/ui'
 import { Browse, EAGER_PREVIEWS } from '~/features/browse/Browse'
 import { parseBrowseParams, useBrowse, type BrowseConfig } from '~/features/browse/use-browse'
@@ -26,11 +27,11 @@ export const Route = createFileRoute('/animations/')({
 
 const triggerInfo = {
   timeline: { icon: PlayIcon, label: 'Automática', hint: 'Passe o mouse para repetir' },
-  hover: { icon: PointerIcon, label: 'Ao passar o mouse', hint: 'Passe o mouse no exemplo' },
-  press: { icon: MousePointerClickIcon, label: 'Ao clicar', hint: 'Clique no exemplo' },
-  drag: { icon: HandGripIcon, label: 'Ao arrastar', hint: 'Arraste no exemplo' },
-  scroll: { icon: ScrollIcon, label: 'Ao rolar', hint: 'Role dentro do exemplo' },
+  ...gestureInfo,
 }
+
+/** What people can do to the demo: its trigger, plus what an automatic demo also answers (a marquee you can drag). */
+const gesturesOf = (a: AnimationDefinition): Gesture[] => [...(a.trigger === 'timeline' ? [] : [a.trigger]), ...(a.gestures ?? [])]
 
 /** What the animation is made with: CSS works in any page (and in the HTML export); Motion needs React. */
 const engines = [
@@ -51,7 +52,7 @@ const config: BrowseConfig<AnimationDefinition> = {
     { value: a.name, weight: 4 },
     { value: a.tags, weight: 2.5 },
     { value: findAnimationCategory(a.category)?.name ?? '', weight: 2 },
-    { value: triggerInfo[a.trigger].label, weight: 1.5 },
+    { value: [triggerInfo[a.trigger].label, ...(a.gestures ?? []).map((g) => triggerInfo[g].label)], weight: 1.5 },
     { value: a.description, weight: 1 },
   ],
 }
@@ -101,7 +102,8 @@ interface Playback {
  * Card playback:
  * - automatic demos play once when the card scrolls into view and loop while hovered;
  * - continuous ones (loaders, backgrounds) run while the card is on screen;
- * - hover, click and scroll demos become interactive under the mouse.
+ * - demos that answer a gesture (their trigger, or the `gestures` of an automatic
+ *   one) become interactive under the mouse; automatic ones keep playing meanwhile.
  *
  * The demo itself renders when the card comes near the screen (`eager` for the
  * first ones). Memoized: filtering the list never re-renders a card that stays.
@@ -116,7 +118,8 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
   const parkTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const timeline = def.trigger === 'timeline'
   const continuous = def.continuous ?? (def.category === 'loading' || def.category === 'ambient')
-  const interactive = !timeline
+  const gestures = gesturesOf(def)
+  const interactive = gestures.length > 0
   const auto = timeline && !reduced
 
   const park = () => setRun((r) => ({ playing: false, loop: false, iteration: r.iteration + 1 }))
@@ -176,7 +179,9 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
 
   const Demo = def.Demo
   const trig = triggerInfo[def.trigger]
-  const live = interactive && hover && (def.trigger !== 'scroll' || moved)
+  const live = interactive && hover && (!gestures.includes('scroll') || moved)
+  // The hint in the corner: the (first) gesture the demo answers, or that hovering repeats it.
+  const cue = interactive ? triggerInfo[gestures[0]] : timeline && !continuous ? { icon: RepeatIcon, hint: trig.hint } : undefined
   const playing = timeline ? run.playing : false
   // The same element while playback does not change: hiding the card (a filter) does not re-render the demo.
   const demo = useMemo(
@@ -198,8 +203,9 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
       onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave()}
       className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
-      {/* Interactive demos sit above the card link while the mouse is over them, so hovering
-          and clicking reach the demo; keyboard and touch users go through the link instead. */}
+      {/* Demos that answer a gesture sit above the card link while the mouse is over them, so
+          hovering, clicking and dragging reach the demo; keyboard and touch users go through the
+          link instead. Every other demo stays inert under the link: a click on it opens the page. */}
       <div
         inert={!live}
         aria-hidden
@@ -210,16 +216,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
             {demo}
           </FitStage>
         </LazyMount>
-        {(interactive || (timeline && !continuous)) && !reduced && (
-          <span
-            className={cn(
-              'pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-border bg-surface/80 px-1.5 py-0.5 text-2xs text-fg-subtle backdrop-blur transition-opacity pointer-coarse:hidden',
-              hover && 'opacity-0',
-            )}
-          >
-            {timeline ? <HugeiconsIcon icon={RepeatIcon} aria-hidden className="size-2.5" /> : <HugeiconsIcon icon={trig.icon} aria-hidden className="size-2.5" />} {trig.hint}
-          </span>
-        )}
+        {cue && !reduced && <PreviewCue icon={cue.icon} hint={cue.hint} hidden={hover} />}
       </div>
       <div className="flex items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">

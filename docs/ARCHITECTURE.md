@@ -164,7 +164,7 @@ orthos-ui (só leitura) ──kit:import──► public/kit/orthos.{css,js} + f
 
 - O detalhe guarda o Markdown que o próprio site do Orthos UI gera para cada componente. `loadKitDetail` separa dele o HTML, o CSS e o JS recortados, o script da demo e a moldura do site; nada é duplicado no repositório.
 - A prévia (`features/kit/KitFrame.tsx`) é um `<iframe srcdoc>` com a biblioteca inteira, para que os estilos e scripts globais do kit nunca toquem o THOTH. É **isolamento de estilo, não de segurança**: o iframe não tem `sandbox` e é da mesma origem, porque o app lê o `contentDocument` para medir a altura e trocar o tema. Por isso só `kit:import` alimenta o `KitFrame`; código de quem usa o THOTH vai sempre para o sandbox do editor ([DECISIONS/0005](DECISIONS/0005-kit-html-em-srcdoc.md)). A altura acompanha o conteúdo e o tema muda sem recarregar. As URLs da biblioteca e das fotos são absolutas a partir da raiz (`/kit/…`), porque o leitor antecipado do Chrome resolve URLs de `srcdoc` pela página pai e ignora o `<base>`.
-- As miniaturas (`public/kit/thumbs`) são fotos reais das demos, nos dois temas, geradas por `kit:thumbs`. Itens animados (grupo Movimento e carregadores) trocam a foto pela demo ao vivo enquanto o cartão está na tela.
+- As miniaturas (`public/kit/thumbs`) são fotos reais das demos, nos dois temas, geradas por `kit:thumbs`. Itens animados (grupo Movimento e carregadores) trocam a foto pela demo ao vivo enquanto o cartão está na tela. Os que reagem ao ponteiro (lista `GESTURES` em `features/kit/KitParts.tsx`) recebem o mouse sob o cursor, como nos cartões das Animações; com movimento reduzido, todos mostram a foto.
 
 ## Inspetor
 
@@ -271,7 +271,7 @@ O sandbox fica em `features/sandbox/sandbox.ts`, usado pelo Editor de código e 
 
 - `PreferencesProvider` resolve tema e movimento (`system` / `reduce` / `full`), define `data-theme` e `data-motion` no `<html>` e configura `MotionConfig`.
 - Com `data-motion="reduce"`, um bloco CSS zera transições e animações, **exceto** em `[data-allow-motion]`. A página de cada animação só liga essa exceção depois que o usuário aperta Reproduzir.
-- Na lista de animações, cada cartão toca a demo quando entra na tela (`IntersectionObserver`) e repete enquanto o mouse está em cima; demos de mouse, clique e rolagem ficam interativas sob o cursor. Com movimento reduzido, nada toca sozinho.
+- Na lista de animações, cada cartão toca a demo quando entra na tela (`IntersectionObserver`) e repete enquanto o mouse está em cima. Demos de mouse, clique, arraste e rolagem ficam interativas sob o cursor, e também as automáticas que declaram `gestures` (um letreiro que se arrasta); as outras ficam inertes sob o link do cartão (regra em [ADDING_CONTENT.md](ADDING_CONTENT.md#regra-se-a-demo-reage-ao-mouse-ela-reage-também-no-cartão-da-lista)). Com movimento reduzido, nada toca sozinho.
 - Overlays usam `<dialog>` nativo (foco preso, fundo inerte, Esc). Menus, listbox, tabs e combobox seguem os padrões WAI-ARIA APG.
 
 ## Performance

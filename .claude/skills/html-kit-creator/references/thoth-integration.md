@@ -28,6 +28,7 @@ O vídeo da demo do player (`public/kit/assets/video/`) é do THOTH, com crédit
 - `public/kit/thumbs/<id>-dark.webp` e `-light.webp`, 960 px de largura, recorte da área pintada da demo em 16:9, e o enquadramento gravado em `src/catalog/kit/thumb-frames.json` (o cartão animado usa o mesmo recorte).
 - Gere só os ids que mudaram: `node scripts/kit-thumbs.mjs <id> [<id>…]` (todas levam uns 5 minutos).
 - Peças do grupo Movimento e as do conjunto `ANIMATED` (`src/features/kit/KitParts.tsx`: hoje `orbit`, `logo-loader`, `wait-long`, `sync`, `magnetic`, `morph-icons`) trocam a foto pela demo ao vivo enquanto o cartão está na tela.
+- Das animadas, as que reagem ao ponteiro estão em `GESTURES` (mesmo arquivo: hoje `magnetic`, `morph-icons`, `text-shimmer`, `marquee`, `tilt`, `flip-card`, `marquee3d`, `sphere`, `ring3d`, `halftone`). Com o mouse em cima, o cartão entrega o ponteiro à demo ao vivo em vez de reiniciá-la e mostra a dica do primeiro gesto. Peça nova que segue o cursor, pausa com o mouse, reage ao clique ou ao arraste entra nessa lista; rolagem não entra, porque a roda do mouse não chega a uma caixa rolável dentro do iframe do cartão. Com movimento reduzido, o cartão mostra só a foto.
 
 ## Exportação
 

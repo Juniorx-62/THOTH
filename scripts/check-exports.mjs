@@ -276,7 +276,7 @@ await new Promise((ok) => http.listen(0, ok))
 const port = http.address().port
 
 const { transform } = await import('sucrase')
-const a11yJs = transform(readFileSync(join(ROOT, 'src/features/library/a11y-check.ts'), 'utf8'), { transforms: ['typescript', 'imports'] }).code
+const a11yJs = transform(readFileSync(join(ROOT, 'src/lib/a11y-check.ts'), 'utf8'), { transforms: ['typescript', 'imports'] }).code
 const A11Y = `(() => { const exports = {}; const module = { exports }; ${a11yJs}; window.__thothA11y = exports; })();`
 
 const urlFor = (impl) => `http://${impl.slug}.localhost:${port}/`

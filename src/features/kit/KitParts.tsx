@@ -3,7 +3,9 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type Synth
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight01Icon, Download01Icon, HtmlFile01Icon } from '@hugeicons/core-free-icons'
 import { findKitGroup, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
+import type { Gesture } from '~/catalog/types'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
+import { gestureInfo, PreviewCue } from '~/components/preview/PreviewCue'
 import { CopyButton } from '~/components/ui'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useInView } from '~/lib/use-in-view'
@@ -93,9 +95,38 @@ const ANIMATED = new Set(['orbit', 'logo-loader', 'wait-long', 'sync', 'magnetic
 export const isAnimatedKitItem = (item: KitItem) => item.group === 'Movimento' || ANIMATED.has(item.id)
 
 /**
+ * Animated items whose demo also answers the pointer: the rule of the
+ * animation cards (docs/ADDING_CONTENT.md) holds here too. Under the mouse
+ * their card hands the live demo the pointer, instead of replaying it, and the
+ * first gesture names the card's hint. What counts is the effect answering the
+ * pointer; helper buttons of a demo page (send a logo, full screen) don't.
+ * Scrolling stays out: a scroll area inside the card's iframe doesn't get the
+ * wheel once the card hands it the mouse (Chrome keeps scrolling the page), so
+ * `reveal` opens its page like any other card.
+ */
+const GESTURES: Record<string, Gesture[]> = {
+  magnetic: ['hover'],
+  'morph-icons': ['press'],
+  'text-shimmer': ['hover'],
+  marquee: ['hover'],
+  tilt: ['hover'],
+  'flip-card': ['press'],
+  marquee3d: ['hover'],
+  sphere: ['drag'],
+  ring3d: ['drag'],
+  halftone: ['hover', 'press'],
+}
+/** What the live demo of an item's card answers to: nothing for stills and for animations that only play. */
+const kitGestures = (item: KitItem): Gesture[] => (isAnimatedKitItem(item) ? (GESTURES[item.id] ?? []) : [])
+
+/**
  * Card in the kit list: real screenshot of the demo (light or dark, following
  * the app). Animated items play live while the card is on screen and restart
  * when the mouse rests on the card, so it is clear what the animation does.
+ * The ones whose demo answers the pointer (GESTURES) take the mouse instead:
+ * the live demo sits above the card's link while the mouse is over it, so
+ * hovering, clicking and dragging reach it; keyboard and touch users go
+ * through the link. With reduced motion every card shows the still.
  *
  * Nothing else moves on hover (no zoom): only the border lights up. The
  * thumbnail is marked data-theme-image so a theme switch waits for the other
@@ -111,24 +142,37 @@ export const KitCard = memo(function KitCard({ item, hidden }: { item: KitItem; 
   const [replay, setReplay] = useState(0)
   const reduced = useReducedMotionPreference()
   const live = isAnimatedKitItem(item) && inView && !reduced
+  const gestures = kitGestures(item)
+  const [hover, setHover] = useState(false)
+  const handsOver = live && gestures.length > 0 && hover
   // Hover intent: sweeping the mouse across the grid doesn't restart every card it crosses.
   const intent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(intent.current), [])
+  // A filter can hide the card under a resting mouse, which then never leaves it.
+  useEffect(() => {
+    if (hidden) setHover(false)
+  }, [hidden])
   return (
     <article
       hidden={hidden}
       onPointerEnter={(e) => {
-        if (e.pointerType !== 'mouse' || !live) return
+        if (e.pointerType !== 'mouse') return
+        // A demo that answers the pointer takes it; replaying would swap it out under the mouse.
+        if (gestures.length) return setHover(true)
+        if (!live) return
         clearTimeout(intent.current)
         intent.current = setTimeout(() => setReplay((n) => n + 1), 180)
       }}
-      onPointerLeave={() => clearTimeout(intent.current)}
+      onPointerLeave={(e) => {
+        clearTimeout(intent.current)
+        if (e.pointerType === 'mouse') setHover(false)
+      }}
       className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
       {/* 16:9 like the thumbnails (scripts/kit-thumbs.mjs frames them at that ratio): a fixed
           height cropped the sides of wide demos once the card got narrower than 340 px
           (three columns with the sidebar open), cutting buttons in half. */}
-      <div ref={stage} aria-hidden className="still-preview relative aspect-video overflow-hidden border-b border-border bg-construction">
+      <div ref={stage} aria-hidden className={cn('still-preview relative aspect-video overflow-hidden border-b border-border bg-construction', handsOver && 'z-10')}>
         {broken ? (
           <div className="grid h-full place-items-center text-fg-subtle">
             <HugeiconsIcon icon={Icon} aria-hidden className="size-8" />
@@ -144,7 +188,8 @@ export const KitCard = memo(function KitCard({ item, hidden }: { item: KitItem; 
             className="size-full object-cover object-center"
           />
         )}
-        {live && <LivePoster item={item} theme={theme} replay={replay} />}
+        {live && <LivePoster item={item} theme={theme} replay={replay} interactive={handsOver} />}
+        {live && gestures.length > 0 && <PreviewCue icon={gestureInfo[gestures[0]].icon} hint={gestureInfo[gestures[0]].hint} hidden={hover} />}
       </div>
       <div className="flex items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -184,8 +229,9 @@ const THUMB_CARD_W = 340
  *   live copy fades in.
  * - The scale is written straight to the DOM on resize, so opening and
  *   closing the sidebar doesn't re-render the card.
+ * - It ignores the pointer unless `interactive` (the card hands it the mouse).
  */
-function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'light'; replay: number }) {
+function LivePoster({ item, theme, replay, interactive }: { item: KitItem; theme: 'dark' | 'light'; replay: number; interactive: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const themeRef = useRef(theme)
   themeRef.current = theme
@@ -261,7 +307,7 @@ function LivePoster({ item, theme, replay }: { item: KitItem; theme: 'dark' | 'l
   }
 
   return (
-    <div ref={box} className="pointer-events-none absolute inset-0">
+    <div ref={box} className={cn('absolute inset-0', !interactive && 'pointer-events-none')}>
       {doc &&
         frames.map((f) => (
           <iframe

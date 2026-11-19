@@ -46,7 +46,7 @@ A única tabela feita à mão. Ligue um componente (`componentToKit`) ou uma tel
 
 ## Markdown para IA
 
-Cada categoria cai num perfil em `markdown.ts`: `COMPONENT_PROFILE` (por categoria de componente), `KIT_GROUP_PROFILE` (por grupo do Kit) e `KIT_ID_PROFILE` (exceções por id). Categoria nova sem perfil cai em `display`: diga qual perfil ela usa. O texto lê as cores das classes do código, as variações, os estados, as notas de acessibilidade e o guia do Kit, então metadados bons geram especificações boas.
+Cada categoria cai num perfil em `markdown.ts`: `COMPONENT_PROFILE` (por categoria de componente), `KIT_GROUP_PROFILE` (por grupo do Kit) e `KIT_ID_PROFILE` (exceções por id). Os dois primeiros são tipados pelos ids de `componentCategories` e `kitGroups`: categoria ou grupo novo sem perfil falha no `tsc`. Campo novo numa definição também: `MARKDOWN_FIELDS` diz, para cada campo, se o Markdown o lê ou o ignora, e precisa da decisão. O texto lê as cores das classes do código, as variações, os estados, as notas de acessibilidade e o guia do Kit, então metadados bons geram especificações boas.
 
 ## Dependências
 

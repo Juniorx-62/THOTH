@@ -250,7 +250,7 @@ export const navigationMenuDefinition = defineComponent<NavMenuDemoProps>({
   layout: 'fill',
   Preview: (props) => <NavMenuDemo {...props} />,
   usage: (p) =>
-    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { QrCodeIcon } from '@hugeicons/core-free-icons'\nimport { NavigationMenu, type NavItem } from './NavigationMenu'\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { QrCodeIcon } from '@hugeicons/core-free-icons'\nimport { NavigationMenu, type NavItem } from './NavigationMenu'\nimport { Button } from './Button'\n\n` +
     `const items: NavItem[] = [\n  {\n    id: 'produto',\n    label: 'Produto',\n    columns: [\n      { title: 'Receber', links: [\n        { label: 'Pix', href: '/pix', description: 'Cobranças com QR Code.', icon: <HugeiconsIcon icon={QrCodeIcon} aria-hidden /> },\n      ] },\n    ],\n    featured: { eyebrow: 'Novidade', title: 'Pix automático', href: '/pix-automatico', cta: 'Conhecer' },\n  },\n  { id: 'precos', label: 'Preços', href: '/precos' },\n]\n\n` +
     jsx(
       'NavigationMenu',

@@ -113,7 +113,7 @@ export const toastDefinition = defineComponent<ToastDemoProps>({
   ),
   usage: (p) =>
     p.kind === 'promise'
-      ? "import { useToast } from './Toast'\n\nconst { promise } = useToast()\n\npromise(uploadReferences(files), {\n  loading: 'Enviando…',\n  success: (n) => `${n} referências enviadas`,\n  error: (e) => ({ title: 'Não foi possível enviar', description: e.message }),\n})"
+      ? "import { useToast } from './Toast'\n\nconst { promise } = useToast()\n\npromise(uploadReferences(files), {\n  loading: 'Enviando…',\n  success: (n) => `${n} referências enviadas`,\n  error: (e) => ({ title: 'Não foi possível enviar', description: e instanceof Error ? e.message : String(e) }),\n})"
       : `import { ToastProvider, useToast } from './Toast'\n\n// Envolva o app uma única vez:\n// <ToastProvider position="${p.position}">…</ToastProvider>\n\nconst { toast } = useToast()\n\ntoast({\n  title: ${JSON.stringify(p.title)},${p.description ? `\n  description: ${JSON.stringify(p.description)},` : ''}\n  variant: '${p.variant}',${p.duration !== 4000 ? `\n  duration: ${p.duration},` : ''}${p.withAction ? `\n  action: { label: 'Desfazer', onClick: restore },` : ''}\n})`,
   a11y: [
     'Cada aviso é anunciado assim que aparece: role="status" (sem interromper) ou role="alert" (com urgência, nos erros); enquanto a tarefa não termina, o aviso fica aria-busy.',

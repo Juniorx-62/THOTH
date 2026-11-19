@@ -64,7 +64,7 @@ export const tooltipDefinition = defineComponent<TooltipDemoProps>({
     )
   },
   usage: (p) =>
-    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { TextBoldIcon } from '@hugeicons/core-free-icons'\nimport { Tooltip } from './Tooltip'\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { TextBoldIcon } from '@hugeicons/core-free-icons'\nimport { Tooltip } from './Tooltip'\nimport { Button } from './Button'\n\n` +
     jsx('Tooltip', { content: p.content, side: p.side, delay: p.delay, skipDelay: p.skipDelay, shortcut: p.shortcut ? 'Ctrl B' : undefined }, {
       defaults: { side: 'top', delay: 350, skipDelay: 400 },
       children: '<Button size="icon" aria-label="Negrito"><HugeiconsIcon icon={TextBoldIcon} aria-hidden /></Button>',
@@ -142,7 +142,7 @@ export const popoverDefinition = defineComponent<PopoverDemoProps>({
     )
   },
   usage: (p) =>
-    `import { Popover } from './Popover'\n\n` +
+    `import { Popover } from './Popover'\nimport { Button } from './Button'\n\n` +
     jsx('Popover', { label: p.label, side: p.side, align: p.align, sheetBelow: p.sheetBelow, content: raw('(close) => <Settings onDone={close} />') }, {
       defaults: { side: 'bottom', align: 'center', sheetBelow: 0 },
       children: '<Button>Ajustes da prévia</Button>',

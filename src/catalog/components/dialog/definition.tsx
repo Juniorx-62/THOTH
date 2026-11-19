@@ -101,7 +101,7 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
     )
   },
   usage: (p) =>
-    `import { Dialog } from './Dialog'\n\n` +
+    `import { Dialog } from './Dialog'\nimport { Button } from './Button'\n\n` +
     jsx(
       'Dialog',
       {

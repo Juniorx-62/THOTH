@@ -1,7 +1,7 @@
 /**
  * O portão rápido antes de cada push (a Vercel publica cada push na main e o
- * build não confere tipos): typecheck, testes, regras de dependência, marca e
- * catálogo. Leva menos de um minuto.
+ * build não confere tipos): typecheck, testes, regras de dependência, marca,
+ * catálogo e exemplos de uso. Leva menos de um minuto.
  *
  *   npm run verify
  *
@@ -22,6 +22,7 @@ const steps = [
   ['Dependências', [node, 'scripts/check-deps.mjs']],
   ['Marca', [node, ...TS, 'scripts/generate-brand.ts', '--check']],
   ['Catálogo', [node, 'scripts/check-catalog.mjs']],
+  ['Exemplos de uso', [node, 'scripts/check-snippets.mjs']],
 ]
 
 let failed = 0

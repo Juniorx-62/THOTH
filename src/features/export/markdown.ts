@@ -8,11 +8,11 @@
  */
 import brandColors from '@brand/tokens/colors.css?raw'
 import { getAnimation, getComponent, getLayout } from '~/catalog'
-import { findAnimationCategory, findComponentCategory } from '~/catalog/categories'
+import { findAnimationCategory, findComponentCategory, type ComponentCategoryId } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
-import { findKitGroup, getKitItem, loadKitDetail } from '~/catalog/kit'
+import { findKitGroup, getKitItem, loadKitDetail, type KitDetail, type KitGroupId, type KitItem } from '~/catalog/kit'
 import { getEasing, offeredSettings } from '~/catalog/animations/runtime'
-import type { AnimationParams, Control, ControlSchema } from '~/catalog/types'
+import type { AnimationDefinition, AnimationParams, ComponentDefinition, Control, ControlSchema, LayoutDefinition } from '~/catalog/types'
 import { THEME_FILE } from './theme'
 import { isAvailable, PORTABILITY_LABEL, type ExportBundle, type ExportFile, type ExportFormat, type ExportImplementation } from './types'
 
@@ -23,7 +23,8 @@ const TARGET: Record<ExportFormat, string> = { react: 'React (TSX)', html: 'HTML
 
 type Profile = 'form' | 'overlay' | 'navigation' | 'data' | 'chart' | 'feedback' | 'status' | 'display' | 'action' | 'motion' | 'screen' | 'media'
 
-const COMPONENT_PROFILE: Record<string, Profile> = {
+// Keyed by the category and group ids: a new category without a profile fails the type-check here.
+const COMPONENT_PROFILE: Record<ComponentCategoryId, Profile> = {
   buttons: 'action',
   inputs: 'form',
   'date-pickers': 'form',
@@ -54,7 +55,7 @@ const COMPONENT_PROFILE: Record<string, Profile> = {
   layout: 'display',
 }
 
-const KIT_GROUP_PROFILE: Record<string, Profile> = {
+const KIT_GROUP_PROFILE: Record<KitGroupId, Profile> = {
   Fundamentos: 'display',
   Formulários: 'form',
   Navegação: 'navigation',
@@ -93,6 +94,98 @@ const KIT_ID_PROFILE: Record<string, Profile> = {
   hero: 'media',
   coverflow: 'media',
   video: 'media',
+}
+
+/**
+ * What the Markdown does with each field of a definition: 'lido' (it goes into
+ * the spec) or 'ignorado' (nothing for whoever implements it elsewhere). A field
+ * added to one of these types fails the type-check here until someone decides,
+ * so new metadata never goes missing from the Markdown in silence.
+ */
+type Coverage<T> = Record<keyof T, 'lido' | 'ignorado'>
+export const MARKDOWN_FIELDS = {
+  component: {
+    id: 'lido',
+    name: 'lido',
+    description: 'lido',
+    category: 'lido',
+    tags: 'lido',
+    addedAt: 'ignorado',
+    files: 'lido',
+    reference: 'ignorado',
+    defaultProps: 'lido',
+    controls: 'lido',
+    variants: 'lido',
+    states: 'lido',
+    Preview: 'ignorado',
+    usage: 'lido',
+    layout: 'lido',
+    a11y: 'lido',
+  } satisfies Coverage<ComponentDefinition>,
+  animation: {
+    id: 'lido',
+    name: 'lido',
+    description: 'lido',
+    category: 'lido',
+    tags: 'ignorado',
+    addedAt: 'ignorado',
+    engine: 'lido',
+    trigger: 'lido',
+    gestures: 'lido',
+    defaults: 'lido',
+    controls: 'lido',
+    settings: 'lido',
+    durationRange: 'ignorado',
+    supportsSpring: 'lido',
+    cycle: 'lido',
+    continuous: 'lido',
+    Demo: 'ignorado',
+    code: 'lido',
+    html: 'ignorado',
+    example: 'ignorado',
+    reference: 'ignorado',
+  } satisfies Coverage<AnimationDefinition>,
+  layout: {
+    id: 'lido',
+    name: 'lido',
+    description: 'lido',
+    category: 'lido',
+    tags: 'ignorado',
+    addedAt: 'ignorado',
+    structure: 'lido',
+    grid: 'lido',
+    Component: 'ignorado',
+    files: 'lido',
+  } satisfies Coverage<LayoutDefinition>,
+  kitItem: {
+    id: 'lido',
+    group: 'lido',
+    name: 'lido',
+    aka: 'lido',
+    description: 'lido',
+    wide: 'ignorado',
+    addedAt: 'ignorado',
+    order: 'ignorado',
+    hasScript: 'ignorado',
+    usesPhotos: 'ignorado',
+    keywords: 'ignorado',
+  } satisfies Coverage<KitItem>,
+  kitDetail: {
+    id: 'ignorado',
+    markdown: 'ignorado',
+    code: 'ignorado',
+    api: 'lido',
+    a11y: 'lido',
+    guide: 'lido',
+    ref: 'ignorado',
+    html: 'ignorado',
+    symbols: 'ignorado',
+    css: 'lido',
+    js: 'ignorado',
+    demoScript: 'ignorado',
+    frameCss: 'ignorado',
+    cssOnly: 'lido',
+  } satisfies Coverage<KitDetail>,
 }
 
 const PROFILE_NAME: Record<Profile, string> = {
@@ -312,7 +405,8 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
 
   if (kind === 'component') {
     const def = getComponent(id)!
-    profile = COMPONENT_PROFILE[def.category] ?? 'display'
+    // check:catalog guarantees every component's category exists in componentCategories.
+    profile = COMPONENT_PROFILE[def.category as ComponentCategoryId] ?? 'display'
     const category = findComponentCategory(def.category)?.name ?? def.category
     // The look to reproduce is this component's own, even when the HTML reference is a Kit HTML equivalent.
     const code = (isAvailable(bundle.react) ? bundle.react : reference)?.files.map((f) => f.code).join('\n') ?? ''
@@ -345,7 +439,8 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   if (kind === 'kit') {
     const item = getKitItem(id)!
     const d = await loadKitDetail(id)
-    profile = KIT_ID_PROFILE[id] ?? KIT_GROUP_PROFILE[item.group] ?? 'display'
+    // check:catalog guarantees every Kit item's group exists in kitGroups.
+    profile = KIT_ID_PROFILE[id] ?? KIT_GROUP_PROFILE[item.group as KitGroupId] ?? 'display'
     title = `Implementar componente: ${item.name}${item.aka ? ` (${item.aka})` : ''}`
     objective = [
       item.description,

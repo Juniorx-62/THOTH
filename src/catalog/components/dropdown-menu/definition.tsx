@@ -101,7 +101,7 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
     )
   },
   usage: (p) =>
-    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n  { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: remove },\n]\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\nimport { Button } from './Button'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n  { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: remove },\n]\n\n` +
     jsx('DropdownMenu', { items: raw('items'), side: p.side, align: p.align }, { defaults: { side: 'bottom', align: 'start' }, children: '<Button>Ações</Button>' }),
   a11y: [
     '↑ ↓ Home End movem, Enter ou Espaço acionam e Esc fecha um nível, devolvendo o foco para onde você estava.',

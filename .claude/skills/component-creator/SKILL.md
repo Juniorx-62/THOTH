@@ -65,7 +65,7 @@ Modelo comentado em [references/definition-template.md](references/definition-te
 - `defaultProps` com valores primitivos (a Área de testes guarda só primitivos no link).
 - Variações (`variants`) mostram configurações típicas; estados (`states`) mostram situações (vazio, erro, carregando, texto longo). Nomes únicos entre as duas listas.
 - `files` lista a entrada primeiro e todo arquivo do catálogo que o código importa.
-- `usage(props)` reflete as propriedades atuais e importa da entrada (`./<Nome>`).
+- `usage(props)` reflete as propriedades atuais e importa da entrada (`./<Nome>`) e de todo outro componente do catálogo que o trecho usa (`<Button>` também precisa de `import { Button } from './Button'`). `npm run check:snippets` (dentro do `verify`) compila o trecho de cada variação e estado, e o App.tsx, contra o componente real: mudou uma propriedade, ele aponta cada exemplo que ficou velho.
 - `a11y` diz o que o teclado e o leitor de tela encontram, em frases para quem não é da área.
 - `Preview` com dados de exemplo plausíveis, que funciona bem também reduzida no cartão da lista.
 

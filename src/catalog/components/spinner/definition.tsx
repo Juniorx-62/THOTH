@@ -278,7 +278,7 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
     />
   ),
   usage: (p) =>
-    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { FolderSearchIcon } from '@hugeicons/core-free-icons'\nimport { EmptyState } from './EmptyState'\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { FolderSearchIcon } from '@hugeicons/core-free-icons'\nimport { EmptyState } from './EmptyState'\n${p.actions ? `import { Button } from './Button'\n` : ''}\n` +
     jsx('EmptyState', { variant: p.variant, title: p.title, description: p.description, icon: { __raw: '<HugeiconsIcon icon={FolderSearchIcon} aria-hidden />' }, actions: p.actions ? { __raw: '<Button>Nova referência</Button>' } : undefined }, { defaults: { variant: 'default' }, multiline: true }),
   a11y: [
     'O título é um cabeçalho de verdade, então quem navega por cabeçalhos encontra o aviso (h1 no nível de página).',

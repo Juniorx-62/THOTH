@@ -58,7 +58,14 @@ export interface Category {
   icon: IconSvgElement
 }
 
-export const componentCategories: Category[] = [
+/**
+ * A category list that keeps its ids as a union type: a map keyed by
+ * ComponentCategoryId (the Markdown profiles, for example) fails the type-check
+ * when a new category is missing from it.
+ */
+const categoryList = <Id extends string>(list: (Category & { id: Id })[]) => list
+
+export const componentCategories = categoryList([
   { id: 'buttons', name: 'Botões', description: 'Ações, botões de ícone e botões de copiar.', icon: RectangularIcon },
   { id: 'inputs', name: 'Campos', description: 'Campos de texto, códigos e mensagens de validação.', icon: InputCursorTextIcon },
   { id: 'date-pickers', name: 'Datas', description: 'Calendários para escolher uma data ou um intervalo.', icon: Calendar03Icon },
@@ -87,7 +94,9 @@ export const componentCategories: Category[] = [
   { id: 'data-display', name: 'Exibição de dados', description: 'Árvores, listas de dados, blocos de código, quadros e carrosséis.', icon: HierarchyFilesIcon },
   { id: 'media', name: 'Mídia', description: 'Imagens e galerias: comparar duas versões, abrir uma foto entre várias.', icon: Image01Icon },
   { id: 'layout', name: 'Estrutura', description: 'Painéis redimensionáveis, áreas de rolagem e molduras de dispositivo.', icon: Layout3ColumnIcon },
-]
+])
+
+export type ComponentCategoryId = (typeof componentCategories)[number]['id']
 
 export const animationCategories: Category[] = [
   { id: 'entrance', name: 'Entrada', description: 'Elementos que aparecem na tela.', icon: ArrowRightToLineIcon },

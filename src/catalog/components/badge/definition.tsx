@@ -268,7 +268,7 @@ export const alertDefinition = defineComponent<AlertDemoProps>({
     )
   },
   usage: (p) =>
-    `import { Alert } from './Alert'\n\n` +
+    `import { Alert } from './Alert'\n${p.actions ? `import { Button } from './Button'\n` : ''}\n` +
     jsx(
       'Alert',
       {

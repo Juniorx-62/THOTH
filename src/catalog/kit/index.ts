@@ -42,7 +42,10 @@ export interface KitGroup {
   icon: IconSvgElement
 }
 
-export const kitGroups: KitGroup[] = [
+/** Keeps the group ids as a union type (KitGroupId), so a map keyed by group misses none. */
+const groupList = <Id extends string>(list: (KitGroup & { id: Id })[]) => list
+
+export const kitGroups = groupList([
   { id: 'Fundamentos', name: 'Fundamentos', description: 'Botões, selos, avatares, dicas e ícones.', icon: ComponentIcon },
   { id: 'Formulários', name: 'Formulários', description: 'Campos, validação, seletores, envio de arquivos.', icon: RectangleEllipsisIcon },
   { id: 'Navegação', name: 'Navegação', description: 'Abas, menus, paleta de comandos, etapas.', icon: Navigation03Icon },
@@ -50,7 +53,9 @@ export const kitGroups: KitGroup[] = [
   { id: 'Dados', name: 'Dados', description: 'Tabelas, gráficos, cartões, conversa, mídia.', icon: DatabaseIcon },
   { id: 'Movimento', name: 'Movimento', description: 'Textos animados, efeitos 3D e fundos.', icon: SparklesIcon },
   { id: 'Modelos', name: 'Modelos de tela', description: 'Telas inteiras montadas só com o kit.', icon: LayoutTemplateIcon },
-]
+])
+
+export type KitGroupId = (typeof kitGroups)[number]['id']
 
 export const getKitItem = (id: string) => kitItems.find((k) => k.id === id)
 export const findKitGroup = (id: string) => kitGroups.find((g) => g.id === id)

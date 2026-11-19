@@ -6,7 +6,8 @@
  *
  * Erros (código de saída 1):
  * - id repetido em componentes, Kit HTML, animações, telas ou exemplos;
- * - categoria que não existe em src/catalog/categories.ts;
+ * - categoria que não existe em src/catalog/categories.ts, ou grupo do Kit HTML
+ *   que não existe em kitGroups (os perfis do Markdown são tipados por eles);
  * - par React ↔ Kit HTML (src/features/export/counterparts.ts) com id que não existe;
  * - app de exemplo (sandbox-apps.ts e lotes) de um componente que não existe;
  * - arquivo de `files` que não existe, ou import relativo de um arquivo listado
@@ -91,6 +92,9 @@ try {
 
   const componentCats = new Set(componentCategories.map((c) => c.id))
   for (const c of catalog.components) if (!componentCats.has(c.category)) errors.push(`componente ${c.id}: categoria "${c.category}" não existe em componentCategories`)
+  const { kitGroups } = await vite.ssrLoadModule('/src/catalog/kit/index.ts')
+  const groups = new Set(kitGroups.map((g) => g.id))
+  for (const k of catalog.kit) if (!groups.has(k.group)) errors.push(`item do Kit ${k.id}: grupo "${k.group}" não existe em kitGroups (src/catalog/kit/index.ts)`)
   const animationCats = new Set(animationCategories.map((c) => c.id))
   for (const a of catalog.animations) if (!animationCats.has(a.category)) errors.push(`animação ${a.id}: categoria "${a.category}" não existe em animationCategories`)
 

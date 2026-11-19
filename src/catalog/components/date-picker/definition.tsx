@@ -91,7 +91,7 @@ export const datePickerDefinition = defineComponent<DateDemoProps>({
   layout: 'top',
   Preview: (props) => <DateDemo key={`${props.mode}-${props.display}`} {...props} />,
   usage: (p) =>
-    `import { DatePicker } from './DatePicker'\n\n` +
+    (p.display === 'inline' ? `import { Calendar } from './Calendar'\n\n` : `import { DatePicker } from './DatePicker'\n\n`) +
     jsx(
       p.display === 'inline' ? 'Calendar' : 'DatePicker',
       {

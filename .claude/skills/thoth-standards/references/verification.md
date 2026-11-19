@@ -13,7 +13,7 @@ Como provar que uma peça funciona. As skills criadoras usam isto para conferir 
 | Servir o build | `npm run start` | `PORT` define a porta; outra sessão pode estar na 3000 |
 | Servidor de desenvolvimento | `npm run dev` (porta 3000) | Ou a configuração `thoth-node` de `.claude/launch.json` |
 | Varredura de páginas | `npm run check:pages -- <origem> --only=/components/<id>` | No build de produção |
-| Exportações | `npm run check:exports -- --only=<tipo>:<id>` | `--no-write` para não gravar o `report.json` |
+| Exportações | `npm run check:exports -- --only=<tipo>:<id> --no-write` | Localmente só confere: o GitHub Actions valida o que mudou depois do push e grava o `report.json` (`--stale` faz o mesmo aqui) |
 | Catálogo e índice leve | `npm run check:catalog` · `npm run catalog:index` | O índice precisa ser gerado de novo ao incluir ou renomear peças |
 | Miniaturas do Kit | `npm run kit:thumbs -- <id>` | |
 | Tokens e marca (grava arquivos) | `npm run brand` | `npm run check:brand` confere sem gravar |

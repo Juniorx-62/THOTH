@@ -49,6 +49,6 @@ O vídeo da demo do player (`public/kit/assets/video/`) é do THOTH, com crédit
 
 Uma mudança em token, base `.ac`, posicionamento de flutuantes ou utilitário compartilhado de `orthos.js` afeta todas as peças do Kit. Depois do `kit:import`:
 
-1. `node scripts/check-exports.mjs --kinds=kit` (alguns minutos; grava o `report.json`).
+1. `node scripts/check-exports.mjs --kinds=kit --no-write` (alguns minutos; o GitHub grava o `report.json` depois do push).
 2. Refaça as miniaturas das peças com diferença visual.
 3. Confira os componentes React ligados por `counterparts.ts` (o HTML deles é o do Kit).

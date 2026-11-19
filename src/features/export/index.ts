@@ -47,5 +47,6 @@ export async function loadExport(ref: ResourceRef, opts: ExportOptions = {}): Pr
 }
 
 export * from './types'
+export { exportFingerprint } from './fingerprint'
 export { THEME_FILE } from './theme'
 export { exportMarkdown, type MarkdownOptions } from './markdown'

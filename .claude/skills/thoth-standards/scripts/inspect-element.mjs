@@ -162,7 +162,7 @@ function reportFreshness(files) {
   return { known: true, dirty, ancestor, reportDirty, reportAfterEdits }
 }
 
-function checkReport(report, key, files, formats) {
+async function checkReport(report, key, files, formats) {
   const entry = report.results?.[key]
   if (!entry) {
     warn('Validação fora do THOTH', `sem entrada "${key}" em src/features/export/report.json: rode node scripts/check-exports.mjs --only=${key}`)
@@ -177,6 +177,17 @@ function checkReport(report, key, files, formats) {
       .map(([k]) => k)
     if (v.status === 'fail') err(`Validação ${f.toUpperCase()} (report.json)`, `${label}: ${v.issues.map((i) => `${i.check}: ${i.message}`).join(' | ')}`)
     else ok(`Validação ${f.toUpperCase()} (report.json)`, `${label}${failed.length ? `, checagens falhas: ${failed.join(', ')}` : ''} · gerado em ${report.generatedAt}`)
+  }
+  // Results carry the fingerprint of the code they validated (src/features/export/fingerprint.ts).
+  const hashed = formats.filter((f) => entry[f]?.hash)
+  if (hashed.length) {
+    const ex = await vite.ssrLoadModule('/src/features/export/index.ts')
+    const [kind, id] = key.split(':')
+    const bundle = await ex.loadExport({ kind, id })
+    const stale = hashed.filter((f) => ex.isAvailable(bundle[f]) && ex.exportFingerprint(bundle[f]) !== entry[f].hash)
+    if (stale.length) warn('Relatório atualizado?', `o código (${stale.join(', ')}) mudou depois da validação guardada: o GitHub valida de novo depois do push; para conferir antes, node scripts/check-exports.mjs --only=${key} --no-write`)
+    else ok('Relatório atualizado?', 'a impressão digital do código bate com a da validação guardada')
+    return
   }
   const fresh = reportFreshness(files)
   if (!fresh.known) return
@@ -552,7 +563,7 @@ async function inspectComponent(m, def, report, loadBundle) {
   const defFile = findDefinitionFile('src/catalog/components', def.id, /^definition.*\.tsx$/)
   const batch = findBatchFile(def.id)
   info('Arquivos da definição', [defFile, batch].filter(Boolean).join(', ') || 'não encontrados')
-  checkReport(report, `component:${def.id}`, [...(graph?.files ?? []).map((f) => `src/catalog/${f.path}`), defFile, batch].filter(Boolean), ['react', 'html'])
+  await checkReport(report, `component:${def.id}`, [...(graph?.files ?? []).map((f) => `src/catalog/${f.path}`), defFile, batch].filter(Boolean), ['react', 'html'])
 }
 
 function checkControls(controls, values, where, asWarning = false, onlyKeys) {
@@ -676,8 +687,7 @@ async function inspectAnimation(m, def, report, loadBundle, load) {
   // Code: loads lazily for interactive effects
   let code = def.code(d)
   if (code.startsWith(lazy.LOADING_CODE)) {
-    lazy.lazySources.loadAll()
-    for (let i = 0; i < 50 && def.code(d).startsWith(lazy.LOADING_CODE); i++) await new Promise((r) => setTimeout(r, 100))
+    await lazy.lazySources.loadAll()
     code = def.code(d)
     if (code.startsWith(lazy.LOADING_CODE)) err('Código', 'o código (lazySource) não carregou')
   }
@@ -742,7 +752,7 @@ async function inspectAnimation(m, def, report, loadBundle, load) {
   const defFile = findDefinitionFile('src/catalog/animations/definitions', def.id, /\.tsx$/)
   const interactive = defFile ? [...read(defFile).matchAll(/import\('\.\.\/interactive\/([\w-]+\.tsx)\?raw'\)/g)].map((x) => `src/catalog/animations/interactive/${x[1]}`) : []
   info('Arquivo da definição', defFile ?? 'não encontrado')
-  checkReport(report, `animation:${def.id}`, [defFile, ...interactive].filter(Boolean), ['react', 'html'])
+  await checkReport(report, `animation:${def.id}`, [defFile, ...interactive].filter(Boolean), ['react', 'html'])
 }
 
 /* =============================================================== layouts */
@@ -795,7 +805,7 @@ async function inspectLayout(m, def, report, loadBundle, load) {
   }
   const registryFile = findDefinitionFile('src/catalog/layouts', def.id, /^registry.*\.ts$/)
   info('Registro', registryFile ?? 'não encontrado')
-  checkReport(report, `layout:${def.id}`, [...(graph?.files ?? []).map((f) => `src/catalog/${f.path}`), registryFile].filter(Boolean), ['react', 'html'])
+  await checkReport(report, `layout:${def.id}`, [...(graph?.files ?? []).map((f) => `src/catalog/${f.path}`), registryFile].filter(Boolean), ['react', 'html'])
 }
 
 /* ================================================================== kit */
@@ -871,5 +881,5 @@ async function inspectKit(m, item, report, loadBundle) {
     exportSummary('HTML', bundle.html)
     exportSummary('React', bundle.react)
   }
-  checkReport(report, `kit:${item.id}`, [`src/catalog/kit/data/${item.id}.json`, 'public/kit/orthos.css', 'public/kit/orthos.js'], ['html', 'react'])
+  await checkReport(report, `kit:${item.id}`, [`src/catalog/kit/data/${item.id}.json`, 'public/kit/orthos.css', 'public/kit/orthos.js'], ['html', 'react'])
 }

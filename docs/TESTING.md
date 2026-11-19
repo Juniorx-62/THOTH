@@ -23,10 +23,16 @@ Teste novo: um arquivo `*.test.ts` ao lado do módulo, com `node:test` e `node:a
 | Comando | Quando | Tempo | O que cobre | Observações |
 | --- | --- | --- | --- | --- |
 | `npm run check:pages -- <origem>` | Mudou algo que aparece nas páginas | 5 a 10 min (todas); segundos com `--only=/kit,/components` | Abre cada rota no desktop e no celular: erros no console, falhas de carregamento, conteúdo mais largo que a tela | Rode no **build de produção** (`npm run build` e `npm run start`): no servidor de desenvolvimento a varredura completa esgota o navegador |
-| `npm run check:exports` | Mudou algo que sai na exportação (componente, animação, tela, tema, `build.ts`) | 12 a 15 min (todas); `--only=component:id` para algumas | Leva cada exportação React e HTML para um projeto limpo: arquivos, imports, dependências, classes, `tsc`, `vite build`, render, console, cliques, acessibilidade básica, 375 px | Grava `src/features/export/report.json` (commit junto). Uma sessão por vez. Sob carga, o Chrome sem janela pode falhar uma peça: rode só ela de novo |
+| `npm run check:exports` | **Roda sozinho no GitHub depois de cada push** (veja abaixo). Localmente, para conferir antes de publicar | 12 a 15 min (todas); segundos a poucos minutos com `--stale` ou `--only=component:id` | Leva cada exportação React e HTML para um projeto limpo: arquivos, imports, dependências, classes, `tsc`, `vite build`, render, console, cliques, acessibilidade básica, 375 px | Localmente, use `--no-write`: quem grava o `report.json` é o GitHub. Uma execução por pasta de trabalho (há uma trava). Sob carga, o Chrome sem janela pode falhar uma peça: rode só ela de novo |
 | `npm run check:seo -- <origem>` | Depois de cada deploy | 1 a 2 min | Cada página do sitemap no HTML do servidor: status, título, descrição, canonical, Open Graph, JSON-LD, um H1, `noindex` onde deve | Dois avisos conhecidos: `/code` sem H1 no servidor e `/design-system` sem JSON-LD ([SEO.md](SEO.md)) |
 
 Na página de cada peça, **Validar agora** roda a exportação no sandbox do Editor, sem nada do THOTH (sem `tsc` nem `vite build`).
+
+## Validação automática no GitHub
+
+Depois de cada push na `main`, `.github/workflows/exports.yml` roda `npm run verify` e `node scripts/check-exports.mjs --stale`, que valida só as peças cujo código mudou: cada resultado do `report.json` guarda a impressão digital do código validado (`src/features/export/fingerprint.ts`). Se algo mudou, o workflow grava o relatório num commit "chore(export): valida as peças alteradas" e a Vercel publica de novo. Uma peça com problema deixa o workflow vermelho (o GitHub avisa por e-mail), com o resultado já gravado. Para validar tudo: Actions → "Validação das exportações" → Run workflow.
+
+Enquanto a validação nova não chega, o painel da peça mostra **Validação desatualizada** e o `check:catalog` lista essas peças. Antes de publicar, `git pull --rebase`: o robô pode ter gravado o relatório depois do último push. [DECISIONS/0009](DECISIONS/0009-validacao-automatica-no-github.md)
 
 ## No navegador
 

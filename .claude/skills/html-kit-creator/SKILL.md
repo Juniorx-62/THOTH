@@ -78,7 +78,7 @@ Busca, listas, SEO e o editor de código reconhecem a peça sozinhos.
 2. `/kit/<id>`: a demo no iframe renderiza sem erro no console, acompanha a altura do conteúdo e troca de tema sem recarregar ("Prévia escura" e "Prévia clara"); "Reiniciar" remonta o comportamento; em "Celular · 375 px" não há rolagem lateral; as abas de código (HTML, CSS isolado, JS isolado, página pronta, arquivo único) aparecem; "Opções (API)", "Quando usar", "Quando evitar", "Boas práticas" e "Teclado e leitores de tela" completos.
 3. Cartão em `/kit`: miniatura nítida nos dois temas (ou demo ao vivo, se animada). Se a demo animada reage ao ponteiro, pare o mouse sobre o cartão e use o gesto: ela responde como na página, sem abrir a página, e a dica do canto nomeia o gesto.
 4. `/code?kit=<id>`: o projeto HTML roda isolado.
-5. `node scripts/check-exports.mjs --only=kit:<id>` (e os componentes React ligados a ele). Mudou `orthos.css` ou `orthos.js` de forma ampla? Rode `--kinds=kit` e refaça as miniaturas das peças afetadas.
+5. `node scripts/check-exports.mjs --only=kit:<id> --no-write` (e os componentes React ligados a ele; o GitHub grava o `report.json` depois do push). Mudou `orthos.css` ou `orthos.js` de forma ampla? Confira com `--kinds=kit --no-write` e refaça as miniaturas das peças afetadas.
 6. Para um conjunto de páginas: `node scripts/check-pages.mjs <origem> --only=/kit/<id>` (com `MSYS_NO_PATHCONV=1` no Git Bash).
 
 ## 7. Entregue

@@ -63,7 +63,7 @@ Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 4. Movimento reduzido (`prefers-reduced-motion: reduce`): na lista, nenhum cartão toca sozinho; na página, uma demo `timeline` só toca depois de Reproduzir. Demos interativas (`hover`, `press`, `drag`, `scroll`) sempre se movem na página da animação, de propósito (`MotionConfig reducedMotion="never"` em `src/routes/animations/$animationId.tsx`): confira a preferência no cartão da lista e no código exportado (o componente consulta `useReducedMotionConfig()`/`useReducedMotion`, ou o CSS tem `@media (prefers-reduced-motion: reduce)`).
 5. Lista `/animations?category=<categoria>`: o cartão toca ao aparecer, repete com o mouse em cima e para; com `cycle`/`continuous`, o ritmo está certo. Se a demo reage ao ponteiro, pare o mouse sobre o cartão e use o gesto: ela responde como na página dela, sem abrir a página, e a dica do canto nomeia o gesto.
 6. Temas claro e escuro, 375 px sem rolagem lateral.
-7. Exportação: painel React (e HTML, se for CSS) disponível como planejado; `node scripts/check-exports.mjs --only=animation:<id>` (grava o `report.json`; `--no-write` para só conferir).
+7. Exportação: painel React (e HTML, se for CSS) disponível como planejado; `node scripts/check-exports.mjs --only=animation:<id> --no-write` (o GitHub grava o `report.json` depois do push).
 
 ## 7. Entregue
 

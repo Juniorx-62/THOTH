@@ -1,0 +1,91 @@
+# Validação das exportações depois de cada push na main.
+#
+# Valida, fora do THOTH, só as peças cujo código mudou desde a última validação
+# (node scripts/check-exports.mjs --stale; a impressão digital de cada resultado
+# fica em src/features/export/report.json) e grava o resultado num commit. A
+# Vercel publica esse commit e os selos do site passam a descrever o código novo.
+# O push feito com o GITHUB_TOKEN não dispara este workflow de novo.
+#
+# Rodar tudo de novo: Actions → "Validação das exportações" → Run workflow → "Validar todas as peças".
+name: Validação das exportações
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Validar todas as peças, não só as que mudaram
+        type: boolean
+        default: false
+
+concurrency:
+  group: exports
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # O mesmo bun.lock que a Vercel instala.
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+
+      - name: Conferências rápidas (npm run verify)
+        id: verify
+        continue-on-error: true
+        run: node scripts/verify.mjs
+
+      # Os pacotes dos projetos de teste (npm install dentro da pasta de trabalho).
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/thoth-export-check/react/node_modules
+          key: export-check-${{ hashFiles('src/lib/code/dependencies.ts', 'package.json') }}
+          restore-keys: export-check-
+
+      - name: Validação das peças que mudaram
+        id: check
+        continue-on-error: true
+        env:
+          SCOPE: ${{ inputs.all && 'all' || 'stale' }}
+        run: |
+          if [ "$SCOPE" = "all" ]; then flag=""; else flag="--stale"; fi
+          node scripts/check-exports.mjs $flag --dir="$RUNNER_TEMP/thoth-export-check"
+
+      - name: Grava o resultado
+        run: |
+          if git diff --quiet -- src/features/export/report.json; then
+            echo "Relatório sem mudanças."
+            exit 0
+          fi
+          # Mesmo autor do commit validado: a Vercel só publica commits de quem tem acesso ao projeto.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add src/features/export/report.json
+          git commit -m "chore(export): valida as peças alteradas" -m "Validação automática (GitHub Actions) de ${GITHUB_SHA::7}."
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 10))
+          done
+          echo "::error::Não foi possível gravar o relatório na main (alguém publicou ao mesmo tempo). O próximo push valida de novo."
+          exit 1
+
+      - name: Resultado
+        if: steps.verify.outcome == 'failure' || steps.check.outcome == 'failure'
+        run: |
+          if [ "${{ steps.verify.outcome }}" = "failure" ]; then echo "::error::npm run verify falhou: veja o passo 'Conferências rápidas'."; fi
+          if [ "${{ steps.check.outcome }}" = "failure" ]; then echo "::error::Alguma exportação validada tem problema: veja a lista no passo 'Validação das peças que mudaram'. O resultado já foi gravado no relatório."; fi
+          exit 1

@@ -66,10 +66,11 @@ Prefira sempre implementar com o que já existe: o projeto não tem bibliotecas 
 
 | Onde | Como | Observações |
 | --- | --- | --- |
-| Script | `node scripts/check-exports.mjs --only=component:<id>` (também `kit:`, `animation:`, `layout:`; vários separados por vírgula; `--formats=react,html`) | projeto limpo por exportação: arquivos, imports, dependências, classes, `tsc --noEmit` estrito, `vite build`, Chrome (render, console, cliques, a11y, 375 px). Grava `src/features/export/report.json`, que vai no mesmo commit da mudança. Para conferir sem gravar: `--no-write`. Primeira execução instala pacotes numa pasta temporária (precisa de internet). |
+| Script | `node scripts/check-exports.mjs --only=component:<id>` (também `kit:`, `animation:`, `layout:`; vários separados por vírgula; `--formats=react,html`) | projeto limpo por exportação: arquivos, imports, dependências, classes, `tsc --noEmit` estrito, `vite build`, Chrome (render, console, cliques, a11y, 375 px). Localmente, use `--no-write` (só confere); `--stale` valida só as peças cujo código mudou desde a última validação. Primeira execução instala pacotes numa pasta temporária (precisa de internet). |
 | Página | botão "Validar agora" no painel de código | roda a exportação no sandbox do editor (sucrase, sem checar tipos); não grava nada |
+| GitHub Actions | `.github/workflows/exports.yml`, depois de cada push na `main` | `npm run verify` e `check-exports --stale`; grava o `report.json` num commit "chore(export): valida as peças alteradas" quando algo mudou |
 
-Status: **Aprovado** (portátil e sem falhas), **Aprovado com dependências** (sem falhas, com dependências declaradas) ou **Com problemas** (cada problema com motivo e como resolver). O relatório guardado descreve o código do momento em que rodou: peça alterada depois disso precisa rodar de novo.
+Status: **Aprovado** (portátil e sem falhas), **Aprovado com dependências** (sem falhas, com dependências declaradas) ou **Com problemas** (cada problema com motivo e como resolver). Cada resultado guarda a impressão digital do código validado (`src/features/export/fingerprint.ts`). Peça alterada depois disso aparece como **Validação desatualizada** no painel e no `check:catalog` até o GitHub validar de novo, sozinho, depois do push.
 
 ## Limitações conhecidas (não prometa o contrário)
 

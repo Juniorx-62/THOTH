@@ -13,7 +13,9 @@
  *   que ficou fora de `files` (o editor de código só recebe os arquivos listados);
  * - versão em KNOWN_VERSIONS (src/lib/code/dependencies.ts) diferente da instalada.
  * Avisos: componente, item do Kit ou tela sem resultado em
- * src/features/export/report.json (rode check:exports).
+ * src/features/export/report.json (rode check:exports), e peça cujo código mudou
+ * depois da validação guardada (a impressão digital não bate; o GitHub Actions
+ * valida de novo depois do push).
  *
  * Carrega o catálogo pelo Vite (SSR), como scripts/check-exports.mjs.
  */
@@ -148,6 +150,29 @@ try {
   ]
   const missing = refs.filter((r) => !report.results[r])
   if (missing.length) warnings.push(`${missing.length} peça(s) sem resultado no report.json (rode check:exports --only=${missing.slice(0, 3).join(',')}${missing.length > 3 ? ',…' : ''})`)
+
+  // Validated before the last change: the stored fingerprint no longer matches the code.
+  // The GitHub workflow (.github/workflows/exports.yml) validates them again after the push.
+  const ex = await vite.ssrLoadModule('/src/features/export/index.ts')
+  const lazy = await vite.ssrLoadModule('/src/catalog/animations/definitions/code-defaults.ts')
+  await lazy.lazySources.loadAll()
+  const stale = new Set()
+  for (const key of [...refs, ...catalog.animations.map((a) => `animation:${a.id}`)]) {
+    const stored = report.results[key]
+    if (!stored) continue
+    const [kind, id] = key.split(':')
+    const bundle = await ex.loadExport({ kind, id })
+    for (const format of ['react', 'html']) {
+      const impl = bundle[format]
+      if (ex.isAvailable(impl) && stored[format]?.hash && ex.exportFingerprint(impl) !== stored[format].hash) stale.add(key)
+    }
+  }
+  if (stale.size) {
+    const list = [...stale]
+    warnings.push(
+      `${list.length} peça(s) mudaram depois da última validação: ${list.slice(0, 8).join(', ')}${list.length > 8 ? ', …' : ''}. O GitHub valida de novo depois do push; para conferir antes: node scripts/check-exports.mjs --stale --no-write`,
+    )
+  }
 
   console.log(
     `Catálogo: ${catalog.components.length} componentes, ${catalog.kit.length} itens do Kit HTML, ${catalog.animations.length} animações, ${catalog.layouts.length} telas, ${catalog.examples.length} exemplos.`,

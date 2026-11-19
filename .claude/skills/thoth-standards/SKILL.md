@@ -56,7 +56,7 @@ O caminho completo de uma peça (definição → registro → `src/catalog/index
 | `brand/tokens/colors.css`, `typography.css`, `design-tokens.css`, `tailwind.css`, `tokens.json`, SVGs de `brand/logo` e `brand/icons` | `scripts/generate-brand.ts` | editando `brand/tokens/source.ts` ou `brand/geometry.ts` e rodando `npm run brand` |
 | `public/kit/orthos.css`, `public/kit/orthos.js`, `src/catalog/kit/items.json`, `src/catalog/kit/data/*.json`, fotos em `public/kit/assets/` | `scripts/import-orthos.mjs` | no projeto Orthos UI, depois `kit:import` (skill `html-kit-creator`) |
 | `public/kit/thumbs/*.webp`, `src/catalog/kit/thumb-frames.json` | `scripts/kit-thumbs.mjs` | rodando o script para os ids que mudaram |
-| `src/features/export/report.json` | `scripts/check-exports.mjs` | rodando o script (com `--only=` para um subconjunto) |
+| `src/features/export/report.json` | `scripts/check-exports.mjs --stale`, no GitHub Actions depois de cada push na `main` | não grave à mão: localmente use `--no-write`; o GitHub valida só o que mudou e faz o commit ([DECISIONS/0009](../../../docs/DECISIONS/0009-validacao-automatica-no-github.md)) |
 
 ## Restrições de arquitetura
 

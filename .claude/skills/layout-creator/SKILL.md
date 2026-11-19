@@ -53,7 +53,7 @@ Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 4. Use a tela: cada filtro, aba, botão, campo e passo faz o que promete; os estados que os fluxos produzem (vazio, envio, erro, sucesso, alterações não salvas) aparecem quando devem; teclado e Esc funcionam.
 5. Acessibilidade da tela no servidor de desenvolvimento: `auditElement` (receita em `verification.md`) sem erros.
 6. Console limpo; "Peças da biblioteca usadas nesta tela" lista o que a tela importa.
-7. Exportação React disponível e `node scripts/check-exports.mjs --only=layout:<id>` (grava o `report.json`).
+7. Exportação React disponível e `node scripts/check-exports.mjs --only=layout:<id> --no-write` (o GitHub grava o `report.json` depois do push).
 8. Cartão em `/layouts`: a miniatura reduzida se entende.
 
 ## 6. Entregue

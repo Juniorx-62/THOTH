@@ -75,7 +75,9 @@ export function AnimationPage({ id }: { id: string }) {
   const set = (k: string, v: unknown) => setParams((p) => ({ ...p, [k]: v as never }))
   // Some effects download their source after the page is up: re-run when it arrives.
   const sourcesLoaded = useSyncExternalStore(lazySources.subscribe, lazySources.version, () => 0)
-  useEffect(() => lazySources.loadAll(), [])
+  useEffect(() => {
+    void lazySources.loadAll()
+  }, [])
   const code = useMemo(() => def.code(params), [def, params, sourcesLoaded])
   // The export follows the parameters on the page (and re-runs once lazy sources arrive).
   const exportParams = useMemo(() => ({ ...params, __loaded: sourcesLoaded }) as AnimationParams, [params, sourcesLoaded])

@@ -12,3 +12,4 @@ Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e 
 | [0006](0006-sem-bibliotecas-de-interface.md) | Nenhuma biblioteca de componentes, de estado ou de gráficos; interface em português |
 | [0007](0007-testes-sem-dependencia-nova.md) | Testes com o executor do Node e um portão rápido antes do push |
 | [0008](0008-itens-que-ficam-como-estao.md) | Itens das auditorias que ficam como estão, e por quê |
+| [0009](0009-validacao-automatica-no-github.md) | A validação das exportações roda sozinha no GitHub, só para o que mudou |

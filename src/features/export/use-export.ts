@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnimationParams } from '~/catalog/types'
 import { updateSettings, useSetting } from '~/data/stores/settings'
-import { loadReport, reportKey, type FormatValidation, type ValidationReport } from './report'
+import { freshness, loadReport, reportKey, type FormatValidation, type Freshness, type ValidationReport } from './report'
 import { isAvailable, type ExportBundle, type ExportFormat, type ResourceRef } from './types'
 
 export type ExportView = 'code' | 'markdown'
@@ -18,6 +18,8 @@ export interface ExportState {
   report?: ValidationReport
   /** Last automated validation of the export in `tech`. */
   validation?: FormatValidation
+  /** Whether that validation still describes the code (its fingerprint against the current one). */
+  freshness: Freshness
   /** The Markdown for an AI assistant, for `target` (defaults to `tech`). */
   markdown: (target?: ExportFormat) => Promise<string>
   props?: Record<string, unknown>
@@ -50,6 +52,8 @@ export function useExportState(
   const saved = useSetting('exportTech')
   const [view, setView] = useState<ExportView>('code')
   const [bundle, setBundle] = useState<ExportBundle>()
+  /** Fingerprints of the export as validated (default props and parameters), per format. */
+  const [prints, setPrints] = useState<{ key: string; react: string | null; html: string | null }>()
   // The format chosen on another page may not exist for this piece (a CSS
   // animation with no HTML page): open the one that does, without changing
   // the choice the next pieces will open with.
@@ -71,11 +75,19 @@ export function useExportState(
     let alive = true
     const run = () =>
       load()
-        .then((m) => m.loadExport(item, { props, params }))
+        .then(async (m) => {
+          const b = await m.loadExport(item, { props, params })
+          // The validation ran on the defaults: an animation's parameters change its code,
+          // a component's props only change "Como usar", which is not validated.
+          const base = item.kind === 'animation' && params ? await m.loadExport(item) : b
+          const print = (r: ExportBundle['react']) => (isAvailable(r) ? m.exportFingerprint(r) : null)
+          return { b, prints: { key: itemKey, react: print(base.react), html: print(base.html) } }
+        })
         .then(
-          (b) => {
+          ({ b, prints: p }) => {
             if (!alive) return
             setBundle(b)
+            setPrints(p)
             setError(undefined)
           },
           (e: unknown) => alive && setError(e instanceof Error ? e : new Error(String(e))),
@@ -130,6 +142,7 @@ export function useExportState(
     setView,
     report,
     validation: report?.results[reportKey(item)]?.[tech],
+    freshness: freshness(report?.results[reportKey(item)]?.[tech], prints?.key === itemKey ? prints[tech] : undefined),
     markdown,
     props,
     params,

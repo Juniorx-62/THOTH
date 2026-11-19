@@ -2,8 +2,16 @@
  * Validação real das exportações: leva cada componente, item do Kit HTML,
  * animação e modelo de tela para FORA do THOTH e confere se funciona.
  *
- *   node scripts/check-exports.mjs [--only=component:button,kit:accordion] [--kinds=component,layout]
+ *   node scripts/check-exports.mjs [--stale] [--only=component:button,kit:accordion] [--kinds=component,layout]
  *                                  [--formats=react,html] [--dir=pasta] [--no-write]
+ *
+ * --stale valida só o que mudou desde a última validação: cada resultado guarda a
+ * impressão digital do código validado (src/features/export/fingerprint.ts) e
+ * entra de novo quem não tem resultado ou cuja impressão mudou. É o que o GitHub
+ * Actions roda depois de cada push na main (.github/workflows/exports.yml).
+ * Exportações iguais (o HTML de um componente é o item do Kit equivalente)
+ * recebem o mesmo resultado. O relatório só é regravado quando algum resultado
+ * muda, e o código de saída é 1 quando alguma exportação validada tem problema.
  *
  * React: um projeto Vite + React + TypeScript (+ Tailwind CSS 4 quando o código
  * usa) por exportação, com SÓ as dependências que a exportação declara,
@@ -32,8 +40,46 @@ const kinds = opt('kinds')?.split(',') ?? ['component', 'kit', 'animation', 'lay
 const formats = opt('formats')?.split(',') ?? ['react', 'html']
 const WORK = resolve(opt('dir') ?? join(realpathSync.native(tmpdir()), 'thoth-export-check'))
 const write = !args.includes('--no-write')
+const staleOnly = args.includes('--stale')
 const t0 = Date.now()
 const log = (...m) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)} s]`, ...m)
+
+/* ------------------------------------------- one run at a time per work folder */
+
+// Each run recreates the projects under WORK: two runs at once would delete each other's.
+mkdirSync(WORK, { recursive: true })
+const LOCK = join(WORK, '.lock')
+const running = (pid) => {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (e) {
+    return e.code === 'EPERM'
+  }
+}
+try {
+  writeFileSync(LOCK, String(process.pid), { flag: 'wx' })
+} catch (e) {
+  if (e.code !== 'EEXIST') throw e
+  const holder = Number(readFileSync(LOCK, 'utf8'))
+  if (holder && running(holder)) {
+    console.error(`Outra execução do check-exports (processo ${holder}) está usando ${WORK}. Espere ela terminar ou use --dir=<outra pasta>.`)
+    process.exit(2)
+  }
+  // Left behind by a run that was killed.
+  writeFileSync(LOCK, String(process.pid))
+}
+process.on('exit', () => {
+  try {
+    if (readFileSync(LOCK, 'utf8') === String(process.pid)) rmSync(LOCK, { force: true })
+  } catch {
+    // already gone
+  }
+})
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130))
+
+const reportPath = join(ROOT, 'src/features/export/report.json')
+const previous = existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, 'utf8')) : { results: {} }
 
 /* ------------------------------------------------ 1. exports from THOTH itself */
 
@@ -47,38 +93,51 @@ const vite = await createServer({
   resolve: { alias: { '~': join(ROOT, 'src'), '@brand': join(ROOT, 'brand') } },
 })
 
-const exportsList = []
+/** Every export of the catalogue, with its fingerprint; the run validates the ones selected below. */
+const allExports = []
 try {
   const cat = await vite.ssrLoadModule('/src/catalog/index.ts')
   const ex = await vite.ssrLoadModule('/src/features/export/index.ts')
   const lazy = await vite.ssrLoadModule('/src/catalog/animations/definitions/code-defaults.ts')
-  lazy.lazySources.loadAll()
-  for (let i = 0; i < 50 && lazy.lazySources.version() === 0; i++) await new Promise((r) => setTimeout(r, 100))
-  await new Promise((r) => setTimeout(r, 1500))
+  // Effects with their own file load their source lazily: all of it must be here before exporting.
+  await lazy.lazySources.loadAll()
 
   const refs = [
     ...cat.catalog.components.map((c) => ({ kind: 'component', id: c.id })),
     ...cat.catalog.kit.map((c) => ({ kind: 'kit', id: c.id })),
     ...cat.catalog.animations.map((c) => ({ kind: 'animation', id: c.id })),
     ...cat.catalog.layouts.map((c) => ({ kind: 'layout', id: c.id })),
-  ].filter((r) => kinds.includes(r.kind) && (!only || only.includes(`${r.kind}:${r.id}`)))
-
+  ]
   for (const ref of refs) {
     const bundle = await ex.loadExport(ref)
-    for (const format of formats) {
+    for (const format of ['react', 'html']) {
       const impl = bundle[format]
-      exportsList.push({ key: `${ref.kind}:${ref.id}`, format, impl: ex.isAvailable(impl) ? impl : null, reason: impl.reason })
+      const available = ex.isAvailable(impl)
+      allExports.push({ key: `${ref.kind}:${ref.id}`, kind: ref.kind, format, impl: available ? impl : null, reason: impl.reason, hash: available ? ex.exportFingerprint(impl) : null })
     }
   }
 } finally {
   await vite.close()
 }
-const available = exportsList.filter((e) => e.impl)
-log(`${exportsList.length} exportações (${available.length} disponíveis) em ${WORK}`)
+
+const inScope = (e) => kinds.includes(e.kind) && formats.includes(e.format) && (!only || only.includes(e.key))
+const changed = (e) => {
+  const before = previous.results?.[e.key]?.[e.format]
+  return !before?.hash || before.hash !== e.hash
+}
+const exportsList = allExports.filter(inScope)
+const selected = exportsList.filter((e) => e.impl && (!staleOnly || changed(e)))
+log(`${exportsList.length} exportações (${exportsList.filter((e) => e.impl).length} disponíveis); ${selected.length} para validar em ${WORK}`)
+if (staleOnly) {
+  if (selected.length) log(`mudaram desde a última validação: ${[...new Set(selected.map((e) => e.key))].join(', ')}`)
+  else log('nada mudou desde a última validação')
+}
 
 /** One validation per distinct project (a Kit HTML piece is the HTML of several React components). */
 const projects = new Map()
-for (const e of available) if (!projects.has(e.impl.slug)) projects.set(e.impl.slug, e.impl)
+for (const e of selected) if (!projects.has(e.impl.slug)) projects.set(e.impl.slug, e.impl)
+/** Fingerprint of the code each project was built from: equal exports elsewhere share its result. */
+const validatedHash = new Map([...projects].map(([slug, impl]) => [slug, allExports.find((e) => e.impl === impl).hash]))
 
 /* ------------------------------------------------------- 2. write the projects */
 
@@ -97,6 +156,14 @@ const na = (slug, check) => (result(slug).checks[check] = { ok: null })
 
 const reactDir = join(WORK, 'react')
 const htmlDir = join(WORK, 'html')
+/** Version of a package installed for the React projects: what the checks really ran with. */
+const installedVersion = (name) => {
+  try {
+    return JSON.parse(readFileSync(join(reactDir, 'node_modules', name, 'package.json'), 'utf8')).version
+  } catch {
+    return undefined
+  }
+}
 const projectDir = (impl) => join(impl.format === 'react' ? join(reactDir, 'p') : htmlDir, impl.slug)
 for (const dir of [join(reactDir, 'p'), htmlDir]) {
   if (existsSync(dir)) rmSync(dir, { recursive: true, force: true })
@@ -235,7 +302,7 @@ if (reactImpls.length) {
   for (const impl of reactImpls) {
     const list = errors.get(impl.slug)
     if (list) fail(impl.slug, 'typecheck', `${list.length} erro(s) de tipo: ${list.slice(0, 3).join(' | ')}`, 'Corrija os tipos no arquivo indicado (o editor do THOTH não checa tipos; um projeto real checa).')
-    else pass(impl.slug, 'typecheck', 'TypeScript 5.9, strict')
+    else pass(impl.slug, 'typecheck', `TypeScript ${(installedVersion('typescript') ?? '').split('.').slice(0, 2).join('.')}, strict`)
   }
 
   const { build } = await import(pathToFileURL(join(reactDir, 'node_modules/vite/dist/node/index.js')).href)
@@ -291,8 +358,9 @@ const PROBE = `(() => {
   return { elements: visible.length, text: (root.innerText || '').trim().length };
 })()`
 
-const chrome = await launch()
-const chromeVersion = (await chrome.send('Browser.getVersion')).product
+// Nothing to validate (a --stale run after a change that left every export as it was): no browser.
+const chrome = projects.size ? await launch() : null
+const chromeVersion = chrome ? (await chrome.send('Browser.getVersion')).product : previous.environment?.chrome
 // The browser asks every new origin for /favicon.ico on its own: not the export's fault.
 const errorsOf = (page) => page.errors().filter((e) => !/favicon\.ico/.test(e))
 let done = 0
@@ -373,46 +441,56 @@ try {
   }
   }))
 } finally {
-  await chrome.close()
+  await chrome?.close()
   http.close()
 }
 
 /* ------------------------------------------------------------------ 6. report */
 
-const reportPath = join(ROOT, 'src/features/export/report.json')
-const previous = existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, 'utf8')) : { results: {} }
-const report = {
-  generatedAt: new Date().toISOString(),
-  environment: {
-    node: process.version,
-    chrome: chromeVersion,
-    vite: '8.3.8',
-    typescript: '5.9.3',
-    tailwindcss: '4.3.5',
-  },
-  // A partial run (--only, --kinds, --formats) keeps the other results.
-  results: only || opt('kinds') || opt('formats') ? { ...previous.results } : {},
-}
+const validatedAt = new Date().toISOString()
+// A partial run (--stale, --only, --kinds, --formats) keeps the other results.
+const partial = staleOnly || only || opt('kinds') || opt('formats')
+const nextResults = partial ? structuredClone(previous.results ?? {}) : {}
 const tally = {}
-for (const e of exportsList) {
-  if (!e.impl) continue
+const written = []
+for (const e of allExports) {
+  // Every export whose code is the one a project was built from takes its result:
+  // the selected ones and their equals (a Kit item and the components it is the HTML of).
+  if (!e.impl || !projects.has(e.impl.slug) || e.hash !== validatedHash.get(e.impl.slug)) continue
   const r = results.get(e.impl.slug) ?? { checks: {}, issues: [] }
   const failed = Object.values(r.checks).some((c) => c.ok === false)
   const status = failed ? 'fail' : e.impl.portability === 'portable' ? 'pass' : 'pass-deps'
-  report.results[e.key] = { ...(report.results[e.key] ?? {}), [e.format]: { status, checks: r.checks, issues: r.issues } }
-  const k = `${e.key.split(':')[0]}.${e.format}.${status}`
+  nextResults[e.key] = { ...(nextResults[e.key] ?? {}), [e.format]: { status, checks: r.checks, issues: r.issues, ...(e.hash ? { hash: e.hash } : {}), validatedAt } }
+  written.push(e)
+  const k = `${e.kind}.${e.format}.${status}`
   tally[k] = (tally[k] ?? 0) + 1
 }
-// Formats with no export lose any stale result.
-for (const e of exportsList) if (!e.impl && report.results[e.key]) delete report.results[e.key][e.format]
+// Formats with no export lose any old result, and so do pieces that left the catalogue.
+for (const e of exportsList) if (!e.impl && nextResults[e.key]) delete nextResults[e.key][e.format]
+const known = new Set(allExports.map((e) => e.key))
+for (const key of Object.keys(nextResults)) if (!known.has(key) || !Object.keys(nextResults[key]).length) delete nextResults[key]
 
-if (write) writeFileSync(reportPath, `${JSON.stringify(report, null, 1)}\n`)
+// Rewritten only when a result changed: a --stale run with nothing to do leaves the file as it is.
+const reportChanged = JSON.stringify(nextResults) !== JSON.stringify(previous.results ?? {})
+const report = {
+  generatedAt: validatedAt,
+  environment: {
+    node: process.version,
+    chrome: chromeVersion,
+    vite: installedVersion('vite') ?? previous.environment?.vite,
+    typescript: installedVersion('typescript') ?? previous.environment?.typescript,
+    tailwindcss: installedVersion('tailwindcss') ?? previous.environment?.tailwindcss,
+  },
+  results: nextResults,
+}
+if (write && reportChanged) writeFileSync(reportPath, `${JSON.stringify(report, null, 1)}\n`)
 console.log('\nResultado por tipo e formato:')
 for (const [k, v] of Object.entries(tally).sort()) console.log(`  ${k.padEnd(28)} ${v}`)
-const failures = exportsList.filter((e) => e.impl && results.get(e.impl.slug)?.issues.length && Object.values(results.get(e.impl.slug).checks).some((c) => c.ok === false))
+const failures = written.filter((e) => nextResults[e.key][e.format].status === 'fail')
 if (failures.length) {
   console.log(`\nCom problemas (${failures.length}):`)
   for (const e of failures) console.log(`  ${e.key} [${e.format}] ${results.get(e.impl.slug).issues.map((i) => `${i.check}: ${i.message}`).join(' · ').slice(0, 400)}`)
+  process.exitCode = 1
 }
-log(write ? `relatório gravado em ${relative(ROOT, reportPath)}` : 'relatório não gravado (--no-write)')
+log(!write ? 'relatório não gravado (--no-write)' : reportChanged ? `relatório gravado em ${relative(ROOT, reportPath)}` : 'relatório sem mudanças')
 log(`projetos de teste em ${WORK} (recriados a cada execução; node_modules fica em cache)`)

@@ -83,14 +83,21 @@ export function PortabilityBadge({ value }: { value: Portability }) {
 
 export function ValidationBadge({ state, href = '#usar-fora' }: { state: ExportState; href?: string }) {
   const v = state.validation
-  const date = state.report?.generatedAt ? new Date(state.report.generatedAt).toLocaleDateString('pt-BR') : null
-  const tone = !v ? 'neutral' : v.status === 'fail' ? 'error' : 'success'
-  const label = !v ? 'Não validado' : STATUS_LABEL[v.status]
+  const when = v?.validatedAt ?? state.report?.generatedAt
+  const date = when ? new Date(when).toLocaleDateString('pt-BR') : null
+  const stale = !!v && state.freshness === 'stale'
+  const tone = !v ? 'neutral' : stale ? 'warning' : v.status === 'fail' ? 'error' : 'success'
+  const label = !v ? 'Não validado' : stale ? 'Validação desatualizada' : STATUS_LABEL[v.status]
+  const help = !v
+    ? 'Ainda não passou pela validação automática fora do THOTH.'
+    : stale
+      ? `O código mudou depois da validação${date ? ` de ${date}` : ''} (${STATUS_LABEL[v.status].toLowerCase()}). A nova validação roda sozinha depois da publicação.`
+      : `Validação fora do THOTH${date ? ` em ${date}` : ''}: veja os detalhes em “Usar em outro projeto”.`
   return (
-    <Tooltip content={v ? `Validação fora do THOTH${date ? ` em ${date}` : ''}: veja os detalhes em “Usar em outro projeto”.` : 'Ainda não passou pela validação automática fora do THOTH.'}>
+    <Tooltip content={help}>
       <a href={href} className="rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">
         <Badge tone={tone}>
-          {v && <HugeiconsIcon icon={v.status === 'fail' ? Alert02Icon : CheckmarkCircle02Icon} className="size-3" aria-hidden />}
+          {v && <HugeiconsIcon icon={stale || v.status === 'fail' ? Alert02Icon : CheckmarkCircle02Icon} className="size-3" aria-hidden />}
           {label}
         </Badge>
       </a>

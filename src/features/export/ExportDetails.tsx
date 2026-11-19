@@ -135,7 +135,8 @@ function LiveCheck({ impl }: { impl: ExportImplementation }) {
 export function ExportDetails({ state }: { state: ExportState }) {
   const impl = state.bundle?.[state.tech]
   const v = state.validation
-  const date = state.report?.generatedAt ? new Date(state.report.generatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : null
+  const when = v?.validatedAt ?? state.report?.generatedAt
+  const date = when ? new Date(when).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : null
 
   return (
     <section aria-labelledby="usar-fora-h" id="usar-fora" className="@container min-w-0 scroll-mt-24">
@@ -195,6 +196,14 @@ export function ExportDetails({ state }: { state: ExportState }) {
 
             <div className="flex min-w-0 flex-col gap-2">
               <h3 className="inscription text-fg-subtle">Validação fora do THOTH</h3>
+              {v && state.freshness === 'stale' && (
+                <p className="flex gap-2 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2.5 text-sm text-fg-muted" role="status">
+                  <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
+                  <span>
+                    O código mudou depois desta validação. A nova roda sozinha depois da publicação; para conferir agora, use <strong className="font-medium text-fg">Validar agora</strong>, logo abaixo.
+                  </span>
+                </p>
+              )}
               {v ? (
                 <ValidationCard
                   v={v}

@@ -38,6 +38,23 @@ export interface FormatValidation {
   status: 'pass' | 'pass-deps' | 'fail'
   checks: Partial<Record<CheckId, CheckResult>>
   issues: ValidationIssue[]
+  /** exportFingerprint (fingerprint.ts) of the code that was validated; absent in results older than it. */
+  hash?: string
+  /** When this export was validated (ISO date). */
+  validatedAt?: string
+}
+
+/**
+ * Whether a stored result still describes the code on the page:
+ * - fresh: same fingerprint;
+ * - stale: the code changed after the validation (it runs again by itself after the push);
+ * - unknown: no result, a result older than fingerprints, or code still loading.
+ */
+export type Freshness = 'fresh' | 'stale' | 'unknown'
+
+export function freshness(v: FormatValidation | undefined, current: string | null | undefined): Freshness {
+  if (!v?.hash || !current) return 'unknown'
+  return v.hash === current ? 'fresh' : 'stale'
 }
 
 export interface ValidationReport {

@@ -84,7 +84,7 @@ Busca, contagens, início, SEO, favoritos e páginas vizinhas reconhecem o compo
 Não declare pronto só porque compila. Mecânica dos comandos e do navegador em `.claude/skills/thoth-standards/references/verification.md`.
 
 1. **Tipos**: `npm run verify` (tipos, testes, dependências, marca e catálogo; só os tipos: `npm run typecheck`).
-2. **Contratos**: `node .claude/skills/thoth-standards/scripts/inspect-element.mjs component:<id>`. Zero erros; leia cada aviso e resolva ou justifique. O aviso "Relatório atualizado?" é esperado enquanto a mudança não for commitada, se o `report.json` foi gravado antes da última edição: rode o `check:exports` de novo no fim.
+2. **Contratos**: `node .claude/skills/thoth-standards/scripts/inspect-element.mjs component:<id>`. Zero erros; leia cada aviso e resolva ou justifique. O aviso "Relatório atualizado?" é esperado depois de mudar o código da peça: o GitHub valida de novo depois do push.
 3. **Página** `/components/<id>`: console sem erros; "Acessibilidade: nenhum problema nas verificações automáticas."; cada variação aplicada muda a prévia; o painel de código mostra React (e HTML, se houver equivalente) e o Markdown para IA.
 4. **Área de testes** `/playground/<id>`: mude cada controle e confirme que a prévia responde; "Voltar ao padrão" volta.
 5. **Temas**: claro e escuro, pela prévia e pelo app.
@@ -92,7 +92,7 @@ Não declare pronto só porque compila. Mecânica dos comandos e do navegador em
 7. **Teclado**: percorra a peça só com teclado; Esc fecha o que abrir e devolve o foco.
 8. **Movimento reduzido**: com `prefers-reduced-motion: reduce`, nada essencial depende de animação.
 9. **Editor**: `/code?component=<id>` roda o `App.tsx` sem "Não foi possível encontrar".
-10. **Fora do THOTH**: "Validar agora" na página e `node scripts/check-exports.mjs --only=component:<id>` (grava o `report.json`, que faz parte da entrega). Status esperado: Aprovado ou Aprovado com dependências.
+10. **Fora do THOTH**: "Validar agora" na página e `node scripts/check-exports.mjs --only=component:<id> --no-write` (o `report.json` é gravado pelo GitHub Actions depois do push, não à mão). Status esperado: Aprovado ou Aprovado com dependências.
 11. **Cartão** em `/components?category=<categoria>`: a prévia reduzida se entende.
 
 Achou um problema? Corrija e repita a verificação afetada. Se algo não puder ser verificado (sem internet para o `check:exports`, navegador ocupado), diga exatamente o que ficou sem verificar.
@@ -106,5 +106,5 @@ Relate: arquivos criados e alterados, decisões (categoria, lote, equivalente), 
 - Leia a interface de propriedades atual antes de acrescentar algo: a propriedade pedida pode já existir, com o mesmo nome ou outro. Se existir, mostre ao usuário e pergunte o que falta.
 - Não renomeie propriedades, valores, exports ou o id. Propriedade nova é opcional, com padrão que mantém o comportamento atual.
 - Antes de mexer, veja quem usa a entrada ("Quem usa" no inspetor, que também dá os ids e o comando de validação; ou `rg "components/<pasta>/<Arquivo>" src`): telas, outros componentes, guias e o próprio app (se estiver em `src/components/ui/index.ts`).
-- Depois, verifique o componente e cada consumidor relevante, e rode a validação de todos: `node scripts/check-exports.mjs --only=component:<id>,layout:<tela-que-usa>`.
+- Depois, verifique o componente e cada consumidor relevante, e rode a validação de todos: `node scripts/check-exports.mjs --only=component:<id>,layout:<tela-que-usa> --no-write`.
 - Componente antigo com id diferente da pasta ou com várias definições num arquivo continua assim.

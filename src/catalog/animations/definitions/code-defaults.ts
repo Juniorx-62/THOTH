@@ -27,7 +27,7 @@ export function withDefaults(source: LazySource | string, values: Record<string,
 export const LOADING_CODE = '// Carregando o código…'
 
 const listeners = new Set<() => void>()
-const starters = new Set<() => void>()
+const starters = new Set<() => Promise<void>>()
 let version = 0
 
 export interface LazySource {
@@ -47,20 +47,21 @@ export interface LazySource {
  */
 export function lazySource(load: () => Promise<{ default: string }>): LazySource {
   let text: string | undefined
-  let started = false
+  let pending: Promise<void> | undefined
   starters.add(() => {
-    if (started || text !== undefined) return
-    started = true
-    void load().then(
+    if (text !== undefined) return Promise.resolve()
+    pending ??= load().then(
       (m) => {
         text = m.default
         version++
         listeners.forEach((l) => l())
       },
       () => {
-        started = false
+        // A failed download can be tried again by the next loadAll().
+        pending = undefined
       },
     )
+    return pending
   })
   return { get: () => text }
 }
@@ -74,6 +75,10 @@ export const lazySources = {
     }
   },
   version: () => version,
-  /** Starts every pending download (they are small; the page shows the code as each arrives). */
-  loadAll: () => starters.forEach((start) => start()),
+  /**
+   * Starts every pending download (they are small; the page shows the code as
+   * each arrives). Resolves once all of them have settled, for scripts that need
+   * every source at once; a download that failed stays missing.
+   */
+  loadAll: (): Promise<void> => Promise.all([...starters].map((start) => start())).then(() => undefined),
 }

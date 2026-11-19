@@ -6,12 +6,12 @@ Como uma peça do Orthos UI vira uma página do THOTH, e onde cada parte mora.
 
 | Saída | Conteúdo |
 | --- | --- |
-| `public/kit/orthos.css`, `public/kit/orthos.js` | cópia fiel da biblioteca, mais o ajuste `quietFocus` (diálogo não chama o teclado virtual no toque) |
+| `public/kit/orthos.css`, `public/kit/orthos.js` | cópia fiel da biblioteca. O foco dos diálogos no toque (`quietFocus`: o diálogo abre sem chamar o teclado virtual) é do próprio Orthos UI e vai junto no JS recortado de cada peça; o importador para com erro se o `orthos.js` de origem não o tiver |
 | `public/kit/assets/…`, `public/kit/brand/…` | fotos e logos citados pelas demos (miniaturas `-p.jpg` de 960 × 640 do THOTH não são substituídas) |
 | `src/catalog/kit/items.json` | lista leve (no bundle): `id`, `group`, `name`, `aka`, `description`, `wide`, `addedAt` (de `novo`), `order`, `hasScript`, `usesPhotos`, `keywords` (da API) |
 | `src/catalog/kit/data/<id>.json` | detalhe carregado sob demanda: o Markdown gerado pelo site de lá, `code.html`, `code.script`, `api`, `a11y`, `guide`, `ref` |
 
-O vídeo da demo do player (`public/kit/assets/video/`) é do THOTH, com créditos próprios; o importador não cria nem apaga esses arquivos.
+O vídeo da demo do player é o mesmo do Orthos UI, mas o THOTH guarda a própria cópia em `public/kit/assets/video/`, com créditos próprios; o importador não cria nem apaga esses arquivos. No HTML da demo, ele tira o `data-youtube` e reserva o quadro 16:9 (`class="ac-video"` e `aspect-ratio:16/9`).
 
 `loadKitDetail` (`src/catalog/kit/index.ts`) separa do Markdown as seções "Estrutura (HTML)", "Estilos (CSS)", "Comportamento (JS)", "Script da demonstração" e "Moldura da demonstração". Uma peça só CSS é reconhecida pela frase "é só CSS" na seção de comportamento: o JS vira opcional.
 

@@ -102,21 +102,27 @@
   if (global.visualViewport) ['resize', 'scroll'].forEach(t => global.visualViewport.addEventListener(t, () => openPops.forEach(p => p._follow && reflow(p))));
 
   /* ---------------- diálogos (dialog nativo + animação de saída) ---------------- */
-  // (THOTH) no toque, o foco inicial nunca vai para um campo de texto: o teclado abriria por cima do diálogo
+  // no toque, o foco inicial não vai para um campo de texto: o showModal() focaria o primeiro campo e o teclado virtual
+  // subiria por cima do diálogo antes de a pessoa ver o que abriu. Os campos ficam inertes durante o showModal() (que por
+  // isso não os foca, nem por um instante) e o foco vai para o próprio diálogo; o teclado só abre quando a pessoa toca
+  // num campo. Com mouse e teclado, nada muda. Devolve o que fazer logo depois do showModal().
   function quietFocus(dlg) {
     if (dlg._quiet) { dlg.removeAttribute('tabindex'); dlg._quiet = false; }
-    const first = dlg.querySelector('[autofocus]') || dlg.querySelector('button:not(:disabled), [href], input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])');
     const typing = el => el && !el.readOnly && (el.isContentEditable || el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(button|checkbox|radio|range|color|file|submit|reset|image|hidden)$/.test(el.type)));
+    // o que o showModal() focaria: o [autofocus] ou o primeiro elemento focável
+    const first = $('[autofocus]', dlg) || $('button:not(:disabled), [href], input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [contenteditable]:not([contenteditable="false"]), [tabindex]:not([tabindex="-1"])', dlg);
     if (!touchOnly() || !typing(first)) return () => {};
-    const fields = Array.from(dlg.querySelectorAll('input, textarea, [contenteditable="true"]')).filter(el => typing(el) && !el.inert);
+    const fields = $$('input, textarea, [contenteditable]', dlg).filter(el => typing(el) && !el.inert);
     fields.forEach(el => { el.inert = true; });
-    dlg.tabIndex = -1; dlg._quiet = true;
+    // o tabindex fica só enquanto é preciso: com mouse e teclado, o diálogo não vira alvo de foco
+    if (!dlg.hasAttribute('tabindex')) { dlg.tabIndex = -1; dlg._quiet = true; }
     return () => { fields.forEach(el => { el.inert = false; }); dlg.focus({ preventScroll: true }); };
   }
   function open(dlg) {
     if (typeof dlg === 'string') dlg = $(dlg); if (!dlg) return;
     if (dlg._closing) { dlg._closing(); return; } // reabriu durante a animação de saída: cancela o fechamento
-    if (dlg.open) return; const done = quietFocus(dlg); dlg.showModal(); done(); toastHome();
+    // finally: se o showModal() falhar, os campos não ficam inertes para sempre
+    if (dlg.open) return; const done = quietFocus(dlg); try { dlg.showModal(); } finally { done(); } toastHome();
   }
   // aria-busy="true" segura o diálogo aberto (Esc, clique fora e data-ac-close) enquanto uma ação está em andamento
   function close(dlg, value) {

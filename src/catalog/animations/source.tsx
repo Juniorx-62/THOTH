@@ -1,4 +1,4 @@
-import { useId, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useId, useState, type ComponentType, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import type { AnimationDefinition, AnimationDemoProps, AnimationParams } from '../types'
 import { withDefaults, type LazySource } from './definitions/code-defaults'
@@ -180,14 +180,27 @@ export interface FileSource<P> {
   paused?: keyof P & string
   /** A timeline component's repeat prop: the lab's Repetir drives it (the copied code keeps its default). */
   loop?: keyof P & string
+  /**
+   * For a component that plays once and has no repeat prop: with Repetir on, the
+   * demo plays it again every so many milliseconds (a lab feature, like
+   * loopOptions in fromSpec; the copied code still plays once).
+   */
+  replayEvery?: (p: AnimationParams) => number
   /** How the React export renders it, when it has required props. */
   example?: (p: AnimationParams) => string
 }
 
-export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, example }: FileSource<P>): AnimationSource {
+export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, replayEvery, example }: FileSource<P>): AnimationSource {
   function FileDemo({ params, playing, iteration, loop: repeat }: AnimationDemoProps) {
+    const [round, setRound] = useState(0)
+    const every = replayEvery && repeat && playing ? replayEvery(params) : 0
+    useEffect(() => {
+      if (!every) return
+      const t = setInterval(() => setRound((r) => r + 1), every)
+      return () => clearInterval(t)
+    }, [every])
     const lab = { ...(paused ? { [paused]: !playing } : {}), ...(loop ? { [loop]: repeat } : {}) }
-    const el = <Component key={iteration} {...(props(params) as P)} {...(stage?.(params) as P)} {...lab} />
+    const el = <Component key={`${iteration}-${round}`} {...(props(params) as P)} {...(stage?.(params) as P)} {...lab} />
     return Frame ? <Frame params={params}>{el}</Frame> : el
   }
   return { Demo: FileDemo, code: (p) => withDefaults(source, props(p) as Record<string, unknown>), ...(example ? { example } : {}) }

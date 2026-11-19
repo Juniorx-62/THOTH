@@ -1,15 +1,37 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import type { ReactNode } from 'react'
+import type { Transition } from 'motion/react'
 import { defineAnimation } from '../../define'
-import { cssAnimation, toTransition, transitionCode } from '../runtime'
-import type { AnimationDemoProps } from '../../types'
+import { fromCss, fromFile } from '../source'
+import { cssEasing, toTransition } from '../runtime'
+import type { AnimationDemoProps, AnimationParams } from '../../types'
+import { lazySource, withDefaults } from './code-defaults'
+import { FlipCard } from '../interactive/FlipCard'
+import { FlipWords } from '../interactive/FlipWords'
+import { MorphMenu } from '../interactive/MorphMenu'
+import { Spotlight } from '../interactive/Spotlight'
+import { TextScramble } from '../interactive/TextScramble'
+import { TiltCard } from '../interactive/TiltCard'
 
 /*
  * Expressive motion — text effects, 3D cards, spotlight and morphing icons.
- * Native React + Motion.
+ * Each demo renders the component (or the HTML and CSS) the code panel shows.
  */
 
+// Source text for the code panel, downloaded only when the effect's page opens.
+const scrambleSource = lazySource(() => import('../interactive/TextScramble.tsx?raw'))
+const flipWordsSource = lazySource(() => import('../interactive/FlipWords.tsx?raw'))
+const tiltSource = lazySource(() => import('../interactive/TiltCard.tsx?raw'))
+const flipCardSource = lazySource(() => import('../interactive/FlipCard.tsx?raw'))
+const spotlightSource = lazySource(() => import('../interactive/Spotlight.tsx?raw'))
+const morphSource = lazySource(() => import('../interactive/MorphMenu.tsx?raw'))
+
 const ADDED = '2026-11-15T15:00:00Z'
+
+/** The lab's transition as a component default: a zero delay is left out of the code. */
+function transitionProp(p: AnimationParams): Transition {
+  const { delay, ...rest } = toTransition(p) as Record<string, unknown>
+  return (delay ? { ...rest, delay } : rest) as Transition
+}
 
 /* ----------------------------------------------------------- Text scramble */
 
@@ -19,45 +41,19 @@ const charsets: Record<string, string> = {
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
 }
 
-function TextScramble({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const text = String(params.text)
-  const pool = charsets[String(params.charset)] ?? charsets.glyphs
-  const [shown, setShown] = useState(text)
+const scrambleProps = (p: AnimationParams) => ({
+  text: String(p.text),
+  characters: charsets[String(p.charset)] ?? charsets.glyphs,
+  duration: p.duration,
+})
 
-  useEffect(() => {
-    if (!playing) {
-      setShown(text) // poster: the final text
-      return
-    }
-    let frame = 0
-    let timer: ReturnType<typeof setTimeout> | undefined
-    const run = () => {
-      const start = performance.now() + params.delay
-      const tick = (now: number) => {
-        const progress = Math.max(0, (now - start) / Math.max(1, params.duration))
-        setShown(
-          text
-            .split('')
-            .map((ch, i) => (ch === ' ' || progress >= (i + 1) / text.length ? ch : pool[Math.floor(Math.random() * pool.length)]))
-            .join(''),
-        )
-        if (progress < 1) frame = requestAnimationFrame(tick)
-        else if (loop) timer = setTimeout(run, 1400)
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    run()
-    return () => {
-      cancelAnimationFrame(frame)
-      clearTimeout(timer)
-    }
-  }, [playing, iteration, loop, text, pool, params.duration, params.delay])
-
-  return (
-    <p className="font-mono text-2xl font-semibold tracking-tight text-fg" aria-label={text}>
-      <span aria-hidden>{shown}</span>
-    </p>
-  )
+/**
+ * The component the code shows, with the lab's settings as props. Written out
+ * instead of fromFile because it also takes the lab's Repetir (loop), which
+ * fromFile does not pass on; the copied code keeps loop off (it plays once).
+ */
+function ScrambleDemo({ params, playing, iteration, loop }: AnimationDemoProps) {
+  return <TextScramble key={iteration} {...scrambleProps(params)} loop={loop} paused={!playing} />
 }
 
 export const textScramble = defineAnimation({
@@ -83,56 +79,13 @@ export const textScramble = defineAnimation({
       ],
     },
   },
-  Demo: TextScramble,
-  code: (p) => `const text = ${JSON.stringify(String(p.text))}
-const pool = ${JSON.stringify(charsets[String(p.charset)] ?? charsets.glyphs)}
-
-function useScramble(text: string, duration = ${p.duration}) {
-  const [shown, setShown] = useState(text)
-  useEffect(() => {
-    let frame = 0
-    const start = performance.now()
-    const tick = (now: number) => {
-      const progress = (now - start) / duration
-      setShown(text.split('').map((ch, i) =>
-        ch === ' ' || progress >= (i + 1) / text.length ? ch : pool[Math.floor(Math.random() * pool.length)],
-      ).join(''))
-      if (progress < 1) frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [text, duration])
-  return shown
-}
-
-// O texto real continua sendo o nome acessível; o embaralhamento é só decorativo.
-<p aria-label={text}><span aria-hidden>{useScramble(text)}</span></p>`,
+  Demo: ScrambleDemo,
+  code: (p) => withDefaults(scrambleSource, scrambleProps(p)),
 })
 
 /* ----------------------------------------------------------- Text shimmer */
 
-function TextShimmer({ params, playing, loop }: AnimationDemoProps) {
-  const spread = Number(params.spread)
-  return (
-    <>
-      <style>{`@keyframes thoth-text-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }`}</style>
-      <p
-        className="text-2xl font-semibold tracking-tight"
-        style={{
-          backgroundImage: `linear-gradient(90deg, var(--color-fg-subtle) 0%, var(--color-fg-subtle) ${50 - spread / 2}%, var(--color-fg) 50%, var(--color-fg-subtle) ${50 + spread / 2}%, var(--color-fg-subtle) 100%)`,
-          backgroundSize: '250% 100%',
-          backgroundPosition: '100% 0',
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-          color: 'transparent',
-          ...cssAnimation('thoth-text-shimmer', params, loop, playing),
-        }}
-      >
-        {String(params.text)}
-      </p>
-    </>
-  )
-}
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 export const textShimmer = defineAnimation({
   id: 'text-shimmer',
@@ -150,64 +103,43 @@ export const textShimmer = defineAnimation({
     text: { type: 'text', label: 'Texto' },
     spread: { type: 'number', label: 'Largura do brilho', min: 6, max: 60, unit: '%' },
   },
-  Demo: TextShimmer,
-  html: (p) => `<p class="text-shimmer" style="margin: 0; font-size: 20px; font-weight: 500">${String(p.text).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`,
-  code: (p) => `@keyframes text-shimmer {
+  ...fromCss({
+    html: (p) => `<p class="text-shimmer">${escapeHtml(String(p.text))}</p>`,
+    css: (p) => {
+      const half = Number(p.spread) / 2
+      return `@keyframes shimmer-sweep {
   from { background-position: 100% 0; }
-  to   { background-position: 0% 0; }
+  to { background-position: 0% 0; }
 }
 
 .text-shimmer {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.018em;
   background-image: linear-gradient(90deg,
-    var(--color-fg-subtle) ${50 - Number(p.spread) / 2}%, var(--color-fg) 50%, var(--color-fg-subtle) ${50 + Number(p.spread) / 2}%);
+    var(--color-fg-subtle, #86847c) 0%,
+    var(--color-fg-subtle, #86847c) ${50 - half}%,
+    var(--color-fg, #edebe5) 50%,
+    var(--color-fg-subtle, #86847c) ${50 + half}%,
+    var(--color-fg-subtle, #86847c) 100%);
   background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: text-shimmer ${p.duration}ms linear ${p.delay}ms infinite;
+  animation: shimmer-sweep ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms infinite both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .text-shimmer { animation: none; color: var(--color-fg-muted); }
-}`,
+  .text-shimmer { animation: none; background: none; color: var(--color-fg-muted, #a19f97); }
+}`
+    },
+  }),
 })
 
 /* ------------------------------------------------------------- Flip words */
-
-function FlipWords({ params, playing, iteration }: AnimationDemoProps) {
-  const words = String(params.words)
-    .split(',')
-    .map((w) => w.trim())
-    .filter(Boolean)
-  const [index, setIndex] = useState(0)
-  useEffect(() => setIndex(0), [iteration, params.words])
-  useEffect(() => {
-    if (!playing || words.length < 2) return
-    const t = setInterval(() => setIndex((i) => (i + 1) % words.length), Number(params.interval))
-    return () => clearInterval(t)
-  }, [playing, words.length, params.interval])
-
-  const word = words[index] ?? ''
-  return (
-    <p className="text-2xl font-semibold tracking-tight text-fg" aria-live="off">
-      Interfaces{' '}
-      <span className="relative inline-block align-bottom [perspective:600px]">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={word + index}
-            initial={{ rotateX: 90, opacity: 0, y: '30%' }}
-            animate={{ rotateX: 0, opacity: 1, y: '0%' }}
-            exit={{ rotateX: -90, opacity: 0, y: '-30%' }}
-            transition={toTransition({ ...params, delay: 0 })}
-            className="inline-block text-primary-emphasis [backface-visibility:hidden] [transform-origin:50%_50%_-0.5em]"
-          >
-            {word}
-          </motion.span>
-        </AnimatePresence>
-      </span>{' '}
-      de verdade
-    </p>
-  )
-}
 
 export const flipWords = defineAnimation({
   id: 'flip-words',
@@ -227,73 +159,22 @@ export const flipWords = defineAnimation({
     interval: { type: 'number', label: 'Tempo de cada palavra', min: 800, max: 4000, step: 100, unit: 'ms' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: FlipWords,
-  code: (p) => `const words = ${JSON.stringify(String(p.words).split(',').map((w) => w.trim()))}
-const [i, setI] = useState(0)
-useEffect(() => {
-  const t = setInterval(() => setI((n) => (n + 1) % words.length), ${p.interval})
-  return () => clearInterval(t)
-}, [])
-
-<p>
-  Interfaces{' '}
-  <span className="inline-block [perspective:600px]">
-    <AnimatePresence mode="popLayout" initial={false}>
-      <motion.span
-        key={words[i]}
-        initial={{ rotateX: 90, opacity: 0, y: '30%' }}
-        animate={{ rotateX: 0, opacity: 1, y: '0%' }}
-        exit={{ rotateX: -90, opacity: 0, y: '-30%' }}
-        transition={${transitionCode({ ...p, delay: 0 })}}
-        className="inline-block [backface-visibility:hidden]"
-      >
-        {words[i]}
-      </motion.span>
-    </AnimatePresence>
-  </span>{' '}
-  de verdade
-</p>`,
+  ...fromFile({
+    source: flipWordsSource,
+    Component: FlipWords,
+    props: (p) => ({
+      words: String(p.words)
+        .split(',')
+        .map((w) => w.trim())
+        .filter(Boolean),
+      interval: Number(p.interval),
+      transition: transitionProp({ ...p, delay: 0 }),
+    }),
+    paused: 'paused',
+  }),
 })
 
 /* ---------------------------------------------------------------- Tilt 3D */
-
-function Tilt({ params }: AnimationDemoProps) {
-  const max = Number(params.max)
-  const px = useMotionValue(0.5)
-  const py = useMotionValue(0.5)
-  const spring = { stiffness: 220, damping: 20, mass: 0.5 }
-  const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), spring)
-  const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), spring)
-  const glareX = useTransform(px, [0, 1], ['0%', '100%'])
-  const glareY = useTransform(py, [0, 1], ['0%', '100%'])
-  const glare = useTransform([glareX, glareY], ([x, y]) => `radial-gradient(circle at ${x} ${y}, rgb(255 255 255 / ${Number(params.glare)}), transparent 55%)`)
-
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    px.set((e.clientX - r.left) / r.width)
-    py.set((e.clientY - r.top) / r.height)
-  }
-  return (
-    <div className="p-8 [perspective:900px]">
-      <motion.div
-        onPointerMove={onMove}
-        onPointerLeave={() => {
-          px.set(0.5)
-          py.set(0.5)
-        }}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="relative flex h-44 w-64 flex-col justify-between overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated p-5 shadow-xl"
-      >
-        <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">THOTH · Pro</span>
-        <span style={{ transform: 'translateZ(40px)' }} className="text-xl font-semibold tracking-tight text-fg">
-          Incline com o mouse
-        </span>
-        <span className="font-mono text-xs text-fg-muted">•••• 4242</span>
-        <motion.span aria-hidden style={{ background: glare }} className="pointer-events-none absolute inset-0" />
-      </motion.div>
-    </div>
-  )
-}
 
 export const tilt = defineAnimation({
   id: 'tilt-3d',
@@ -309,67 +190,15 @@ export const tilt = defineAnimation({
     max: { type: 'number', label: 'Inclinação máxima', min: 2, max: 25, unit: '°' },
     glare: { type: 'number', label: 'Reflexo', min: 0, max: 0.5, step: 0.02 },
   },
-  Demo: Tilt,
-  code: (p) => `const px = useMotionValue(0.5)
-const py = useMotionValue(0.5)
-const rotateX = useSpring(useTransform(py, [0, 1], [${p.max}, -${p.max}]), { stiffness: 220, damping: 20 })
-const rotateY = useSpring(useTransform(px, [0, 1], [-${p.max}, ${p.max}]), { stiffness: 220, damping: 20 })
-// Reflexo: um brilho que acompanha o cursor (opacidade ${p.glare}).
-const glare = useTransform([px, py], ([x, y]: number[]) =>
-  \`radial-gradient(circle at ${'${x * 100}'}% ${'${y * 100}'}%, rgb(255 255 255 / ${p.glare}), transparent 55%)\`,
-)
-
-<div style={{ perspective: 900 }}>
-  <motion.div
-    style={{ rotateX, rotateY, transformStyle: 'preserve-3d', position: 'relative' }}
-    onPointerMove={(e) => {
-      const r = e.currentTarget.getBoundingClientRect()
-      px.set((e.clientX - r.left) / r.width)
-      py.set((e.clientY - r.top) / r.height)
-    }}
-    onPointerLeave={() => { px.set(0.5); py.set(0.5) }}
-  >
-    <h3 style={{ transform: 'translateZ(40px)' }}>Incline com o mouse</h3>
-    <motion.span aria-hidden style={{ background: glare, position: 'absolute', inset: 0, borderRadius: 'inherit', pointerEvents: 'none' }} />
-  </motion.div>
-</div>`,
+  ...fromFile({
+    source: tiltSource,
+    Component: TiltCard,
+    props: (p) => ({ maxTilt: Number(p.max), glare: Number(p.glare) }),
+    stage: () => ({ className: 'p-8' }),
+  }),
 })
 
 /* -------------------------------------------------------------- Flip card */
-
-function FlipCard({ params }: AnimationDemoProps) {
-  const [flipped, setFlipped] = useState(false)
-  const face = 'absolute inset-0 flex flex-col justify-between rounded-2xl border border-border-strong p-5 [backface-visibility:hidden]'
-  return (
-    <div className="p-6 [perspective:1000px]">
-      <motion.button
-        type="button"
-        aria-pressed={flipped}
-        onClick={() => setFlipped((f) => !f)}
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={toTransition(params)}
-        style={{ transformStyle: 'preserve-3d' }}
-        className="relative h-44 w-64 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-      >
-        {/* Only the face on show is read, so the name is always the visible text. */}
-        <span aria-hidden={flipped} className={`${face} bg-surface-elevated shadow-lg`}>
-          <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Plano</span>
-          <span className="text-2xl font-semibold tracking-tight text-fg">Studio</span>
-          <span className="text-xs text-fg-muted">Clique para ver o que está incluído</span>
-        </span>
-        <span aria-hidden={!flipped} className={`${face} bg-primary text-primary-fg shadow-lg [transform:rotateY(180deg)]`}>
-          <span className="font-mono text-2xs tracking-inscription uppercase opacity-80">Incluído</span>
-          <span className="flex flex-col gap-1 text-sm">
-            <span>Projetos ilimitados</span>
-            <span>10 usuários · SSO</span>
-            <span>Suporte prioritário</span>
-          </span>
-          <span className="text-xs opacity-80">Clique para voltar à frente</span>
-        </span>
-      </motion.button>
-    </div>
-  )
-}
 
 export const flipCard = defineAnimation({
   id: 'flip-card',
@@ -385,58 +214,15 @@ export const flipCard = defineAnimation({
   controls: {
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: FlipCard,
-  code: (p) => `const [flipped, setFlipped] = useState(false)
-
-<div style={{ perspective: 1000 }}>
-  <motion.button
-    aria-pressed={flipped}
-    onClick={() => setFlipped(!flipped)}
-    animate={{ rotateY: flipped ? 180 : 0 }}
-    transition={${transitionCode(p)}}
-    style={{ transformStyle: 'preserve-3d' }}
-    className="relative h-44 w-64"
-  >
-    <span className="absolute inset-0 [backface-visibility:hidden]">Frente</span>
-    <span className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">Verso</span>
-  </motion.button>
-</div>`,
+  ...fromFile({
+    source: flipCardSource,
+    Component: FlipCard,
+    props: (p) => ({ transition: transitionProp(p) }),
+    stage: () => ({ className: 'p-6' }),
+  }),
 })
 
 /* -------------------------------------------------------------- Spotlight */
-
-function Spotlight({ params }: AnimationDemoProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
-    e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
-  }
-  const style = {
-    '--size': `${params.size}px`,
-    '--glow': `color-mix(in oklab, var(--color-primary) ${params.intensity}%, transparent)`,
-  } as CSSProperties
-  return (
-    <div className="grid grid-cols-2 gap-3 p-4">
-      {['Prévias automáticas', 'Funções na nuvem', 'Análises', 'Registro de auditoria'].map((title) => (
-        <div
-          key={title}
-          ref={title === 'Prévias automáticas' ? ref : undefined}
-          onPointerMove={onMove}
-          style={style}
-          className="group relative h-24 w-40 overflow-hidden rounded-xl border border-border-strong bg-surface-elevated p-3"
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{ background: 'radial-gradient(var(--size) circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%)' }}
-          />
-          <span className="relative text-sm font-medium text-fg">{title}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export const spotlight = defineAnimation({
   id: 'spotlight',
@@ -453,43 +239,25 @@ export const spotlight = defineAnimation({
     size: { type: 'number', label: 'Tamanho do brilho', min: 80, max: 400, step: 10, unit: 'px' },
     intensity: { type: 'number', label: 'Intensidade', min: 5, max: 60, unit: '%' },
   },
-  Demo: Spotlight,
-  code: (p) => `function onMove(e: React.PointerEvent<HTMLDivElement>) {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--x', \`\${e.clientX - r.left}px\`)
-  e.currentTarget.style.setProperty('--y', \`\${e.clientY - r.top}px\`)
-}
-
-<div onPointerMove={onMove} className="group relative overflow-hidden rounded-xl border">
-  <span
-    aria-hidden
-    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-${p.duration} group-hover:opacity-100"
-    style={{ background: 'radial-gradient(${p.size}px circle at var(--x) var(--y), color-mix(in oklab, var(--color-primary) ${p.intensity}%, transparent), transparent 70%)' }}
-  />
-  …
-</div>`,
+  ...fromFile({
+    source: spotlightSource,
+    Component: Spotlight,
+    props: (p) => ({ size: Number(p.size), intensity: Number(p.intensity), duration: p.duration }),
+    stage: () => ({ className: 'p-4' }),
+  }),
 })
 
 /* ------------------------------------------------------------- Morph icon */
 
-function MorphMenu({ params }: AnimationDemoProps) {
-  const [open, setOpen] = useState(false)
-  const t = toTransition(params)
-  const line = 'absolute left-1/2 block h-0.5 w-6 -translate-x-1/2 rounded-full bg-fg'
+/** The button with its aria-expanded spelled out under it (read from the button itself, with :has). */
+function MenuState({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-4 p-8">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-        onClick={() => setOpen((o) => !o)}
-        className="relative grid size-14 place-items-center rounded-xl border border-border-strong bg-surface-elevated shadow-sm focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        <motion.span aria-hidden className={line} style={{ top: 19 }} animate={open ? { top: 27, rotate: 45 } : { top: 19, rotate: 0 }} transition={t} />
-        <motion.span aria-hidden className={line} style={{ top: 27 }} animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.2 : 1 }} transition={t} />
-        <motion.span aria-hidden className={line} style={{ top: 35 }} animate={open ? { top: 27, rotate: -45 } : { top: 35, rotate: 0 }} transition={t} />
-      </button>
-      <span className="font-mono text-xs text-fg-subtle">{open ? 'aria-expanded="true"' : 'aria-expanded="false"'}</span>
+    <div className="group/menu flex flex-col items-center gap-4 p-8">
+      {children}
+      <span aria-hidden className="font-mono text-xs text-fg-subtle">
+        <span className="group-has-[[aria-expanded=true]]/menu:hidden">aria-expanded="false"</span>
+        <span className="hidden group-has-[[aria-expanded=true]]/menu:inline">aria-expanded="true"</span>
+      </span>
     </div>
   )
 }
@@ -508,12 +276,10 @@ export const morphMenu = defineAnimation({
   controls: {
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: MorphMenu,
-  code: (p) => `const t = ${transitionCode(p)}
-
-<button aria-expanded={open} aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(!open)} className="relative size-14">
-  <motion.span className="line" animate={open ? { top: 27, rotate: 45 } : { top: 19, rotate: 0 }} transition={t} />
-  <motion.span className="line" animate={{ opacity: open ? 0 : 1, scaleX: open ? 0.2 : 1 }} transition={t} />
-  <motion.span className="line" animate={open ? { top: 27, rotate: -45 } : { top: 35, rotate: 0 }} transition={t} />
-</button>`,
+  ...fromFile({
+    source: morphSource,
+    Component: MorphMenu,
+    props: (p) => ({ transition: transitionProp(p) }),
+    Frame: MenuState,
+  }),
 })

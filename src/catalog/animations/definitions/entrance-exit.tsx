@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { defineAnimation, options } from '../../define'
-import { fromFile, fromSpec, type AnimationSource } from '../source'
+import { fromFile, fromSpec, withRepeat } from '../source'
 import { toTransition } from '../runtime'
 import { lazySource } from './code-defaults'
 import { StaggerList } from '../interactive/StaggerList'
 import { FadeOut } from '../interactive/FadeOut'
 import { CollapseRemove } from '../interactive/CollapseRemove'
 import { SwipeDismiss } from '../interactive/SwipeDismiss'
-import type { AnimationDemoProps, AnimationParams } from '../../types'
+import type { AnimationParams } from '../../types'
 
 const ADDED = '2026-11-14T12:00:00Z'
 
@@ -20,45 +19,6 @@ const swipeDismissSource = lazySource(() => import('../interactive/SwipeDismiss.
 export function motionTransition(p: AnimationParams) {
   const { delay: _delay, ...transition } = toTransition(p)
   return transition
-}
-
-/**
- * Repetir and live settings for a file-based timeline. fromFile remounts the
- * component on Reiniciar; this also remounts it when a setting changes (the
- * run starts over with it, as the code would) and, while the lab repeats,
- * after each run plus a pause. Pausing keeps the time left.
- */
-export function withRepeat(source: AnimationSource, run: (p: AnimationParams) => number, pause = 600): AnimationSource {
-  return { ...source, Demo: repeating(source.Demo, run, pause) }
-}
-
-function repeating(Demo: ComponentType<AnimationDemoProps>, run: (p: AnimationParams) => number, pause: number): ComponentType<AnimationDemoProps> {
-  function RepeatingDemo(props: AnimationDemoProps) {
-    const { params, playing, iteration, loop } = props
-    const signature = `${iteration}|${JSON.stringify(params)}`
-    const [seen, setSeen] = useState(signature)
-    const [round, setRound] = useState(0)
-    if (seen !== signature) {
-      setSeen(signature)
-      setRound((r) => r + 1)
-    }
-    const length = run(params) + pause
-    const left = useRef(length)
-    useEffect(() => {
-      left.current = length
-    }, [round, length])
-    useEffect(() => {
-      if (!loop || !playing) return
-      const started = performance.now()
-      const timer = setTimeout(() => setRound((r) => r + 1), left.current)
-      return () => {
-        clearTimeout(timer)
-        left.current -= performance.now() - started
-      }
-    }, [loop, playing, round, length])
-    return <Demo {...props} iteration={round} />
-  }
-  return RepeatingDemo
 }
 
 /* ---------------------------------------------------------------- Entrance */

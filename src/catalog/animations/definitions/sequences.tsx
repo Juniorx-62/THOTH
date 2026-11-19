@@ -1,8 +1,8 @@
 import { defineAnimation } from '../../define'
-import { fromCss, fromFile } from '../source'
+import { fromCss, fromFile, withRepeat } from '../source'
 import { cssEasing, toTransition } from '../runtime'
 import { lazySource } from './code-defaults'
-import { motionTransition, withRepeat } from './entrance-exit'
+import { motionTransition } from './entrance-exit'
 import { DirectionalPages } from '../interactive/DirectionalPages'
 import { ExpandingCards } from '../interactive/ExpandingCards'
 import { WordReveal } from '../interactive/WordReveal'
@@ -226,7 +226,7 @@ const wordRun = (p: AnimationParams) => p.delay + p.duration + Number(p.stagger)
 export const wordReveal = defineAnimation({
   id: 'word-reveal',
   name: 'Palavras que surgem',
-  description: 'As palavras sobem e saem do desfoque, uma de cada vez. A frase inteira chega aos leitores de tela pelo aria-label.',
+  description: 'As palavras sobem e saem do desfoque, uma de cada vez. O leitor de tela recebe a frase inteira de uma vez, numa cópia escondida.',
   category: 'text',
   tags: ['título', 'cascata', 'desfoque', 'tipografia'],
   addedAt: ADDED,

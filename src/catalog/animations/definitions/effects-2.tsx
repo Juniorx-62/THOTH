@@ -1,7 +1,7 @@
 import { defineAnimation, toneOptions } from '../../define'
 import { cssEasing, getEasing, toTransition } from '../runtime'
 import type { AnimationParams } from '../../types'
-import { fromFile } from '../source'
+import { fromFile, withRepeat } from '../source'
 import { lazySource } from './code-defaults'
 import { effectTones } from './effects'
 import { AnimatedBeam } from '../interactive/AnimatedBeam'
@@ -88,14 +88,13 @@ export const highlighterDraw = defineAnimation({
     stagger: { type: 'number', label: 'Intervalo entre destaques', min: 0, max: 1200, step: 50, unit: 'ms' },
     color: { type: 'color', label: 'Cor do marca-texto', options: toneOptions('accent', 'warning', 'success', 'info', 'primary') },
   },
-  ...fromFile({
+  // Repetir draws the strokes again after a short rest (the copied code draws them once).
+  ...withRepeat(fromFile({
     source: highlighterSource,
     Component: Highlighter,
     props: (p) => ({ text: String(p.text), color: String(p.color), transition: transition(p), stagger: Number(p.stagger) / 1000 }),
     paused: 'paused',
-    // Repetir draws the strokes again after a short rest (the copied code draws them once).
-    replayEvery: (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, markCount(String(p.text)) - 1) + 900,
-  }),
+  }), (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, markCount(String(p.text)) - 1), 900),
   reference: { label: 'MDN: box-decoration-break', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/box-decoration-break' },
 })
 
@@ -233,7 +232,8 @@ export const numberRoll = defineAnimation({
     },
     stagger: { type: 'number', label: 'Intervalo entre algarismos', min: 0, max: 200, step: 5, unit: 'ms' },
   },
-  ...fromFile({
+  // Repetir rolls the digits again after a short rest (the copied code rolls them once).
+  ...withRepeat(fromFile({
     source: numberRollSource,
     Component: NumberRoll,
     props: (p) => ({
@@ -245,8 +245,6 @@ export const numberRoll = defineAnimation({
       ease: ease(p),
     }),
     paused: 'paused',
-    // Repetir rolls the digits again after a short rest (the copied code rolls them once).
-    replayEvery: (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, digitCount(formatRoll(p)) - 1) + 900,
-  }),
+  }), (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, digitCount(formatRoll(p)) - 1), 900),
   reference: { label: 'MDN: Intl.NumberFormat', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat' },
 })

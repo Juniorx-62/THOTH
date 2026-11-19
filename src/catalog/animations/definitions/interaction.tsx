@@ -90,7 +90,7 @@ export const underline = defineAnimation({
   controls: { origin: { type: 'segmented', label: 'Ponto de partida', options: [{ value: 'left', label: 'Esquerda' }, { value: 'center', label: 'Centro' }, { value: 'right', label: 'Direita' }] } },
   ...fromCss({
     html: () =>
-      ['Componentes', 'Animações', 'Tokens'].map((l) => `<a class="link" href="#" onclick="return false">${l}</a>`).join('\n'),
+      ['Componentes', 'Animações', 'Tokens'].map((l) => `<a class="link" href="#">${l}</a>`).join('\n'),
     css: (p) => `.link {
   position: relative;
   display: inline-block;

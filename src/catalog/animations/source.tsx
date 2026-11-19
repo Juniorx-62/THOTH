@@ -155,7 +155,16 @@ export function fromCss({ css, html }: { css: (p: AnimationParams) => string; ht
   function CssDemo({ params, playing, iteration }: AnimationDemoProps) {
     const scope = `a${useId().replace(/[^\w-]/g, '')}`
     return (
-      <div key={iteration} data-anim={scope} data-paused={playing ? undefined : ''} className="w-full max-w-full">
+      <div
+        key={iteration}
+        data-anim={scope}
+        data-paused={playing ? undefined : ''}
+        className="w-full max-w-full"
+        // Sample links (href="#") stay on the lab page instead of jumping to its top.
+        onClick={(e) => {
+          if ((e.target as Element).closest('a[href="#"]')) e.preventDefault()
+        }}
+      >
         <style>{scopeCss(css(params), scope)}</style>
         <div dangerouslySetInnerHTML={{ __html: html(params) }} />
       </div>

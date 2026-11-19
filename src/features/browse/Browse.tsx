@@ -381,9 +381,9 @@ function PrimaryChips<T>({ facet, browse, hrefFor, loading }: { facet: BrowseFac
     )
   }
   return (
-    <nav ref={navRef} aria-label={facet.label} className="-mx-4 mb-3 overflow-x-auto scrollbar-none sm:-mx-6 lg:-mx-8 xl:hidden">
-      {/* The end fades out over the padding: a hint that the row scrolls, with nothing cut at the end. */}
-      <ul className="flex w-max gap-1 px-4 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] sm:px-6 sm:pr-12 lg:px-8 lg:pr-14">
+    <nav ref={navRef} aria-label={facet.label} className="-mx-4 mb-3 overflow-x-auto scrollbar-none scroll-fade-x sm:-mx-6 lg:-mx-8 xl:hidden">
+      {/* The visible edge that still has chips past it fades out; the end padding keeps the last chip clear of the fade. */}
+      <ul className="flex w-max gap-1 px-4 pr-10 sm:px-6 sm:pr-12 lg:px-8 lg:pr-14">
         <li>{chip(null)}</li>
         {facet.options.map((o) => (
           <li key={o.id}>{chip(o)}</li>

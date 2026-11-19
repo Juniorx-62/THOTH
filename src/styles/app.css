@@ -130,6 +130,50 @@
   }
 }
 
+/* The same for a row that scrolls sideways. Without scroll timelines the right edge
+   always fades, so a cut-off row still reads as one that goes on. */
+@property --scroll-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 2.5rem;
+}
+@keyframes scroll-fade-x {
+  from {
+    --scroll-fade-start: 0px;
+    --scroll-fade-end: 2.5rem;
+  }
+  8% {
+    --scroll-fade-start: 2.5rem;
+  }
+  92% {
+    --scroll-fade-end: 2.5rem;
+  }
+  to {
+    --scroll-fade-start: 2.5rem;
+    --scroll-fade-end: 0px;
+  }
+}
+@utility scroll-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--scroll-fade-start),
+    #000 calc(100% - var(--scroll-fade-end)),
+    transparent
+  );
+  @supports (animation-timeline: scroll()) {
+    animation-name: scroll-fade-x;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
 /* Scaled-down previews inside cards are pictures, not places to scroll:
    no scrollbars, even when the demo inside has its own scroll area. */
 .still-preview,

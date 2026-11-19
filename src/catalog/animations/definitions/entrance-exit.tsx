@@ -1,11 +1,65 @@
-import { stagger } from 'motion/react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { defineAnimation, options } from '../../define'
-import { fromSpec } from '../source'
-import { loopOptions, toTransition, transitionCode, useTimeline } from '../runtime'
-import { Specimen } from '../specimen'
-import type { AnimationDemoProps } from '../../types'
+import { fromFile, fromSpec, type AnimationSource } from '../source'
+import { toTransition } from '../runtime'
+import { lazySource } from './code-defaults'
+import { StaggerList } from '../interactive/StaggerList'
+import { FadeOut } from '../interactive/FadeOut'
+import { CollapseRemove } from '../interactive/CollapseRemove'
+import { SwipeDismiss } from '../interactive/SwipeDismiss'
+import type { AnimationDemoProps, AnimationParams } from '../../types'
 
 const ADDED = '2026-11-14T12:00:00Z'
+
+const staggerListSource = lazySource(() => import('../interactive/StaggerList.tsx?raw'))
+const fadeOutSource = lazySource(() => import('../interactive/FadeOut.tsx?raw'))
+const collapseRemoveSource = lazySource(() => import('../interactive/CollapseRemove.tsx?raw'))
+const swipeDismissSource = lazySource(() => import('../interactive/SwipeDismiss.tsx?raw'))
+
+/** The lab's curve as a Motion transition, without the delay (the components take it on its own). */
+export function motionTransition(p: AnimationParams) {
+  const { delay: _delay, ...transition } = toTransition(p)
+  return transition
+}
+
+/**
+ * Repetir and live settings for a file-based timeline. fromFile remounts the
+ * component on Reiniciar; this also remounts it when a setting changes (the
+ * run starts over with it, as the code would) and, while the lab repeats,
+ * after each run plus a pause. Pausing keeps the time left.
+ */
+export function withRepeat(source: AnimationSource, run: (p: AnimationParams) => number, pause = 600): AnimationSource {
+  return { ...source, Demo: repeating(source.Demo, run, pause) }
+}
+
+function repeating(Demo: ComponentType<AnimationDemoProps>, run: (p: AnimationParams) => number, pause: number): ComponentType<AnimationDemoProps> {
+  function RepeatingDemo(props: AnimationDemoProps) {
+    const { params, playing, iteration, loop } = props
+    const signature = `${iteration}|${JSON.stringify(params)}`
+    const [seen, setSeen] = useState(signature)
+    const [round, setRound] = useState(0)
+    if (seen !== signature) {
+      setSeen(signature)
+      setRound((r) => r + 1)
+    }
+    const length = run(params) + pause
+    const left = useRef(length)
+    useEffect(() => {
+      left.current = length
+    }, [round, length])
+    useEffect(() => {
+      if (!loop || !playing) return
+      const started = performance.now()
+      const timer = setTimeout(() => setRound((r) => r + 1), left.current)
+      return () => {
+        clearTimeout(timer)
+        left.current -= performance.now() - started
+      }
+    }, [loop, playing, round, length])
+    return <Demo {...props} iteration={round} />
+  }
+  return RepeatingDemo
+}
 
 /* ---------------------------------------------------------------- Entrance */
 
@@ -73,26 +127,7 @@ export const slideIn = defineAnimation({
   ),
 })
 
-const listItems = ['Tokens exportados', 'Prévia atualizada', 'Trecho salvo', 'Referência adicionada', 'Tema alterado']
-
-function StaggerList({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const each = Number(params.stagger) / 1000
-  const scope = useTimeline(
-    (animate) =>
-      animate('li', { opacity: [0, 1], y: [8, 0] }, { ...toTransition(params), delay: stagger(each, { startDelay: params.delay / 1000 }), ...loopOptions(loop, 1) }),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <ul ref={scope} className="flex w-60 max-w-full flex-col gap-1.5">
-      {listItems.map((t) => (
-        <li key={t} className="flex items-center gap-2.5 rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-fg">
-          <span className="size-1.5 rounded-full bg-primary-emphasis" />
-          {t}
-        </li>
-      ))}
-    </ul>
-  )
-}
+const staggerRun = (p: AnimationParams) => p.delay + p.duration + Number(p.stagger) * 4
 
 export const staggerList = defineAnimation({
   id: 'stagger-list',
@@ -105,35 +140,25 @@ export const staggerList = defineAnimation({
   trigger: 'timeline',
   supportsSpring: true,
   defaults: { duration: 360, delay: 0, easing: 'emphasized', stagger: 60, bounce: 0.2 },
-  cycle: (p) => p.delay + p.duration + Number(p.stagger) * (listItems.length - 1),
+  // Five items: the last one starts four intervals after the first.
+  cycle: staggerRun,
   controls: {
     stagger: { type: 'number', label: 'Intervalo entre itens', min: 0, max: 200, step: 5, unit: 'ms' },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: StaggerList,
-  code: (p) => `import { animate, stagger } from 'motion'
-
-animate(
-  'li',
-  { opacity: [0, 1], y: [8, 0] },
-  ${transitionCode({ ...p, delay: 0 }, `delay: stagger(${Number(p.stagger) / 1000}${p.delay ? `, { startDelay: ${p.delay / 1000} }` : ''})`)}
-)`,
+  ...withRepeat(
+    fromFile({
+      source: staggerListSource,
+      Component: StaggerList,
+      props: (p) => ({ interval: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
+      paused: 'paused',
+    }),
+    staggerRun,
+    1000,
+  ),
 })
 
 /* -------------------------------------------------------------------- Exit */
-
-function FadeOut({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const scope = useTimeline(
-    (animate) =>
-      animate('[data-subject]', { opacity: [1, 0], y: [0, Number(params.distance)], scale: [1, 0.98] }, { ...toTransition(params), ...loopOptions(loop, 0.6) }),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <div ref={scope}>
-      <Specimen data-subject />
-    </div>
-  )
-}
 
 export const fadeOut = defineAnimation({
   id: 'fade-out',
@@ -146,45 +171,18 @@ export const fadeOut = defineAnimation({
   trigger: 'timeline',
   defaults: { duration: 200, delay: 300, easing: 'exit', distance: 6 },
   controls: { distance: { type: 'number', label: 'Queda', min: 0, max: 32, unit: 'px' } },
-  Demo: FadeOut,
-  code: (p) => `<AnimatePresence>
-  {open && (
-    <motion.div
-      key="panel"
-      exit={{ opacity: 0, y: ${p.distance}, scale: 0.98 }}
-      transition={${transitionCode(p)}}
-    />
-  )}
-</AnimatePresence>`,
+  ...withRepeat(
+    fromFile({
+      source: fadeOutSource,
+      Component: FadeOut,
+      props: (p) => ({ distance: Number(p.distance), delay: p.delay / 1000, transition: motionTransition(p) }),
+      paused: 'paused',
+    }),
+    (p) => p.delay + p.duration,
+  ),
 })
 
-function Collapse({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const scope = useTimeline(
-    (animate) =>
-      animate(
-        [
-          ['[data-row="mid"]', { opacity: [1, 0], x: [0, -12] }, { duration: params.duration / 2000, delay: params.delay / 1000 }],
-          ['[data-row="mid"]', { height: [52, 0], marginBottom: [6, 0] }, toTransition({ ...params, delay: 0 })],
-        ],
-        loopOptions(loop, 0.9),
-      ),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <div ref={scope} className="flex w-60 max-w-full flex-col">
-      {['top', 'mid', 'bottom'].map((r) => (
-        <div
-          key={r}
-          data-row={r}
-          className="mb-1.5 flex h-[52px] items-center gap-3 overflow-hidden rounded-lg border border-border bg-surface-elevated px-3 text-sm text-fg"
-        >
-          <span className="size-6 rounded-md bg-muted" />
-          {r === 'mid' ? 'Item removido' : r === 'top' ? 'Primeiro item' : 'Último item'}
-        </div>
-      ))}
-    </div>
-  )
-}
+const collapseRun = (p: AnimationParams) => p.delay + p.duration * 1.5
 
 export const collapse = defineAnimation({
   id: 'collapse-remove',
@@ -196,36 +194,21 @@ export const collapse = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 280, delay: 400, easing: 'standard' },
-  Demo: Collapse,
-  code: (p) => `<AnimatePresence initial={false}>
-  {items.map((item) => (
-    <motion.li
-      key={item.id}
-      exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-      transition={${transitionCode(p)}}
-    />
-  ))}
-</AnimatePresence>`,
+  // The content fades in half the duration, then the space closes in the whole of it.
+  cycle: collapseRun,
+  ...withRepeat(
+    fromFile({
+      source: collapseRemoveSource,
+      Component: CollapseRemove,
+      props: (p) => ({ delay: p.delay / 1000, fade: p.duration / 2000, transition: motionTransition(p) }),
+      paused: 'paused',
+    }),
+    collapseRun,
+    900,
+  ),
 })
 
-function SwipeDismiss({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const scope = useTimeline(
-    (animate) =>
-      animate(
-        [
-          ['[data-subject]', { x: [0, -10] }, { duration: 0.18, delay: params.delay / 1000 }],
-          ['[data-subject]', { x: [-10, 260], opacity: [1, 0], rotate: [0, 4] }, toTransition({ ...params, delay: 0 })],
-        ],
-        loopOptions(loop, 0.8),
-      ),
-    { playing, iteration, loop, params },
-  )
-  return (
-    <div ref={scope} className="overflow-hidden px-8 py-4">
-      <Specimen data-subject />
-    </div>
-  )
-}
+const swipeRun = (p: AnimationParams) => p.delay + 180 + p.duration
 
 export const swipeDismiss = defineAnimation({
   id: 'swipe-dismiss',
@@ -237,10 +220,16 @@ export const swipeDismiss = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   defaults: { duration: 320, delay: 300, easing: 'exit' },
-  settings: ['duration', 'easing'],
-  Demo: SwipeDismiss,
-  code: (p) => `const [scope, animate] = useAnimate()
-
-await animate(scope.current, { x: -10 }, { duration: 0.18 })
-await animate(scope.current, { x: 260, opacity: 0, rotate: 4 }, ${transitionCode({ ...p, delay: 0 })})`,
+  // The 180 ms wind-up comes before the throw.
+  cycle: swipeRun,
+  ...withRepeat(
+    fromFile({
+      source: swipeDismissSource,
+      Component: SwipeDismiss,
+      props: (p) => ({ delay: p.delay / 1000, transition: motionTransition(p) }),
+      paused: 'paused',
+    }),
+    swipeRun,
+    800,
+  ),
 })

@@ -68,15 +68,9 @@ Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/cat
 
 Crie ou edite um arquivo em `src/catalog/animations/definitions/` e registre em `src/catalog/animations/registry.ts`. Declare em `settings` os ajustes básicos que o código usa (duração, atraso, curva): o painel, o código e o Markdown para IA mostram só esses.
 
-```tsx
-function Pop({ params, playing, iteration, loop }: AnimationDemoProps) {
-  const scope = useTimeline(
-    (animate) => animate('[data-subject]', { scale: [0.8, 1], opacity: [0, 1] }, { ...toTransition(params), ...loopOptions(loop) }),
-    { playing, iteration, loop, params },
-  )
-  return <div ref={scope}><Specimen data-subject /></div>
-}
+**A prévia executa o código que a pessoa copia.** A definição não escreve uma demo e um código lado a lado: ela recebe uma fonte de `src/catalog/animations/source.tsx`, que gera os dois ([DECISIONS/0010](DECISIONS/0010-animacoes-de-uma-fonte-so.md)).
 
+```tsx
 export const pop = defineAnimation({
   id: 'pop',
   name: 'Surgir com pulo',
@@ -90,17 +84,20 @@ export const pop = defineAnimation({
   supportsSpring: true,
   defaults: { duration: 300, delay: 0, easing: 'emphasized', bounce: 0.3 },
   controls: { bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 } },
-  Demo: Pop,
-  code: (p) => `<motion.div animate={{ scale: 1 }} transition={${transitionCode(p)}} />`,
+  ...fromSpec((p) => ({ keyframes: { scale: [0.8, 1], opacity: [0, 1] }, transition: toTransition(p) })),
 })
 ```
 
-- `useTimeline` liga a demo aos botões Reproduzir, Pausar, Reiniciar e Repetir.
-- Para CSS, use `cssAnimation(name, params, loop, playing)` e `key={iteration}`.
-- `code(params)` precisa refletir os parâmetros atuais, porque é isso que a pessoa copia.
-- Animações em CSS: informe também `html: (p) => '<div class="…">…</div>'`, uma marcação de exemplo que usa as classes do `code`. Com ela, a exportação HTML vira uma página que funciona sozinha e a React ganha o exemplo em JSX.
-- Para a exportação React virar um componente pronto, `code` deve ser um módulo completo (imports + `export function`) ou um único `<motion.x … />` sem variáveis de fora. Trechos que dependem do componente onde entram continuam aparecendo, marcados como trecho.
-- Efeitos que se arrastam usam `trigger: 'drag'` (o cartão mostra "Arraste no exemplo"). Para mostrar o arquivo real do efeito no código, use `lazySource(() => import('../interactive/Efeito.tsx?raw'))` com `withDefaults` (veja `definitions/code-defaults.ts`): o texto só é baixado quando a página do efeito abre.
+| Fonte | Quando | O que a prévia faz | O que o código mostra |
+| --- | --- | --- | --- |
+| `fromSpec(p => spec, stage?)` | valores do Motion num elemento: entrada (`keyframes`), `whileHover`, `whileTap` | toca o spec com Reproduzir, Pausar, Reiniciar e Repetir | o mesmo `<motion.x … />`, que a exportação React transforma em componente |
+| `fromCss({ css, html })` | keyframes e transições em CSS | renderiza esse HTML com esse CSS, restrito à prévia; o laboratório só pausa e reinicia | o CSS; a exportação HTML é uma página pronta e a React ganha o exemplo em JSX |
+| `fromFile({ source, Component, props, … })` | estado, ponteiro, tempo, cascatas, saídas | renderiza o componente de `interactive/<Nome>.tsx` com `props(p)` | o arquivo do componente com `props(p)` escrito como valores padrão |
+
+- `stage` (e `Frame`, no `fromFile`) põem só o palco da prévia: conteúdo, classes de layout, moldura. Valor animado sempre entra na fonte.
+- No `fromFile`, cada propriedade de `props(p)` precisa de uma linha `  nome = valor,` nos parâmetros do componente (o `check:catalog` falha se faltar), e o arquivo só importa pacotes. O texto vem de `lazySource(() => import('../interactive/Efeito.tsx?raw'))`: só é baixado quando a página do efeito abre. Componente que toca sem parar recebe `paused` (o Pausar do laboratório).
+- No `fromCss`, cores por token com reserva (`var(--color-primary-emphasis, #3f63e6)`): a prévia segue o tema e o arquivo exportado funciona sozinho. O bloco `@media (prefers-reduced-motion: reduce)` fica no CSS.
+- Duração, Atraso e Curva entram pela fonte: `toTransition(p)` no Motion (o código imprime o mesmo objeto) e `cssEasing(p.easing)`, `p.duration` e `p.delay` no CSS.
 - Na lista de animações, cada cartão toca a demo uma vez quando aparece na tela e repete enquanto o mouse estiver em cima. Se uma execução dura mais que `delay + duration` (listas em cascata, digitação), informe `cycle: (p) => …` em milissegundos. Se a animação é contínua por natureza (fundos, carregamento), use `continuous: true`.
 
 ### Regra: se a demo reage ao mouse, ela reage também no cartão da lista

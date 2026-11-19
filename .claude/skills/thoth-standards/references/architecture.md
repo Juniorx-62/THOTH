@@ -35,7 +35,7 @@ Nada além do registro precisa ser tocado para a peça aparecer na busca, nas li
 | --- | --- | --- | --- | --- |
 | Componente | `ComponentDefinition<P>` | `Preview` dentro de `PreviewCanvas`; cartão da lista com `FitStage` (inerte, em escala) | arquivos de `files` (o primeiro é a entrada; `techName` vem dele) | React: arquivos reais seguindo os imports; HTML: equivalente do Kit, se houver |
 | Item do Kit HTML | `KitItem` + `KitDetail` (`src/catalog/kit/index.ts`) | `KitFrame`: `<iframe srcdoc>` com a biblioteca inteira | recortes de HTML, CSS e JS do Markdown do Orthos UI | HTML nativo; React como invólucro (`Orthos.init`) |
-| Animação | `AnimationDefinition` | `Demo` com `playing`, `iteration`, `loop`, `params` | `code(params)`, refeito a cada ajuste | React se `code` for módulo, elemento `<motion.x/>` ou CSS; HTML só para CSS |
+| Animação | `AnimationDefinition` com uma fonte de `animations/source.tsx` (`fromSpec`, `fromCss`, `fromFile`) | `Demo` gerada pela fonte, com `playing`, `iteration`, `loop`, `params` | `code(params)` gerado pela mesma fonte, refeito a cada ajuste | React se `code` for módulo, elemento `<motion.x/>` ou CSS; HTML só para CSS |
 | Modelo de tela | `LayoutDefinition` | `LayoutFrame`: largura real (1280, 768 ou 375 px) reduzida para caber | arquivos de `files` | React com todos os componentes importados; HTML só pelo equivalente do Kit |
 
 ## Prévias

@@ -34,6 +34,8 @@ const START: Matrix = rotate([1, 0, 0, 0, 1, 0, 0, 0, 1], -0.35, 0.5)
 
 export interface TagSphereProps {
   tags?: string[]
+  /** How many of the tags go on the sphere (the first ones). */
+  count?: number
   /** Radius of the sphere, in px. */
   radius?: number
   /** Turning speed: 1 is the default. */
@@ -50,12 +52,14 @@ export interface TagSphereProps {
  * runs only while something moves and stops off screen or in a hidden tab.
  */
 export function TagSphere({
-  tags = defaultTags.slice(0, 16),
+  tags: allTags = defaultTags,
+  count = 16,
   radius = 100,
   speed = 1,
   label = 'Temas de interesse',
   className = '',
 }: TagSphereProps) {
+  const tags = allTags.slice(0, count)
   const reduce = useReducedMotionConfig() ?? false
   const [chosen, setChosen] = useState<string[]>(['Movimento', 'Acessibilidade'])
   const box = useRef<HTMLDivElement>(null)

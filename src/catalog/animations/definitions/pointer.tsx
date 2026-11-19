@@ -1,6 +1,6 @@
 import { defineAnimation, options, toneOptions } from '../../define'
-import type { AnimationDemoProps } from '../../types'
-import { lazySource, withDefaults } from './code-defaults'
+import { lazySource } from './code-defaults'
+import { fromFile } from '../source'
 import { DotGrid } from '../interactive/DotGrid'
 import { MagnifierLens } from '../interactive/MagnifierLens'
 import { ReactiveLetters } from '../interactive/ReactiveLetters'
@@ -23,18 +23,6 @@ const ADDED = '2026-11-15T23:00:00Z'
 
 /* ------------------------------------------------------------- Dot grid */
 
-function DotGridDemo({ params }: AnimationDemoProps) {
-  return (
-    <DotGrid
-      gap={Number(params.gap)}
-      radius={Number(params.radius)}
-      strength={Number(params.strength)}
-      color={String(params.color)}
-      className="@3xl:h-72 @3xl:w-[560px]"
-    />
-  )
-}
-
 export const dotGrid = defineAnimation({
   id: 'dot-grid',
   name: 'Grade de pontos que reage ao cursor',
@@ -52,24 +40,16 @@ export const dotGrid = defineAnimation({
     gap: { type: 'number', label: 'Espaçamento', min: 12, max: 32, unit: 'px' },
     color: { type: 'color', label: 'Cor do brilho', options: toneOptions('primary', 'accent', 'info', 'success') },
   },
-  Demo: DotGridDemo,
-  code: (p) =>
-    withDefaults(dotGridSource, { gap: Number(p.gap), radius: Number(p.radius), strength: Number(p.strength), color: String(p.color) }),
+  ...fromFile({
+    source: dotGridSource,
+    Component: DotGrid,
+    props: (p) => ({ gap: Number(p.gap), radius: Number(p.radius), strength: Number(p.strength), color: String(p.color) }),
+    stage: () => ({ className: '@3xl:h-72 @3xl:w-[560px]' }),
+  }),
   reference: { label: 'MDN: Canvas API', url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/Canvas_API' },
 })
 
 /* --------------------------------------------------------- Sticky cursor */
-
-function StickyDemo({ params }: AnimationDemoProps) {
-  return (
-    <StickyCursor
-      size={Number(params.size)}
-      padding={Number(params.padding)}
-      magnet={Number(params.magnet)}
-      stiffness={Number(params.stiffness)}
-    />
-  )
-}
 
 export const stickyCursor = defineAnimation({
   id: 'sticky-cursor',
@@ -88,17 +68,15 @@ export const stickyCursor = defineAnimation({
     magnet: { type: 'number', label: 'Atração', min: 0, max: 0.4, step: 0.05, description: 'Quanto o destaque e o texto se inclinam na direção do cursor.' },
     stiffness: { type: 'number', label: 'Rapidez', min: 150, max: 800, step: 10, description: 'Valores altos seguem o mouse mais de perto.' },
   },
-  Demo: StickyDemo,
-  code: (p) =>
-    withDefaults(stickySource, { size: Number(p.size), padding: Number(p.padding), magnet: Number(p.magnet), stiffness: Number(p.stiffness) }),
+  ...fromFile({
+    source: stickySource,
+    Component: StickyCursor,
+    props: (p) => ({ size: Number(p.size), padding: Number(p.padding), magnet: Number(p.magnet), stiffness: Number(p.stiffness) }),
+  }),
   reference: { label: 'MDN: clip-path', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/clip-path' },
 })
 
 /* ------------------------------------------------------ Reactive letters */
-
-function LettersDemo({ params }: AnimationDemoProps) {
-  return <ReactiveLetters text={String(params.text)} radius={Number(params.radius)} lift={Number(params.lift)} weight={Boolean(params.weight)} />
-}
 
 export const reactiveLetters = defineAnimation({
   id: 'reactive-letters',
@@ -117,23 +95,15 @@ export const reactiveLetters = defineAnimation({
     lift: { type: 'number', label: 'Elevação', min: 0, max: 24, unit: 'px', description: 'Quanto as letras mais próximas do cursor sobem.' },
     weight: { type: 'boolean', label: 'Engrossar perto do cursor' },
   },
-  Demo: LettersDemo,
-  code: (p) => withDefaults(lettersSource, { text: String(p.text), radius: Number(p.radius), lift: Number(p.lift), weight: Boolean(p.weight) }),
+  ...fromFile({
+    source: lettersSource,
+    Component: ReactiveLetters,
+    props: (p) => ({ text: String(p.text), radius: Number(p.radius), lift: Number(p.lift), weight: Boolean(p.weight) }),
+  }),
   reference: { label: 'MDN: fontes variáveis', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_fonts/Variable_fonts_guide' },
 })
 
 /* ------------------------------------------------------------ Magnifier */
-
-function MagnifierDemo({ params }: AnimationDemoProps) {
-  return (
-    <MagnifierLens
-      zoom={Number(params.zoom)}
-      size={Number(params.size)}
-      shape={params.shape === 'square' ? 'square' : 'circle'}
-      className="@3xl:w-[420px]"
-    />
-  )
-}
 
 export const magnifierLens = defineAnimation({
   id: 'magnifier-lens',
@@ -151,7 +121,11 @@ export const magnifierLens = defineAnimation({
     size: { type: 'number', label: 'Tamanho da lente', min: 60, max: 180, step: 5, unit: 'px' },
     shape: { type: 'segmented', label: 'Formato', options: options('circle', 'square') },
   },
-  Demo: MagnifierDemo,
-  code: (p) => withDefaults(magnifierSource, { zoom: Number(p.zoom), size: Number(p.size), shape: String(p.shape) }),
+  ...fromFile({
+    source: magnifierSource,
+    Component: MagnifierLens,
+    props: (p) => ({ zoom: Number(p.zoom), size: Number(p.size), shape: p.shape === 'square' ? ('square' as const) : ('circle' as const) }),
+    stage: () => ({ className: '@3xl:w-[420px]' }),
+  }),
   reference: { label: 'MDN: background-position', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/background-position' },
 })

@@ -36,6 +36,8 @@ export const defaultPhotos: RingPhoto[] = [
 
 export interface RingCarouselProps {
   photos?: RingPhoto[]
+  /** How many of the photos go on the ring (the first ones). */
+  count?: number
   /** Distance of the viewer, in px: smaller means stronger depth. */
   perspective?: number
   /** Tilt of the ring, in degrees: negative looks from above. */
@@ -85,7 +87,8 @@ function velocityOf(samples: Array<{ t: number; v: number }>) {
  * carousel pattern: only the photo in front is exposed to screen readers.
  */
 export function RingCarousel({
-  photos = defaultPhotos.slice(0, 8),
+  photos: allPhotos = defaultPhotos,
+  count = 8,
   perspective = 900,
   tilt = -8,
   inertia = true,
@@ -93,6 +96,7 @@ export function RingCarousel({
   label = 'Fotos de viagem',
   className = '',
 }: RingCarouselProps) {
+  const photos = allPhotos.slice(0, count)
   const n = photos.length
   const step = 360 / n
   const reduce = useReducedMotionConfig() ?? false

@@ -3,8 +3,8 @@ import type { Transition } from 'motion/react'
 import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
 import { cssEasing, toTransition } from '../runtime'
-import type { AnimationDemoProps, AnimationParams } from '../../types'
-import { lazySource, withDefaults } from './code-defaults'
+import type { AnimationParams } from '../../types'
+import { lazySource } from './code-defaults'
 import { FlipCard } from '../interactive/FlipCard'
 import { FlipWords } from '../interactive/FlipWords'
 import { MorphMenu } from '../interactive/MorphMenu'
@@ -47,15 +47,6 @@ const scrambleProps = (p: AnimationParams) => ({
   duration: p.duration,
 })
 
-/**
- * The component the code shows, with the lab's settings as props. Written out
- * instead of fromFile because it also takes the lab's Repetir (loop), which
- * fromFile does not pass on; the copied code keeps loop off (it plays once).
- */
-function ScrambleDemo({ params, playing, iteration, loop }: AnimationDemoProps) {
-  return <TextScramble key={iteration} {...scrambleProps(params)} loop={loop} paused={!playing} />
-}
-
 export const textScramble = defineAnimation({
   id: 'text-scramble',
   name: 'Texto embaralhado',
@@ -79,8 +70,8 @@ export const textScramble = defineAnimation({
       ],
     },
   },
-  Demo: ScrambleDemo,
-  code: (p) => withDefaults(scrambleSource, scrambleProps(p)),
+  // The lab's Repetir drives `loop`; the copied code keeps its default and plays once.
+  ...fromFile({ source: scrambleSource, Component: TextScramble, props: scrambleProps, paused: 'paused', loop: 'loop' }),
 })
 
 /* ----------------------------------------------------------- Text shimmer */

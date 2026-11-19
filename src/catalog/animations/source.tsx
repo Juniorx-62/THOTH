@@ -135,7 +135,11 @@ function blocks(css: string) {
 export function scopeCss(css: string, scope: string) {
   const all = blocks(css.replace(/\/\*[\s\S]*?\*\//g, ''))
   const names = all.map((b) => /^@keyframes\s+([\w-]+)/.exec(b.prelude)?.[1]).filter((n): n is string => !!n)
-  const rename = (text: string) => names.reduce((t, n) => t.replace(new RegExp(`(?<![\\w-])${n}(?![\\w-])`, 'g'), `${n}-${scope}`), text)
+  // Only where a keyframes name can appear: its @keyframes prelude and animation / animation-name
+  // values. A class that shares the name (.text-shimmer and @keyframes text-shimmer) stays as it is.
+  const swap = (value: string) => names.reduce((t, n) => t.replace(new RegExp(`(?<![\\w-])${n}(?![\\w-])`, 'g'), `${n}-${scope}`), value)
+  const rename = (text: string) =>
+    text.replace(/^(@keyframes\s+)([\w-]+)/, (_, at: string, n: string) => `${at}${swap(n)}`).replace(/(animation(?:-name)?\s*:\s*)([^;}]+)/g, (_, prop: string, v: string) => `${prop}${swap(v)}`)
   const kept = all.filter((b) => !/^@media[^{]*prefers-reduced-motion/.test(b.prelude))
   const keyframes = kept.filter((b) => b.prelude.startsWith('@keyframes')).map((b) => rename(b.text))
   const rules = kept.filter((b) => !b.prelude.startsWith('@keyframes')).map((b) => rename(b.text))
@@ -174,13 +178,16 @@ export interface FileSource<P> {
   Frame?: ComponentType<{ params: AnimationParams; children: ReactNode }>
   /** A timeline component's pause prop: the lab's Pausar drives it. */
   paused?: keyof P & string
+  /** A timeline component's repeat prop: the lab's Repetir drives it (the copied code keeps its default). */
+  loop?: keyof P & string
   /** How the React export renders it, when it has required props. */
   example?: (p: AnimationParams) => string
 }
 
-export function fromFile<P>({ source, Component, props, stage, Frame, paused, example }: FileSource<P>): AnimationSource {
-  function FileDemo({ params, playing, iteration }: AnimationDemoProps) {
-    const el = <Component key={iteration} {...(props(params) as P)} {...(stage?.(params) as P)} {...(paused ? { [paused]: !playing } : {})} />
+export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, example }: FileSource<P>): AnimationSource {
+  function FileDemo({ params, playing, iteration, loop: repeat }: AnimationDemoProps) {
+    const lab = { ...(paused ? { [paused]: !playing } : {}), ...(loop ? { [loop]: repeat } : {}) }
+    const el = <Component key={iteration} {...(props(params) as P)} {...(stage?.(params) as P)} {...lab} />
     return Frame ? <Frame params={params}>{el}</Frame> : el
   }
   return { Demo: FileDemo, code: (p) => withDefaults(source, props(p) as Record<string, unknown>), ...(example ? { example } : {}) }

@@ -1,13 +1,37 @@
-import { useState, type PointerEvent } from 'react'
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Copy01Icon, FavouriteIcon, Notification01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import type { ReactNode } from 'react'
+import type { Transition } from 'motion/react'
 import { defineAnimation } from '../../define'
-import { fromCss, fromSpec } from '../source'
-import { cssEasing, toTransition, transitionCode } from '../runtime'
-import type { AnimationDemoProps } from '../../types'
+import { fromCss, fromFile, fromSpec } from '../source'
+import { cssEasing, toTransition } from '../runtime'
+import type { AnimationParams } from '../../types'
+import { lazySource } from './code-defaults'
+import { BadgeBump } from '../interactive/BadgeBump'
+import { CheckDraw } from '../interactive/CheckDraw'
+import { IconSwap } from '../interactive/IconSwap'
+import { LikeBurst } from '../interactive/LikeBurst'
+import { MagneticButton } from '../interactive/MagneticButton'
+import { Ripple } from '../interactive/Ripple'
+
+// Source text for the code panel, downloaded only when the effect's page opens.
+const magneticSource = lazySource(() => import('../interactive/MagneticButton.tsx?raw'))
+const rippleSource = lazySource(() => import('../interactive/Ripple.tsx?raw'))
+const likeSource = lazySource(() => import('../interactive/LikeBurst.tsx?raw'))
+const checkSource = lazySource(() => import('../interactive/CheckDraw.tsx?raw'))
+const iconSwapSource = lazySource(() => import('../interactive/IconSwap.tsx?raw'))
+const badgeSource = lazySource(() => import('../interactive/BadgeBump.tsx?raw'))
 
 const ADDED = '2026-11-14T12:30:00Z'
+
+/** The lab's transition as a component default: a zero delay is left out of the code. */
+function transitionProp(p: AnimationParams): Transition {
+  const { delay, ...rest } = toTransition(p) as Record<string, unknown>
+  return (delay ? { ...rest, delay } : rest) as Transition
+}
+
+/** Room around a demo whose subject moves (the pointer can reach it from every side). */
+function Padded({ children }: { children: ReactNode }) {
+  return <div className="grid place-items-center p-10">{children}</div>
+}
 
 /* ------------------------------------------------------------------- Hover */
 
@@ -34,36 +58,6 @@ export const hoverLift = defineAnimation({
   })),
 })
 
-function Magnetic({ params }: AnimationDemoProps) {
-  const strength = Number(params.strength)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const spring = { stiffness: 260, damping: 18, mass: 0.6 }
-  const sx = useSpring(x, spring)
-  const sy = useSpring(y, spring)
-  const onMove = (e: PointerEvent<HTMLButtonElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    x.set((e.clientX - (r.left + r.width / 2)) * strength)
-    y.set((e.clientY - (r.top + r.height / 2)) * strength)
-  }
-  return (
-    <div className="grid place-items-center p-10">
-      <motion.button
-        type="button"
-        style={{ x: sx, y: sy }}
-        onPointerMove={onMove}
-        onPointerLeave={() => {
-          x.set(0)
-          y.set(0)
-        }}
-        className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-fg shadow-md"
-      >
-        Passe o mouse perto
-      </motion.button>
-    </div>
-  )
-}
-
 export const magnetic = defineAnimation({
   id: 'magnetic-button',
   name: 'Botão magnético',
@@ -75,21 +69,12 @@ export const magnetic = defineAnimation({
   trigger: 'hover',
   defaults: { duration: 0, delay: 0, easing: 'spring', strength: 0.3 },
   controls: { strength: { type: 'number', label: 'Força de atração', min: 0, max: 0.8, step: 0.05 } },
-  Demo: Magnetic,
-  code: (p) => `const x = useMotionValue(0)
-const y = useMotionValue(0)
-const sx = useSpring(x, { stiffness: 260, damping: 18 })
-const sy = useSpring(y, { stiffness: 260, damping: 18 })
-
-<motion.button
-  style={{ x: sx, y: sy }}
-  onPointerMove={(e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    x.set((e.clientX - (r.left + r.width / 2)) * ${p.strength})
-    y.set((e.clientY - (r.top + r.height / 2)) * ${p.strength})
-  }}
-  onPointerLeave={() => { x.set(0); y.set(0) }}
-/>`,
+  ...fromFile({
+    source: magneticSource,
+    Component: MagneticButton,
+    props: (p) => ({ strength: Number(p.strength) }),
+    Frame: Padded,
+  }),
 })
 
 export const underline = defineAnimation({
@@ -157,37 +142,6 @@ export const pressScale = defineAnimation({
   ),
 })
 
-function Ripple({ params }: AnimationDemoProps) {
-  const [ripples, setRipples] = useState<Array<{ id: number; x: number; y: number }>>([])
-  const add = (e: PointerEvent<HTMLButtonElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    const id = Date.now()
-    setRipples((rs) => [...rs, { id, x: e.clientX - r.left, y: e.clientY - r.top }])
-  }
-  return (
-    <button
-      type="button"
-      onPointerDown={add}
-      className="relative h-14 w-64 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated text-sm font-medium text-fg"
-    >
-      Clique em qualquer lugar
-      <AnimatePresence>
-        {ripples.map((r) => (
-          <motion.span
-            key={r.id}
-            className="pointer-events-none absolute size-4 -translate-1/2 rounded-full bg-primary-emphasis/40"
-            style={{ left: r.x, top: r.y }}
-            initial={{ scale: 0, opacity: 0.6 }}
-            animate={{ scale: Number(params.size), opacity: 0 }}
-            transition={toTransition(params)}
-            onAnimationComplete={() => setRipples((rs) => rs.filter((x) => x.id !== r.id))}
-          />
-        ))}
-      </AnimatePresence>
-    </button>
-  )
-}
-
 export const ripple = defineAnimation({
   id: 'ripple',
   name: 'Onda a partir do clique',
@@ -199,51 +153,12 @@ export const ripple = defineAnimation({
   trigger: 'press',
   defaults: { duration: 600, delay: 0, easing: 'standard', size: 24 },
   controls: { size: { type: 'number', label: 'Alcance', min: 4, max: 40, unit: '×' } },
-  Demo: Ripple,
-  code: (p) => `<motion.span
-  className="absolute size-4 rounded-full bg-primary/40"
-  style={{ left: x, top: y }}
-  initial={{ scale: 0, opacity: 0.6 }}
-  animate={{ scale: ${p.size}, opacity: 0 }}
-  transition={${transitionCode(p)}}
-  onAnimationComplete={remove}
-/>`,
+  ...fromFile({
+    source: rippleSource,
+    Component: Ripple,
+    props: (p) => ({ size: Number(p.size), transition: transitionProp(p) }),
+  }),
 })
-
-function LikeBurst({ params }: AnimationDemoProps) {
-  const [liked, setLiked] = useState(false)
-  const [burst, setBurst] = useState(0)
-  const n = Number(params.particles)
-  return (
-    <button
-      type="button"
-      aria-pressed={liked}
-      aria-label={liked ? 'Descurtir' : 'Curtir'}
-      onClick={() => {
-        setLiked(!liked)
-        if (!liked) setBurst((b) => b + 1)
-      }}
-      className="relative grid size-16 place-items-center rounded-full border border-border-strong bg-surface-elevated"
-    >
-      <motion.span key={`h-${burst}-${liked}`} initial={liked ? { scale: 0.4 } : false} animate={{ scale: 1 }} transition={toTransition({ ...params, delay: 0 })}>
-        <HugeiconsIcon icon={FavouriteIcon} aria-hidden className={liked ? 'size-7 fill-error text-error' : 'size-7 text-fg-muted'} />
-      </motion.span>
-      {liked &&
-        Array.from({ length: n }, (_, i) => {
-          const a = (i / n) * Math.PI * 2
-          return (
-            <motion.span
-              key={`${burst}-${i}`}
-              className="pointer-events-none absolute size-1.5 rounded-full bg-error"
-              initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-              animate={{ x: Math.cos(a) * 34, y: Math.sin(a) * 34, opacity: 0, scale: 0.4 }}
-              transition={{ duration: params.duration / 1000, ease: [0.16, 1, 0.3, 1] }}
-            />
-          )
-        })}
-    </button>
-  )
-}
 
 export const likeBurst = defineAnimation({
   id: 'like-burst',
@@ -261,59 +176,19 @@ export const likeBurst = defineAnimation({
     particles: { type: 'number', label: 'Partículas', min: 0, max: 16 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: LikeBurst,
-  code: (p) => `<motion.span
-  key={liked ? 'on' : 'off'}
-  initial={{ scale: 0.4 }}
-  animate={{ scale: 1 }}
-  transition={${transitionCode({ ...p, delay: 0 })}}
->
-  <HugeiconsIcon icon={FavouriteIcon} aria-hidden />
-</motion.span>
-{liked && Array.from({ length: ${p.particles} }, (_, i) => {
-  const a = (i / ${p.particles}) * Math.PI * 2
-  return (
-    <motion.span
-      key={i}
-      initial={{ x: 0, y: 0, opacity: 1 }}
-      animate={{ x: Math.cos(a) * 34, y: Math.sin(a) * 34, opacity: 0 }}
-      transition={{ duration: ${p.duration / 1000} }}
-    />
-  )
-})}`,
+  ...fromFile({
+    source: likeSource,
+    Component: LikeBurst,
+    props: (p) => ({
+      particles: Number(p.particles),
+      transition: transitionProp({ ...p, delay: 0 }),
+      // The particles always brake at the end (emphasized curve), whatever curve the heart uses.
+      particleTransition: transitionProp({ ...p, easing: 'emphasized', delay: 0 }),
+    }),
+  }),
 })
 
 /* -------------------------------------------------------- Microinteractions */
-
-function CheckDraw({ params }: AnimationDemoProps) {
-  const [on, setOn] = useState(true)
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={on}
-      onClick={() => setOn(!on)}
-      className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-fg hover:bg-muted"
-    >
-      <span className={`grid size-6 place-items-center rounded-md border transition-colors duration-200 ${on ? 'border-success bg-success' : 'border-border-strong bg-surface'}`}>
-        <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
-          <motion.path
-            d="M5 12.5l4.5 4.5L19 7.5"
-            fill="none"
-            stroke="white"
-            strokeWidth={3}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={false}
-            animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 }}
-            transition={toTransition(params)}
-          />
-        </svg>
-      </span>
-      Publicar a nova versão
-    </button>
-  )
-}
 
 export const checkDraw = defineAnimation({
   id: 'check-draw',
@@ -325,46 +200,12 @@ export const checkDraw = defineAnimation({
   engine: 'motion',
   trigger: 'press',
   defaults: { duration: 260, delay: 60, easing: 'emphasized' },
-  Demo: CheckDraw,
-  code: (p) => `<svg viewBox="0 0 24 24">
-  <motion.path
-    d="M5 12.5l4.5 4.5L19 7.5"
-    initial={false}
-    animate={{ pathLength: checked ? 1 : 0, opacity: checked ? 1 : 0 }}
-    transition={${transitionCode(p)}}
-  />
-</svg>`,
+  ...fromFile({
+    source: checkSource,
+    Component: CheckDraw,
+    props: (p) => ({ transition: transitionProp(p) }),
+  }),
 })
-
-function IconSwap({ params }: AnimationDemoProps) {
-  const [copied, setCopied] = useState(false)
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1400)
-      }}
-      className="flex items-center gap-2 rounded-lg border border-border-strong bg-surface-elevated px-3 py-2 text-sm text-fg"
-    >
-      <span className="relative grid size-4 place-items-center">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={copied ? 'check' : 'copy'}
-            initial={{ opacity: 0, scale: 0.5, filter: 'blur(3px)' }}
-            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, scale: 0.5, filter: 'blur(3px)' }}
-            transition={toTransition(params)}
-            className="absolute inset-0 grid place-items-center"
-          >
-            {copied ? <HugeiconsIcon icon={Tick02Icon} aria-hidden className="size-4 text-success" /> : <HugeiconsIcon icon={Copy01Icon} aria-hidden className="size-4" />}
-          </motion.span>
-        </AnimatePresence>
-      </span>
-      {copied ? 'Copiado' : 'Copiar token'}
-    </button>
-  )
-}
 
 export const iconSwap = defineAnimation({
   id: 'icon-swap',
@@ -376,42 +217,12 @@ export const iconSwap = defineAnimation({
   engine: 'motion',
   trigger: 'press',
   defaults: { duration: 180, delay: 0, easing: 'standard' },
-  Demo: IconSwap,
-  code: (p) => `<AnimatePresence mode="popLayout" initial={false}>
-  <motion.span
-    key={copied ? 'check' : 'copy'}
-    initial={{ opacity: 0, scale: 0.5, filter: 'blur(3px)' }}
-    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-    exit={{ opacity: 0, scale: 0.5, filter: 'blur(3px)' }}
-    transition={${transitionCode(p)}}
-  >
-    <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} aria-hidden />
-  </motion.span>
-</AnimatePresence>`,
+  ...fromFile({
+    source: iconSwapSource,
+    Component: IconSwap,
+    props: (p) => ({ transition: transitionProp(p) }),
+  }),
 })
-
-function BadgeBump({ params }: AnimationDemoProps) {
-  const [count, setCount] = useState(3)
-  return (
-    <button
-      type="button"
-      onClick={() => setCount((c) => c + 1)}
-      aria-label={`Notificações: ${count}`}
-      className="relative grid size-12 place-items-center rounded-xl border border-border-strong bg-surface-elevated text-fg"
-    >
-      <HugeiconsIcon icon={Notification01Icon} aria-hidden className="size-5" />
-      <motion.span
-        key={count}
-        initial={{ scale: Number(params.scale), y: -2 }}
-        animate={{ scale: 1, y: 0 }}
-        transition={toTransition({ ...params, delay: 0 })}
-        className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-error px-1 font-mono text-2xs font-medium text-white"
-      >
-        {count}
-      </motion.span>
-    </button>
-  )
-}
 
 export const badgeBump = defineAnimation({
   id: 'badge-bump',
@@ -429,13 +240,9 @@ export const badgeBump = defineAnimation({
     scale: { type: 'number', label: 'Escala inicial', min: 1, max: 2.5, step: 0.05 },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
-  Demo: BadgeBump,
-  code: (p) => `<motion.span
-  key={count}
-  initial={{ scale: ${p.scale} }}
-  animate={{ scale: 1 }}
-  transition={${transitionCode({ ...p, delay: 0 })}}
->
-  {count}
-</motion.span>`,
+  ...fromFile({
+    source: badgeSource,
+    Component: BadgeBump,
+    props: (p) => ({ scale: Number(p.scale), transition: transitionProp({ ...p, delay: 0 }) }),
+  }),
 })

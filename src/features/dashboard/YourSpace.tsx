@@ -94,9 +94,12 @@ export function YourSpace() {
         <p className="text-base text-fg-muted">O que você abre e marca com estrela fica guardado neste navegador.</p>
       </div>
 
-      <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-10">
-          <Reveal>
+      <div className="flex flex-col gap-10">
+        {/* Side by side only what has about the same height: the history beside the favourites and
+            the newest components. Suggestions and categories take the whole width below, so no
+            column runs on next to an empty one. */}
+        <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <Reveal className="flex min-w-0 flex-col">
             <SectionHeader title="Vistos por último" />
             {loading ? (
               <div className="flex flex-col gap-2" role="status" aria-label="Carregando o histórico">
@@ -115,6 +118,8 @@ export function YourSpace() {
                     Ver os componentes →
                   </Link>
                 }
+                // Fills the column down to the end of the lists beside it.
+                className="flex-1"
               />
             ) : (
               <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
@@ -146,108 +151,108 @@ export function YourSpace() {
             )}
           </Reveal>
 
-          <Reveal>
-            <SectionHeader title="Sugestões para você" action={<span className="text-xs text-fg-subtle">Com base no que você abre</span>} />
-            <div className="grid gap-3 sm:grid-cols-3">
-              {suggestions.components.map(({ def, reason }) => (
-                <Link
-                  key={def.id}
-                  to="/components/$componentId"
-                  params={{ componentId: def.id }}
-                  className="group flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <span className="inline-flex items-center gap-1.5 text-2xs text-primary-emphasis">
-                    <HugeiconsIcon icon={SparklesIcon} className="size-3" aria-hidden /> {reason}
-                  </span>
-                  <span className="text-sm font-medium text-fg">{def.name}</span>
-                  <span className="line-clamp-2 text-sm text-fg-muted">{def.description}</span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {suggestions.kitPick && (
-                <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={HtmlFile01Icon} label="Do Kit HTML" title={suggestions.kitPick.name} />
-              )}
-              <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={LayoutTemplateIcon} label="Tela do dia" title={suggestions.layout.name} />
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-10">
-          <Reveal>
-            <SectionHeader
-              title="Favoritos"
-              action={
-                <Link to="/favorites" className="text-xs text-fg-subtle hover:text-fg">
-                  Ver todos →
-                </Link>
-              }
-            />
-            {favStatus === 'loading' ? (
-              <Skeleton height={96} />
-            ) : starred.length === 0 ? (
-              <EmptyState
-                variant="compact"
-                icon={<HugeiconsIcon icon={StarIcon} aria-hidden />}
-                title="Nenhum favorito ainda"
-                description="Toque na estrela de qualquer item para guardá-lo aqui."
-                className="rounded-xl border border-dashed border-border-strong"
+          <div className="flex min-w-0 flex-col gap-10">
+            <Reveal>
+              <SectionHeader
+                title="Favoritos"
+                action={
+                  <Link to="/favorites" className="text-xs text-fg-subtle hover:text-fg">
+                    Ver todos →
+                  </Link>
+                }
               />
-            ) : (
-              <div className="flex flex-wrap gap-1.5">
-                {starred.map((f) => (
-                  <Link
-                    key={`${f!.kind}-${f!.id}`}
-                    to={f!.to}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    <HugeiconsIcon icon={StarIcon} className="size-3 fill-accent text-accent" aria-hidden /> {f!.title}
-                  </Link>
+              {favStatus === 'loading' ? (
+                <Skeleton height={96} />
+              ) : starred.length === 0 ? (
+                <EmptyState
+                  variant="compact"
+                  icon={<HugeiconsIcon icon={StarIcon} aria-hidden />}
+                  title="Nenhum favorito ainda"
+                  description="Toque na estrela de qualquer item para guardá-lo aqui."
+                  className="rounded-xl border border-dashed border-border-strong"
+                />
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {starred.map((f) => (
+                    <Link
+                      key={`${f!.kind}-${f!.id}`}
+                      to={f!.to}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+                    >
+                      <HugeiconsIcon icon={StarIcon} className="size-3 fill-accent text-accent" aria-hidden /> {f!.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </Reveal>
+
+            <Reveal>
+              <SectionHeader title="Adicionados recentemente" />
+              <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+                {recentlyAdded(5).map((c) => (
+                  <li key={c.id}>
+                    <Link
+                      to="/components/$componentId"
+                      params={{ componentId: c.id }}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+                    >
+                      <span className="min-w-0 flex-1 truncate text-sm text-fg">{c.name}</span>
+                      <Badge tone="outline">{findComponentCategory(c.category)?.name}</Badge>
+                      <span className="hidden font-mono text-2xs text-fg-subtle sm:block">{formatDate(c.addedAt, true)}</span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
-            )}
-          </Reveal>
-
-          <Reveal>
-            <SectionHeader title="Adicionados recentemente" />
-            <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
-              {recentlyAdded(5).map((c) => (
-                <li key={c.id}>
-                  <Link
-                    to="/components/$componentId"
-                    params={{ componentId: c.id }}
-                    className="flex items-center gap-3 px-4 py-2.5 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
-                  >
-                    <span className="min-w-0 flex-1 truncate text-sm text-fg">{c.name}</span>
-                    <Badge tone="outline">{findComponentCategory(c.category)?.name}</Badge>
-                    <span className="hidden font-mono text-2xs text-fg-subtle sm:block">{formatDate(c.addedAt, true)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal>
-            <SectionHeader title="Categorias de componentes" />
-            <div className="grid grid-cols-2 gap-2">
-              {componentCategories.map((c) => {
-                const count = catalog.components.filter((x) => x.category === c.id).length
-                return (
-                  <Link
-                    key={c.id}
-                    to="/components"
-                    search={{ category: c.id }}
-                    className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    <HugeiconsIcon icon={c.icon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
-                    <span className="min-w-0 flex-1 truncate text-fg">{c.name}</span>
-                    <span className="font-mono text-2xs text-fg-subtle">{count}</span>
-                  </Link>
-                )
-              })}
-            </div>
-          </Reveal>
+              </ul>
+            </Reveal>
+          </div>
         </div>
+
+        <Reveal>
+          <SectionHeader title="Sugestões para você" action={<span className="text-xs text-fg-subtle">Com base no que você abre</span>} />
+          <div className="grid gap-3 sm:grid-cols-3">
+            {suggestions.components.map(({ def, reason }) => (
+              <Link
+                key={def.id}
+                to="/components/$componentId"
+                params={{ componentId: def.id }}
+                className="group flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <span className="inline-flex items-center gap-1.5 text-2xs text-primary-emphasis">
+                  <HugeiconsIcon icon={SparklesIcon} className="size-3" aria-hidden /> {reason}
+                </span>
+                <span className="text-sm font-medium text-fg">{def.name}</span>
+                <span className="line-clamp-2 text-sm text-fg-muted">{def.description}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {suggestions.kitPick && (
+              <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={HtmlFile01Icon} label="Do Kit HTML" title={suggestions.kitPick.name} />
+            )}
+            <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={LayoutTemplateIcon} label="Tela do dia" title={suggestions.layout.name} />
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <SectionHeader title="Categorias de componentes" />
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
+            {componentCategories.map((c) => {
+              const count = catalog.components.filter((x) => x.category === c.id).length
+              return (
+                <Link
+                  key={c.id}
+                  to="/components"
+                  search={{ category: c.id }}
+                  className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <HugeiconsIcon icon={c.icon} className="size-3.5 shrink-0 text-fg-subtle" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate text-fg">{c.name}</span>
+                  <span className="font-mono text-2xs text-fg-subtle">{count}</span>
+                </Link>
+              )
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   )

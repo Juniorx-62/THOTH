@@ -49,6 +49,9 @@ export function buildKitDocument(item: KitItem, d: KitDetail, { theme, base, min
 html:not([data-ready]) body { visibility: hidden; }
 ${d.frameCss}
 html, body { height: auto; }
+/* The demo sits inside a THOTH page: a scroll area in the flow (the chat log) hands the
+   wheel back to that page at its ends instead of trapping it. Dialogs keep their own. */
+#demo :not(dialog, dialog *) { overscroll-behavior-y: auto; }
 .canvas { border: 0; border-radius: 0; min-height: ${minHeight}px; }
 ${thothCanvasCss()}
 </style>

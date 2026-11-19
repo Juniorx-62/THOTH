@@ -138,7 +138,7 @@ function ContainerScrollDemo({ params }: AnimationDemoProps) {
         ref={page}
         tabIndex={0}
         aria-label="Página de exemplo com rolagem. Role para ver a tela se endireitar."
-        className="absolute top-0 left-0 origin-top-left overflow-y-auto overscroll-contain outline-none"
+        className="absolute top-0 left-0 origin-top-left overflow-y-auto outline-none"
         style={{ width: view.w, height: view.h, transform: `scale(${view.k})` }}
       >
         <ContainerScroll title={SCROLL_TITLE} tilt={Number(params.tilt)} rise={Number(params.rise)} lag={params.delay} scrollContainer={page}>

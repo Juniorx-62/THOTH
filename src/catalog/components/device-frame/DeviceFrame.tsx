@@ -155,9 +155,11 @@ export function PhoneFrame({
               )}
               {camera === 'island' && <span aria-hidden className="absolute top-[11px] left-1/2 z-20 h-[35px] w-[122px] -translate-x-1/2 rounded-full bg-black" />}
               {camera === 'notch' && <span aria-hidden className="absolute top-0 left-1/2 z-20 h-[32px] w-[170px] -translate-x-1/2 rounded-b-[20px] bg-black" />}
+              {/* The phone lives inside a page: at either end of its screen (or when nothing
+                  scrolls) the wheel goes on to the page instead of stopping here. */}
               <div
                 inert={inert}
-                className="absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-width:none]"
+                className="absolute inset-0 overflow-y-auto [scrollbar-width:none]"
                 style={{ paddingTop: top, paddingBottom: homeIndicator ? 30 : 0 }}
               >
                 {children}

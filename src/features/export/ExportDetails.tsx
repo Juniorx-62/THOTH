@@ -27,7 +27,8 @@ const TECH_LABEL = { react: 'React', html: 'HTML' } as const
 function Dependency({ d }: { d: ExportDependency }) {
   const Icon = d.name.endsWith('.css') ? PaintBoardIcon : KIND_ICON[d.kind]
   return (
-    <li className="flex items-start gap-3 px-3 py-2.5">
+    // Two columns when wide: an odd last row takes the whole width instead of leaving a hole.
+    <li className="flex items-start gap-3 bg-surface px-3 py-2.5 @3xl:last:odd:col-span-2">
       <HugeiconsIcon icon={Icon} className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex flex-wrap items-baseline gap-x-2">
@@ -126,6 +127,10 @@ function LiveCheck({ impl }: { impl: ExportImplementation }) {
 /**
  * "Usar em outro projeto": what the code in the selected technology needs,
  * how to set it up, what to adapt and how it did in the automated validation.
+ *
+ * Sized by its own width (a container): across a page, the dependencies take
+ * two columns and the steps sit beside the validation, so neither side is left
+ * empty; in a narrow column or on a phone it reads top to bottom.
  */
 export function ExportDetails({ state }: { state: ExportState }) {
   const impl = state.bundle?.[state.tech]
@@ -133,7 +138,7 @@ export function ExportDetails({ state }: { state: ExportState }) {
   const date = state.report?.generatedAt ? new Date(state.report.generatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : null
 
   return (
-    <section aria-labelledby="usar-fora-h" id="usar-fora" className="min-w-0 scroll-mt-24">
+    <section aria-labelledby="usar-fora-h" id="usar-fora" className="@container min-w-0 scroll-mt-24">
       <SectionHeader id="usar-fora-h" title={`Usar em outro projeto · ${TECH_LABEL[state.tech]}`} action={isAvailable(impl) ? <PortabilityBadge value={impl.portability} /> : undefined} />
       {!state.bundle ? (
         <div className="flex flex-col gap-2" role="status" aria-label="Carregando as instruções">
@@ -148,7 +153,8 @@ export function ExportDetails({ state }: { state: ExportState }) {
 
           <div className="flex flex-col gap-2">
             <h3 className="inscription text-fg-subtle">Dependências</h3>
-            <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
+            {/* The 1 px gaps over the border colour draw the lines between rows and columns. */}
+            <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border @3xl:grid-cols-2">
               {impl.dependencies.map((d) => (
                 <Dependency key={d.name} d={d} />
               ))}
@@ -161,43 +167,47 @@ export function ExportDetails({ state }: { state: ExportState }) {
             )}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <h3 className="inscription text-fg-subtle">Passo a passo</h3>
-            <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm text-fg-muted marker:text-fg-subtle">
-              {impl.steps.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ol>
-          </div>
+          <div className="grid gap-6 @3xl:grid-cols-2 @3xl:gap-x-8">
+            <div className="flex min-w-0 flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <h3 className="inscription text-fg-subtle">Passo a passo</h3>
+                <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm text-fg-muted marker:text-fg-subtle">
+                  {impl.steps.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ol>
+              </div>
 
-          {impl.notes.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <h3 className="inscription text-fg-subtle">Observações e limitações</h3>
-              <ul className="flex flex-col gap-1.5">
-                {impl.notes.map((n) => (
-                  <li key={n} className="flex gap-2.5 text-sm text-fg-muted">
-                    <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-primary-emphasis" />
-                    {n}
-                  </li>
-                ))}
-              </ul>
+              {impl.notes.length > 0 && (
+                <div className="flex flex-col gap-2">
+                  <h3 className="inscription text-fg-subtle">Observações e limitações</h3>
+                  <ul className="flex flex-col gap-1.5">
+                    {impl.notes.map((n) => (
+                      <li key={n} className="flex gap-2.5 text-sm text-fg-muted">
+                        <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-primary-emphasis" />
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          )}
 
-          <div className="flex flex-col gap-2">
-            <h3 className="inscription text-fg-subtle">Validação fora do THOTH</h3>
-            {v ? (
-              <ValidationCard
-                v={v}
-                caption={`Validação automática: projeto ${state.tech === 'react' ? 'React limpo (Vite + TypeScript)' : 'HTML sem frameworks'}, só com as dependências declaradas${date ? `, em ${date}` : ''}.`}
-              />
-            ) : (
-              <p className="rounded-lg border border-border bg-background-subtle px-3 py-2.5 text-sm text-fg-muted">
-                Ainda sem resultado da validação automática. Ela roda com <code className="font-mono text-xs">node scripts/check-exports.mjs</code>: cria um projeto limpo, instala só as dependências
-                declaradas, compila, executa no Chrome e confere console, acessibilidade básica e a largura de 375 px.
-              </p>
-            )}
-            <LiveCheck key={`${impl.slug}-${state.tech}`} impl={impl} />
+            <div className="flex min-w-0 flex-col gap-2">
+              <h3 className="inscription text-fg-subtle">Validação fora do THOTH</h3>
+              {v ? (
+                <ValidationCard
+                  v={v}
+                  caption={`Validação automática: projeto ${state.tech === 'react' ? 'React limpo (Vite + TypeScript)' : 'HTML sem frameworks'}, só com as dependências declaradas${date ? `, em ${date}` : ''}.`}
+                />
+              ) : (
+                <p className="rounded-lg border border-border bg-background-subtle px-3 py-2.5 text-sm text-fg-muted">
+                  Ainda sem resultado da validação automática. Ela roda com <code className="font-mono text-xs">node scripts/check-exports.mjs</code>: cria um projeto limpo, instala só as
+                  dependências declaradas, compila, executa no Chrome e confere console, acessibilidade básica e a largura de 375 px.
+                </p>
+              )}
+              <LiveCheck key={`${impl.slug}-${state.tech}`} impl={impl} />
+            </div>
           </div>
         </div>
       )}

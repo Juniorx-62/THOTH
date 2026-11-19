@@ -573,7 +573,7 @@ function ProgressiveBlur({ params }: AnimationDemoProps) {
         tabIndex={0}
         aria-label="Notificações, role para ver mais"
         onScroll={measure}
-        className="h-full overflow-y-auto overscroll-contain py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="h-full overflow-y-auto py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         {feed.map((n) => (
           <li key={n.who + n.when} className="flex items-center gap-3 px-4 py-2">
@@ -630,7 +630,7 @@ export const progressiveBlur = defineAnimation({
     return `/* Desfoque progressivo: camadas com cada vez mais desfoque, cada uma
    visível só numa faixa (máscara). Juntas, formam um degradê de desfoque. */
 .list-wrap { position: relative; overflow: hidden; border-radius: 20px; }
-.list { height: 224px; overflow-y: auto; overscroll-behavior: contain; }
+.list { height: 224px; overflow-y: auto; }
 
 /* As camadas repetem o arredondamento da lista: o Chrome não recorta
    o backdrop-filter pelos cantos arredondados de um ancestral. */

@@ -145,9 +145,11 @@ function Tool({ label, pressed, onClick, children }: { label: string; pressed: b
 export function KitDocs({ item, docs, exp }: { item: KitItem; docs: KitDocsData; exp: ExportState }) {
   const g = docs.guide
   return (
-    <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div className="flex min-w-0 flex-col gap-10">
-        <section aria-labelledby="kit-use">
+    <>
+      {/* How to use it beside when to use it: two blocks of about the same height. The options
+          table and the setup take the whole width below, instead of running on beside an empty column. */}
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <section aria-labelledby="kit-use" className="min-w-0">
           <SectionHeader id="kit-use" title="Como usar no seu projeto" />
           <ol className="flex flex-col gap-4 text-sm text-fg-muted">
             <li className="flex flex-col gap-2">
@@ -174,74 +176,76 @@ export function KitDocs({ item, docs, exp }: { item: KitItem; docs: KitDocsData;
           </p>
         </section>
 
-        {docs.api.length > 0 && (
-          <section aria-labelledby="kit-api">
-            <SectionHeader id="kit-api" title="Opções (API)" />
-            <div className="overflow-x-auto rounded-xl border border-border">
-              <table className="w-full text-sm">
-                <thead className="bg-background-subtle">
-                  <tr className="border-b border-border text-left">
-                    {['Propriedade', 'Descrição'].map((h) => (
-                      <th key={h} scope="col" className="inscription px-3 py-2 font-medium text-fg-subtle">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {docs.api.map(([prop, type, def, desc], i) => (
-                    // The same property can appear twice (e.g. one row per mode), so the index is part of the key.
-                    <tr key={`${i}-${prop}`} className="border-b border-border last:border-0">
-                      <td className="max-w-64 px-3 py-2 align-top">
-                        <div className="font-mono text-xs break-words text-fg">{prop}</div>
-                        <div className="mt-0.5 text-xs text-fg-subtle">
-                          {type}
-                          {def && def !== '—' && <> · padrão {def}</>}
-                        </div>
-                      </td>
-                      <td className="px-3 py-2 align-top text-fg-muted">{desc}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
+        <div className="flex min-w-0 flex-col gap-8">
+          {g?.usar && <NoteList title="Quando usar" items={g.usar} tone="yes" />}
+          {g?.evitar && <NoteList title="Quando evitar" items={g.evitar} tone="no" />}
+          {g?.dicas && <NoteList title="Boas práticas" items={g.dicas} tone="tip" />}
+          {docs.a11y.length > 0 && <NoteList title="Teclado e leitores de tela" items={docs.a11y} tone="tip" />}
+          {docs.ref && (
+            <section>
+              <SectionHeader title="Referência estudada" />
+              {docs.ref.url ? (
+                <a
+                  href={docs.ref.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors hover:border-border-strong"
+                >
+                  <span className="min-w-0 flex-1 truncate text-sm text-fg">{docs.ref.nome}</span>
+                  <HugeiconsIcon icon={LinkSquare02Icon} className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
+                </a>
+              ) : (
+                <p className="text-sm text-fg-muted">{docs.ref.nome}</p>
+              )}
+            </section>
+          )}
+          <p className="text-xs text-fg-subtle">
+            {item.id === 'video'
+              ? 'Vídeo: “Floresta no outono”, montagem com cenas de AP Vibes, Bofforss, 정규송 Nui MALAMA, 경북 김 e Reggie A Brown no Pexels, de uso livre. '
+              : item.usesPhotos && 'Fotos da Unsplash, de uso livre. '}
+            Os textos e dados da demonstração são de exemplo.
+          </p>
+        </div>
+      </div>
 
+      {docs.api.length > 0 && (
+        <section aria-labelledby="kit-api" className="mt-12">
+          <SectionHeader id="kit-api" title="Opções (API)" />
+          <div className="overflow-x-auto rounded-xl border border-border">
+            <table className="w-full text-sm">
+              <thead className="bg-background-subtle">
+                <tr className="border-b border-border text-left">
+                  {['Propriedade', 'Descrição'].map((h) => (
+                    <th key={h} scope="col" className="inscription px-3 py-2 font-medium text-fg-subtle">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {docs.api.map(([prop, type, def, desc], i) => (
+                  // The same property can appear twice (e.g. one row per mode), so the index is part of the key.
+                  <tr key={`${i}-${prop}`} className="border-b border-border last:border-0">
+                    <td className="max-w-64 px-3 py-2 align-top">
+                      <div className="font-mono text-xs break-words text-fg">{prop}</div>
+                      <div className="mt-0.5 text-xs text-fg-subtle">
+                        {type}
+                        {def && def !== '—' && <> · padrão {def}</>}
+                      </div>
+                    </td>
+                    <td className="px-3 py-2 align-top text-fg-muted">{desc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <div className="mt-12">
         <ExportDetails state={exp} />
       </div>
-
-      <div className="flex min-w-0 flex-col gap-8">
-        {g?.usar && <NoteList title="Quando usar" items={g.usar} tone="yes" />}
-        {g?.evitar && <NoteList title="Quando evitar" items={g.evitar} tone="no" />}
-        {g?.dicas && <NoteList title="Boas práticas" items={g.dicas} tone="tip" />}
-        {docs.a11y.length > 0 && <NoteList title="Teclado e leitores de tela" items={docs.a11y} tone="tip" />}
-        {docs.ref && (
-          <section>
-            <SectionHeader title="Referência estudada" />
-            {docs.ref.url ? (
-              <a
-                href={docs.ref.url}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors hover:border-border-strong"
-              >
-                <span className="min-w-0 flex-1 truncate text-sm text-fg">{docs.ref.nome}</span>
-                <HugeiconsIcon icon={LinkSquare02Icon} className="size-3.5 shrink-0 text-fg-subtle group-hover:text-fg" aria-hidden />
-              </a>
-            ) : (
-              <p className="text-sm text-fg-muted">{docs.ref.nome}</p>
-            )}
-          </section>
-        )}
-        <p className="text-xs text-fg-subtle">
-          {item.id === 'video'
-            ? 'Vídeo: “Floresta no outono”, montagem com cenas de AP Vibes, Bofforss, 정규송 Nui MALAMA, 경북 김 e Reggie A Brown no Pexels, de uso livre. '
-            : item.usesPhotos && 'Fotos da Unsplash, de uso livre. '}
-          Os textos e dados da demonstração são de exemplo.
-        </p>
-      </div>
-    </div>
+    </>
   )
 }
 

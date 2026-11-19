@@ -84,6 +84,52 @@
   contain-intrinsic-size: auto 340px;
 }
 
+/* A scroll area with its bar hidden (scrollbar-none): the edge that still has content
+   past it fades out, so the list shows it goes on. Driven by the scroll itself, no
+   script; browsers without scroll timelines show plain edges. */
+@property --scroll-fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --scroll-fade-bottom {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-y {
+  from {
+    --scroll-fade-top: 0px;
+    --scroll-fade-bottom: 2.5rem;
+  }
+  8% {
+    --scroll-fade-top: 2.5rem;
+  }
+  92% {
+    --scroll-fade-bottom: 2.5rem;
+  }
+  to {
+    --scroll-fade-top: 2.5rem;
+    --scroll-fade-bottom: 0px;
+  }
+}
+@utility scroll-fade-y {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--scroll-fade-top),
+      #000 calc(100% - var(--scroll-fade-bottom)),
+      transparent
+    );
+    /* Longhands: the `animation` shorthand would reset the timeline back to time. */
+    animation-name: scroll-fade-y;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self);
+  }
+}
+
 /* Scaled-down previews inside cards are pictures, not places to scroll:
    no scrollbars, even when the demo inside has its own scroll area. */
 .still-preview,

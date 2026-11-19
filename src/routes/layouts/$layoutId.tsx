@@ -122,7 +122,8 @@ function LayoutDetail() {
         </section>
       </div>
 
-      <div className="mt-10 max-w-3xl">
+      {/* The whole width: it lays itself out in columns instead of leaving the right side empty. */}
+      <div className="mt-10">
         <ExportDetails state={exp} />
       </div>
 

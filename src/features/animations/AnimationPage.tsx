@@ -271,7 +271,8 @@ export function AnimationPage({ id }: { id: string }) {
         </div>
       </div>
 
-      <div className="mt-12 max-w-3xl">
+      {/* The whole width: it lays itself out in columns instead of leaving the right side empty. */}
+      <div className="mt-12">
         <ExportDetails state={exp} />
       </div>
 

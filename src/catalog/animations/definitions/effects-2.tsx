@@ -362,7 +362,7 @@ function ScrollTextReveal({ params }: AnimationDemoProps) {
         ref={box}
         tabIndex={0}
         aria-label="Texto com rolagem. Role para revelar as palavras."
-        className="h-48 w-full overflow-y-auto overscroll-contain rounded-2xl border border-border-strong bg-surface outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-48 w-full overflow-y-auto rounded-2xl border border-border-strong bg-surface outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {/* A tall track to scroll through; the text stays pinned meanwhile. */}
         <div className="h-[340%]">

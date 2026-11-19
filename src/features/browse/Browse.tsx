@@ -168,9 +168,11 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
         </Button>
       </div>
 
+      {/* Scrolls on its own when taller than the window, with no bar: the edge that still has
+          options past it fades out. At either end the wheel goes on to the page. */}
       <aside
         aria-label="Filtros"
-        className="hidden xl:sticky xl:top-[calc(var(--layout-header)+0.75rem)] xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:-mx-1 xl:block xl:max-h-[calc(100dvh-var(--layout-header)-1.5rem)] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:px-1 xl:pt-3 xl:pb-4 xl:[scrollbar-width:thin]"
+        className="hidden xl:sticky xl:top-[calc(var(--layout-header)+0.75rem)] xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:-mx-1 xl:block xl:max-h-[calc(100dvh-var(--layout-header)-1.5rem)] xl:self-start xl:overflow-y-auto xl:px-1 xl:pt-3 xl:pb-4 xl:scrollbar-none xl:scroll-fade-y"
       >
         <FacetPanel browse={browse} hrefFor={hrefFor} loading={loading} heading="h2" />
       </aside>

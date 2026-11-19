@@ -115,18 +115,17 @@ function ComponentDetail() {
         <VariantStrip def={def} active={state.activeVariant} onApply={state.applyVariant} className={cn('order-2', !wide && 'xl:order-3 xl:col-span-2')} />
       </div>
 
+      {/* The properties beside the notes: two short blocks, so neither column runs on alone.
+          The notes follow the reader down a long table. */}
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-10">
-          <section aria-labelledby="props-h" className="min-w-0">
-            <SectionHeader id="props-h" title="Propriedades" />
-            <PropsTable def={def} />
-            <p className="mt-2 text-xs text-fg-subtle">
-              Estas são as propriedades que você pode mudar na prévia. A lista completa, com os tipos em TypeScript, está no código-fonte do componente.
-            </p>
-          </section>
-          <ExportDetails state={exp} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-8">
+        <section aria-labelledby="props-h" className="min-w-0">
+          <SectionHeader id="props-h" title="Propriedades" />
+          <PropsTable def={def} />
+          <p className="mt-2 text-xs text-fg-subtle">
+            Estas são as propriedades que você pode mudar na prévia. A lista completa, com os tipos em TypeScript, está no código-fonte do componente.
+          </p>
+        </section>
+        <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:self-start">
           <section>
             <SectionHeader title="Referência" />
             <ReferenceLink def={def} />
@@ -145,6 +144,11 @@ function ComponentDetail() {
             </section>
           )}
         </div>
+      </div>
+
+      {/* The longest part of the page takes the whole width and lays itself out in columns. */}
+      <div className="mt-12">
+        <ExportDetails state={exp} />
       </div>
 
       {siblings.length > 1 && category && (

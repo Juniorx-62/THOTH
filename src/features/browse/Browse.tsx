@@ -359,6 +359,7 @@ function PrimaryChips<T>({ facet, browse, hrefFor, loading }: { facet: BrowseFac
   const selected = browse.selection[facet.param]?.[0]
   const counts = browse.counts[facet.param]
   useKeepCurrentInView(navRef, selected)
+  useDragScroll(navRef)
   if (facet.select !== 'single') return null
   const chip = (option: BrowseOption | null) => {
     const current = option ? selected === option.id : !selected
@@ -633,4 +634,68 @@ function useKeepCurrentInView(ref: RefObject<HTMLElement | null>, current: strin
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current])
+}
+
+/**
+ * Lets a mouse drag a sideways row, the way a finger already does. A press that
+ * moves past a few pixels scrolls and swallows the click that follows, so a drag
+ * never opens the chip it started on; a press that stays put is a plain click.
+ */
+function useDragScroll(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const row = ref.current
+    if (!row) return
+    let startX = 0
+    let startLeft = 0
+    let pressed = false
+    let dragged = false
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || row.scrollWidth <= row.clientWidth) return
+      pressed = true
+      dragged = false
+      startX = e.clientX
+      startLeft = row.scrollLeft
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', onUp)
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!pressed) return
+      const dx = e.clientX - startX
+      if (!dragged && Math.abs(dx) < 5) return
+      if (!dragged) {
+        dragged = true
+        row.style.cursor = 'grabbing'
+        row.style.userSelect = 'none'
+      }
+      row.scrollLeft = startLeft - dx
+    }
+    const onUp = () => {
+      pressed = false
+      // The click (if any) lands before this runs; a drag released outside the row must not eat the next one.
+      if (dragged) setTimeout(() => (dragged = false))
+      row.style.cursor = ''
+      row.style.userSelect = ''
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+    const onClick = (e: globalThis.MouseEvent) => {
+      if (!dragged) return
+      dragged = false
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    // Links are draggable by default: the browser's own drag would steal the gesture.
+    const onDragStart = (e: DragEvent) => e.preventDefault()
+
+    row.addEventListener('pointerdown', onDown)
+    row.addEventListener('click', onClick, true)
+    row.addEventListener('dragstart', onDragStart)
+    return () => {
+      onUp()
+      row.removeEventListener('pointerdown', onDown)
+      row.removeEventListener('click', onClick, true)
+      row.removeEventListener('dragstart', onDragStart)
+    }
+  }, [ref])
 }

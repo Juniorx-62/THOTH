@@ -10,7 +10,7 @@ O Kit HTML **não é escrito dentro do THOTH**: ele é importado da biblioteca O
 
 ## Arquivos que nunca se editam à mão no THOTH
 
-`public/kit/orthos.css`, `public/kit/orthos.js`, `public/kit/assets/**`, `src/catalog/kit/items.json`, `src/catalog/kit/data/*.json` (o importador apaga e recria a pasta), `public/kit/thumbs/*` e `src/catalog/kit/thumb-frames.json`. Uma edição manual some no próximo `kit:import`. Ajustes que são só do THOTH (troca do vídeo da demo do player, foco dos diálogos no toque, miniaturas de fotos em 2×) moram em `scripts/import-orthos.mjs`. Os dois que reescrevem código (vídeo e foco) param a importação com erro se a origem mudar; o das miniaturas só evita sobrescrever arquivos. Ajuste novo que reescreva código segue o padrão da checagem e precisa de aprovação.
+`public/kit/orthos.css`, `public/kit/orthos.js`, `public/kit/assets/**`, `src/catalog/kit/items.json`, `src/catalog/kit/data/*.json` (o importador apaga e recria a pasta), `public/kit/thumbs/*` e `src/catalog/kit/thumb-frames.json`. Uma edição manual some no próximo `kit:import`. Ajustes que são só do THOTH (HTML da demo do player, miniaturas de fotos em 2×) moram em `scripts/import-orthos.mjs`. O do player reescreve código e para a importação com erro se a origem mudar; o das miniaturas só evita sobrescrever arquivos. O foco dos diálogos no toque (`quietFocus`) é do Orthos UI: a importação para se o `orthos.js` de origem não o tiver. Ajuste novo que reescreva código segue o padrão da checagem e precisa de aprovação.
 
 ## Onde fica o Orthos UI
 

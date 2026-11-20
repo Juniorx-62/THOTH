@@ -107,14 +107,21 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
     const frame = ref.current
     if (!frame) return
     let ro: ResizeObserver | undefined
+    let raf = 0
     const attach = () => {
       const doc = frame.contentDocument
       if (!doc?.body) return
       doc.documentElement.dataset.theme = themeRef.current
       ro?.disconnect()
+      // Resizing the frame inside the observer callback resizes the body it watches again, in
+      // the same frame: the browser reports "ResizeObserver loop completed with undelivered
+      // notifications". Reading and applying the height in the next frame breaks that loop.
       ro = new ResizeObserver(() => {
-        const h = Math.min(MAX_HEIGHT, Math.max(minHeight, Math.ceil(doc.body.getBoundingClientRect().height)))
-        setHeight((old) => (Math.abs(old - h) > 2 ? h : old))
+        cancelAnimationFrame(raf)
+        raf = requestAnimationFrame(() => {
+          const h = Math.min(MAX_HEIGHT, Math.max(minHeight, Math.ceil(doc.body.getBoundingClientRect().height)))
+          setHeight((old) => (Math.abs(old - h) > 2 ? h : old))
+        })
       })
       ro.observe(doc.body)
     }
@@ -122,6 +129,7 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
     if (frame.contentDocument?.readyState === 'complete') attach()
     return () => {
       frame.removeEventListener('load', attach)
+      cancelAnimationFrame(raf)
       ro?.disconnect()
     }
   }, [srcDoc, minHeight])

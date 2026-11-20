@@ -527,7 +527,7 @@ export function CodeBlock({ files, title, showLineNumbers = true, wrap = true, w
               return (
                 <span key={i} className={cx('flex pr-4', hl ? 'bg-primary/12 shadow-[inset_2px_0_0_var(--color-primary)]' : undefined)}>
                   {showLineNumbers && (
-                    <span aria-hidden className={cx('shrink-0 pr-4 pl-4 text-right select-none', hl ? 'text-fg-muted' : 'text-fg-subtle/70')} style={{ width: `calc(${gutter}ch + 2rem)` }}>
+                    <span aria-hidden className={cx('shrink-0 pr-4 pl-4 text-right select-none', hl ? 'text-fg' : 'text-fg-muted')} style={{ width: `calc(${gutter}ch + 2rem)` }}>
                       {i + 1}
                     </span>
                   )}

@@ -28,11 +28,12 @@ Só classes de token. O `@theme` do app zera a paleta padrão (`--color-*: initi
 
 ## Tipografia
 
-Escala `text-3xs` (10 px) a `text-4xl` (48 px). Não existe nada acima de `text-4xl` (o texto cai para o tamanho herdado) e não há valores arbitrários (`text-[11px]`, `leading-[1.1]`, `tracking-[0.08em]`).
+Escala `text-3xs` a `text-4xl` (48 px), com piso de 12 px (`text-3xs`, `text-2xs` e `text-xs` têm 12 px). Passos: 12, 14 (`sm`), 16 (`base`), 18 (`md`, `lg`), 24 (`xl`), 32 (`2xl`), 36 (`3xl`), 48 px (`4xl`). Pesos 400, 500 e 600. Não existe nada acima de `text-4xl` (o texto cai para o tamanho herdado) e não há valores arbitrários (`text-[11px]`, `leading-[1.1]`, `tracking-[0.08em]`).
 
 | Papel | Classe |
 | --- | --- |
-| Título de página | `text-xl font-semibold` |
+| Título de página (H1) | `text-2xl font-semibold` |
+| Título de seção da página inicial (H2) | `text-xl font-semibold` |
 | Descrição da página | `text-base` |
 | Título de seção, de diálogo, de cartão de destaque | `text-md` |
 | Título dentro de seção | `text-base` |
@@ -41,7 +42,7 @@ Escala `text-3xs` (10 px) a `text-4xl` (48 px). Não existe nada acima de `text-
 | Rótulos técnicos (`.inscription`), metadados, contadores | `text-2xs` |
 | Kbd e micro-contadores (nunca uma frase) | `text-3xs` |
 
-Frase que pode quebrar linha: `text-xs` ou maior. Campos de texto levam `pointer-coarse:text-md` (abaixo de 16 px o iOS dá zoom ao focar). Números que mudam ou se alinham: `tabular-nums` (ou o utilitário `tabular`). Fontes: Geist e Geist Mono (`font-sans`, `font-mono`).
+Frase que pode quebrar linha: `text-xs` ou maior. Campos de texto levam `pointer-coarse:text-base` (abaixo de 16 px o iOS dá zoom ao focar). Números que mudam ou se alinham: `tabular-nums` (ou o utilitário `tabular`). Fontes: Geist e Geist Mono (`font-sans`, `font-mono`).
 
 ## Espaço, forma e elevação
 

@@ -115,7 +115,7 @@ export function AnimationPage({ id }: { id: string }) {
             {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
             {category?.name}
           </Link>
-          <h1 className="text-xl font-semibold tracking-tight text-fg">{def.name}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{def.name}</h1>
           <p className="text-base text-fg-muted">{def.description}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             <Badge mono tone="primary">

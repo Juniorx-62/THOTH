@@ -273,7 +273,7 @@ export function TimeField({
         onPointerDown={onPointerDown}
         onPaste={onPaste}
         className={cx(
-          'flex h-control-md w-fit max-w-full cursor-text items-center rounded-md border bg-surface pr-1 pl-2.5 text-sm text-fg shadow-xs transition-[border-color,box-shadow] duration-150 pointer-coarse:text-md',
+          'flex h-control-md w-fit max-w-full cursor-text items-center rounded-md border bg-surface pr-1 pl-2.5 text-sm text-fg shadow-xs transition-[border-color,box-shadow] duration-150 pointer-coarse:text-base',
           message ? 'border-error focus-within:ring-3 focus-within:ring-error/20' : 'border-border-strong hover:border-fg-subtle/60 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20',
           disabled && 'pointer-events-none opacity-50',
         )}

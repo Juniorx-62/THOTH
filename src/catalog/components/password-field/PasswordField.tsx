@@ -74,7 +74,7 @@ export function PasswordField({
           onChange={(e) => onValueChange(e.target.value)}
           aria-invalid={!!error || undefined}
           aria-describedby={described}
-          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-fg outline-none pointer-coarse:text-md"
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm text-fg outline-none pointer-coarse:text-base"
         />
         <button
           type="button"

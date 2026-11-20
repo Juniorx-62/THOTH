@@ -58,7 +58,7 @@ export function KitHowTo() {
             Como usar no seu projeto
           </h2>
           <p className="text-sm text-pretty text-fg-muted">
-            Baixe os dois arquivos da biblioteca, ligue-os na página e copie o HTML de cada componente. Não precisa instalar nada.
+            Baixe os dois arquivos da biblioteca (o Kit HTML se chama Orthos UI, por isso os arquivos são orthos.css e orthos.js), ligue-os na página e copie o HTML de cada componente. Não precisa instalar nada.
           </p>
         </div>
         <KitDownloads />
@@ -191,16 +191,17 @@ export const KitCard = memo(function KitCard({ item, hidden }: { item: KitItem; 
         {live && <LivePoster item={item} theme={theme} replay={replay} interactive={handsOver} />}
         {live && gestures.length > 0 && <PreviewCue icon={gestureInfo[gestures[0]].icon} hint={gestureInfo[gestures[0]].hint} hidden={hover} />}
       </div>
-      <div className="flex items-start gap-2 p-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className="text-sm font-medium text-fg">
-            <Link to="/kit/$kitId" params={{ kitId: item.id }} className="outline-none after:absolute after:inset-0">
+      <div className="flex flex-1 items-start gap-2 p-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch">
+          <h3 className="line-clamp-2 text-sm font-medium text-fg">
+            <Link to="/kit/$kitId" params={{ kitId: item.id }} title={`${item.name}: ${item.description}`} className="outline-none after:absolute after:inset-0">
               {item.name}
             </Link>
           </h3>
-          {item.aka && <span className="truncate font-mono text-2xs text-fg-subtle">{item.aka}</span>}
-          <p className="line-clamp-2 text-sm text-fg-muted">{item.description}</p>
-          <span className="inscription mt-1.5 text-fg-subtle">{group?.name ?? item.group}</span>
+          {/* The line is kept even without an alias, so every card has the same height. */}
+          <span className="min-h-4 truncate font-mono text-2xs text-fg-subtle">{item.aka}</span>
+          <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{item.description}</p>
+          <span className="inscription mt-auto pt-1.5 text-fg-subtle">{group?.name ?? item.group}</span>
         </div>
         <div className="relative z-10">
           <FavoriteButton kind="kit" id={item.id} name={item.name} />

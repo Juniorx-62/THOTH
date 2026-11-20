@@ -222,6 +222,8 @@ export const deviceFrameDefinition = defineComponent<FrameDemoProps>({
     { name: 'Celular com entalhe', props: { device: 'phone', camera: 'notch', phoneWidth: 260 } },
   ],
   layout: 'fill',
+  // The whole pair shrunk into a card leaves 5 px text: the card shows the phone, cropped at a legible scale.
+  card: { props: { device: 'phone' }, layout: 'center', minScale: 0.8 },
   Preview: ({ device, url, scaleContent, dots, camera, statusBar, phoneWidth, inert }) => {
     const browser = (
       <BrowserFrame url={url || 'cafeaurora.com.br'} viewportWidth={scaleContent ? 1280 : undefined} viewportHeight={760} dots={dots} inert={inert}>
@@ -238,7 +240,8 @@ export const deviceFrameDefinition = defineComponent<FrameDemoProps>({
     return (
       <div className="@container mx-auto w-full max-w-5xl">
         <div className="flex flex-col items-center gap-6 @3xl:flex-row @3xl:items-end @3xl:gap-0">
-          <div className="w-full min-w-0 @3xl:flex-1 @3xl:pb-10">{browser}</div>
+          {/* On a phone-width screen a shrunk browser window says little: only the phone stays. */}
+          <div className="hidden w-full min-w-0 @lg:block @3xl:flex-1 @3xl:pb-10">{browser}</div>
           <div className="relative z-10 flex w-full shrink-0 justify-center @3xl:-ml-24 @3xl:w-auto">{phone}</div>
         </div>
       </div>

@@ -289,7 +289,7 @@ export function MaskInput({
           aria-invalid={!!message || undefined}
           aria-describedby={describedBy}
           className={cx(
-            'h-control-md w-full min-w-0 rounded-md border border-border-strong bg-surface px-2.5 text-sm text-fg tabular-nums shadow-xs pointer-coarse:text-md',
+            'h-control-md w-full min-w-0 rounded-md border border-border-strong bg-surface px-2.5 text-sm text-fg tabular-nums shadow-xs pointer-coarse:text-base',
             'transition-[border-color,box-shadow] duration-150 placeholder:text-fg-subtle hover:border-fg-subtle/60',
             'focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none',
             'disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-background-subtle',

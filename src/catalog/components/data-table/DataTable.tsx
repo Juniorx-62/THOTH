@@ -57,17 +57,20 @@ function compare(a: unknown, b: unknown) {
 }
 
 function HeaderCheckbox({ checked, mixed, onChange }: { checked: boolean; mixed: boolean; onChange: () => void }) {
+  // The label around the 16 px box makes a 24 px target (WCAG 2.5.8) without changing the row height.
   return (
-    <input
-      type="checkbox"
-      aria-label="Selecionar todas as linhas"
-      checked={checked}
-      ref={(el) => {
-        if (el) el.indeterminate = mixed
-      }}
-      onChange={onChange}
-      className="size-4 cursor-pointer rounded-[5px] accent-primary"
-    />
+    <label className="-m-1 inline-grid size-6 cursor-pointer place-items-center align-middle">
+      <input
+        type="checkbox"
+        aria-label="Selecionar todas as linhas"
+        checked={checked}
+        ref={(el) => {
+          if (el) el.indeterminate = mixed
+        }}
+        onChange={onChange}
+        className="size-4 cursor-pointer rounded-[5px] accent-primary"
+      />
+    </label>
   )
 }
 
@@ -149,7 +152,7 @@ export function DataTable<T extends { id: string }>({
                       type="button"
                       onClick={() => cycleSort(col.key)}
                       className={cx(
-                        'inline-flex items-center gap-1 rounded-sm uppercase hover:text-fg focus-visible:outline-2 focus-visible:outline-ring',
+                        '-my-1 inline-flex min-h-6 items-center gap-1 rounded-sm uppercase hover:text-fg focus-visible:outline-2 focus-visible:outline-ring',
                         active && 'text-fg',
                         col.align === 'right' && 'flex-row-reverse',
                       )}
@@ -197,13 +200,15 @@ export function DataTable<T extends { id: string }>({
                     role={role('cell')}
                     className={cx(pad, cards && '@max-xl:absolute @max-xl:top-1.5 @max-xl:py-2.5', cards && (rowActions ? '@max-xl:right-16' : '@max-xl:right-1'))}
                   >
-                    <input
-                      type="checkbox"
-                      aria-label={`Selecionar linha ${i + 1}`}
-                      checked={isSel}
-                      onChange={() => toggleRow(row.id)}
-                      className="size-4 cursor-pointer accent-primary"
-                    />
+                    <label className="-m-1 inline-grid size-6 cursor-pointer place-items-center align-middle">
+                      <input
+                        type="checkbox"
+                        aria-label={`Selecionar linha ${i + 1}`}
+                        checked={isSel}
+                        onChange={() => toggleRow(row.id)}
+                        className="size-4 cursor-pointer accent-primary"
+                      />
+                    </label>
                   </td>
                 )}
                 {columns.map((col) => (

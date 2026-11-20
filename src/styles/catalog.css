@@ -70,6 +70,12 @@
     min-height: 100dvh;
   }
 
+  /* Three weights in the interface (400, 500, 600): <strong> would otherwise be 700. */
+  b,
+  strong {
+    font-weight: 600;
+  }
+
   code,
   kbd,
   pre,

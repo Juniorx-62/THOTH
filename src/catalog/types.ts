@@ -63,6 +63,13 @@ export interface ComponentDefinition<P extends Record<string, any> = Record<stri
   usage: (props: P) => string
   /** Placement inside the preview canvas. */
   layout?: 'center' | 'top' | 'fill'
+  /**
+   * Thumbnail on the library card, for pieces too big to read when the whole
+   * demo is shrunk into it (a device frame, a board): props merged over
+   * `defaultProps`, the placement, and the smallest scale. Below that scale
+   * the piece is cropped behind a fade instead of shrunk further.
+   */
+  card?: { props?: Partial<P>; layout?: 'center' | 'fill'; minScale?: number }
   /** Accessibility / keyboard notes shown on the detail page. */
   a11y?: string[]
 }

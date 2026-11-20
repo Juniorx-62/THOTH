@@ -123,7 +123,7 @@ const DASHBOARD_JSX = `<div role="img" aria-label="${DASHBOARD.label}" className
   </div>`
 
 const SCROLL_TITLE = { lead: 'Conheça o poder das', main: 'animações com rolagem' }
-const SCROLL_TITLE_CLASS = { h2: 'pb-12 text-2xl font-semibold text-fg-muted', span: 'mt-1 block text-4xl font-bold tracking-tight text-fg' }
+const SCROLL_TITLE_CLASS = { h2: 'pb-12 text-2xl font-semibold text-fg-muted', span: 'mt-1 block text-4xl font-semibold tracking-tight text-fg' }
 
 /** Layout size of the page shown in the preview: a laptop window, or a phone on narrow stages. */
 const WINDOW = { wide: { w: 1280, h: 800 }, narrow: { w: 390, h: 640 } }
@@ -234,7 +234,7 @@ const TRAIL_AREA = 'grid h-72 w-[min(560px,90vw)] max-w-full place-items-center 
 const TRAIL_TITLE = {
   p: 'px-6 text-center select-none',
   kicker: { text: 'Coleção 2027', className: 'block text-sm font-medium text-fg-muted' },
-  title: { text: 'Novidades', className: 'block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-4xl font-bold tracking-tight text-transparent' },
+  title: { text: 'Novidades', className: 'block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-4xl font-semibold tracking-tight text-transparent' },
 }
 
 export const imageTrail = defineAnimation({

@@ -59,7 +59,7 @@ export const CodeBlock = memo(function CodeBlock({
                 {lineNumbers && (
                   <span
                     aria-hidden
-                    className="mr-4 shrink-0 text-right text-fg-disabled select-none"
+                    className="mr-4 shrink-0 text-right text-fg-muted select-none"
                     style={{ width: `${gutter}ch` }}
                   >
                     {i + 1}

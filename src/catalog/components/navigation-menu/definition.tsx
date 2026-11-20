@@ -138,7 +138,7 @@ const brand = (
     onClick={(e) => e.preventDefault()}
     className="flex items-center gap-2 rounded-md text-sm font-semibold text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
   >
-    <span aria-hidden className="grid size-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-fg">
+    <span aria-hidden className="grid size-7 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-fg">
       I
     </span>
     Ipê Pagamentos

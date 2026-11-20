@@ -752,7 +752,7 @@ export function PromptInput({
           aria-describedby={`${id}-status`}
           rows={2}
           className={cx(
-            'absolute inset-x-0 top-0 z-1 w-full resize-none rounded-3xl bg-transparent py-3.5 pr-12 pl-4 text-sm leading-relaxed text-fg outline-none placeholder:font-medium placeholder:text-fg-subtle pointer-coarse:text-md',
+            'absolute inset-x-0 top-0 z-1 w-full resize-none rounded-3xl bg-transparent py-3.5 pr-12 pl-4 text-sm leading-relaxed text-fg outline-none placeholder:font-medium placeholder:text-fg-subtle pointer-coarse:text-base',
             expanded ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-1 scale-95 opacity-0',
             // Thin scrollbar that only shows under the pointer, like the reference.
             scrollable ? 'overflow-y-auto [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:var(--color-border-strong)_transparent]' : 'overflow-y-hidden',

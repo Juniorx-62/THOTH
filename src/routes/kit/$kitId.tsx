@@ -60,7 +60,7 @@ function KitDetailPage() {
               {group && <HugeiconsIcon icon={group.icon} className="size-3" aria-hidden />}
               Kit HTML · {group?.name ?? item.group}
             </Link>
-            <h1 className="text-xl font-semibold tracking-tight text-fg">{item.name}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">{item.name}</h1>
             {item.aka && (
               <p className="text-sm text-fg-subtle">
                 Em inglês: <span className="font-mono text-fg-muted">{item.aka}</span>

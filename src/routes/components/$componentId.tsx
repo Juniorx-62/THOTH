@@ -57,7 +57,7 @@ function ComponentDetail() {
               {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
               {category?.name}
             </Link>
-            <h1 className="text-xl font-semibold tracking-tight text-fg">{def.name}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-fg">{def.name}</h1>
             <p className="text-sm text-fg-subtle">
               Nome no código: <code className="font-mono text-fg-muted">{techName(def)}</code>
             </p>

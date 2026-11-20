@@ -23,7 +23,7 @@ Cada item tem um motivo no código do THOTH. Regras gerais (imports, tokens, tex
 
 - [ ] Tokens de cor, superfície e borda; elevação conforme o nível (cartão `surface`, flutuante `surface-overlay` + `shadow-lg`).
 - [ ] Alturas `h-control-sm/md/lg` (ou `size-control-*`) para controles; raio `rounded-md` em controles, `rounded-xl` em cartões e diálogos.
-- [ ] Texto pela escala por papel; campos de texto com `pointer-coarse:text-md`; números com `tabular-nums`.
+- [ ] Texto pela escala por papel; campos de texto com `pointer-coarse:text-base`; números com `tabular-nums`.
 - [ ] Estados visíveis: hover, foco (`focus-visible:outline-2 focus-visible:outline-ring`), ativo, desativado (`disabled:opacity-50`), erro (`aria-invalid` + texto + ícone), carregando (`aria-busy`).
 - [ ] Os dois temas funcionam sem código condicional; SVG com `fill-*`/`stroke-*` de token.
 - [ ] Utilitário, variante ou keyframes novo foi para `src/styles/catalog.css`.

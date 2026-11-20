@@ -92,6 +92,8 @@ export const kanbanDefinition = defineComponent<KanbanDemoProps>({
     { name: 'Compacto', props: { density: 'compact', showHint: false } },
   ],
   layout: 'fill',
+  // The first columns at a legible scale, cropped behind a fade, instead of the whole board in miniature.
+  card: { props: { density: 'compact', showHint: false }, minScale: 0.7 },
   Preview: ({ scenario, limits, density, showHint }) => {
     const [last, setLast] = useState<string | null>(null)
     const describe = (cols: KanbanColumn[], move: KanbanMove) => {

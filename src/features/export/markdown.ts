@@ -120,6 +120,8 @@ export const MARKDOWN_FIELDS = {
     Preview: 'ignorado',
     usage: 'lido',
     layout: 'lido',
+    // Only the library card's thumbnail: nothing for whoever copies the component.
+    card: 'ignorado',
     a11y: 'lido',
   } satisfies Coverage<ComponentDefinition>,
   animation: {

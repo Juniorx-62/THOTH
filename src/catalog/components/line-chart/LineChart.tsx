@@ -171,7 +171,7 @@ export function LineChart({
                   type="button"
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
-                  className={cx('rounded px-2 py-0.5', view === v ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg')}
+                  className={cx('inline-flex h-6 items-center rounded px-2', view === v ? 'bg-muted text-fg' : 'text-fg-muted hover:text-fg')}
                 >
                   {v === 'chart' ? 'Gráfico' : 'Tabela'}
                 </button>

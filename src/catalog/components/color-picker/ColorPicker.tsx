@@ -368,7 +368,7 @@ export function ColorPicker({ label, value, onValueChange, alpha = false, preset
               }
             }}
             className={cx(
-              'h-control-md w-full min-w-0 rounded-md border border-border-strong bg-background px-2.5 font-mono text-sm text-fg uppercase tabular-nums pointer-coarse:text-md',
+              'h-control-md w-full min-w-0 rounded-md border border-border-strong bg-background px-2.5 font-mono text-sm text-fg uppercase tabular-nums pointer-coarse:text-base',
               'focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none aria-invalid:border-error',
             )}
           />

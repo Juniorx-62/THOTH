@@ -101,6 +101,8 @@ export const imageAccordionDefinition = defineComponent<AccordionDemoProps>({
     { name: 'Do meio aberta', props: { start: 2 } },
   ],
   layout: 'fill',
+  // Shorter and at a legible scale: the captions stay readable on the card.
+  card: { props: { height: 300 }, minScale: 0.7 },
   Preview: ({ openOnHover, grayscale, links, height, start }) => (
     <div className="mx-auto w-full max-w-5xl">
       <ImageAccordion

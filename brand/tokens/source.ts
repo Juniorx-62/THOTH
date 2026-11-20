@@ -245,17 +245,19 @@ export interface TypeStep {
 }
 
 export const typeScale: Record<string, TypeStep> = {
-  '3xs': { size: '0.625rem', lineHeight: '0.875rem', tracking: '0.02em', usage: 'Teclas de atalho e contadores mínimos (nunca texto corrido)' },
-  '2xs': { size: '0.6875rem', lineHeight: '1rem', tracking: '0.01em', usage: 'Rótulos de inscrição, metadados e contadores' },
+  // Floor of 12 px: the three smallest steps share it, so nothing on screen is
+  // smaller (the names stay because components and exports already use them).
+  '3xs': { size: '0.75rem', lineHeight: '1rem', tracking: '0.02em', usage: 'Teclas de atalho e contadores mínimos (nunca texto corrido)' },
+  '2xs': { size: '0.75rem', lineHeight: '1rem', tracking: '0.01em', usage: 'Rótulos de inscrição, metadados e contadores' },
   xs: { size: '0.75rem', lineHeight: '1rem', tracking: '0em', usage: 'Legendas, selos e dicas de campo' },
-  sm: { size: '0.8125rem', lineHeight: '1.25rem', tracking: '-0.003em', usage: 'Interface densa: controles, tabelas, cartões e código' },
-  base: { size: '0.875rem', lineHeight: '1.375rem', tracking: '-0.006em', usage: 'Texto corrido e descrições de página' },
-  md: { size: '1rem', lineHeight: '1.5rem', tracking: '-0.011em', usage: 'Títulos de seção e de diálogo' },
-  lg: { size: '1.125rem', lineHeight: '1.625rem', tracking: '-0.014em', usage: 'Texto em destaque' },
-  xl: { size: '1.375rem', lineHeight: '1.75rem', tracking: '-0.018em', usage: 'Títulos de página' },
-  '2xl': { size: '1.75rem', lineHeight: '2.125rem', tracking: '-0.022em', usage: 'Números grandes e títulos de destaque' },
-  '3xl': { size: '2.25rem', lineHeight: '2.5rem', tracking: '-0.028em', usage: 'Vitrine' },
-  '4xl': { size: '3rem', lineHeight: '3.25rem', tracking: '-0.032em', usage: 'Vitrine grande' },
+  sm: { size: '0.875rem', lineHeight: '1.25rem', tracking: '-0.003em', usage: 'Texto de leitura e interface: descrições, itens do menu, botões, cartões e tabelas' },
+  base: { size: '1rem', lineHeight: '1.5rem', tracking: '-0.006em', usage: 'Texto de destaque e introduções (descrição da página)' },
+  md: { size: '1.125rem', lineHeight: '1.625rem', tracking: '-0.011em', usage: 'Títulos de seção (H3) e de diálogo' },
+  lg: { size: '1.125rem', lineHeight: '1.625rem', tracking: '-0.014em', usage: 'Texto em destaque (mesmo passo de md)' },
+  xl: { size: '1.5rem', lineHeight: '1.875rem', tracking: '-0.018em', usage: 'Títulos de seção da página inicial (H2)' },
+  '2xl': { size: '2rem', lineHeight: '2.375rem', tracking: '-0.022em', usage: 'Títulos de página (H1) e números grandes' },
+  '3xl': { size: '2.25rem', lineHeight: '2.5rem', tracking: '-0.028em', usage: 'Vitrine (título principal da página inicial no celular)' },
+  '4xl': { size: '3rem', lineHeight: '3.25rem', tracking: '-0.032em', usage: 'Vitrine grande (título principal da página inicial)' },
 }
 
 export const fontWeights = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const

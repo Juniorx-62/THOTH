@@ -100,7 +100,7 @@ export function YourSpace() {
             column runs on next to an empty one. */}
         <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <Reveal className="flex min-w-0 flex-col">
-            <SectionHeader title="Vistos por último" />
+            <SectionHeader level={3} title="Vistos por último" />
             {loading ? (
               <div className="flex flex-col gap-2" role="status" aria-label="Carregando o histórico">
                 {[0, 1, 2].map((i) => (
@@ -153,7 +153,7 @@ export function YourSpace() {
 
           <div className="flex min-w-0 flex-col gap-10">
             <Reveal>
-              <SectionHeader
+              <SectionHeader level={3}
                 title="Favoritos"
                 action={
                   <Link to="/favorites" className="text-xs text-fg-subtle hover:text-fg">
@@ -187,7 +187,7 @@ export function YourSpace() {
             </Reveal>
 
             <Reveal>
-              <SectionHeader title="Adicionados recentemente" />
+              <SectionHeader level={3} title="Adicionados recentemente" />
               <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
                 {recentlyAdded(5).map((c) => (
                   <li key={c.id}>
@@ -208,7 +208,7 @@ export function YourSpace() {
         </div>
 
         <Reveal>
-          <SectionHeader title="Sugestões para você" action={<span className="text-xs text-fg-subtle">Com base no que você abre</span>} />
+          <SectionHeader level={3} title="Sugestões para você" action={<span className="text-xs text-fg-subtle">Com base no que você abre</span>} />
           <div className="grid gap-3 sm:grid-cols-3">
             {suggestions.components.map(({ def, reason }) => (
               <Link
@@ -234,7 +234,7 @@ export function YourSpace() {
         </Reveal>
 
         <Reveal>
-          <SectionHeader title="Categorias de componentes" />
+          <SectionHeader level={3} title="Categorias de componentes" />
           <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
             {componentCategories.map((c) => {
               const count = catalog.components.filter((x) => x.category === c.id).length

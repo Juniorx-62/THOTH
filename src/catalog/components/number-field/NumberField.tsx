@@ -127,9 +127,9 @@ export function NumberField({
               commit(Number.isNaN(n) ? value : n)
             }}
             onKeyDown={onKeyDown}
-            className="w-full min-w-0 bg-transparent text-center text-sm text-fg tabular-nums outline-none pointer-coarse:text-md"
+            className="w-full min-w-0 bg-transparent text-center text-sm text-fg tabular-nums outline-none pointer-coarse:text-base"
           />
-          {suffix && <span className="shrink-0 text-sm text-fg-subtle pointer-coarse:text-md">{suffix}</span>}
+          {suffix && <span className="shrink-0 text-sm text-fg-subtle pointer-coarse:text-base">{suffix}</span>}
         </div>
         <button
           type="button"

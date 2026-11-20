@@ -60,7 +60,7 @@ function TagInput({ value, onChange, id, describedBy }: { value: string[]; onCha
         onKeyDown={onKey}
         onBlur={commit}
         placeholder={value.length ? '' : 'animação, painel, tipografia…'}
-        className="h-6 min-w-24 flex-1 bg-transparent px-1 text-sm text-fg outline-none placeholder:text-fg-subtle pointer-coarse:text-md"
+        className="h-6 min-w-24 flex-1 bg-transparent px-1 text-sm text-fg outline-none placeholder:text-fg-subtle pointer-coarse:text-base"
       />
     </div>
   )

@@ -93,7 +93,11 @@ interface FitStageProps {
   mode?: 'center' | 'fill'
   /** Largest scale: small pieces are enlarged up to this, so they never look like crumbs. */
   maxScale?: number
-  /** Smallest scale for centred pieces: below this, tall pieces are cropped at the bottom instead. */
+  /**
+   * Smallest scale: below this, tall pieces are cropped at the bottom (and very
+   * wide `fill` pieces at the right) instead of shrunk. Default 0.55 for
+   * centred pieces, 0.45 for `fill`.
+   */
   minScale?: number
   /**
    * How a centred piece is measured. `visible` (default): what is painted, so
@@ -120,7 +124,8 @@ interface FitStageProps {
  * - the stage is hidden until the first measurement, instead of flashing at
  *   scale 1 and overflowing.
  */
-export function FitStage({ children, mode = 'center', measure = 'visible', maxScale = 1.2, minScale = 0.55, className, innerClassName }: FitStageProps) {
+export function FitStage({ children, mode = 'center', measure = 'visible', maxScale = 1.2, minScale: min, className, innerClassName }: FitStageProps) {
+  const minScale = min ?? (mode === 'fill' ? 0.45 : 0.55)
   const stage = useRef<HTMLDivElement>(null)
   const clip = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
@@ -161,7 +166,7 @@ export function FitStage({ children, mode = 'center', measure = 'visible', maxSc
         // Fit the width (with a thin margin, so legends and borders don't touch the card);
         // very wide pieces (boards, carousels) keep a legible scale and run off to the right.
         const room = W - 2 * FILL_PAD
-        s = Math.min(1, Math.max(0.45, room / w))
+        s = Math.min(1, Math.max(minScale, room / w))
         cutX = w * s > room + 1
         cutY = h * s > H - 2 * FILL_PAD + 1
         x = cutX ? FILL_PAD : (W - w * s) / 2

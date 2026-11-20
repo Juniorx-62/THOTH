@@ -35,10 +35,12 @@ export const ComponentCard = memo(function ComponentCard({
   const category = findComponentCategory(def.category)
   const stage = useMemo(() => {
     const Preview = def.Preview
+    const card = def.card
+    const mode = card?.layout ?? (def.layout === 'fill' ? 'fill' : 'center')
     return (
       <LazyMount eager={eager} inert aria-hidden className="still-preview relative h-48 border-b border-border bg-construction">
-        <FitStage mode={def.layout === 'fill' ? 'fill' : 'center'} className="absolute inset-0" innerClassName="pointer-events-none">
-          <Preview {...def.defaultProps} />
+        <FitStage mode={mode} minScale={card?.minScale} className="absolute inset-0" innerClassName="pointer-events-none">
+          <Preview {...def.defaultProps} {...card?.props} />
         </FitStage>
       </LazyMount>
     )
@@ -52,11 +54,16 @@ export const ComponentCard = memo(function ComponentCard({
       )}
     >
       {stage}
-      <div className="flex items-start gap-2 p-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex flex-1 items-start gap-2 p-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch">
           <div className="flex items-center gap-2">
-            <h3 className="truncate text-sm font-medium text-fg">
-              <Link to="/components/$componentId" params={{ componentId: def.id }} className="outline-none after:absolute after:inset-0">
+            <h3 className="line-clamp-2 text-sm font-medium text-fg">
+              <Link
+                to="/components/$componentId"
+                params={{ componentId: def.id }}
+                title={`${def.name}: ${def.description}`}
+                className="outline-none after:absolute after:inset-0"
+              >
                 {def.name}
               </Link>
             </h3>
@@ -64,8 +71,9 @@ export const ComponentCard = memo(function ComponentCard({
           <code translate="no" className="-mt-0.5 truncate font-mono text-2xs text-fg-subtle">
             {techName(def)}
           </code>
-          <p className="line-clamp-2 text-sm text-fg-muted">{def.description}</p>
-          <span className="inscription mt-1.5 text-fg-subtle">{category?.name}</span>
+          <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{def.description}</p>
+          {/* The category name only when it adds something: "Abas" in the Abas category says it twice. */}
+          <span className="inscription mt-auto min-h-5.5 pt-1.5 text-fg-subtle">{category && category.name !== def.name ? category.name : null}</span>
         </div>
         <div className="relative z-10">
           <FavoriteButton kind="component" id={def.id} name={def.name} />

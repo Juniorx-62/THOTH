@@ -161,7 +161,7 @@ function ToolButton({
         aria-pressed={pressed}
         onClick={onClick}
         className={cn(
-          'grid size-7 place-items-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-3.5',
+          'grid size-control-md place-items-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4',
           pressed ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg',
         )}
       >
@@ -229,7 +229,7 @@ export function PreviewToolbar({
             <HugeiconsIcon icon={SmartPhone01Icon} aria-hidden />
           </ToolButton>
           {customSize && (
-            <span className="flex h-7 items-center gap-0.5 rounded-md bg-surface-elevated pl-2 font-mono text-2xs text-fg tabular-nums ring-1 ring-border-strong">
+            <span className="flex h-control-md items-center gap-0.5 rounded-md bg-surface-elevated pl-2 font-mono text-2xs text-fg tabular-nums ring-1 ring-border-strong">
               <span aria-live="polite">
                 <span className="sr-only">Tamanho da prévia: </span>
                 {customSize.width ?? 'auto'} × {customSize.height ?? 'auto'}
@@ -240,7 +240,7 @@ export function PreviewToolbar({
                     type="button"
                     onClick={onCustomSizeReset}
                     aria-label="Voltar à largura total"
-                    className="grid size-7 place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                    className="grid size-control-md place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
                   </button>

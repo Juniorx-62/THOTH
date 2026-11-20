@@ -579,7 +579,7 @@ export function ActivityHeatmap({
                   previewLevel(level)
                 }}
                 onBlur={() => previewLevel(null)}
-                className="relative grid h-5 w-3.75 cursor-pointer place-items-center rounded-sm outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-fg)]"
+                className="relative grid size-6 cursor-pointer place-items-center rounded-sm outline-offset-1 focus-visible:outline-2 focus-visible:outline-ring aria-pressed:shadow-[inset_0_0_0_1.5px_var(--color-fg)]"
               />
             ))}
           </div>

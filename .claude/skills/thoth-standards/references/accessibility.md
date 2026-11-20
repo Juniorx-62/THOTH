@@ -42,7 +42,7 @@ Nada essencial depende de animação: com movimento reduzido, a peça chega ao m
 - Componentes: responda ao espaço que eles têm, não à janela, quando a peça pode morar numa coluna estreita (container queries `@container` + `@md:` etc.).
 - Telas (modelos de tela): só container queries. A moldura mostra 1280, 768 e 375 px reais.
 - Toque: alvos confortáveis (alturas de controle `h-control-*`), nada que só funcione com o mouse em cima; o que abre com o mouse também abre com toque e com foco. Arrastar sempre tem alternativa pelo teclado.
-- Campos de texto com `pointer-coarse:text-md`.
+- Campos de texto com `pointer-coarse:text-base`.
 
 ## Verificação automática da prévia
 

@@ -39,17 +39,18 @@ function LayoutGallery() {
                 <div aria-hidden className="aspect-[375/480] max-h-[480px] w-full sm:aspect-[2/1] sm:max-h-[640px]" />
               )}
             </div>
-            <div className="flex items-start gap-2 p-4">
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-medium text-fg">
-                    <Link to="/layouts/$layoutId" params={{ layoutId: l.id }} className="outline-none after:absolute after:inset-0">
+            <div className="flex flex-1 items-start gap-2 p-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch">
+                <div className="flex min-w-0 items-center gap-2">
+                  <h2 className="line-clamp-2 min-w-0 text-sm font-medium text-fg">
+                    <Link to="/layouts/$layoutId" params={{ layoutId: l.id }} title={`${l.name}: ${l.description}`} className="outline-none after:absolute after:inset-0">
                       {l.name}
                     </Link>
                   </h2>
-                  <Badge tone="outline">{l.category}</Badge>
+                  {/* "Estrutura de aplicativo" in the "Estrutura de aplicativo" category: the badge would repeat the title. */}
+                  {l.category !== l.name && <Badge tone="outline">{l.category}</Badge>}
                 </div>
-                <p className="line-clamp-2 text-sm text-fg-muted">{l.description}</p>
+                <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{l.description}</p>
                 <p className="mt-1 font-mono text-xs text-fg-subtle">{l.grid}</p>
               </div>
               <div className="relative z-10">

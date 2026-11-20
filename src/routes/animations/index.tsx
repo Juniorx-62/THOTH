@@ -218,15 +218,20 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
         </LazyMount>
         {cue && !reduced && <PreviewCue icon={cue.icon} hint={cue.hint} hidden={hover} />}
       </div>
-      <div className="flex items-start gap-2 p-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h3 className="text-sm font-medium text-fg">
-            <Link to="/animations/$animationId" params={{ animationId: def.id }} className="outline-none after:absolute after:inset-0">
+      <div className="flex flex-1 items-start gap-2 p-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch">
+          <h3 className="line-clamp-2 text-sm font-medium text-fg">
+            <Link
+              to="/animations/$animationId"
+              params={{ animationId: def.id }}
+              title={`${def.name}: ${def.description}`}
+              className="outline-none after:absolute after:inset-0"
+            >
               {def.name}
             </Link>
           </h3>
-          <p className="line-clamp-2 text-sm text-fg-muted">{def.description}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{def.description}</p>
+          <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2">
             <span className="inscription mr-0.5 text-fg-subtle">{findAnimationCategory(def.category)?.name}</span>
             <Badge mono>
               <HugeiconsIcon icon={trig.icon} aria-hidden /> {trig.label}

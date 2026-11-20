@@ -15,21 +15,22 @@
 - **Só tokens.** Use `bg-surface`, `text-fg-muted`, `border-border`, `bg-primary`… A paleta padrão do Tailwind foi removida, então uma cor fixa nem compila como utilitário.
 - Quando um token não serve, crie um em `brand/tokens/source.ts` e rode `npm run brand`.
 - Espaçamento múltiplo de 4 px (`--spacing`). Raio `md` para controles, `xl` para cards e dialogs.
-- Texto: só a escala `text-*`, de `text-3xs` (10 px) a `text-4xl` (48 px). Não há nada acima de `text-4xl`: `text-5xl` em diante não gera CSS e o texto cai para o tamanho herdado. **Nada de valores arbitrários** (`text-[11px]`, `leading-[1.1]`, `tracking-[0.08em]`). Cada papel tem um tamanho:
+- Texto: só a escala `text-*`, de `text-3xs` a `text-4xl` (48 px), com piso de 12 px: `text-3xs`, `text-2xs` e `text-xs` têm 12 px e só mudam no espaçamento entre letras. Os passos são 12, 14 (`sm`), 16 (`base`), 18 (`md` e `lg`), 24 (`xl`), 32 (`2xl`), 36 (`3xl`) e 48 px (`4xl`). Pesos: 400 no texto, 500 nos rótulos e 600 nos títulos (`<strong>` também fica em 600). Não há nada acima de `text-4xl`: `text-5xl` em diante não gera CSS e o texto cai para o tamanho herdado. **Nada de valores arbitrários** (`text-[11px]`, `leading-[1.1]`, `tracking-[0.08em]`). Cada papel tem um tamanho:
 
   | Papel | Classe |
   | --- | --- |
-  | Título de página (e das seções da página inicial) | `text-xl font-semibold` |
+  | Título de página (H1, 32 px) | `text-2xl font-semibold` |
+  | Título de seção da página inicial (H2, 24 px) | `text-xl font-semibold` |
   | Descrição da página | `text-base` |
-  | Título de seção (`SectionHeader`), de diálogo e de cartão de destaque | `text-md` |
+  | Título de seção (`SectionHeader`; `level={3}` dentro de outra seção), de diálogo e de cartão de destaque | `text-md` |
   | Título dentro de uma seção (cartão grande, bloco lateral) | `text-base` |
   | Título de cartão da grade, de item de lista e de painel; UI densa, descrições de cartão, tabelas | `text-sm` |
   | Legendas, selos, dicas de campo | `text-xs` |
   | Rótulos técnicos (`.inscription`), metadados e contadores | `text-2xs` |
   | Kbd e micro-contadores, nunca uma frase | `text-3xs` |
-  | Código (blocos e editor) | `.code-surface` (13 px) |
+  | Código (blocos e editor) | `.code-surface` (14 px) |
 
-  Frase que pode quebrar linha fica em `text-xs` ou maior. Campos de texto levam `pointer-coarse:text-md`: abaixo de 16 px, o iOS dá zoom na página ao focar o campo.
+  Frase que pode quebrar linha fica em `text-xs` ou maior. Campos de texto levam `pointer-coarse:text-base` (16 px): abaixo de 16 px, o iOS dá zoom na página ao focar o campo.
 - Alturas de controle: `h-control-sm/md/lg` (28/32/40 px). Controles lado a lado usam a mesma altura.
 - Cards: `p-4`. Seções: um só título (`SectionHeader`); a eyebrow fica reservada ao cabeçalho da página.
 - Movimento: curva `ease-emphasized` na entrada, `ease-exit` na saída; nada acima de 400 ms na interface.

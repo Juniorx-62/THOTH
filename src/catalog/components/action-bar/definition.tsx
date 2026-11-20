@@ -64,18 +64,21 @@ function ActionBarDemo({ initial, total, labels, escape }: ActionBarDemoProps) {
   return (
     <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-surface">
       <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
-        <input
-          ref={(el) => {
-            selectAllRef.current = el
-            if (el) el.indeterminate = some
-          }}
-          type="checkbox"
-          aria-label="Selecionar todos os pedidos"
-          checked={all}
-          disabled={rows.length === 0}
-          onChange={() => setSelected(all ? [] : rows.map((r) => r.id))}
-          className="size-4 shrink-0 cursor-pointer accent-primary"
-        />
+        {/* The label makes a 24 px target around the 16 px box (WCAG 2.5.8). */}
+        <label className="-m-1 inline-grid size-6 shrink-0 cursor-pointer place-items-center">
+          <input
+            ref={(el) => {
+              selectAllRef.current = el
+              if (el) el.indeterminate = some
+            }}
+            type="checkbox"
+            aria-label="Selecionar todos os pedidos"
+            checked={all}
+            disabled={rows.length === 0}
+            onChange={() => setSelected(all ? [] : rows.map((r) => r.id))}
+            className="size-4 shrink-0 cursor-pointer accent-primary"
+          />
+        </label>
         <span className="text-sm font-semibold text-fg">Pedidos de hoje</span>
         <span className="ml-auto text-xs text-fg-subtle">{plural(rows.length, 'pedido', 'pedidos')}</span>
       </div>

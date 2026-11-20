@@ -62,7 +62,7 @@ function LayoutDetail() {
       <header className="flex flex-wrap items-start justify-between gap-4 pb-6">
         <div className="flex max-w-2xl flex-col gap-2">
           <span className="inscription text-fg-subtle">{def.category}</span>
-          <h1 className="text-xl font-semibold tracking-tight text-fg">{def.name}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{def.name}</h1>
           <p className="text-base text-fg-muted">{def.description}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             {def.tags.map((t) => (

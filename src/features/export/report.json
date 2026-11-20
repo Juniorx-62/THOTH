@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-19T23:49:49.206Z",
+ "generatedAt": "2026-11-20T02:13:00.898Z",
  "environment": {
-  "node": "v24.22.2",
-  "chrome": "Chrome/157.0.8103.50",
+  "node": "v24.22.3",
+  "chrome": "Chrome/157.0.8103.78",
   "vite": "8.3.8",
   "typescript": "5.9.3",
   "tailwindcss": "4.3.5"
@@ -54,8 +54,8 @@
      }
     },
     "issues": [],
-    "hash": "11b4abee9e4ee0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1bacec6d8e525e",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -132,8 +132,8 @@
      }
     },
     "issues": [],
-    "hash": "009bbd466172be",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "08cbac97861465",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:toggle-group": {
@@ -182,8 +182,8 @@
      }
     },
     "issues": [],
-    "hash": "08481297deac95",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "166ec1e75125cb",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -260,8 +260,8 @@
      }
     },
     "issues": [],
-    "hash": "1acad72fcd10e1",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1b745384c021c3",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:split-button": {
@@ -310,8 +310,8 @@
      }
     },
     "issues": [],
-    "hash": "165f8b8c182511",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0ac94f94b4c075",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:text-field": {
@@ -360,8 +360,8 @@
      }
     },
     "issues": [],
-    "hash": "073b61945eedf9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "006ff126ce9f81",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -438,8 +438,8 @@
      }
     },
     "issues": [],
-    "hash": "02cef042f16ae0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1a1369a25504a5",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -516,8 +516,8 @@
      }
     },
     "issues": [],
-    "hash": "0057f32deb85df",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1fff25cc74ec69",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -594,8 +594,8 @@
      }
     },
     "issues": [],
-    "hash": "160c907eb59b33",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "047dcb4ae28199",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -672,8 +672,8 @@
      }
     },
     "issues": [],
-    "hash": "022b5e0a0f1867",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "04d56c7f76e0c4",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -750,8 +750,8 @@
      }
     },
     "issues": [],
-    "hash": "05a232b520d3a6",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1cb99c6f2e18bf",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -828,8 +828,8 @@
      }
     },
     "issues": [],
-    "hash": "03fc63a4d7d13c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0d3e3a32ea0ae4",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -906,8 +906,8 @@
      }
     },
     "issues": [],
-    "hash": "130e27b417da56",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "07892fd0e69a11",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:input-group": {
@@ -956,8 +956,8 @@
      }
     },
     "issues": [],
-    "hash": "1a79404d0c97c9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ed57c9d382c4d",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:editable": {
@@ -1006,8 +1006,8 @@
      }
     },
     "issues": [],
-    "hash": "1e9ad1e192d54d",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1a8d8164468382",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:rating": {
@@ -1056,8 +1056,8 @@
      }
     },
     "issues": [],
-    "hash": "19aa59be06cdc4",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "19a95623f7ec59",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:color-picker": {
@@ -1106,8 +1106,8 @@
      }
     },
     "issues": [],
-    "hash": "0c1114d81372ba",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0f4b2789b64618",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:prompt-input": {
@@ -1156,8 +1156,8 @@
      }
     },
     "issues": [],
-    "hash": "1ab965a8376a16",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "00c9c71bed32ae",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:date-picker": {
@@ -1206,8 +1206,8 @@
      }
     },
     "issues": [],
-    "hash": "0681f3e0474769",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "18a99cce4cf793",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1284,8 +1284,8 @@
      }
     },
     "issues": [],
-    "hash": "14569cca4a3a24",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0a379d0586db9f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:wheel-picker": {
@@ -1334,8 +1334,8 @@
      }
     },
     "issues": [],
-    "hash": "0c2ac2040e083f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0e869bcccafc06",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:save-bar": {
@@ -1384,8 +1384,8 @@
      }
     },
     "issues": [],
-    "hash": "1769f2af65dd2d",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0c77c22552bc61",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1462,8 +1462,8 @@
      }
     },
     "issues": [],
-    "hash": "17daa938590035",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "14be461a851bce",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1540,8 +1540,8 @@
      }
     },
     "issues": [],
-    "hash": "172990c70680db",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1f18186e1d578b",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1618,8 +1618,8 @@
      }
     },
     "issues": [],
-    "hash": "1f2f63d6304c6c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "02edb139dac825",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1696,8 +1696,8 @@
      }
     },
     "issues": [],
-    "hash": "05c9262ed8cc51",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0faedfbe4b324b",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1774,8 +1774,8 @@
      }
     },
     "issues": [],
-    "hash": "1b1b44e22b13da",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "101f73d055f037",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:radio-group": {
@@ -1824,8 +1824,8 @@
      }
     },
     "issues": [],
-    "hash": "1d5bf12589d375",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1b816136baeb98",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1902,8 +1902,8 @@
      }
     },
     "issues": [],
-    "hash": "0a5771f65505b9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "05402cd239a71c",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -1980,8 +1980,8 @@
      }
     },
     "issues": [],
-    "hash": "1e7a4e00fdd80c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "05ed486020bcfd",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2058,8 +2058,8 @@
      }
     },
     "issues": [],
-    "hash": "1d62bf5978a81b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "17256004007fd9",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2136,8 +2136,8 @@
      }
     },
     "issues": [],
-    "hash": "1da2a2deb0bad2",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1991343e31edb1",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2214,8 +2214,8 @@
      }
     },
     "issues": [],
-    "hash": "049af0749451f1",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "07fe7ae1913fc5",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2292,8 +2292,8 @@
      }
     },
     "issues": [],
-    "hash": "16c0d4fc413f83",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "166e6ff56c72de",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2370,8 +2370,8 @@
      }
     },
     "issues": [],
-    "hash": "1f923132517823",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1f42e57be117cf",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2448,8 +2448,8 @@
      }
     },
     "issues": [],
-    "hash": "1f9822ce63142b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "09156fe9e01190",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2526,8 +2526,8 @@
      }
     },
     "issues": [],
-    "hash": "1402ebd7189681",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1e53651020c534",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2604,8 +2604,8 @@
      }
     },
     "issues": [],
-    "hash": "056c86182309e0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "133664c403145d",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2682,8 +2682,8 @@
      }
     },
     "issues": [],
-    "hash": "0c9e287f551ec8",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1520c5bb64e17a",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2760,8 +2760,8 @@
      }
     },
     "issues": [],
-    "hash": "1984ced15f09e9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0905efa00503cf",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2838,8 +2838,8 @@
      }
     },
     "issues": [],
-    "hash": "10e5e33a2718ee",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1357e54b78b87c",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2916,8 +2916,8 @@
      }
     },
     "issues": [],
-    "hash": "1dd6bb924c49ce",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "007d5c563065e7",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -2994,8 +2994,8 @@
      }
     },
     "issues": [],
-    "hash": "0487781a155e0b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1183be11e5f91f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3072,8 +3072,8 @@
      }
     },
     "issues": [],
-    "hash": "0e08b931c98c55",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "173b88295c377f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3150,8 +3150,8 @@
      }
     },
     "issues": [],
-    "hash": "0ffb1f6cb961bb",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0ba0e4f04a81de",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3228,8 +3228,8 @@
      }
     },
     "issues": [],
-    "hash": "14acfc56941f23",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1235c2cb54bdf0",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:toast": {
@@ -3278,8 +3278,8 @@
      }
     },
     "issues": [],
-    "hash": "0e8acead7da5b2",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ef77a38813ea2",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3327,7 +3327,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "140 classes"
+      "detail": "146 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3339,7 +3339,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "34 elementos visíveis"
+      "detail": "38 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -3356,8 +3356,8 @@
      }
     },
     "issues": [],
-    "hash": "113c2e3a6f4b13",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1c38763dd0c363",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3434,8 +3434,8 @@
      }
     },
     "issues": [],
-    "hash": "1bf78afcd7dcab",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1041c63b3430a0",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:tabs": {
@@ -3484,8 +3484,8 @@
      }
     },
     "issues": [],
-    "hash": "08bdbcc7860e64",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "06156ea05e6b59",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3562,8 +3562,8 @@
      }
     },
     "issues": [],
-    "hash": "1fb93d8ac26fc5",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1b1581c803cc88",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:accordion": {
@@ -3612,8 +3612,8 @@
      }
     },
     "issues": [],
-    "hash": "1f75209c91bb2a",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "05b90b0ceca786",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3690,8 +3690,8 @@
      }
     },
     "issues": [],
-    "hash": "0f5d7560433279",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "070c3bcd651782",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3768,8 +3768,8 @@
      }
     },
     "issues": [],
-    "hash": "123b31daa5706f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "05b86812b702ec",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3846,8 +3846,8 @@
      }
     },
     "issues": [],
-    "hash": "1f5470c5c86d44",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "069ad003256e87",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -3924,8 +3924,8 @@
      }
     },
     "issues": [],
-    "hash": "02b5be883c0bf0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "09a483eac614b8",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4002,8 +4002,8 @@
      }
     },
     "issues": [],
-    "hash": "1bafc8aeece97a",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "00d070fdd2e8c7",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4080,8 +4080,8 @@
      }
     },
     "issues": [],
-    "hash": "0c330a8d0af964",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "13a1c6814cf6c9",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4158,8 +4158,8 @@
      }
     },
     "issues": [],
-    "hash": "115d40ad3c09ae",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "16c920787139fb",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:table-of-contents": {
@@ -4208,8 +4208,8 @@
      }
     },
     "issues": [],
-    "hash": "0897b78613fe0f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1fc614caa277e2",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:command-palette": {
@@ -4258,8 +4258,8 @@
      }
     },
     "issues": [],
-    "hash": "1b534bcbdba979",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ac4f3cf1371af",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4336,8 +4336,8 @@
      }
     },
     "issues": [],
-    "hash": "1930edcf4274b4",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d75ff6287d66c",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4414,8 +4414,8 @@
      }
     },
     "issues": [],
-    "hash": "0262a14ee34880",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "136926bea448c1",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4492,8 +4492,8 @@
      }
     },
     "issues": [],
-    "hash": "0755b75d1299bf",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "19806abd434625",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4570,8 +4570,8 @@
      }
     },
     "issues": [],
-    "hash": "0b00e123e0ea15",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d0c37350f84cb",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4648,8 +4648,8 @@
      }
     },
     "issues": [],
-    "hash": "022b6dbbd9d54e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "034283ab225d53",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4726,8 +4726,8 @@
      }
     },
     "issues": [],
-    "hash": "1235ae713b33f0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0069b24b665b5c",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4804,8 +4804,8 @@
      }
     },
     "issues": [],
-    "hash": "0db73153eab14a",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "186e0fda834757",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -4853,7 +4853,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "111 classes"
+      "detail": "112 classes"
      },
      "typecheck": {
       "ok": true,
@@ -4882,8 +4882,8 @@
      }
     },
     "issues": [],
-    "hash": "153ee45eccb365",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "15fff72103ab6e",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:radar-chart": {
@@ -4903,7 +4903,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "88 classes"
+      "detail": "89 classes"
      },
      "typecheck": {
       "ok": true,
@@ -4932,8 +4932,8 @@
      }
     },
     "issues": [],
-    "hash": "03315748b9e9ac",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1cfc1a3e5a024c",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:activity-heatmap": {
@@ -4953,7 +4953,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "108 classes"
+      "detail": "107 classes"
      },
      "typecheck": {
       "ok": true,
@@ -4982,8 +4982,8 @@
      }
     },
     "issues": [],
-    "hash": "15fc7bffc5850d",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "18ef3e19f99f77",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:globe": {
@@ -5032,8 +5032,8 @@
      }
     },
     "issues": [],
-    "hash": "1af1512ae78deb",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "064876285451f2",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:tree-view": {
@@ -5082,8 +5082,8 @@
      }
     },
     "issues": [],
-    "hash": "05f72b01a097d6",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "124196a4283913",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:data-list": {
@@ -5132,8 +5132,8 @@
      }
     },
     "issues": [],
-    "hash": "02e7d6b9030f56",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d2014c74d3517",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:code-block": {
@@ -5153,7 +5153,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "88 classes"
+      "detail": "87 classes"
      },
      "typecheck": {
       "ok": true,
@@ -5182,8 +5182,8 @@
      }
     },
     "issues": [],
-    "hash": "1d1b9008946677",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "051668a652fd87",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:kanban": {
@@ -5232,8 +5232,8 @@
      }
     },
     "issues": [],
-    "hash": "1f2be1c0f8456c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0652f62e4a9bcb",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:carousel": {
@@ -5282,8 +5282,8 @@
      }
     },
     "issues": [],
-    "hash": "07d1ee323781ea",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "15fc8a855bd1ae",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -5360,8 +5360,8 @@
      }
     },
     "issues": [],
-    "hash": "1b3300fb36f090",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1add6ffce65169",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:image-accordion": {
@@ -5410,8 +5410,8 @@
      }
     },
     "issues": [],
-    "hash": "0b05b69b6cb147",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "17fd02e556a922",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:resizable": {
@@ -5460,8 +5460,8 @@
      }
     },
     "issues": [],
-    "hash": "0f313cc218777a",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "08c2fbc7eda682",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:scroll-area": {
@@ -5510,8 +5510,8 @@
      }
     },
     "issues": [],
-    "hash": "18123d8380c66e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1c829f15a14223",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "component:device-frame": {
@@ -5531,7 +5531,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "120 classes"
+      "detail": "119 classes"
      },
      "typecheck": {
       "ok": true,
@@ -5560,8 +5560,8 @@
      }
     },
     "issues": [],
-    "hash": "04ab9dc94e8da9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "10abe50042e734",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "kit:button": {
@@ -12428,8 +12428,8 @@
      }
     },
     "issues": [],
-    "hash": "02e206e65f1dc7",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d2071c61f92cd",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:dot-grid": {
@@ -12478,8 +12478,8 @@
      }
     },
     "issues": [],
-    "hash": "1c402b62671099",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "009df6503e2e72",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:sticky-cursor": {
@@ -12528,8 +12528,8 @@
      }
     },
     "issues": [],
-    "hash": "196dd6408071af",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "16e161d817b5a9",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:magnifier-lens": {
@@ -12578,8 +12578,8 @@
      }
     },
     "issues": [],
-    "hash": "02c5d5fabd7f44",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "002c5cc6c1aeaa",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:image-trail": {
@@ -12628,8 +12628,8 @@
      }
     },
     "issues": [],
-    "hash": "1597640f357d6e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1a9edcbb38e544",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:press-scale": {
@@ -12727,8 +12727,8 @@
      }
     },
     "issues": [],
-    "hash": "1e44eda5368ad0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0b473cf77c19eb",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:card-stack": {
@@ -12777,8 +12777,8 @@
      }
     },
     "issues": [],
-    "hash": "1207ff72cd2c47",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "07cacdcd18d8d8",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:stateful-button": {
@@ -12827,8 +12827,8 @@
      }
     },
     "issues": [],
-    "hash": "141e80522f6f30",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ae2311c93cf71",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:hold-to-confirm": {
@@ -12877,8 +12877,8 @@
      }
     },
     "issues": [],
-    "hash": "1962a0a39b86e2",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0e771a7c5d7588",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:dots-wave": {
@@ -13235,8 +13235,8 @@
      }
     },
     "issues": [],
-    "hash": "1d078570d11fc5",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "090df55ec6d74a",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:reactive-letters": {
@@ -13285,8 +13285,8 @@
      }
     },
     "issues": [],
-    "hash": "1845043af6e3e2",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "12905615ef0aa5",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:scroll-text-reveal": {
@@ -13335,8 +13335,8 @@
      }
     },
     "issues": [],
-    "hash": "0b7c8f15642767",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "08ac460d901540",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:container-scroll": {
@@ -13356,7 +13356,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "77 classes"
+      "detail": "76 classes"
      },
      "typecheck": {
       "ok": true,
@@ -13385,8 +13385,8 @@
      }
     },
     "issues": [],
-    "hash": "116606cad2009d",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "120c23430bbfab",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:holo-card": {
@@ -13435,8 +13435,8 @@
      }
     },
     "issues": [],
-    "hash": "0d075929ca4d57",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1e94222578683a",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:ring-carousel": {
@@ -13485,8 +13485,8 @@
      }
     },
     "issues": [],
-    "hash": "0be19a274b6f9b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0ab4bcfcabef5d",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:cube-3d": {
@@ -13535,8 +13535,8 @@
      }
     },
     "issues": [],
-    "hash": "19846c64baee61",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d4ca73e1cc7e2",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:depth-parallax": {
@@ -13585,8 +13585,8 @@
      }
     },
     "issues": [],
-    "hash": "07325848bd3b94",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ec1fcb7786516",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:page-turn": {
@@ -13635,8 +13635,8 @@
      }
     },
     "issues": [],
-    "hash": "1c1ea9cf149bdb",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ffdb2576dfb58",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:tag-sphere": {
@@ -13685,8 +13685,8 @@
      }
     },
     "issues": [],
-    "hash": "1a8cd2f0938c7e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1b909888687d92",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:fan-cards": {
@@ -13735,8 +13735,8 @@
      }
     },
     "issues": [],
-    "hash": "006cc12f27d135",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0aa91a896e0400",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:button-3d": {
@@ -13785,8 +13785,8 @@
      }
     },
     "issues": [],
-    "hash": "1cd2bcf22dce49",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0b142570dfc87d",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:marquee": {
@@ -14126,7 +14126,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "39 elementos visíveis"
+      "detail": "37 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -14143,8 +14143,8 @@
      }
     },
     "issues": [],
-    "hash": "069d962699ada6",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "04b57303199ed0",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:animated-beam": {
@@ -14193,8 +14193,8 @@
      }
     },
     "issues": [],
-    "hash": "0606a82228ddb4",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0e85adce0e9454",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:path-marquee": {
@@ -14243,8 +14243,8 @@
      }
     },
     "issues": [],
-    "hash": "08830bf833b483",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "088d1a42751c46",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:app-shell": {
@@ -14293,8 +14293,8 @@
      }
     },
     "issues": [],
-    "hash": "10fc557bcf6f10",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "10b8041065bf89",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:master-detail": {
@@ -14343,8 +14343,8 @@
      }
     },
     "issues": [],
-    "hash": "0f3af5e113d744",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0bfd5376439ed1",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:dashboard-overview": {
@@ -14376,7 +14376,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "147 elementos visíveis"
+      "detail": "126 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -14393,8 +14393,8 @@
      }
     },
     "issues": [],
-    "hash": "1df73b9947f9ee",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0e2c3ef9b1e8ba",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -14471,8 +14471,8 @@
      }
     },
     "issues": [],
-    "hash": "1b67880905145e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1345020a47d5e9",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:user-management": {
@@ -14492,7 +14492,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "302 classes"
+      "detail": "307 classes"
      },
      "typecheck": {
       "ok": true,
@@ -14504,7 +14504,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "160 elementos visíveis"
+      "detail": "168 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -14521,8 +14521,8 @@
      }
     },
     "issues": [],
-    "hash": "17e31e343e2243",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ad551e43f6cdc",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:multi-step-form": {
@@ -14571,8 +14571,8 @@
      }
     },
     "issues": [],
-    "hash": "07669cbbfe2384",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ec0f2eb7ab122",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:auth-split": {
@@ -14621,8 +14621,8 @@
      }
     },
     "issues": [],
-    "hash": "1bddcbb37b7d43",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "019c370c216a1e",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass-deps",
@@ -14670,7 +14670,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "359 classes"
+      "detail": "364 classes"
      },
      "typecheck": {
       "ok": true,
@@ -14699,8 +14699,8 @@
      }
     },
     "issues": [],
-    "hash": "0f3a6e1213be8f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0c6070018c1abf",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:permissions-matrix": {
@@ -14749,8 +14749,8 @@
      }
     },
     "issues": [],
-    "hash": "167a2aef0470f8",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0b0997009821d6",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:onboarding-checklist": {
@@ -14799,8 +14799,8 @@
      }
     },
     "issues": [],
-    "hash": "09c90e6bfe9fac",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1032450ad72dd1",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:profile": {
@@ -14849,8 +14849,8 @@
      }
     },
     "issues": [],
-    "hash": "0b1a53becc2d5f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0febff52a72298",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:analytics-report": {
@@ -14899,8 +14899,8 @@
      }
     },
     "issues": [],
-    "hash": "0c8494cd400d2c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0b5959464261db",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:checkout": {
@@ -14949,8 +14949,8 @@
      }
     },
     "issues": [],
-    "hash": "1b65d3b8026612",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0d590671b02d93",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass-deps",
@@ -15027,8 +15027,8 @@
      }
     },
     "issues": [],
-    "hash": "14046896969614",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "10a36e5aae7c2f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -15105,8 +15105,8 @@
      }
     },
     "issues": [],
-    "hash": "14b511e7b7c6eb",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "04570983c9b872",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:order-history": {
@@ -15155,8 +15155,8 @@
      }
     },
     "issues": [],
-    "hash": "15bf22b4deaa0f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "083c2874462208",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:error-pages": {
@@ -15205,8 +15205,8 @@
      }
     },
     "issues": [],
-    "hash": "147b49e489ca0e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1f0a5ee1ce51f5",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    },
    "html": {
     "status": "pass",
@@ -15283,8 +15283,8 @@
      }
     },
     "issues": [],
-    "hash": "09f1c687aeb6f9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d26a0c2fc31a3",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:bento-grid": {
@@ -15333,8 +15333,8 @@
      }
     },
     "issues": [],
-    "hash": "0974e681503222",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1801f0f9989d16",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:testimonials": {
@@ -15383,8 +15383,8 @@
      }
     },
     "issues": [],
-    "hash": "1097c1b728298b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "16510c484ea5fa",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:month-calendar": {
@@ -15433,8 +15433,8 @@
      }
     },
     "issues": [],
-    "hash": "0465ea671f11c5",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1bf7020f73a4c3",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:task-board": {
@@ -15483,8 +15483,8 @@
      }
     },
     "issues": [],
-    "hash": "1d6b6d8bb9934a",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1bc4b675f2ac56",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:helpdesk-inbox": {
@@ -15533,8 +15533,8 @@
      }
     },
     "issues": [],
-    "hash": "06d396bdbe1271",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1b0d79ab93bc66",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:cancel-subscription": {
@@ -15583,8 +15583,8 @@
      }
     },
     "issues": [],
-    "hash": "06f15d128802cd",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0df3497d6bcdf7",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "layout:booking": {
@@ -15633,8 +15633,8 @@
      }
     },
     "issues": [],
-    "hash": "1215dda9e53f9b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1de75077c8bc36",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:stagger-list": {
@@ -15683,8 +15683,8 @@
      }
     },
     "issues": [],
-    "hash": "1727b01d8f9a2c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "02b2874b4ae9f1",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:fade-out": {
@@ -15716,7 +15716,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "1 elementos visíveis"
+      "detail": "10 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -15733,8 +15733,8 @@
      }
     },
     "issues": [],
-    "hash": "04228168d33a15",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1dfb4fdfec1830",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:collapse-remove": {
@@ -15766,7 +15766,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "8 elementos visíveis"
+      "detail": "6 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -15783,8 +15783,8 @@
      }
     },
     "issues": [],
-    "hash": "04c4c0464ea196",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1b5ceaa2408578",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:swipe-dismiss": {
@@ -15833,8 +15833,8 @@
      }
     },
     "issues": [],
-    "hash": "010e418c02930b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "14bf3261328cfa",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:magnetic-button": {
@@ -15883,8 +15883,8 @@
      }
     },
     "issues": [],
-    "hash": "0b6c41814a7464",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0ad75ab2a49d6e",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:spotlight": {
@@ -15933,8 +15933,8 @@
      }
     },
     "issues": [],
-    "hash": "182f02b2760213",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "03b10f2f39bbf4",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:ripple": {
@@ -15983,8 +15983,8 @@
      }
     },
     "issues": [],
-    "hash": "12c1665f89f2a8",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0137bcd2c8d753",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:like-burst": {
@@ -16033,8 +16033,8 @@
      }
     },
     "issues": [],
-    "hash": "04e53767a45b9d",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0f45fcb1e91632",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:confetti-burst": {
@@ -16083,8 +16083,8 @@
      }
     },
     "issues": [],
-    "hash": "0e100462fea76c",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0432c8c3f75d05",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:click-spark": {
@@ -16133,8 +16133,8 @@
      }
     },
     "issues": [],
-    "hash": "0e1362985e5f6f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "00dcc6f86f5716",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:directional-page": {
@@ -16183,8 +16183,8 @@
      }
     },
     "issues": [],
-    "hash": "0cb1fae7e07717",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "05021501d93955",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:shared-element": {
@@ -16233,8 +16233,8 @@
      }
     },
     "issues": [],
-    "hash": "15b6146a65193e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d442443c72d05",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:word-reveal": {
@@ -16283,8 +16283,8 @@
      }
     },
     "issues": [],
-    "hash": "0165cf67953ee0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "07713a9f349a99",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:typewriter": {
@@ -16333,8 +16333,8 @@
      }
     },
     "issues": [],
-    "hash": "0f45fcf6ecda2d",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "00499e717db55f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:text-scramble": {
@@ -16383,8 +16383,8 @@
      }
     },
     "issues": [],
-    "hash": "116b10bdb95fe7",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0f225487ada9db",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:flip-words": {
@@ -16433,8 +16433,8 @@
      }
     },
     "issues": [],
-    "hash": "1573aa5940743e",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0413c04e80f5be",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:number-counter": {
@@ -16483,8 +16483,8 @@
      }
     },
     "issues": [],
-    "hash": "0b5a3c75618d82",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0a7ea942ab303e",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:highlighter-draw": {
@@ -16533,8 +16533,8 @@
      }
     },
     "issues": [],
-    "hash": "0a1fd1148cde1a",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0b2be555b314d0",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:scroll-reveal": {
@@ -16583,8 +16583,8 @@
      }
     },
     "issues": [],
-    "hash": "11fa67e4b989f1",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1bdfc7e3e1855b",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:scroll-progress": {
@@ -16633,8 +16633,8 @@
      }
     },
     "issues": [],
-    "hash": "026d966cc41c8f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "15c100614c7710",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:progressive-blur": {
@@ -16683,8 +16683,8 @@
      }
     },
     "issues": [],
-    "hash": "1d971358070e83",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1ee8927b75175b",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:check-draw": {
@@ -16733,8 +16733,8 @@
      }
     },
     "issues": [],
-    "hash": "17c5d2b0bfe848",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0696cc8775457f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:icon-swap": {
@@ -16783,8 +16783,8 @@
      }
     },
     "issues": [],
-    "hash": "17ef51a6055558",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1d48a78161b178",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:morph-menu": {
@@ -16833,8 +16833,8 @@
      }
     },
     "issues": [],
-    "hash": "12fb7476760f80",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "12fcb85a38ab7f",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:badge-bump": {
@@ -16883,8 +16883,8 @@
      }
     },
     "issues": [],
-    "hash": "0a76629eca802b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "179af83f1e0214",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:tilt-3d": {
@@ -16933,8 +16933,8 @@
      }
     },
     "issues": [],
-    "hash": "1ff6d6b62c75e1",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "0a1f1d81f68a6d",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:flip-card": {
@@ -16983,8 +16983,8 @@
      }
     },
     "issues": [],
-    "hash": "03f30ee39af23b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "059b5f059df6ba",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
   "animation:flickering-grid": {
@@ -17033,8 +17033,8 @@
      }
     },
     "issues": [],
-    "hash": "044d6693148af2",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
+    "hash": "1aa8a53efc98aa",
+    "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   }
  }

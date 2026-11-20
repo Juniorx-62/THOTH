@@ -1,0 +1,50 @@
+# Conferências de cada pull request para a main, antes do merge.
+#
+# Roda npm run verify e valida, fora do THOTH, as peças cujo código mudou
+# (check-exports --stale --no-write: nada é gravado; quem grava o report.json é
+# exports.yml, depois do merge). Para bloquear o merge quando falhar, exija os
+# checks "verify" e "exports" na proteção da main (Settings → Branches).
+name: Conferências do PR
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Conferências rápidas (npm run verify)
+        run: node scripts/verify.mjs
+
+  exports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/thoth-export-check/react/node_modules
+          key: export-check-${{ hashFiles('src/lib/code/dependencies.ts', 'package.json') }}
+          restore-keys: export-check-
+      - name: Validação das peças que mudaram
+        run: node scripts/check-exports.mjs --stale --no-write --dir="$RUNNER_TEMP/thoth-export-check"

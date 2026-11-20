@@ -31,6 +31,9 @@ Na página de cada peça, **Validar agora** roda a exportação no sandbox do Ed
 
 ## Validação automática no GitHub
 
+**Antes do merge.** Mudanças chegam à `main` por pull request. Em cada PR, `.github/workflows/checks.yml` roda dois checks: `verify` (`npm run verify`) e `exports` (`check-exports --stale --no-write`, as peças que o PR mudou, sem gravar nada). Com os dois exigidos na proteção da `main`, um PR vermelho não entra.
+
+**Depois do merge.**
 Depois de cada push na `main`, `.github/workflows/exports.yml` roda `npm run verify` e `node scripts/check-exports.mjs --stale`, que valida só as peças cujo código mudou: cada resultado do `report.json` guarda a impressão digital do código validado (`src/features/export/fingerprint.ts`). Se algo mudou, o workflow grava o relatório num commit "chore(export): valida as peças alteradas" e a Vercel publica de novo. Uma peça com problema deixa o workflow vermelho (o GitHub avisa por e-mail), com o resultado já gravado. Para validar tudo: Actions → "Validação das exportações" → Run workflow.
 
 Enquanto a validação nova não chega, o painel da peça mostra **Validação desatualizada** e o `check:catalog` lista essas peças. Antes de publicar, `git pull --rebase`: o robô pode ter gravado o relatório depois do último push. [DECISIONS/0009](DECISIONS/0009-validacao-automatica-no-github.md)

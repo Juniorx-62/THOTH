@@ -34,7 +34,7 @@ Abra <http://localhost:3000>. Se a porta estiver ocupada (outra sessão, outro s
 | `npm run preview` · `npm run start` | Serve o build (`start` roda `.output/server/index.mjs`; `PORT` define a porta) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Testes (`src/**/*.test.ts`) no executor do Node |
-| `npm run verify` | O portão antes do push: tipos, testes, dependências, marca e catálogo |
+| `npm run verify` | O portão antes do push (e o check `verify` de cada PR): tipos, testes, dependências, marca e catálogo |
 | `npm run brand` | Regenera logos, ícones, tokens e as cores do manifest a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
 | `npm run catalog:index` | Regenera o índice leve do catálogo (`src/catalog/catalog-index.json`) depois de mudar nomes, descrições, categorias ou etiquetas |
 | `npm run og` | Gera a imagem de compartilhamento (`public/og/thoth.jpg`) |

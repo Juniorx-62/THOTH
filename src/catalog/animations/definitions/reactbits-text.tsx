@@ -1,0 +1,163 @@
+import { defineAnimation } from '../../define'
+import type { AnimationParams } from '../../types'
+import { fromCss, fromFile } from '../source'
+import { lazySource } from './code-defaults'
+import { CircularText } from '../interactive/CircularText'
+
+/*
+ * Text effects inspired by the free React Bits catalogue (reactbits.dev,
+ * "Text Animations"; see docs/referencias-reactbits.md). Its licence (MIT +
+ * Commons Clause) forbids redistributing the components, even ported, so none
+ * of its code was read or used: each effect was rebuilt from scratch from what
+ * its public demo does, with THOTH's tokens, texts and accessibility rules.
+ */
+
+const ADDED = '2026-11-21T18:00:00Z'
+
+// Source text for the code panel, downloaded only when the effect's page opens.
+const circularTextSource = lazySource(() => import('../interactive/CircularText.tsx?raw'))
+
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/* ------------------------------------------------------------ Glitch text */
+
+export const glitchText = defineAnimation({
+  id: 'glitch-text',
+  name: 'Texto com falha',
+  description:
+    'De tempos em tempos, faixas do texto saltam para os lados em duas cores, como um sinal de TV com interferência, e voltam ao lugar. Com o mouse em cima, as falhas ficam mais frequentes. Use num título só, nunca em texto corrido; com movimento reduzido, o texto fica parado.',
+  category: 'text',
+  tags: ['glitch', 'falha', 'interferência', 'título', 'clip-path', 'css'],
+  addedAt: ADDED,
+  engine: 'css',
+  trigger: 'timeline',
+  continuous: true,
+  // Runs by itself and glitches more often under the mouse: the gallery card hands it the mouse.
+  gestures: ['hover'],
+  defaults: { duration: 2600, delay: 0, easing: 'linear', text: 'Sinal instável', offset: 6, colors: true },
+  // The jolts are steps by nature: no curve.
+  settings: ['duration', 'delay'],
+  durationRange: { min: 800, max: 6000, step: 100 },
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    offset: { type: 'number', label: 'Deslocamento das faixas', min: 2, max: 24, unit: 'px' },
+    colors: { type: 'boolean', label: 'Faixas em duas cores', description: 'Desligado, as faixas ficam na cor do texto.' },
+  },
+  ...fromCss({
+    html: (p) => {
+      const text = escapeHtml(String(p.text))
+      return `<p class="glitch">
+  <span>${text}</span>
+  <span class="glitch__slice glitch__slice--a" aria-hidden="true">${text}</span>
+  <span class="glitch__slice glitch__slice--b" aria-hidden="true">${text}</span>
+</p>`
+    },
+    css: (p) => {
+      const slow = Number(p.duration)
+      // Under the mouse the same jolts come three times as often.
+      const fast = Math.max(300, Math.round(slow / 3))
+      const a = p.colors ? 'var(--color-error, #F2555A)' : 'var(--color-fg, #EDEBE5)'
+      const b = p.colors ? 'var(--color-info, #45B5D9)' : 'var(--color-fg, #EDEBE5)'
+      return `/* Texto com falha: duas cópias recortadas em faixas saltam para os lados por
+   um instante. Os saltos são em degraus (steps), por isso não há curva. */
+.glitch {
+  --glitch-offset: ${p.offset}px;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-fg, #EDEBE5);
+}
+.glitch__slice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  animation: glitch-a ${slow}ms steps(1, end) ${p.delay}ms infinite both;
+}
+.glitch__slice--a { color: ${a}; }
+.glitch__slice--b { color: ${b}; animation-name: glitch-b; }
+.glitch:hover .glitch__slice { animation-duration: ${fast}ms; }
+
+@keyframes glitch-a {
+  0%, 58% { clip-path: inset(0 0 100% 0); transform: none; }
+  60% { clip-path: inset(10% 0 66% 0); transform: translateX(calc(var(--glitch-offset) * -1)); }
+  62% { clip-path: inset(46% 0 32% 0); transform: translateX(var(--glitch-offset)); }
+  64% { clip-path: inset(76% 0 8% 0); transform: translateX(calc(var(--glitch-offset) * -0.5)); }
+  66%, 86% { clip-path: inset(0 0 100% 0); transform: none; }
+  88% { clip-path: inset(28% 0 54% 0); transform: translateX(calc(var(--glitch-offset) * 0.8)); }
+  90%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+@keyframes glitch-b {
+  0%, 59% { clip-path: inset(0 0 100% 0); transform: none; }
+  61% { clip-path: inset(58% 0 20% 0); transform: translateX(var(--glitch-offset)); }
+  63% { clip-path: inset(18% 0 62% 0); transform: translateX(calc(var(--glitch-offset) * -0.7)); }
+  65%, 87% { clip-path: inset(0 0 100% 0); transform: none; }
+  89% { clip-path: inset(64% 0 14% 0); transform: translateX(calc(var(--glitch-offset) * -1)); }
+  91%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch__slice { animation: none; display: none; }
+}`
+    },
+  }),
+  reference: { label: 'React Bits: Glitch Text', url: 'https://reactbits.dev/text-animations/glitch-text' },
+})
+
+/* ----------------------------------------------------------- Circular text */
+
+const circularProps = (p: AnimationParams) => ({
+  text: String(p.text),
+  lap: Number(p.lap),
+  direction: p.direction === 'counterclockwise' ? ('counterclockwise' as const) : ('clockwise' as const),
+  onHover: (['speed-up', 'slow-down', 'pause', 'none'].includes(String(p.onHover)) ? p.onHover : 'speed-up') as 'speed-up' | 'slow-down' | 'pause' | 'none',
+  draggable: Boolean(p.draggable),
+})
+
+export const circularText = defineAnimation({
+  id: 'circular-text',
+  name: 'Texto em círculo',
+  description:
+    'Um texto em volta de um círculo que gira devagar, como um selo. Com o mouse em cima ele acelera, desacelera ou para; dá também para girar com a mão, e ele embala antes de voltar ao ritmo. Bom para selos de “role para baixo”, ofertas e assinaturas em páginas de apresentação.',
+  category: 'text',
+  tags: ['círculo', 'selo', 'girar', 'arrastar', 'badge', 'circular text'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  // Turns by itself, changes pace under the mouse and can be spun by hand.
+  gestures: ['hover', 'drag'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'role para descobrir • role para descobrir • ', lap: 16, direction: 'clockwise', onHover: 'speed-up', draggable: true },
+  // The pace is its own control (seconds per turn) and the turn is linear.
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto', description: 'Termine com um separador (•) para a volta emendar.' },
+    lap: { type: 'number', label: 'Tempo de uma volta', min: 4, max: 40, unit: 's' },
+    direction: {
+      type: 'segmented',
+      label: 'Sentido',
+      options: [
+        { value: 'clockwise', label: 'Horário' },
+        { value: 'counterclockwise', label: 'Anti-horário' },
+      ],
+    },
+    onHover: {
+      type: 'segmented',
+      label: 'Com o mouse em cima',
+      options: [
+        { value: 'speed-up', label: 'Acelera' },
+        { value: 'slow-down', label: 'Desacelera' },
+        { value: 'pause', label: 'Para' },
+        { value: 'none', label: 'Nada' },
+      ],
+    },
+    draggable: { type: 'boolean', label: 'Girar com a mão' },
+  },
+  ...fromFile({ source: circularTextSource, Component: CircularText, props: circularProps, paused: 'paused' }),
+  reference: { label: 'React Bits: Circular Text', url: 'https://reactbits.dev/text-animations/circular-text' },
+})

@@ -18,6 +18,7 @@ import { aurora, flickeringGrid, marquee, retroGrid } from './definitions/ambien
 import { extraAnimations } from './registry-extra'
 import { depthAnimations } from './registry-3d'
 import { animations21st } from './registry-21st'
+import { reactBitsAnimations } from './registry-reactbits'
 
 /** Every animation in the lab. Add new ones in ./definitions and list them here. */
 export const animationRegistry: AnimationDefinition[] = [
@@ -61,4 +62,5 @@ export const animationRegistry: AnimationDefinition[] = [
   ...extraAnimations,
   ...depthAnimations,
   ...animations21st,
+  ...reactBitsAnimations,
 ]

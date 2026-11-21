@@ -1,0 +1,14 @@
+# Referências do React Bits (novembro de 2026)
+
+Registro do uso do [React Bits](https://reactbits.dev) gratuito (de David Haz) como fonte de inspiração para o THOTH.
+
+## Licença e como o trabalho foi feito
+
+O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código pode ser usado dentro de um aplicativo ou site, mas não pode ser redistribuído como componente, sozinho, num pacote ou como versão portada. O THOTH publica código para copiar e exportar, então **nenhum código do React Bits foi lido, copiado ou portado**. Cada efeito foi recriado do zero a partir do comportamento visível na demonstração pública e da descrição das opções, com os tokens, os textos em português e as regras de acessibilidade do THOTH. Nomes e ids são do THOTH.
+
+## Peças que entraram
+
+| Peça no THOTH | Inspiração (React Bits) | Técnica |
+| --- | --- | --- |
+| Texto em círculo · `circular-text` | [Circular Text](https://reactbits.dev/text-animations/circular-text) | Motion + laço de quadros; acelera, desacelera ou para com o mouse; gira com a mão |
+| Texto com falha · `glitch-text` | [Glitch Text](https://reactbits.dev/text-animations/glitch-text) | CSS puro (sai também em HTML); cópias com `aria-hidden` |

@@ -132,6 +132,7 @@ export const layoutCategories = [
   'Conta e assinatura',
   'Agendamento',
   'Atendimento',
+  'Institucional',
 ] as const
 
 export interface ReferenceCategory {

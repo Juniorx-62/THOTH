@@ -48,7 +48,7 @@ Cada peça tem prévia ao vivo, explica o uso e a acessibilidade e mostra o cód
 | Kit HTML | `/kit` | Componentes e telas da biblioteca [Orthos UI](https://orthos-ui.vercel.app/) em HTML, CSS e JS puro, com demonstração isolada, opções, guia de uso e versão para React |
 | Área de testes | `/playground/:id` | Propriedades editáveis, largura da prévia ajustável e um inspetor no estilo do DevTools (medidas, cores, contraste, caixa e **Copiar CSS**). O link guarda a configuração |
 | Animações | `/animations` | Entrada, saída, rolagem, microinterações, fundos e outras, com reproduzir, pausar, duração, atraso, curva de aceleração e código ao vivo |
-| Modelos de tela | `/layouts` | Telas completas (painéis, formulários, loja, agenda…), responsivas por container queries, com a anatomia e os componentes que cada uma usa |
+| Modelos de tela | `/layouts` | Telas completas (painéis, formulários, loja, agenda…) e seções de site com três variações cada (destaque, preços, rodapés…), responsivas por container queries, com a anatomia e os componentes que cada uma usa |
 | Guias | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
 | Editor de código | `/code` | CodeMirror com vários arquivos, console e execução isolada. HTML, CSS e JS rodam offline; React e TSX rodam pelo esm.sh |
 | Sistema de design | `/design-system` | Cores (com contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com exportação em CSS ou JSON |

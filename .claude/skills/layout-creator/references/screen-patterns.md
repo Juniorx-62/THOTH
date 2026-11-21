@@ -1,6 +1,6 @@
 # Padrões das telas do THOTH
 
-Tirados das telas de `src/catalog/layouts/screens/` (25 em 17/11/2026). Abra a tela citada antes de imitar.
+Tirados das telas de `src/catalog/layouts/screens/` (25 em 17/11/2026, mais 31 telas de seções de site em 21/11/2026). Abra a tela citada antes de imitar.
 
 ## Pontos de quebra (container queries do Tailwind 4)
 
@@ -80,6 +80,19 @@ export default function PedidosLayout() {
 | Páginas de erro e estados da tela | `ErrorPages.tsx` |
 | Permissões em matriz | `Permissions.tsx` |
 | Primeiros passos | `Onboarding.tsx` |
+| Seção de site em três variações (seletor no topo, cada variação exportada sozinha) | `HeroSections.tsx` e as outras telas de `registry-sections.ts` |
+
+## Seções de site (`registry-sections.ts`)
+
+As telas de seções de site (destaque, recursos, preços, rodapés, contato…) seguem um formato próprio: o `export default` só monta `SectionVariants` com três variações, e cada variação é um componente exportado com nome, com `@container` na raiz, para quem quiser copiar só uma. As peças que elas dividem ficam em `src/catalog/layouts/sections.tsx` (listado em `files` pelo `withSections` do registro):
+
+| Peça | Para quê |
+| --- | --- |
+| `SectionVariants`, `SectionHeading`, `BrandMark` | seletor de variações, título de seção, marca fictícia |
+| `Marquee`, `useAutoplay` + `ProgressLine`, `PauseButton` | faixas infinitas e passeios automáticos que param fora da tela, com o mouse ou o foco, com o botão de pausa e com movimento reduzido |
+| `CountUp`, `RollingNumber` | números que contam ao aparecer e dígitos que rolam a cada mudança; servidor e leitores de tela recebem o número final |
+| `useScrollSpy`, `scrollToElement`, `scrollParent` | seção lida e rolagem até ela, dentro da moldura da prévia ou na página |
+| `brl`, `int`, `cx`, `useIsoLayoutEffect` | formatos em pt-BR e utilitários |
 
 ## Definição
 

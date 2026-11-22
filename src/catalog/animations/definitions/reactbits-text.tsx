@@ -1,10 +1,12 @@
-import { defineAnimation } from '../../define'
+import { defineAnimation, options } from '../../define'
 import type { AnimationParams } from '../../types'
 import { fromCss, fromFile, withRepeat } from '../source'
 import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { CurvedText } from '../interactive/CurvedText'
+import { TextTrail } from '../interactive/TextTrail'
 import { LetterShuffle } from '../interactive/LetterShuffle'
 import { ParticleText } from '../interactive/ParticleText'
 import { FoldText } from '../interactive/FoldText'
@@ -539,4 +541,88 @@ export const particleText = defineAnimation({
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Particle Text', url: 'https://reactbits.dev/text-animations/particle-text' },
+})
+
+/* ------------------------------------------------------------- Curved text */
+
+const curvedTextSource = lazySource(() => import('../interactive/CurvedText.tsx?raw'))
+
+export const curvedText = defineAnimation({
+  id: 'curved-text',
+  name: 'Texto que corre por uma curva',
+  description:
+    'Uma frase corre sem parar ao longo de uma curva, com as letras dobrando junto com ela, e desacelera com o mouse em cima. Bom para faixas de anúncio e chamadas em páginas de apresentação. Para fotos ou cartões numa curva, use o Letreiro que corre por uma curva.',
+  category: 'text',
+  tags: ['letreiro', 'curva', 'textPath', 'svg', 'faixa', 'marquee', 'curved loop'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Feito no Brasil ✦ ', shape: 'wave', speed: 60, direction: 'left', hoverSpeed: 0.3 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Frase', description: 'Termine com um separador (✦) para a repetição emendar.' },
+    shape: {
+      type: 'segmented',
+      label: 'Curva',
+      options: [
+        { value: 'wave', label: 'Onda' },
+        { value: 'arc', label: 'Arco' },
+        { value: 'line', label: 'Reta' },
+      ],
+    },
+    speed: { type: 'number', label: 'Velocidade', min: 10, max: 200, step: 5, unit: 'px/s' },
+    direction: { type: 'segmented', label: 'Sentido', options: options('left', 'right') },
+    hoverSpeed: { type: 'number', label: 'Ritmo com o mouse em cima', min: 0, max: 1, step: 0.05, description: '0 para, 1 não muda.' },
+  },
+  ...fromFile({
+    source: curvedTextSource,
+    Component: CurvedText,
+    props: (p) => ({
+      text: String(p.text),
+      shape: (['wave', 'arc', 'line'].includes(String(p.shape)) ? p.shape : 'wave') as 'wave' | 'arc' | 'line',
+      speed: Number(p.speed),
+      direction: p.direction === 'right' ? ('right' as const) : ('left' as const),
+      hoverSpeed: Number(p.hoverSpeed),
+    }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Curved Loop e Text Loop', url: 'https://reactbits.dev/text-animations/curved-loop' },
+})
+
+/* -------------------------------------------------------------- Text trail */
+
+const textTrailSource = lazySource(() => import('../interactive/TextTrail.tsx?raw'))
+
+export const textTrail = defineAnimation({
+  id: 'text-trail',
+  name: 'Texto que segue o cursor',
+  description:
+    'Enquanto o mouse passa pela área, as letras de uma palavra seguem o cursor como uma corrente, ou cópias da palavra ficam carimbadas no caminho e somem. É decoração: some no toque e com movimento reduzido.',
+  category: 'text',
+  tags: ['cursor', 'rastro', 'trilha', 'letras', 'corrente', 'text cursor'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'olá', mode: 'chain', spacing: 26 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto ou emoji' },
+    mode: {
+      type: 'segmented',
+      label: 'Modo',
+      options: [
+        { value: 'chain', label: 'Corrente' },
+        { value: 'stamp', label: 'Carimbo' },
+      ],
+    },
+    spacing: { type: 'number', label: 'Espaço entre cópias', min: 12, max: 80, unit: 'px' },
+  },
+  ...fromFile({
+    source: textTrailSource,
+    Component: TextTrail,
+    props: (p) => ({ text: String(p.text), mode: p.mode === 'stamp' ? ('stamp' as const) : ('chain' as const), spacing: Number(p.spacing) }),
+  }),
+  reference: { label: 'React Bits: Text Cursor', url: 'https://reactbits.dev/text-animations/text-cursor' },
 })

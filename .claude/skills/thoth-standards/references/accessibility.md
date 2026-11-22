@@ -46,7 +46,7 @@ Nada essencial depende de animação: com movimento reduzido, a peça chega ao m
 
 ## Verificação automática da prévia
 
-`src/features/library/a11y-check.ts` (função `auditElement`) roda na prévia de cada componente e na validação das exportações. Ela aponta:
+`src/lib/a11y-check.ts` (função `auditElement`) roda na prévia de cada componente e na validação das exportações. Ela aponta:
 
 | Regra | Severidade |
 | --- | --- |

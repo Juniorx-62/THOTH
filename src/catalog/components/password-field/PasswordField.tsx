@@ -1,6 +1,6 @@
-import { useId, useState } from 'react'
+import { useId, useState, type Ref } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Cancel01Icon, Tick02Icon, ViewIcon, ViewOffSlashIcon } from '@hugeicons/core-free-icons'
+import { AlertCircleIcon, Cancel01Icon, Tick02Icon, ViewIcon, ViewOffSlashIcon } from '@hugeicons/core-free-icons'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -26,6 +26,8 @@ export interface PasswordFieldProps {
   /** "new-password" for sign-up and changes, "current-password" for sign-in. */
   autoComplete?: 'new-password' | 'current-password'
   error?: string
+  /** Reference to the <input>, to focus it from a form. */
+  ref?: Ref<HTMLInputElement>
   className?: string
 }
 
@@ -45,6 +47,7 @@ export function PasswordField({
   meter = true,
   autoComplete = 'new-password',
   error,
+  ref,
   className,
 }: PasswordFieldProps) {
   const id = useId()
@@ -66,6 +69,7 @@ export function PasswordField({
         )}
       >
         <input
+          ref={ref}
           id={id}
           type={visible ? 'text' : 'password'}
           autoComplete={autoComplete}
@@ -117,7 +121,8 @@ export function PasswordField({
         {value && list.length ? `${met} de ${list.length} regras atendidas` : ''}
       </p>
       {error && (
-        <p id={`${id}-error`} className="text-xs text-error">
+        <p id={`${id}-error`} className="flex items-center gap-1.5 text-xs text-error">
+          <HugeiconsIcon icon={AlertCircleIcon} className="size-3.5 shrink-0" aria-hidden />
           {error}
         </p>
       )}

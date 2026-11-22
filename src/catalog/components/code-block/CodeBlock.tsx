@@ -4,7 +4,7 @@ import { Cancel01Icon, Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
-export type CodeLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'html' | 'css' | 'json' | 'bash' | 'text'
+export type CodeLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'html' | 'css' | 'json' | 'bash' | 'py' | 'text'
 
 export interface CodeFile {
   /** Shown in the tab or the title bar, e.g. "App.tsx". */
@@ -35,7 +35,7 @@ export interface CodeBlockProps {
 
 /* ---------------------------------------------------------------------- */
 /* A tiny tokenizer: good enough to colour JS/TS (with JSX), HTML, CSS,    */
-/* JSON and shell snippets. It never changes the text, only splits it.     */
+/* JSON, Python and shell snippets. It never changes the text, only splits it.     */
 /* ---------------------------------------------------------------------- */
 
 type Kind = 'plain' | 'keyword' | 'string' | 'number' | 'comment' | 'function' | 'type' | 'tag' | 'attr' | 'property' | 'punct' | 'operator'
@@ -344,6 +344,37 @@ function tokenizeBash(src: string): Token[] {
   return s.tokens
 }
 
+const PY_KEYWORDS = new Set(
+  'and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case'.split(' '),
+)
+const PY_LITERALS = new Set(['True', 'False', 'None'])
+
+function tokenizePython(src: string): Token[] {
+  const s = createScanner(src)
+  let after: '' | 'def' | 'class' = ''
+  let m: string | null
+  while (!s.done) {
+    if ((m = s.match(RE.space))) s.emit('plain', m)
+    else if ((m = s.match(/#[^\n]*/y))) s.emit('comment', m)
+    else if ((m = s.match(/[rRbBuUfF]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$))/y))) s.emit('string', m)
+    else if ((m = s.match(/[rRbBuUfF]{0,2}(?:'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?)/y))) s.emit('string', m)
+    else if ((m = s.match(/@[A-Za-z_][\w.]*/y))) s.emit('attr', m)
+    else if ((m = s.match(RE.number))) s.emit('number', m)
+    else if ((m = s.match(/[A-Za-z_]\w*/y))) {
+      const next = s.peekAfter(s.pos + m.length)
+      if (after === 'def') s.emit('function', m)
+      else if (after === 'class') s.emit('type', m)
+      else if (PY_KEYWORDS.has(m) || PY_LITERALS.has(m)) s.emit('keyword', m)
+      else if (next === '(') s.emit(/^[A-Z]/.test(m) ? 'type' : 'function', m)
+      else if (/^[A-Z][a-z]/.test(m)) s.emit('type', m)
+      else s.emit('plain', m)
+      after = m === 'def' ? 'def' : m === 'class' ? 'class' : ''
+    } else if ((m = s.match(/\*\*=?|\/\/=?|->|:=|==|!=|<=|>=|[+\-*/%&|^<>=~]=?/y))) s.emit('operator', m)
+    else s.emit('punct', s.char())
+  }
+  return s.tokens
+}
+
 function tokenize(code: string, lang: CodeLanguage): Token[] {
   if (lang === 'tsx' || lang === 'jsx') return tokenizeJs(code, true)
   if (lang === 'ts' || lang === 'js') return tokenizeJs(code, false)
@@ -351,6 +382,7 @@ function tokenize(code: string, lang: CodeLanguage): Token[] {
   if (lang === 'html') return tokenizeHtml(code)
   if (lang === 'json') return tokenizeJson(code)
   if (lang === 'bash') return tokenizeBash(code)
+  if (lang === 'py') return tokenizePython(code)
   return [['plain', code]]
 }
 
@@ -367,12 +399,12 @@ function toLines(tokens: Token[]): Token[][] {
 }
 
 const extensions: Record<string, CodeLanguage> = {
-  tsx: 'tsx', ts: 'ts', mts: 'ts', jsx: 'jsx', js: 'js', mjs: 'js', cjs: 'js', html: 'html', htm: 'html', css: 'css', json: 'json', sh: 'bash', bash: 'bash',
+  tsx: 'tsx', ts: 'ts', mts: 'ts', jsx: 'jsx', js: 'js', mjs: 'js', cjs: 'js', html: 'html', htm: 'html', css: 'css', json: 'json', sh: 'bash', bash: 'bash', py: 'py', pyw: 'py',
 }
 const languageOf = (name: string): CodeLanguage => extensions[name.split('.').pop()?.toLowerCase() ?? ''] ?? 'text'
 
 const languageLabel: Record<CodeLanguage, string> = {
-  tsx: 'TSX', ts: 'TypeScript', jsx: 'JSX', js: 'JavaScript', html: 'HTML', css: 'CSS', json: 'JSON', bash: 'Terminal', text: 'Texto',
+  tsx: 'TSX', ts: 'TypeScript', jsx: 'JSX', js: 'JavaScript', html: 'HTML', css: 'CSS', json: 'JSON', bash: 'Terminal', py: 'Python', text: 'Texto',
 }
 
 /** "3-5, 8" → {3, 4, 5, 8} */

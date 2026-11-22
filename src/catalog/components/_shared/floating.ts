@@ -120,9 +120,27 @@ export function useDismiss(
 
 /**
  * Where floating layers should be portalled: inside an open modal <dialog>
- * (so they stay above it in the top layer), otherwise <body>.
+ * (so they stay above it in the top layer), otherwise <body>. When the anchor
+ * sits in a part of the page that pins its own theme (a preview set to light
+ * inside a dark app), the layer goes into a `display: contents` wrapper that
+ * carries the same data-theme, so it is not drawn in the page's theme instead.
  */
 export function portalTarget(anchor: HTMLElement | null): HTMLElement | null {
   if (typeof document === 'undefined') return null
-  return (anchor?.closest('dialog[open]') as HTMLElement | null) ?? document.body
+  const dialog = anchor?.closest('dialog[open]') as HTMLElement | null
+  if (dialog) return dialog
+  const scope = anchor?.closest<HTMLElement>('[data-theme]')
+  const theme = scope && scope !== document.documentElement ? scope.dataset.theme : undefined
+  if (!theme) return document.body
+  let root = document.body.querySelector<HTMLElement>(`:scope > [data-portal-theme="${theme}"]`)
+  if (!root) {
+    root = document.createElement('div')
+    root.dataset.portalTheme = theme
+    root.dataset.theme = theme
+    root.style.display = 'contents'
+    // The layer inherits its text colour from <body> (the page theme): take it from the pinned theme instead.
+    root.style.color = 'var(--color-fg)'
+    document.body.appendChild(root)
+  }
+  return root
 }

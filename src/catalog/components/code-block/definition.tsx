@@ -87,7 +87,27 @@ bun add motion @hugeicons/react @hugeicons/core-free-icons
 bun run dev --port 3000
 `
 
-type Example = 'project' | 'html' | 'terminal'
+const python = `from dataclasses import dataclass
+
+
+@dataclass
+class Item:
+    nome: str
+    preco: float
+    quantidade: int = 1
+
+
+def total(itens: list[Item], desconto: float = 0.0) -> float:
+    """Soma o carrinho e aplica o desconto."""
+    soma = sum(i.preco * i.quantidade for i in itens)
+    return round(soma * (1 - desconto), 2)
+
+
+carrinho = [Item("Pão de fermentação natural", 18.5, 2), Item("Café coado", 6.0)]
+print(f"Total: R$ {total(carrinho, 0.1)}")  # 10% de desconto
+`
+
+type Example = 'project' | 'html' | 'terminal' | 'python'
 
 const examples: Record<Example, { files: CodeFile[]; highlight: string; title?: string }> = {
   project: {
@@ -100,6 +120,7 @@ const examples: Record<Example, { files: CodeFile[]; highlight: string; title?: 
   },
   html: { files: [{ name: 'index.html', code: html }], highlight: '12-15' },
   terminal: { files: [{ name: 'instalar.sh', code: terminal }], highlight: '3', title: 'Terminal' },
+  python: { files: [{ name: 'carrinho.py', code: python }], highlight: '12-14' },
 }
 
 interface CodeDemoProps {
@@ -129,6 +150,7 @@ export const codeBlockDefinition = defineComponent<CodeDemoProps>({
         { value: 'project', label: 'Vários arquivos' },
         { value: 'html', label: 'HTML' },
         { value: 'terminal', label: 'Terminal' },
+        { value: 'python', label: 'Python' },
       ],
     },
     showLineNumbers: { type: 'boolean', label: 'Números de linha' },
@@ -141,6 +163,7 @@ export const codeBlockDefinition = defineComponent<CodeDemoProps>({
     { name: 'Vários arquivos', props: { example: 'project' } },
     { name: 'Um arquivo', props: { example: 'html' } },
     { name: 'Terminal', props: { example: 'terminal', showLineNumbers: false } },
+    { name: 'Python', props: { example: 'python' } },
     { name: 'Rolagem para o lado', props: { wrap: false } },
     { name: 'Altura limitada', props: { maxHeight: 240 } },
   ],

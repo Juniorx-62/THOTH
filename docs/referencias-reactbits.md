@@ -140,6 +140,13 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Cartão que se desfaz · `decay-card` | Decay Card (filtro de deslocamento em SVG) |
 | Lente de vidro líquido · `fluid-glass` | Fluid Glass (CSS e SVG; a refração só aparece em navegadores Chromium) |
 | Globo de fotos · `dome-gallery` | Dome Gallery (CSS 3D, sem three.js) |
+| Fluido que segue o cursor · `splash-cursor` | Splash Cursor (fluido de verdade numa grade 64 × 64 na CPU: velocidade, pressão e tinta) |
+| Cartazes voando · `flying-posters` | Flying Posters (CSS 3D) |
+| Pilha de arrastar · `swipe-stack` | Stack |
+| Cartão inclinado com legenda · `tilted-card` | Tilted Card |
+| Cartão de perfil com brilho · `profile-card` | Profile Card |
+| Cartas que quicam · `bounce-cards` | Bounce Cards |
+| Menu esférico · `infinite-menu` | Infinite Menu (CSS 3D, sem three.js) |
 
 ## Já cobertos por peças que existiam
 
@@ -147,7 +154,4 @@ Click Spark (`click-spark`), Magnet (`magnetic-button`), Image Trail (`image-tra
 
 ## O que falta
 
-- **Animações:** Splash Cursor (fluido real; pede simulação de fluidos em WebGL com buffers alternados).
-- **Peças de interface:** Stack, Tilted Card, Infinite Menu, Profile Card, Flying Posters e Bounce Cards. Stack, Tilted Card, Profile Card e Bounce Cards se parecem muito com Pilha de cartões, Tilt 3D, Holo Card e Leque de cartões, que já existem; Infinite Menu é parente do Globo de fotos.
-- **Fundos:** nenhum pendente.
-- **Fora de escopo ([0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)):** Model Viewer e Lanyard em 3D, que dependem de three.js, rapier e de um modelo GLB.
+Nada, além do que ficou fora de escopo por decisão ([0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)): Model Viewer e Lanyard em 3D, que dependem de three.js, rapier e de um modelo GLB.

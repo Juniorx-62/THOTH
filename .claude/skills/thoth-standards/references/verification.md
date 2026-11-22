@@ -89,7 +89,7 @@ function contrast(el) {
 **Verificação de acessibilidade em qualquer parte da página** (só no servidor de desenvolvimento, que serve os módulos do projeto):
 
 ```js
-const { auditElement } = await import('/src/features/library/a11y-check.ts')
+const { auditElement } = await import('/src/lib/a11y-check.ts')
 auditElement(document.querySelector('main')).map((i) => `${i.severity} · ${i.rule} · ${i.element}`)
 ```
 

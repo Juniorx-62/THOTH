@@ -9,7 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowDown01Icon, ArrowRight02Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons'
 
@@ -97,7 +97,7 @@ export function NavigationMenu({
   className,
 }: NavigationMenuProps) {
   const base = useId()
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionConfig() ?? false
   const rootRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const [openId, setOpenId] = useState<string | null>(defaultOpen ?? null)
@@ -400,20 +400,27 @@ export function NavigationMenu({
                       className="absolute inset-x-0 top-full z-50 px-2 pt-1.5 @max-3xl/nav:hidden"
                     >
                       <div
-                        className="grid gap-1 rounded-xl border border-border-strong bg-surface-overlay p-2 shadow-lg"
+                        className="relative grid gap-1 p-2"
                         style={{
                           gridTemplateColumns: `repeat(${item.columns.length}, minmax(0, 1fr))${item.featured ? ' minmax(0, 0.85fr)' : ''}`,
                         }}
                       >
+                        {/* One shared backdrop for every panel: moving between items makes it grow or shrink to the new panel instead of cutting. */}
+                        <motion.span
+                          aria-hidden
+                          layoutId={`${base}-panel-surface`}
+                          transition={reduce ? { duration: 0 } : { duration: 0.22, ease: [0.2, 0, 0, 1] }}
+                          className="pointer-events-none absolute inset-0 rounded-xl border border-border-strong bg-surface-overlay shadow-lg"
+                        />
                         {item.columns.map((col, ci) => (
-                          <div key={col.title ?? ci} className="flex min-w-0 flex-col gap-1 p-1">
+                          <div key={col.title ?? ci} className="relative flex min-w-0 flex-col gap-1 p-1">
                             {col.title && (
                               <p className="px-2 pt-1 pb-1 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">{col.title}</p>
                             )}
                             <ul className="flex flex-col gap-0.5">{col.links.map((l) => linkRow(l, false))}</ul>
                           </div>
                         ))}
-                        {item.featured && <div className="min-w-0 p-1">{featureCard(item.featured, false)}</div>}
+                        {item.featured && <div className="relative min-w-0 p-1">{featureCard(item.featured, false)}</div>}
                       </div>
                     </motion.div>
                   )}

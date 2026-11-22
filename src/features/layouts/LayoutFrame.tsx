@@ -65,7 +65,7 @@ export function LayoutFrame({
         data-theme={theme}
         inert={!interactive || undefined}
         className={cn(
-          'absolute top-0 left-1/2 rounded-lg border border-border-strong bg-background font-sans text-fg shadow-lg',
+          'absolute top-0 left-1/2 rounded-lg bg-background font-sans text-fg shadow-lg ring-1 ring-border-strong ring-inset',
           interactive ? 'overflow-y-auto' : 'still-preview overflow-hidden',
         )}
         style={{ width, height, transformOrigin: 'top center', visibility: 'hidden' }}

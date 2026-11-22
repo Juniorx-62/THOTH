@@ -570,6 +570,8 @@ export default function App() {
   if (kind === 'css') {
     const markup = def.html?.(params) ?? cssMarkup(code)
     const css = stripMarkupComment(code)
+    // Photos the stylesheet or the sample markup point to ship too.
+    const assets = publicAssets([...new Set([...assetUrls(css), ...assetUrls(markup ?? '')])])
     const tokens = tokenBlock(css)
     const fileCss = `${tokens ? `${tokens}\n` : ''}${css}\n`
     const example = markup
@@ -599,9 +601,9 @@ export default function App() {
         { path: 'src/App.tsx', label: 'Exemplo (App.tsx)', role: 'example', code: example },
         ...reactProject({ slug, title: def.name, packages: [], tailwind: false }),
       ],
-      assets: [],
-      dependencies: npmDeps([]),
-      steps: [`Importe ${def.id}.css uma vez (ex.: no componente que o usa).`, markup ? 'Use a marcação do exemplo, com className.' : 'Aplique as classes nos seus elementos.'],
+      assets,
+      dependencies: [...npmDeps([]), ...assetDep(assets)],
+      steps: [`Importe ${def.id}.css uma vez (ex.: no componente que o usa).`, markup ? 'Use a marcação do exemplo, com className.' : 'Aplique as classes nos seus elementos.', ...(assets.length ? ['As fotos do exemplo vêm no .zip (pasta public/): troque pelas suas.'] : [])],
       portability: markup ? 'portable' : 'adaptable',
       notes: [
         ...(tokens ? ['Os tokens do THOTH usados (cores, curvas) vêm no topo do CSS, com os valores dos dois temas.'] : []),
@@ -636,6 +638,8 @@ export async function animationHtml(def: AnimationDefinition, params: AnimationP
   const tokens = tokenBlock(css)
   const fileCss = `${tokens ? `${tokens}\n` : ''}${css}\n`
   const body = markup ? fillPlaceholders(markup) : `<p>Aplique as classes de ${def.id}.css nos seus elementos.</p>`
+  // A plain HTML page: the photos sit next to it, at the same absolute paths the stylesheet uses (/fotos/…).
+  const assets: ExportAsset[] = [...new Set([...assetUrls(css), ...assetUrls(markup ?? '')])].map((url) => ({ path: url.slice(1), url }))
   const page = [
     '<!doctype html>',
     '<html lang="pt-BR">',
@@ -660,9 +664,9 @@ export async function animationHtml(def: AnimationDefinition, params: AnimationP
       { path: `${def.id}.css`, label: 'CSS', role: 'style', code: fileCss },
       { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
     ],
-    assets: [],
-    dependencies: [],
-    steps: [`Copie ${def.id}.css para a sua folha de estilos.`, markup ? 'Use a marcação da página de exemplo.' : 'Aplique as classes nos seus elementos.'],
+    assets,
+    dependencies: assetDep(assets),
+    steps: [`Copie ${def.id}.css para a sua folha de estilos.`, markup ? 'Use a marcação da página de exemplo.' : 'Aplique as classes nos seus elementos.', ...(assets.length ? ['As fotos do exemplo vêm no .zip (pasta public/): troque pelas suas.'] : [])],
     portability: markup ? 'portable' : 'adaptable',
     notes: tokens ? ['Os tokens do THOTH usados vêm no topo do CSS (tema escuro e claro): troque pelos do seu projeto se quiser.'] : [],
     slug: `animation-html-${def.id}`,

@@ -58,7 +58,8 @@ export function BlobCursor({
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
-    target.current = { x: e.clientX - r.left, y: e.clientY - r.top }
+    const k = r.width / (e.currentTarget.offsetWidth || r.width)
+    target.current = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
     if (layer.current) layer.current.style.opacity = '1'
   }
 

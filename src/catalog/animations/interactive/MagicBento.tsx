@@ -34,8 +34,9 @@ export function MagicBento({
     if (reduce || e.pointerType !== 'mouse' || !grid.current) return
     grid.current.querySelectorAll<HTMLElement>('[data-tile]').forEach((t) => {
       const r = t.getBoundingClientRect()
-      t.style.setProperty('--mx', `${e.clientX - r.left}px`)
-      t.style.setProperty('--my', `${e.clientY - r.top}px`)
+      const k = r.width / (t.offsetWidth || r.width)
+      t.style.setProperty('--mx', `${(e.clientX - r.left) / k}px`)
+      t.style.setProperty('--my', `${(e.clientY - r.top) / k}px`)
     })
   }
   return (

@@ -12,16 +12,16 @@ export interface FlyingPostersProps {
 }
 
 const POSTERS = [
-  { title: 'Verão 2027', src: '/fotos/colecoes/verao-2027.webp' },
-  { title: 'Linha praia', src: '/fotos/colecoes/linha-praia.webp' },
-  { title: 'Fitness', src: '/fotos/colecoes/fitness.webp' },
-  { title: 'Acessórios', src: '/fotos/colecoes/acessorios.webp' },
-  { title: 'Básicos', src: '/fotos/colecoes/basicos.webp' },
-  { title: 'Calçados', src: '/fotos/colecoes/calcados.webp' },
-  { title: 'Infantil', src: '/fotos/colecoes/infantil.webp' },
-  { title: 'Liquidação', src: '/fotos/colecoes/liquidacao.webp' },
-  { title: 'Padaria', src: '/fotos/lugares/padaria-paes.webp' },
-  { title: 'Lençóis', src: '/fotos/viagens/lencois-maranhenses-p.webp' },
+  { title: 'Aurora', src: '/fotos/premium/aurora-montanhas.webp' },
+  { title: 'Costa', src: '/fotos/premium/costa-turquesa.webp' },
+  { title: 'Dolomitas', src: '/fotos/premium/lago-dolomitas.webp' },
+  { title: 'Neon', src: '/fotos/premium/cidade-neon.webp' },
+  { title: 'Relógio', src: '/fotos/premium/relogio-escuro.webp' },
+  { title: 'Claraboia', src: '/fotos/premium/claraboia-oval.webp' },
+  { title: 'Recife', src: '/fotos/premium/recife-aereo.webp' },
+  { title: 'Fone', src: '/fotos/premium/fone-amarelo.webp' },
+  { title: 'Tóquio', src: '/fotos/premium/toquio-neon.webp' },
+  { title: 'Alpes', src: '/fotos/premium/lago-alpino.webp' },
 ]
 
 /**

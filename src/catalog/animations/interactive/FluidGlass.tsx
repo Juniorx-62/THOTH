@@ -42,9 +42,10 @@ export function FluidGlass({
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== 'mouse' || !box.current) return
         const r = box.current.getBoundingClientRect()
+        const k = r.width / (box.current.offsetWidth || r.width)
         const s = live.current
-        s.tx = e.clientX - r.left
-        s.ty = e.clientY - r.top
+        s.tx = (e.clientX - r.left) / k
+        s.ty = (e.clientY - r.top) / k
         if (!s.on) {
           s.on = true
           s.x = s.tx

@@ -27,8 +27,9 @@ export function Crosshair({
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
-    const x = Math.round(e.clientX - r.left)
-    const y = Math.round(e.clientY - r.top)
+    const k = r.width / (e.currentTarget.offsetWidth || r.width)
+    const x = Math.round((e.clientX - r.left) / k)
+    const y = Math.round((e.clientY - r.top) / k)
     if (layer.current) layer.current.style.opacity = '1'
     if (h.current) h.current.style.transform = `translateY(${y}px)`
     if (v.current) v.current.style.transform = `translateX(${x}px)`

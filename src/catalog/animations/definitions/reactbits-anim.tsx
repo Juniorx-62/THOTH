@@ -1,6 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
+import { FILL_SCENE, heroScene, photoScene, photoStage } from './scenes'
 import { lazySource } from './code-defaults'
 import { BlobCursor } from '../interactive/BlobCursor'
 import { CubeGrid } from '../interactive/CubeGrid'
@@ -30,7 +31,7 @@ export const glareHover = defineAnimation({
   id: 'glare-hover',
   name: 'Reflexo ao passar o mouse',
   description:
-    'Um reflexo de luz atravessa o cartão na diagonal quando o mouse entra (ou quando ele recebe o foco do teclado). Dá brilho a cartões de produto e de plano sem tirar a atenção do conteúdo.',
+    'Um reflexo de luz atravessa o cartão de produto na diagonal quando o mouse entra (ou quando ele recebe o foco do teclado). Foto, preço e botão ficam intactos; só um transform se move.',
   category: 'hover',
   tags: ['reflexo', 'brilho', 'cartão', 'glare', 'css', 'foco'],
   addedAt: ADDED,
@@ -43,46 +44,80 @@ export const glareHover = defineAnimation({
   },
   ...fromCss({
     html: () => `<a class="glare-card" href="#">
-  <span class="glare-card__eyebrow">Plano anual</span>
-  <span class="glare-card__title">Studio completo</span>
-  <span class="glare-card__text">R$ 899,00 por ano</span>
+  <span class="glare-card__media">
+    <span class="glare-card__badge">Mais vendido</span>
+  </span>
+  <span class="glare-card__body">
+    <span class="glare-card__eyebrow">Áudio · edição 2027</span>
+    <span class="glare-card__title">Fone Aurora Pro</span>
+    <span class="glare-card__text">Cancelamento de ruído e 40 horas de bateria.</span>
+    <span class="glare-card__row">
+      <span class="glare-card__price">R$ 1.299</span>
+      <span class="glare-card__cta">Comprar</span>
+    </span>
+  </span>
 </a>`,
-    css: (p) => `/* Reflexo ao passar o mouse: uma faixa de luz cruza o cartão uma vez. */
+    css: (p) => `/* Reflexo ao passar o mouse: uma faixa de luz inclinada cruza o cartão (só transform). */
 .glare-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
   width: min(300px, 100%);
   box-sizing: border-box;
-  padding: 20px;
   overflow: hidden;
   border: 1px solid var(--color-border-strong, #363531);
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--color-surface-elevated, #191917);
   color: var(--color-fg, #EDEBE5);
   text-decoration: none;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.28);
+}
+.glare-card__media { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--color-muted, #222) url("/fotos/premium/fone-escuro.webp") center / cover no-repeat; }
+.glare-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+.glare-card__body { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+.glare-card__eyebrow { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-subtle, #86847C); }
+.glare-card__title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+.glare-card__text { font-size: 0.8125rem; line-height: 1.45; color: var(--color-fg-muted, #A19F97); }
+.glare-card__row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.glare-card__price { font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.glare-card__cta {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--color-primary, #4D6BFF);
+  color: var(--color-primary-fg, #fff);
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 .glare-card::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: -10%;
+  bottom: -10%;
+  left: -70%;
+  width: 55%;
   pointer-events: none;
-  background: linear-gradient(${p.angle}deg, transparent 40%, rgb(255 255 255 / ${p.strength}) 50%, transparent 60%);
-  background-size: 250% 100%;
-  background-position: 100% 0;
-  background-repeat: no-repeat;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / ${p.strength}), transparent);
+  transform: translateX(0) skewX(${90 - Number(p.angle)}deg);
+  will-change: transform;
 }
 .glare-card:hover::after,
 .glare-card:focus-visible::after {
-  background-position: -50% 0;
-  transition: background-position ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms;
+  transform: translateX(520%) skewX(${90 - Number(p.angle)}deg);
+  transition: transform ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms;
 }
-.glare-card__eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-subtle, #86847C); }
-.glare-card__title { font-size: 1.25rem; font-weight: 600; }
-.glare-card__text { font-size: 0.875rem; color: var(--color-fg-muted, #A19F97); }
 @media (prefers-reduced-motion: reduce) {
-  .glare-card:hover::after, .glare-card:focus-visible::after { transition: none; background-position: 100% 0; }
+  .glare-card:hover::after, .glare-card:focus-visible::after { transition: none; transform: translateX(0) skewX(${90 - Number(p.angle)}deg); }
 }`,
   }),
   reference: { label: 'React Bits: Glare Hover', url: 'https://reactbits.dev/animations/glare-hover' },
@@ -220,6 +255,8 @@ export const blobCursor = defineAnimation({
   ...fromFile({
     source: blobCursorSource,
     Component: BlobCursor,
+    Frame: photoScene('/fotos/premium/costa-turquesa.webp'),
+    stage: () => photoStage({"eyebrow":"Ao vivo","title":"A superfície acompanha o seu gesto","text":"Bolhas macias se derretem sob o cursor.","primary":"Explorar","secondary":"Como funciona"}),
     props: (p) => ({ blobs: Number(p.blobs), size: Number(p.size), follow: Number(p.follow) }),
   }),
   reference: { label: 'React Bits: Blob Cursor', url: 'https://reactbits.dev/animations/blob-cursor' },
@@ -271,7 +308,9 @@ export const crosshair = defineAnimation({
   defaults: { duration: 0, delay: 0, easing: 'linear', coordinates: true },
   settings: [],
   controls: { coordinates: { type: 'boolean', label: 'Mostrar coordenadas' } },
-  ...fromFile({ source: crosshairSource, Component: Crosshair, props: (p) => ({ coordinates: Boolean(p.coordinates) }) }),
+  ...fromFile({ source: crosshairSource, Component: Crosshair,
+    Frame: photoScene('/fotos/premium/claraboia-oval.webp'),
+    stage: () => photoStage({"eyebrow":"Modo precisão","title":"Alinhe cada detalhe","text":"Linhas e coordenadas seguem o cursor.","primary":"Abrir o editor","secondary":"Atalhos"}), props: (p) => ({ coordinates: Boolean(p.coordinates) }) }),
   reference: { label: 'React Bits: Crosshair', url: 'https://reactbits.dev/animations/crosshair' },
 })
 
@@ -323,7 +362,9 @@ export const pixelTrail = defineAnimation({
   defaults: { duration: 600, delay: 0, easing: 'linear', pixel: 16 },
   settings: ['duration'],
   controls: { pixel: { type: 'number', label: 'Tamanho do pixel', min: 6, max: 40, step: 2, unit: 'px' } },
-  ...fromFile({ source: pixelTrailSource, Component: PixelTrail, props: (p) => ({ pixel: Number(p.pixel), fade: p.duration }) }),
+  ...fromFile({ source: pixelTrailSource, Component: PixelTrail,
+    Frame: photoScene('/fotos/premium/toquio-neon.webp'),
+    stage: () => photoStage({"eyebrow":"Rastro","title":"Cada passo deixa um pixel","text":"Quadrados acendem e se apagam.","primary":"Experimentar","secondary":"Ver código"}), props: (p) => ({ pixel: Number(p.pixel), fade: p.duration }) }),
   reference: { label: 'React Bits: Pixel Trail', url: 'https://reactbits.dev/animations/pixel-trail' },
 })
 
@@ -348,7 +389,9 @@ export const ribbons = defineAnimation({
     length: { type: 'number', label: 'Comprimento', min: 8, max: 60 },
     width: { type: 'number', label: 'Espessura', min: 2, max: 24, unit: 'px' },
   },
-  ...fromFile({ source: ribbonsSource, Component: Ribbons, props: (p) => ({ count: Number(p.count), length: Number(p.length), width: Number(p.width) }) }),
+  ...fromFile({ source: ribbonsSource, Component: Ribbons,
+    Frame: photoScene('/fotos/premium/lago-alpino.webp'),
+    stage: () => photoStage({"eyebrow":"Fluxo","title":"Fitas de luz no fim da tarde","text":"Correntes de pontos seguem o mouse.","primary":"Começar","secondary":"Galeria"}), props: (p) => ({ count: Number(p.count), length: Number(p.length), width: Number(p.width) }) }),
   reference: { label: 'React Bits: Ribbons', url: 'https://reactbits.dev/animations/ribbons' },
 })
 
@@ -374,7 +417,9 @@ export const metaBalls = defineAnimation({
     count: { type: 'number', label: 'Bolhas', min: 1, max: 10 },
     size: { type: 'number', label: 'Tamanho', min: 0.05, max: 0.25, step: 0.01 },
   },
-  ...fromFile({ source: metaBallsSource, Component: MetaBalls, props: (p) => ({ count: Number(p.count), size: Number(p.size) }), paused: 'paused' }),
+  ...fromFile({ source: metaBallsSource, Component: MetaBalls,
+    Frame: heroScene({ eyebrow: 'Fluido', title: 'Formas que se fundem ao se tocar', text: 'Bolhas de luz com o mouse como mais uma.', primary: 'Descobrir', secondary: 'Ver código' }),
+    stage: () => ({ className: FILL_SCENE }), props: (p) => ({ count: Number(p.count), size: Number(p.size) }), paused: 'paused' }),
   reference: { label: 'React Bits: Meta Balls', url: 'https://reactbits.dev/animations/meta-balls' },
 })
 
@@ -398,7 +443,9 @@ export const swarmCursor = defineAnimation({
     count: { type: 'number', label: 'Partículas', min: 10, max: 200, step: 10 },
     pull: { type: 'number', label: 'Atração', min: 0.2, max: 3, step: 0.1 },
   },
-  ...fromFile({ source: swarmCursorSource, Component: SwarmCursor, props: (p) => ({ count: Number(p.count), pull: Number(p.pull) }) }),
+  ...fromFile({ source: swarmCursorSource, Component: SwarmCursor,
+    Frame: photoScene('/fotos/premium/cidade-neon.webp'),
+    stage: () => photoStage({"eyebrow":"Vaga-lumes","title":"Luzes que seguem você pela cidade","text":"Um enxame persegue o mouse.","primary":"Entrar","secondary":"Ver o mapa"}), props: (p) => ({ count: Number(p.count), pull: Number(p.pull) }) }),
   reference: { label: 'React Bits: Swarm Cursor', url: 'https://reactbits.dev/animations/swarm-cursor' },
 })
 
@@ -443,6 +490,8 @@ export const ghostCursor = defineAnimation({
     linger: { type: 'number', label: 'Quanto o rastro dura', min: 0.5, max: 0.98, step: 0.01 },
     size: { type: 'number', label: 'Tamanho do brilho', min: 20, max: 140, step: 5, unit: 'px' },
   },
-  ...fromFile({ source: ghostCursorSource, Component: GhostCursor, props: (p) => ({ linger: Number(p.linger), size: Number(p.size) }) }),
+  ...fromFile({ source: ghostCursorSource, Component: GhostCursor,
+    Frame: photoScene('/fotos/premium/aurora-montanhas.webp'),
+    stage: () => photoStage({"eyebrow":"Noite clara","title":"Um sopro de luz ao seu toque","text":"O brilho some devagar, como névoa.","primary":"Ver a aurora","secondary":"Saiba mais"}), props: (p) => ({ linger: Number(p.linger), size: Number(p.size) }) }),
   reference: { label: 'React Bits: Ghost Cursor', url: 'https://reactbits.dev/animations/ghost-cursor' },
 })

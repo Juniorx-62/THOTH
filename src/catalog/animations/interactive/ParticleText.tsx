@@ -157,7 +157,8 @@ export function ParticleText({
 
   const local = (e: { clientX: number; clientY: number; currentTarget: HTMLCanvasElement }) => {
     const r = e.currentTarget.getBoundingClientRect()
-    return { x: e.clientX - r.left, y: e.clientY - r.top }
+    const k = r.width / (e.currentTarget.offsetWidth || r.width)
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
   }
   return (
     <div className={`grid max-w-full place-items-center ${className}`}>

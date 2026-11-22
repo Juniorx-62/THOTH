@@ -14,24 +14,26 @@ export interface MaskRevealProps {
 }
 
 /**
- * Two photos stacked: the second shows only inside a round window that trails
- * the pointer with a soft lag and swells when the pointer arrives. The window
- * is a clip-path on the top photo written straight to the DOM in a frame loop
- * that runs only while the window is moving; nothing is stored in React state
- * and no layout property changes. The photos carry their own alt text for the
- * first picture; the reveal is decoration. Without a mouse, or with reduced
- * motion, the second photo is shown whole next to the first as a still.
+ * A photo card with a lens: the second photo shows only inside a round window
+ * that trails the pointer with a soft lag and swells when the pointer arrives,
+ * with a thin ring marking its edge. The window is a clip-path on the top
+ * photo and the ring a transform, both written straight to the DOM in a frame
+ * loop that runs only while they move; nothing is stored in React state and no
+ * layout property changes. The first photo has its alt text and the card its
+ * caption; the reveal is decoration. Without a mouse, or with reduced motion,
+ * the second photo shows as a still on the right half.
  */
 export function MaskReveal({
   radius = 90,
   follow = 0.14,
-  base = '/fotos/viagens/lencois-maranhenses.webp',
-  reveal = '/fotos/viagens/fernando-de-noronha.webp',
+  base = '/fotos/premium/lago-alpino.webp',
+  reveal = '/fotos/premium/aurora-montanhas.webp',
   className = '',
 }: MaskRevealProps) {
   const reduce = useReducedMotionConfig() ?? false
   const box = useRef<HTMLDivElement>(null)
   const top = useRef<HTMLImageElement>(null)
+  const ring = useRef<HTMLSpanElement>(null)
   const s = useRef({ x: 0, y: 0, tx: 0, ty: 0, r: 0, tr: 0, frame: 0 })
 
   const run = () => {
@@ -40,6 +42,10 @@ export function MaskReveal({
     v.y += (v.ty - v.y) * follow
     v.r += (v.tr - v.r) * 0.16
     if (top.current) top.current.style.clipPath = `circle(${Math.max(0, v.r).toFixed(1)}px at ${v.x.toFixed(1)}px ${v.y.toFixed(1)}px)`
+    if (ring.current) {
+      ring.current.style.transform = `translate(${(v.x - radius).toFixed(1)}px, ${(v.y - radius).toFixed(1)}px) scale(${(Math.max(0, v.r) / radius).toFixed(3)})`
+      ring.current.style.opacity = v.r > 2 ? '1' : '0'
+    }
     const moving = Math.abs(v.tx - v.x) + Math.abs(v.ty - v.y) + Math.abs(v.tr - v.r) > 0.4
     v.frame = moving ? requestAnimationFrame(run) : 0
   }
@@ -48,39 +54,53 @@ export function MaskReveal({
   }
 
   return (
-    <div
-      ref={box}
-      onPointerMove={(e) => {
-        if (reduce || e.pointerType !== 'mouse' || !box.current) return
-        const r = box.current.getBoundingClientRect()
-        const v = s.current
-        v.tx = e.clientX - r.left
-        v.ty = e.clientY - r.top
-        if (v.tr === 0) {
-          v.x = v.tx
-          v.y = v.ty
-        }
-        v.tr = radius
-        kick()
-      }}
-      onPointerLeave={() => {
-        s.current.tr = 0
-        kick()
-      }}
-      className={`relative aspect-[4/3] w-[min(420px,100%)] max-w-full overflow-hidden rounded-2xl border border-border-strong bg-muted shadow-lg ${className}`}
-    >
-      <img src={base} alt="Dunas e lagoas dos Lençóis Maranhenses" draggable={false} className="absolute inset-0 size-full object-cover" />
-      <img
-        ref={top}
-        src={reveal}
-        alt=""
-        draggable={false}
-        className="pointer-events-none absolute inset-0 size-full object-cover"
-        style={{ clipPath: reduce ? 'inset(0 0 0 50%)' : 'circle(0px at 50% 50%)' }}
-      />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-4 text-sm font-medium text-white">
-        Passe o mouse: Noronha aparece dentro da lente
-      </span>
+    <div className={`w-[min(440px,100%)] max-w-full rounded-3xl bg-surface-elevated p-2 shadow-xl ring-1 ring-fg/10 ${className}`}>
+      <div
+        ref={box}
+        onPointerMove={(e) => {
+          if (reduce || e.pointerType !== 'mouse' || !box.current) return
+          const r = box.current.getBoundingClientRect()
+          const k = r.width / (box.current.offsetWidth || r.width)
+          const v = s.current
+          v.tx = (e.clientX - r.left) / k
+          v.ty = (e.clientY - r.top) / k
+          if (v.tr === 0) {
+            v.x = v.tx
+            v.y = v.ty
+          }
+          v.tr = radius
+          kick()
+        }}
+        onPointerLeave={() => {
+          s.current.tr = 0
+          kick()
+        }}
+        className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted"
+      >
+        <img src={base} alt="Lago de montanha ao entardecer, com o céu rosado refletido na água" draggable={false} className="absolute inset-0 size-full object-cover" />
+        <img
+          ref={top}
+          src={reveal}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute inset-0 size-full object-cover"
+          style={{ clipPath: reduce ? 'inset(0 0 0 50%)' : 'circle(0px at 50% 50%)' }}
+        />
+        <span
+          ref={ring}
+          aria-hidden
+          className="pointer-events-none absolute top-0 left-0 rounded-full border border-white/80 opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_8px_30px_rgb(0_0_0/0.35)] will-change-transform"
+          style={{ width: radius * 2, height: radius * 2 }}
+        />
+        <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20">
+          <span aria-hidden className="size-1.5 rounded-full bg-amber-300" /> Entardecer
+        </span>
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20">Passe o mouse</span>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/25 to-transparent px-4 pt-10 pb-4 text-white">
+          <p className="m-0 text-md font-semibold tracking-tight">Duas luzes, um só lugar</p>
+          <p className="m-0 mt-0.5 text-xs text-white/75">A lente revela a aurora que vem depois do pôr do sol.</p>
+        </div>
+      </div>
     </div>
   )
 }

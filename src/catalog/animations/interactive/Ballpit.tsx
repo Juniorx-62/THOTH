@@ -174,7 +174,8 @@ export function Ballpit({
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse') return
         const r = e.currentTarget.getBoundingClientRect()
-        live.current.pointer = { x: e.clientX - r.left, y: e.clientY - r.top }
+        const k = r.width / (e.currentTarget.offsetWidth || r.width)
+        live.current.pointer = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
       }}
       onPointerLeave={() => (live.current.pointer = null)}
       className={`block aspect-video w-[min(560px,100%)] max-w-full rounded-2xl border border-border bg-surface text-primary ${className}`}

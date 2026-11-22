@@ -30,8 +30,9 @@ export function OutlineLetters({
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || !fill.current) return
     const r = e.currentTarget.getBoundingClientRect()
-    fill.current.style.setProperty('--x', `${e.clientX - r.left}px`)
-    fill.current.style.setProperty('--y', `${e.clientY - r.top}px`)
+    const k = r.width / (e.currentTarget.offsetWidth || r.width)
+    fill.current.style.setProperty('--x', `${(e.clientX - r.left) / k}px`)
+    fill.current.style.setProperty('--y', `${(e.clientY - r.top) / k}px`)
     fill.current.style.setProperty('--r', `${reach}px`)
   }
   const leave = () => fill.current?.style.setProperty('--r', '0px')

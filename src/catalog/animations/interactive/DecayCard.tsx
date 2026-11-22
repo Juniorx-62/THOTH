@@ -20,10 +20,10 @@ export interface DecayCardProps {
  */
 export function DecayCard({
   strength = 40,
-  image = '/fotos/viagens/lencois-maranhenses.webp',
+  image = '/fotos/premium/lago-dolomitas.webp',
   children = (
     <>
-      <p className="text-md font-semibold text-fg">Lençóis Maranhenses</p>
+      <p className="text-md font-semibold text-fg">Dolomitas ao entardecer</p>
       <p className="mt-1 text-sm text-fg-muted">Chegue perto para desfazer a foto.</p>
     </>
   ),

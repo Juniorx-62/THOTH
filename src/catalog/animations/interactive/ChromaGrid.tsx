@@ -10,12 +10,12 @@ export interface ChromaGridProps {
 }
 
 const CARDS = [
-  { name: 'Marina Duarte', role: 'Design de produto', photo: '/fotos/pessoas/marina.webp', tone: 'var(--color-chart-1)' },
-  { name: 'Bruno Ferraz', role: 'Engenharia', photo: '/fotos/pessoas/bruno.webp', tone: 'var(--color-chart-2)' },
-  { name: 'Larissa Moreira', role: 'Pesquisa', photo: '/fotos/pessoas/larissa.webp', tone: 'var(--color-chart-3)' },
-  { name: 'Thiago Rangel', role: 'Dados', photo: '/fotos/pessoas/thiago.webp', tone: 'var(--color-chart-4)' },
-  { name: 'Elisa Prado', role: 'Conteúdo', photo: '/fotos/pessoas/elisa.webp', tone: 'var(--color-chart-5)' },
-  { name: 'Rafael Nogueira', role: 'Suporte', photo: '/fotos/pessoas/rafael.webp', tone: 'var(--color-chart-1)' },
+  { name: 'Ana Duarte', role: 'Design de produto', photo: '/fotos/premium/retrato-ana.webp', tone: 'var(--color-chart-1)' },
+  { name: 'Caio Ferraz', role: 'Engenharia', photo: '/fotos/premium/retrato-caio.webp', tone: 'var(--color-chart-2)' },
+  { name: 'Clara Moreira', role: 'Pesquisa', photo: '/fotos/premium/retrato-clara.webp', tone: 'var(--color-chart-3)' },
+  { name: 'Leo Rangel', role: 'Dados', photo: '/fotos/premium/retrato-leo.webp', tone: 'var(--color-chart-4)' },
+  { name: 'Bia Prado', role: 'Conteúdo', photo: '/fotos/premium/retrato-bia.webp', tone: 'var(--color-chart-5)' },
+  { name: 'Rafael Nogueira', role: 'Suporte', photo: '/fotos/premium/retrato-rafael.webp', tone: 'var(--color-chart-1)' },
 ]
 
 function Grid({ count }: { count: number }) {
@@ -55,8 +55,9 @@ export function ChromaGrid({
   const move = (e: React.PointerEvent) => {
     if (reduce || e.pointerType !== 'mouse' || !box.current) return
     const r = box.current.getBoundingClientRect()
-    box.current.style.setProperty('--x', `${e.clientX - r.left - 12}px`)
-    box.current.style.setProperty('--y', `${e.clientY - r.top - 12}px`)
+    const k = r.width / (box.current.offsetWidth || r.width)
+    box.current.style.setProperty('--x', `${(e.clientX - r.left) / k - 12}px`)
+    box.current.style.setProperty('--y', `${(e.clientY - r.top) / k - 12}px`)
     box.current.dataset.active = ''
   }
   const mask = 'radial-gradient(circle var(--r) at var(--x, -999px) var(--y, -999px), #000 0, #000 20%, transparent 75%)'

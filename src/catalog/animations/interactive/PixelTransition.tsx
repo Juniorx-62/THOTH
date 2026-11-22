@@ -24,8 +24,24 @@ const turn = (i: number, n: number) => ((i * 7919) % n) / n
  * faces simply cross-fade.
  */
 export function PixelTransition({
-  front = <span className="text-xl font-semibold">Passe o mouse</span>,
-  back = <span className="text-xl font-semibold">Olá, Ana!</span>,
+  front = (
+    <span className="absolute inset-0 block">
+      <img src="/fotos/premium/relogio-escuro.webp" alt="Relógio de aço escuro sobre fundo preto" draggable={false} className="absolute inset-0 size-full object-cover" />
+      <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
+      <span className="absolute inset-x-0 bottom-0 block p-5 text-left text-white">
+        <span className="block text-2xs font-medium tracking-widest text-white/70 uppercase">Coleção 2027</span>
+        <span className="block text-xl font-semibold tracking-tight">Relógio Aurora</span>
+      </span>
+    </span>
+  ),
+  back = (
+    <span className="absolute inset-0 flex flex-col justify-end gap-3 bg-surface-elevated p-5 text-left text-fg">
+      <span className="block text-2xs font-medium tracking-widest text-fg-muted uppercase">Detalhes</span>
+      <span className="block text-2xl font-semibold tracking-tight tabular-nums">R$ 2.490</span>
+      <span className="block text-sm text-fg-muted">Aço escovado, vidro de safira e 100 m de resistência à água.</span>
+      <span className="inline-flex h-control-md items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-fg">Comprar agora</span>
+    </span>
+  ),
   grid = 8,
   duration = 0.6,
   className = '',
@@ -55,12 +71,12 @@ export function PixelTransition({
       onFocus={() => set(true)}
       onBlur={() => set(false)}
       onClick={(e) => e.detail > 0 && (e.nativeEvent as PointerEvent).pointerType !== 'mouse' && set(!on)}
-      className={`relative grid size-56 place-items-center overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated text-fg ${className}`}
+      className={`relative block aspect-[4/5] w-60 max-w-full overflow-hidden rounded-3xl bg-surface-elevated text-fg shadow-xl ring-1 ring-fg/10 ${className}`}
     >
-      <motion.span animate={{ opacity: reduce ? (face ? 0 : 1) : face ? 0 : 1 }} transition={{ duration: reduce ? 0.2 : 0 }} className="col-start-1 row-start-1">
+      <motion.span animate={{ opacity: reduce ? (face ? 0 : 1) : face ? 0 : 1 }} transition={{ duration: reduce ? 0.2 : 0 }} className="absolute inset-0">
         {front}
       </motion.span>
-      <motion.span animate={{ opacity: face ? 1 : 0 }} transition={{ duration: reduce ? 0.2 : 0 }} className="col-start-1 row-start-1 text-primary-emphasis">
+      <motion.span animate={{ opacity: face ? 1 : 0 }} transition={{ duration: reduce ? 0.2 : 0 }} className="absolute inset-0">
         {back}
       </motion.span>
       {!reduce && runs > 0 && (

@@ -2,20 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotionConfig } from 'motion/react'
 
 const PHOTOS = [
-  '/fotos/colecoes/verao-2027.webp',
-  '/fotos/colecoes/linha-praia.webp',
-  '/fotos/colecoes/fitness.webp',
-  '/fotos/colecoes/acessorios.webp',
-  '/fotos/colecoes/basicos.webp',
-  '/fotos/colecoes/calcados.webp',
-  '/fotos/colecoes/infantil.webp',
-  '/fotos/colecoes/liquidacao.webp',
-  '/fotos/produtos/relogio-p.webp',
-  '/fotos/produtos/oculos-de-sol-p.webp',
-  '/fotos/produtos/mochila-p.webp',
-  '/fotos/produtos/caneca-p.webp',
-  '/fotos/viagens/lencois-maranhenses-p.webp',
-  '/fotos/produtos/camiseta-azul-anil-frente-p.webp',
+  '/fotos/premium/aurora-montanhas.webp',
+  '/fotos/premium/costa-turquesa.webp',
+  '/fotos/premium/lago-dolomitas.webp',
+  '/fotos/premium/cidade-neon.webp',
+  '/fotos/premium/relogio-escuro.webp',
+  '/fotos/premium/claraboia-oval.webp',
+  '/fotos/premium/recife-aereo.webp',
+  '/fotos/premium/fone-amarelo.webp',
+  '/fotos/premium/toquio-neon.webp',
+  '/fotos/premium/lago-alpino.webp',
+  '/fotos/premium/retrato-ana.webp',
+  '/fotos/premium/retrato-rafael.webp',
+  '/fotos/premium/fone-escuro.webp',
+  '/fotos/premium/retrato-clara.webp',
 ]
 
 export interface DomeGalleryProps {

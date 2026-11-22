@@ -1,6 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
+import { FILL_SCENE, photoScene } from './scenes'
 import { SplashCursor } from '../interactive/SplashCursor'
 import { FlyingPosters } from '../interactive/FlyingPosters'
 
@@ -30,7 +31,13 @@ export const splashCursor = defineAnimation({
     force: { type: 'number', label: 'Força do mouse', min: 0.3, max: 3, step: 0.1 },
     fade: { type: 'number', label: 'Duração da cor', min: 0.9, max: 0.995, step: 0.005 },
   },
-  ...fromFile({ source: splashCursorSource, Component: SplashCursor, props: (p) => ({ force: Number(p.force), fade: Number(p.fade) }) }),
+  ...fromFile({
+    source: splashCursorSource,
+    Component: SplashCursor,
+    props: (p) => ({ force: Number(p.force), fade: Number(p.fade) }),
+    Frame: photoScene('/fotos/premium/cidade-neon.webp', { eyebrow: 'Em tempo real', title: 'Cada gesto deixa uma cor', text: 'Um fluido de verdade reage ao mouse.', primary: 'Experimentar', secondary: 'Ver código' }),
+    stage: () => ({ className: FILL_SCENE }),
+  }),
   reference: { label: 'React Bits: Splash Cursor', url: 'https://reactbits.dev/animations/splash-cursor' },
 })
 

@@ -1,36 +1,58 @@
-import type { ReactNode } from 'react'
-import { ThothSymbolMini } from './scene-parts'
+import type { ComponentType, ReactNode } from 'react'
+import type { AnimationParams } from '../../types'
+import { HeroCopy, type HeroCopyProps } from './scene-parts'
 
 /*
- * Demo scenes: a real piece of interface around an effect, so a background
- * is seen behind a headline and a button, not as a bare rectangle. They exist
- * only in the lab (the preview frame); the exported component is the effect.
+ * Demo scenes (lab only): a real piece of interface around an effect, so it is
+ * seen the way it would be used and not as a bare rectangle. The exported
+ * component is only the effect.
+ *
+ * - heroScene: the effect (a background) fills a dark landing hero and the
+ *   copy sits above it.
+ * - photoScene: a real photo with a scrim fills the stage and the effect lays
+ *   over it, with the copy as the effect's own children.
+ *
+ * Both pin a dark theme so a vivid effect never sits under low-contrast text,
+ * and let the pointer through to the effect.
  */
 
-/** Classes that make a background component fill the scene instead of drawing its own card. */
-export const FILL_SCENE = 'aspect-auto! size-full! max-w-none! rounded-none! border-0!'
+/** Makes an effect fill the scene instead of drawing its own card. */
+export const FILL_SCENE = 'aspect-auto! size-full! max-w-none! rounded-none! border-0! bg-transparent!'
 
-/**
- * A hero in miniature: the effect fills the frame and a small card with a
- * title and a button sits in the middle. The card ignores the pointer, so the
- * mouse reaches the effect underneath (that is what makes the card in the
- * gallery interactive); it is plain opacity and colour, no blur on top of a
- * moving picture.
- */
-export function HeroScene({ children }: { params: unknown; children: ReactNode }) {
-  return (
-    <div className="relative isolate aspect-[16/10] w-full max-w-[560px] overflow-hidden rounded-2xl border border-border bg-surface">
-      <div className="absolute inset-0 overflow-hidden">{children}</div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center p-4">
-        <div className="flex max-w-[78%] flex-col items-center gap-2.5 rounded-xl bg-surface/85 px-5 py-4 text-center shadow-lg ring-1 ring-fg/10">
-          <span className="inline-flex items-center gap-1.5 text-2xs font-medium tracking-inscription text-fg-muted uppercase">
-            <ThothSymbolMini /> Novidade
-          </span>
-          <p className="text-lg font-semibold tracking-tight text-fg">Lance com estilo</p>
-          <p className="text-xs text-fg-muted">Um fundo vivo atrás do que importa.</p>
-          <span className="mt-1 inline-flex h-control-sm items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-fg">Começar agora</span>
-        </div>
+type SceneFrame = ComponentType<{ params: AnimationParams; children: ReactNode }>
+
+const FRAME =
+  'relative isolate @container aspect-[16/10] w-full max-w-[560px] overflow-hidden rounded-2xl bg-[#08090c] shadow-xl ring-1 ring-white/10'
+
+/** An effect behind the copy of a hero (the effect is the Frame's child). */
+export function heroScene(copy?: HeroCopyProps): SceneFrame {
+  return function HeroSceneFrame({ children }) {
+    return (
+      <div data-theme="dark" className={FRAME}>
+        <div className="absolute inset-0 overflow-hidden">{children}</div>
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/10 to-black/55" />
+        <HeroCopy {...copy} />
       </div>
-    </div>
-  )
+    )
+  }
 }
+
+/** The default hero scene. */
+export const HeroScene = heroScene()
+
+/** A photo under an effect; the copy goes in as the effect's children (see photoStage). */
+export function photoScene(src: string, copy?: HeroCopyProps, position = 'center'): SceneFrame {
+  return function PhotoSceneFrame({ children }) {
+    return (
+      <div data-theme="dark" className={FRAME}>
+        <img src={src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/55 via-black/25 to-black/65" />
+        <div className="absolute inset-0">{children}</div>
+        {copy && <HeroCopy {...copy} />}
+      </div>
+    )
+  }
+}
+
+/** What an effect that takes children gets in a photo scene: the fill classes and the hero copy. */
+export const photoStage = (copy?: HeroCopyProps) => ({ className: FILL_SCENE, children: <HeroCopy {...copy} /> })

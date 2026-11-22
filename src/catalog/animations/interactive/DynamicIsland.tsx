@@ -67,10 +67,10 @@ export function DynamicIsland({
             )}
             {state.id === 'music' && (
               <>
-                <img src="/fotos/colecoes/verao-2027.webp" alt="" draggable={false} className="size-14 shrink-0 rounded-xl object-cover" />
+                <img src="/fotos/premium/fone-amarelo.webp" alt="" draggable={false} className="size-14 shrink-0 rounded-xl object-cover" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm font-semibold">Verão 2027</span>
-                  <span className="truncate text-xs text-white/60">Coleção em movimento</span>
+                  <span className="truncate text-sm font-semibold">Aurora Pro</span>
+                  <span className="truncate text-xs text-white/60">Fone sem fio</span>
                 </span>
                 <span
                   role="button"

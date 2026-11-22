@@ -51,11 +51,12 @@ export function TargetCursor({
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== 'mouse' || !area.current) return
         const a = area.current.getBoundingClientRect()
+        const k = a.width / (area.current.offsetWidth || a.width)
         const hit = (e.target as Element).closest<HTMLElement>('[data-target]')
         if (hit) {
           const r = hit.getBoundingClientRect()
-          place(r.left - a.left - 6, r.top - a.top - 6, r.width + 12, r.height + 12)
-        } else place(e.clientX - a.left - size / 2, e.clientY - a.top - size / 2, size, size)
+          place((r.left - a.left) / k - 6, (r.top - a.top) / k - 6, r.width / k + 12, r.height / k + 12)
+        } else place((e.clientX - a.left) / k - size / 2, (e.clientY - a.top) / k - size / 2, size, size)
         show(true)
       }}
       onPointerLeave={() => show(false)}

@@ -132,7 +132,8 @@ export function AsciiText({
         className="max-w-full touch-pan-y text-fg"
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect()
-          live.current.pointer = { x: e.clientX - r.left, y: e.clientY - r.top }
+          const k = r.width / (e.currentTarget.offsetWidth || r.width)
+          live.current.pointer = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
         }}
         onPointerLeave={() => (live.current.pointer = null)}
       />

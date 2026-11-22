@@ -73,13 +73,14 @@ export function PixelTrail({
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== 'mouse') return
         const r = e.currentTarget.getBoundingClientRect()
-        live.current.cells.set(`${Math.floor((e.clientX - r.left) / pixel)},${Math.floor((e.clientY - r.top) / pixel)}`, performance.now())
+        const k = r.width / (e.currentTarget.offsetWidth || r.width)
+        live.current.cells.set(`${Math.floor(((e.clientX - r.left) / k) / pixel)},${Math.floor(((e.clientY - r.top) / k) / pixel)}`, performance.now())
         live.current.wake()
       }}
       className={`relative grid h-64 w-[min(560px,100%)] max-w-full place-items-center overflow-hidden rounded-2xl border border-border bg-surface ${className}`}
     >
       <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full text-primary" />
-      <div className="relative">{children ?? <p className="text-center text-2xl font-semibold tracking-tight text-fg select-none">Desenhe com o mouse</p>}</div>
+      <div className="relative grid size-full place-items-center">{children ?? <p className="text-center text-2xl font-semibold tracking-tight text-fg select-none">Desenhe com o mouse</p>}</div>
     </div>
   )
 }

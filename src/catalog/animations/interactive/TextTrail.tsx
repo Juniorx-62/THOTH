@@ -65,7 +65,8 @@ export function TextTrail({
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
-    const p = { x: e.clientX - r.left, y: e.clientY - r.top }
+    const k = r.width / (e.currentTarget.offsetWidth || r.width)
+    const p = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
     const s = live.current
     if (layer.current) layer.current.style.opacity = '1'
     s.target = p

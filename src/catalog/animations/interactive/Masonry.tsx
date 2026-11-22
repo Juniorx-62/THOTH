@@ -11,15 +11,15 @@ export interface MasonryProps {
 }
 
 const TILES = [
-  { title: 'Verão 2027', h: 150, src: '/fotos/colecoes/verao-2027.webp' },
-  { title: 'Fitness', h: 110, src: '/fotos/colecoes/fitness.webp' },
-  { title: 'Café coado', h: 190, src: '/fotos/cafe/cafe-coado.webp' },
-  { title: 'Linha praia', h: 130, src: '/fotos/colecoes/linha-praia.webp' },
-  { title: 'Fernando de Noronha', h: 170, src: '/fotos/viagens/fernando-de-noronha.webp' },
-  { title: 'Acessórios', h: 120, src: '/fotos/colecoes/acessorios.webp' },
-  { title: 'Padaria', h: 160, src: '/fotos/lugares/padaria-paes.webp' },
-  { title: 'Básicos', h: 140, src: '/fotos/colecoes/basicos.webp' },
-  { title: 'Calçados', h: 100, src: '/fotos/colecoes/calcados.webp' },
+  { title: 'Aurora boreal', h: 150, src: '/fotos/premium/aurora-montanhas.webp' },
+  { title: 'Relógio Aurora', h: 110, src: '/fotos/premium/relogio-escuro.webp' },
+  { title: 'Dolomitas', h: 190, src: '/fotos/premium/lago-dolomitas.webp' },
+  { title: 'Costa turquesa', h: 130, src: '/fotos/premium/costa-turquesa.webp' },
+  { title: 'Claraboia oval', h: 170, src: '/fotos/premium/claraboia-oval.webp' },
+  { title: 'Fone Aurora', h: 120, src: '/fotos/premium/fone-escuro.webp' },
+  { title: 'Cidade neon', h: 160, src: '/fotos/premium/cidade-neon.webp' },
+  { title: 'Lago alpino', h: 140, src: '/fotos/premium/lago-alpino.webp' },
+  { title: 'Recife aéreo', h: 100, src: '/fotos/premium/recife-aereo.webp' },
 ]
 
 /**

@@ -27,7 +27,7 @@ const flag = (name) => args.find((a) => a === `--${name}` || a.startsWith(`--${n
 const positional = args.filter((a) => !a.startsWith('--'))
 
 /** Canvas que fica vazio de propósito até o mouse chegar: não conta como "liso". */
-const FLAT_OK = new Set(['pixel-card', 'splash-cursor'])
+const FLAT_OK = new Set(['pixel-card', 'splash-cursor', 'ghost-cursor', 'swarm-cursor', 'pixel-trail', 'ribbons'])
 const KINDS = ['animations', 'components']
 
 const index = JSON.parse(readFileSync(resolve(ROOT, 'src/catalog/catalog-index.json'), 'utf8'))

@@ -14,9 +14,11 @@ export interface GlassSurfaceProps {
 /**
  * A pane of frosted glass: the backdrop is blurred and saturated, the edge
  * catches light along the top and left, and a soft highlight follows the
- * pointer across the surface. It is a plain container, so what is written on
- * it stays real text; keep a solid background under the pane for text that
- * must stay readable. With reduced motion the highlight stays centred.
+ * pointer across the surface. The blur sits on the pane and never changes;
+ * the highlight is a separate overlay whose centre moves through two CSS
+ * variables, so the blurred layer is not repainted on every pointer move. It
+ * is a plain container, so what is written on it stays real text. With
+ * reduced motion the highlight stays centred.
  */
 export function GlassSurface({
   blur = 14,
@@ -44,12 +46,17 @@ export function GlassSurface({
       style={{
         backdropFilter: `blur(${blur}px) saturate(1.5)`,
         WebkitBackdropFilter: `blur(${blur}px) saturate(1.5)`,
-        background: `radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgb(255 255 255 / ${shine * 0.35}), transparent 55%), color-mix(in oklab, var(--color-surface) 45%, transparent)`,
+        background: 'color-mix(in oklab, var(--color-surface) 45%, transparent)',
         boxShadow: 'inset 1px 1px 0 rgb(255 255 255 / 0.45), inset -1px -1px 0 rgb(255 255 255 / 0.08), 0 12px 32px rgb(0 0 0 / 0.25)',
         border: '1px solid rgb(255 255 255 / 0.18)',
       }}
     >
-      {children}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgb(255 255 255 / ${shine * 0.35}), transparent 55%)` }}
+      />
+      <div className="relative">{children}</div>
     </div>
   )
 }

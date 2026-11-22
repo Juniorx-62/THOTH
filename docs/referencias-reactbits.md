@@ -79,37 +79,25 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Plasma · `plasma` | Plasma |
 | Seda · `silk` | Silk |
 | Ondas de linhas · `waves` | Waves |
-| Iridescência · `iridescence` | Iridescence |
 | Véu escuro · `dark-veil` | Dark Veil |
 | Raios de luz · `light-rays` | Light Rays |
 | Cromo líquido · `liquid-chrome` | Liquid Chrome |
 | Explosão prismática · `prismatic-burst` | Prismatic Burst |
 | Galáxia · `galaxy` | Galaxy |
 | Relâmpago · `lightning` | Lightning |
-| Feixes de luz · `beams` | Beams |
 | Grade com varredura · `grid-scan` | Grid Scan |
 | Meio-tom pontilhado · `dither` | Dither |
 | Neve de pixels · `pixel-snow` | Pixel Snow |
 | Orbe · `orb` | Orb |
-| Tinta em redemoinho · `swirl-paint` | Balatro |
-| Grade de ondas · `ripple-grid` | Ripple Grid |
 | Fios luminosos · `threads` | Threads |
 | Hipervelocidade · `hyperspeed` | Hyperspeed |
-| Pilar de luz · `light-pillar` | Light Pillar |
-| Curvas de cor · `color-bends` | Color Bends |
 | Persianas de degradê · `gradient-blinds` | Gradient Blinds |
 | Fluxo de laser · `laser-flow` | Laser Flow |
-| Tinta metálica · `metallic-paint` | Metallic Paint |
-| Explosões de pixels · `pixel-blast` | Pixel Blast |
-| Éter líquido · `liquid-ether` | Liquid Ether (aproximação em shader, não é fluido real) |
 | Prisma · `prism` | Prism |
 | Terminal com falhas · `faulty-terminal` | Faulty Terminal |
 | Aurora boreal · `aurora-shader` | Aurora |
-| Quadrados à deriva · `squares` | Squares (Canvas 2D) |
-| Letras com falha · `letter-glitch` | Letter Glitch (Canvas 2D) |
 | Constelação de partículas · `particles` | Particles (Canvas 2D) |
 | Piscina de bolas · `ballpit` | Ballpit (Canvas 2D, física própria de círculos) |
-| Linhas flutuantes · `floating-lines` | Floating Lines |
 | Grade que se deforma · `grid-distortion` | Grid Distortion |
 | Forma desfocada · `shape-blur` | Shape Blur |
 | Parede em movimento · `grid-motion` | Grid Motion (DOM, na categoria Ao passar o mouse) |
@@ -123,7 +111,6 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Navegação gosmenta · `gooey-nav` | Gooey Nav |
 | Menu que escorre · `flowing-menu` | Flowing Menu |
 | Pasta que abre · `folder` | Folder |
-| Cartões que se revezam · `card-swap` | Card Swap |
 | Superfície de vidro · `glass-surface` | Glass Surface (sem refração real: blur, brilho e borda) |
 | Cartão de pixels · `pixel-card` | Pixel Card |
 | Lista animada · `animated-list` | Animated List |
@@ -131,26 +118,42 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Pilha na rolagem · `scroll-stack` | Scroll Stack |
 | Ícones de vidro · `glass-icons` | Glass Icons |
 | Controle elástico · `elastic-slider` | Elastic Slider |
-| Navegação em pílulas · `pill-nav` | Pill Nav |
 | Menu em camadas · `staggered-menu` | Staggered Menu |
 | Menu de bolhas · `bubble-menu` | Bubble Menu |
 | Barra que vira cartões · `card-nav` | Card Nav |
 | Lista que não acaba · `infinite-scroll` | Infinite Scroll |
-| Galeria em arco · `circular-gallery` | Circular Gallery (2D, sem three.js) |
 | Cartão que se desfaz · `decay-card` | Decay Card (filtro de deslocamento em SVG) |
 | Lente de vidro líquido · `fluid-glass` | Fluid Glass (CSS e SVG; a refração só aparece em navegadores Chromium) |
 | Globo de fotos · `dome-gallery` | Dome Gallery (CSS 3D, sem three.js) |
 | Fluido que segue o cursor · `splash-cursor` | Splash Cursor (fluido de verdade numa grade 64 × 64 na CPU: velocidade, pressão e tinta) |
 | Cartazes voando · `flying-posters` | Flying Posters (CSS 3D) |
-| Pilha de arrastar · `swipe-stack` | Stack |
-| Cartão inclinado com legenda · `tilted-card` | Tilted Card |
-| Cartão de perfil com brilho · `profile-card` | Profile Card |
-| Cartas que quicam · `bounce-cards` | Bounce Cards |
-| Menu esférico · `infinite-menu` | Infinite Menu (CSS 3D, sem three.js) |
 
 ## Já cobertos por peças que existiam
 
 Click Spark (`click-spark`), Magnet (`magnetic-button`), Image Trail (`image-trail`), Gradual Blur (`progressive-blur`), Dock (`dock-magnify`), Dot Grid (`dot-grid`), Carousel (`carousel`), Stepper (`stepper`), Counter (`number-counter`), Spotlight Card (`spotlight`), Animated Content e Fade Content (`fade-up`, `scroll-reveal`), Aurora em CSS (`aurora`).
+
+## Auditoria de 22/11/2026: o que foi consolidado, trocado e refeito
+
+Depois de testar a interface, 20 peças saíram do catálogo por repetirem outra ou por serem fracas:
+
+| Saiu | Por quê |
+| --- | --- |
+| Iridescência, Curvas de cor, Tinta metálica, Éter líquido, Tinta em redemoinho | Campos de ruído coloridos que se pareciam com Plasma, Seda e Cromo líquido |
+| Feixes de luz, Pilar de luz | Repetiam Raios de luz, Fluxo de laser e Relâmpago |
+| Linhas flutuantes, Grade de ondas, Explosões de pixels | Repetiam Ondas de linhas, Fios luminosos, Grade que se deforma e Neve de pixels |
+| Quadrados à deriva, Letras com falha | Repetiam Pontos em grade (Dot Grid), Grade retrô e Terminal com falhas |
+| Cartão inclinado, Cartão de perfil, Cartas que quicam, Cartões que se revezam, Pilha de arrastar | Repetiam Inclinação 3D, Cartão holográfico, Leque de cartões e Pilha de cartões |
+| Navegação em pílulas, Menu esférico, Galeria em arco | Repetiam Navegação gosmenta, Globo de fotos e Carrossel em anel |
+
+Entraram no lugar, com mecânicas que o laboratório ainda não tinha: **Lente de revelação** (máscara que segue o mouse entre duas fotos), **Interruptor com mola** (achatar e lançar) e **Ilha dinâmica** (pílula que muda de forma).
+
+Regras que passaram a valer para as peças novas:
+
+- Fundos aparecem atrás de um mini destaque (título e botão) e ocupam o card inteiro, em vez de um retângulo solto.
+- Só `transform`, `opacity` e `clip-path` são animados. Saíram `width`, `height`, `left` e `backdrop-filter` de efeitos em movimento (Navegação gosmenta, Barra que vira cartões, Controle elástico, Mira, Adesivo, Grade que ganha cor e Superfície de vidro).
+- Toda animação contínua para fora da tela (`IntersectionObserver`) e, quando não há mouse, o laço de quadros descansa.
+- Nada de `useState` em movimento do mouse: a posição vai direto para o DOM, por `ref` ou variável CSS.
+- Fotos de `public/fotos` e a logo oficial do THOTH no lugar de quadrados e iniciais.
 
 ## O que falta
 

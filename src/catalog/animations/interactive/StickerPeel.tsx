@@ -48,8 +48,8 @@ export function StickerPeel({
       {/* The curled back of the corner, folded over. */}
       <motion.span
         aria-hidden
-        className="absolute right-0 bottom-0 rounded-tl-full border border-border-strong bg-linear-to-br from-fg-muted to-surface-elevated shadow-lg"
-        animate={{ width: `${amount * 0.72}%`, height: `${amount * 0.72}%` }}
+        className="absolute right-0 bottom-0 size-full origin-bottom-right rounded-tl-full border border-border-strong bg-linear-to-br from-fg-muted to-surface-elevated shadow-lg"
+        animate={{ scale: amount * 0.0072 }}
         transition={spring}
       />
     </div>

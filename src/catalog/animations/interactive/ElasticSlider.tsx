@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReducedMotionConfig } from 'motion/react'
 
 export interface ElasticSliderProps {
@@ -29,6 +29,17 @@ export function ElasticSlider({
   const [pull, setPull] = useState(0)
   const [dragging, setDragging] = useState(false)
   const track = useRef<HTMLDivElement>(null)
+  const [trackWidth, setTrackWidth] = useState(0)
+
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    const measure = () => setTrackWidth(el.offsetWidth)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   const at = (clientX: number) => {
     const r = track.current!.getBoundingClientRect()
@@ -81,8 +92,12 @@ export function ElasticSlider({
           className={`relative h-2 w-full rounded-full bg-muted ${dragging || reduce ? '' : 'transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]'}`}
           style={{ transform: `scaleX(${1 + Math.abs(pull)}) scaleY(${1 - Math.abs(pull) * 0.5})`, transformOrigin: pull < 0 ? 'right' : 'left' }}
         >
-          <div className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${value}%` }} />
-          <span aria-hidden className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-surface-elevated shadow-md" style={{ left: `${value}%` }} />
+          <div className="absolute inset-0 origin-left rounded-full bg-primary" style={{ transform: `scaleX(${value / 100})` }} />
+          <span
+            aria-hidden
+            className="absolute top-1/2 left-0 -mt-2.5 -ml-2.5 size-5 rounded-full border-2 border-primary bg-surface-elevated shadow-md"
+            style={{ transform: `translateX(${(value / 100) * trackWidth}px)` }}
+          />
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { useReducedMotionConfig } from 'motion/react'
+import { motion, useReducedMotionConfig } from 'motion/react'
 
 export interface GooeyNavProps {
   /** Labels of the links. */
@@ -12,9 +12,10 @@ export interface GooeyNavProps {
 /**
  * A navigation bar whose active marker is a blob of "goo": it stretches and
  * snaps as it slides to the item you pick, drawn by an SVG blur-and-contrast
- * filter on the marker only (the labels stay crisp above it). The items are
- * real buttons with aria-current on the active one; with reduced motion the
- * marker jumps with no stretch.
+ * filter on the marker only (the labels stay crisp above it). The marker moves
+ * and stretches with transform only (a spring on x and scaleX), never with
+ * left or width. The items are real buttons with aria-current on the active
+ * one; with reduced motion the marker jumps with no stretch.
  */
 export function GooeyNav({
   items = ['Início', 'Produtos', 'Preços', 'Contato'],
@@ -25,7 +26,7 @@ export function GooeyNav({
   const id = useId().replace(/:/g, '')
   const [active, setActive] = useState(0)
   const list = useRef<HTMLUListElement>(null)
-  const [box, setBox] = useState({ left: 0, width: 0 })
+  const [box, setBox] = useState({ left: 0, width: 1 })
 
   useEffect(() => {
     const place = () => {
@@ -39,7 +40,7 @@ export function GooeyNav({
   }, [active, items.length])
 
   return (
-    <nav aria-label="Seções" className={`relative w-fit max-w-full overflow-x-auto rounded-full border border-border bg-surface-elevated p-1.5 ${className}`}>
+    <nav aria-label="Seções" className={`relative w-full max-w-full overflow-x-auto rounded-full border border-border bg-surface-elevated p-1.5 sm:w-fit ${className}`}>
       <svg aria-hidden className="absolute size-0">
         <filter id={`goo-${id}`}>
           <feGaussianBlur in="SourceGraphic" stdDeviation={goo / 2} result="b" />
@@ -47,12 +48,14 @@ export function GooeyNav({
         </filter>
       </svg>
       <div aria-hidden className="pointer-events-none absolute inset-1.5" style={{ filter: `url(#goo-${id})` }}>
-        <span
-          className={`absolute inset-y-0 rounded-full bg-primary ${reduce ? '' : 'transition-[left,width] duration-300 ease-out'}`}
-          style={{ left: box.left, width: box.width }}
+        <motion.span
+          className="absolute inset-y-0 left-0 w-px origin-left rounded-full bg-primary"
+          initial={false}
+          animate={{ x: box.left, scaleX: box.width }}
+          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
         />
       </div>
-      <ul ref={list} className="relative flex gap-1">
+      <ul ref={list} className="relative m-0 flex list-none gap-1 p-0">
         {items.map((label, i) => (
           <li key={label}>
             <button

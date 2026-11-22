@@ -30,6 +30,7 @@ export function InfiniteScroll({
   className = '',
 }: InfiniteScrollProps) {
   const reduce = useReducedMotionConfig() ?? false
+  const root = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const anim = useRef<Animation | null>(null)
 
@@ -42,7 +43,15 @@ export function InfiniteScroll({
     )
     anim.current = a
     if (paused) a.pause()
+    // Off screen the list is not worth animating.
+    const io = new IntersectionObserver(([entry]) => {
+      if (paused) return
+      if (entry.isIntersecting) a.play()
+      else a.pause()
+    })
+    if (root.current) io.observe(root.current)
     return () => {
+      io.disconnect()
       a.cancel()
       anim.current = null
     }
@@ -63,13 +72,14 @@ export function InfiniteScroll({
 
   return (
     <div
+      ref={root}
       role="group"
       aria-label="Agenda da semana"
       onPointerEnter={() => slowOnHover && anim.current?.updatePlaybackRate(0.25)}
       onPointerLeave={() => anim.current?.updatePlaybackRate(1)}
       className={`h-72 w-[min(340px,100%)] max-w-full overflow-hidden rounded-2xl border border-border bg-surface p-3 [mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_88%,transparent)] ${className}`}
     >
-      <div ref={track}>
+      <div ref={track} className="will-change-transform">
         {list(false)}
         {list(true)}
       </div>

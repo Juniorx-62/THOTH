@@ -13,12 +13,16 @@ const GROUPS = [
   { title: 'Ajuda', tone: 3, links: ['Guias', 'Contato', 'Status'] },
 ]
 
+const BAR = 56
+const OPEN = 216
+
 /**
- * A navigation bar that unfolds into a drawer of cards: the bar grows taller,
- * revealing one card per group of links, each arriving a moment after the
- * last. The button toggles aria-expanded and the hidden links leave the tab
- * order while closed (inert). With reduced motion the bar jumps between its
- * two heights.
+ * A navigation bar that unfolds into a drawer of cards. The surface is a
+ * fixed-size box revealed with clip-path (never by animating its height), so
+ * opening moves nothing on the page: the drawer drops over what is below it,
+ * one card after another (opacity and transform). The button toggles
+ * aria-expanded and the hidden links leave the tab order while closed (inert).
+ * With reduced motion the drawer switches with no travel.
  */
 export function CardNav({
   stagger = 0.08,
@@ -28,13 +32,15 @@ export function CardNav({
   const [open, setOpen] = useState(false)
   const id = useId()
   return (
-    <nav aria-label="Principal" className={`w-[min(520px,100%)] max-w-full ${className}`}>
+    <nav aria-label="Principal" className={`relative z-10 w-[min(520px,100%)] max-w-full ${className}`} style={{ height: BAR }}>
       <motion.div
-        animate={{ height: open ? 'auto' : 56 }}
-        transition={{ duration: reduce ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated shadow-lg"
+        initial={false}
+        animate={{ clipPath: open ? 'inset(0px 0px 0px 0px round 16px)' : `inset(0px 0px ${OPEN - BAR}px 0px round 16px)` }}
+        transition={{ duration: reduce ? 0 : 0.42, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-x-0 top-0 border border-border-strong bg-surface-elevated shadow-lg"
+        style={{ height: OPEN, borderRadius: 16 }}
       >
-        <div className="flex h-14 items-center justify-between px-4">
+        <div className="flex items-center justify-between px-4" style={{ height: BAR }}>
           <span className="text-md font-semibold text-fg">Aurora</span>
           <button
             type="button"
@@ -51,8 +57,8 @@ export function CardNav({
             <motion.div
               key={g.title}
               initial={false}
-              animate={open ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.35, delay: open && !reduce ? 0.15 + i * stagger : 0 }}
+              animate={open ? { y: 0, opacity: 1 } : { y: 16, opacity: 0 }}
+              transition={{ duration: reduce ? 0 : 0.35, delay: open && !reduce ? 0.12 + i * stagger : 0 }}
               className="rounded-xl p-3"
               style={{ background: `color-mix(in oklab, var(--color-chart-${g.tone}) 30%, var(--color-surface))` }}
             >

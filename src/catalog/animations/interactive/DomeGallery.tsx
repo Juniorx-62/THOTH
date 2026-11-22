@@ -49,6 +49,7 @@ export function DomeGallery({
   live.current.auto = autoRotate
 
   useEffect(() => {
+    let onScreen = true
     const tick = () => {
       const s = live.current
       if (!s.last) {
@@ -58,14 +59,22 @@ export function DomeGallery({
         s.vy *= 0.95
       }
       if (sphere.current) sphere.current.style.transform = `translateZ(${-radius}px) rotateX(${s.rx}deg) rotateY(${s.ry}deg)`
-      s.frame = document.hidden ? 0 : requestAnimationFrame(tick)
+      s.frame = document.hidden || !onScreen ? 0 : requestAnimationFrame(tick)
     }
     live.current.frame = requestAnimationFrame(tick)
-    const onVisible = () => !document.hidden && !live.current.frame && (live.current.frame = requestAnimationFrame(tick))
-    document.addEventListener('visibilitychange', onVisible)
+    const wake = () => {
+      if (!live.current.frame && onScreen && !document.hidden) live.current.frame = requestAnimationFrame(tick)
+    }
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting
+      if (onScreen) wake()
+    })
+    if (sphere.current?.parentElement) io.observe(sphere.current.parentElement)
+    document.addEventListener('visibilitychange', wake)
     return () => {
       cancelAnimationFrame(live.current.frame)
-      document.removeEventListener('visibilitychange', onVisible)
+      io.disconnect()
+      document.removeEventListener('visibilitychange', wake)
     }
   }, [radius, reduce])
 

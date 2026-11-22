@@ -43,7 +43,7 @@ export function Areas() {
     { to: '/components', icon: ComponentIcon, title: 'Componentes', text: 'Peças de interface em React, com o código-fonte e uma área para testar propriedades.', count: catalog.components.length, unit: 'componentes' },
     { to: '/kit', icon: HtmlFile01Icon, title: 'Kit HTML', text: 'Componentes em HTML, CSS e JavaScript puro, para qualquer site, sem instalar nada.', count: catalog.kit.length, unit: 'componentes' },
     { to: '/animations', icon: Motion02Icon, title: 'Animações', text: 'Efeitos de entrada, clique, carregamento e texto, com duração e curva ajustáveis.', count: catalog.animations.length, unit: 'animações' },
-    { to: '/layouts', icon: LayoutTemplateIcon, title: 'Modelos de tela', text: 'Telas completas: painéis, login, pagamento, configurações, usuários.', count: catalog.layouts.length, unit: 'telas' },
+    { to: '/layouts', icon: LayoutTemplateIcon, title: 'Modelos de tela', text: 'Telas completas e seções de site: painéis, login, pagamento, destaques, rodapés.', count: catalog.layouts.length, unit: 'telas' },
     { to: '/guides', icon: BookOpen01Icon, title: 'Guias', text: 'Como combinar componentes em situações reais, com exemplos ao vivo.', count: guides.length, unit: 'guias' },
     { to: '/code', icon: SourceCodeIcon, title: 'Editor de código', text: 'Escreva HTML, CSS, JavaScript ou React e veja o resultado na hora.' },
     { to: '/design-system', icon: PaintBoardIcon, title: 'Sistema de design', text: 'Mude cores, fontes e espaçamentos, confira o contraste e exporte.' },

@@ -16,6 +16,7 @@ import Checkout from './screens/Checkout'
 import Pricing from './screens/Pricing'
 import ErrorPages from './screens/ErrorPages'
 import { extraLayouts } from './registry-extra'
+import { sectionLayouts } from './registry-sections'
 
 const ADDED = '2026-11-14T14:00:00Z'
 const ADDED_BATCH_4 = '2026-11-15T12:00:00Z'
@@ -283,4 +284,5 @@ export const layoutRegistry: LayoutDefinition[] = [
     files: [{ name: 'ErrorPages.tsx', path: 'layouts/screens/ErrorPages.tsx' }],
   }),
   ...extraLayouts,
+  ...sectionLayouts,
 ]

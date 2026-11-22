@@ -141,7 +141,7 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 
 **Animações:** Entrada · Saída · Ao passar o mouse · Ao clicar · Carregamento · Troca de página · Texto · Rolagem · Microinterações · 3D e profundidade · Fundos e ambiente.
 
-**Modelos de tela:** Painéis · Configurações · Usuários · Formulários · Entrada e cadastro · Tabelas administrativas · Permissões · Primeiros passos · Perfil · Análises · Estrutura de aplicativo · Lista e detalhe · Loja · Estados da tela · Marketing · Produtividade · Conta e assinatura · Agendamento · Atendimento.
+**Modelos de tela:** Painéis · Configurações · Usuários · Formulários · Entrada e cadastro · Tabelas administrativas · Permissões · Primeiros passos · Perfil · Análises · Estrutura de aplicativo · Lista e detalhe · Loja · Estados da tela · Marketing · Produtividade · Conta e assinatura · Agendamento · Atendimento · Institucional.
 
 ## Conteúdo das demonstrações
 

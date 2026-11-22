@@ -23,7 +23,7 @@ function LayoutGallery() {
       <PageHeader
         eyebrow="Biblioteca"
         title="Modelos de tela"
-        description="Telas completas de sistemas, painéis administrativos e lojas, para usar como ponto de partida. Cada uma funciona de verdade (é feita em React) e se adapta ao computador, ao tablet e ao celular. Abra um modelo para ver a estrutura e o código-fonte."
+        description="Telas completas de sistemas, painéis administrativos e lojas, e seções de site em três versões cada (destaque, preços, rodapés e mais), para usar como ponto de partida. Cada uma funciona de verdade (é feita em React) e se adapta ao computador, ao tablet e ao celular. Abra um modelo para ver a estrutura e o código-fonte."
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {catalog.layouts.map((l) => (

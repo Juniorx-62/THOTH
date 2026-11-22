@@ -90,7 +90,7 @@ export const layoutsHead = () =>
   sectionHead(
     SECTIONS.layouts,
     'Modelos de tela em React: painel, login, checkout e mais',
-    `${catalogIndex.layouts.length} telas completas em React, como painel administrativo, login, checkout, preços, agenda e caixa de entrada, com prévia ao vivo e código para copiar.`,
+    `${catalogIndex.layouts.length} telas em React, de painel administrativo, login e checkout a seções de site como destaque, preços e rodapé, com prévia ao vivo e código para copiar.`,
     catalogIndex.layouts.map((l) => ({ name: l.name, path: `/layouts/${l.id}` })),
   )
 

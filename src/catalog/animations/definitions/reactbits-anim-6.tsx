@@ -6,7 +6,6 @@ import { BubbleMenu } from '../interactive/BubbleMenu'
 import { CardNav } from '../interactive/CardNav'
 import { InfiniteScroll } from '../interactive/InfiniteScroll'
 import { GridMotion } from '../interactive/GridMotion'
-import { CircularGallery } from '../interactive/CircularGallery'
 
 /*
  * Third batch of interface effects inspired by the free React Bits
@@ -146,26 +145,4 @@ export const gridMotion = defineAnimation({
   reference: { label: 'React Bits: Grid Motion', url: 'https://reactbits.dev/backgrounds/grid-motion' },
 })
 
-const circularGallerySource = lazySource(() => import('../interactive/CircularGallery.tsx?raw'))
-
-export const circularGallery = defineAnimation({
-  id: 'circular-gallery',
-  name: 'Galeria em arco',
-  description:
-    'Cartões dispostos num arco, como por dentro de um anel: o do meio fica reto e os outros sobem e se inclinam. Arraste, use os botões ou as setas do teclado para trazer outro ao centro.',
-  category: 'depth',
-  tags: ['galeria', 'arco', 'carrossel', 'arrastar', 'circular gallery', 'cartões'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'drag',
-  defaults: { duration: 0, delay: 0, easing: 'spring', bend: 0.6, cardWidth: 120 },
-  settings: [],
-  controls: {
-    bend: { type: 'number', label: 'Curvatura', min: 0, max: 1, step: 0.05 },
-    cardWidth: { type: 'number', label: 'Largura do cartão', min: 80, max: 180, step: 5, unit: 'px' },
-  },
-  ...fromFile({ source: circularGallerySource, Component: CircularGallery, props: (p) => ({ bend: Number(p.bend), cardWidth: Number(p.cardWidth) }) }),
-  reference: { label: 'React Bits: Circular Gallery', url: 'https://reactbits.dev/components/circular-gallery' },
-})
-
-export const interfaceEffects3 = [staggeredMenu, bubbleMenu, cardNav, infiniteScroll, gridMotion, circularGallery]
+export const interfaceEffects3 = [staggeredMenu, bubbleMenu, cardNav, infiniteScroll, gridMotion]

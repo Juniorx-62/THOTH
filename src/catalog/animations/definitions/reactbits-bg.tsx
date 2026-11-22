@@ -1,36 +1,27 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
+import { FILL_SCENE, HeroScene } from './scenes'
 import { lazySource } from './code-defaults'
 import { Plasma } from '../interactive/Plasma'
 import { Silk } from '../interactive/Silk'
 import { Waves } from '../interactive/Waves'
-import { Iridescence } from '../interactive/Iridescence'
 import { DarkVeil } from '../interactive/DarkVeil'
 import { LightRays } from '../interactive/LightRays'
 import { LiquidChrome } from '../interactive/LiquidChrome'
 import { PrismaticBurst } from '../interactive/PrismaticBurst'
 import { Galaxy } from '../interactive/Galaxy'
 import { Lightning } from '../interactive/Lightning'
-import { Beams } from '../interactive/Beams'
 import { GridScan } from '../interactive/GridScan'
 import { Dither } from '../interactive/Dither'
 import { PixelSnow } from '../interactive/PixelSnow'
 import { Orb } from '../interactive/Orb'
-import { SwirlPaint } from '../interactive/SwirlPaint'
-import { RippleGrid } from '../interactive/RippleGrid'
 import { Threads } from '../interactive/Threads'
 import { Hyperspeed } from '../interactive/Hyperspeed'
-import { LightPillar } from '../interactive/LightPillar'
-import { ColorBends } from '../interactive/ColorBends'
 import { GradientBlinds } from '../interactive/GradientBlinds'
 import { LaserFlow } from '../interactive/LaserFlow'
-import { MetallicPaint } from '../interactive/MetallicPaint'
-import { PixelBlast } from '../interactive/PixelBlast'
-import { LiquidEther } from '../interactive/LiquidEther'
 import { Prism } from '../interactive/Prism'
 import { FaultyTerminal } from '../interactive/FaultyTerminal'
 import { AuroraShader } from '../interactive/AuroraShader'
-import { FloatingLines } from '../interactive/FloatingLines'
 import { GridDistortion } from '../interactive/GridDistortion'
 import { ShapeBlur } from '../interactive/ShapeBlur'
 
@@ -71,6 +62,8 @@ export const plasmaBg = defineAnimation({
     Component: Plasma,
     props: (p) => ({ speed: Number(p.speed), scale: Number(p.scale) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Plasma', url: 'https://reactbits.dev/backgrounds/plasma' },
 })
@@ -102,6 +95,8 @@ export const silkBg = defineAnimation({
     Component: Silk,
     props: (p) => ({ speed: Number(p.speed), scale: Number(p.scale) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Silk', url: 'https://reactbits.dev/backgrounds/silk' },
 })
@@ -133,39 +128,10 @@ export const wavesBg = defineAnimation({
     Component: Waves,
     props: (p) => ({ speed: Number(p.speed), amplitude: Number(p.amplitude) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Waves', url: 'https://reactbits.dev/backgrounds/waves' },
-})
-
-/* ------------------------------------------------------------ Iridescência */
-
-const iridescenceSource = lazySource(() => import('../interactive/Iridescence.tsx?raw'))
-
-export const iridescenceBg = defineAnimation({
-  id: 'iridescence',
-  name: 'Iridescência',
-  description:
-    'Um campo de cores que mudam como o reflexo numa bolha de sabão, com um toque da cor do tema. Efeito de superfície brilhante para fundos de produto.',
-  category: 'ambient',
-  tags: ['iridescente', 'bolha', 'reflexo', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, tint: 0.35 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    tint: { type: 'number', label: 'Cor do tema', min: 0, max: 1, step: 0.05 },
-  },
-  ...fromFile({
-    source: iridescenceSource,
-    Component: Iridescence,
-    props: (p) => ({ speed: Number(p.speed), tint: Number(p.tint) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Iridescence', url: 'https://reactbits.dev/backgrounds/iridescence' },
 })
 
 /* ------------------------------------------------------------ Véu escuro */
@@ -195,6 +161,8 @@ export const darkVeilBg = defineAnimation({
     Component: DarkVeil,
     props: (p) => ({ speed: Number(p.speed), warp: Number(p.warp) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Dark Veil', url: 'https://reactbits.dev/backgrounds/dark-veil' },
 })
@@ -227,6 +195,8 @@ export const lightRaysBg = defineAnimation({
     Component: LightRays,
     props: (p) => ({ speed: Number(p.speed), rays: Number(p.rays), falloff: Number(p.falloff) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Light Rays', url: 'https://reactbits.dev/backgrounds/light-rays' },
 })
@@ -258,6 +228,8 @@ export const liquidChromeBg = defineAnimation({
     Component: LiquidChrome,
     props: (p) => ({ speed: Number(p.speed), tint: Number(p.tint) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Liquid Chrome', url: 'https://reactbits.dev/backgrounds/liquid-chrome' },
 })
@@ -290,6 +262,8 @@ export const prismaticBurstBg = defineAnimation({
     Component: PrismaticBurst,
     props: (p) => ({ speed: Number(p.speed), rays: Number(p.rays), intensity: Number(p.intensity) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Prismatic Burst', url: 'https://reactbits.dev/backgrounds/prismatic-burst' },
 })
@@ -322,6 +296,8 @@ export const galaxyBg = defineAnimation({
     Component: Galaxy,
     props: (p) => ({ speed: Number(p.speed), density: Number(p.density), spin: Number(p.spin) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Galaxy', url: 'https://reactbits.dev/backgrounds/galaxy' },
 })
@@ -353,39 +329,10 @@ export const lightningBg = defineAnimation({
     Component: Lightning,
     props: (p) => ({ speed: Number(p.speed), rate: Number(p.rate) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Lightning', url: 'https://reactbits.dev/backgrounds/lightning' },
-})
-
-/* ------------------------------------------------------------ Feixes de luz */
-
-const beamsSource = lazySource(() => import('../interactive/Beams.tsx?raw'))
-
-export const beamsBg = defineAnimation({
-  id: 'beams',
-  name: 'Feixes de luz',
-  description:
-    'Feixes de luz inclinados que atravessam o fundo e oscilam, como holofotes num palco. Cria direção e profundidade atrás de um título.',
-  category: 'ambient',
-  tags: ['feixes', 'luz', 'holofote', 'diagonal', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, intensity: 1 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    intensity: { type: 'number', label: 'Intensidade', min: 0.3, max: 2, step: 0.05 },
-  },
-  ...fromFile({
-    source: beamsSource,
-    Component: Beams,
-    props: (p) => ({ speed: Number(p.speed), intensity: Number(p.intensity) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Beams', url: 'https://reactbits.dev/backgrounds/beams' },
 })
 
 /* ------------------------------------------------------------ Grade com varredura */
@@ -416,6 +363,8 @@ export const gridScanBg = defineAnimation({
     Component: GridScan,
     props: (p) => ({ speed: Number(p.speed), cells: Number(p.cells), thickness: Number(p.thickness) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Grid Scan', url: 'https://reactbits.dev/backgrounds/grid-scan' },
 })
@@ -447,6 +396,8 @@ export const ditherBg = defineAnimation({
     Component: Dither,
     props: (p) => ({ speed: Number(p.speed), pixel: Number(p.pixel) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Dither', url: 'https://reactbits.dev/backgrounds/dither' },
 })
@@ -479,6 +430,8 @@ export const pixelSnowBg = defineAnimation({
     Component: PixelSnow,
     props: (p) => ({ speed: Number(p.speed), density: Number(p.density), pixel: Number(p.pixel) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Pixel Snow', url: 'https://reactbits.dev/backgrounds/pixel-snow' },
 })
@@ -510,70 +463,10 @@ export const orbBg = defineAnimation({
     Component: Orb,
     props: (p) => ({ speed: Number(p.speed), distort: Number(p.distort) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Orb', url: 'https://reactbits.dev/backgrounds/orb' },
-})
-
-/* ------------------------------------------------------------ Tinta em redemoinho */
-
-const swirlPaintSource = lazySource(() => import('../interactive/SwirlPaint.tsx?raw'))
-
-export const swirlPaintBg = defineAnimation({
-  id: 'swirl-paint',
-  name: 'Tinta em redemoinho',
-  description:
-    'Tinta que gira em redemoinhos grossos, desenhada em blocos grandes como num jogo de cartas retrô. Mude o tamanho do bloco e a velocidade do giro.',
-  category: 'ambient',
-  tags: ['redemoinho', 'tinta', 'pixel', 'retrô', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, pixel: 6 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    pixel: { type: 'number', label: 'Tamanho do bloco', min: 2, max: 16, step: 1 },
-  },
-  ...fromFile({
-    source: swirlPaintSource,
-    Component: SwirlPaint,
-    props: (p) => ({ speed: Number(p.speed), pixel: Number(p.pixel) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Balatro', url: 'https://reactbits.dev/backgrounds/balatro' },
-})
-
-/* ------------------------------------------------------------ Grade de ondas */
-
-const rippleGridSource = lazySource(() => import('../interactive/RippleGrid.tsx?raw'))
-
-export const rippleGridBg = defineAnimation({
-  id: 'ripple-grid',
-  name: 'Grade de ondas',
-  description:
-    'Uma grade de pontos que incha em anéis, partindo do centro e do mouse, como ondas na água. Um fundo técnico e delicado para páginas de produto.',
-  category: 'ambient',
-  tags: ['grade', 'ondas', 'pontos', 'anéis', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, cells: 18 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    cells: { type: 'number', label: 'Pontos na largura', min: 8, max: 40, step: 1 },
-  },
-  ...fromFile({
-    source: rippleGridSource,
-    Component: RippleGrid,
-    props: (p) => ({ speed: Number(p.speed), cells: Number(p.cells) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Ripple Grid', url: 'https://reactbits.dev/backgrounds/ripple-grid' },
 })
 
 /* ------------------------------------------------------------ Fios luminosos */
@@ -603,6 +496,8 @@ export const threadsBg = defineAnimation({
     Component: Threads,
     props: (p) => ({ speed: Number(p.speed), scale: Number(p.scale) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Threads', url: 'https://reactbits.dev/backgrounds/threads' },
 })
@@ -634,71 +529,10 @@ export const hyperspeedBg = defineAnimation({
     Component: Hyperspeed,
     props: (p) => ({ speed: Number(p.speed), streaks: Number(p.streaks) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Hyperspeed', url: 'https://reactbits.dev/backgrounds/hyperspeed' },
-})
-
-/* ------------------------------------------------------------ Pilar de luz */
-
-const lightPillarSource = lazySource(() => import('../interactive/LightPillar.tsx?raw'))
-
-export const lightPillarBg = defineAnimation({
-  id: 'light-pillar',
-  name: 'Pilar de luz',
-  description:
-    'Uma coluna de luz vertical com a borda ondulando como fumaça, subindo do chão até o alto. Dá peso e foco a um título ou a um produto no centro da página.',
-  category: 'ambient',
-  tags: ['pilar', 'luz', 'coluna', 'brilho', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, intensity: 1, sharp: 1 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    intensity: { type: 'number', label: 'Intensidade', min: 0.3, max: 2, step: 0.05 },
-    sharp: { type: 'number', label: 'Fineza', min: 0.3, max: 3, step: 0.1 },
-  },
-  ...fromFile({
-    source: lightPillarSource,
-    Component: LightPillar,
-    props: (p) => ({ speed: Number(p.speed), intensity: Number(p.intensity), sharp: Number(p.sharp) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Light Pillar', url: 'https://reactbits.dev/backgrounds/light-pillar' },
-})
-
-/* ------------------------------------------------------------ Curvas de cor */
-
-const colorBendsSource = lazySource(() => import('../interactive/ColorBends.tsx?raw'))
-
-export const colorBendsBg = defineAnimation({
-  id: 'color-bends',
-  name: 'Curvas de cor',
-  description:
-    'Faixas de cor que se dobram em curvas suaves e mudam de tom devagar, como fitas de tinta. Um degradê vivo para capas, cartões e fundos de destaque.',
-  category: 'ambient',
-  tags: ['curvas', 'degradê', 'faixas', 'cor', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, bend: 1 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    bend: { type: 'number', label: 'Curvatura', min: 0.2, max: 2.5, step: 0.1 },
-  },
-  ...fromFile({
-    source: colorBendsSource,
-    Component: ColorBends,
-    props: (p) => ({ speed: Number(p.speed), bend: Number(p.bend) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Color Bends', url: 'https://reactbits.dev/backgrounds/color-bends' },
 })
 
 /* ------------------------------------------------------------ Persianas de degradê */
@@ -728,6 +562,8 @@ export const gradientBlindsBg = defineAnimation({
     Component: GradientBlinds,
     props: (p) => ({ speed: Number(p.speed), slats: Number(p.slats) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Gradient Blinds', url: 'https://reactbits.dev/backgrounds/gradient-blinds' },
 })
@@ -759,101 +595,10 @@ export const laserFlowBg = defineAnimation({
     Component: LaserFlow,
     props: (p) => ({ speed: Number(p.speed), beams: Number(p.beams) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Laser Flow', url: 'https://reactbits.dev/backgrounds/laser-flow' },
-})
-
-/* ------------------------------------------------------------ Tinta metálica */
-
-const metallicPaintSource = lazySource(() => import('../interactive/MetallicPaint.tsx?raw'))
-
-export const metallicPaintBg = defineAnimation({
-  id: 'metallic-paint',
-  name: 'Tinta metálica',
-  description:
-    'Uma película de metal líquido com veios que correm, como tinta cromada ainda molhada. Um fundo brilhante e sofisticado, com um toque da cor do tema.',
-  category: 'ambient',
-  tags: ['metal', 'tinta', 'cromo', 'veios', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, tint: 0.5 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    tint: { type: 'number', label: 'Cor do tema', min: 0, max: 1, step: 0.05 },
-  },
-  ...fromFile({
-    source: metallicPaintSource,
-    Component: MetallicPaint,
-    props: (p) => ({ speed: Number(p.speed), tint: Number(p.tint) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Metallic Paint', url: 'https://reactbits.dev/backgrounds/metallic-paint' },
-})
-
-/* ------------------------------------------------------------ Explosões de pixels */
-
-const pixelBlastSource = lazySource(() => import('../interactive/PixelBlast.tsx?raw'))
-
-export const pixelBlastBg = defineAnimation({
-  id: 'pixel-blast',
-  name: 'Explosões de pixels',
-  description:
-    'Anéis quadriculados que estouram em pontos aleatórios e se apagam, como ondas num jogo de 8 bits. Um fundo retrô com ritmo próprio.',
-  category: 'ambient',
-  tags: ['pixels', 'explosão', 'anéis', 'retrô', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, pixel: 6 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    pixel: { type: 'number', label: 'Tamanho do pixel', min: 3, max: 16, step: 1 },
-  },
-  ...fromFile({
-    source: pixelBlastSource,
-    Component: PixelBlast,
-    props: (p) => ({ speed: Number(p.speed), pixel: Number(p.pixel) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Pixel Blast', url: 'https://reactbits.dev/backgrounds/pixel-blast' },
-})
-
-/* ------------------------------------------------------------ Éter líquido */
-
-const liquidEtherSource = lazySource(() => import('../interactive/LiquidEther.tsx?raw'))
-
-export const liquidEtherBg = defineAnimation({
-  id: 'liquid-ether',
-  name: 'Éter líquido',
-  description:
-    'Cores que se misturam como tinta num líquido, com um redemoinho que segue o mouse. Parecido com um fluido de verdade, mas leve o bastante para rodar em qualquer tela.',
-  category: 'ambient',
-  tags: ['fluido', 'tinta', 'líquido', 'mouse', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, swirl: 1 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    swirl: { type: 'number', label: 'Força do redemoinho', min: 0, max: 2.5, step: 0.1 },
-  },
-  ...fromFile({
-    source: liquidEtherSource,
-    Component: LiquidEther,
-    props: (p) => ({ speed: Number(p.speed), swirl: Number(p.swirl) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Liquid Ether', url: 'https://reactbits.dev/backgrounds/liquid-ether' },
 })
 
 /* ------------------------------------------------------------ Prisma */
@@ -883,6 +628,8 @@ export const prismBg = defineAnimation({
     Component: Prism,
     props: (p) => ({ speed: Number(p.speed), scale: Number(p.scale) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Prism', url: 'https://reactbits.dev/backgrounds/prism' },
 })
@@ -914,6 +661,8 @@ export const faultyTerminalBg = defineAnimation({
     Component: FaultyTerminal,
     props: (p) => ({ speed: Number(p.speed), cell: Number(p.cell) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Faulty Terminal', url: 'https://reactbits.dev/backgrounds/faulty-terminal' },
 })
@@ -945,39 +694,10 @@ export const auroraShaderBg = defineAnimation({
     Component: AuroraShader,
     props: (p) => ({ speed: Number(p.speed), height: Number(p.height) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Aurora', url: 'https://reactbits.dev/backgrounds/aurora' },
-})
-
-/* ------------------------------------------------------------ Linhas flutuantes */
-
-const floatingLinesSource = lazySource(() => import('../interactive/FloatingLines.tsx?raw'))
-
-export const floatingLinesBg = defineAnimation({
-  id: 'floating-lines',
-  name: 'Linhas flutuantes',
-  description:
-    'Três camadas de linhas luminosas que ondulam em profundidades diferentes, e se deslocam de leve com o mouse, dando a sensação de paralaxe. Fundo elegante para seções de destaque.',
-  category: 'ambient',
-  tags: ['linhas', 'paralaxe', 'camadas', 'brilho', 'shader', 'fundo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, amplitude: 1 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
-    amplitude: { type: 'number', label: 'Altura das ondas', min: 0.2, max: 2.5, step: 0.1 },
-  },
-  ...fromFile({
-    source: floatingLinesSource,
-    Component: FloatingLines,
-    props: (p) => ({ speed: Number(p.speed), amplitude: Number(p.amplitude) }),
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Floating Lines', url: 'https://reactbits.dev/backgrounds/floating-lines' },
 })
 
 /* ------------------------------------------------------------ Grade que se deforma */
@@ -1008,6 +728,8 @@ export const gridDistortionBg = defineAnimation({
     Component: GridDistortion,
     props: (p) => ({ speed: Number(p.speed), cells: Number(p.cells), strength: Number(p.strength) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Grid Distortion', url: 'https://reactbits.dev/backgrounds/grid-distortion' },
 })
@@ -1039,8 +761,10 @@ export const shapeBlurBg = defineAnimation({
     Component: ShapeBlur,
     props: (p) => ({ speed: Number(p.speed), blur: Number(p.blur) }),
     paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Shape Blur', url: 'https://reactbits.dev/backgrounds/shape-blur' },
 })
 
-export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, iridescenceBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, beamsBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, swirlPaintBg, rippleGridBg, threadsBg, hyperspeedBg, lightPillarBg, colorBendsBg, gradientBlindsBg, laserFlowBg, metallicPaintBg, pixelBlastBg, liquidEtherBg, prismBg, faultyTerminalBg, auroraShaderBg, floatingLinesBg, gridDistortionBg, shapeBlurBg]
+export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, threadsBg, hyperspeedBg, gradientBlindsBg, laserFlowBg, prismBg, faultyTerminalBg, auroraShaderBg, gridDistortionBg, shapeBlurBg]

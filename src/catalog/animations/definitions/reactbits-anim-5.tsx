@@ -9,7 +9,6 @@ import { Masonry } from '../interactive/Masonry'
 import { ScrollStack } from '../interactive/ScrollStack'
 import { GlassIcons } from '../interactive/GlassIcons'
 import { ElasticSlider } from '../interactive/ElasticSlider'
-import { PillNav } from '../interactive/PillNav'
 
 /*
  * Second batch of interface effects inspired by the free React Bits
@@ -194,25 +193,4 @@ export const elasticSlider = defineAnimation({
   reference: { label: 'React Bits: Elastic Slider', url: 'https://reactbits.dev/components/elastic-slider' },
 })
 
-const pillNavSource = lazySource(() => import('../interactive/PillNav.tsx?raw'))
-
-export const pillNav = defineAnimation({
-  id: 'pill-nav',
-  name: 'Navegação em pílulas',
-  description:
-    'Links em forma de pílula: ao passar o mouse ou focar, um disco da cor de destaque sobe de baixo e preenche a pílula, e o texto inverte a cor. A página atual mantém o preenchimento e usa aria-current.',
-  category: 'hover',
-  tags: ['navegação', 'pílulas', 'menu', 'preencher', 'pill nav', 'links'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'standard', speed: 350 },
-  settings: [],
-  controls: {
-    speed: { type: 'number', label: 'Tempo do preenchimento', min: 100, max: 800, step: 25, unit: 'ms' },
-  },
-  ...fromFile({ source: pillNavSource, Component: PillNav, props: (p) => ({ speed: Number(p.speed) }) }),
-  reference: { label: 'React Bits: Pill Nav', url: 'https://reactbits.dev/components/pill-nav' },
-})
-
-export const interfaceEffects2 = [glassSurface, pixelCard, animatedList, masonry, scrollStack, glassIcons, elasticSlider, pillNav]
+export const interfaceEffects2 = [glassSurface, pixelCard, animatedList, masonry, scrollStack, glassIcons, elasticSlider]

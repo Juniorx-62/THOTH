@@ -1,5 +1,6 @@
 import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
+import { FILL_SCENE, HeroScene } from './scenes'
 import { lazySource } from './code-defaults'
 import { MagnetLines } from '../interactive/MagnetLines'
 import { TargetCursor } from '../interactive/TargetCursor'
@@ -171,6 +172,8 @@ export const antigravity = defineAnimation({
     source: antigravitySource,
     Component: Antigravity,
     props: (p) => ({ count: Number(p.count), ring: Number(p.ring) }),
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Antigravity', url: 'https://reactbits.dev/animations/antigravity' },

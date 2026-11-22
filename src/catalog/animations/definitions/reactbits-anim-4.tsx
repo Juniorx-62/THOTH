@@ -6,7 +6,6 @@ import { MagicBento } from '../interactive/MagicBento'
 import { GooeyNav } from '../interactive/GooeyNav'
 import { FlowingMenu } from '../interactive/FlowingMenu'
 import { Folder } from '../interactive/Folder'
-import { CardSwap } from '../interactive/CardSwap'
 
 /*
  * Interface effects inspired by the free React Bits "Components" section
@@ -122,28 +121,4 @@ export const folder = defineAnimation({
   reference: { label: 'React Bits: Folder', url: 'https://reactbits.dev/components/folder' },
 })
 
-const cardSwapSource = lazySource(() => import('../interactive/CardSwap.tsx?raw'))
-
-export const cardSwap = defineAnimation({
-  id: 'card-swap',
-  name: 'Cartões que se revezam',
-  description:
-    'Uma pilha de cartões onde o da frente cai para fora e os outros avançam um lugar, em ciclo. Passar o mouse segura a pilha, para dar tempo de ler. Boa para listar vantagens em pouco espaço.',
-  category: 'depth',
-  tags: ['cartões', 'pilha', 'revezar', 'profundidade', 'card swap', '3d'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'spring', interval: 3.5, spread: 28 },
-  settings: [],
-  controls: {
-    interval: { type: 'number', label: 'Segundos entre trocas', min: 1.5, max: 8, step: 0.5 },
-    spread: { type: 'number', label: 'Distância entre cartões', min: 12, max: 48, step: 2, unit: 'px' },
-  },
-  ...fromFile({ source: cardSwapSource, Component: CardSwap, props: (p) => ({ interval: Number(p.interval), spread: Number(p.spread) }), paused: 'paused' }),
-  reference: { label: 'React Bits: Card Swap', url: 'https://reactbits.dev/components/card-swap' },
-})
-
-export const interfaceEffects = [chromaGrid, magicBento, gooeyNav, flowingMenu, folder, cardSwap]
+export const interfaceEffects = [chromaGrid, magicBento, gooeyNav, flowingMenu, folder]

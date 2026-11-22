@@ -24,3 +24,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Texto de partículas · `particle-text` | [Particle Text](https://reactbits.dev/text-animations/particle-text) | Canvas 2D: pontos amostrados do texto com mola, afastados pelo mouse, espalhados no clique |
 | Texto que corre por uma curva · `curved-text` | [Curved Loop](https://reactbits.dev/text-animations/curved-loop) e [Text Loop](https://reactbits.dev/text-animations/text-loop) | SVG `textPath` com `startOffset` num laço de quadros; desacelera com o mouse |
 | Texto que segue o cursor · `text-trail` | [Text Cursor](https://reactbits.dev/text-animations/text-cursor) | Laço de quadros (corrente) e Web Animations (carimbo) |
+| Faixas que aceleram com a rolagem · `velocity-marquee` | [Scroll Velocity](https://reactbits.dev/text-animations/scroll-velocity) | Motion (`useScroll`, `useVelocity`, `useAnimationFrame`) |
+| Título com foto nas letras · `photo-heading` | [Masked Heading](https://reactbits.dev/text-animations/masked-heading) | Motion + `background-clip: text` com foto de `public/fotos` |

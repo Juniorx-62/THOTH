@@ -5,6 +5,8 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { PhotoHeading } from '../interactive/PhotoHeading'
+import { VelocityMarquee } from '../interactive/VelocityMarquee'
 import { CurvedText } from '../interactive/CurvedText'
 import { TextTrail } from '../interactive/TextTrail'
 import { LetterShuffle } from '../interactive/LetterShuffle'
@@ -625,4 +627,69 @@ export const textTrail = defineAnimation({
     props: (p) => ({ text: String(p.text), mode: p.mode === 'stamp' ? ('stamp' as const) : ('chain' as const), spacing: Number(p.spacing) }),
   }),
   reference: { label: 'React Bits: Text Cursor', url: 'https://reactbits.dev/text-animations/text-cursor' },
+})
+
+/* -------------------------------------------------------- Velocity marquee */
+
+const velocityMarqueeSource = lazySource(() => import('../interactive/VelocityMarquee.tsx?raw'))
+
+export const velocityMarquee = defineAnimation({
+  id: 'velocity-marquee',
+  name: 'Faixas que aceleram com a rolagem',
+  description:
+    'Faixas de texto correm para os lados, cada uma num sentido, e aceleram enquanto você rola; rolando para cima, elas viram de sentido. O efeito acompanha a rolagem da própria caixa do exemplo. Com movimento reduzido, as faixas ficam paradas.',
+  category: 'scroll',
+  tags: ['rolagem', 'letreiro', 'velocidade', 'faixas', 'useVelocity', 'scroll velocity', 'marquee'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'scroll',
+  defaults: { duration: 0, delay: 0, easing: 'linear', rows: 'Rolagem com ritmo ✦, Mais rápido quando você rola ✦', speed: 6, boost: 4 },
+  settings: [],
+  controls: {
+    rows: { type: 'text', label: 'Faixas (separadas por vírgula)' },
+    speed: { type: 'number', label: 'Ritmo parado', min: 0, max: 20, step: 0.5, unit: '%/s' },
+    boost: { type: 'number', label: 'Aceleração com a rolagem', min: 0, max: 10, step: 0.5 },
+  },
+  ...fromFile({
+    source: velocityMarqueeSource,
+    Component: VelocityMarquee,
+    props: (p) => ({ rows: String(p.rows).split(',').map((r) => r.trim()).filter(Boolean), speed: Number(p.speed), boost: Number(p.boost) }),
+  }),
+  reference: { label: 'React Bits: Scroll Velocity', url: 'https://reactbits.dev/text-animations/scroll-velocity' },
+})
+
+/* ----------------------------------------------------------- Photo heading */
+
+const photoHeadingSource = lazySource(() => import('../interactive/PhotoHeading.tsx?raw'))
+const photoRun = (p: AnimationParams) => 800 + Number(p.stagger) * Math.max(0, String(p.text).split(/\s+/).length - 1)
+
+export const photoHeading = defineAnimation({
+  id: 'photo-heading',
+  name: 'Título com foto nas letras',
+  description:
+    'Uma foto aparece por dentro das letras do título; as palavras sobem uma de cada vez e a foto desliza sob elas com o mouse. O título continua sendo texto de verdade. Bom para destinos, coleções e capas.',
+  category: 'text',
+  tags: ['foto', 'background-clip', 'título', 'máscara', 'paralaxe', 'masked heading'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'emphasized', text: 'Lençóis Maranhenses', parallax: 24, stagger: 90 },
+  settings: [],
+  cycle: photoRun,
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    parallax: { type: 'number', label: 'Deslize da foto', min: 0, max: 80, unit: 'px' },
+    stagger: { type: 'number', label: 'Intervalo por palavra', min: 0, max: 300, step: 10, unit: 'ms' },
+  },
+  ...withRepeat(
+    fromFile({
+      source: photoHeadingSource,
+      Component: PhotoHeading,
+      props: (p) => ({ text: String(p.text), parallax: Number(p.parallax), stagger: Number(p.stagger) / 1000 }),
+    }),
+    photoRun,
+    1500,
+  ),
+  reference: { label: 'React Bits: Masked Heading', url: 'https://reactbits.dev/text-animations/masked-heading' },
 })

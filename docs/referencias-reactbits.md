@@ -109,6 +109,10 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Letras com falha · `letter-glitch` | Letter Glitch (Canvas 2D) |
 | Constelação de partículas · `particles` | Particles (Canvas 2D) |
 | Piscina de bolas · `ballpit` | Ballpit (Canvas 2D, física própria de círculos) |
+| Linhas flutuantes · `floating-lines` | Floating Lines |
+| Grade que se deforma · `grid-distortion` | Grid Distortion |
+| Forma desfocada · `shape-blur` | Shape Blur |
+| Parede em movimento · `grid-motion` | Grid Motion (DOM, na categoria Ao passar o mouse) |
 
 ## Peças de interface (em Animações)
 
@@ -120,6 +124,22 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Menu que escorre · `flowing-menu` | Flowing Menu |
 | Pasta que abre · `folder` | Folder |
 | Cartões que se revezam · `card-swap` | Card Swap |
+| Superfície de vidro · `glass-surface` | Glass Surface (sem refração real: blur, brilho e borda) |
+| Cartão de pixels · `pixel-card` | Pixel Card |
+| Lista animada · `animated-list` | Animated List |
+| Mosaico em colunas · `masonry` | Masonry |
+| Pilha na rolagem · `scroll-stack` | Scroll Stack |
+| Ícones de vidro · `glass-icons` | Glass Icons |
+| Controle elástico · `elastic-slider` | Elastic Slider |
+| Navegação em pílulas · `pill-nav` | Pill Nav |
+| Menu em camadas · `staggered-menu` | Staggered Menu |
+| Menu de bolhas · `bubble-menu` | Bubble Menu |
+| Barra que vira cartões · `card-nav` | Card Nav |
+| Lista que não acaba · `infinite-scroll` | Infinite Scroll |
+| Galeria em arco · `circular-gallery` | Circular Gallery (2D, sem three.js) |
+| Cartão que se desfaz · `decay-card` | Decay Card (filtro de deslocamento em SVG) |
+| Lente de vidro líquido · `fluid-glass` | Fluid Glass (CSS e SVG; a refração só aparece em navegadores Chromium) |
+| Globo de fotos · `dome-gallery` | Dome Gallery (CSS 3D, sem three.js) |
 
 ## Já cobertos por peças que existiam
 
@@ -127,7 +147,7 @@ Click Spark (`click-spark`), Magnet (`magnetic-button`), Image Trail (`image-tra
 
 ## O que falta
 
-- **Animações:** Splash Cursor (fluido real) e Shape Blur.
-- **Peças de interface:** Animated List, Scroll Stack, Bubble Menu, Masonry, Glass Surface, Circular Gallery, Card Nav, Stack, Pill Nav, Tilted Card, Dome Gallery, Infinite Menu, Staggered Menu, Profile Card, Pixel Card, Flying Posters, Glass Icons, Decay Card, Elastic Slider, Infinite Scroll, Bounce Cards e Fluid Glass (aproximação em CSS e SVG).
-- **Fundos:** Floating Lines, Grid Distortion e Grid Motion.
+- **Animações:** Splash Cursor (fluido real; pede simulação de fluidos em WebGL com buffers alternados).
+- **Peças de interface:** Stack, Tilted Card, Infinite Menu, Profile Card, Flying Posters e Bounce Cards. Stack, Tilted Card, Profile Card e Bounce Cards se parecem muito com Pilha de cartões, Tilt 3D, Holo Card e Leque de cartões, que já existem; Infinite Menu é parente do Globo de fotos.
+- **Fundos:** nenhum pendente.
 - **Fora de escopo ([0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)):** Model Viewer e Lanyard em 3D, que dependem de three.js, rapier e de um modelo GLB.

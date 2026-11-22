@@ -5,6 +5,7 @@ import { canvasBackgrounds } from './definitions/reactbits-anim-3'
 import { interfaceEffects } from './definitions/reactbits-anim-4'
 import { interfaceEffects2 } from './definitions/reactbits-anim-5'
 import { interfaceEffects3 } from './definitions/reactbits-anim-6'
+import { interfaceEffects4 } from './definitions/reactbits-anim-7'
 import { starBorder, magnetLines, targetCursor, antigravity, logoLoop } from './definitions/reactbits-anim-2'
 import { circularText, glitchText, gradientText, strokeText, focusWords, splitFlap, depthText, echoText, foldText, fuzzyText, letterShuffle, particleText, curvedText, textTrail, velocityMarquee, photoHeading, asciiText, outlineLetters, warpText, fallingWords } from './definitions/reactbits-text'
 
@@ -15,4 +16,4 @@ import { circularText, glitchText, gradientText, strokeText, focusWords, splitFl
  */
 const batch2 = [starBorder, magnetLines, targetCursor, antigravity, logoLoop]
 
-export const reactBitsAnimations: AnimationDefinition[] = [...batch2, ...shaderBackgrounds, ...canvasBackgrounds, ...interfaceEffects, ...interfaceEffects2, ...interfaceEffects3, circularText, glitchText, gradientText, strokeText, focusWords, splitFlap, depthText, echoText, foldText, fuzzyText, letterShuffle, particleText, curvedText, textTrail, velocityMarquee, photoHeading, asciiText, outlineLetters, warpText, fallingWords, glareHover, filmGrain, electricBorder, pixelTransition, blobCursor, cubeGrid, crosshair, orbitImages, pixelTrail, ribbons, metaBalls, swarmCursor, stickerPeel, ghostCursor]
+export const reactBitsAnimations: AnimationDefinition[] = [...batch2, ...shaderBackgrounds, ...canvasBackgrounds, ...interfaceEffects, ...interfaceEffects2, ...interfaceEffects3, ...interfaceEffects4, circularText, glitchText, gradientText, strokeText, focusWords, splitFlap, depthText, echoText, foldText, fuzzyText, letterShuffle, particleText, curvedText, textTrail, velocityMarquee, photoHeading, asciiText, outlineLetters, warpText, fallingWords, glareHover, filmGrain, electricBorder, pixelTransition, blobCursor, cubeGrid, crosshair, orbitImages, pixelTrail, ribbons, metaBalls, swarmCursor, stickerPeel, ghostCursor]

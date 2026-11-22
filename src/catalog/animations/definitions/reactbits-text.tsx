@@ -4,6 +4,8 @@ import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { DepthText } from '../interactive/DepthText'
+import { EchoText } from '../interactive/EchoText'
 import { FocusWords } from '../interactive/FocusWords'
 import { SplitFlap } from '../interactive/SplitFlap'
 
@@ -333,4 +335,66 @@ export const splitFlap = defineAnimation({
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Split Flap Text', url: 'https://reactbits.dev/text-animations/split-flap-text' },
+})
+
+/* -------------------------------------------------------------- Depth text */
+
+const depthTextSource = lazySource(() => import('../interactive/DepthText.tsx?raw'))
+
+export const depthText = defineAnimation({
+  id: 'depth-text',
+  name: 'Texto com profundidade',
+  description:
+    'A palavra ganha volume com cópias empilhadas em 3D atrás dela, e o bloco inteiro se inclina na direção do mouse, com efeito de mola. Bom para uma palavra de destaque numa abertura.',
+  category: 'text',
+  tags: ['3d', 'relevo', 'extrusão', 'perspectiva', 'título', 'mola'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'spring', text: 'Relevo', layers: 14, depth: 2, tilt: 18 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    layers: { type: 'number', label: 'Camadas', min: 4, max: 30 },
+    depth: { type: 'number', label: 'Espaço entre camadas', min: 1, max: 5, step: 0.5, unit: 'px' },
+    tilt: { type: 'number', label: 'Inclinação máxima', min: 0, max: 35, unit: '°' },
+  },
+  ...fromFile({
+    source: depthTextSource,
+    Component: DepthText,
+    props: (p) => ({ text: String(p.text), layers: Number(p.layers), depth: Number(p.depth), tilt: Number(p.tilt) }),
+  }),
+  reference: { label: 'React Bits: Depth Text', url: 'https://reactbits.dev/text-animations/depth-text' },
+})
+
+/* --------------------------------------------------------------- Echo text */
+
+const echoTextSource = lazySource(() => import('../interactive/EchoText.tsx?raw'))
+
+export const echoText = defineAnimation({
+  id: 'echo-text',
+  name: 'Texto com eco',
+  description:
+    'Cópias fantasmas seguem a palavra com atraso, cada uma um pouco mais apagada. Sem o mouse, os ecos desenham um oito devagar; com o mouse em cima, a palavra se inclina para ele e os ecos vão atrás.',
+  category: 'text',
+  tags: ['eco', 'rastro', 'cópias', 'cursor', 'título'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Eco', echoes: 8, offset: 28 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    echoes: { type: 'number', label: 'Ecos', min: 2, max: 16 },
+    offset: { type: 'number', label: 'Distância dos ecos', min: 8, max: 60, unit: 'px' },
+  },
+  ...fromFile({
+    source: echoTextSource,
+    Component: EchoText,
+    props: (p) => ({ text: String(p.text), echoes: Number(p.echoes), offset: Number(p.offset) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Echo Text', url: 'https://reactbits.dev/text-animations/echo-text' },
 })

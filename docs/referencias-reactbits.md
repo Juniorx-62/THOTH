@@ -16,3 +16,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Letras desenhadas a traço · `stroke-text` | [Stroke Text](https://reactbits.dev/text-animations/stroke-text) | CSS puro sobre SVG (`stroke-dashoffset`, depois o preenchimento) |
 | Foco que percorre as palavras · `focus-words` | [True Focus](https://reactbits.dev/text-animations/true-focus) | Motion: desfoque por palavra e moldura de cantos com mola; modo manual segue o mouse |
 | Painel de letras que viram · `split-flap` | [Split Flap Text](https://reactbits.dev/text-animations/split-flap-text) | React + CSS 3D; frase final anunciada numa região `aria-live` |
+| Texto com profundidade · `depth-text` | [Depth Text](https://reactbits.dev/text-animations/depth-text) | Motion: camadas em `translateZ` e inclinação com mola na direção do mouse |
+| Texto com eco · `echo-text` | [Echo Text](https://reactbits.dev/text-animations/echo-text) | Laço de quadros: cópias que seguem a palavra com atraso, oito sem o mouse |

@@ -11,7 +11,18 @@ export interface FlyingPostersProps {
   className?: string
 }
 
-const TITLES = ['Jazz ao vivo', 'Feira de livros', 'Cine rua', 'Noite de dança', 'Expo cerâmica', 'Corrida urbana', 'Teatro de bolso', 'Festival verde', 'Oficina aberta', 'Slam da praça']
+const POSTERS = [
+  { title: 'Verão 2027', src: '/fotos/colecoes/verao-2027.webp' },
+  { title: 'Linha praia', src: '/fotos/colecoes/linha-praia.webp' },
+  { title: 'Fitness', src: '/fotos/colecoes/fitness.webp' },
+  { title: 'Acessórios', src: '/fotos/colecoes/acessorios.webp' },
+  { title: 'Básicos', src: '/fotos/colecoes/basicos.webp' },
+  { title: 'Calçados', src: '/fotos/colecoes/calcados.webp' },
+  { title: 'Infantil', src: '/fotos/colecoes/infantil.webp' },
+  { title: 'Liquidação', src: '/fotos/colecoes/liquidacao.webp' },
+  { title: 'Padaria', src: '/fotos/lugares/padaria-paes.webp' },
+  { title: 'Lençóis', src: '/fotos/viagens/lencois-maranhenses-p.webp' },
+]
 
 /**
  * Posters that fly toward you through a tunnel, each at its own spot around
@@ -35,7 +46,7 @@ export function FlyingPosters({
   live.current.paused = paused
   const posters = Array.from({ length: Math.max(3, Math.min(10, count)) }, (_, i) => {
     const a = i * 2.399963
-    return { i, x: Math.cos(a) * (130 + (i % 3) * 40), y: Math.sin(a) * (80 + (i % 2) * 30), phase: i / Math.max(3, Math.min(10, count)), title: TITLES[i % TITLES.length] }
+    return { i, x: Math.cos(a) * (130 + (i % 3) * 40), y: Math.sin(a) * (80 + (i % 2) * 30), phase: i / Math.max(3, Math.min(10, count)), poster: POSTERS[i % POSTERS.length] }
   })
 
   useEffect(() => {
@@ -106,13 +117,9 @@ export function FlyingPosters({
     >
       <div ref={world} className="absolute top-1/2 left-1/2 size-0" style={{ transformStyle: 'preserve-3d' }}>
         {posters.map((p) => (
-          <div
-            key={p.i}
-            data-poster
-            className="absolute -top-20 -left-14 grid h-40 w-28 place-items-end rounded-lg border border-white/20 p-2 shadow-lg"
-            style={{ background: `linear-gradient(160deg, var(--color-chart-${(p.i % 5) + 1}), color-mix(in oklab, var(--color-chart-${(p.i % 5) + 1}) 30%, var(--color-surface-elevated)))` }}
-          >
-            <span className="text-xs font-semibold text-primary-fg">{p.title}</span>
+          <div key={p.i} data-poster className="absolute -top-20 -left-14 h-40 w-28 overflow-hidden rounded-lg border border-white/20 shadow-lg">
+            <img src={p.poster.src} alt="" draggable={false} className="size-full object-cover" />
+            <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-2 text-xs font-semibold text-white">{p.poster.title}</span>
           </div>
         ))}
       </div>

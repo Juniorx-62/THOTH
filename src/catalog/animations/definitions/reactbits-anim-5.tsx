@@ -19,13 +19,11 @@ import { PillNav } from '../interactive/PillNav'
 
 const ADDED = '2026-11-22T22:00:00Z'
 
-/** Colourful shapes behind the glass, so the blur has something to blur. */
+/** A real photo behind the glass, so the blur has something to blur. */
 function GlassBackdrop({ children }: { params: unknown; children: ReactNode }) {
   return (
     <div className="relative grid min-h-60 w-[min(480px,100%)] max-w-full place-items-center overflow-hidden rounded-2xl bg-surface p-6">
-      <span aria-hidden className="absolute -top-8 -left-6 size-40 rounded-full bg-chart-1" />
-      <span aria-hidden className="absolute -right-4 bottom-0 size-44 rounded-full bg-chart-3" />
-      <span aria-hidden className="absolute top-1/2 left-1/3 size-24 rounded-full bg-chart-4" />
+      <img src="/fotos/viagens/fernando-de-noronha.webp" alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
       {children}
     </div>
   )
@@ -55,8 +53,7 @@ export const glassSurface = defineAnimation({
     props: (p) => ({ blur: Number(p.blur), shine: Number(p.shine) }),
     Frame: GlassBackdrop,
     example: () => `<div className="relative grid min-h-60 w-full max-w-md place-items-center overflow-hidden rounded-2xl bg-surface p-6">
-  <span aria-hidden className="absolute -top-8 -left-6 size-40 rounded-full bg-chart-1" />
-  <span aria-hidden className="absolute -right-4 bottom-0 size-44 rounded-full bg-chart-3" />
+  <img src="/fotos/viagens/fernando-de-noronha.webp" alt="" className="absolute inset-0 size-full object-cover" />
   <GlassSurface />
 </div>`,
   }),

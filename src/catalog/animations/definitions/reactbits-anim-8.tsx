@@ -69,7 +69,7 @@ export const swipeStack = defineAnimation({
   id: 'swipe-stack',
   name: 'Pilha de arrastar',
   description:
-    'Arraste o cartão de cima para o lado: ele gira ao se mover e, passando do limite, voa e vai para o fim da pilha. Se soltar cedo, volta com mola. Há também um botão para quem não arrasta.',
+    'Arraste a foto de cima para o lado: ela gira ao se mover e, passando do limite, voa e vai para o fim da pilha. Se soltar cedo, volta com mola. Há também um botão para quem não arrasta.',
   category: 'click',
   tags: ['pilha', 'arrastar', 'cartões', 'swipe', 'stack', 'gesto'],
   addedAt: ADDED,
@@ -91,13 +91,13 @@ export const tiltedCard = defineAnimation({
   id: 'tilted-card',
   name: 'Cartão inclinado com legenda',
   description:
-    'O cartão se inclina na direção do mouse e cresce um pouco, enquanto uma etiqueta com a legenda segue o cursor por cima dele, como num museu. A legenda também fica escrita no cartão.',
+    'O cartão com uma foto se inclina na direção do mouse e cresce um pouco, enquanto uma etiqueta com a legenda segue o cursor por cima dele, como num museu. A legenda também fica escrita no cartão.',
   category: 'hover',
   tags: ['cartão', 'inclinar', 'legenda', 'mola', 'tilted card', 'mouse'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'spring', tilt: 12, zoom: 1.06, caption: 'Ateliê de cerâmica, 2026' },
+  defaults: { duration: 0, delay: 0, easing: 'spring', tilt: 12, zoom: 1.06, caption: 'Gramado, Rio Grande do Sul' },
   settings: [],
   controls: {
     tilt: { type: 'number', label: 'Inclinação', min: 0, max: 25, step: 1, unit: '°' },

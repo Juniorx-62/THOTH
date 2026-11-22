@@ -44,7 +44,7 @@ export function GlassSurface({
       style={{
         backdropFilter: `blur(${blur}px) saturate(1.5)`,
         WebkitBackdropFilter: `blur(${blur}px) saturate(1.5)`,
-        background: `radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgb(255 255 255 / ${shine * 0.35}), transparent 55%), rgb(255 255 255 / 0.08)`,
+        background: `radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgb(255 255 255 / ${shine * 0.35}), transparent 55%), color-mix(in oklab, var(--color-surface) 45%, transparent)`,
         boxShadow: 'inset 1px 1px 0 rgb(255 255 255 / 0.45), inset -1px -1px 0 rgb(255 255 255 / 0.08), 0 12px 32px rgb(0 0 0 / 0.25)',
         border: '1px solid rgb(255 255 255 / 0.18)',
       }}

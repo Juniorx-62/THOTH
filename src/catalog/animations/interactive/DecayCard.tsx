@@ -4,6 +4,8 @@ import { useReducedMotionConfig } from 'motion/react'
 export interface DecayCardProps {
   /** How far the picture breaks apart near the pointer, in px. */
   strength?: number
+  /** The photo that crumbles. */
+  image?: string
   /** What the card says. */
   children?: ReactNode
   className?: string
@@ -18,10 +20,11 @@ export interface DecayCardProps {
  */
 export function DecayCard({
   strength = 40,
+  image = '/fotos/viagens/lencois-maranhenses.webp',
   children = (
     <>
-      <p className="text-md font-semibold text-fg">Terra e tinta</p>
-      <p className="mt-1 text-sm text-fg-muted">Chegue perto para desfazer a imagem.</p>
+      <p className="text-md font-semibold text-fg">Lençóis Maranhenses</p>
+      <p className="mt-1 text-sm text-fg-muted">Chegue perto para desfazer a foto.</p>
     </>
   ),
   className = '',
@@ -60,14 +63,7 @@ export function DecayCard({
           <feDisplacementMap ref={map} in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
-      <div
-        aria-hidden
-        className="h-40"
-        style={{
-          filter: `url(#decay-${id})`,
-          background: 'radial-gradient(circle at 30% 30%, var(--color-chart-3), transparent 45%), radial-gradient(circle at 75% 65%, var(--color-chart-1), transparent 50%), linear-gradient(135deg, var(--color-chart-4), var(--color-chart-2))',
-        }}
-      />
+      <img src={image} alt="" draggable={false} className="h-40 w-full object-cover" style={{ filter: `url(#decay-${id})` }} />
       <div className="p-4">{children}</div>
     </div>
   )

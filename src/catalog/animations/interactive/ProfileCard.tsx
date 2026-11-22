@@ -6,6 +6,8 @@ export interface ProfileCardProps {
   name?: string
   /** Role shown under the name. */
   role?: string
+  /** The profile photo. */
+  avatar?: string
   /** Largest tilt, in degrees. */
   tilt?: number
   className?: string
@@ -21,6 +23,7 @@ export interface ProfileCardProps {
 export function ProfileCard({
   name = 'Marina Duarte',
   role = 'Designer de produto',
+  avatar = '/fotos/pessoas/marina.webp',
   tilt = 10,
   className = '',
 }: ProfileCardProps) {
@@ -55,13 +58,7 @@ export function ProfileCard({
           style={{ opacity: 'var(--glare, 0)', background: 'radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.22), transparent 55%)' }}
         />
         <div className="flex items-center gap-3">
-          <span aria-hidden className="grid size-14 place-items-center rounded-full text-lg font-semibold text-primary-fg" style={{ background: 'linear-gradient(135deg, var(--color-chart-1), var(--color-chart-3))' }}>
-            {name
-              .split(' ')
-              .map((w) => w[0])
-              .join('')
-              .slice(0, 2)}
-          </span>
+          <img src={avatar} alt="" draggable={false} className="size-14 rounded-full object-cover" />
           <div>
             <h3 className="text-md font-semibold text-fg">{name}</h3>
             <p className="text-sm text-fg-muted">{role}</p>

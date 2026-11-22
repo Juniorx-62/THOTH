@@ -10,10 +10,10 @@ export interface SwipeStackProps {
 }
 
 const CARDS = [
-  { title: 'Marina', text: 'Design de produto', tone: 1 },
-  { title: 'Caio', text: 'Engenharia', tone: 2 },
-  { title: 'Lia', text: 'Pesquisa', tone: 3 },
-  { title: 'Tomás', text: 'Dados', tone: 4 },
+  { title: 'Fernando de Noronha', text: 'Pernambuco', src: '/fotos/viagens/fernando-de-noronha.webp' },
+  { title: 'Lençóis Maranhenses', text: 'Maranhão', src: '/fotos/viagens/lencois-maranhenses.webp' },
+  { title: 'Gramado', text: 'Rio Grande do Sul', src: '/fotos/viagens/gramado.webp' },
+  { title: 'Chapada dos Veadeiros', text: 'Goiás', src: '/fotos/viagens/chapada-dos-veadeiros.webp' },
 ]
 
 function TopCard({ card, threshold, onGone, reduce }: { card: (typeof CARDS)[number]; threshold: number; onGone: () => void; reduce: boolean }) {
@@ -31,7 +31,7 @@ function TopCard({ card, threshold, onGone, reduce }: { card: (typeof CARDS)[num
         } else animate(x, 0, reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 28 })
       }}
       className="absolute inset-0 cursor-grab touch-pan-y rounded-2xl border border-border-strong p-5 shadow-lg active:cursor-grabbing"
-      aria-label={`${card.title}, ${card.text}. Arraste para o lado para ver o próximo.`}
+      aria-label={`${card.title}, ${card.text}. Arraste para o lado para ver o próximo destino.`}
     >
       <Content card={card} />
     </motion.li>
@@ -40,12 +40,11 @@ function TopCard({ card, threshold, onGone, reduce }: { card: (typeof CARDS)[num
 
 function Content({ card }: { card: (typeof CARDS)[number] }) {
   return (
-    <div
-      className="flex h-full flex-col justify-end rounded-xl p-4"
-      style={{ background: `linear-gradient(160deg, var(--color-chart-${card.tone}), color-mix(in oklab, var(--color-chart-${card.tone}) 30%, var(--color-surface-elevated)))` }}
-    >
-      <p className="text-lg font-semibold text-primary-fg">{card.title}</p>
-      <p className="text-sm text-primary-fg/80">{card.text}</p>
+    <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl p-4">
+      <img src={card.src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+      <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
+      <p className="relative text-lg font-semibold text-white">{card.title}</p>
+      <p className="relative text-sm text-white/80">{card.text}</p>
     </div>
   )
 }
@@ -67,7 +66,7 @@ export function SwipeStack({
   const next = () => setOrder((o) => [...o.slice(1), o[0]])
   return (
     <div className={`w-[min(300px,100%)] max-w-full ${className}`}>
-      <ul aria-label="Pessoas da equipe" className="relative m-0 h-56 list-none p-0">
+      <ul aria-label="Destinos" className="relative m-0 h-56 list-none p-0">
         {order
           .slice()
           .reverse()
@@ -90,7 +89,7 @@ export function SwipeStack({
           })}
       </ul>
       <button type="button" onClick={next} className="mx-auto mt-4 block h-control-md rounded-md border border-border-strong px-4 text-sm font-medium text-fg">
-        Próxima pessoa
+        Próximo destino
       </button>
     </div>
   )

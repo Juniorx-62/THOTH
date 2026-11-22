@@ -11,15 +11,15 @@ export interface MasonryProps {
 }
 
 const TILES = [
-  { title: 'Manhã na serra', h: 150, tone: 1 },
-  { title: 'Estúdio aberto', h: 110, tone: 2 },
-  { title: 'Feira de design', h: 190, tone: 3 },
-  { title: 'Rua das flores', h: 130, tone: 4 },
-  { title: 'Detalhe em cerâmica', h: 170, tone: 5 },
-  { title: 'Oficina de luz', h: 120, tone: 2 },
-  { title: 'Entrega de sábado', h: 160, tone: 1 },
-  { title: 'Mesa de cores', h: 140, tone: 3 },
-  { title: 'Ateliê coletivo', h: 100, tone: 4 },
+  { title: 'Verão 2027', h: 150, src: '/fotos/colecoes/verao-2027.webp' },
+  { title: 'Fitness', h: 110, src: '/fotos/colecoes/fitness.webp' },
+  { title: 'Café coado', h: 190, src: '/fotos/cafe/cafe-coado.webp' },
+  { title: 'Linha praia', h: 130, src: '/fotos/colecoes/linha-praia.webp' },
+  { title: 'Fernando de Noronha', h: 170, src: '/fotos/viagens/fernando-de-noronha.webp' },
+  { title: 'Acessórios', h: 120, src: '/fotos/colecoes/acessorios.webp' },
+  { title: 'Padaria', h: 160, src: '/fotos/lugares/padaria-paes.webp' },
+  { title: 'Básicos', h: 140, src: '/fotos/colecoes/basicos.webp' },
+  { title: 'Calçados', h: 100, src: '/fotos/colecoes/calcados.webp' },
 ]
 
 /**
@@ -48,13 +48,10 @@ export function Masonry({
           whileHover={reduce ? undefined : { y: -4, scale: 1.02 }}
           transition={{ duration: 0.4, delay: reduce ? 0 : i * stagger }}
           className="relative mb-3 flex break-inside-avoid items-end overflow-hidden rounded-xl border border-border p-3"
-          style={{
-            height: t.h,
-            marginBottom: gap,
-            background: `linear-gradient(160deg, color-mix(in oklab, var(--color-chart-${t.tone}) 60%, var(--color-surface-elevated)), var(--color-surface-elevated))`,
-          }}
+          style={{ height: t.h, marginBottom: gap }}
         >
-          <span className="text-sm font-semibold text-fg">{t.title}</span>
+          <img src={t.src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+          <span className="relative -m-3 mt-auto w-[calc(100%+1.5rem)] bg-linear-to-t from-black/70 to-transparent p-3 text-sm font-semibold text-white">{t.title}</span>
         </motion.li>
       ))}
     </ul>

@@ -1,6 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotionConfig } from 'motion/react'
 
+const PHOTOS = [
+  '/fotos/colecoes/verao-2027.webp',
+  '/fotos/colecoes/linha-praia.webp',
+  '/fotos/colecoes/fitness.webp',
+  '/fotos/colecoes/acessorios.webp',
+  '/fotos/colecoes/basicos.webp',
+  '/fotos/colecoes/calcados.webp',
+  '/fotos/colecoes/infantil.webp',
+  '/fotos/colecoes/liquidacao.webp',
+  '/fotos/produtos/relogio-p.webp',
+  '/fotos/produtos/oculos-de-sol-p.webp',
+  '/fotos/produtos/mochila-p.webp',
+  '/fotos/produtos/caneca-p.webp',
+  '/fotos/viagens/lencois-maranhenses-p.webp',
+  '/fotos/produtos/camiseta-azul-anil-frente-p.webp',
+]
+
 export interface DomeGalleryProps {
   /** Number of tiles on the dome. */
   count?: number
@@ -12,7 +29,7 @@ export interface DomeGalleryProps {
 }
 
 /**
- * Tiles spread over a sphere (Fibonacci layout) that you can drag to spin,
+ * Photos spread over a sphere (Fibonacci layout) that you can drag to spin,
  * like a ball of photos. Each tile is placed with CSS 3D
  * (rotateY, rotateX and translateZ), so there is no 3D library; the sphere
  * keeps turning a little after you let go and, if asked, drifts on its own.
@@ -94,15 +111,13 @@ export function DomeGallery({
     >
       <div ref={sphere} className="absolute top-1/2 left-1/2 size-0" style={{ transformStyle: 'preserve-3d' }}>
         {tiles.map((t) => (
-          <span
+          <img
             key={t.i}
-            aria-hidden
-            className="absolute -top-8 -left-6 block h-16 w-12 rounded-md border border-white/20 shadow-md"
-            style={{
-              transform: `rotateY(${t.ry}deg) rotateX(${t.rx}deg) translateZ(${radius}px)`,
-              backfaceVisibility: 'hidden',
-              background: `linear-gradient(160deg, var(--color-chart-${(t.i % 5) + 1}), color-mix(in oklab, var(--color-chart-${(t.i % 5) + 1}) 35%, var(--color-surface-elevated)))`,
-            }}
+            src={PHOTOS[t.i % PHOTOS.length]}
+            alt=""
+            draggable={false}
+            className="absolute -top-8 -left-6 block h-16 w-12 max-w-none rounded-md border border-white/20 object-cover shadow-md"
+            style={{ transform: `rotateY(${t.ry}deg) rotateX(${t.rx}deg) translateZ(${radius}px)`, backfaceVisibility: 'hidden' }}
           />
         ))}
       </div>

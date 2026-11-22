@@ -8,6 +8,8 @@ export interface TiltedCardProps {
   zoom?: number
   /** Text of the caption that follows the pointer. */
   caption?: string
+  /** The photo on the card. */
+  image?: string
   className?: string
 }
 
@@ -21,7 +23,8 @@ export interface TiltedCardProps {
 export function TiltedCard({
   tilt = 12,
   zoom = 1.06,
-  caption = 'Ateliê de cerâmica, 2026',
+  caption = 'Gramado, Rio Grande do Sul',
+  image = '/fotos/viagens/gramado.webp',
   className = '',
 }: TiltedCardProps) {
   const reduce = useReducedMotionConfig() ?? false
@@ -67,9 +70,9 @@ export function TiltedCard({
           rotateY: ry,
           scale,
           transformStyle: 'preserve-3d',
-          background: 'radial-gradient(circle at 25% 25%, var(--color-chart-3), transparent 45%), radial-gradient(circle at 75% 70%, var(--color-chart-1), transparent 50%), linear-gradient(135deg, var(--color-chart-4), var(--color-chart-2))',
         }}
       >
+        <img src={image} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
         <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-4 text-sm font-medium text-white">{caption}</figcaption>
       </motion.div>
       {over && (

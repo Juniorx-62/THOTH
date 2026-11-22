@@ -10,12 +10,12 @@ export interface ChromaGridProps {
 }
 
 const CARDS = [
-  { name: 'Marina Duarte', role: 'Design de produto', tone: 'var(--color-chart-1)' },
-  { name: 'Caio Ferraz', role: 'Engenharia', tone: 'var(--color-chart-2)' },
-  { name: 'Lia Moreira', role: 'Pesquisa', tone: 'var(--color-chart-3)' },
-  { name: 'Tomás Rangel', role: 'Dados', tone: 'var(--color-chart-4)' },
-  { name: 'Aline Prado', role: 'Conteúdo', tone: 'var(--color-chart-5)' },
-  { name: 'Rui Nogueira', role: 'Suporte', tone: 'var(--color-chart-1)' },
+  { name: 'Marina Duarte', role: 'Design de produto', photo: 'marina', tone: 'var(--color-chart-1)' },
+  { name: 'Bruno Ferraz', role: 'Engenharia', photo: 'bruno', tone: 'var(--color-chart-2)' },
+  { name: 'Larissa Moreira', role: 'Pesquisa', photo: 'larissa', tone: 'var(--color-chart-3)' },
+  { name: 'Thiago Rangel', role: 'Dados', photo: 'thiago', tone: 'var(--color-chart-4)' },
+  { name: 'Elisa Prado', role: 'Conteúdo', photo: 'elisa', tone: 'var(--color-chart-5)' },
+  { name: 'Rafael Nogueira', role: 'Suporte', photo: 'rafael', tone: 'var(--color-chart-1)' },
 ]
 
 /**
@@ -54,7 +54,7 @@ export function ChromaGrid({
             className="rounded-xl border bg-surface-elevated p-3"
             style={{ borderColor: c.tone, backgroundImage: `linear-gradient(160deg, color-mix(in oklab, ${c.tone} 35%, transparent), transparent 60%)` }}
           >
-            <span className="mb-6 block size-9 rounded-full" style={{ background: c.tone }} aria-hidden />
+            <img src={`/fotos/pessoas/${c.photo}.webp`} alt="" draggable={false} className="mb-4 block size-12 rounded-full object-cover" style={{ boxShadow: `0 0 0 2px ${c.tone}` }} />
             <p className="text-sm font-semibold text-fg">{c.name}</p>
             <p className="text-xs text-fg-muted">{c.role}</p>
           </li>

@@ -10,13 +10,13 @@ export interface CircularGalleryProps {
 }
 
 const CARDS = [
-  { title: 'Aurora', tone: 1 },
-  { title: 'Duna', tone: 2 },
-  { title: 'Floresta', tone: 3 },
-  { title: 'Oceano', tone: 4 },
-  { title: 'Cume', tone: 5 },
-  { title: 'Vale', tone: 1 },
-  { title: 'Ilha', tone: 2 },
+  { title: 'Gramado', src: '/fotos/viagens/gramado.webp' },
+  { title: 'Bonito', src: '/fotos/viagens/bonito.webp' },
+  { title: 'Chapada dos Veadeiros', src: '/fotos/viagens/chapada-dos-veadeiros.webp' },
+  { title: 'Fernando de Noronha', src: '/fotos/viagens/fernando-de-noronha.webp' },
+  { title: 'Lençóis Maranhenses', src: '/fotos/viagens/lencois-maranhenses.webp' },
+  { title: 'Recife', src: '/fotos/lugares/recife-mar.webp' },
+  { title: 'Padaria', src: '/fotos/lugares/padaria-paes.webp' },
 ]
 
 /**
@@ -46,7 +46,7 @@ export function CircularGallery({
         ref={root}
         role="group"
         aria-roledescription="galeria"
-        aria-label="Galeria de paisagens"
+        aria-label="Galeria de destinos"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') setPos((p) => clamp(p + 1))
@@ -74,17 +74,17 @@ export function CircularGallery({
             <figure
               key={c.title}
               aria-label={`${c.title}, ${i + 1} de ${CARDS.length}`}
-              className="absolute top-8 left-1/2 m-0 grid h-36 place-items-end rounded-xl border border-border-strong p-3 shadow-lg"
+              className="absolute top-8 left-1/2 m-0 h-36 overflow-hidden rounded-xl border border-border-strong shadow-lg"
               style={{
                 width: cardWidth,
                 marginLeft: -cardWidth / 2,
                 transform: `translate(${x}px, ${y}px) rotate(${rot}deg)`,
                 transition: drag || reduce ? 'none' : 'transform 450ms cubic-bezier(0.16, 1, 0.3, 1)',
                 zIndex: 10 - Math.round(Math.abs(d)),
-                background: `linear-gradient(160deg, var(--color-chart-${c.tone}), color-mix(in oklab, var(--color-chart-${c.tone}) 30%, var(--color-surface-elevated)))`,
               }}
             >
-              <figcaption className="text-sm font-semibold text-primary-fg">{c.title}</figcaption>
+              <img src={c.src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-2 text-xs font-semibold text-white">{c.title}</figcaption>
             </figure>
           )
         })}

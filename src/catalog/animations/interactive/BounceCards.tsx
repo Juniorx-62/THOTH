@@ -9,10 +9,10 @@ export interface BounceCardsProps {
 }
 
 const CARDS = [
-  { title: 'Manhã', tone: 1, rot: -9 },
-  { title: 'Tarde', tone: 2, rot: -3 },
-  { title: 'Noite', tone: 3, rot: 4 },
-  { title: 'Madrugada', tone: 4, rot: 10 },
+  { title: 'Verão', src: '/fotos/colecoes/verao-2027.webp', rot: -9 },
+  { title: 'Praia', src: '/fotos/colecoes/linha-praia.webp', rot: -3 },
+  { title: 'Fitness', src: '/fotos/colecoes/fitness.webp', rot: 4 },
+  { title: 'Acessórios', src: '/fotos/colecoes/acessorios.webp', rot: 10 },
 ]
 
 /**
@@ -28,7 +28,7 @@ export function BounceCards({
 }: BounceCardsProps) {
   const reduce = useReducedMotionConfig() ?? false
   return (
-    <ul aria-label="Momentos do dia" className={`relative m-0 h-60 w-[min(420px,100%)] max-w-full list-none p-0 ${className}`}>
+    <ul aria-label="Coleções" className={`relative m-0 h-60 w-[min(420px,100%)] max-w-full list-none p-0 ${className}`}>
       {CARDS.map((c, i) => (
         <motion.li
           key={c.title}
@@ -36,14 +36,11 @@ export function BounceCards({
           animate={{ y: 0, opacity: 1, rotate: c.rot }}
           whileHover={reduce ? undefined : { rotate: 0, y: -16, scale: 1.06, zIndex: 20 }}
           transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 11, delay: i * stagger }}
-          className="absolute top-8 left-1/2 grid h-44 w-32 place-items-end rounded-xl border-4 border-surface-elevated p-3 shadow-lg"
-          style={{
-            marginLeft: -64 + (i - (CARDS.length - 1) / 2) * spread,
-            zIndex: i,
-            background: `linear-gradient(160deg, var(--color-chart-${c.tone}), color-mix(in oklab, var(--color-chart-${c.tone}) 35%, var(--color-surface-elevated)))`,
-          }}
+          className="absolute top-8 left-1/2 h-44 w-32 overflow-hidden rounded-xl border-4 border-surface-elevated shadow-lg"
+          style={{ marginLeft: -64 + (i - (CARDS.length - 1) / 2) * spread, zIndex: i }}
         >
-          <span className="text-sm font-semibold text-primary-fg">{c.title}</span>
+          <img src={c.src} alt="" draggable={false} className="size-full object-cover" />
+          <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-2 text-sm font-semibold text-white">{c.title}</span>
         </motion.li>
       ))}
     </ul>

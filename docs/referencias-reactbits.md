@@ -62,3 +62,61 @@ Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolag
 | Fitas que seguem o cursor · `ribbons` | [Ribbons](https://reactbits.dev/animations/ribbons) | Canvas 2D (a referência usa ogl): correntes de pontos com as cores de gráfico do tema |
 | Bolhas que se fundem · `meta-balls` | [Meta Balls](https://reactbits.dev/animations/meta-balls) | Canvas 2D: campo de metaballs num canvas pequeno, ampliado |
 | Enxame que segue o cursor · `swarm-cursor` | [Swarm Cursor](https://reactbits.dev/animations/swarm-cursor) | Canvas 2D: partículas com atração, oscilação e atrito |
+| Cursor fantasma · `ghost-cursor` | [Ghost Cursor](https://reactbits.dev/animations/ghost-cursor) | Canvas 2D: pontos desfocados que somem aos poucos |
+| Adesivo que descola · `sticker-peel` | [Sticker Peel](https://reactbits.dev/animations/sticker-peel) | Motion: `clip-path` e uma dobra com mola |
+| Borda estrelada · `star-border` | [Star Border](https://reactbits.dev/animations/star-border) | CSS puro: dois gradientes radiais correm pelas bordas |
+| Linhas magnéticas · `magnet-lines` | [Magnet Lines](https://reactbits.dev/animations/magnet-lines) | Grade de traços girados na direção do mouse |
+| Cursor-alvo · `target-cursor` | [Target Cursor](https://reactbits.dev/animations/target-cursor) | Quatro cantos que se encaixam no botão sob o mouse |
+| Antigravidade · `antigravity` | [Antigravity](https://reactbits.dev/animations/antigravity) | Canvas 2D: partículas que formam um anel em volta do mouse |
+| Carrossel de logos · `logo-loop` | [Logo Loop](https://reactbits.dev/animations/logo-loop) | Web Animations API, duas cópias deslocadas pela metade |
+
+## Categoria Fundos e ambiente (WebGL e Canvas 2D)
+
+Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)). Os de shader são arquivos autônomos: canvas, shader de fragmento em tela cheia e laço de quadros. Os de brilho usam um palco escuro nos dois temas.
+
+| Peça no THOTH | Inspiração (React Bits) |
+| --- | --- |
+| Plasma · `plasma` | Plasma |
+| Seda · `silk` | Silk |
+| Ondas de linhas · `waves` | Waves |
+| Iridescência · `iridescence` | Iridescence |
+| Véu escuro · `dark-veil` | Dark Veil |
+| Raios de luz · `light-rays` | Light Rays |
+| Cromo líquido · `liquid-chrome` | Liquid Chrome |
+| Explosão prismática · `prismatic-burst` | Prismatic Burst |
+| Galáxia · `galaxy` | Galaxy |
+| Relâmpago · `lightning` | Lightning |
+| Feixes de luz · `beams` | Beams |
+| Grade com varredura · `grid-scan` | Grid Scan |
+| Meio-tom pontilhado · `dither` | Dither |
+| Neve de pixels · `pixel-snow` | Pixel Snow |
+| Orbe · `orb` | Orb |
+| Tinta em redemoinho · `swirl-paint` | Balatro |
+| Grade de ondas · `ripple-grid` | Ripple Grid |
+| Fios luminosos · `threads` | Threads |
+| Hipervelocidade · `hyperspeed` | Hyperspeed |
+| Pilar de luz · `light-pillar` | Light Pillar |
+| Curvas de cor · `color-bends` | Color Bends |
+| Persianas de degradê · `gradient-blinds` | Gradient Blinds |
+| Fluxo de laser · `laser-flow` | Laser Flow |
+| Tinta metálica · `metallic-paint` | Metallic Paint |
+| Explosões de pixels · `pixel-blast` | Pixel Blast |
+| Éter líquido · `liquid-ether` | Liquid Ether (aproximação em shader, não é fluido real) |
+| Prisma · `prism` | Prism |
+| Terminal com falhas · `faulty-terminal` | Faulty Terminal |
+| Aurora boreal · `aurora-shader` | Aurora |
+| Quadrados à deriva · `squares` | Squares (Canvas 2D) |
+| Letras com falha · `letter-glitch` | Letter Glitch (Canvas 2D) |
+| Constelação de partículas · `particles` | Particles (Canvas 2D) |
+| Piscina de bolas · `ballpit` | Ballpit (Canvas 2D, física própria de círculos) |
+
+## Já cobertos por peças que existiam
+
+Click Spark (`click-spark`), Magnet (`magnetic-button`), Image Trail (`image-trail`), Gradual Blur (`progressive-blur`), Dock (`dock-magnify`), Dot Grid (`dot-grid`), Carousel (`carousel`), Stepper (`stepper`), Counter (`number-counter`), Spotlight Card (`spotlight`), Animated Content e Fade Content (`fade-up`, `scroll-reveal`), Aurora em CSS (`aurora`).
+
+## O que falta
+
+- **Animações:** Splash Cursor (fluido real) e Shape Blur.
+- **Peças de interface:** Animated List, Scroll Stack, Bubble Menu, Masonry, Glass Surface, Magic Bento, Circular Gallery, Card Nav, Stack, Pill Nav, Tilted Card, Dome Gallery, Infinite Menu, Chroma Grid, Folder, Staggered Menu, Profile Card, Gooey Nav, Pixel Card, Flying Posters, Card Swap, Glass Icons, Decay Card, Flowing Menu, Elastic Slider, Infinite Scroll, Bounce Cards e Fluid Glass (aproximação em CSS e SVG).
+- **Fundos:** Floating Lines, Grid Distortion e Grid Motion.
+- **Fora de escopo ([0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)):** Model Viewer e Lanyard em 3D, que dependem de three.js, rapier e de um modelo GLB.

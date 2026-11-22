@@ -20,3 +20,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Texto com eco · `echo-text` | [Echo Text](https://reactbits.dev/text-animations/echo-text) | Laço de quadros: cópias que seguem a palavra com atraso, oito sem o mouse |
 | Texto que se desdobra · `fold-text` | [Fold Text](https://reactbits.dev/text-animations/fold-text) | Motion: cada letra gira a partir da base, em cascata |
 | Texto trêmulo · `fuzzy-text` | [Fuzzy Text](https://reactbits.dev/text-animations/fuzzy-text) | Canvas 2D: faixas de 1 px deslocadas ao acaso, mais fortes com o mouse |
+| Letras em roleta · `letter-shuffle` | [Shuffle](https://reactbits.dev/text-animations/shuffle) | Motion: um rolo por letra, em cascata; repete com o mouse |
+| Texto de partículas · `particle-text` | [Particle Text](https://reactbits.dev/text-animations/particle-text) | Canvas 2D: pontos amostrados do texto com mola, afastados pelo mouse, espalhados no clique |

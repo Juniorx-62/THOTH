@@ -5,6 +5,8 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { LetterShuffle } from '../interactive/LetterShuffle'
+import { ParticleText } from '../interactive/ParticleText'
 import { FoldText } from '../interactive/FoldText'
 import { FuzzyText } from '../interactive/FuzzyText'
 import { DepthText } from '../interactive/DepthText'
@@ -469,4 +471,72 @@ export const fuzzyText = defineAnimation({
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Fuzzy Text', url: 'https://reactbits.dev/text-animations/fuzzy-text' },
+})
+
+/* ---------------------------------------------------------- Letter shuffle */
+
+const letterShuffleSource = lazySource(() => import('../interactive/LetterShuffle.tsx?raw'))
+const shuffleRun = (p: AnimationParams) => p.duration + Number(p.stagger) * Math.max(0, String(p.text).length - 1)
+
+export const letterShuffle = defineAnimation({
+  id: 'letter-shuffle',
+  name: 'Letras em roleta',
+  description:
+    'Cada letra vira um pequeno rolo que passa por letras ao acaso e para na certa, como uma máquina de sorteio, uma depois da outra. Toca de novo com o mouse em cima. Bom para títulos curtos, sorteios e promoções.',
+  category: 'text',
+  tags: ['roleta', 'sorteio', 'embaralhar', 'letras', 'rolo', 'shuffle'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  defaults: { duration: 600, delay: 0, easing: 'emphasized', text: 'SORTE GRANDE', spins: 5, stagger: 40 },
+  settings: ['duration'],
+  cycle: shuffleRun,
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    spins: { type: 'number', label: 'Letras no rolo', min: 2, max: 12 },
+    stagger: { type: 'number', label: 'Intervalo por letra', min: 0, max: 150, step: 5, unit: 'ms' },
+  },
+  ...withRepeat(
+    fromFile({
+      source: letterShuffleSource,
+      Component: LetterShuffle,
+      props: (p) => ({ text: String(p.text), spins: Number(p.spins), duration: p.duration / 1000, stagger: Number(p.stagger) / 1000 }),
+    }),
+    shuffleRun,
+    1200,
+  ),
+  reference: { label: 'React Bits: Shuffle', url: 'https://reactbits.dev/text-animations/shuffle' },
+})
+
+/* ----------------------------------------------------------- Particle text */
+
+const particleTextSource = lazySource(() => import('../interactive/ParticleText.tsx?raw'))
+
+export const particleText = defineAnimation({
+  id: 'particle-text',
+  name: 'Texto de partículas',
+  description:
+    'O texto se forma com pontos que chegam de todos os lados e se encaixam com efeito de mola. O mouse afasta os pontos e um clique os espalha; eles sempre voltam ao lugar. Desenhado num canvas, nas cores do tema.',
+  category: 'text',
+  tags: ['partículas', 'canvas', 'pontos', 'cursor', 'mola', 'título'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover', 'press'],
+  defaults: { duration: 0, delay: 0, easing: 'spring', text: 'THOTH', density: 4, repel: 70 },
+  settings: [],
+  cycle: () => 2500,
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    density: { type: 'number', label: 'Espaço entre pontos', min: 3, max: 8, unit: 'px', description: 'Valores menores fazem mais pontos.' },
+    repel: { type: 'number', label: 'Alcance do mouse', min: 0, max: 160, step: 5, unit: 'px' },
+  },
+  ...fromFile({
+    source: particleTextSource,
+    Component: ParticleText,
+    props: (p) => ({ text: String(p.text), density: Number(p.density), repel: Number(p.repel) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Particle Text', url: 'https://reactbits.dev/text-animations/particle-text' },
 })

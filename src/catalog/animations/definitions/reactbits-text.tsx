@@ -1,6 +1,7 @@
 import { defineAnimation } from '../../define'
 import type { AnimationParams } from '../../types'
 import { fromCss, fromFile } from '../source'
+import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
 
@@ -160,4 +161,106 @@ export const circularText = defineAnimation({
   },
   ...fromFile({ source: circularTextSource, Component: CircularText, props: circularProps, paused: 'paused' }),
   reference: { label: 'React Bits: Circular Text', url: 'https://reactbits.dev/text-animations/circular-text' },
+})
+
+/* ---------------------------------------------------------- Gradient text */
+
+export const gradientText = defineAnimation({
+  id: 'gradient-text',
+  name: 'Texto com degradê em movimento',
+  description:
+    'As cores do tema correm devagar por dentro das letras, num degradê que vai e volta. Use num título ou numa palavra de destaque por tela; com movimento reduzido, o degradê fica parado.',
+  category: 'text',
+  tags: ['degradê', 'gradiente', 'título', 'destaque', 'background-clip', 'css', 'gradient text'],
+  addedAt: ADDED,
+  engine: 'css',
+  trigger: 'timeline',
+  continuous: true,
+  defaults: { duration: 3000, delay: 0, easing: 'in-out', text: 'Interfaces que encantam', angle: 90 },
+  durationRange: { min: 1000, max: 12000, step: 100 },
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    angle: { type: 'number', label: 'Ângulo do degradê', min: 0, max: 180, step: 5, unit: '°' },
+  },
+  ...fromCss({
+    html: (p) => `<p class="gradient-text">${escapeHtml(String(p.text))}</p>`,
+    css: (p) => `/* Texto com degradê em movimento: o fundo largo desliza por dentro das letras. */
+.gradient-text {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background-image: linear-gradient(${p.angle}deg,
+    var(--color-primary-emphasis, #6F8CF0),
+    var(--color-accent, #D4AA5E),
+    var(--color-info, #45B5D9),
+    var(--color-primary-emphasis, #6F8CF0));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms infinite alternate both;
+}
+@keyframes gradient-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text { animation: none; }
+}`,
+  }),
+  reference: { label: 'React Bits: Gradient Text', url: 'https://reactbits.dev/text-animations/gradient-text' },
+})
+
+/* ------------------------------------------------------------ Stroke text */
+
+export const strokeText = defineAnimation({
+  id: 'stroke-text',
+  name: 'Letras desenhadas a traço',
+  description:
+    'O contorno das letras é desenhado como se fosse à caneta e, em seguida, a cor preenche o título. Bom para a abertura de uma página; com movimento reduzido, o título aparece pronto.',
+  category: 'text',
+  tags: ['contorno', 'traço', 'desenhar', 'svg', 'stroke-dashoffset', 'título', 'css'],
+  addedAt: ADDED,
+  engine: 'css',
+  trigger: 'timeline',
+  defaults: { duration: 2200, delay: 0, easing: 'in-out', text: 'Desenhe', width: 1.5 },
+  durationRange: { min: 600, max: 6000, step: 100 },
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    width: { type: 'number', label: 'Espessura do traço', min: 0.5, max: 4, step: 0.5, unit: 'px' },
+  },
+  ...fromCss({
+    html: (p) => `<svg class="stroke-text" viewBox="0 0 520 120" role="img" aria-label="${escapeHtml(String(p.text))}">
+  <text x="50%" y="62%" text-anchor="middle" dominant-baseline="middle">${escapeHtml(String(p.text))}</text>
+</svg>`,
+    css: (p) => `/* Letras desenhadas a traço: o contorno corre (stroke-dashoffset) e depois a cor entra. */
+.stroke-text {
+  display: block;
+  width: min(520px, 100%);
+  height: auto;
+  overflow: visible;
+}
+.stroke-text text {
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  fill: var(--color-fg, #EDEBE5);
+  fill-opacity: 0;
+  stroke: var(--color-primary-emphasis, #6F8CF0);
+  stroke-width: ${p.width}px;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: stroke-draw ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms both;
+}
+@keyframes stroke-draw {
+  70% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stroke-text text { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+}`,
+  }),
+  reference: { label: 'React Bits: Stroke Text', url: 'https://reactbits.dev/text-animations/stroke-text' },
 })

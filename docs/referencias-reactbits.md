@@ -12,3 +12,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | --- | --- | --- |
 | Texto em círculo · `circular-text` | [Circular Text](https://reactbits.dev/text-animations/circular-text) | Motion + laço de quadros; acelera, desacelera ou para com o mouse; gira com a mão |
 | Texto com falha · `glitch-text` | [Glitch Text](https://reactbits.dev/text-animations/glitch-text) | CSS puro (sai também em HTML); cópias com `aria-hidden` |
+| Texto com degradê em movimento · `gradient-text` | [Gradient Text](https://reactbits.dev/text-animations/gradient-text) | CSS puro com as cores do tema (`background-clip: text`) |
+| Letras desenhadas a traço · `stroke-text` | [Stroke Text](https://reactbits.dev/text-animations/stroke-text) | CSS puro sobre SVG (`stroke-dashoffset`, depois o preenchimento) |

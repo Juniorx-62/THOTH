@@ -5,6 +5,8 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { FallingWords } from '../interactive/FallingWords'
+import { WarpText } from '../interactive/WarpText'
 import { AsciiText } from '../interactive/AsciiText'
 import { OutlineLetters } from '../interactive/OutlineLetters'
 import { PhotoHeading } from '../interactive/PhotoHeading'
@@ -755,4 +757,66 @@ export const outlineLetters = defineAnimation({
     props: (p) => ({ text: String(p.text), reach: Number(p.reach), dash: Number(p.dash) }),
   }),
   reference: { label: 'React Bits: Tech Text', url: 'https://reactbits.dev/text-animations/tech-text' },
+})
+
+/* --------------------------------------------------------------- Warp text */
+
+const warpTextSource = lazySource(() => import('../interactive/WarpText.tsx?raw'))
+
+export const warpText = defineAnimation({
+  id: 'warp-text',
+  name: 'Texto que entorta sob o cursor',
+  description:
+    'O texto se curva como vidro sob o mouse: uma lente que segue o cursor amplia as letras, que também ondulam de leve quando paradas. Feito com WebGL puro, sem bibliotecas; sem WebGL ou com movimento reduzido, aparece o texto comum.',
+  category: 'text',
+  tags: ['webgl', 'shader', 'lente', 'vidro', 'distorção', 'cursor', 'warp'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Vidro líquido', strength: 0.5, lens: 0.22, wave: 0.6 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    strength: { type: 'number', label: 'Força da lente', min: 0, max: 1, step: 0.05 },
+    lens: { type: 'number', label: 'Tamanho da lente', min: 0.08, max: 0.5, step: 0.01 },
+    wave: { type: 'number', label: 'Ondulação parada', min: 0, max: 2, step: 0.1 },
+  },
+  ...fromFile({
+    source: warpTextSource,
+    Component: WarpText,
+    props: (p) => ({ text: String(p.text), strength: Number(p.strength), lens: Number(p.lens), wave: Number(p.wave) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Warp Text', url: 'https://reactbits.dev/text-animations/warp-text' },
+})
+
+/* ------------------------------------------------------------ Falling words */
+
+const fallingWordsSource = lazySource(() => import('../interactive/FallingWords.tsx?raw'))
+
+export const fallingWords = defineAnimation({
+  id: 'falling-words',
+  name: 'Palavras que caem',
+  description:
+    'Um clique derruba as palavras da frase, que caem, quicam e se empilham no fundo da caixa; outro clique as devolve ao lugar. Física simples feita à mão, sem bibliotecas. Bom para um momento divertido numa página, nunca para texto que a pessoa precisa ler.',
+  category: 'text',
+  tags: ['gravidade', 'física', 'cair', 'palavras', 'pilha', 'falling text'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'press',
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Às vezes as palavras simplesmente caem da frase', gravity: 1, bounce: 0.3 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    gravity: { type: 'number', label: 'Gravidade', min: 0.2, max: 3, step: 0.1 },
+    bounce: { type: 'number', label: 'Quique', min: 0, max: 0.9, step: 0.05 },
+  },
+  ...fromFile({
+    source: fallingWordsSource,
+    Component: FallingWords,
+    props: (p) => ({ text: String(p.text), gravity: Number(p.gravity), bounce: Number(p.bounce) }),
+  }),
+  reference: { label: 'React Bits: Falling Text', url: 'https://reactbits.dev/text-animations/falling-text' },
 })

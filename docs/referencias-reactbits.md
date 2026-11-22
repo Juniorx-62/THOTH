@@ -28,3 +28,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Título com foto nas letras · `photo-heading` | [Masked Heading](https://reactbits.dev/text-animations/masked-heading) | Motion + `background-clip: text` com foto de `public/fotos` |
 | Texto em ASCII · `ascii-text` | [ASCII Text](https://reactbits.dev/text-animations/ascii-text) | Canvas 2D (a referência usa three.js): amostragem por célula, onda e embaralhar sob o mouse |
 | Letras que viram contorno · `outline-letters` | [Tech Text](https://reactbits.dev/text-animations/tech-text) | Dois SVG sobrepostos e uma máscara radial que segue o mouse |
+| Texto que entorta sob o cursor · `warp-text` | [Warp Text](https://reactbits.dev/text-animations/warp-text) | WebGL puro (shader próprio de lente e ondulação), com texto comum de reserva |
+| Palavras que caem · `falling-words` | [Falling Text](https://reactbits.dev/text-animations/falling-text) | Física simples feita à mão (gravidade, quique, empilhamento), sem matter-js |

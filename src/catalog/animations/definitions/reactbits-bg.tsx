@@ -20,6 +20,16 @@ import { SwirlPaint } from '../interactive/SwirlPaint'
 import { RippleGrid } from '../interactive/RippleGrid'
 import { Threads } from '../interactive/Threads'
 import { Hyperspeed } from '../interactive/Hyperspeed'
+import { LightPillar } from '../interactive/LightPillar'
+import { ColorBends } from '../interactive/ColorBends'
+import { GradientBlinds } from '../interactive/GradientBlinds'
+import { LaserFlow } from '../interactive/LaserFlow'
+import { MetallicPaint } from '../interactive/MetallicPaint'
+import { PixelBlast } from '../interactive/PixelBlast'
+import { LiquidEther } from '../interactive/LiquidEther'
+import { Prism } from '../interactive/Prism'
+import { FaultyTerminal } from '../interactive/FaultyTerminal'
+import { AuroraShader } from '../interactive/AuroraShader'
 
 /*
  * WebGL backgrounds inspired by the free React Bits catalogue, "Backgrounds"
@@ -625,4 +635,315 @@ export const hyperspeedBg = defineAnimation({
   reference: { label: 'React Bits: Hyperspeed', url: 'https://reactbits.dev/backgrounds/hyperspeed' },
 })
 
-export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, iridescenceBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, beamsBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, swirlPaintBg, rippleGridBg, threadsBg, hyperspeedBg]
+/* ------------------------------------------------------------ Pilar de luz */
+
+const lightPillarSource = lazySource(() => import('../interactive/LightPillar.tsx?raw'))
+
+export const lightPillarBg = defineAnimation({
+  id: 'light-pillar',
+  name: 'Pilar de luz',
+  description:
+    'Uma coluna de luz vertical com a borda ondulando como fumaça, subindo do chão até o alto. Dá peso e foco a um título ou a um produto no centro da página.',
+  category: 'ambient',
+  tags: ['pilar', 'luz', 'coluna', 'brilho', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, intensity: 1, sharp: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    intensity: { type: 'number', label: 'Intensidade', min: 0.3, max: 2, step: 0.05 },
+    sharp: { type: 'number', label: 'Fineza', min: 0.3, max: 3, step: 0.1 },
+  },
+  ...fromFile({
+    source: lightPillarSource,
+    Component: LightPillar,
+    props: (p) => ({ speed: Number(p.speed), intensity: Number(p.intensity), sharp: Number(p.sharp) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Light Pillar', url: 'https://reactbits.dev/backgrounds/light-pillar' },
+})
+
+/* ------------------------------------------------------------ Curvas de cor */
+
+const colorBendsSource = lazySource(() => import('../interactive/ColorBends.tsx?raw'))
+
+export const colorBendsBg = defineAnimation({
+  id: 'color-bends',
+  name: 'Curvas de cor',
+  description:
+    'Faixas de cor que se dobram em curvas suaves e mudam de tom devagar, como fitas de tinta. Um degradê vivo para capas, cartões e fundos de destaque.',
+  category: 'ambient',
+  tags: ['curvas', 'degradê', 'faixas', 'cor', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, bend: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    bend: { type: 'number', label: 'Curvatura', min: 0.2, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: colorBendsSource,
+    Component: ColorBends,
+    props: (p) => ({ speed: Number(p.speed), bend: Number(p.bend) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Color Bends', url: 'https://reactbits.dev/backgrounds/color-bends' },
+})
+
+/* ------------------------------------------------------------ Persianas de degradê */
+
+const gradientBlindsSource = lazySource(() => import('../interactive/GradientBlinds.tsx?raw'))
+
+export const gradientBlindsBg = defineAnimation({
+  id: 'gradient-blinds',
+  name: 'Persianas de degradê',
+  description:
+    'Lâminas verticais, como as de uma persiana, cada uma com seu degradê, e um foco de luz que acompanha o mouse. Visual de estúdio para fundos de destaque.',
+  category: 'ambient',
+  tags: ['persiana', 'lâminas', 'degradê', 'luz', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, slats: 16 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    slats: { type: 'number', label: 'Lâminas', min: 6, max: 40, step: 1 },
+  },
+  ...fromFile({
+    source: gradientBlindsSource,
+    Component: GradientBlinds,
+    props: (p) => ({ speed: Number(p.speed), slats: Number(p.slats) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Gradient Blinds', url: 'https://reactbits.dev/backgrounds/gradient-blinds' },
+})
+
+/* ------------------------------------------------------------ Fluxo de laser */
+
+const laserFlowSource = lazySource(() => import('../interactive/LaserFlow.tsx?raw'))
+
+export const laserFlowBg = defineAnimation({
+  id: 'laser-flow',
+  name: 'Fluxo de laser',
+  description:
+    'Feixes de laser que descem tremulando entre névoas coloridas, como numa pista de show. Muito movimento para páginas de evento, música e jogos.',
+  category: 'ambient',
+  tags: ['laser', 'feixes', 'névoa', 'show', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, beams: 3 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    beams: { type: 'number', label: 'Feixes', min: 1, max: 5, step: 1 },
+  },
+  ...fromFile({
+    source: laserFlowSource,
+    Component: LaserFlow,
+    props: (p) => ({ speed: Number(p.speed), beams: Number(p.beams) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Laser Flow', url: 'https://reactbits.dev/backgrounds/laser-flow' },
+})
+
+/* ------------------------------------------------------------ Tinta metálica */
+
+const metallicPaintSource = lazySource(() => import('../interactive/MetallicPaint.tsx?raw'))
+
+export const metallicPaintBg = defineAnimation({
+  id: 'metallic-paint',
+  name: 'Tinta metálica',
+  description:
+    'Uma película de metal líquido com veios que correm, como tinta cromada ainda molhada. Um fundo brilhante e sofisticado, com um toque da cor do tema.',
+  category: 'ambient',
+  tags: ['metal', 'tinta', 'cromo', 'veios', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, tint: 0.5 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    tint: { type: 'number', label: 'Cor do tema', min: 0, max: 1, step: 0.05 },
+  },
+  ...fromFile({
+    source: metallicPaintSource,
+    Component: MetallicPaint,
+    props: (p) => ({ speed: Number(p.speed), tint: Number(p.tint) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Metallic Paint', url: 'https://reactbits.dev/backgrounds/metallic-paint' },
+})
+
+/* ------------------------------------------------------------ Explosões de pixels */
+
+const pixelBlastSource = lazySource(() => import('../interactive/PixelBlast.tsx?raw'))
+
+export const pixelBlastBg = defineAnimation({
+  id: 'pixel-blast',
+  name: 'Explosões de pixels',
+  description:
+    'Anéis quadriculados que estouram em pontos aleatórios e se apagam, como ondas num jogo de 8 bits. Um fundo retrô com ritmo próprio.',
+  category: 'ambient',
+  tags: ['pixels', 'explosão', 'anéis', 'retrô', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, pixel: 6 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    pixel: { type: 'number', label: 'Tamanho do pixel', min: 3, max: 16, step: 1 },
+  },
+  ...fromFile({
+    source: pixelBlastSource,
+    Component: PixelBlast,
+    props: (p) => ({ speed: Number(p.speed), pixel: Number(p.pixel) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Pixel Blast', url: 'https://reactbits.dev/backgrounds/pixel-blast' },
+})
+
+/* ------------------------------------------------------------ Éter líquido */
+
+const liquidEtherSource = lazySource(() => import('../interactive/LiquidEther.tsx?raw'))
+
+export const liquidEtherBg = defineAnimation({
+  id: 'liquid-ether',
+  name: 'Éter líquido',
+  description:
+    'Cores que se misturam como tinta num líquido, com um redemoinho que segue o mouse. Parecido com um fluido de verdade, mas leve o bastante para rodar em qualquer tela.',
+  category: 'ambient',
+  tags: ['fluido', 'tinta', 'líquido', 'mouse', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, swirl: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    swirl: { type: 'number', label: 'Força do redemoinho', min: 0, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: liquidEtherSource,
+    Component: LiquidEther,
+    props: (p) => ({ speed: Number(p.speed), swirl: Number(p.swirl) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Liquid Ether', url: 'https://reactbits.dev/backgrounds/liquid-ether' },
+})
+
+/* ------------------------------------------------------------ Prisma */
+
+const prismSource = lazySource(() => import('../interactive/Prism.tsx?raw'))
+
+export const prismBg = defineAnimation({
+  id: 'prism',
+  name: 'Prisma',
+  description:
+    'Um mosaico de triângulos que acendem e apagam em tons diferentes, como as facetas de um cristal. Dá um ar geométrico e moderno a fundos de seção.',
+  category: 'ambient',
+  tags: ['prisma', 'cristal', 'triângulos', 'facetas', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, scale: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    scale: { type: 'number', label: 'Tamanho das facetas', min: 0.4, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: prismSource,
+    Component: Prism,
+    props: (p) => ({ speed: Number(p.speed), scale: Number(p.scale) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Prism', url: 'https://reactbits.dev/backgrounds/prism' },
+})
+
+/* ------------------------------------------------------------ Terminal com falhas */
+
+const faultyTerminalSource = lazySource(() => import('../interactive/FaultyTerminal.tsx?raw'))
+
+export const faultyTerminalBg = defineAnimation({
+  id: 'faulty-terminal',
+  name: 'Terminal com falhas',
+  description:
+    'Letrinhas verdes que caem numa tela de terminal antigo, com linhas de varredura e falhas que piscam. Para páginas de segurança, código e cultura hacker.',
+  category: 'ambient',
+  tags: ['terminal', 'matriz', 'código', 'falha', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, cell: 10 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    cell: { type: 'number', label: 'Tamanho do caractere', min: 6, max: 20, step: 1 },
+  },
+  ...fromFile({
+    source: faultyTerminalSource,
+    Component: FaultyTerminal,
+    props: (p) => ({ speed: Number(p.speed), cell: Number(p.cell) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Faulty Terminal', url: 'https://reactbits.dev/backgrounds/faulty-terminal' },
+})
+
+/* ------------------------------------------------------------ Aurora boreal */
+
+const auroraShaderSource = lazySource(() => import('../interactive/AuroraShader.tsx?raw'))
+
+export const auroraShaderBg = defineAnimation({
+  id: 'aurora-shader',
+  name: 'Aurora boreal',
+  description:
+    'Cortinas de luz que ondulam no alto do céu, em verde, azul e roxo do tema, como uma aurora de verdade. Mais realista que o fundo aurora em CSS, e igualmente calmo.',
+  category: 'ambient',
+  tags: ['aurora', 'boreal', 'cortinas', 'céu', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, height: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    height: { type: 'number', label: 'Altura das cortinas', min: 0.4, max: 1.8, step: 0.1 },
+  },
+  ...fromFile({
+    source: auroraShaderSource,
+    Component: AuroraShader,
+    props: (p) => ({ speed: Number(p.speed), height: Number(p.height) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Aurora', url: 'https://reactbits.dev/backgrounds/aurora' },
+})
+
+export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, iridescenceBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, beamsBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, swirlPaintBg, rippleGridBg, threadsBg, hyperspeedBg, lightPillarBg, colorBendsBg, gradientBlindsBg, laserFlowBg, metallicPaintBg, pixelBlastBg, liquidEtherBg, prismBg, faultyTerminalBg, auroraShaderBg]

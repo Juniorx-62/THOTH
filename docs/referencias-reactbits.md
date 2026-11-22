@@ -110,6 +110,17 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Constelação de partículas · `particles` | Particles (Canvas 2D) |
 | Piscina de bolas · `ballpit` | Ballpit (Canvas 2D, física própria de círculos) |
 
+## Peças de interface (em Animações)
+
+| Peça no THOTH | Inspiração (React Bits) |
+| --- | --- |
+| Grade que ganha cor · `chroma-grid` | Chroma Grid |
+| Blocos com brilho na borda · `magic-bento` | Magic Bento |
+| Navegação gosmenta · `gooey-nav` | Gooey Nav |
+| Menu que escorre · `flowing-menu` | Flowing Menu |
+| Pasta que abre · `folder` | Folder |
+| Cartões que se revezam · `card-swap` | Card Swap |
+
 ## Já cobertos por peças que existiam
 
 Click Spark (`click-spark`), Magnet (`magnetic-button`), Image Trail (`image-trail`), Gradual Blur (`progressive-blur`), Dock (`dock-magnify`), Dot Grid (`dot-grid`), Carousel (`carousel`), Stepper (`stepper`), Counter (`number-counter`), Spotlight Card (`spotlight`), Animated Content e Fade Content (`fade-up`, `scroll-reveal`), Aurora em CSS (`aurora`).
@@ -117,6 +128,6 @@ Click Spark (`click-spark`), Magnet (`magnetic-button`), Image Trail (`image-tra
 ## O que falta
 
 - **Animações:** Splash Cursor (fluido real) e Shape Blur.
-- **Peças de interface:** Animated List, Scroll Stack, Bubble Menu, Masonry, Glass Surface, Magic Bento, Circular Gallery, Card Nav, Stack, Pill Nav, Tilted Card, Dome Gallery, Infinite Menu, Chroma Grid, Folder, Staggered Menu, Profile Card, Gooey Nav, Pixel Card, Flying Posters, Card Swap, Glass Icons, Decay Card, Flowing Menu, Elastic Slider, Infinite Scroll, Bounce Cards e Fluid Glass (aproximação em CSS e SVG).
+- **Peças de interface:** Animated List, Scroll Stack, Bubble Menu, Masonry, Glass Surface, Circular Gallery, Card Nav, Stack, Pill Nav, Tilted Card, Dome Gallery, Infinite Menu, Staggered Menu, Profile Card, Pixel Card, Flying Posters, Glass Icons, Decay Card, Elastic Slider, Infinite Scroll, Bounce Cards e Fluid Glass (aproximação em CSS e SVG).
 - **Fundos:** Floating Lines, Grid Distortion e Grid Motion.
 - **Fora de escopo ([0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)):** Model Viewer e Lanyard em 3D, que dependem de three.js, rapier e de um modelo GLB.

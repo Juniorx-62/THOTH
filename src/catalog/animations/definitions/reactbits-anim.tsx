@@ -5,7 +5,9 @@ import { lazySource } from './code-defaults'
 import { BlobCursor } from '../interactive/BlobCursor'
 import { CubeGrid } from '../interactive/CubeGrid'
 import { Crosshair } from '../interactive/Crosshair'
+import { MetaBalls } from '../interactive/MetaBalls'
 import { OrbitImages } from '../interactive/OrbitImages'
+import { SwarmCursor } from '../interactive/SwarmCursor'
 import { PixelTrail } from '../interactive/PixelTrail'
 import { Ribbons } from '../interactive/Ribbons'
 import { ElectricBorder } from '../interactive/ElectricBorder'
@@ -346,4 +348,54 @@ export const ribbons = defineAnimation({
   },
   ...fromFile({ source: ribbonsSource, Component: Ribbons, props: (p) => ({ count: Number(p.count), length: Number(p.length), width: Number(p.width) }) }),
   reference: { label: 'React Bits: Ribbons', url: 'https://reactbits.dev/animations/ribbons' },
+})
+
+/* -------------------------------------------------------------- Meta balls */
+
+const metaBallsSource = lazySource(() => import('../interactive/MetaBalls.tsx?raw'))
+
+export const metaBalls = defineAnimation({
+  id: 'meta-balls',
+  name: 'Bolhas que se fundem',
+  description:
+    'Bolhas líquidas flutuam, se encontram e se fundem como cera de luminária de lava; o mouse vira mais uma bolha. Desenhado num canvas na cor de destaque. Bom como fundo de uma área de destaque; com movimento reduzido, fica parado.',
+  category: 'ambient',
+  tags: ['metaballs', 'bolhas', 'líquido', 'canvas', 'fundo', 'lava'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', count: 5, size: 0.11 },
+  settings: [],
+  controls: {
+    count: { type: 'number', label: 'Bolhas', min: 1, max: 10 },
+    size: { type: 'number', label: 'Tamanho', min: 0.05, max: 0.25, step: 0.01 },
+  },
+  ...fromFile({ source: metaBallsSource, Component: MetaBalls, props: (p) => ({ count: Number(p.count), size: Number(p.size) }), paused: 'paused' }),
+  reference: { label: 'React Bits: Meta Balls', url: 'https://reactbits.dev/animations/meta-balls' },
+})
+
+/* ------------------------------------------------------------ Swarm cursor */
+
+const swarmCursorSource = lazySource(() => import('../interactive/SwarmCursor.tsx?raw'))
+
+export const swarmCursor = defineAnimation({
+  id: 'swarm-cursor',
+  name: 'Enxame que segue o cursor',
+  description:
+    'Um enxame de partículas minúsculas persegue o mouse como vaga-lumes, girando e ficando para trás quando o movimento é rápido. Desenhado num canvas. Decoração: some no toque e com movimento reduzido.',
+  category: 'hover',
+  tags: ['enxame', 'partículas', 'vaga-lumes', 'cursor', 'canvas', 'swarm'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', count: 60, pull: 1 },
+  settings: [],
+  controls: {
+    count: { type: 'number', label: 'Partículas', min: 10, max: 200, step: 10 },
+    pull: { type: 'number', label: 'Atração', min: 0.2, max: 3, step: 0.1 },
+  },
+  ...fromFile({ source: swarmCursorSource, Component: SwarmCursor, props: (p) => ({ count: Number(p.count), pull: Number(p.pull) }) }),
+  reference: { label: 'React Bits: Swarm Cursor', url: 'https://reactbits.dev/animations/swarm-cursor' },
 })

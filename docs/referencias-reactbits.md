@@ -60,3 +60,5 @@ Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolag
 | Fotos em órbita · `orbit-images` | [Orbit Images](https://reactbits.dev/animations/orbit-images) | Laço de quadros numa elipse, profundidade por escala e camada |
 | Rastro de pixels · `pixel-trail` | [Pixel Trail](https://reactbits.dev/animations/pixel-trail) | Canvas 2D numa grade; só redesenha enquanto há pixels apagando |
 | Fitas que seguem o cursor · `ribbons` | [Ribbons](https://reactbits.dev/animations/ribbons) | Canvas 2D (a referência usa ogl): correntes de pontos com as cores de gráfico do tema |
+| Bolhas que se fundem · `meta-balls` | [Meta Balls](https://reactbits.dev/animations/meta-balls) | Canvas 2D: campo de metaballs num canvas pequeno, ampliado |
+| Enxame que segue o cursor · `swarm-cursor` | [Swarm Cursor](https://reactbits.dev/animations/swarm-cursor) | Canvas 2D: partículas com atração, oscilação e atrito |

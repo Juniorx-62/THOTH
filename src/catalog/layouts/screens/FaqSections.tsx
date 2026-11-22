@@ -294,7 +294,7 @@ export function FaqChat() {
             <span className="text-sm font-medium">Conversa</span>
             <Button size="sm" variant="ghost" onClick={clear} disabled={msgs.length === 1}>Limpar conversa</Button>
           </div>
-          <div ref={log} role="log" aria-live="polite" aria-label="Conversa com a pousada" className="flex h-80 flex-col gap-3 overflow-y-auto overscroll-contain p-4 @3xl:h-96">
+          <div ref={log} role="log" aria-live="polite" aria-label="Conversa com a pousada" className="flex h-80 flex-col gap-3 overflow-y-auto p-4 @3xl:h-96">
             {msgs.map((m) =>
               m.from === 'system' ? (
                 <p key={m.id} className="self-center text-xs text-fg-subtle">{m.text}</p>

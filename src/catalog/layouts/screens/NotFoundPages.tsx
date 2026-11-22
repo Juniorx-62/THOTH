@@ -438,7 +438,7 @@ export function NotFoundTerminal() {
               inputRef.current?.focus()
             }}
           >
-            <div ref={logRef} role="log" aria-label="Saída do terminal" className="flex max-h-80 flex-col gap-1 overflow-y-auto overscroll-contain">
+            <div ref={logRef} role="log" aria-label="Saída do terminal" className="flex max-h-80 flex-col gap-1 overflow-y-auto">
               {lines.map((l) =>
                 l.kind === 'banner' ? (
                   <div key={l.id} className="pb-2">

@@ -1,6 +1,7 @@
 import type { AnimationDefinition } from '../types'
 import { blobCursor, crosshair, cubeGrid, orbitImages, pixelTrail, ribbons, metaBalls, swarmCursor, stickerPeel, ghostCursor, electricBorder, filmGrain, glareHover, pixelTransition } from './definitions/reactbits-anim'
 import { shaderBackgrounds } from './definitions/reactbits-bg'
+import { canvasBackgrounds } from './definitions/reactbits-anim-3'
 import { starBorder, magnetLines, targetCursor, antigravity, logoLoop } from './definitions/reactbits-anim-2'
 import { circularText, glitchText, gradientText, strokeText, focusWords, splitFlap, depthText, echoText, foldText, fuzzyText, letterShuffle, particleText, curvedText, textTrail, velocityMarquee, photoHeading, asciiText, outlineLetters, warpText, fallingWords } from './definitions/reactbits-text'
 
@@ -11,4 +12,4 @@ import { circularText, glitchText, gradientText, strokeText, focusWords, splitFl
  */
 const batch2 = [starBorder, magnetLines, targetCursor, antigravity, logoLoop]
 
-export const reactBitsAnimations: AnimationDefinition[] = [...batch2, ...shaderBackgrounds, circularText, glitchText, gradientText, strokeText, focusWords, splitFlap, depthText, echoText, foldText, fuzzyText, letterShuffle, particleText, curvedText, textTrail, velocityMarquee, photoHeading, asciiText, outlineLetters, warpText, fallingWords, glareHover, filmGrain, electricBorder, pixelTransition, blobCursor, cubeGrid, crosshair, orbitImages, pixelTrail, ribbons, metaBalls, swarmCursor, stickerPeel, ghostCursor]
+export const reactBitsAnimations: AnimationDefinition[] = [...batch2, ...shaderBackgrounds, ...canvasBackgrounds, circularText, glitchText, gradientText, strokeText, focusWords, splitFlap, depthText, echoText, foldText, fuzzyText, letterShuffle, particleText, curvedText, textTrail, velocityMarquee, photoHeading, asciiText, outlineLetters, warpText, fallingWords, glareHover, filmGrain, electricBorder, pixelTransition, blobCursor, cubeGrid, crosshair, orbitImages, pixelTrail, ribbons, metaBalls, swarmCursor, stickerPeel, ghostCursor]

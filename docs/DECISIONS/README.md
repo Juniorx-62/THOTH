@@ -14,3 +14,4 @@ Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e 
 | [0008](0008-itens-que-ficam-como-estao.md) | Itens das auditorias que ficam como estão, e por quê |
 | [0009](0009-validacao-automatica-no-github.md) | A validação das exportações roda sozinha no GitHub, só para o que mudou |
 | [0010](0010-animacoes-de-uma-fonte-so.md) | Cada animação tem uma fonte só: a prévia executa o código que a pessoa copia |
+| [0011](0011-3d-e-fisica-sem-dependencias.md) | 3D e física sem bibliotecas novas: WebGL puro e física própria; Model Viewer e Lanyard 3D ficam de fora |

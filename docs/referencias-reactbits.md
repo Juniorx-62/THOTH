@@ -54,3 +54,5 @@ Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolag
 | Granulado de filme · `film-grain` | [Noise](https://reactbits.dev/animations/noise) | Canvas 2D pequeno repetido com `mix-blend-mode` |
 | Borda elétrica · `electric-border` | [Electric Border](https://reactbits.dev/animations/electric-border) | Filtro SVG de turbulência só no contorno |
 | Transição em pixels · `pixel-transition` | [Pixel Transition](https://reactbits.dev/animations/pixel-transition) | Motion: grade em ordem espalhada; é um botão com `aria-pressed` |
+| Cursor de bolhas · `blob-cursor` | [Blob Cursor](https://reactbits.dev/animations/blob-cursor) | Filtro SVG de gosma e laço de quadros |
+| Cubos que seguem o cursor · `cube-grid` | [Cubes](https://reactbits.dev/animations/cubes) | CSS 3D, ângulo por proximidade do mouse |

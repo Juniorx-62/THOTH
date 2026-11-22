@@ -2,6 +2,8 @@ import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
+import { BlobCursor } from '../interactive/BlobCursor'
+import { CubeGrid } from '../interactive/CubeGrid'
 import { ElectricBorder } from '../interactive/ElectricBorder'
 import { FilmGrain } from '../interactive/FilmGrain'
 import { PixelTransition } from '../interactive/PixelTransition'
@@ -184,4 +186,62 @@ export const pixelTransition = defineAnimation({
     props: (p) => ({ grid: Number(p.grid), duration: p.duration / 1000 }),
   }),
   reference: { label: 'React Bits: Pixel Transition', url: 'https://reactbits.dev/animations/pixel-transition' },
+})
+
+/* ------------------------------------------------------------- Blob cursor */
+
+const blobCursorSource = lazySource(() => import('../interactive/BlobCursor.tsx?raw'))
+
+export const blobCursor = defineAnimation({
+  id: 'blob-cursor',
+  name: 'Cursor de bolhas',
+  description:
+    'Bolhas macias seguem o mouse pela área e se derretem umas nas outras, como gosma, esticando quando o movimento é rápido. É decoração: some no toque e com movimento reduzido.',
+  category: 'hover',
+  tags: ['cursor', 'bolhas', 'gosma', 'goo', 'svg', 'filtro'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', blobs: 3, size: 56, follow: 0.22 },
+  settings: [],
+  controls: {
+    blobs: { type: 'number', label: 'Bolhas', min: 1, max: 6 },
+    size: { type: 'number', label: 'Tamanho', min: 24, max: 110, step: 2, unit: 'px' },
+    follow: { type: 'number', label: 'Rapidez para alcançar', min: 0.05, max: 0.6, step: 0.01 },
+  },
+  ...fromFile({
+    source: blobCursorSource,
+    Component: BlobCursor,
+    props: (p) => ({ blobs: Number(p.blobs), size: Number(p.size), follow: Number(p.follow) }),
+  }),
+  reference: { label: 'React Bits: Blob Cursor', url: 'https://reactbits.dev/animations/blob-cursor' },
+})
+
+/* --------------------------------------------------------------- Cube grid */
+
+const cubeGridSource = lazySource(() => import('../interactive/CubeGrid.tsx?raw'))
+
+export const cubeGrid = defineAnimation({
+  id: 'cube-grid',
+  name: 'Cubos que seguem o cursor',
+  description:
+    'Uma grade de pequenos cubos em 3D que se viram na direção do mouse: os mais próximos giram mais. Feito só com CSS 3D. Decoração para áreas de destaque; parado no toque e com movimento reduzido.',
+  category: 'depth',
+  tags: ['3d', 'cubos', 'grade', 'cursor', 'css 3d', 'cubes'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', grid: 7, tilt: 55, reach: 2.5 },
+  settings: [],
+  controls: {
+    grid: { type: 'number', label: 'Cubos por lado', min: 3, max: 10 },
+    tilt: { type: 'number', label: 'Giro máximo', min: 10, max: 90, unit: '°' },
+    reach: { type: 'number', label: 'Alcance', min: 1, max: 6, step: 0.5, description: 'Em cubos, a partir do mouse.' },
+  },
+  ...fromFile({
+    source: cubeGridSource,
+    Component: CubeGrid,
+    props: (p) => ({ grid: Number(p.grid), tilt: Number(p.tilt), reach: Number(p.reach) }),
+  }),
+  reference: { label: 'React Bits: Cubes', url: 'https://reactbits.dev/animations/cubes' },
 })

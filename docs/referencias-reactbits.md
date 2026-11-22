@@ -56,3 +56,5 @@ Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolag
 | Transição em pixels · `pixel-transition` | [Pixel Transition](https://reactbits.dev/animations/pixel-transition) | Motion: grade em ordem espalhada; é um botão com `aria-pressed` |
 | Cursor de bolhas · `blob-cursor` | [Blob Cursor](https://reactbits.dev/animations/blob-cursor) | Filtro SVG de gosma e laço de quadros |
 | Cubos que seguem o cursor · `cube-grid` | [Cubes](https://reactbits.dev/animations/cubes) | CSS 3D, ângulo por proximidade do mouse |
+| Mira que segue o cursor · `crosshair` | [Crosshair](https://reactbits.dev/animations/crosshair) | Linhas movidas por `transform`, com coordenadas |
+| Fotos em órbita · `orbit-images` | [Orbit Images](https://reactbits.dev/animations/orbit-images) | Laço de quadros numa elipse, profundidade por escala e camada |

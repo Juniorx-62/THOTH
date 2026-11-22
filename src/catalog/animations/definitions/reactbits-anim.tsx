@@ -4,6 +4,8 @@ import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { BlobCursor } from '../interactive/BlobCursor'
 import { CubeGrid } from '../interactive/CubeGrid'
+import { Crosshair } from '../interactive/Crosshair'
+import { OrbitImages } from '../interactive/OrbitImages'
 import { ElectricBorder } from '../interactive/ElectricBorder'
 import { FilmGrain } from '../interactive/FilmGrain'
 import { PixelTransition } from '../interactive/PixelTransition'
@@ -244,4 +246,56 @@ export const cubeGrid = defineAnimation({
     props: (p) => ({ grid: Number(p.grid), tilt: Number(p.tilt), reach: Number(p.reach) }),
   }),
   reference: { label: 'React Bits: Cubes', url: 'https://reactbits.dev/animations/cubes' },
+})
+
+/* --------------------------------------------------------------- Crosshair */
+
+const crosshairSource = lazySource(() => import('../interactive/Crosshair.tsx?raw'))
+
+export const crosshair = defineAnimation({
+  id: 'crosshair',
+  name: 'Mira que segue o cursor',
+  description:
+    'Duas linhas finas se cruzam no ponto do mouse, de ponta a ponta da área, com a posição em pixels ao lado, como numa prancheta ou num visor de câmera. Bom para páginas de ferramentas de design e de medição.',
+  category: 'hover',
+  tags: ['mira', 'cursor', 'coordenadas', 'linhas', 'prancheta', 'crosshair'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', coordinates: true },
+  settings: [],
+  controls: { coordinates: { type: 'boolean', label: 'Mostrar coordenadas' } },
+  ...fromFile({ source: crosshairSource, Component: Crosshair, props: (p) => ({ coordinates: Boolean(p.coordinates) }) }),
+  reference: { label: 'React Bits: Crosshair', url: 'https://reactbits.dev/animations/crosshair' },
+})
+
+/* ------------------------------------------------------------ Orbit images */
+
+const orbitImagesSource = lazySource(() => import('../interactive/OrbitImages.tsx?raw'))
+
+export const orbitImages = defineAnimation({
+  id: 'orbit-images',
+  name: 'Fotos em órbita',
+  description:
+    'Fotos giram em volta de um centro numa elipse: as da frente maiores e por cima, as de trás menores e apagadas. Bom para mostrar uma equipe, clientes ou parceiros em volta de uma mensagem.',
+  category: 'depth',
+  tags: ['órbita', 'fotos', 'elipse', 'equipe', 'girar', 'orbit'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', lap: 18, squash: 0.45, size: 56 },
+  settings: [],
+  controls: {
+    lap: { type: 'number', label: 'Tempo de uma volta', min: 4, max: 60, unit: 's' },
+    squash: { type: 'number', label: 'Achatamento', min: 0.15, max: 1, step: 0.05, description: '1 é um círculo.' },
+    size: { type: 'number', label: 'Tamanho das fotos', min: 32, max: 96, step: 4, unit: 'px' },
+  },
+  ...fromFile({
+    source: orbitImagesSource,
+    Component: OrbitImages,
+    props: (p) => ({ lap: Number(p.lap), squash: Number(p.squash), size: Number(p.size) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Orbit Images', url: 'https://reactbits.dev/animations/orbit-images' },
 })

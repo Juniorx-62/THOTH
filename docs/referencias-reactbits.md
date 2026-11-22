@@ -18,3 +18,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Painel de letras que viram · `split-flap` | [Split Flap Text](https://reactbits.dev/text-animations/split-flap-text) | React + CSS 3D; frase final anunciada numa região `aria-live` |
 | Texto com profundidade · `depth-text` | [Depth Text](https://reactbits.dev/text-animations/depth-text) | Motion: camadas em `translateZ` e inclinação com mola na direção do mouse |
 | Texto com eco · `echo-text` | [Echo Text](https://reactbits.dev/text-animations/echo-text) | Laço de quadros: cópias que seguem a palavra com atraso, oito sem o mouse |
+| Texto que se desdobra · `fold-text` | [Fold Text](https://reactbits.dev/text-animations/fold-text) | Motion: cada letra gira a partir da base, em cascata |
+| Texto trêmulo · `fuzzy-text` | [Fuzzy Text](https://reactbits.dev/text-animations/fuzzy-text) | Canvas 2D: faixas de 1 px deslocadas ao acaso, mais fortes com o mouse |

@@ -1,9 +1,12 @@
 import { defineAnimation } from '../../define'
 import type { AnimationParams } from '../../types'
-import { fromCss, fromFile } from '../source'
+import { fromCss, fromFile, withRepeat } from '../source'
+import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { FoldText } from '../interactive/FoldText'
+import { FuzzyText } from '../interactive/FuzzyText'
 import { DepthText } from '../interactive/DepthText'
 import { EchoText } from '../interactive/EchoText'
 import { FocusWords } from '../interactive/FocusWords'
@@ -397,4 +400,73 @@ export const echoText = defineAnimation({
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Echo Text', url: 'https://reactbits.dev/text-animations/echo-text' },
+})
+
+/* --------------------------------------------------------------- Fold text */
+
+const foldTextSource = lazySource(() => import('../interactive/FoldText.tsx?raw'))
+const foldRun = (p: AnimationParams) => p.delay + p.duration + Number(p.stagger) * Math.max(0, String(p.text).length - 1)
+
+export const foldText = defineAnimation({
+  id: 'fold-text',
+  name: 'Texto que se desdobra',
+  description:
+    'Cada letra se abre a partir da base, como papel dobrado que se desdobra, uma depois da outra, com uma sombra que some ao abrir. Bom para a entrada de um título.',
+  category: 'text',
+  tags: ['desdobrar', 'papel', '3d', 'letras', 'cascata', 'entrada', 'título'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  supportsSpring: true,
+  defaults: { duration: 700, delay: 0, easing: 'emphasized', text: 'Desdobrar', angle: 92, stagger: 50, bounce: 0.2 },
+  cycle: foldRun,
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    angle: { type: 'number', label: 'Dobra inicial', min: 30, max: 170, step: 2, unit: '°' },
+    stagger: { type: 'number', label: 'Intervalo por letra', min: 0, max: 200, step: 5, unit: 'ms' },
+    bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05, description: 'Só vale com a curva Mola.' },
+  },
+  ...withRepeat(
+    fromFile({
+      source: foldTextSource,
+      Component: FoldText,
+      props: (p) => ({ text: String(p.text), angle: Number(p.angle), stagger: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
+    }),
+    foldRun,
+    1000,
+  ),
+  reference: { label: 'React Bits: Fold Text', url: 'https://reactbits.dev/text-animations/fold-text' },
+})
+
+/* -------------------------------------------------------------- Fuzzy text */
+
+const fuzzyTextSource = lazySource(() => import('../interactive/FuzzyText.tsx?raw'))
+
+export const fuzzyText = defineAnimation({
+  id: 'fuzzy-text',
+  name: 'Texto trêmulo',
+  description:
+    'O texto treme em faixas finas que escorregam para os lados, como um sinal fraco de TV, e treme mais com o mouse em cima. Desenhado num canvas, na cor do tema. Use num título só; com movimento reduzido, fica parado.',
+  category: 'text',
+  tags: ['canvas', 'tremer', 'sinal', 'ruído', 'glitch', 'título'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Sem sinal', base: 0.2, hover: 0.6, range: 24 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    base: { type: 'number', label: 'Tremor parado', min: 0, max: 1, step: 0.05 },
+    hover: { type: 'number', label: 'Tremor com o mouse em cima', min: 0, max: 1, step: 0.05 },
+    range: { type: 'number', label: 'Deslocamento máximo', min: 4, max: 60, unit: 'px' },
+  },
+  ...fromFile({
+    source: fuzzyTextSource,
+    Component: FuzzyText,
+    props: (p) => ({ text: String(p.text), base: Number(p.base), hover: Number(p.hover), range: Number(p.range) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Fuzzy Text', url: 'https://reactbits.dev/text-animations/fuzzy-text' },
 })

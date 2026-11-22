@@ -90,7 +90,7 @@ export function ContactRouted() {
 
   const who = (
     <div className="flex items-center gap-3">
-      <img src={photo(info.who.photo)} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full object-cover @4xl:size-20" />
+      <img src={photo(info.who.photo)} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full object-cover outline outline-1 -outline-offset-1 outline-fg/10 @4xl:size-20" />
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="text-base font-semibold">{info.who.name}</span>
         <span className="text-sm text-fg-muted">{info.who.team}</span>
@@ -216,7 +216,7 @@ export function ContactOffices() {
             const st = officeState(o.rules, day, min)
             return (
               <li key={o.city} className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-highlight">
-                <img src={o.photo.src} width={o.photo.width} height={o.photo.height} alt={o.photo.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
+                <img src={o.photo.src} width={o.photo.width} height={o.photo.height} alt={o.photo.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
                 <div className="flex flex-1 flex-col gap-4 p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <span className="flex flex-col">

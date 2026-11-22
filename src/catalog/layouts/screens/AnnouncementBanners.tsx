@@ -279,7 +279,7 @@ export function BannerEvent() {
           alt="Mar e quebra-mar em Recife, perto do local do encontro"
           loading="lazy"
           decoding="async"
-          className="aspect-[2/1] w-full bg-muted object-cover @xl:aspect-[4/1]"
+          className="aspect-[2/1] w-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10 @xl:aspect-[4/1]"
         />
         <div className="grid gap-8 p-5 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,340px)] @3xl:p-8">
           <div className="flex min-w-0 flex-col gap-5">
@@ -475,7 +475,7 @@ export function BannerCookies() {
         <ul className="grid grid-cols-2 gap-4 @4xl:grid-cols-4">
           {products.map((p) => (
             <li key={p.name} className="flex flex-col gap-2">
-              <img src={p.src} width={600} height={450} alt={p.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-xl bg-muted object-cover" />
+              <img src={p.src} width={600} height={450} alt={p.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-xl bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
               <span className="text-sm font-medium">{p.name}</span>
               <span className="text-sm text-fg-muted tabular-nums">{brl(p.price)}</span>
             </li>

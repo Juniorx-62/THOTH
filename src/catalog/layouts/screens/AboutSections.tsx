@@ -85,7 +85,7 @@ export function AboutValues() {
             </blockquote>
             <figcaption className="flex items-center gap-4">
               {/* Beside the name: decorative. */}
-              <img src={founder.photo} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover @md:size-20" />
+              <img src={founder.photo} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover outline outline-1 -outline-offset-1 outline-fg/10 @md:size-20" />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-base font-semibold">{founder.name}</span>
                 <span className="text-sm text-fg-muted">{founder.role}</span>
@@ -244,7 +244,7 @@ export function AboutCollage() {
                     loading="lazy"
                     decoding="async"
                     className={cx(
-                      'size-14 rounded-2xl border-2 object-cover shadow-md transition-[border-color,filter] duration-200 @md:size-16',
+                      'size-14 rounded-2xl border-2 object-cover outline outline-1 -outline-offset-1 outline-fg/10 shadow-md transition-[border-color,filter] duration-200 @md:size-16',
                       p.size,
                       active === i ? 'border-primary' : 'border-surface-elevated',
                       active !== null && active !== i && 'grayscale-[60%]',

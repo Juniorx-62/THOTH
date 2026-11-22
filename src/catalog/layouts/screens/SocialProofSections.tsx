@@ -417,7 +417,7 @@ export function ProofReviews() {
             alt="Camiseta verde-clara dobrada, com ramos de algodão ao lado"
             loading="lazy"
             decoding="async"
-            className="size-20 shrink-0 rounded-xl border border-border bg-muted object-cover @md:size-24"
+            className="size-20 shrink-0 rounded-xl border border-border bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10 @md:size-24"
           />
           <div className="flex min-w-0 flex-col gap-1">
             <span className="inscription text-fg-subtle">Camiseta de algodão orgânico · R$ 89,90</span>

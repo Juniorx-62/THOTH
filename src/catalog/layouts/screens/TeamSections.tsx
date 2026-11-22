@@ -86,7 +86,7 @@ export function TeamGrid() {
               <article className="group relative flex w-full flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-highlight transition-colors duration-200 hover:border-border-strong hover:bg-surface-elevated has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   {/* Beside the name: decorative. */}
-                  <img src={photo(p.photo)} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-14 rounded-full object-cover @2xl:size-16 @4xl:size-20" />
+                  <img src={photo(p.photo)} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-14 rounded-full object-cover outline outline-1 -outline-offset-1 outline-fg/10 @2xl:size-16 @4xl:size-20" />
                   <StatusBadge>{areaLabel[p.area]}</StatusBadge>
                 </div>
                 <div className="flex min-w-0 flex-col gap-0.5">
@@ -345,7 +345,7 @@ export function TeamLeadership() {
                     className="flex w-full items-center gap-3 py-3.5 text-left outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     {/* Beside the name: decorative. */}
-                    <img src={photo(l.photo)} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-10 shrink-0 rounded-full object-cover" />
+                    <img src={photo(l.photo)} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-10 shrink-0 rounded-full object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className={cx('text-base font-semibold', open ? 'text-fg' : 'text-fg-muted')}>{l.name}</span>
                       <span className="text-xs text-fg-subtle">{l.role}</span>

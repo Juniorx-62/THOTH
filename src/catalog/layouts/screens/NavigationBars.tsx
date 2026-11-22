@@ -416,8 +416,7 @@ export function NavCondensing() {
             }}
             className="flex shrink-0 items-center gap-2 rounded-md text-sm font-semibold outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <span aria-hidden className="size-5 rounded-md bg-primary" />
-            <span className="hidden @md:inline">Tempero</span>
+            <BrandMark />
           </motion.a>
 
           <motion.ul layout={layout} className="relative isolate hidden items-center gap-0.5 @2xl:flex">
@@ -845,7 +844,7 @@ function AppContent({
         <ul className="grid grid-cols-2 gap-2">
           {albumPhotos.map((p) => (
             <li key={p.src}>
-              <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" className="aspect-video w-full rounded-md bg-muted object-cover" />
+              <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" className="aspect-video w-full rounded-md bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
             </li>
           ))}
         </ul>

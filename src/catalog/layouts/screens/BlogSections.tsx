@@ -155,7 +155,7 @@ function AuthorPhoto({ id, size = 24 }: { id: AuthorId; size?: 24 | 40 }) {
       alt=""
       loading="lazy"
       decoding="async"
-      className={cx('shrink-0 rounded-full bg-muted object-cover', size === 40 ? 'size-10' : 'size-6')}
+      className={cx('shrink-0 rounded-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10', size === 40 ? 'size-10' : 'size-6')}
     />
   )
 }
@@ -250,7 +250,7 @@ export function BlogIndex() {
               alt={featured.photo.alt}
               loading="lazy"
               decoding="async"
-              className="aspect-video size-full object-cover transition-transform duration-300 ease-standard group-hover:scale-[1.02] @3xl:aspect-auto"
+              className="aspect-video size-full object-cover outline outline-1 -outline-offset-1 outline-fg/10 transition-transform duration-300 ease-standard group-hover:scale-[1.02] @3xl:aspect-auto"
             />
           </div>
           <div className="flex flex-col gap-4 p-5 @3xl:p-8">
@@ -350,7 +350,7 @@ export function BlogIndex() {
                           alt={a.photo.alt}
                           loading="lazy"
                           decoding="async"
-                          className="size-20 shrink-0 rounded-lg bg-muted object-cover"
+                          className="size-20 shrink-0 rounded-lg bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10"
                         />
                         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                           <span className="inscription text-fg-subtle">{themeLabel[a.theme]}</span>
@@ -607,7 +607,7 @@ export function BlogArticle() {
                 alt={featured.photo.alt}
                 loading="lazy"
                 decoding="async"
-                className="aspect-video w-full rounded-xl bg-muted object-cover"
+                className="aspect-video w-full rounded-xl bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10"
               />
               <figcaption className="text-xs text-fg-subtle">Na cafeteria da Camila, o caixa é conferido todo dia antes de fechar.</figcaption>
             </figure>
@@ -737,7 +737,7 @@ export function BlogPaged() {
                         alt={a.photo.alt}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-video w-full bg-muted object-cover transition-transform duration-300 ease-standard group-hover:scale-[1.03]"
+                        className="aspect-video w-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10 transition-transform duration-300 ease-standard group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="flex flex-1 flex-col gap-2 p-4">

@@ -573,7 +573,7 @@ export function WaitlistCreators() {
             “Eu vendia meus cursos de aquarela em três sites diferentes. Na fase de testes do Palco, pela primeira vez soube quanto cada aula rendeu no fim do mês.”
           </blockquote>
           <figcaption className="flex items-center gap-3">
-            <img src="/fotos/pessoas/luana.webp" width={160} height={160} alt="Retrato de Luana Ferreira" loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full bg-muted object-cover" />
+            <img src="/fotos/pessoas/luana.webp" width={160} height={160} alt="Retrato de Luana Ferreira" loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
             <span className="flex min-w-0 flex-col">
               <span className="text-sm font-semibold">Luana Ferreira</span>
               <span className="text-xs text-fg-muted">@luanapinta · Ilustração</span>

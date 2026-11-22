@@ -460,7 +460,7 @@ function StockPreview() {
       <ul className="flex flex-col divide-y divide-border">
         {stockItems.map((p) => (
           <li key={p.name} className="flex items-center gap-3 py-2">
-            <img src={p.src} width={40} height={40} alt="" loading="lazy" decoding="async" className="size-10 shrink-0 rounded-md object-cover" />
+            <img src={p.src} width={40} height={40} alt="" loading="lazy" decoding="async" className="size-10 shrink-0 rounded-md object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
             <span className="min-w-0 flex-1 text-sm font-medium">{p.name}</span>
             {p.store === 0 ? (
               <StatusBadge tone="error">Esgotado</StatusBadge>

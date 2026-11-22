@@ -539,7 +539,7 @@ export function CareersBenefits() {
                 alt="Pessoas da equipe conversando ao redor de uma mesa de madeira"
                 loading="lazy"
                 decoding="async"
-                className="aspect-video w-full object-cover object-[center_60%] @4xl:aspect-[8/9]"
+                className="aspect-video w-full object-cover outline outline-1 -outline-offset-1 outline-fg/10 object-[center_60%] @4xl:aspect-[8/9]"
               />
             </div>
             <div className="flex flex-col gap-1 rounded-xl border border-primary/30 bg-primary/8 p-5">
@@ -954,7 +954,7 @@ export function CareersProcess() {
           <aside aria-labelledby={`${base}-recruiter`} className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-highlight">
             <div className="flex items-center gap-3">
               {/* Beside the name: decorative. */}
-              <img src={team.larissa.src} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover" />
+              <img src={team.larissa.src} width={160} height={160} alt="" loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <h3 id={`${base}-recruiter`} className="text-base font-semibold">
                   {team.larissa.name}

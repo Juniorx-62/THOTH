@@ -232,7 +232,7 @@ function ProjectDialog({ list, index, onIndexChange }: { list: Project[]; index:
         </p>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={p.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.18 }} className="flex flex-col gap-5">
-            <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt} loading="lazy" decoding="async" className="aspect-video w-full rounded-lg bg-muted object-cover" />
+            <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt} loading="lazy" decoding="async" className="aspect-video w-full rounded-lg bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
             <dl className="grid grid-cols-2 gap-3 text-sm @md:grid-cols-3">
               <div className="flex flex-col gap-0.5">
                 <dt className="text-xs text-fg-subtle">Ano</dt>
@@ -334,7 +334,7 @@ export function ShowcaseFilterGrid() {
                       alt={p.photo.alt}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[4/3] w-full bg-muted object-cover transition-transform duration-300 ease-standard group-hover:scale-[1.03]"
+                      className="aspect-[4/3] w-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10 transition-transform duration-300 ease-standard group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="flex flex-1 flex-col gap-1.5 p-4">
@@ -460,7 +460,7 @@ export function ShowcaseIndex() {
                             className="overflow-hidden"
                           >
                             <div className="flex flex-col gap-3 pb-5">
-                              <img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt={c.photo.alt} loading="lazy" decoding="async" className="aspect-video w-full rounded-xl bg-muted object-cover" />
+                              <img src={c.photo.src} width={c.photo.width} height={c.photo.height} alt={c.photo.alt} loading="lazy" decoding="async" className="aspect-video w-full rounded-xl bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
                               <p className="text-sm text-fg-muted">
                                 <span className="font-medium text-fg">Resultado: </span>
                                 {c.result}
@@ -547,7 +547,7 @@ export function ShowcaseCarousel() {
         >
           {projects.map((p, i) => (
             <article key={p.id} aria-labelledby={`${base}-${p.id}`} className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
-              <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt} loading="lazy" decoding="async" draggable={false} className="aspect-[4/3] w-full bg-muted object-cover" />
+              <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt} loading="lazy" decoding="async" draggable={false} className="aspect-[4/3] w-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
               <div className="flex flex-1 flex-col gap-2 p-4">
                 <span className="inscription text-fg-subtle">
                   {tagList(p)} · {p.year}

@@ -329,9 +329,7 @@ function AccountDay() {
   return (
     <DayCard title="Ipê · Conta da empresa" badge={<StatusBadge tone="success" dot>Conta ativa</StatusBadge>}>
       <div className="flex items-center gap-3">
-        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/14 text-xs font-semibold text-primary-emphasis">
-          TB
-        </span>
+        <img src="/fotos/lugares/padaria-paes.webp" alt="" width={40} height={40} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-lg object-cover outline outline-1 -outline-offset-1 outline-fg/10 ring-1 ring-black/10 dark:ring-white/10" />
         <span className="flex min-w-0 flex-col">
           <span className="text-sm font-medium">Padaria Trigo Bom Ltda.</span>
           <span className="text-xs text-fg-subtle tabular-nums">Agência 0001 · conta 48213-7</span>

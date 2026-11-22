@@ -113,7 +113,7 @@ function BagPanel({ lines, onClear, close }: { lines: BagLine[]; onClear: () => 
       <ul className="flex max-h-60 flex-col divide-y divide-border overflow-y-auto">
         {lines.map((l) => (
           <li key={l.key} className="flex items-center gap-3 py-2 text-sm">
-            <img src={l.thumb} alt="" width={40} height={40} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-md bg-muted object-cover" />
+            <img src={l.thumb} alt="" width={40} height={40} loading="lazy" decoding="async" className="size-10 shrink-0 rounded-md bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate font-medium">{l.name}</span>
               <span className="text-xs text-fg-subtle">
@@ -276,7 +276,7 @@ export function StoreCatalog() {
                       height={p.height}
                       loading="lazy"
                       decoding="async"
-                      className={cx('aspect-square w-full bg-muted object-cover', !available && 'opacity-60 grayscale')}
+                      className={cx('aspect-square w-full bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10', !available && 'opacity-60 grayscale')}
                     />
                     {!available ? (
                       <StatusBadge appearance="solid" className="absolute top-2 left-2">
@@ -555,7 +555,7 @@ export function StoreCart() {
                 {lines.map((l, i) => (
                   <li key={l.key} className="flex flex-col gap-3 p-4 @xl:flex-row @xl:items-center">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
-                      <img src={l.thumb} alt="" width={l.photoWidth} height={l.photoHeight} loading="lazy" decoding="async" className="size-16 shrink-0 rounded-lg bg-muted object-cover" />
+                      <img src={l.thumb} alt="" width={l.photoWidth} height={l.photoHeight} loading="lazy" decoding="async" className="size-16 shrink-0 rounded-lg bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
                       <div className="flex min-w-0 flex-col gap-0.5">
                         <h3 className="text-sm font-medium">{l.name}</h3>
                         <p className="text-xs text-fg-subtle">{l.detail}</p>
@@ -748,7 +748,7 @@ export function StoreBundle() {
                     <li key={i} className="min-w-0">
                       {item ? (
                         <div className="relative flex h-full flex-col gap-2 rounded-xl border border-primary/40 bg-surface p-2 @xl:p-3">
-                          <img src={item.thumb} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" className="aspect-square w-full rounded-lg bg-muted object-cover" />
+                          <img src={item.thumb} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" className="aspect-square w-full rounded-lg bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
                           <span className="line-clamp-2 text-xs font-medium @xl:text-sm">{item.name}</span>
                           <span className="text-xs text-fg-muted tabular-nums">{brl(item.price)}</span>
                           <span className="absolute top-1 right-1 @xl:top-2 @xl:right-2">
@@ -788,7 +788,7 @@ export function StoreBundle() {
                   const inKit = slot >= 0
                   return (
                     <li key={k.id} className={cx('flex items-center gap-3 rounded-xl border bg-surface p-3', inKit ? 'border-primary/40' : 'border-border')}>
-                      <img src={k.thumb} alt="" width={k.width} height={k.height} loading="lazy" decoding="async" className="size-14 shrink-0 rounded-lg bg-muted object-cover" />
+                      <img src={k.thumb} alt="" width={k.width} height={k.height} loading="lazy" decoding="async" className="size-14 shrink-0 rounded-lg bg-muted object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
                         <span className="text-sm font-medium">{k.name}</span>
                         <span className="text-sm text-fg-muted tabular-nums">{brl(k.price)}</span>

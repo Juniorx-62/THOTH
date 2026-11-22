@@ -101,12 +101,31 @@ export function SectionHeading({
   )
 }
 
-/** Fictional brand of a demo: a small square in the brand colour and the name. */
-export function BrandMark({ name, className }: { name: string; className?: string }) {
+/* The THOTH mark (brand/geometry.ts): lunar ring and stylus, then the wordmark. */
+const THOTH_RING = 'M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z'
+const THOTH_STYLUS = 'M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z'
+const thothT = (x: number) => `M${x} 0h17v3.2h-6.9V20h-3.2V3.2H${x}Z`
+const thothH = (x: number) => `M${x} 0h3.2v8.45h10V0h3.2v20h-3.2v-8.45h-10V20H${x}Z`
+const thothO = (cx: number) => `M${cx} -0.6a10.6 10.6 0 1 1 0 21.2a10.6 10.6 0 0 1 0-21.2Zm0 3.35a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 0 0 0-14.5Z`
+const THOTH_WORDMARK = [thothT(0), thothH(20.8), thothO(52.4), thothT(66.4), thothH(87.2)].join('')
+
+/**
+ * The official THOTH logo (symbol and wordmark), for the brand slot of a demo
+ * screen: header, footer, sign-in. The ring and the wordmark take the text
+ * colour, so the logo reads on the light and the dark theme; the stylus keeps
+ * the brand blue. `name` is kept for the screens that pass the demo company's
+ * name, but the picture is always the THOTH mark.
+ */
+export function BrandMark({ className }: { name?: string; className?: string }) {
   return (
-    <span className={cx('flex items-center gap-2 text-sm font-semibold', className)}>
-      <span aria-hidden className="size-5 rounded-md bg-primary" />
-      {name}
+    <span role="img" aria-label="THOTH" className={cx('inline-flex items-center gap-2 text-fg', className)}>
+      <svg viewBox="0 0 28 28" aria-hidden className="size-6 shrink-0">
+        <path d={THOTH_STYLUS} className="fill-primary-emphasis" />
+        <path d={THOTH_RING} fillRule="evenodd" className="fill-current" />
+      </svg>
+      <svg viewBox="0 -0.6 103.6 21.2" aria-hidden className="h-3.5 w-auto shrink-0">
+        <path d={THOTH_WORDMARK} fillRule="evenodd" className="fill-current" />
+      </svg>
     </span>
   )
 }

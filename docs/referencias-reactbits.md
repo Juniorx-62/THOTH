@@ -14,3 +14,5 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Texto com falha · `glitch-text` | [Glitch Text](https://reactbits.dev/text-animations/glitch-text) | CSS puro (sai também em HTML); cópias com `aria-hidden` |
 | Texto com degradê em movimento · `gradient-text` | [Gradient Text](https://reactbits.dev/text-animations/gradient-text) | CSS puro com as cores do tema (`background-clip: text`) |
 | Letras desenhadas a traço · `stroke-text` | [Stroke Text](https://reactbits.dev/text-animations/stroke-text) | CSS puro sobre SVG (`stroke-dashoffset`, depois o preenchimento) |
+| Foco que percorre as palavras · `focus-words` | [True Focus](https://reactbits.dev/text-animations/true-focus) | Motion: desfoque por palavra e moldura de cantos com mola; modo manual segue o mouse |
+| Painel de letras que viram · `split-flap` | [Split Flap Text](https://reactbits.dev/text-animations/split-flap-text) | React + CSS 3D; frase final anunciada numa região `aria-live` |

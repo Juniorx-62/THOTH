@@ -4,6 +4,8 @@ import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { FocusWords } from '../interactive/FocusWords'
+import { SplitFlap } from '../interactive/SplitFlap'
 
 /*
  * Text effects inspired by the free React Bits catalogue (reactbits.dev,
@@ -263,4 +265,72 @@ export const strokeText = defineAnimation({
 }`,
   }),
   reference: { label: 'React Bits: Stroke Text', url: 'https://reactbits.dev/text-animations/stroke-text' },
+})
+
+/* ------------------------------------------------------------- Focus words */
+
+const focusWordsSource = lazySource(() => import('../interactive/FocusWords.tsx?raw'))
+
+export const focusWords = defineAnimation({
+  id: 'focus-words',
+  name: 'Foco que percorre as palavras',
+  description:
+    'As palavras ficam desfocadas e uma moldura de quatro cantos passa de uma para a outra, trazendo cada uma para o foco. No modo manual, o foco segue o mouse. Bom para um título que diz várias ideias em sequência.',
+  category: 'text',
+  tags: ['foco', 'desfoque', 'moldura', 'palavras', 'título', 'true focus'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'spring', text: 'Foco no que importa', interval: 1200, blur: 4, manual: false },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    interval: { type: 'number', label: 'Tempo em cada palavra', min: 500, max: 4000, step: 100, unit: 'ms' },
+    blur: { type: 'number', label: 'Desfoque das outras palavras', min: 0, max: 10, step: 0.5, unit: 'px' },
+    manual: { type: 'boolean', label: 'Seguir o mouse' },
+  },
+  ...fromFile({
+    source: focusWordsSource,
+    Component: FocusWords,
+    props: (p) => ({ text: String(p.text), interval: Number(p.interval), blur: Number(p.blur), manual: Boolean(p.manual) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: True Focus', url: 'https://reactbits.dev/text-animations/true-focus' },
+})
+
+/* --------------------------------------------------------------- Split flap */
+
+const splitFlapSource = lazySource(() => import('../interactive/SplitFlap.tsx?raw'))
+
+export const splitFlap = defineAnimation({
+  id: 'split-flap',
+  name: 'Painel de letras que viram',
+  description:
+    'Um painel de embarque: cada placa passa por várias letras até parar na próxima frase, uma placa depois da outra. Bom para horários, placares e anúncios curtos. O leitor de tela recebe só a frase final.',
+  category: 'text',
+  tags: ['painel', 'aeroporto', 'placas', 'letras', 'split-flap', 'horários'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', words: 'RECIFE 14:20, GRAMADO 15:05, BONITO 16:40', hold: 2600, speed: 50 },
+  settings: [],
+  controls: {
+    words: { type: 'text', label: 'Frases (separadas por vírgula)' },
+    hold: { type: 'number', label: 'Tempo de cada frase', min: 1200, max: 6000, step: 100, unit: 'ms' },
+    speed: { type: 'number', label: 'Tempo por letra', min: 20, max: 150, step: 5, unit: 'ms' },
+  },
+  ...fromFile({
+    source: splitFlapSource,
+    Component: SplitFlap,
+    props: (p) => ({
+      words: String(p.words).split(',').map((w) => w.trim()).filter(Boolean),
+      hold: Number(p.hold),
+      speed: Number(p.speed),
+    }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Split Flap Text', url: 'https://reactbits.dev/text-animations/split-flap-text' },
 })

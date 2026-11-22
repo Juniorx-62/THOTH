@@ -1,0 +1,114 @@
+import { defineAnimation } from '../../define'
+import { fromCss, fromFile } from '../source'
+import { cssEasing } from '../runtime'
+import { lazySource } from './code-defaults'
+import { FilmGrain } from '../interactive/FilmGrain'
+
+/*
+ * Effects inspired by the free React Bits catalogue, "Animations" section
+ * (see docs/referencias-reactbits.md). As with the text batch, none of its
+ * code was read or used: each effect was rebuilt from what its demo does.
+ */
+
+const ADDED = '2026-11-22T10:00:00Z'
+
+/* ------------------------------------------------------------ Glare hover */
+
+export const glareHover = defineAnimation({
+  id: 'glare-hover',
+  name: 'Reflexo ao passar o mouse',
+  description:
+    'Um reflexo de luz atravessa o cartão na diagonal quando o mouse entra (ou quando ele recebe o foco do teclado). Dá brilho a cartões de produto e de plano sem tirar a atenção do conteúdo.',
+  category: 'hover',
+  tags: ['reflexo', 'brilho', 'cartão', 'glare', 'css', 'foco'],
+  addedAt: ADDED,
+  engine: 'css',
+  trigger: 'hover',
+  defaults: { duration: 700, delay: 0, easing: 'standard', angle: 120, strength: 0.35 },
+  controls: {
+    angle: { type: 'number', label: 'Ângulo do reflexo', min: 60, max: 160, step: 5, unit: '°' },
+    strength: { type: 'number', label: 'Intensidade', min: 0.1, max: 0.8, step: 0.05 },
+  },
+  ...fromCss({
+    html: () => `<a class="glare-card" href="#">
+  <span class="glare-card__eyebrow">Plano anual</span>
+  <span class="glare-card__title">Studio completo</span>
+  <span class="glare-card__text">R$ 899,00 por ano</span>
+</a>`,
+    css: (p) => `/* Reflexo ao passar o mouse: uma faixa de luz cruza o cartão uma vez. */
+.glare-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(300px, 100%);
+  box-sizing: border-box;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong, #363531);
+  border-radius: 14px;
+  background: var(--color-surface-elevated, #191917);
+  color: var(--color-fg, #EDEBE5);
+  text-decoration: none;
+}
+.glare-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(${p.angle}deg, transparent 40%, rgb(255 255 255 / ${p.strength}) 50%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+}
+.glare-card:hover::after,
+.glare-card:focus-visible::after {
+  background-position: -50% 0;
+  transition: background-position ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms;
+}
+.glare-card__eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-subtle, #86847C); }
+.glare-card__title { font-size: 1.25rem; font-weight: 600; }
+.glare-card__text { font-size: 0.875rem; color: var(--color-fg-muted, #A19F97); }
+@media (prefers-reduced-motion: reduce) {
+  .glare-card:hover::after, .glare-card:focus-visible::after { transition: none; background-position: 100% 0; }
+}`,
+  }),
+  reference: { label: 'React Bits: Glare Hover', url: 'https://reactbits.dev/animations/glare-hover' },
+})
+
+/* ------------------------------------------------------------- Film grain */
+
+const filmGrainSource = lazySource(() => import('../interactive/FilmGrain.tsx?raw'))
+
+export const filmGrain = defineAnimation({
+  id: 'film-grain',
+  name: 'Granulado de filme',
+  description:
+    'Uma camada de granulado que se mexe por cima de qualquer conteúdo, como filme antigo. Dá textura a fundos lisos e fotos de capa; não bloqueia o mouse e, com movimento reduzido, fica parada.',
+  category: 'ambient',
+  tags: ['granulado', 'ruído', 'textura', 'canvas', 'filme', 'noise'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', opacity: 0.12, fps: 18 },
+  settings: [],
+  controls: {
+    opacity: { type: 'number', label: 'Intensidade', min: 0.02, max: 0.4, step: 0.01 },
+    fps: { type: 'number', label: 'Quadros por segundo', min: 4, max: 30 },
+  },
+  ...fromFile({
+    source: filmGrainSource,
+    Component: FilmGrain,
+    props: (p) => ({ opacity: Number(p.opacity), fps: Number(p.fps) }),
+    stage: () => ({
+      className: 'grid h-56 w-[min(480px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface',
+      children: <p className="text-2xl font-semibold tracking-tight text-fg">Textura de filme</p>,
+    }),
+    paused: 'paused',
+    example: () => `<FilmGrain className="grid h-56 w-[min(480px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface">
+  <p className="text-2xl font-semibold tracking-tight text-fg">Textura de filme</p>
+</FilmGrain>`,
+  }),
+  reference: { label: 'React Bits: Noise', url: 'https://reactbits.dev/animations/noise' },
+})

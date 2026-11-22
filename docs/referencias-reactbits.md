@@ -45,3 +45,10 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Letras que reagem ao cursor · `reactive-letters` | [Text Pressure](https://reactbits.dev/text-animations/text-pressure), [Variable Proximity](https://reactbits.dev/text-animations/variable-proximity) e [Scrambled Text](https://reactbits.dev/text-animations/scrambled-text) | efeito ampliar (lente), além de subir |
 
 Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolagem). Peças do React Bits que dependem de 3D pesado ou física e não têm alternativa sem dependência nova não entraram.
+
+## Categoria Animações
+
+| Peça no THOTH | Inspiração (React Bits) | Técnica |
+| --- | --- | --- |
+| Reflexo ao passar o mouse · `glare-hover` | [Glare Hover](https://reactbits.dev/animations/glare-hover) | CSS puro, também no foco do teclado |
+| Granulado de filme · `film-grain` | [Noise](https://reactbits.dev/animations/noise) | Canvas 2D pequeno repetido com `mix-blend-mode` |

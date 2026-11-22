@@ -87,20 +87,22 @@ export const textShimmer = defineAnimation({
   addedAt: ADDED,
   engine: 'css',
   trigger: 'timeline',
-  defaults: { duration: 2000, delay: 0, easing: 'linear', text: 'Pensando no seu layout…', spread: 24 },
+  defaults: { duration: 2000, delay: 0, easing: 'linear', text: 'Pensando no seu layout…', spread: 24, angle: 90, direction: 'left' },
   settings: ['duration', 'delay'],
   continuous: true,
   controls: {
     text: { type: 'text', label: 'Texto' },
     spread: { type: 'number', label: 'Largura do brilho', min: 6, max: 60, unit: '%' },
+    angle: { type: 'number', label: 'Inclinação do brilho', min: 45, max: 135, step: 5, unit: '°' },
+    direction: { type: 'segmented', label: 'Sentido', options: [{ value: 'left', label: 'Para a direita' }, { value: 'right', label: 'Para a esquerda' }] },
   },
   ...fromCss({
     html: (p) => `<p class="text-shimmer">${escapeHtml(String(p.text))}</p>`,
     css: (p) => {
       const half = Number(p.spread) / 2
       return `@keyframes shimmer-sweep {
-  from { background-position: 100% 0; }
-  to { background-position: 0% 0; }
+  from { background-position: ${p.direction === 'right' ? '0%' : '100%'} 0; }
+  to { background-position: ${p.direction === 'right' ? '100%' : '0%'} 0; }
 }
 
 .text-shimmer {
@@ -109,7 +111,7 @@ export const textShimmer = defineAnimation({
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.018em;
-  background-image: linear-gradient(90deg,
+  background-image: linear-gradient(${p.angle}deg,
     var(--color-fg-subtle, #86847c) 0%,
     var(--color-fg-subtle, #86847c) ${50 - half}%,
     var(--color-fg, #edebe5) 50%,

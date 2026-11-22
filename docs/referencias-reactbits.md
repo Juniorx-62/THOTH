@@ -30,3 +30,9 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Letras que viram contorno · `outline-letters` | [Tech Text](https://reactbits.dev/text-animations/tech-text) | Dois SVG sobrepostos e uma máscara radial que segue o mouse |
 | Texto que entorta sob o cursor · `warp-text` | [Warp Text](https://reactbits.dev/text-animations/warp-text) | WebGL puro (shader próprio de lente e ondulação), com texto comum de reserva |
 | Palavras que caem · `falling-words` | [Falling Text](https://reactbits.dev/text-animations/falling-text) | Física simples feita à mão (gravidade, quique, empilhamento), sem matter-js |
+
+## Peças do THOTH ampliadas
+
+| Peça | Inspiração | O que entrou (o padrão mantém o comportamento anterior) |
+| --- | --- | --- |
+| Brilho no texto · `text-shimmer` | [Shiny Text](https://reactbits.dev/text-animations/shiny-text) | inclinação e sentido do brilho |

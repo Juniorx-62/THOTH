@@ -6,6 +6,8 @@ import { BlobCursor } from '../interactive/BlobCursor'
 import { CubeGrid } from '../interactive/CubeGrid'
 import { Crosshair } from '../interactive/Crosshair'
 import { OrbitImages } from '../interactive/OrbitImages'
+import { PixelTrail } from '../interactive/PixelTrail'
+import { Ribbons } from '../interactive/Ribbons'
 import { ElectricBorder } from '../interactive/ElectricBorder'
 import { FilmGrain } from '../interactive/FilmGrain'
 import { PixelTransition } from '../interactive/PixelTransition'
@@ -298,4 +300,50 @@ export const orbitImages = defineAnimation({
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Orbit Images', url: 'https://reactbits.dev/animations/orbit-images' },
+})
+
+/* ------------------------------------------------------------- Pixel trail */
+
+const pixelTrailSource = lazySource(() => import('../interactive/PixelTrail.tsx?raw'))
+
+export const pixelTrail = defineAnimation({
+  id: 'pixel-trail',
+  name: 'Rastro de pixels',
+  description:
+    'Pixels quadrados acendem sob o mouse e se apagam aos poucos, deixando um rastro preso a uma grade, como numa tela antiga. Decoração para áreas de destaque; some no toque e com movimento reduzido.',
+  category: 'hover',
+  tags: ['pixels', 'rastro', 'cursor', 'canvas', 'grade', 'retrô'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 600, delay: 0, easing: 'linear', pixel: 16 },
+  settings: ['duration'],
+  controls: { pixel: { type: 'number', label: 'Tamanho do pixel', min: 6, max: 40, step: 2, unit: 'px' } },
+  ...fromFile({ source: pixelTrailSource, Component: PixelTrail, props: (p) => ({ pixel: Number(p.pixel), fade: p.duration }) }),
+  reference: { label: 'React Bits: Pixel Trail', url: 'https://reactbits.dev/animations/pixel-trail' },
+})
+
+/* ----------------------------------------------------------------- Ribbons */
+
+const ribbonsSource = lazySource(() => import('../interactive/Ribbons.tsx?raw'))
+
+export const ribbons = defineAnimation({
+  id: 'ribbons',
+  name: 'Fitas que seguem o cursor',
+  description:
+    'Fitas coloridas seguem o mouse como serpentinas, cada uma num ritmo, e afinam até a ponta. Desenhadas num canvas nas cores de gráfico do tema. Decoração: some no toque e com movimento reduzido.',
+  category: 'hover',
+  tags: ['fitas', 'serpentina', 'cursor', 'canvas', 'rastro', 'ribbons'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', count: 3, length: 26, width: 10 },
+  settings: [],
+  controls: {
+    count: { type: 'number', label: 'Fitas', min: 1, max: 5 },
+    length: { type: 'number', label: 'Comprimento', min: 8, max: 60 },
+    width: { type: 'number', label: 'Espessura', min: 2, max: 24, unit: 'px' },
+  },
+  ...fromFile({ source: ribbonsSource, Component: Ribbons, props: (p) => ({ count: Number(p.count), length: Number(p.length), width: Number(p.width) }) }),
+  reference: { label: 'React Bits: Ribbons', url: 'https://reactbits.dev/animations/ribbons' },
 })

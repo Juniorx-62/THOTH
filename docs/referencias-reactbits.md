@@ -58,3 +58,5 @@ Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolag
 | Cubos que seguem o cursor · `cube-grid` | [Cubes](https://reactbits.dev/animations/cubes) | CSS 3D, ângulo por proximidade do mouse |
 | Mira que segue o cursor · `crosshair` | [Crosshair](https://reactbits.dev/animations/crosshair) | Linhas movidas por `transform`, com coordenadas |
 | Fotos em órbita · `orbit-images` | [Orbit Images](https://reactbits.dev/animations/orbit-images) | Laço de quadros numa elipse, profundidade por escala e camada |
+| Rastro de pixels · `pixel-trail` | [Pixel Trail](https://reactbits.dev/animations/pixel-trail) | Canvas 2D numa grade; só redesenha enquanto há pixels apagando |
+| Fitas que seguem o cursor · `ribbons` | [Ribbons](https://reactbits.dev/animations/ribbons) | Canvas 2D (a referência usa ogl): correntes de pontos com as cores de gráfico do tema |

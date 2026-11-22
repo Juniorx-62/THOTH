@@ -71,6 +71,9 @@ export function AsciiText({
       el.style.height = `${h}px`
     }
     const draw = (t: number) => {
+      // Read the colours each frame, so a theme change shows at once.
+      fg = getComputedStyle(el).color
+      accent = getComputedStyle(el.parentElement!).getPropertyValue('--color-primary-emphasis').trim() || fg
       const s = live.current
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)

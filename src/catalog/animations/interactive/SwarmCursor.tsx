@@ -40,7 +40,6 @@ export function SwarmCursor({
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(el)
-    const color = getComputedStyle(el).color
     const ps = Array.from({ length: count }, (_, i) => ({ x: el.clientWidth / 2, y: el.clientHeight / 2, vx: 0, vy: 0, phase: i * 2.399 }))
     let frame = 0
     let idle = 0
@@ -48,7 +47,7 @@ export function SwarmCursor({
       const t = live.current.target
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, el.width, el.height)
-      ctx.fillStyle = color
+      ctx.fillStyle = getComputedStyle(el).color
       let energy = 0
       for (const p of ps) {
         if (t) {

@@ -114,7 +114,7 @@ export function WarpText({
     paint()
     document.fonts?.ready.then(paint).catch(() => {})
     const mo = new MutationObserver(paint)
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    mo.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] })
     let frame = 0
     let visible = true
     const tick = (now: number) => {

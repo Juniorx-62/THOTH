@@ -43,8 +43,6 @@ export function Ribbons({
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(el)
-    const css = getComputedStyle(el)
-    const colors = [1, 2, 3, 4, 5].map((i) => css.getPropertyValue(`--color-chart-${i}`).trim() || css.color)
     const ribbons = Array.from({ length: count }, () => Array.from({ length }, () => ({ x: -100, y: -100 })))
     let frame = 0
     const tick = () => {
@@ -53,6 +51,8 @@ export function Ribbons({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, el.width, el.height)
       ctx.lineCap = 'round'
+      const css = getComputedStyle(el)
+      const colors = [1, 2, 3, 4, 5].map((i) => css.getPropertyValue(`--color-chart-${i}`).trim() || css.color)
       ribbons.forEach((pts, r) => {
         if (t) {
           pts[0].x += (t.x - pts[0].x) * (0.35 - r * 0.06)

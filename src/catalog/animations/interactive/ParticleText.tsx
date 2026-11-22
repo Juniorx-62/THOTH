@@ -82,6 +82,9 @@ export function ParticleText({
       parts = next
     }
     const step = () => {
+      // Read the colours each frame, so a theme change shows at once.
+      color = getComputedStyle(el).color
+      accent = getComputedStyle(el.parentElement!).getPropertyValue('--color-primary-emphasis').trim() || color
       const s = live.current
       let moving = false
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -139,11 +142,15 @@ export function ParticleText({
       if (visible) wake()
     })
     io.observe(el)
+    // A theme change redraws the resting dots in the new colours.
+    const mo = new MutationObserver(wake)
+    mo.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] })
     const onVisibility = () => !document.hidden && wake()
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       cancelAnimationFrame(frame)
       io.disconnect()
+      mo.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [text, density, paused, reduce])

@@ -94,7 +94,7 @@ export function FuzzyText({
     io.observe(el)
     // Theme changes repaint the text in the new colour.
     const mo = new MutationObserver(() => (layout(), draw()))
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    mo.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] })
     const onVisibility = () => !document.hidden && wake()
     document.addEventListener('visibilitychange', onVisibility)
     return () => {

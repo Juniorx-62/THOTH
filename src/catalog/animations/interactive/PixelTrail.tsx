@@ -40,13 +40,12 @@ export function PixelTrail({
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(el)
-    const color = getComputedStyle(el).color
     let frame = 0
     const tick = (now: number) => {
       const s = live.current
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, el.width, el.height)
-      ctx.fillStyle = color
+      ctx.fillStyle = getComputedStyle(el).color
       for (const [key, born] of s.cells) {
         const age = (now - born) / fade
         if (age >= 1) {

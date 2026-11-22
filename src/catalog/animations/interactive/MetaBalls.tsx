@@ -37,16 +37,17 @@ export function MetaBalls({
     el.width = W
     el.height = H
     const img = ctx.createImageData(W, H)
-    const probe = document.createElement('canvas').getContext('2d')!
-    probe.fillStyle = getComputedStyle(el).color
-    probe.fillRect(0, 0, 1, 1)
-    const [cr, cg, cb] = probe.getImageData(0, 0, 1, 1).data
+    const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
     const balls = Array.from({ length: count }, (_, i) => ({ x: 0, y: 0, phase: i * 1.7, speed: 0.25 + (i % 3) * 0.12 }))
     let frame = 0
     let visible = true
     let t = 0
     let last = 0
     const draw = () => {
+      // The theme colour as RGB, read each frame so a theme change shows at once.
+      probe.fillStyle = getComputedStyle(el).color
+      probe.fillRect(0, 0, 1, 1)
+      const [cr, cg, cb] = probe.getImageData(0, 0, 1, 1).data
       const r = size * H
       const pts = balls.map((b) => ({ x: W / 2 + Math.cos(t * b.speed + b.phase) * W * 0.32, y: H / 2 + Math.sin(t * b.speed * 1.3 + b.phase) * H * 0.3 }))
       if (pointer.current) pts.push({ x: pointer.current.x * W, y: pointer.current.y * H })

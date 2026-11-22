@@ -2,6 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { animate, useReducedMotionConfig, type AnimationPlaybackControls, type Transition } from 'motion/react'
 
 export interface NumberCounterProps {
+  /** The value it starts from (above `to`, it counts down). */
+  from?: number
+  /** Text before and after the number, like "R$ " or " %". */
+  prefix?: string
+  suffix?: string
   /** The final value. */
   to?: number
   label?: string
@@ -20,7 +25,10 @@ export interface NumberCounterProps {
  * readers get the final value only.
  */
 export function NumberCounter({
+  from = 0,
   to = 2048,
+  prefix = '',
+  suffix = '',
   label = 'Pedidos entregues',
   delay = 0,
   transition = { duration: 1.2, ease: [0.16, 1, 0.3, 1] },
@@ -30,9 +38,9 @@ export function NumberCounter({
   const ref = useRef<HTMLSpanElement>(null)
   const reduce = useReducedMotionConfig()
   const controls = useRef<AnimationPlaybackControls | undefined>(undefined)
-  const format = (v: number) => Math.round(v).toLocaleString(locale)
+  const format = (v: number) => `${prefix}${Math.round(v).toLocaleString(locale)}${suffix}`
   // Written once: from then on, only the animation touches the text.
-  const [first] = useState(() => format(paused ? to : 0))
+  const [first] = useState(() => format(paused ? to : from))
 
   useLayoutEffect(() => {
     if (paused) return controls.current?.pause()
@@ -42,7 +50,7 @@ export function NumberCounter({
     }
     // Reduced motion: straight to the final value.
     if (reduce) return write(to)
-    controls.current = animate(0, to, { ...transition, delay, onUpdate: write })
+    controls.current = animate(from, to, { ...transition, delay, onUpdate: write })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paused])
   useEffect(

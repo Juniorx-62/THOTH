@@ -221,7 +221,8 @@ export const sharedLayout = defineAnimation({
 
 /* -------------------------------------------------------------------- Text */
 
-const wordRun = (p: AnimationParams) => p.delay + p.duration + Number(p.stagger) * (String(p.text).split(' ').length - 1)
+const wordRun = (p: AnimationParams) =>
+  p.delay + p.duration + Number(p.stagger) * ((p.split === 'letters' ? String(p.text).replace(/\s+/g, '').length : String(p.text).split(' ').length) - 1)
 
 export const wordReveal = defineAnimation({
   id: 'word-reveal',
@@ -232,17 +233,25 @@ export const wordReveal = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
-  defaults: { duration: 500, delay: 0, easing: 'emphasized', stagger: 70, text: 'Conhecimento, criatividade e engenharia.' },
+  defaults: { duration: 500, delay: 0, easing: 'emphasized', stagger: 70, text: 'Conhecimento, criatividade e engenharia.', split: 'words' },
   cycle: wordRun,
   controls: {
     text: { type: 'text', label: 'Texto' },
-    stagger: { type: 'number', label: 'Intervalo por palavra', min: 0, max: 250, step: 5, unit: 'ms' },
+    split: {
+      type: 'segmented',
+      label: 'Dividir por',
+      options: [
+        { value: 'words', label: 'Palavras' },
+        { value: 'letters', label: 'Letras' },
+      ],
+    },
+    stagger: { type: 'number', label: 'Intervalo por palavra ou letra', min: 0, max: 250, step: 5, unit: 'ms' },
   },
   ...withRepeat(
     fromFile({
       source: wordRevealSource,
       Component: WordReveal,
-      props: (p) => ({ text: String(p.text), interval: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
+      props: (p) => ({ text: String(p.text), split: p.split === 'letters' ? ('letters' as const) : ('words' as const), interval: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
     }),
     wordRun,
@@ -261,18 +270,20 @@ export const typewriter = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
-  defaults: { duration: 0, delay: 200, easing: 'linear', speed: 45, text: 'bun create thoth-lab' },
+  defaults: { duration: 0, delay: 200, easing: 'linear', speed: 45, text: 'bun create thoth-lab', more: '', hold: 1600 },
   settings: ['delay'],
   cycle: typeRun,
   controls: {
     text: { type: 'text', label: 'Texto' },
     speed: { type: 'number', label: 'Tempo por caractere', min: 10, max: 200, step: 5, unit: 'ms' },
+    more: { type: 'text', label: 'Outras frases (separadas por vírgula)', description: 'Com outras frases, cada uma é digitada, fica um tempo e é apagada.' },
+    hold: { type: 'number', label: 'Tempo da frase pronta', min: 400, max: 5000, step: 100, unit: 'ms' },
   },
   ...withRepeat(
     fromFile({
       source: typewriterSource,
       Component: Typewriter,
-      props: (p) => ({ text: String(p.text), speed: Number(p.speed), delay: p.delay }),
+      props: (p) => ({ text: String(p.text), more: String(p.more).split(',').map((s) => s.trim()).filter(Boolean), speed: Number(p.speed), delay: p.delay, hold: Number(p.hold) }),
       paused: 'paused',
     }),
     typeRun,
@@ -289,13 +300,18 @@ export const counter = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
-  defaults: { duration: 1200, delay: 0, easing: 'emphasized', to: 2048 },
-  controls: { to: { type: 'number', label: 'Valor final', min: 10, max: 100000, step: 10 } },
+  defaults: { duration: 1200, delay: 0, easing: 'emphasized', to: 2048, from: 0, prefix: '', suffix: '' },
+  controls: {
+    from: { type: 'number', label: 'Valor inicial', min: 0, max: 100000, step: 10, description: 'Maior que o final, a contagem é regressiva.' },
+    to: { type: 'number', label: 'Valor final', min: 10, max: 100000, step: 10 },
+    prefix: { type: 'text', label: 'Antes do número', placeholder: 'R$ ' },
+    suffix: { type: 'text', label: 'Depois do número', placeholder: ' %' },
+  },
   ...withRepeat(
     fromFile({
       source: numberCounterSource,
       Component: NumberCounter,
-      props: (p) => ({ to: Number(p.to), delay: p.delay / 1000, transition: motionTransition(p) }),
+      props: (p) => ({ from: Number(p.from), to: Number(p.to), prefix: String(p.prefix), suffix: String(p.suffix), delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
     }),
     (p) => p.delay + p.duration,

@@ -5,6 +5,8 @@ export interface ScrollTextRevealProps {
   text?: string
   /** Opacity of a word before the scroll reaches it, 0 to 1. */
   dim?: number
+  /** Blur of a word before it lights up, in px (0 keeps it sharp). */
+  blur?: number
   /** How a word lights up, as a CSS transition: duration and delay in ms, and the curve. */
   duration?: number
   delay?: number
@@ -23,6 +25,7 @@ export interface ScrollTextRevealProps {
 export function ScrollTextReveal({
   text = 'Cada palavra acende quando chega a vez dela. Role devagar e veja o texto ganhar vida, uma ideia de cada vez.',
   dim = 0.18,
+  blur = 0,
   duration = 260,
   delay = 0,
   easing = 'cubic-bezier(0.2, 0, 0, 1)',
@@ -33,7 +36,7 @@ export function ScrollTextReveal({
   const { scrollYProgress } = useScroll({ container: box })
   const reduce = useReducedMotionConfig() ?? false
   const words = text.split(/\s+/).filter(Boolean)
-  const fade = reduce ? 'none' : `opacity ${duration}ms ${easing} ${delay}ms`
+  const fade = reduce ? 'none' : `opacity ${duration}ms ${easing} ${delay}ms, filter ${duration}ms ${easing} ${delay}ms`
 
   useEffect(() => {
     const el = box.current
@@ -54,7 +57,7 @@ export function ScrollTextReveal({
           <p className="text-lg leading-snug font-semibold tracking-tight text-fg">
             {words.map((word, i) => (
               <Fragment key={i}>
-                <Word progress={scrollYProgress} at={0.05 + (i / words.length) * 0.9} dim={dim} fade={fade}>
+                <Word progress={scrollYProgress} at={0.05 + (i / words.length) * 0.9} dim={dim} blur={reduce ? 0 : blur} fade={fade}>
                   {word}
                 </Word>
                 {i < words.length - 1 && ' '}
@@ -67,8 +70,9 @@ export function ScrollTextReveal({
   )
 }
 
-function Word({ children, progress, at, dim, fade }: { children: string; progress: MotionValue<number>; at: number; dim: number; fade: string }) {
+function Word({ children, progress, at, dim, blur, fade }: { children: string; progress: MotionValue<number>; at: number; dim: number; blur: number; fade: string }) {
   // Lit once the scroll passes this word's spot; the CSS transition smooths the change.
   const opacity = useTransform(progress, (v) => (v >= at ? 1 : dim))
-  return <motion.span style={{ opacity, transition: fade }}>{children}</motion.span>
+  const filter = useTransform(progress, (v) => (v >= at || !blur ? 'blur(0px)' : `blur(${blur}px)`))
+  return <motion.span style={{ opacity, filter, transition: fade }}>{children}</motion.span>
 }

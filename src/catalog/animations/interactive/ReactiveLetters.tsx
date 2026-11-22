@@ -7,6 +7,8 @@ export interface ReactiveLettersProps {
   radius?: number
   /** How high the nearest letters rise, in px. */
   lift?: number
+  /** Lift raises the nearest letters; grow swells them like a lens. */
+  effect?: 'lift' | 'grow'
   /** Letters near the pointer get bolder (needs a variable font, like Geist). */
   weight?: boolean
   className?: string
@@ -27,13 +29,14 @@ export function ReactiveLetters({
   radius = 120,
   lift = 10,
   weight = true,
+  effect = 'lift',
   className = '',
 }: ReactiveLettersProps) {
   const reduce = useReducedMotionConfig() ?? false
   const root = useRef<HTMLParagraphElement>(null)
   const letters = useRef<Array<HTMLSpanElement | null>>([])
-  const settings = useRef({ radius, lift, weight, reduce })
-  settings.current = { radius, lift, weight, reduce }
+  const settings = useRef({ radius, lift, weight, reduce, effect })
+  settings.current = { radius, lift, weight, reduce, effect }
   const live = useRef({
     pointer: null as null | { x: number; y: number },
     /** Resting centre of each letter, in the title's own pixels. */
@@ -83,10 +86,11 @@ export function ReactiveLetters({
       }
       st.x += (gx - st.x) * ease
       st.y += (gy - st.y) * ease
-      st.w += ((bold ? gw : 0) - st.w) * ease
+      st.w += ((bold || settings.current.effect === 'grow' ? gw : 0) - st.w) * ease
       if (Math.abs(gx - st.x) + Math.abs(gy - st.y) > 0.05 || Math.abs((bold ? gw : 0) - st.w) > 0.002) moving = true
-      el.style.transform = `translate(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px)`
-      el.style.fontWeight = String(Math.round(LIGHT + (HEAVY - LIGHT) * st.w))
+      el.style.transform =
+        settings.current.effect === 'grow' && !still ? `scale(${(1 + st.w * 0.45).toFixed(3)})` : `translate(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px)`
+      el.style.fontWeight = String(Math.round(LIGHT + (HEAVY - LIGHT) * (bold ? st.w : 0)))
     })
     if (moving && s.visible && !document.hidden) s.frame = requestAnimationFrame(tick)
     else {

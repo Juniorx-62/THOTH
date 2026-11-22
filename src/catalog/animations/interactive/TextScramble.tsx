@@ -6,6 +6,8 @@ export interface TextScrambleProps {
   text?: string
   /** The characters shown while a letter is still scrambled. */
   characters?: string
+  /** Where the letters start to settle. */
+  revealFrom?: 'start' | 'end' | 'center' | 'random'
   /** How long the whole text takes to settle, in ms. */
   duration?: number
   /** Plays again 1.4 s after it settles. */
@@ -16,10 +18,18 @@ export interface TextScrambleProps {
 }
 
 /** The text with every letter not yet settled swapped for a random character. */
-function scramble(text: string, characters: string, progress: number) {
+/** The turn of each letter to settle (0 first), for the chosen starting point. Random is fixed per text. */
+function order(n: number, from: string) {
+  return Array.from({ length: n }, (_, i) =>
+    from === 'end' ? n - 1 - i : from === 'center' ? Math.abs(i - (n - 1) / 2) * 2 : from === 'random' ? (i * 7919) % n : i,
+  )
+}
+
+function scramble(text: string, characters: string, progress: number, from = 'start') {
+  const turn = order(text.length, from)
   return text
     .split('')
-    .map((ch, i) => (ch === ' ' || progress >= (i + 1) / text.length ? ch : characters[Math.floor(Math.random() * characters.length)]))
+    .map((ch, i) => (ch === ' ' || progress >= (turn[i] + 1) / text.length ? ch : characters[Math.floor(Math.random() * characters.length)]))
     .join('')
 }
 
@@ -33,6 +43,7 @@ function scramble(text: string, characters: string, progress: number) {
 export function TextScramble({
   text = 'Decifrando o THOTH',
   characters = '!<>-_\\/[]{}=+*^?#ΘΔΣΩ',
+  revealFrom = 'start',
   duration = 1100,
   loop = false,
   paused = false,
@@ -61,7 +72,7 @@ export function TextScramble({
       elapsed.current += now - last
       last = now
       const progress = elapsed.current / Math.max(1, duration)
-      setShown(scramble(text, characters, progress))
+      setShown(scramble(text, characters, progress, revealFrom))
       if (progress < 1) frame = requestAnimationFrame(tick)
       else if (loop)
         timer = setTimeout(() => {
@@ -75,7 +86,7 @@ export function TextScramble({
       cancelAnimationFrame(frame)
       clearTimeout(timer)
     }
-  }, [reduce, paused, loop, text, characters, duration])
+  }, [reduce, paused, loop, text, characters, duration, revealFrom])
 
   return (
     <p className={`font-mono text-2xl font-semibold tracking-tight text-fg ${className}`}>

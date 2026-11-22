@@ -36,3 +36,12 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Peça | Inspiração | O que entrou (o padrão mantém o comportamento anterior) |
 | --- | --- | --- |
 | Brilho no texto · `text-shimmer` | [Shiny Text](https://reactbits.dev/text-animations/shiny-text) | inclinação e sentido do brilho |
+| Texto revelado pela rolagem · `scroll-text-reveal` | [Scroll Reveal](https://reactbits.dev/text-animations/scroll-reveal) | desfoque antes de acender |
+| Contagem crescente · `number-counter` | [Count Up](https://reactbits.dev/text-animations/count-up) | valor inicial (contagem regressiva), texto antes e depois do número |
+| Texto embaralhado · `text-scramble` | [Decrypted Text](https://reactbits.dev/text-animations/decrypted-text) | revelar a partir do início, do fim, do centro ou fora de ordem |
+| Máquina de escrever · `typewriter` | [Text Type](https://reactbits.dev/text-animations/text-type) | outras frases, digitadas, mantidas e apagadas em sequência |
+| Palavras que giram em 3D · `flip-words` | [Rotating Text](https://reactbits.dev/text-animations/rotating-text) | trocas por deslizar e por desfoque, além de girar |
+| Palavras que surgem · `word-reveal` | [Split Text](https://reactbits.dev/text-animations/split-text) e [Blur Text](https://reactbits.dev/text-animations/blur-text) | dividir por letras, além de palavras |
+| Letras que reagem ao cursor · `reactive-letters` | [Text Pressure](https://reactbits.dev/text-animations/text-pressure), [Variable Proximity](https://reactbits.dev/text-animations/variable-proximity) e [Scrambled Text](https://reactbits.dev/text-animations/scrambled-text) | efeito ampliar (lente), além de subir |
+
+Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolagem). Peças do React Bits que dependem de 3D pesado ou física e não têm alternativa sem dependência nova não entraram.

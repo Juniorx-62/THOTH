@@ -3,7 +3,9 @@ import { stagger, useAnimate, useReducedMotionConfig, type AnimationPlaybackCont
 
 export interface WordRevealProps {
   text?: string
-  /** Time between one word and the next, in seconds. */
+  /** Whether each word or each letter comes in on its own. */
+  split?: 'words' | 'letters'
+  /** Time between one word (or letter) and the next, in seconds. */
   interval?: number
   /** Wait before the first word, in seconds. */
   delay?: number
@@ -19,6 +21,7 @@ export interface WordRevealProps {
  */
 export function WordReveal({
   text = 'Conhecimento, criatividade e engenharia.',
+  split = 'words',
   interval = 0.07,
   delay = 0,
   transition = { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
@@ -53,11 +56,22 @@ export function WordReveal({
   return (
     <p ref={scope} className="max-w-sm text-center text-2xl font-semibold tracking-tight text-fg">
       <span className="sr-only">{text}</span>
-      {text.split(' ').map((word, i) => (
-        <span key={i} data-word aria-hidden className="mr-[0.25em] inline-block">
-          {word}
-        </span>
-      ))}
+      {text.split(' ').map((word, i) =>
+        split === 'letters' ? (
+          // Letters animate one by one; the word stays whole when the line wraps.
+          <span key={i} aria-hidden className="mr-[0.25em] inline-block whitespace-nowrap">
+            {[...word].map((ch, k) => (
+              <span key={k} data-word className="inline-block">
+                {ch}
+              </span>
+            ))}
+          </span>
+        ) : (
+          <span key={i} data-word aria-hidden className="mr-[0.25em] inline-block">
+            {word}
+          </span>
+        ),
+      )}
     </p>
   )
 }

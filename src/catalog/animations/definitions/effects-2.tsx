@@ -114,16 +114,18 @@ export const scrollTextReveal = defineAnimation({
     delay: 0,
     easing: 'standard',
     dim: 0.18,
+    blur: 0,
     text: 'Cada palavra acende quando chega a vez dela. Role devagar e veja o texto ganhar vida, uma ideia de cada vez.',
   },
   controls: {
     text: { type: 'text', label: 'Texto' },
     dim: { type: 'number', label: 'Opacidade antes de acender', min: 0.05, max: 0.6, step: 0.01 },
+    blur: { type: 'number', label: 'Desfoque antes de acender', min: 0, max: 10, step: 0.5, unit: 'px' },
   },
   ...fromFile({
     source: scrollTextSource,
     Component: ScrollTextReveal,
-    props: (p) => ({ text: String(p.text), dim: Number(p.dim), duration: p.duration, delay: p.delay, easing: cssEasing(p.easing) }),
+    props: (p) => ({ text: String(p.text), dim: Number(p.dim), blur: Number(p.blur), duration: p.duration, delay: p.delay, easing: cssEasing(p.easing) }),
     // The preview starts a third of the way in, so its resting frame already shows the effect.
     stage: () => ({ start: 0.3 }),
   }),

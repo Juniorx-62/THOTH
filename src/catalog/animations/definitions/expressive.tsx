@@ -45,6 +45,7 @@ const scrambleProps = (p: AnimationParams) => ({
   text: String(p.text),
   characters: charsets[String(p.charset)] ?? charsets.glyphs,
   duration: p.duration,
+  revealFrom: (['start', 'end', 'center', 'random'].includes(String(p.revealFrom)) ? p.revealFrom : 'start') as 'start' | 'end' | 'center' | 'random',
 })
 
 export const textScramble = defineAnimation({
@@ -56,7 +57,7 @@ export const textScramble = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
-  defaults: { duration: 1100, delay: 0, easing: 'linear', text: 'Decifrando o THOTH', charset: 'glyphs' },
+  defaults: { duration: 1100, delay: 0, easing: 'linear', text: 'Decifrando o THOTH', charset: 'glyphs', revealFrom: 'start' },
   settings: ['duration'],
   controls: {
     text: { type: 'text', label: 'Texto' },
@@ -67,6 +68,16 @@ export const textScramble = defineAnimation({
         { value: 'glyphs', label: 'Símbolos' },
         { value: 'binary', label: 'Binário' },
         { value: 'letters', label: 'Letras' },
+      ],
+    },
+    revealFrom: {
+      type: 'segmented',
+      label: 'Revelar a partir',
+      options: [
+        { value: 'start', label: 'Do início' },
+        { value: 'end', label: 'Do fim' },
+        { value: 'center', label: 'Do centro' },
+        { value: 'random', label: 'Fora de ordem' },
       ],
     },
   },
@@ -144,12 +155,21 @@ export const flipWords = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   supportsSpring: true,
-  defaults: { duration: 500, delay: 0, easing: 'emphasized', interval: 1800, words: 'mais rápidas, acessíveis, mais calmas, bonitas', bounce: 0.25 },
+  defaults: { duration: 500, delay: 0, easing: 'emphasized', interval: 1800, words: 'mais rápidas, acessíveis, mais calmas, bonitas', bounce: 0.25, effect: 'flip' },
   settings: ['duration', 'easing'],
   continuous: true,
   controls: {
     words: { type: 'text', label: 'Palavras (separadas por vírgula)' },
     interval: { type: 'number', label: 'Tempo de cada palavra', min: 800, max: 4000, step: 100, unit: 'ms' },
+    effect: {
+      type: 'segmented',
+      label: 'Troca',
+      options: [
+        { value: 'flip', label: 'Girar' },
+        { value: 'slide', label: 'Deslizar' },
+        { value: 'blur', label: 'Desfocar' },
+      ],
+    },
     bounce: { type: 'number', label: 'Elasticidade da mola', min: 0, max: 0.8, step: 0.05 },
   },
   ...fromFile({
@@ -161,6 +181,7 @@ export const flipWords = defineAnimation({
         .map((w) => w.trim())
         .filter(Boolean),
       interval: Number(p.interval),
+      effect: (['flip', 'slide', 'blur'].includes(String(p.effect)) ? p.effect : 'flip') as 'flip' | 'slide' | 'blur',
       transition: transitionProp({ ...p, delay: 0 }),
     }),
     paused: 'paused',

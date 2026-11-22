@@ -6,6 +6,8 @@ export interface FlipWordsProps {
   words?: string[]
   /** How long each word stays, in ms. */
   interval?: number
+  /** How a word gives way to the next: turns in 3D, slides up, or dissolves through a blur. */
+  effect?: 'flip' | 'slide' | 'blur'
   /** Timing of each turn. */
   transition?: Transition
   /** Text before the turning word. */
@@ -23,9 +25,17 @@ export interface FlipWordsProps {
  * (transform-origin with a negative z), so it rolls instead of folding flat.
  * With reduced motion the words only cross-fade.
  */
+/** Where each word enters from and leaves to, per effect. */
+const MOVES = {
+  flip: { initial: { rotateX: 90, opacity: 0, y: '30%' }, animate: { rotateX: 0, opacity: 1, y: '0%' }, exit: { rotateX: -90, opacity: 0, y: '-30%' } },
+  slide: { initial: { opacity: 0, y: '100%' }, animate: { opacity: 1, y: '0%' }, exit: { opacity: 0, y: '-100%' } },
+  blur: { initial: { opacity: 0, filter: 'blur(8px)' }, animate: { opacity: 1, filter: 'blur(0px)' }, exit: { opacity: 0, filter: 'blur(8px)' } },
+}
+
 export function FlipWords({
   words = ['mais rápidas', 'acessíveis', 'mais calmas', 'bonitas'],
   interval = 1800,
+  effect = 'flip',
   transition = { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   before = 'Interfaces',
   after = 'de verdade',
@@ -53,9 +63,9 @@ export function FlipWords({
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={word + index}
-            initial={reduce ? { opacity: 0 } : { rotateX: 90, opacity: 0, y: '30%' }}
-            animate={reduce ? { opacity: 1 } : { rotateX: 0, opacity: 1, y: '0%' }}
-            exit={reduce ? { opacity: 0 } : { rotateX: -90, opacity: 0, y: '-30%' }}
+            initial={reduce ? { opacity: 0 } : MOVES[effect].initial}
+            animate={reduce ? { opacity: 1 } : MOVES[effect].animate}
+            exit={reduce ? { opacity: 0 } : MOVES[effect].exit}
             transition={transition}
             className="inline-block text-primary-emphasis [backface-visibility:hidden] [transform-origin:50%_50%_-0.5em]"
           >

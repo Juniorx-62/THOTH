@@ -88,17 +88,25 @@ export const reactiveLetters = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Tipografia viva', radius: 120, lift: 10, weight: true },
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Tipografia viva', radius: 120, lift: 10, weight: true, effect: 'lift' },
   controls: {
     text: { type: 'text', label: 'Texto' },
     radius: { type: 'number', label: 'Alcance', min: 40, max: 220, step: 5, unit: 'px' },
     lift: { type: 'number', label: 'Elevação', min: 0, max: 24, unit: 'px', description: 'Quanto as letras mais próximas do cursor sobem.' },
     weight: { type: 'boolean', label: 'Engrossar perto do cursor' },
+    effect: {
+      type: 'segmented',
+      label: 'Efeito',
+      options: [
+        { value: 'lift', label: 'Subir' },
+        { value: 'grow', label: 'Ampliar' },
+      ],
+    },
   },
   ...fromFile({
     source: lettersSource,
     Component: ReactiveLetters,
-    props: (p) => ({ text: String(p.text), radius: Number(p.radius), lift: Number(p.lift), weight: Boolean(p.weight) }),
+    props: (p) => ({ text: String(p.text), radius: Number(p.radius), lift: Number(p.lift), weight: Boolean(p.weight), effect: p.effect === 'grow' ? ('grow' as const) : ('lift' as const) }),
   }),
   reference: { label: 'MDN: fontes variáveis', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_fonts/Variable_fonts_guide' },
 })

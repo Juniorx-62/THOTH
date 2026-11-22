@@ -38,8 +38,8 @@ try {
         const page = await chrome.newPage(vp)
         const tag = `${id} · ${theme} · ${vp.name}`
         try {
-          await page.goto(`${base}/${kind}/${id}`, { waitMs: 400 })
-          await page.eval(`document.documentElement.dataset.theme = '${theme}'`)
+          await page.goto(`${base}/${kind}/${id}`, { waitMs: 1500 })
+          await page.eval(`document.documentElement.dataset.theme = '${theme}'; document.querySelectorAll('main [data-theme]').forEach((e) => (e.dataset.theme = '${theme}'))`)
           await sleep(1200)
           const info = await page.eval(`(() => {
             const de = document.documentElement
@@ -56,6 +56,36 @@ try {
           })()`)
           if (info.notFound) problems.push(`${tag}: página não encontrada`)
           if (info.overflow) problems.push(`${tag}: rolagem lateral (${info.scrollWidth}px > ${vp.width}px)`)
+          // A canvas that draws one flat colour is a shader that failed or an effect that never started.
+          await page.eval("document.querySelector('main canvas')?.scrollIntoView({ block: 'center' })")
+          await sleep(600)
+          const flat = await page.eval(`new Promise((ok) => requestAnimationFrame(() => {
+            const c = document.querySelector('main canvas')
+            if (!c) return ok(null)
+            try {
+              const img = new Image()
+              img.onload = () => {
+                const t = document.createElement('canvas')
+                t.width = 64
+                t.height = 36
+                const g = t.getContext('2d')
+                g.drawImage(img, 0, 0, 64, 36)
+                const d = g.getImageData(0, 0, 64, 36).data
+                let min = 765
+                let max = 0
+                for (let i = 0; i < d.length; i += 4) {
+                  const v = d[i] + d[i + 1] + d[i + 2]
+                  if (v < min) min = v
+                  if (v > max) max = v
+                }
+                ok(max - min < 12)
+              }
+              img.src = c.toDataURL()
+            } catch {
+              ok(null)
+            }
+          }))`)
+          if (flat === true && process.env.FLAT !== 'off') problems.push(`${tag}: o canvas está de uma cor só (shader com erro ou efeito parado)`)
           if (info.emptyCanvas) problems.push(`${tag}: canvas com tamanho zero`)
           const errs = page.errors().filter((e) => !/favicon|Failed to load resource.*404/i.test(e))
           for (const e of errs.slice(0, 3)) problems.push(`${tag}: console: ${e.slice(0, 200)}`)

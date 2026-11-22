@@ -5,6 +5,8 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { AsciiText } from '../interactive/AsciiText'
+import { OutlineLetters } from '../interactive/OutlineLetters'
 import { PhotoHeading } from '../interactive/PhotoHeading'
 import { VelocityMarquee } from '../interactive/VelocityMarquee'
 import { CurvedText } from '../interactive/CurvedText'
@@ -692,4 +694,65 @@ export const photoHeading = defineAnimation({
     1500,
   ),
   reference: { label: 'React Bits: Masked Heading', url: 'https://reactbits.dev/text-animations/masked-heading' },
+})
+
+/* -------------------------------------------------------------- ASCII text */
+
+const asciiTextSource = lazySource(() => import('../interactive/AsciiText.tsx?raw'))
+
+export const asciiText = defineAnimation({
+  id: 'ascii-text',
+  name: 'Texto em ASCII',
+  description:
+    'Uma palavra desenhada com caracteres, como arte ASCII, que ondula devagar; sob o mouse, os caracteres se embaralham e acendem na cor de destaque. Desenhado num canvas, nas cores do tema. Bom para páginas com ar técnico.',
+  category: 'text',
+  tags: ['ascii', 'canvas', 'caracteres', 'onda', 'terminal', 'título'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  gestures: ['hover'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'THOTH', cell: 10, wave: 1 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    cell: { type: 'number', label: 'Tamanho dos caracteres', min: 6, max: 18, unit: 'px' },
+    wave: { type: 'number', label: 'Ondulação', min: 0, max: 3, step: 0.1 },
+  },
+  ...fromFile({
+    source: asciiTextSource,
+    Component: AsciiText,
+    props: (p) => ({ text: String(p.text), cell: Number(p.cell), wave: Number(p.wave) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: ASCII Text', url: 'https://reactbits.dev/text-animations/ascii-text' },
+})
+
+/* ---------------------------------------------------------- Outline letters */
+
+const outlineLettersSource = lazySource(() => import('../interactive/OutlineLetters.tsx?raw'))
+
+export const outlineLetters = defineAnimation({
+  id: 'outline-letters',
+  name: 'Letras que viram contorno',
+  description:
+    'Perto do mouse, as letras perdem o preenchimento e mostram o contorno tracejado, como numa ferramenta de design que revela os vetores por trás do texto. Bom para marcas e páginas de produto para designers.',
+  category: 'text',
+  tags: ['contorno', 'vetor', 'svg', 'máscara', 'cursor', 'tech text'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Vetor', reach: 90, dash: 4 },
+  settings: [],
+  controls: {
+    text: { type: 'text', label: 'Texto' },
+    reach: { type: 'number', label: 'Alcance do mouse', min: 30, max: 200, step: 5, unit: 'px' },
+    dash: { type: 'number', label: 'Tracejado', min: 0, max: 12, unit: 'px', description: '0 desenha uma linha contínua.' },
+  },
+  ...fromFile({
+    source: outlineLettersSource,
+    Component: OutlineLetters,
+    props: (p) => ({ text: String(p.text), reach: Number(p.reach), dash: Number(p.dash) }),
+  }),
+  reference: { label: 'React Bits: Tech Text', url: 'https://reactbits.dev/text-animations/tech-text' },
 })

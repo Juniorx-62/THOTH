@@ -12,6 +12,8 @@ import { PixelTrail } from '../interactive/PixelTrail'
 import { Ribbons } from '../interactive/Ribbons'
 import { ElectricBorder } from '../interactive/ElectricBorder'
 import { FilmGrain } from '../interactive/FilmGrain'
+import { GhostCursor } from '../interactive/GhostCursor'
+import { StickerPeel } from '../interactive/StickerPeel'
 import { PixelTransition } from '../interactive/PixelTransition'
 
 /*
@@ -398,4 +400,49 @@ export const swarmCursor = defineAnimation({
   },
   ...fromFile({ source: swarmCursorSource, Component: SwarmCursor, props: (p) => ({ count: Number(p.count), pull: Number(p.pull) }) }),
   reference: { label: 'React Bits: Swarm Cursor', url: 'https://reactbits.dev/animations/swarm-cursor' },
+})
+
+/* ------------------------------------------------------------ Sticker peel */
+
+const stickerPeelSource = lazySource(() => import('../interactive/StickerPeel.tsx?raw'))
+
+export const stickerPeel = defineAnimation({
+  id: 'sticker-peel',
+  name: 'Adesivo que descola',
+  description:
+    'Com o mouse em cima, a ponta do adesivo se levanta e mostra o verso, com efeito de mola, e cola de novo quando o mouse sai. Um detalhe divertido para selos, ofertas e marcas.',
+  category: 'hover',
+  tags: ['adesivo', 'descolar', 'selo', 'mola', 'clip-path', 'sticker'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'spring', peel: 0.3 },
+  settings: [],
+  controls: { peel: { type: 'number', label: 'Quanto descola', min: 0.2, max: 0.8, step: 0.05 } },
+  ...fromFile({ source: stickerPeelSource, Component: StickerPeel, props: (p) => ({ peel: Number(p.peel) }) }),
+  reference: { label: 'React Bits: Sticker Peel', url: 'https://reactbits.dev/animations/sticker-peel' },
+})
+
+/* ------------------------------------------------------------ Ghost cursor */
+
+const ghostCursorSource = lazySource(() => import('../interactive/GhostCursor.tsx?raw'))
+
+export const ghostCursor = defineAnimation({
+  id: 'ghost-cursor',
+  name: 'Cursor fantasma',
+  description:
+    'Um brilho de névoa segue o mouse e some devagar, como hálito num vidro. Desenhado num canvas na cor de destaque. Decoração: some no toque e com movimento reduzido.',
+  category: 'hover',
+  tags: ['cursor', 'névoa', 'fantasma', 'rastro', 'canvas', 'brilho'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 0, delay: 0, easing: 'linear', linger: 0.9, size: 60 },
+  settings: [],
+  controls: {
+    linger: { type: 'number', label: 'Quanto o rastro dura', min: 0.5, max: 0.98, step: 0.01 },
+    size: { type: 'number', label: 'Tamanho do brilho', min: 20, max: 140, step: 5, unit: 'px' },
+  },
+  ...fromFile({ source: ghostCursorSource, Component: GhostCursor, props: (p) => ({ linger: Number(p.linger), size: Number(p.size) }) }),
+  reference: { label: 'React Bits: Ghost Cursor', url: 'https://reactbits.dev/animations/ghost-cursor' },
 })

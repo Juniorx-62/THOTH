@@ -30,6 +30,9 @@ import { LiquidEther } from '../interactive/LiquidEther'
 import { Prism } from '../interactive/Prism'
 import { FaultyTerminal } from '../interactive/FaultyTerminal'
 import { AuroraShader } from '../interactive/AuroraShader'
+import { FloatingLines } from '../interactive/FloatingLines'
+import { GridDistortion } from '../interactive/GridDistortion'
+import { ShapeBlur } from '../interactive/ShapeBlur'
 
 /*
  * WebGL backgrounds inspired by the free React Bits catalogue, "Backgrounds"
@@ -946,4 +949,98 @@ export const auroraShaderBg = defineAnimation({
   reference: { label: 'React Bits: Aurora', url: 'https://reactbits.dev/backgrounds/aurora' },
 })
 
-export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, iridescenceBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, beamsBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, swirlPaintBg, rippleGridBg, threadsBg, hyperspeedBg, lightPillarBg, colorBendsBg, gradientBlindsBg, laserFlowBg, metallicPaintBg, pixelBlastBg, liquidEtherBg, prismBg, faultyTerminalBg, auroraShaderBg]
+/* ------------------------------------------------------------ Linhas flutuantes */
+
+const floatingLinesSource = lazySource(() => import('../interactive/FloatingLines.tsx?raw'))
+
+export const floatingLinesBg = defineAnimation({
+  id: 'floating-lines',
+  name: 'Linhas flutuantes',
+  description:
+    'Três camadas de linhas luminosas que ondulam em profundidades diferentes, e se deslocam de leve com o mouse, dando a sensação de paralaxe. Fundo elegante para seções de destaque.',
+  category: 'ambient',
+  tags: ['linhas', 'paralaxe', 'camadas', 'brilho', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, amplitude: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    amplitude: { type: 'number', label: 'Altura das ondas', min: 0.2, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: floatingLinesSource,
+    Component: FloatingLines,
+    props: (p) => ({ speed: Number(p.speed), amplitude: Number(p.amplitude) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Floating Lines', url: 'https://reactbits.dev/backgrounds/floating-lines' },
+})
+
+/* ------------------------------------------------------------ Grade que se deforma */
+
+const gridDistortionSource = lazySource(() => import('../interactive/GridDistortion.tsx?raw'))
+
+export const gridDistortionBg = defineAnimation({
+  id: 'grid-distortion',
+  name: 'Grade que se deforma',
+  description:
+    'Uma grade de linhas finas que se curva como uma lente em volta do mouse e ondula de leve sozinha. Um fundo técnico que reage ao toque sem pesar.',
+  category: 'ambient',
+  tags: ['grade', 'distorção', 'lente', 'mouse', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, cells: 16, strength: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    cells: { type: 'number', label: 'Células', min: 6, max: 36, step: 1 },
+    strength: { type: 'number', label: 'Força da lente', min: 0, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: gridDistortionSource,
+    Component: GridDistortion,
+    props: (p) => ({ speed: Number(p.speed), cells: Number(p.cells), strength: Number(p.strength) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Grid Distortion', url: 'https://reactbits.dev/backgrounds/grid-distortion' },
+})
+
+/* ------------------------------------------------------------ Forma desfocada */
+
+const shapeBlurSource = lazySource(() => import('../interactive/ShapeBlur.tsx?raw'))
+
+export const shapeBlurBg = defineAnimation({
+  id: 'shape-blur',
+  name: 'Forma desfocada',
+  description:
+    'Uma forma macia que muda entre círculo e quadrado arredondado e segue o mouse, com a borda desfocada. Dá um ponto de foco vivo atrás de um título ou botão.',
+  category: 'ambient',
+  tags: ['forma', 'desfoque', 'quadrado', 'círculo', 'shader', 'mouse'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, blur: 0.08 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    blur: { type: 'number', label: 'Desfoque', min: 0.01, max: 0.35, step: 0.01 },
+  },
+  ...fromFile({
+    source: shapeBlurSource,
+    Component: ShapeBlur,
+    props: (p) => ({ speed: Number(p.speed), blur: Number(p.blur) }),
+    paused: 'paused',
+  }),
+  reference: { label: 'React Bits: Shape Blur', url: 'https://reactbits.dev/backgrounds/shape-blur' },
+})
+
+export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, iridescenceBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, beamsBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, swirlPaintBg, rippleGridBg, threadsBg, hyperspeedBg, lightPillarBg, colorBendsBg, gradientBlindsBg, laserFlowBg, metallicPaintBg, pixelBlastBg, liquidEtherBg, prismBg, faultyTerminalBg, auroraShaderBg, floatingLinesBg, gridDistortionBg, shapeBlurBg]

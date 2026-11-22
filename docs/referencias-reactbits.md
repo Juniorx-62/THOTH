@@ -52,3 +52,5 @@ Ficaram sem peça própria: Scroll Float (coberto pelo texto revelado pela rolag
 | --- | --- | --- |
 | Reflexo ao passar o mouse · `glare-hover` | [Glare Hover](https://reactbits.dev/animations/glare-hover) | CSS puro, também no foco do teclado |
 | Granulado de filme · `film-grain` | [Noise](https://reactbits.dev/animations/noise) | Canvas 2D pequeno repetido com `mix-blend-mode` |
+| Borda elétrica · `electric-border` | [Electric Border](https://reactbits.dev/animations/electric-border) | Filtro SVG de turbulência só no contorno |
+| Transição em pixels · `pixel-transition` | [Pixel Transition](https://reactbits.dev/animations/pixel-transition) | Motion: grade em ordem espalhada; é um botão com `aria-pressed` |

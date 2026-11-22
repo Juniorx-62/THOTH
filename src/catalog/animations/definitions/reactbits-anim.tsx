@@ -2,7 +2,9 @@ import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
+import { ElectricBorder } from '../interactive/ElectricBorder'
 import { FilmGrain } from '../interactive/FilmGrain'
+import { PixelTransition } from '../interactive/PixelTransition'
 
 /*
  * Effects inspired by the free React Bits catalogue, "Animations" section
@@ -111,4 +113,75 @@ export const filmGrain = defineAnimation({
 </FilmGrain>`,
   }),
   reference: { label: 'React Bits: Noise', url: 'https://reactbits.dev/animations/noise' },
+})
+
+/* --------------------------------------------------------- Electric border */
+
+const electricBorderSource = lazySource(() => import('../interactive/ElectricBorder.tsx?raw'))
+
+export const electricBorder = defineAnimation({
+  id: 'electric-border',
+  name: 'Borda elétrica',
+  description:
+    'O contorno do cartão estala como eletricidade, com um brilho suave por trás. Só a borda é distorcida (filtro SVG), então o conteúdo continua nítido. Use num destaque por tela; com movimento reduzido, a borda fica parada.',
+  category: 'ambient',
+  tags: ['borda', 'eletricidade', 'svg', 'turbulência', 'destaque', 'cartão'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', chaos: 6, speed: 1 },
+  settings: [],
+  controls: {
+    chaos: { type: 'number', label: 'Faíscas', min: 0, max: 16, unit: 'px', description: 'Quanto a borda sai da linha.' },
+    speed: { type: 'number', label: 'Velocidade', min: 0.25, max: 3, step: 0.25, unit: '×' },
+  },
+  ...fromFile({
+    source: electricBorderSource,
+    Component: ElectricBorder,
+    props: (p) => ({ chaos: Number(p.chaos), speed: Number(p.speed) }),
+    stage: () => ({
+      children: (
+        <div className="w-[min(300px,80vw)] p-6">
+          <p className="text-xs font-medium tracking-wide text-fg-subtle uppercase">Novo</p>
+          <p className="mt-1 text-lg font-semibold text-fg">Plano Turbo</p>
+          <p className="mt-1 text-sm text-fg-muted">Processamento duas vezes mais rápido.</p>
+        </div>
+      ),
+    }),
+    paused: 'paused',
+    example: () => `<ElectricBorder>
+  <div className="w-[min(300px,80vw)] p-6">
+    <p className="text-xs font-medium tracking-wide text-fg-subtle uppercase">Novo</p>
+    <p className="mt-1 text-lg font-semibold text-fg">Plano Turbo</p>
+    <p className="mt-1 text-sm text-fg-muted">Processamento duas vezes mais rápido.</p>
+  </div>
+</ElectricBorder>`,
+  }),
+  reference: { label: 'React Bits: Electric Border', url: 'https://reactbits.dev/animations/electric-border' },
+})
+
+/* -------------------------------------------------------- Pixel transition */
+
+const pixelTransitionSource = lazySource(() => import('../interactive/PixelTransition.tsx?raw'))
+
+export const pixelTransition = defineAnimation({
+  id: 'pixel-transition',
+  name: 'Transição em pixels',
+  description:
+    'Ao passar o mouse (ou focar pelo teclado, ou tocar), uma grade de pixels cobre o cartão em ordem espalhada, troca o conteúdo por baixo e some. Bom para revelar um preço, um nome ou uma segunda foto.',
+  category: 'hover',
+  tags: ['pixels', 'grade', 'revelar', 'trocar', 'cartão', 'pixel transition'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'hover',
+  defaults: { duration: 600, delay: 0, easing: 'linear', grid: 8 },
+  settings: ['duration'],
+  controls: { grid: { type: 'number', label: 'Pixels por lado', min: 4, max: 16 } },
+  ...fromFile({
+    source: pixelTransitionSource,
+    Component: PixelTransition,
+    props: (p) => ({ grid: Number(p.grid), duration: p.duration / 1000 }),
+  }),
+  reference: { label: 'React Bits: Pixel Transition', url: 'https://reactbits.dev/animations/pixel-transition' },
 })

@@ -23,17 +23,19 @@ interface Ball {
 }
 
 /**
- * A pit of coloured balls that fall, bounce off the walls and off each other
- * and pile up, with the pointer pushing them around like a hand in the water.
- * The physics is a small circle solver written here (gravity, wall bounce and
- * pairwise impulses), with the theme's chart colours; no physics library.
- * The loop rests off screen; with reduced motion the balls are drawn already
- * settled.
+ * Glass spheres that fall, bounce off the walls and off each other and settle
+ * into a low pile, with the pointer pushing them aside like a hand passing
+ * over water. Each sphere is a translucent body in one of the theme's chart
+ * colours, with a rim, a soft highlight and a speck of reflection, so they read
+ * as polished glass over whatever is behind them. The physics is a small circle
+ * solver written here (gravity, wall bounce and pairwise impulses); no physics
+ * library. The loop rests off screen; with reduced motion the spheres are drawn
+ * already settled.
  */
 export function Ballpit({
-  count = 40,
+  count = 26,
   gravity = 0.35,
-  bounce = 0.6,
+  bounce = 0.55,
   paused = false,
   className = '',
 }: BallpitProps) {
@@ -106,14 +108,37 @@ export function Ballpit({
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
       for (const b of balls) {
-        ctx.fillStyle = palette[b.c % palette.length]
+        const tone = palette[b.c % palette.length]
+        // Body: the colour at low strength, so what is behind shows through.
+        ctx.globalAlpha = 0.26
+        ctx.fillStyle = tone
         ctx.beginPath()
         ctx.arc(b.x, b.y, b.r, 0, 6.2832)
         ctx.fill()
-        ctx.fillStyle = 'rgb(255 255 255 / 0.25)'
+        // Light from the top left, and a darker edge on the opposite side.
+        ctx.globalAlpha = 1
+        const shine = ctx.createRadialGradient(b.x - b.r * 0.38, b.y - b.r * 0.42, b.r * 0.04, b.x, b.y, b.r)
+        shine.addColorStop(0, 'rgb(255 255 255 / 0.6)')
+        shine.addColorStop(0.45, 'rgb(255 255 255 / 0.06)')
+        shine.addColorStop(1, 'rgb(0 0 0 / 0.28)')
+        ctx.fillStyle = shine
         ctx.beginPath()
-        ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.35, 0, 6.2832)
+        ctx.arc(b.x, b.y, b.r, 0, 6.2832)
         ctx.fill()
+        // Rim.
+        ctx.globalAlpha = 0.75
+        ctx.strokeStyle = tone
+        ctx.lineWidth = 1.2
+        ctx.beginPath()
+        ctx.arc(b.x, b.y, b.r - 0.6, 0, 6.2832)
+        ctx.stroke()
+        // Reflection speck.
+        ctx.globalAlpha = 0.85
+        ctx.fillStyle = '#fff'
+        ctx.beginPath()
+        ctx.ellipse(b.x - b.r * 0.4, b.y - b.r * 0.45, b.r * 0.16, b.r * 0.09, -0.7, 0, 6.2832)
+        ctx.fill()
+        ctx.globalAlpha = 1
       }
     }
     const build = () => {
@@ -122,7 +147,7 @@ export function Ballpit({
       el.width = w * dpr
       el.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      balls = Array.from({ length: count }, (_, i) => ({ x: Math.random() * w, y: -Math.random() * h, vx: (Math.random() - 0.5) * 2, vy: 0, r: 12 + Math.random() * 12, c: i }))
+      balls = Array.from({ length: count }, (_, i) => ({ x: Math.random() * w, y: -Math.random() * h, vx: (Math.random() - 0.5) * 2, vy: 0, r: 9 + Math.random() * 15, c: i }))
       if (reduce) for (let k = 0; k < 400; k++) step()
     }
     readPalette()

@@ -46,7 +46,7 @@ const switcher = { name: 'Seletor de variações', detail: 'Controle segmentado 
  * Website sections (batch 8): one screen per kind of section, each with three
  * variations behind a switcher. Every variation is also exported on its own.
  */
-export const sectionLayouts: LayoutDefinition[] = [
+const sections: LayoutDefinition[] = [
   defineLayout({
     id: 'hero-sections',
     name: 'Seções de destaque',
@@ -455,7 +455,7 @@ export const sectionLayouts: LayoutDefinition[] = [
     grid: 'Até 1024 px · marcos alternados dos dois lados a partir de 768 px · roteiro em 3 colunas a partir de 1024 px · régua de 8 anos',
     structure: [
       switcher,
-      { name: 'Linha central', detail: 'A linha se preenche até o último marco que apareceu; com movimento reduzido, já vem cheia.' },
+      { name: 'Linha central', detail: 'A linha acompanha a rolagem: preenche até o último marco que passou da linha de leitura e encolhe de volta ao rolar para cima, escondendo os marcos de baixo; com movimento reduzido, já vem cheia.' },
       { name: 'Roteiro com votos', detail: 'Filtro por situação, ordenação por votos e um voto por item, que pode ser desfeito.' },
       { name: 'Régua de anos', detail: 'Setas, anterior e próximo trocam o ano; o marco e a foto mudam juntos.' },
     ],
@@ -607,3 +607,6 @@ export const sectionLayouts: LayoutDefinition[] = [
     files: withSections('ProfileCards.tsx'),
   }),
 ]
+
+/** The website sections read as pages: the lab shows each one on the page, not inside a window with its own scroll. */
+export const sectionLayouts: LayoutDefinition[] = sections.map((l) => ({ ...l, inline: true }))

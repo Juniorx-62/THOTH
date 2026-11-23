@@ -7,6 +7,7 @@ import { Alert02Icon, ArrowRight02Icon, HandIcon, PauseIcon, PlayIcon, RepeatIco
 import { animationsInCategory, catalog, getAnimation, neighbours } from '~/catalog'
 import { lazySources } from '~/catalog/animations/definitions/code-defaults'
 import { easings, getEasing, offeredSettings } from '~/catalog/animations/runtime'
+import { SceneModeContext } from '~/catalog/animations/scene-mode'
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams, Control } from '~/catalog/types'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
@@ -41,6 +42,7 @@ export function AnimationPage({ id }: { id: string }) {
   const appTheme = useResolvedTheme()
   const motionPreference = useSetting('motion')
   const previewBackground = useSetting('previewBackground')
+  const sceneMode = useSetting('previewScene') ?? 'scene'
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [params, setParams] = useState<AnimationParams>(def.defaults)
   const [playing, setPlaying] = useState(!reduced)
@@ -111,7 +113,7 @@ export function AnimationPage({ id }: { id: string }) {
     <Page>
       <header className="flex flex-wrap items-start justify-between gap-4 pb-6">
         <div className="flex max-w-2xl flex-col gap-2">
-          <Link to="/animations" search={{ category: def.category }} className="inscription inline-flex w-fit items-center gap-1.5 text-fg-subtle hover:text-fg">
+          <Link to="/animations" search={{ category: def.category }} className="inscription inline-flex min-h-6 w-fit items-center gap-1.5 text-fg-subtle hover:text-fg">
             {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
             {category?.name}
           </Link>
@@ -145,14 +147,17 @@ export function AnimationPage({ id }: { id: string }) {
       )}
 
       <div className="@container">
-        <div className="grid min-w-0 gap-6 @4xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="flex min-w-0 flex-col gap-3">
-            <PreviewToolbar
-              theme={theme ?? appTheme}
-              onThemeChange={setTheme}
-              background={previewBackground}
-              onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
-            >
+        {/* The toolbar sits over the preview column only: the settings panel starts level with the preview box. */}
+        <div className="grid min-w-0 gap-x-6 gap-y-3 @4xl:grid-cols-[minmax(0,1fr)_320px] @4xl:grid-rows-[auto_1fr]">
+          <PreviewToolbar
+            className="min-w-0 @4xl:col-start-1 @4xl:row-start-1"
+            theme={theme ?? appTheme}
+            onThemeChange={setTheme}
+            background={previewBackground}
+            onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
+            scene={def.hasScene ? sceneMode : undefined}
+            onSceneChange={(s) => updateSettings({ previewScene: s })}
+          >
               <div className="ml-auto flex items-center gap-1.5">
                 {timeline ? (
                   <>
@@ -184,8 +189,9 @@ export function AnimationPage({ id }: { id: string }) {
                   </span>
                 )}
               </div>
-            </PreviewToolbar>
+          </PreviewToolbar>
 
+          <div className="flex min-w-0 flex-col gap-3 @4xl:col-start-1 @4xl:row-start-2">
             <MotionConfig reducedMotion={motionAllowed || !timeline ? 'never' : 'always'}>
               <PreviewCanvas
                 theme={theme ?? appTheme}
@@ -194,7 +200,11 @@ export function AnimationPage({ id }: { id: string }) {
                 allowMotion={motionAllowed || !timeline}
                 label={`Demonstração: ${def.name}`}
               >
-                <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
+                <SceneModeContext.Provider value={sceneMode}>
+                  <div className={def.category === 'text' ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
+                      <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
+                    </div>
+                </SceneModeContext.Provider>
               </PreviewCanvas>
             </MotionConfig>
 
@@ -234,7 +244,7 @@ export function AnimationPage({ id }: { id: string }) {
             />
           </div>
 
-          <aside aria-label="Ajustes da animação" className="flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)]">
+          <aside aria-label="Ajustes da animação" className="mt-3 flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)] @4xl:col-start-2 @4xl:row-start-2 @4xl:mt-0">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <h2 className="text-sm font-medium text-fg">Ajustes</h2>
               <Button

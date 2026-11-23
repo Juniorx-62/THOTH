@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { useReducedMotionConfig } from 'motion/react'
 
 export interface TargetCursorProps {
@@ -6,6 +6,8 @@ export interface TargetCursorProps {
   targets?: string[]
   /** Size of the free reticle, in px. */
   size?: number
+  /** Content above the buttons, inside the area the reticle follows. */
+  children?: ReactNode
   className?: string
 }
 
@@ -29,6 +31,7 @@ const CORNERS = [
 export function TargetCursor({
   targets = ['Comprar agora', 'Saber mais', 'Salvar para depois'],
   size = 36,
+  children,
   className = '',
 }: TargetCursorProps) {
   const reduce = useReducedMotionConfig() ?? false
@@ -60,18 +63,21 @@ export function TargetCursor({
         show(true)
       }}
       onPointerLeave={() => show(false)}
-      className={`relative flex min-h-56 w-[min(480px,100%)] max-w-full flex-wrap items-center justify-center gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-6 ${className}`}
+      className={`relative flex min-h-56 w-[min(480px,100%)] max-w-full flex-col justify-center gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-6 ${className}`}
     >
-      {targets.map((label) => (
-        <button
-          key={label}
-          type="button"
-          data-target
-          className="h-control-lg rounded-md border border-border-strong bg-surface-elevated px-4 text-sm font-medium text-fg hover:bg-muted"
-        >
-          {label}
-        </button>
-      ))}
+      {children}
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {targets.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            data-target
+            className={`h-control-lg rounded-md border px-4 text-sm font-medium ${i === 0 ? 'border-primary bg-primary text-primary-fg hover:brightness-110' : 'border-border-strong bg-surface-elevated text-fg hover:bg-muted'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       {CORNERS.map((c, i) => (
         <span
           key={c.id}
@@ -79,7 +85,7 @@ export function TargetCursor({
             corners.current[i] = el
           }}
           aria-hidden
-          className={`pointer-events-none absolute top-0 left-0 size-2.5 border-primary opacity-0 transition-[transform,opacity] duration-150 ease-out will-change-transform ${c.edge}`}
+          className={`pointer-events-none absolute top-0 left-0 size-2.5 border-primary opacity-0 transition-[transform,opacity] duration-150 ease-out ${c.edge}`}
         />
       ))}
     </div>

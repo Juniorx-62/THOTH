@@ -6,6 +6,7 @@ export const defaultSettings: Settings = {
   theme: 'dark',
   motion: 'system',
   previewBackground: 'grid',
+  previewScene: 'scene',
   codeWrap: true,
   previewOutline: false,
   sidebarCollapsed: false,

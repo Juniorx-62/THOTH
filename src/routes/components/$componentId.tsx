@@ -52,7 +52,7 @@ function ComponentDetail() {
             <Link
               to="/components"
               search={{ category: def.category }}
-              className="inscription inline-flex w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
+              className="inscription inline-flex min-h-6 w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
             >
               {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
               {category?.name}

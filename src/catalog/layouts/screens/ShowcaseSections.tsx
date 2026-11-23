@@ -106,7 +106,7 @@ const projects: Project[] = [
     city: 'Florianópolis, SC',
     year: 2026,
     disciplines: ['site', 'aplicativo'],
-    photo: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila cinza' },
+    photo: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila verde-escura' },
     result: 'As compras pelo celular dobraram.',
     challenge: 'Oito em cada dez visitas vinham do celular, mas a compra só funcionava bem no computador.',
     solution: 'Refizemos a loja pensando no celular primeiro: fotos que mostram o tamanho real, compra em uma página e troca grátis explicada logo no começo.',

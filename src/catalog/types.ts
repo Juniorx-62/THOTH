@@ -149,11 +149,13 @@ export interface AnimationDefinition {
    * React export's example (only when `code` is a module that needs props).
    */
   example?: (params: AnimationParams) => string
+  /** The demo stages the piece in a scene that the page can switch off ("Só o efeito"). */
+  hasScene?: boolean
   reference?: SourceReference
 }
 
 /* ---------------------------------------------------------------------- */
-/* Layouts                                                                 */
+/* Layouts                                                               */
 /* ---------------------------------------------------------------------- */
 
 declare const animationSource: unique symbol
@@ -164,10 +166,10 @@ declare const animationSource: unique symbol
  * cannot write a Demo and a code string side by side.
  */
 export type AnimationSource = Pick<AnimationDefinition, 'Demo' | 'code'> &
-  Partial<Pick<AnimationDefinition, 'html' | 'example'>> & { readonly [animationSource]: true }
+  Partial<Pick<AnimationDefinition, 'html' | 'example' | 'hasScene'>> & { readonly [animationSource]: true }
 
 /** What defineAnimation takes: everything but the demo and the code, plus one source. */
-export type AnimationInput = Omit<AnimationDefinition, 'Demo' | 'code' | 'html' | 'example'> & AnimationSource
+export type AnimationInput = Omit<AnimationDefinition, 'Demo' | 'code' | 'html' | 'example' | 'hasScene'> & AnimationSource
 
 export interface LayoutRegion {
   name: string
@@ -186,6 +188,8 @@ export interface LayoutDefinition {
   grid: string
   Component: ComponentType
   files: SourceFile[]
+  /** The screen reads as a page: the lab shows it on the page at its natural height, with no window that scrolls inside. */
+  inline?: boolean
 }
 
 /* ---------------------------------------------------------------------- */

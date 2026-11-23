@@ -119,7 +119,7 @@ const distribution: Array<[number, number]> = [
 
 const related = [
   { id: 'caneca', name: 'Caneca de cerâmica 350 ml', price: 59.9, image: '/fotos/produtos/caneca.webp', thumb: '/fotos/produtos/caneca-p.webp', alt: 'Caneca de cerâmica cinza sobre uma mesa de madeira' },
-  { id: 'mochila', name: 'Mochila Trilha 25 L', price: 289.9, image: '/fotos/produtos/mochila.webp', thumb: '/fotos/produtos/mochila-p.webp', alt: 'Mochila cinza-grafite com bolso frontal com zíper' },
+  { id: 'mochila', name: 'Mochila Trilha 25 L', price: 289.9, image: '/fotos/produtos/mochila.webp', thumb: '/fotos/produtos/mochila-p.webp', alt: 'Mochila verde-escura com bolso frontal' },
   { id: 'oculos', name: 'Óculos de sol Horizonte', price: 199.9, image: '/fotos/produtos/oculos-de-sol.webp', thumb: '/fotos/produtos/oculos-de-sol-p.webp', alt: 'Óculos de sol redondos de armação dourada' },
   { id: 'relogio', name: 'Relógio Clássico', price: 349.9, image: '/fotos/produtos/relogio.webp', thumb: '/fotos/produtos/relogio-p.webp', alt: 'Relógio de mostrador branco e pulseira de couro na mão' },
 ]

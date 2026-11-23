@@ -3,6 +3,7 @@ import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
 import { FILL_SCENE, heroScene, photoScene, photoStage } from './scenes'
 import { lazySource } from './code-defaults'
+import { FILL, editorScene, laptopScene } from './pages'
 import { BlobCursor } from '../interactive/BlobCursor'
 import { CubeGrid } from '../interactive/CubeGrid'
 import { Crosshair } from '../interactive/Crosshair'
@@ -63,6 +64,7 @@ export const glareHover = defineAnimation({
   display: flex;
   flex-direction: column;
   width: min(300px, 100%);
+  margin-inline: auto;
   box-sizing: border-box;
   overflow: hidden;
   border: 1px solid var(--color-border-strong, #363531);
@@ -138,19 +140,29 @@ export const filmGrain = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', opacity: 0.12, fps: 18 },
+  defaults: { duration: 0, delay: 0, easing: 'linear', opacity: 0.22, fps: 18 },
   settings: [],
   controls: {
-    opacity: { type: 'number', label: 'Intensidade', min: 0.02, max: 0.4, step: 0.01 },
+    opacity: { type: 'number', label: 'Intensidade', min: 0.04, max: 0.6, step: 0.01 },
     fps: { type: 'number', label: 'Quadros por segundo', min: 4, max: 30 },
   },
   ...fromFile({
     source: filmGrainSource,
     Component: FilmGrain,
     props: (p) => ({ opacity: Number(p.opacity), fps: Number(p.fps) }),
+    // In the scene the grain lies over a real photo, where it is easy to judge.
     stage: () => ({
-      className: 'grid h-56 w-[min(480px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface',
-      children: <p className="text-2xl font-semibold tracking-tight text-fg">Textura de filme</p>,
+      className: 'min-h-72! w-[min(560px,100%)]! border-0! bg-black!',
+      children: (
+        <>
+          <img src="/fotos/premium/retrato-clara.webp" alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+          <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-black/20" />
+          <p className="relative z-0 self-end justify-self-start p-6 text-3xl leading-none font-semibold tracking-tight text-white">
+            Verão de 1987
+            <span className="mt-1.5 block text-sm font-normal text-white/75">Filme 35 mm, revelado à mão</span>
+          </p>
+        </>
+      ),
     }),
     paused: 'paused',
     example: () => `<FilmGrain className="grid h-56 w-[min(480px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface">
@@ -270,7 +282,7 @@ export const cubeGrid = defineAnimation({
   id: 'cube-grid',
   name: 'Cubos que seguem o cursor',
   description:
-    'Uma grade de pequenos cubos em 3D que se viram na direção do mouse: os mais próximos giram mais. Feito só com CSS 3D. Decoração para áreas de destaque; parado no toque e com movimento reduzido.',
+    'Uma grade de cubos em 3D que viram as faces na direção do mouse, mesmo com ele fora da grade: os mais próximos giram mais e acendem na cor de destaque, os distantes inclinam para o mesmo lado, só que menos. Feito só com CSS 3D. Decoração para áreas de destaque; parado no toque e com movimento reduzido.',
   category: 'depth',
   tags: ['3d', 'cubos', 'grade', 'cursor', 'css 3d', 'cubes'],
   addedAt: ADDED,
@@ -281,7 +293,7 @@ export const cubeGrid = defineAnimation({
   controls: {
     grid: { type: 'number', label: 'Cubos por lado', min: 3, max: 10 },
     tilt: { type: 'number', label: 'Giro máximo', min: 10, max: 90, unit: '°' },
-    reach: { type: 'number', label: 'Alcance', min: 1, max: 6, step: 0.5, description: 'Em cubos, a partir do mouse.' },
+    reach: { type: 'number', label: 'Alcance', min: 1, max: 6, step: 0.5, description: 'Em cubos, a partir do mouse. Além disso os cubos ainda inclinam, só que menos.' },
   },
   ...fromFile({
     source: cubeGridSource,
@@ -309,8 +321,9 @@ export const crosshair = defineAnimation({
   settings: [],
   controls: { coordinates: { type: 'boolean', label: 'Mostrar coordenadas' } },
   ...fromFile({ source: crosshairSource, Component: Crosshair,
-    Frame: photoScene('/fotos/premium/claraboia-oval.webp'),
-    stage: () => photoStage({"eyebrow":"Modo precisão","title":"Alinhe cada detalhe","text":"Linhas e coordenadas seguem o cursor.","primary":"Abrir o editor","secondary":"Atalhos"}), props: (p) => ({ coordinates: Boolean(p.coordinates) }) }),
+    Frame: editorScene,
+    stage: () => ({ className: FILL, children: <span /> }),
+    props: (p) => ({ coordinates: Boolean(p.coordinates) }) }),
   reference: { label: 'React Bits: Crosshair', url: 'https://reactbits.dev/animations/crosshair' },
 })
 
@@ -466,7 +479,8 @@ export const stickerPeel = defineAnimation({
   defaults: { duration: 0, delay: 0, easing: 'spring', peel: 0.3 },
   settings: [],
   controls: { peel: { type: 'number', label: 'Quanto descola', min: 0.2, max: 0.8, step: 0.05 } },
-  ...fromFile({ source: stickerPeelSource, Component: StickerPeel, props: (p) => ({ peel: Number(p.peel) }) }),
+  ...fromFile({ source: stickerPeelSource, Component: StickerPeel,
+    Frame: laptopScene, props: (p) => ({ peel: Number(p.peel) }) }),
   reference: { label: 'React Bits: Sticker Peel', url: 'https://reactbits.dev/animations/sticker-peel' },
 })
 

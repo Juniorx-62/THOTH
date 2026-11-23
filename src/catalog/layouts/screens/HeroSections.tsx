@@ -194,9 +194,12 @@ export function HeroProductWindow() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
-            <Button size="sm" variant="ghost">
-              Entrar
-            </Button>
+            {/* On the narrowest frames (small phones) the header keeps only the main action. */}
+            <span className="hidden @[20rem]:inline-flex">
+              <Button size="sm" variant="ghost">
+                Entrar
+              </Button>
+            </span>
             <Button size="sm">Testar grátis</Button>
           </div>
         </div>
@@ -347,7 +350,7 @@ const businesses = [
     id: 'loja',
     word: 'loja',
     name: 'Loja Maré',
-    photo: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila cinza' },
+    photo: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila verde-escura' },
     items: ['Mochilas e acessórios de lona', 'Entrega para todo o Brasil', 'Troca grátis em 30 dias'],
     hours: 'Pedidos pelo site a qualquer hora',
   },

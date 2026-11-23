@@ -14,13 +14,13 @@ export interface SpringSwitchProps {
 /**
  * A switch with a spring: pressing it makes the thumb squash (it widens under
  * your finger), and letting go throws it to the other side where it settles
- * with a small wobble. Only the thumb's x and scaleX are animated (transform),
- * and the track colour crossfades with opacity. It is a real switch
- * (role=switch, aria-checked) that works with Space and Enter; with reduced
- * motion it simply changes side.
+ * with a small wobble, a tick appearing on it when it is on. Only the thumb's x
+ * and scaleX are animated (transform), and the track colour crossfades with
+ * opacity. It is a real switch (role=switch, aria-checked) that works with
+ * Space and Enter; with reduced motion it simply changes side.
  */
 export function SpringSwitch({
-  label = 'Avisos por e-mail',
+  label = 'Avisar a cada pedido novo',
   stiffness = 520,
   damping = 20,
   className = '',
@@ -30,13 +30,13 @@ export function SpringSwitch({
   const [on, setOn] = useState(true)
   const [pressed, setPressed] = useState(false)
   return (
-    <div className={`flex w-[min(360px,100%)] max-w-full items-center justify-between gap-4 rounded-2xl border border-border-strong bg-surface-elevated p-4 shadow-md ${className}`}>
+    <div className={`flex w-[min(400px,100%)] max-w-full items-center justify-between gap-4 rounded-2xl border border-border-strong bg-surface-elevated p-4 shadow-md ${className}`}>
       <div className="flex min-w-0 flex-col gap-0.5">
         <label id={id} className="text-sm font-semibold text-fg">
           {label}
         </label>
         <p className="m-0 text-xs text-fg-muted" aria-live="polite">
-          {on ? 'Você recebe um resumo toda manhã.' : 'Nenhum e-mail será enviado.'}
+          {on ? 'Uma notificação no celular e no painel.' : 'Você não será avisado dos pedidos.'}
         </p>
       </div>
       <button
@@ -48,17 +48,27 @@ export function SpringSwitch({
         onPointerDown={() => setPressed(true)}
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
-        className="relative h-8 w-14 shrink-0 rounded-full outline-offset-2"
+        className="relative h-9 w-16 shrink-0 rounded-full outline-offset-2"
       >
-        <span aria-hidden className="absolute inset-0 rounded-full bg-muted" />
-        <motion.span aria-hidden className="absolute inset-0 rounded-full bg-primary" initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.2 }} />
+        <span aria-hidden className="absolute inset-0 rounded-full bg-muted shadow-inner" />
         <motion.span
           aria-hidden
-          className="absolute top-1 left-1 h-6 w-6 origin-left rounded-full bg-white shadow-md"
+          className="absolute inset-0 rounded-full bg-linear-to-r from-primary/80 to-primary shadow-[0_0_16px_-4px_var(--color-primary)]"
           initial={false}
-          animate={{ x: on ? 24 : 0, scaleX: pressed ? 1.35 : 1 }}
-          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness, damping }}
+          animate={{ opacity: on ? 1 : 0 }}
+          transition={{ duration: reduce ? 0 : 0.2 }}
         />
+        <motion.span
+          aria-hidden
+          className="absolute top-1 left-1 grid h-7 w-7 origin-left place-items-center rounded-full bg-white text-primary shadow-lg ring-1 ring-black/10"
+          initial={false}
+          animate={{ x: on ? 28 : 0, scaleX: pressed ? 1.3 : 1 }}
+          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness, damping }}
+        >
+          <svg viewBox="0 0 16 16" className={`size-3.5 transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-0'}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3.5 8.5l3 3 6-7" />
+          </svg>
+        </motion.span>
       </button>
     </div>
   )

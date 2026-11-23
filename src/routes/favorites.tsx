@@ -89,7 +89,7 @@ function FavoritesPage() {
           title={tab === 'all' ? 'Você ainda não tem favoritos' : `Nenhum favorito em ${current.label}`}
           description={`Toque na estrela de qualquer componente, animação, modelo de tela ou inspiração para guardar ${tab === 'all' ? 'os seus preferidos' : current.empty} aqui.`}
           actions={
-            <Link to="/components" className="text-sm text-primary-emphasis hover:underline">
+            <Link to="/components" className="inline-flex min-h-6 items-center text-sm text-primary-emphasis hover:underline">
               Ver os componentes →
             </Link>
           }

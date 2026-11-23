@@ -75,7 +75,7 @@ export function HowItWorks() {
                 </div>
                 <CodeBlock code={code} language="tsx" lineNumbers={false} />
               </div>
-              <Link to="/components/$componentId" params={{ componentId: 'button' }} className="inline-flex items-center gap-1 text-sm text-primary-emphasis hover:underline">
+              <Link to="/components/$componentId" params={{ componentId: 'button' }} className="inline-flex min-h-6 items-center gap-1 text-sm text-primary-emphasis hover:underline">
                 Ver o Botão completo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
               </Link>
             </div>

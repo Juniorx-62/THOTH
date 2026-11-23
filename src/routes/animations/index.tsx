@@ -185,8 +185,12 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
   const playing = timeline ? run.playing : false
   // The same element while playback does not change: hiding the card (a filter) does not re-render the demo.
   const demo = useMemo(
-    () => <Demo params={def.defaults} playing={playing} iteration={run.iteration} loop={run.loop} />,
-    [Demo, def.defaults, playing, run.iteration, run.loop],
+    () => (
+      <div className={def.category === 'text' ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
+        <Demo params={def.defaults} playing={playing} iteration={run.iteration} loop={run.loop} />
+      </div>
+    ),
+    [Demo, def.category, def.defaults, playing, run.iteration, run.loop],
   )
 
   return (

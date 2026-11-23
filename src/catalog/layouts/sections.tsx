@@ -51,15 +51,18 @@ export function SectionVariants({ variants, label = 'Variação' }: { variants: 
   const Current = current.Component
   return (
     <div className="@container flex min-h-full flex-col bg-background text-fg">
-      <div className="flex flex-col gap-1.5 border-b border-border bg-background-subtle px-4 py-2.5 @3xl:flex-row @3xl:items-center @3xl:gap-4 @3xl:px-6">
-        <SegmentedControl
-          label={label}
-          size="sm"
-          value={current.id}
-          onValueChange={setActive}
-          options={variants.map((v) => ({ value: v.id, label: v.label }))}
-          className="self-start"
-        />
+      <div className="flex flex-col gap-1.5 border-b border-border bg-background-subtle px-4 py-2.5 @4xl:flex-row @4xl:items-center @4xl:gap-4 @4xl:px-6">
+        {/* The tabs keep their size: when the screen is narrower than they are, they scroll sideways instead of being cut off. */}
+        <div className="-mx-1 max-w-full shrink-0 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <SegmentedControl
+            label={label}
+            size="sm"
+            value={current.id}
+            onValueChange={setActive}
+            options={variants.map((v) => ({ value: v.id, label: v.label }))}
+            className="w-max"
+          />
+        </div>
         <p className="min-w-0 text-xs text-fg-muted" aria-live="polite">
           {current.description}
         </p>

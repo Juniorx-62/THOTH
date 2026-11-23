@@ -88,7 +88,7 @@ const creatorLinks = [
 
 const creatorProducts = [
   { name: 'Guia digital: Lençóis Maranhenses em 5 dias', detail: 'E-book em PDF, 64 páginas', price: 39.9, photo: '/fotos/viagens/lencois-maranhenses-p.webp', width: 640, height: 360, alt: 'Lagoa entre as dunas dos Lençóis Maranhenses' },
-  { name: 'Mochila Trilha 25 L', detail: 'A mochila que eu uso nas trilhas', price: 289.9, photo: '/fotos/produtos/mochila-p.webp', width: 160, height: 160, alt: 'Mochila cinza com bolso frontal' },
+  { name: 'Mochila Trilha 25 L', detail: 'A mochila que eu uso nas trilhas', price: 289.9, photo: '/fotos/produtos/mochila-p.webp', width: 160, height: 160, alt: 'Mochila verde-escura com bolso frontal' },
   { name: 'Óculos de sol Horizonte', detail: 'Lentes com proteção UV 400', price: 199.9, photo: '/fotos/produtos/oculos-de-sol-p.webp', width: 160, height: 160, alt: 'Óculos de sol de armação dourada' },
 ]
 

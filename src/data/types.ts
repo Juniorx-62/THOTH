@@ -39,6 +39,8 @@ export interface Settings {
   theme: ThemePreference
   motion: MotionPreference
   previewBackground: PreviewBackground
+  /** Animações: mostrar o efeito dentro de um cenário de página ou só o efeito no fundo do tema. */
+  previewScene: 'scene' | 'effect'
   codeWrap: boolean
   /** Dashed outline around every element in previews (spacing check). */
   previewOutline: boolean

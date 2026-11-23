@@ -256,6 +256,7 @@ export const strokeText = defineAnimation({
 .stroke-text {
   display: block;
   width: min(520px, 100%);
+  margin-inline: auto;
   height: auto;
   overflow: visible;
 }
@@ -290,7 +291,7 @@ export const focusWords = defineAnimation({
   id: 'focus-words',
   name: 'Foco que percorre as palavras',
   description:
-    'As palavras ficam desfocadas e uma moldura de quatro cantos passa de uma para a outra, trazendo cada uma para o foco. No modo manual, o foco segue o mouse. Bom para um título que diz várias ideias em sequência.',
+    'As palavras ficam desfocadas e uma moldura de quatro cantos passa de uma para a outra, trazendo cada uma para o foco. Ela passa sozinha e, com o mouse em cima, o foco segue o mouse. Bom para um título que diz várias ideias em sequência.',
   category: 'text',
   tags: ['foco', 'desfoque', 'moldura', 'palavras', 'título', 'true focus'],
   addedAt: ADDED,
@@ -304,7 +305,7 @@ export const focusWords = defineAnimation({
     text: { type: 'text', label: 'Texto' },
     interval: { type: 'number', label: 'Tempo em cada palavra', min: 500, max: 4000, step: 100, unit: 'ms' },
     blur: { type: 'number', label: 'Desfoque das outras palavras', min: 0, max: 10, step: 0.5, unit: 'px' },
-    manual: { type: 'boolean', label: 'Seguir o mouse' },
+    manual: { type: 'boolean', label: 'Só com o mouse (não passa sozinho)' },
   },
   ...fromFile({
     source: focusWordsSource,
@@ -323,17 +324,18 @@ export const splitFlap = defineAnimation({
   id: 'split-flap',
   name: 'Painel de letras que viram',
   description:
-    'Um painel de embarque: cada placa passa por várias letras até parar na próxima frase, uma placa depois da outra. Bom para horários, placares e anúncios curtos. O leitor de tela recebe só a frase final.',
+    'Um painel de estação com placas de duas metades: a de cima dobra para baixo e a de baixo cai com o caractere seguinte. Mostra a hora de Brasília ao vivo, com segundos, e só viram os dígitos que mudam. Desligando a hora, ele roda frases como um painel de embarque. O leitor de tela recebe a hora a cada minuto, não a cada segundo.',
   category: 'text',
-  tags: ['painel', 'aeroporto', 'placas', 'letras', 'split-flap', 'horários'],
+  tags: ['painel', 'relógio', 'hora', 'placas', 'letras', 'split-flap', 'horários'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
   continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', words: 'RECIFE 14:20, GRAMADO 15:05, BONITO 16:40', hold: 2600, speed: 50 },
+  defaults: { duration: 0, delay: 0, easing: 'linear', clock: true, words: 'RECIFE 14:20, GRAMADO 15:05, BONITO 16:40', hold: 2600, speed: 50 },
   settings: [],
   controls: {
-    words: { type: 'text', label: 'Frases (separadas por vírgula)' },
+    clock: { type: 'boolean', label: 'Hora de Brasília ao vivo' },
+    words: { type: 'text', label: 'Frases, se a hora estiver desligada (separadas por vírgula)' },
     hold: { type: 'number', label: 'Tempo de cada frase', min: 1200, max: 6000, step: 100, unit: 'ms' },
     speed: { type: 'number', label: 'Tempo por letra', min: 20, max: 150, step: 5, unit: 'ms' },
   },
@@ -341,6 +343,7 @@ export const splitFlap = defineAnimation({
     source: splitFlapSource,
     Component: SplitFlap,
     props: (p) => ({
+      clock: Boolean(p.clock),
       words: String(p.words).split(',').map((w) => w.trim()).filter(Boolean),
       hold: Number(p.hold),
       speed: Number(p.speed),
@@ -603,7 +606,7 @@ const textTrailSource = lazySource(() => import('../interactive/TextTrail.tsx?ra
 
 export const textTrail = defineAnimation({
   id: 'text-trail',
-  name: 'Texto que segue o cursor',
+  name: 'Corrente de letras',
   description:
     'Enquanto o mouse passa pela área, as letras de uma palavra seguem o cursor como uma corrente, ou cópias da palavra ficam carimbadas no caminho e somem. É decoração: some no toque e com movimento reduzido.',
   category: 'text',
@@ -678,7 +681,7 @@ export const photoHeading = defineAnimation({
   engine: 'motion',
   trigger: 'timeline',
   gestures: ['hover'],
-  defaults: { duration: 0, delay: 0, easing: 'emphasized', text: 'Lençóis Maranhenses', parallax: 24, stagger: 90 },
+  defaults: { duration: 0, delay: 0, easing: 'emphasized', text: 'Rumo ao horizonte', parallax: 24, stagger: 90 },
   settings: [],
   cycle: photoRun,
   controls: {
@@ -800,13 +803,14 @@ export const fallingWords = defineAnimation({
   id: 'falling-words',
   name: 'Palavras que caem',
   description:
-    'Um clique derruba as palavras da frase, que caem, quicam e se empilham no fundo da caixa; outro clique as devolve ao lugar. Física simples feita à mão, sem bibliotecas. Bom para um momento divertido numa página, nunca para texto que a pessoa precisa ler.',
+    'Um clique derruba as palavras da frase, que caem, quicam e se empilham no fundo da caixa. Depois você pega uma palavra, arrasta e solta para jogá-la de um lado para o outro: ela guarda a velocidade da sua mão, gira, bate nas paredes e volta a cair na pilha. Outro clique as devolve ao lugar. Física feita à mão, sem bibliotecas. Bom para um momento divertido numa página, nunca para texto que a pessoa precisa ler.',
   category: 'text',
-  tags: ['gravidade', 'física', 'cair', 'palavras', 'pilha', 'falling text'],
+  tags: ['gravidade', 'física', 'cair', 'palavras', 'pilha', 'arrastar', 'arremessar', 'falling text'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'press',
-  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Às vezes as palavras simplesmente caem da frase', gravity: 1, bounce: 0.3 },
+  gestures: ['drag'],
+  defaults: { duration: 0, delay: 0, easing: 'linear', text: 'Às vezes as palavras simplesmente caem da frase', gravity: 1, bounce: 0.4 },
   settings: [],
   controls: {
     text: { type: 'text', label: 'Texto' },

@@ -63,6 +63,7 @@ export function LayoutFrame({
       <div
         ref={frame}
         data-theme={theme}
+        translate="no"
         inert={!interactive || undefined}
         className={cn(
           'absolute top-0 left-1/2 rounded-lg bg-background font-sans text-fg shadow-lg ring-1 ring-border-strong ring-inset',

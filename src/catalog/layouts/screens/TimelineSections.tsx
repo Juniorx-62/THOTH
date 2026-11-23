@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowLeft01Icon, ArrowRight01Icon, ThumbsUpIcon } from '@hugeicons/core-free-icons'
-import { AnimatePresence, motion, useInView, useReducedMotionConfig } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react'
 import { Button } from '../../components/button/Button'
 import { EmptyState } from '../../components/empty-state/EmptyState'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
@@ -26,30 +26,53 @@ const milestones = [
   { year: '2026', title: 'Cinquenta mil negócios', text: 'Padarias, cafés, pousadas e lojas de bairro de todos os estados vendem pelo Balcão todos os dias.' },
 ]
 
+/**
+ * Whether the element has reached the reading line (a little above the foot of the box that scrolls).
+ * It stays true while the element is above the line, even scrolled out of sight, and goes back to
+ * false when the person scrolls up past it, so whatever depends on it also goes back.
+ */
+function useReached(ref: RefObject<Element | null>, root: RefObject<Element | null>) {
+  const [reached, setReached] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const line = e.rootBounds ? e.rootBounds.bottom : window.innerHeight
+        setReached(e.boundingClientRect.top < line)
+      },
+      { root: root.current, rootMargin: '0px 0px -30% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref, root])
+  return reached
+}
+
 function Milestone({
   item,
   index,
   root,
   reduce,
-  onSeen,
+  onReach,
   dotRef,
 }: {
   item: (typeof milestones)[number]
   index: number
   root: RefObject<Element | null>
   reduce: boolean
-  onSeen: (index: number) => void
+  onReach: (index: number, reached: boolean) => void
   dotRef: (el: HTMLSpanElement | null) => void
 }) {
   const ref = useRef<HTMLLIElement>(null)
   // The root is the box that scrolls (the preview frame, or the page itself).
-  const inView = useInView(ref, { root, once: true, amount: 0.4 })
-  const shown = reduce || inView
+  const reached = useReached(ref, root)
+  const shown = reduce || reached
   const left = index % 2 === 0
 
   useEffect(() => {
-    if (shown) onSeen(index)
-  }, [shown, index, onSeen])
+    onReach(index, shown)
+  }, [shown, index, onReach])
 
   return (
     <li ref={ref} className={cx('relative grid pl-12 @3xl:grid-cols-2 @3xl:gap-x-20 @3xl:pl-0', index > 0 && '@3xl:-mt-8')}>
@@ -75,23 +98,33 @@ function Milestone({
   )
 }
 
-/** Company milestones on both sides of a central line that fills up to the last one that came into view. */
+/** Company milestones on both sides of a central line that follows the scroll: it fills down to the last milestone reached and shrinks back when scrolling up. */
 export function TimelineSpine() {
   const base = useId()
   const reduce = useReducedMotionConfig() ?? false
   const list = useRef<HTMLOListElement>(null)
   const root = useRef<Element | null>(null)
   const dots = useRef<Array<HTMLSpanElement | null>>([])
-  const [seen, setSeen] = useState(-1)
+  const [reachedFlags, setReachedFlags] = useState<boolean[]>([])
   const [fill, setFill] = useState(0)
-  const last = reduce ? milestones.length - 1 : seen
+  // The last milestone the reading line has passed: the line grows to it, and shrinks back when scrolling up.
+  const last = reduce ? milestones.length - 1 : reachedFlags.lastIndexOf(true)
 
   // Before the milestones start watching: the box that scrolls is their root.
   useIsoLayoutEffect(() => {
     root.current = scrollParent(list.current)
   }, [])
 
-  const onSeen = useCallback((i: number) => setSeen((s) => Math.max(s, i)), [])
+  const onReach = useCallback(
+    (i: number, reached: boolean) =>
+      setReachedFlags((flags) => {
+        if (flags[i] === reached) return flags
+        const next = flags.slice()
+        next[i] = reached
+        return next
+      }),
+    [],
+  )
 
   // The line ends at the dot of the last milestone seen; measured again when the layout changes.
   useIsoLayoutEffect(() => {
@@ -119,7 +152,7 @@ export function TimelineSpine() {
           align="center"
           eyebrow="Nossa trajetória"
           title="De um caderno de encomendas a 50 mil negócios"
-          description="Sete momentos que mudaram o Balcão. Role a página: a linha acompanha você até o último marco que apareceu."
+          description="Sete momentos que mudaram o Balcão. Role a página: a linha desce com você até o último marco que passou e volta quando você rola para cima."
         />
         <ol ref={list} className="relative">
           <span aria-hidden className="absolute top-2 bottom-12 left-4 w-px -translate-x-1/2 bg-border @3xl:left-1/2" />
@@ -137,7 +170,7 @@ export function TimelineSpine() {
               index={i}
               root={root}
               reduce={reduce}
-              onSeen={onSeen}
+              onReach={onReach}
               dotRef={(el) => {
                 dots.current[i] = el
               }}
@@ -331,7 +364,7 @@ const years = [
     text: 'Pix e cartão entram no link, e o valor das vendas chega à conta do lojista no mesmo dia.',
     stat: 'R$ 48 mi',
     statLabel: 'vendidos no ano',
-    photo: { src: '/fotos/produtos/caneca.webp', width: 600, height: 450, alt: 'Caneca de cerâmica sobre uma mesa de madeira' },
+    photo: { src: '/fotos/lugares/balcao-pagamento.webp', width: 1400, height: 1000, alt: 'Cliente pagando pelo celular no balcão de uma loja' },
   },
   {
     year: 2022,
@@ -347,15 +380,15 @@ const years = [
     text: 'A equipe ganha uma sede de frente para o mar e passa a atender também aos domingos.',
     stat: '80',
     statLabel: 'pessoas na equipe',
-    photo: { src: '/fotos/lugares/recife-mar.webp', width: 1600, height: 400, alt: 'Mar azul e quebra-mar no Recife' },
+    photo: { src: '/fotos/premium/costa-turquesa.webp', width: 1600, height: 1067, alt: 'Costa de águas turquesa vista de cima' },
   },
   {
     year: 2024,
     title: 'Estoque que se atualiza sozinho',
-    text: 'Cada venda dá baixa no estoque e avisa quando um produto está acabando, até na loja de mochilas da esquina.',
+    text: 'Cada venda dá baixa no estoque e avisa quando um produto está acabando, mesmo nas lojas de bairro com muitas prateleiras.',
     stat: '3 h',
     statLabel: 'a menos de planilha por semana',
-    photo: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila cinza de lona' },
+    photo: { src: '/fotos/lugares/estoque-tablet.webp', width: 1400, height: 1000, alt: 'Lojistas conferindo o estoque das prateleiras num tablet' },
   },
   {
     year: 2025,
@@ -549,7 +582,7 @@ export default function TimelineSectionsLayout() {
   return (
     <SectionVariants
       variants={[
-        { id: 'linha', label: 'Linha central', description: 'Marcos dos dois lados de uma linha que se preenche até o último que apareceu na tela; no celular, numa coluna só.', Component: TimelineSpine },
+        { id: 'linha', label: 'Linha central', description: 'Marcos dos dois lados de uma linha que desce com a rolagem até o último marco que passou e volta quando você rola para cima; no celular, numa coluna só.', Component: TimelineSpine },
         { id: 'roteiro', label: 'Roteiro com votos', description: 'Planos de 2027 por trimestre, com filtro por situação, ordenação por votos e um voto por item, que pode ser desfeito.', Component: TimelineRoadmap },
         { id: 'anos', label: 'Régua de anos', description: 'Uma régua de 2019 a 2026: o ano escolhido troca o marco, o número de destaque e a foto, com anterior e próximo.', Component: TimelineYears },
       ]}

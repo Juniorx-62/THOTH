@@ -114,7 +114,7 @@ export function YourSpace() {
                 title="Nada visto ainda"
                 description="Os componentes, animações e telas que você abrir aparecem aqui, para voltar com um clique."
                 actions={
-                  <Link to="/components" className="text-sm text-primary-emphasis hover:underline">
+                  <Link to="/components" className="inline-flex min-h-6 items-center text-sm text-primary-emphasis hover:underline">
                     Ver os componentes →
                   </Link>
                 }
@@ -156,7 +156,7 @@ export function YourSpace() {
               <SectionHeader level={3}
                 title="Favoritos"
                 action={
-                  <Link to="/favorites" className="text-xs text-fg-subtle hover:text-fg">
+                  <Link to="/favorites" className="inline-flex min-h-6 items-center text-xs text-fg-subtle hover:text-fg">
                     Ver todos →
                   </Link>
                 }

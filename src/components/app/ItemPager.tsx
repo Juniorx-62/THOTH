@@ -117,4 +117,4 @@ export function RelatedItems({
 }
 
 /** "Ver a categoria" style link for the RelatedItems header. */
-export const relatedActionClass = 'inline-flex items-center gap-1 text-sm text-fg-subtle transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-ring rounded-sm'
+export const relatedActionClass = 'inline-flex min-h-6 items-center gap-1 text-sm text-fg-subtle transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-ring rounded-sm'

@@ -12,25 +12,25 @@ export interface ScrollStackProps {
 }
 
 const CARDS = [
-  { title: '1 · Escolha', text: 'Navegue pelas peças e veja cada uma funcionando.', tone: 1 },
-  { title: '2 · Ajuste', text: 'Mude as propriedades e acompanhe o código.', tone: 2 },
-  { title: '3 · Teste', text: 'Confira em celular, tablet e computador.', tone: 3 },
-  { title: '4 · Exporte', text: 'Leve os arquivos para o seu projeto.', tone: 4 },
-  { title: '5 · Publique', text: 'Pronto para ir ao ar.', tone: 5 },
+  { title: 'Escolha a peça', text: 'Navegue pela biblioteca e veja cada uma funcionando de verdade.', tone: 1, photo: '/fotos/premium/costa-turquesa.webp' },
+  { title: 'Ajuste ao seu jeito', text: 'Mude as propriedades e acompanhe o código mudando junto.', tone: 2, photo: '/fotos/premium/lago-alpino.webp' },
+  { title: 'Teste em qualquer tela', text: 'Confira em celular, tablet e computador, nos dois temas.', tone: 3, photo: '/fotos/premium/cidade-neon.webp' },
+  { title: 'Exporte o código', text: 'Leve só os arquivos de que precisa para o seu projeto.', tone: 4, photo: '/fotos/premium/aurora-montanhas.webp' },
+  { title: 'Publique', text: 'Tudo pronto para ir ao ar, sem retrabalho.', tone: 5, photo: '/fotos/premium/toquio-neon.webp' },
 ]
 
 /**
  * Cards that pile up as you scroll: each one sticks near the top and the ones
- * it covers shrink a little, so the pile reads like a deck. Stickiness is
- * plain CSS (position: sticky); only the shrinking is written on scroll, one
- * frame at a time. The area scrolls with the wheel and hands the wheel back
- * to the page at its ends. With reduced motion the cards stack without
- * shrinking.
+ * it covers shrink a little, so the pile reads like a deck. Every card has a
+ * step number, a title, a line of text and a photo. Stickiness is plain CSS
+ * (position: sticky); only the shrinking is written on scroll, one frame at a
+ * time. The area scrolls with the wheel and hands the wheel back to the page
+ * at its ends. With reduced motion the cards stack without shrinking.
  */
 export function ScrollStack({
   count = 5,
   shrink = 0.04,
-  height = 320,
+  height = 340,
   className = '',
 }: ScrollStackProps) {
   const reduce = useReducedMotionConfig() ?? false
@@ -43,10 +43,12 @@ export function ScrollStack({
     const el = area.current
     if (!el || reduce) return
     const items = [...el.querySelectorAll<HTMLElement>('[data-card]')]
+    const top = el.getBoundingClientRect().top
+    const k = el.getBoundingClientRect().height / (el.offsetHeight || 1)
     items.forEach((card, i) => {
       let covers = 0
       for (let j = i + 1; j < items.length; j++) {
-        const stuck = items[j].getBoundingClientRect().top - el.getBoundingClientRect().top <= 16 + j * 14 + 4
+        const stuck = (items[j].getBoundingClientRect().top - top) / k <= 16 + j * 14 + 4
         if (stuck) covers++
       }
       card.style.transform = `scale(${1 - covers * shrink})`
@@ -59,7 +61,7 @@ export function ScrollStack({
       onScroll={() => {
         if (!raf.current) raf.current = requestAnimationFrame(update)
       }}
-      className={`w-[min(420px,100%)] max-w-full overflow-y-auto rounded-2xl border border-border bg-surface px-4 ${className}`}
+      className={`w-[min(480px,100%)] max-w-full overflow-y-auto rounded-2xl border border-border bg-surface px-4 ${className}`}
       style={{ height }}
     >
       <ul className="m-0 list-none p-0 pt-4">
@@ -67,14 +69,22 @@ export function ScrollStack({
           <li
             key={c.title}
             data-card
-            className="sticky mb-6 h-40 origin-top rounded-2xl border border-border-strong p-5 shadow-lg"
+            className="sticky mb-6 grid h-44 origin-top grid-cols-[1fr_38%] gap-4 overflow-hidden rounded-2xl border border-border-strong p-4 shadow-xl"
             style={{
               top: 16 + i * 14,
-              background: `linear-gradient(150deg, color-mix(in oklab, var(--color-chart-${c.tone}) 60%, var(--color-surface-elevated)), var(--color-surface-elevated))`,
+              background: `linear-gradient(150deg, color-mix(in oklab, var(--color-chart-${c.tone}) 38%, var(--color-surface-elevated)), var(--color-surface-elevated) 70%)`,
             }}
           >
-            <h3 className="text-md font-semibold text-fg">{c.title}</h3>
-            <p className="mt-1 text-sm text-fg-muted">{c.text}</p>
+            <div className="flex min-w-0 flex-col justify-between">
+              <span className="font-mono text-xs tracking-widest text-fg-subtle">
+                {String(i + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-lg leading-tight font-semibold tracking-tight text-fg">{c.title}</h3>
+                <p className="mt-1.5 text-sm text-fg-muted">{c.text}</p>
+              </div>
+            </div>
+            <img src={c.photo} alt="" draggable={false} className="size-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-fg/10" />
           </li>
         ))}
       </ul>

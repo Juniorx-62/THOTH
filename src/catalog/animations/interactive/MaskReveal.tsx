@@ -6,15 +6,17 @@ export interface MaskRevealProps {
   radius?: number
   /** How closely the window follows the pointer: low is lazy, high is tight. */
   follow?: number
-  /** The picture seen first. */
+  /** The scene as first seen (the evening). */
   base?: string
-  /** The picture revealed inside the window. */
+  /** The same scene at another moment (the night), revealed inside the window. */
   reveal?: string
   className?: string
 }
 
 /**
- * A photo card with a lens: the second photo shows only inside a round window
+ * A photo card with a lens that shows the same place at another moment: the
+ * night version of the evening photo (same framing, so the lake and the peaks
+ * line up) shows only inside a round window
  * that trails the pointer with a soft lag and swells when the pointer arrives,
  * with a thin ring marking its edge. The window is a clip-path on the top
  * photo and the ring a transform, both written straight to the DOM in a frame
@@ -27,7 +29,7 @@ export function MaskReveal({
   radius = 90,
   follow = 0.14,
   base = '/fotos/premium/lago-alpino.webp',
-  reveal = '/fotos/premium/aurora-montanhas.webp',
+  reveal = '/fotos/premium/lago-alpino-noite.webp',
   className = '',
 }: MaskRevealProps) {
   const reduce = useReducedMotionConfig() ?? false
@@ -95,10 +97,12 @@ export function MaskReveal({
         <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20">
           <span aria-hidden className="size-1.5 rounded-full bg-amber-300" /> Entardecer
         </span>
-        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20">Passe o mouse</span>
+        <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20">
+          Passe o mouse para ver a noite <span aria-hidden className="size-1.5 rounded-full bg-indigo-300" />
+        </span>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/25 to-transparent px-4 pt-10 pb-4 text-white">
-          <p className="m-0 text-md font-semibold tracking-tight">Duas luzes, um só lugar</p>
-          <p className="m-0 mt-0.5 text-xs text-white/75">A lente revela a aurora que vem depois do pôr do sol.</p>
+          <p className="m-0 text-md font-semibold tracking-tight">O mesmo lago, em dois momentos</p>
+          <p className="m-0 mt-0.5 text-xs text-white/75">A lente mostra como ele fica depois que o sol se vai, com as estrelas.</p>
         </div>
       </div>
     </div>

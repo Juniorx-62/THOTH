@@ -15,14 +15,16 @@ export interface FilmGrainProps {
 
 /**
  * A layer of moving film grain over any content: a small canvas filled with
- * random noise a few times per second and tiled over the area with a blend
- * mode, so it costs little. It ignores the pointer and is hidden from screen
- * readers; it rests off screen and, with reduced motion, keeps one still frame.
+ * random noise a few times per second and tiled over the area with the
+ * hard-light blend, which shows on a flat colour as well as on a photo (the
+ * overlay blend vanishes on dark flat colours), so it costs little. It ignores
+ * the pointer and is hidden from screen readers; it rests off screen and, with
+ * reduced motion, keeps one still frame.
  */
 export function FilmGrain({
-  opacity = 0.12,
+  opacity = 0.22,
   fps = 18,
-  children,
+  children = <p className="text-2xl font-semibold tracking-tight text-fg">Textura de filme</p>,
   paused = false,
   className = '',
 }: FilmGrainProps) {
@@ -59,12 +61,12 @@ export function FilmGrain({
   }, [fps, paused, reduce])
 
   return (
-    <div className={`relative isolate overflow-hidden ${className}`}>
+    <div className={`relative isolate grid min-h-60 w-[min(480px,100%)] max-w-full place-items-center overflow-hidden rounded-2xl border border-border bg-surface ${className}`}>
       {children}
       <canvas ref={canvas} aria-hidden className="hidden" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 mix-blend-hard-light"
         style={{ backgroundImage: 'var(--grain)', backgroundSize: '128px', opacity }}
       />
     </div>

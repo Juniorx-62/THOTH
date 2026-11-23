@@ -19,8 +19,8 @@ export interface PhotoHeadingProps {
  * with reduced motion the words just appear and the photo stays put.
  */
 export function PhotoHeading({
-  text = 'Lençóis Maranhenses',
-  src = '/fotos/viagens/lencois-maranhenses.webp',
+  text = 'Rumo ao horizonte',
+  src = '/fotos/viagens/fernando-de-noronha.webp',
   parallax = 24,
   stagger = 0.09,
   className = '',
@@ -42,13 +42,13 @@ export function PhotoHeading({
       ref={box}
       onPointerMove={move}
       onPointerLeave={() => (px.set(50), py.set(50))}
-      className={`m-0 flex max-w-xl flex-wrap justify-center gap-x-3 text-center text-2xl font-semibold tracking-tight uppercase sm:text-4xl ${className}`}
+      className={`m-0 flex max-w-3xl flex-wrap justify-center gap-x-4 text-center text-[3rem] leading-[0.95] font-extrabold tracking-tight uppercase sm:text-[4.5rem] ${className}`}
     >
       {text.split(/\s+/).map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-1">
           <motion.span
             className="inline-block bg-cover bg-clip-text text-transparent"
-            style={{ backgroundImage: `url(${src})`, backgroundSize: '220%', backgroundPosition: position }}
+            style={{ backgroundImage: `url(${src})`, backgroundSize: '180%', backgroundPosition: position }}
             initial={reduce ? { opacity: 0 } : { y: '110%' }}
             animate={reduce ? { opacity: 1 } : { y: '0%' }}
             transition={{ duration: 0.8, delay: i * stagger, ease: [0.16, 1, 0.3, 1] }}

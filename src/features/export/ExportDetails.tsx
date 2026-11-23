@@ -33,7 +33,7 @@ function Dependency({ d }: { d: ExportDependency }) {
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex flex-wrap items-baseline gap-x-2">
           {d.kind === 'npm' || d.kind === 'tooling' || d.kind === 'font' ? (
-            <a href={`https://www.npmjs.com/package/${d.name}`} target="_blank" rel="noreferrer" className="font-mono text-sm text-fg hover:text-primary-emphasis hover:underline">
+            <a href={`https://www.npmjs.com/package/${d.name}`} target="_blank" rel="noreferrer" className="inline-flex min-h-6 items-center font-mono text-sm text-fg hover:text-primary-emphasis hover:underline">
               {d.name}
             </a>
           ) : (

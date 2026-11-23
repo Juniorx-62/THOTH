@@ -90,6 +90,8 @@ export function PreviewCanvas({
     <section
       aria-label={label}
       data-theme={theme}
+      // Sample content: a browser translator would rewrite labels and push the layout out of shape.
+      translate="no"
       data-allow-motion={allowMotion || undefined}
       style={{ minHeight, ...(vars as CSSProperties) }}
       className={cn('relative isolate flex overflow-auto rounded-xl border border-border text-fg', bg[background], className)}
@@ -138,6 +140,9 @@ interface ToolbarProps {
   /** Inspector toggle (Área de testes). */
   inspect?: boolean
   onInspectChange?: (on: boolean) => void
+  /** Animações com cenário: "Cenário" mostra a página de demonstração, "Só o efeito" tira o cenário. */
+  scene?: 'scene' | 'effect'
+  onSceneChange?: (s: 'scene' | 'effect') => void
   children?: ReactNode
   className?: string
 }
@@ -193,6 +198,8 @@ export function PreviewToolbar({
   onCustomSizeReset,
   inspect,
   onInspectChange,
+  scene,
+  onSceneChange,
   children,
   className,
 }: ToolbarProps) {
@@ -217,6 +224,30 @@ export function PreviewToolbar({
           <HugeiconsIcon icon={GridTableIcon} aria-hidden />
         </ToolButton>
       </Group>
+      {scene && onSceneChange && (
+        <Group label="O que a prévia mostra">
+          {(
+            [
+              ['scene', 'Cenário', 'Mostra o efeito dentro de uma página de demonstração'],
+              ['effect', 'Só o efeito', 'Tira o cenário: só o efeito, no fundo da cor do tema'],
+            ] as const
+          ).map(([value, text, hint]) => (
+            <Tooltip key={value} content={hint}>
+              <button
+                type="button"
+                aria-pressed={scene === value}
+                onClick={() => onSceneChange(value)}
+                className={cn(
+                  'h-control-md rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring',
+                  scene === value ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg',
+                )}
+              >
+                {text}
+              </button>
+            </Tooltip>
+          ))}
+        </Group>
+      )}
       {viewport && onViewportChange && (
         <Group label="Largura da tela">
           <ToolButton label="Largura total" pressed={!customSize && viewport === 'full'} onClick={() => onViewportChange('full')}>

@@ -41,7 +41,7 @@ Tamanhos: `pessoas/` 160 × 160 (avatares de até 80 px); `viagens/` 1600 × 900
 | viagens/bonito | [Rio de água cristalina em Mato Grosso do Sul](https://unsplash.com/photos/cZ3k8ZEcA-U) | Azzedine Rouichi |
 | cafe/cafe-coado | [Café passado no coador](https://unsplash.com/photos/qLFJ0uCF9oY) | Jannis Brandt |
 | produtos/caneca, produtos/caneca-p | [Caneca de cerâmica na mesa de madeira](https://unsplash.com/photos/n42ogaQn32o) | Annie Spratt |
-| produtos/mochila, produtos/mochila-p | [Mochila cinza](https://unsplash.com/photos/S1mSsru32QM) | Yucel M |
+| produtos/mochila, produtos/mochila-p | [Mochila verde perto da parede](https://unsplash.com/photos/6hpJZcqWt4I) | Haupes |
 | produtos/oculos-de-sol, produtos/oculos-de-sol-p | [Óculos de sol de armação dourada](https://unsplash.com/photos/1-nx1QR5dTE) | charlesdeluvio |
 | produtos/relogio, produtos/relogio-p | [Relógio de pulseira de couro](https://unsplash.com/photos/xfNeB1stZ_0) | Jaelynn Castillo |
 | produtos/camiseta-azul-anil-frente (e `-p`) | [Camiseta azul-marinho em fundo branco](https://unsplash.com/photos/2wA3pDt4M_4) | Or Hakim |
@@ -87,3 +87,6 @@ Escolhidas em 23/11/2026 para as cenas das animações e dos componentes (fundos
 | premium/retrato-rafael | Retrato de homem em preto e branco | `1587397845856-e6cf49176c70` | 800 × 1000 |
 | premium/retrato-caio | Retrato de homem sorrindo, em estúdio | `1614276101470-329e78630ece` | 800 × 1000 |
 | premium/retrato-leo | Retrato de jovem de cabelo ondulado | `1740102074295-c13fae3e4f8a` | 800 × 1000 |
+| lugares/balcao-pagamento | Cliente pagando pelo celular no balcão de uma loja | `1556742049-0cfed4f6a45d` | 1400 × 1000 |
+| lugares/estoque-tablet | Lojistas conferindo o estoque num tablet | `1648824572347-517357c9c44e` | 1400 × 1000 |
+| premium/lago-alpino-noite | A mesma foto do lago alpino, escurecida e com estrelas (feita a partir de premium/lago-alpino) | `1603979649806-5299879db16b` | 1600 px |

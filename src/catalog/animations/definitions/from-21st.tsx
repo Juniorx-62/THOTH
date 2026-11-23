@@ -234,7 +234,7 @@ const TRAIL_AREA = 'grid h-72 w-[min(560px,90vw)] max-w-full place-items-center 
 const TRAIL_TITLE = {
   p: 'px-6 text-center select-none',
   kicker: { text: 'Coleção 2027', className: 'block text-sm font-medium text-fg-muted' },
-  title: { text: 'Novidades', className: 'block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-4xl font-semibold tracking-tight text-transparent' },
+  title: { text: 'Novidades', className: 'block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-3xl font-semibold tracking-tight text-transparent sm:text-4xl' },
 }
 
 export const imageTrail = defineAnimation({

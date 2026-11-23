@@ -23,7 +23,7 @@ O repositório `DavidHDev/react-bits` usa **MIT + Commons Clause**: o código po
 | Letras em roleta · `letter-shuffle` | [Shuffle](https://reactbits.dev/text-animations/shuffle) | Motion: um rolo por letra, em cascata; repete com o mouse |
 | Texto de partículas · `particle-text` | [Particle Text](https://reactbits.dev/text-animations/particle-text) | Canvas 2D: pontos amostrados do texto com mola, afastados pelo mouse, espalhados no clique |
 | Texto que corre por uma curva · `curved-text` | [Curved Loop](https://reactbits.dev/text-animations/curved-loop) e [Text Loop](https://reactbits.dev/text-animations/text-loop) | SVG `textPath` com `startOffset` num laço de quadros; desacelera com o mouse |
-| Texto que segue o cursor · `text-trail` | [Text Cursor](https://reactbits.dev/text-animations/text-cursor) | Laço de quadros (corrente) e Web Animations (carimbo) |
+| Corrente de letras · `text-trail` | [Text Cursor](https://reactbits.dev/text-animations/text-cursor) | Laço de quadros (corrente) e Web Animations (carimbo) |
 | Faixas que aceleram com a rolagem · `velocity-marquee` | [Scroll Velocity](https://reactbits.dev/text-animations/scroll-velocity) | Motion (`useScroll`, `useVelocity`, `useAnimationFrame`) |
 | Título com foto nas letras · `photo-heading` | [Masked Heading](https://reactbits.dev/text-animations/masked-heading) | Motion + `background-clip: text` com foto de `public/fotos` |
 | Texto em ASCII · `ascii-text` | [ASCII Text](https://reactbits.dev/text-animations/ascii-text) | Canvas 2D (a referência usa three.js): amostragem por célula, onda e embaralhar sob o mouse |
@@ -97,7 +97,7 @@ Todos recriados do zero, sem three.js nem ogl ([decisão 0011](DECISIONS/0011-3d
 | Terminal com falhas · `faulty-terminal` | Faulty Terminal |
 | Aurora boreal · `aurora-shader` | Aurora |
 | Constelação de partículas · `particles` | Particles (Canvas 2D) |
-| Piscina de bolas · `ballpit` | Ballpit (Canvas 2D, física própria de círculos) |
+| Esferas de vidro · `ballpit` | Ballpit (Canvas 2D, física própria de círculos) |
 | Grade que se deforma · `grid-distortion` | Grid Distortion |
 | Forma desfocada · `shape-blur` | Shape Blur |
 | Parede em movimento · `grid-motion` | Grid Motion (DOM, na categoria Ao passar o mouse) |
@@ -162,6 +162,20 @@ Depois de ver os cards na vitrine, três problemas foram corrigidos:
 - **O mouse não acompanhava o cursor nos cards.** A prévia do card é reduzida com `transform: scale`, então `getBoundingClientRect()` volta pixels reduzidos e 17 peças liam o ponteiro em pixels do tamanho cheio. Elas agora dividem pela escala (`rect.width / offsetWidth`), como o Dot Grid e o Click Spark já faziam. Teste: a lente fica sob o cursor com a prévia a 0,61.
 - **Peças com cara de componente barato.** Cada efeito agora aparece dentro do componente que o usaria (`definitions/scenes.tsx`): fundos e cursores num destaque de landing escuro, com a logo do THOTH, título, botões e retratos; cursores sobre uma foto real; menus, interruptores e cartões sobre uma foto escurecida. A Lente de revelação, o reflexo de produto e a transição em pixels viraram cartões completos (legendas, preço, botão).
 - **Fotos genéricas.** 18 fotos novas em `public/fotos/premium/` (paisagens, produtos e retratos), com créditos em `public/fotos/CREDITOS.md`. A exportação de animações em CSS passou a levar as fotos usadas no estilo.
+
+## Cenários por peça e botão "Só o efeito" (23/11/2026)
+
+Depois de testar a vitrine, o fundo de foto igual atrás de cada peça foi retirado. No lugar:
+
+- **Cada efeito de passar o mouse ou de clique tem o seu cenário**, uma página que faz sentido para ele (`definitions/pages.tsx`): site de fotógrafo para o menu em camadas, página de produto para a mira, tela de configurações para o interruptor, gerenciador de arquivos para a pasta, tampa de notebook para o adesivo, celular para a ilha dinâmica, player de música para o controle elástico, entre outros. Cada página é desenhada em 640 × 400 e escalada para o palco, então fica igual no cartão e na página da peça.
+- **Botão "Cenário / Só o efeito"** na barra da prévia (só nas peças que têm cenário). "Só o efeito" mostra a peça sozinha no fundo da cor do tema, para validar o efeito sem nada em volta. A escolha fica salva (`previewScene` nas configurações) e vale para todas as peças.
+- **As peças ficaram mais completas por dentro**: a pasta tem folhas com texto e assinatura, o adesivo tem borda branca e a dobra exata do canto, os menus têm números, ícones e fotos, o Magic Bento tem gráfico, estoque e equipe de verdade, a lista infinita tem fotos e ações, a pilha na rolagem tem foto em cada cartão.
+- **Palavras que caem** agora podem ser arrastadas e jogadas de um lado para o outro (guardam a velocidade da mão, giram e batem nas paredes). **Cubos** seguem o mouse mesmo com ele fora da grade. **Painel de letras** mostra a hora de Brasília ao vivo, com segundos, em placas de duas metades que viram. **Foco que percorre as palavras** segue o mouse. **Piscina de bolas** virou **Esferas de vidro**. **Lente de revelação** mostra a mesma paisagem ao entardecer e à noite (`premium/lago-alpino-noite`, feita a partir da foto original).
+- **Texto centralizado** nas animações de texto e **sem seleção de texto** dentro das demonstrações (arrastar o mouse não marca mais as palavras).
+- **Os Ajustes** começam na altura da caixa da prévia, e não da barra de ferramentas.
+- **Modelos de tela (as 31 seções de site)** aparecem direto na página, sem a janela de 1280 × 720 com rolagem própria (`inline` na definição, `LayoutOnPage`): uma rolagem só, e os tamanhos tablet e celular são larguras reais. As abas de variação rolam de lado quando não cabem. A faixa de cookies fica no pé da loja de exemplo e o aviso "Escolhas salvas" some sozinho depois de 5 s, deixando só o botão de preferências. A linha central da linha do tempo volta ao rolar para cima. A foto da mochila foi trocada por uma que mostra a peça inteira (verde, de Haupes).
+- **Tela de erro** (`route-states.tsx`): título e explicação claros, três ações (tentar de novo, recarregar, voltar ao Início) e detalhes técnicos recolhíveis, com o endereço, a mensagem, o início da pilha e um botão para copiar.
+- Conferência: `node scripts/check-sizes.mjs` mede o conteúdo no palco (pequeno demais, cortado, fora do centro), `node scripts/check-images.mjs layouts` mede o corte e a ampliação das fotos nos modelos de tela e `node scripts/check-layouts.mjs` abre as seções de site em 375, 768 e 1280 px (console, rolagem lateral, abas cortadas, rolagem interna).
 
 ## O que falta
 

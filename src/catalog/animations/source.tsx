@@ -4,6 +4,7 @@ import type { AnimationDemoProps, AnimationParams, AnimationSource } from '../ty
 import { withDefaults, type LazySource } from './definitions/code-defaults'
 import { printTransition, printValue } from './print'
 import { loopOptions, useTimeline } from './runtime'
+import { useSceneMode } from './scene-mode'
 import { Specimen } from './specimen'
 
 /*
@@ -196,10 +197,17 @@ export interface FileSource<P> {
 export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, example }: FileSource<P>): AnimationSource {
   function FileDemo({ params, playing, iteration, loop: repeat }: AnimationDemoProps) {
     const lab = { ...(paused ? { [paused]: !playing } : {}), ...(loop ? { [loop]: repeat } : {}) }
-    const el = <Component key={iteration} {...(props(params) as P)} {...(stage?.(params) as P)} {...lab} />
-    return Frame ? <Frame params={params}>{el}</Frame> : el
+    // "Só o efeito": no scene and none of the staging props that fit the piece to it.
+    const bare = useSceneMode() === 'effect'
+    const el = <Component key={iteration} {...(props(params) as P)} {...(bare ? {} : (stage?.(params) as P))} {...lab} />
+    return Frame && !bare ? <Frame params={params}>{el}</Frame> : el
   }
-  return { Demo: FileDemo, code: (p) => withDefaults(source, props(p) as Record<string, unknown>), ...(example ? { example } : {}) } as AnimationSource
+  return {
+    Demo: FileDemo,
+    code: (p) => withDefaults(source, props(p) as Record<string, unknown>),
+    ...(example ? { example } : {}),
+    ...(Frame ? { hasScene: true } : {}),
+  } as AnimationSource
 }
 
 /* ----------------------------------------------------------------- repeat */

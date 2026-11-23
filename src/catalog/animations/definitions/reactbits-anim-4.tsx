@@ -1,7 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
-import { backdropScene } from './scenes'
+import { FILL, featuresScene, filesScene, menuPageScene, saasScene, teamScene } from './pages'
 import { ChromaGrid } from '../interactive/ChromaGrid'
 import { MagicBento } from '../interactive/MagicBento'
 import { GooeyNav } from '../interactive/GooeyNav'
@@ -35,7 +35,9 @@ export const chromaGrid = defineAnimation({
     count: { type: 'number', label: 'Cartões', min: 2, max: 6, step: 1 },
   },
   ...fromFile({ source: chromaGridSource, Component: ChromaGrid,
-    Frame: backdropScene('/fotos/premium/toquio-neon.webp'), props: (p) => ({ radius: Number(p.radius), count: Number(p.count) }) }),
+    Frame: teamScene,
+    stage: () => ({ className: FILL, count: 3 }),
+    props: (p) => ({ radius: Number(p.radius), count: Number(p.count) }) }),
   reference: { label: 'React Bits: Chroma Grid', url: 'https://reactbits.dev/components/chroma-grid' },
 })
 
@@ -58,7 +60,9 @@ export const magicBento = defineAnimation({
     strength: { type: 'number', label: 'Intensidade da borda', min: 0.2, max: 1, step: 0.05 },
   },
   ...fromFile({ source: magicBentoSource, Component: MagicBento,
-    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'), props: (p) => ({ glow: Number(p.glow), strength: Number(p.strength) }) }),
+    Frame: featuresScene,
+    stage: () => ({ className: FILL }),
+    props: (p) => ({ glow: Number(p.glow), strength: Number(p.strength) }) }),
   reference: { label: 'React Bits: Magic Bento', url: 'https://reactbits.dev/components/magic-bento' },
 })
 
@@ -80,7 +84,8 @@ export const gooeyNav = defineAnimation({
     goo: { type: 'number', label: 'Quanto gruda', min: 4, max: 24, step: 1 },
   },
   ...fromFile({ source: gooeyNavSource, Component: GooeyNav,
-    Frame: backdropScene('/fotos/premium/costa-turquesa.webp'), props: (p) => ({ goo: Number(p.goo) }) }),
+    Frame: saasScene,
+    props: (p) => ({ goo: Number(p.goo) }) }),
   reference: { label: 'React Bits: Gooey Nav', url: 'https://reactbits.dev/components/gooey-nav' },
 })
 
@@ -99,7 +104,9 @@ export const flowingMenu = defineAnimation({
   defaults: { duration: 0, delay: 0, easing: 'spring' },
   settings: [],
   ...fromFile({ source: flowingMenuSource, Component: FlowingMenu,
-    Frame: backdropScene('/fotos/premium/cidade-neon.webp'), props: () => ({}) }),
+    Frame: menuPageScene,
+    stage: () => ({ className: FILL }),
+    props: () => ({}) }),
   reference: { label: 'React Bits: Flowing Menu', url: 'https://reactbits.dev/components/flowing-menu' },
 })
 
@@ -123,7 +130,8 @@ export const folder = defineAnimation({
     open: { type: 'number', label: 'Abertura da frente', min: 20, max: 90, step: 5, unit: '°' },
   },
   ...fromFile({ source: folderSource, Component: Folder,
-    Frame: backdropScene('/fotos/premium/lago-alpino.webp'), props: (p) => ({ sheets: Number(p.sheets), open: Number(p.open) }) }),
+    Frame: filesScene,
+    props: (p) => ({ sheets: Number(p.sheets), open: Number(p.open) }) }),
   reference: { label: 'React Bits: Folder', url: 'https://reactbits.dev/components/folder' },
 })
 

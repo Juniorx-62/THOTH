@@ -415,7 +415,7 @@ const summarize = (p: CookiePrefs) => {
 
 const products = [
   { name: 'Caneca de cerâmica', price: 59.9, src: '/fotos/produtos/caneca.webp', alt: 'Caneca de cerâmica sobre uma mesa de madeira' },
-  { name: 'Mochila de lona', price: 219, src: '/fotos/produtos/mochila.webp', alt: 'Mochila cinza' },
+  { name: 'Mochila de lona', price: 219, src: '/fotos/produtos/mochila.webp', alt: 'Mochila verde-escura' },
   { name: 'Óculos de sol', price: 189.9, src: '/fotos/produtos/oculos-de-sol.webp', alt: 'Óculos de sol com armação dourada' },
   { name: 'Relógio de couro', price: 349, src: '/fotos/produtos/relogio.webp', alt: 'Relógio com pulseira de couro' },
 ]
@@ -427,6 +427,8 @@ export function BannerCookies() {
   const [mode, setMode] = useState<'banner' | 'prefs' | 'closed'>('banner')
   const [draft, setDraft] = useState<CookiePrefs>(NONE)
   const [saved, setSaved] = useState<CookiePrefs | null>(null)
+  // The 'saved' confirmation shows for a few seconds and goes away; the button to reopen stays.
+  const [showSaved, setShowSaved] = useState(false)
   const panelRef = useRef<HTMLElement>(null)
   const reopenRef = useRef<HTMLButtonElement>(null)
   const focusTo = useRef<'panel' | 'reopen' | null>(null)
@@ -440,15 +442,22 @@ export function BannerCookies() {
     }
   }, [mode])
 
+  useEffect(() => {
+    if (!showSaved) return
+    const t = setTimeout(() => setShowSaved(false), 5000)
+    return () => clearTimeout(t)
+  }, [showSaved])
+
   const save = (prefs: CookiePrefs) => {
     setSaved(prefs)
+    setShowSaved(true)
     setDraft(prefs)
     focusTo.current = 'reopen'
     setMode('closed')
   }
 
   return (
-    <div className="@container relative flex flex-col">
+    <div className="@container relative flex min-h-[700px] flex-col">
       <header className="border-b border-border">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 @3xl:px-8">
           <BrandMark name="Loja Maré" />
@@ -483,9 +492,9 @@ export function BannerCookies() {
         </ul>
       </section>
 
-      {/* Sticks to the bottom of the variation while it scrolls; never fixed to the window. */}
-      <div className="pointer-events-none sticky bottom-0 z-20 h-0">
-        <div className="absolute right-3 bottom-3 left-3 flex justify-end @xl:right-4 @xl:bottom-4 @xl:left-auto @xl:w-full @xl:max-w-md">
+      {/* Anchored to the foot of the store screen, like a real consent bar: it never covers the products. */}
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 @xl:inset-x-4 @xl:bottom-4">
+        <div className={cx('flex w-full', mode === 'closed' ? 'justify-start' : 'justify-end')}>
           <AnimatePresence mode="wait" initial={false}>
             {mode === 'closed' ? (
               <motion.div
@@ -494,14 +503,16 @@ export function BannerCookies() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: reduce ? 0 : 0.2, ease }}
-                className="pointer-events-auto flex w-full flex-col items-start gap-3 rounded-xl border border-border-strong bg-surface-overlay p-4 shadow-lg"
+                className="pointer-events-auto flex max-w-md flex-col items-start gap-2"
               >
-                <p role="status" className="flex items-start gap-2 text-sm">
-                  <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-                  <span>
-                    <strong className="font-medium">Escolhas salvas.</strong> {saved ? summarize(saved) : ''}
-                  </span>
-                </p>
+                {showSaved && (
+                  <p role="status" className="flex items-start gap-2 rounded-xl border border-border-strong bg-surface-overlay px-3.5 py-2.5 text-sm shadow-lg">
+                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                    <span>
+                      <strong className="font-medium">Escolhas salvas.</strong> {saved ? summarize(saved) : ''}
+                    </span>
+                  </p>
+                )}
                 <Button
                   ref={(el) => {
                     reopenRef.current = el
@@ -540,7 +551,11 @@ export function BannerCookies() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: reduce ? 0 : 0.2, ease }}
-                className="pointer-events-auto flex w-full flex-col gap-4 rounded-xl border border-border-strong bg-surface-overlay p-4 shadow-xl @md:p-5"
+                className={cx(
+                  'pointer-events-auto flex w-full flex-col gap-4 rounded-xl border border-border-strong bg-surface-overlay p-4 shadow-xl @md:p-5',
+                  // The first notice is a bar across the foot of the store; choosing by category opens a card.
+                  mode === 'prefs' ? 'max-w-md' : '@3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:gap-8',
+                )}
               >
                 <div className="flex items-start gap-3">
                   <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-fg-muted">
@@ -584,7 +599,7 @@ export function BannerCookies() {
                   </ul>
                 )}
 
-                <div className="flex flex-wrap gap-2">
+                <div className={cx('flex flex-wrap gap-2', mode !== 'prefs' && 'shrink-0')}>
                   {mode === 'prefs' ? (
                     <>
                       <Button onClick={() => save(draft)}>Salvar escolhas</Button>
@@ -629,7 +644,7 @@ export default function AnnouncementBannersLayout() {
       variants={[
         { id: 'anuncio', label: 'Faixa de anúncio', description: 'Faixa no topo da página com novidade, link e contagem regressiva; ao fechar, um botão mostra o aviso de novo.', Component: BannerAnnouncement },
         { id: 'evento', label: 'Cartão de evento', description: 'Data em destaque, local, palestrantes e vagas; a inscrição valida nome e e-mail e diminui as vagas.', Component: BannerEvent },
-        { id: 'cookies', label: 'Cookies', description: 'Painel no canto da loja de exemplo: aceitar, recusar os opcionais ou escolher por categoria, com as escolhas revisáveis.', Component: BannerCookies },
+        { id: 'cookies', label: 'Cookies', description: 'Faixa no pé da loja de exemplo: aceitar, recusar os opcionais ou escolher por categoria num cartão, com as escolhas revisáveis.', Component: BannerCookies },
       ]}
     />
   )

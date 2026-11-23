@@ -22,7 +22,7 @@ export const FILL_SCENE = 'aspect-auto! size-full! max-w-none! rounded-none! bor
 type SceneFrame = ComponentType<{ params: AnimationParams; children: ReactNode }>
 
 const FRAME =
-  'relative isolate @container aspect-[16/10] w-full max-w-[560px] overflow-hidden rounded-2xl bg-[#08090c] shadow-xl ring-1 ring-white/10'
+  'relative isolate @container aspect-[16/10] w-full max-w-[820px] overflow-hidden rounded-2xl bg-[#08090c] shadow-xl ring-1 ring-white/10'
 
 /** An effect behind the copy of a hero (the effect is the Frame's child). */
 export function heroScene(copy?: HeroCopyProps): SceneFrame {
@@ -56,16 +56,3 @@ export function photoScene(src: string, copy?: HeroCopyProps, position = 'center
 
 /** What an effect that takes children gets in a photo scene: the fill classes and the hero copy. */
 export const photoStage = (copy?: HeroCopyProps) => ({ className: FILL_SCENE, children: <HeroCopy {...copy} /> })
-
-/** A dimmed real photo behind a component that has its own look (a menu, a switch, a card): it reads as part of a page. */
-export function backdropScene(src: string, position = 'center'): SceneFrame {
-  return function BackdropSceneFrame({ children }) {
-    return (
-      <div data-theme="dark" className={FRAME}>
-        <img src={src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 via-black/45 to-black/70" />
-        <div className="absolute inset-0 grid place-items-center p-4">{children}</div>
-      </div>
-    )
-  }
-}

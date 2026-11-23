@@ -40,7 +40,8 @@ export function Spotlight({
   } as CSSProperties
 
   return (
-    <div className={`grid grid-cols-2 gap-3 ${className}`}>
+    // Two columns when there is room (up to 21rem), one column on small phones, so no title is broken in the middle of a word.
+    <div className={`grid w-full max-w-[21rem] grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] justify-items-center gap-3 ${className}`}>
       {items.map((title) => (
         <div key={title} onPointerMove={track} style={style} className="group relative h-24 w-40 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated p-3">
           <span
@@ -51,7 +52,7 @@ export function Spotlight({
               background: 'radial-gradient(var(--size) circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%)',
             }}
           />
-          <span className="relative text-sm font-medium text-fg">{title}</span>
+          <span className="relative text-sm font-medium wrap-break-word text-fg">{title}</span>
         </div>
       ))}
     </div>

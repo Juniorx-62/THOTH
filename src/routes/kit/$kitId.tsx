@@ -55,7 +55,7 @@ function KitDetailPage() {
             <Link
               to="/kit"
               search={{ group: item.group }}
-              className="inscription inline-flex w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
+              className="inscription inline-flex min-h-6 w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
             >
               {group && <HugeiconsIcon icon={group.icon} className="size-3" aria-hidden />}
               Kit HTML · {group?.name ?? item.group}

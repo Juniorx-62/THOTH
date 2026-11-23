@@ -1,7 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
-import { backdropScene } from './scenes'
+import { FILL_BARE, phoneScene, settingsScene } from './pages'
 import { MaskReveal } from '../interactive/MaskReveal'
 import { SpringSwitch } from '../interactive/SpringSwitch'
 import { DynamicIsland } from '../interactive/DynamicIsland'
@@ -21,9 +21,9 @@ export const maskReveal = defineAnimation({
   id: 'mask-reveal',
   name: 'Lente de revelação',
   description:
-    'Duas fotos empilhadas: a segunda só aparece dentro de uma janela redonda que segue o mouse com um atraso suave e cresce quando ele chega. A janela é um clip-path escrito direto no DOM, sem estado do React.',
+    'A mesma paisagem em dois momentos: o entardecer e, dentro de uma janela redonda que segue o mouse com um atraso suave e cresce quando ele chega, a noite com estrelas, no mesmo enquadramento. A janela é um clip-path escrito direto no DOM, sem estado do React.',
   category: 'hover',
-  tags: ['máscara', 'revelar', 'lente', 'clip-path', 'foto', 'mouse'],
+  tags: ['máscara', 'revelar', 'lente', 'clip-path', 'foto', 'mouse', 'dia e noite'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
@@ -56,7 +56,9 @@ export const springSwitch = defineAnimation({
     damping: { type: 'number', label: 'Amortecimento', min: 8, max: 40, step: 1 },
   },
   ...fromFile({ source: springSwitchSource, Component: SpringSwitch,
-    Frame: backdropScene('/fotos/premium/toquio-neon.webp'), props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
+    Frame: settingsScene,
+    stage: () => ({ className: FILL_BARE }),
+    props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
 })
 
 const dynamicIslandSource = lazySource(() => import('../interactive/DynamicIsland.tsx?raw'))
@@ -79,7 +81,9 @@ export const dynamicIsland = defineAnimation({
     damping: { type: 'number', label: 'Amortecimento', min: 12, max: 50, step: 1 },
   },
   ...fromFile({ source: dynamicIslandSource, Component: DynamicIsland,
-    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'), props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
+    Frame: phoneScene,
+    stage: () => ({ className: 'w-full! border-0! bg-transparent! p-0! gap-3!' }),
+    props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
 })
 
 export const afterAudit = [maskReveal, springSwitch, dynamicIsland]

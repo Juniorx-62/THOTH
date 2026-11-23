@@ -97,7 +97,7 @@ const seed: Order[] = [
     date: '10/11/2026',
     status: 'awaiting',
     headline: 'Pague o boleto até 16/11 para garantir o pedido',
-    items: [{ name: 'Mochila Trilha 25 L', detail: 'Grafite', qty: 1, price: 289.9, photo: '/fotos/produtos/mochila-p.webp' }],
+    items: [{ name: 'Mochila Trilha 25 L', detail: 'Verde-musgo', qty: 1, price: 289.9, photo: '/fotos/produtos/mochila-p.webp' }],
     shipping: 18.9,
     payment: { icon: ReceiptDollarIcon, text: 'Boleto bancário, vence em 16/11/2026' },
     address: ADDRESS,

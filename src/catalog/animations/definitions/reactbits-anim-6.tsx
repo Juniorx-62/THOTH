@@ -1,7 +1,8 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
-import { backdropScene } from './scenes'
+import { FILL, agencyScene, dashScene, portfolioScene, studioScene } from './pages'
+import { FILL_SCENE, heroScene } from './scenes'
 import { StaggeredMenu } from '../interactive/StaggeredMenu'
 import { BubbleMenu } from '../interactive/BubbleMenu'
 import { CardNav } from '../interactive/CardNav'
@@ -42,7 +43,9 @@ export const staggeredMenu = defineAnimation({
     },
   },
   ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu,
-    Frame: backdropScene('/fotos/premium/lago-dolomitas.webp'), props: (p) => ({ stagger: Number(p.stagger), side: p.side === 'left' ? ('left' as const) : ('right' as const) }) }),
+    Frame: studioScene,
+    stage: () => ({ className: FILL }),
+    props: (p) => ({ stagger: Number(p.stagger), side: p.side === 'left' ? ('left' as const) : ('right' as const) }) }),
   reference: { label: 'React Bits: Staggered Menu', url: 'https://reactbits.dev/components/staggered-menu' },
 })
 
@@ -64,7 +67,9 @@ export const bubbleMenu = defineAnimation({
     stagger: { type: 'number', label: 'Intervalo entre bolhas', min: 0, max: 0.3, step: 0.01, unit: 's' },
   },
   ...fromFile({ source: bubbleMenuSource, Component: BubbleMenu,
-    Frame: backdropScene('/fotos/premium/costa-turquesa.webp'), props: (p) => ({ stagger: Number(p.stagger) }) }),
+    Frame: portfolioScene,
+    stage: () => ({ className: FILL }),
+    props: (p) => ({ stagger: Number(p.stagger) }) }),
   reference: { label: 'React Bits: Bubble Menu', url: 'https://reactbits.dev/components/bubble-menu' },
 })
 
@@ -86,7 +91,9 @@ export const cardNav = defineAnimation({
     stagger: { type: 'number', label: 'Intervalo entre cartões', min: 0, max: 0.3, step: 0.01, unit: 's' },
   },
   ...fromFile({ source: cardNavSource, Component: CardNav,
-    Frame: backdropScene('/fotos/premium/cidade-neon.webp'), props: (p) => ({ stagger: Number(p.stagger) }) }),
+    Frame: agencyScene,
+    stage: () => ({ className: 'h-[268px]! w-[min(580px,100%)]! border-0! bg-transparent!' }),
+    props: (p) => ({ stagger: Number(p.stagger) }) }),
   reference: { label: 'React Bits: Card Nav', url: 'https://reactbits.dev/components/card-nav' },
 })
 
@@ -121,7 +128,8 @@ export const infiniteScroll = defineAnimation({
   ...fromFile({
     source: infiniteScrollSource,
     Component: InfiniteScroll,
-    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'),
+    Frame: dashScene,
+    stage: () => ({ className: 'w-full!' }),
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'down' ? ('down' as const) : ('up' as const), slowOnHover: Boolean(p.slowOnHover) }),
     paused: 'paused',
   }),
@@ -134,19 +142,23 @@ export const gridMotion = defineAnimation({
   id: 'grid-motion',
   name: 'Parede em movimento',
   description:
-    'Uma parede inclinada de blocos cujas fileiras deslizam para lados opostos conforme o mouse se move, cada uma com seu atraso, como uma onda. Decoração para fundos de portfólio.',
+    'Uma parede inclinada de fotos, com legenda, cujas fileiras deslizam para lados opostos conforme o mouse se move, cada uma com seu atraso, como uma onda; alguns blocos são só tipografia. Decoração para fundos de portfólio e de páginas de apresentação.',
   category: 'hover',
   tags: ['parede', 'grade', 'fileiras', 'inclinada', 'grid motion', 'mouse'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'standard', travel: 90, follow: 0.08 },
+  defaults: { duration: 0, delay: 0, easing: 'standard', travel: 110, follow: 0.08 },
   settings: [],
   controls: {
-    travel: { type: 'number', label: 'Quanto desliza', min: 20, max: 200, step: 5, unit: 'px' },
+    travel: { type: 'number', label: 'Quanto desliza', min: 20, max: 240, step: 5, unit: 'px' },
     follow: { type: 'number', label: 'Rapidez de resposta', min: 0.02, max: 0.3, step: 0.01 },
   },
-  ...fromFile({ source: gridMotionSource, Component: GridMotion, props: (p) => ({ travel: Number(p.travel), follow: Number(p.follow) }) }),
+  ...fromFile({ source: gridMotionSource, Component: GridMotion,
+    // In the scene the wall is the background of a portfolio page.
+    Frame: heroScene({ eyebrow: 'Portfólio 2026', title: 'Trabalhos que se movem com você', text: 'Passe o mouse e a parede acompanha.', primary: 'Ver os projetos', secondary: 'Falar com a gente' }),
+    stage: () => ({ className: FILL_SCENE }),
+    props: (p) => ({ travel: Number(p.travel), follow: Number(p.follow) }) }),
   reference: { label: 'React Bits: Grid Motion', url: 'https://reactbits.dev/backgrounds/grid-motion' },
 })
 

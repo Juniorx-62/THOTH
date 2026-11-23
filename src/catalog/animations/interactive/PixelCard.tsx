@@ -131,7 +131,7 @@ export function PixelCard({
       className={`relative isolate grid min-h-44 w-[min(320px,100%)] max-w-full place-items-center overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated p-6 text-center outline-offset-4 ${className}`}
     >
       <canvas ref={canvas} aria-hidden className="absolute inset-0 -z-10 size-full text-primary" />
-      <div>{children}</div>
+      <div className="flex size-full flex-col items-center justify-center">{children}</div>
     </div>
   )
 }

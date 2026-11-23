@@ -1,7 +1,6 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
-import { backdropScene } from './scenes'
 import { DecayCard } from '../interactive/DecayCard'
 import { FluidGlass } from '../interactive/FluidGlass'
 import { DomeGallery } from '../interactive/DomeGallery'
@@ -54,7 +53,7 @@ export const fluidGlass = defineAnimation({
     refraction: { type: 'number', label: 'Quanto dobra', min: 0, max: 80, step: 2, unit: 'px' },
   },
   ...fromFile({ source: fluidGlassSource, Component: FluidGlass,
-    Frame: backdropScene('/fotos/premium/lago-dolomitas.webp'), props: (p) => ({ size: Number(p.size), refraction: Number(p.refraction) }) }),
+    props: (p) => ({ size: Number(p.size), refraction: Number(p.refraction) }) }),
   reference: { label: 'React Bits: Fluid Glass', url: 'https://reactbits.dev/components/fluid-glass' },
 })
 
@@ -70,11 +69,11 @@ export const domeGallery = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'drag',
-  defaults: { duration: 0, delay: 0, easing: 'linear', count: 36, radius: 190, autoRotate: true },
+  defaults: { duration: 0, delay: 0, easing: 'linear', count: 48, radius: 210, autoRotate: true },
   settings: [],
   controls: {
     count: { type: 'number', label: 'Blocos', min: 12, max: 80, step: 2 },
-    radius: { type: 'number', label: 'Raio do globo', min: 110, max: 240, step: 5, unit: 'px' },
+    radius: { type: 'number', label: 'Raio do globo', min: 110, max: 260, step: 5, unit: 'px' },
     autoRotate: { type: 'boolean', label: 'Girar sozinho' },
   },
   ...fromFile({ source: domeGallerySource, Component: DomeGallery, props: (p) => ({ count: Number(p.count), radius: Number(p.radius), autoRotate: Boolean(p.autoRotate) }) }),

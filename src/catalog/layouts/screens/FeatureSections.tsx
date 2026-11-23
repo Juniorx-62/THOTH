@@ -446,7 +446,7 @@ const storeFeatures: Array<{ id: StoreFeatureId; icon: IconSvgElement; title: st
 
 const stockItems = [
   { name: 'Caneca de cerâmica', src: '/fotos/produtos/caneca-p.webp', store: 7, site: 7 },
-  { name: 'Mochila de lona cinza', src: '/fotos/produtos/mochila-p.webp', store: 3, site: 3 },
+  { name: 'Mochila de lona verde', src: '/fotos/produtos/mochila-p.webp', store: 3, site: 3 },
   { name: 'Relógio com pulseira de couro', src: '/fotos/produtos/relogio-p.webp', store: 0, site: 0 },
   { name: 'Óculos de sol dourado', src: '/fotos/produtos/oculos-de-sol-p.webp', store: 12, site: 12 },
 ]

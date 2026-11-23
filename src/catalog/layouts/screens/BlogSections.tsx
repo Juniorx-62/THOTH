@@ -49,7 +49,7 @@ const photos = {
     alt: 'Caneca de cerâmica numa mesa de madeira',
     thumb: { src: '/fotos/produtos/caneca-p.webp', width: 160, height: 160 },
   },
-  mochila: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila cinza', thumb: { src: '/fotos/produtos/mochila-p.webp', width: 160, height: 160 } },
+  mochila: { src: '/fotos/produtos/mochila.webp', width: 600, height: 450, alt: 'Mochila verde-escura', thumb: { src: '/fotos/produtos/mochila-p.webp', width: 160, height: 160 } },
   oculos: {
     src: '/fotos/produtos/oculos-de-sol.webp',
     width: 600,

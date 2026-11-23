@@ -145,6 +145,8 @@ export const MARKDOWN_FIELDS = {
     code: 'lido',
     html: 'ignorado',
     example: 'ignorado',
+    // Only the demo's staging in the lab (a scene around the piece): never in the code.
+    hasScene: 'ignorado',
     reference: 'ignorado',
   } satisfies Coverage<AnimationDefinition>,
   layout: {
@@ -158,6 +160,8 @@ export const MARKDOWN_FIELDS = {
     grid: 'lido',
     Component: 'ignorado',
     files: 'lido',
+    // How the lab frames the screen (on the page or in a window): nothing for whoever copies it.
+    inline: 'ignorado',
   } satisfies Coverage<LayoutDefinition>,
   kitItem: {
     id: 'lido',

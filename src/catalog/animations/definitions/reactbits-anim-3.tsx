@@ -57,20 +57,20 @@ const ballpitSource = lazySource(() => import('../interactive/Ballpit.tsx?raw'))
 
 export const ballpit = defineAnimation({
   id: 'ballpit',
-  name: 'Piscina de bolas',
+  name: 'Esferas de vidro',
   description:
-    'Bolas coloridas caem, quicam nas paredes e umas nas outras e se empilham, e o mouse as empurra como uma mão na água. A física é um solucionador de círculos escrito no próprio arquivo, sem biblioteca.',
+    'Esferas de vidro translúcido, nas cores do tema, caem, quicam e se acomodam numa pilha baixa; o mouse as afasta como uma mão passando sobre a água. Dá profundidade a um fundo sem esconder o conteúdo. A física é um solucionador de círculos escrito no próprio arquivo, sem biblioteca.',
   category: 'ambient',
-  tags: ['bolas', 'física', 'gravidade', 'colisão', 'canvas', 'ballpit'],
+  tags: ['esferas', 'vidro', 'física', 'gravidade', 'colisão', 'canvas', 'ballpit'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'timeline',
   gestures: ['hover'],
   continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', count: 40, gravity: 0.35, bounce: 0.6 },
+  defaults: { duration: 0, delay: 0, easing: 'linear', count: 26, gravity: 0.35, bounce: 0.55 },
   settings: [],
   controls: {
-    count: { type: 'number', label: 'Bolas', min: 10, max: 100, step: 5 },
+    count: { type: 'number', label: 'Esferas', min: 8, max: 100, step: 5 },
     gravity: { type: 'number', label: 'Gravidade', min: 0, max: 1, step: 0.05 },
     bounce: { type: 'number', label: 'Quique', min: 0, max: 0.95, step: 0.05 },
   },

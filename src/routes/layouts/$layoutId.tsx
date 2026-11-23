@@ -16,6 +16,7 @@ import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { CopyForAi } from '~/features/library/CopyForAi'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
+import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
 import { componentsUsedBy } from '~/features/layouts/parts-used'
 import { useMediaMatch } from '~/lib/use-media-query'
 import { cn } from '~/lib/utils'
@@ -92,7 +93,9 @@ function LayoutDetail() {
         </span>
       </PreviewToolbar>
       <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
-        {viewport ? (
+        {def.inline ? (
+          <LayoutOnPage Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} />
+        ) : viewport ? (
           <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} />
         ) : (
           // Same box as LayoutFrame at 720 px of height: 375 wide on phones, 768 on tablets, 1280 above.

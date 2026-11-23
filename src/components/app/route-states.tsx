@@ -1,8 +1,8 @@
 import { Link, useRouter, type ErrorComponentProps } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Alert02Icon, CompassIcon, UndoIcon } from '@hugeicons/core-free-icons'
-import { Button, EmptyState, Spinner, buttonClasses } from '~/components/ui'
+import { Alert02Icon, ArrowDown01Icon, CompassIcon, Home01Icon, RefreshIcon, UndoIcon } from '@hugeicons/core-free-icons'
+import { Button, CopyButton, EmptyState, Spinner, buttonClasses } from '~/components/ui'
 
 export function NotFound() {
   return (
@@ -81,39 +81,73 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
       </div>
     )
   }
+  const where = typeof window === 'undefined' ? router.state.location.href : window.location.href
+  // First lines of the stack: enough to say where it broke without filling the screen.
+  const stack = error instanceof Error && error.stack ? error.stack.split('\n').slice(0, 8).join('\n') : ''
+  const report = [`Página: ${where}`, `Erro: ${message}`, stack && `\n${stack}`].filter(Boolean).join('\n')
   return (
-    <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
-      <EmptyState
-        icon={<HugeiconsIcon icon={Alert02Icon} aria-hidden className="text-error" />}
-        title="Algo deu errado ao abrir esta página"
-        description={
-          <>
-            <span className="mb-2 block">
-              Seus dados estão seguros: eles ficam guardados neste navegador e não foram afetados. Clique em Tentar de novo ou volte para o Início.
-            </span>
-            <code className="block rounded-md border border-border bg-background-subtle px-2 py-1.5 text-left font-mono text-xs break-words text-error">
-              {message}
-            </code>
-          </>
-        }
-        actions={
-          <>
-            <Button
-              variant="secondary"
-              leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden className="size-4" />}
-              onClick={() => {
-                reset()
-                void router.invalidate()
-              }}
-            >
-              Tentar de novo
-            </Button>
-            <Link to="/" className={buttonClasses('ghost', 'md')}>
-              Voltar para o Início
-            </Link>
-          </>
-        }
-      />
+    <div className="mx-auto flex min-h-[60dvh] w-full max-w-xl items-center px-4 py-10">
+      <section aria-labelledby="route-error-title" className="flex w-full flex-col gap-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+        <div className="flex items-start gap-4">
+          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-xl bg-error/12 text-error ring-1 ring-error/25">
+            <HugeiconsIcon icon={Alert02Icon} className="size-6" />
+          </span>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <h1 id="route-error-title" className="text-xl font-semibold tracking-tight text-balance text-fg">
+              Algo deu errado ao abrir esta página
+            </h1>
+            <p className="text-base text-fg-muted">
+              A página não carregou como deveria. Seus dados estão seguros: ficam guardados neste navegador e não foram afetados.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="primary"
+            leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden className="size-4" />}
+            onClick={() => {
+              reset()
+              void router.invalidate()
+            }}
+          >
+            Tentar de novo
+          </Button>
+          <Button variant="secondary" leftIcon={<HugeiconsIcon icon={RefreshIcon} aria-hidden className="size-4" />} onClick={() => window.location.reload()}>
+            Recarregar a página
+          </Button>
+          <Link to="/" className={buttonClasses('ghost', 'md')}>
+            <HugeiconsIcon icon={Home01Icon} aria-hidden className="size-4" />
+            Voltar para o Início
+          </Link>
+        </div>
+
+        <details className="group rounded-xl border border-border bg-background-subtle">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-fg outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+            Detalhes técnicos
+            <HugeiconsIcon icon={ArrowDown01Icon} aria-hidden className="size-4 text-fg-subtle transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="flex flex-col gap-3 border-t border-border p-4">
+            <dl className="m-0 flex flex-col gap-2 text-sm">
+              <div className="flex flex-col gap-0.5">
+                <dt className="text-xs text-fg-subtle">Página</dt>
+                <dd className="m-0 font-mono text-xs break-all text-fg-muted">{where}</dd>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <dt className="text-xs text-fg-subtle">O que o navegador disse</dt>
+                <dd className="m-0 font-mono text-xs break-words text-error">{message}</dd>
+              </div>
+            </dl>
+            {stack && (
+              <pre className="m-0 max-h-40 overflow-auto rounded-lg border border-border bg-background p-3 font-mono text-2xs leading-relaxed whitespace-pre-wrap text-fg-subtle">{stack}</pre>
+            )}
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs text-fg-subtle">Se o erro continuar, copie e envie estes detalhes.</span>
+              <CopyButton value={report} label="Copiar detalhes" showLabel size="sm" variant="secondary" />
+            </div>
+          </div>
+        </details>
+      </section>
     </div>
   )
 }

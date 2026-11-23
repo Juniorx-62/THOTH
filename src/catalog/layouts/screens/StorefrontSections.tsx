@@ -59,7 +59,7 @@ const P = '/fotos/produtos/'
 const products: Product[] = [
   { id: 'camiseta-azul', name: 'Camiseta Essencial Azul-anil', category: 'roupas', price: 129.9, image: `${P}camiseta-azul-anil-frente.webp`, width: 1000, height: 1000, thumb: `${P}camiseta-azul-anil-frente-p.webp`, alt: 'Camiseta azul-anil estendida, vista de frente', sizes: { PP: 0, P: 4, M: 9, G: 2, GG: 3 } },
   { id: 'camiseta-areia', name: 'Camiseta Essencial Areia', category: 'roupas', price: 129.9, image: `${P}camiseta-areia-frente.webp`, width: 1000, height: 1000, thumb: `${P}camiseta-areia-frente-p.webp`, alt: 'Camiseta cor de areia estendida, vista de frente', sizes: { PP: 2, P: 5, M: 0, G: 6, GG: 1 } },
-  { id: 'mochila', name: 'Mochila Trilha 25 L', category: 'acessorios', price: 289.9, image: `${P}mochila.webp`, width: 600, height: 450, thumb: `${P}mochila-p.webp`, alt: 'Mochila cinza com bolso frontal', stock: 6 },
+  { id: 'mochila', name: 'Mochila Trilha 25 L', category: 'acessorios', price: 289.9, image: `${P}mochila.webp`, width: 600, height: 450, thumb: `${P}mochila-p.webp`, alt: 'Mochila verde-escura com bolso frontal', stock: 6 },
   { id: 'camiseta-cinza', name: 'Camiseta Essencial Cinza mescla', category: 'roupas', price: 119.9, image: `${P}camiseta-cinza-frente.webp`, width: 1000, height: 1000, thumb: `${P}camiseta-cinza-frente-p.webp`, alt: 'Camiseta cinza mescla estendida, vista de frente', sizes: { PP: 3, P: 8, M: 12, G: 7, GG: 0 } },
   { id: 'oculos', name: 'Óculos de sol Horizonte', category: 'acessorios', price: 199.9, image: `${P}oculos-de-sol.webp`, width: 600, height: 450, thumb: `${P}oculos-de-sol-p.webp`, alt: 'Óculos de sol redondos de armação dourada', stock: 11 },
   { id: 'camiseta-ampla', name: 'Camiseta Ampla Azul-anil', category: 'roupas', price: 149.9, image: `${P}camiseta-azul-anil-no-corpo.webp`, width: 1000, height: 1000, thumb: `${P}camiseta-azul-anil-no-corpo-p.webp`, alt: 'Homem vestindo a camiseta ampla azul-anil', sizes: { PP: 0, P: 3, M: 5, G: 4, GG: 2 }, isNew: true },
@@ -666,7 +666,7 @@ const kitProducts = [
   { id: 'coador', name: 'Coador de cerâmica', price: 89.9, thumb: '/fotos/cafe/cafe-coado.webp', width: 1200, height: 900, alt: 'Café passando no coador de cerâmica' },
   { id: 'camiseta', name: 'Camiseta Essencial Areia, M', price: 129.9, thumb: `${P}camiseta-areia-frente-p.webp`, width: 240, height: 240, alt: 'Camiseta cor de areia dobrada' },
   { id: 'oculos', name: 'Óculos de sol Horizonte', price: 199.9, thumb: `${P}oculos-de-sol-p.webp`, width: 160, height: 160, alt: 'Óculos de sol de armação dourada' },
-  { id: 'mochila', name: 'Mochila Trilha 25 L', price: 289.9, thumb: `${P}mochila-p.webp`, width: 160, height: 160, alt: 'Mochila cinza com bolso frontal' },
+  { id: 'mochila', name: 'Mochila Trilha 25 L', price: 289.9, thumb: `${P}mochila-p.webp`, width: 160, height: 160, alt: 'Mochila verde-escura com bolso frontal' },
   { id: 'relogio', name: 'Relógio Clássico', price: 349.9, thumb: `${P}relogio-p.webp`, width: 160, height: 160, alt: 'Relógio de pulseira de couro' },
 ]
 const kitById = (id: string) => kitProducts.find((k) => k.id === id)!

@@ -8,7 +8,7 @@ export interface FocusWordsProps {
   interval?: number
   /** Blur on the words out of focus, in px. */
   blur?: number
-  /** Follows the mouse instead of moving on its own. */
+  /** Never moves on its own: the focus only goes where the mouse is. */
   manual?: boolean
   /** Holds the focus where it is. */
   paused?: boolean
@@ -17,10 +17,11 @@ export interface FocusWordsProps {
 
 /**
  * A sentence whose words sit out of focus while a frame of four corners moves
- * from one word to the next and brings it into focus. With `manual`, the
- * focus follows the mouse (and the keyboard focus never needs it: the text is
- * plain text for screen readers). With reduced motion nothing is blurred and
- * the frame jumps instead of gliding.
+ * from one word to the next and brings it into focus. It moves on its own, and
+ * as soon as the mouse is over the area the focus follows the mouse (the word
+ * nearest to it) until the mouse leaves; with `manual` it never moves alone.
+ * The text is plain text for screen readers. With reduced motion nothing is
+ * blurred and the frame jumps instead of gliding.
  */
 export function FocusWords({
   text = 'Foco no que importa',
@@ -36,10 +37,13 @@ export function FocusWords({
   const [box, setBox] = useState({ x: 0, y: 0, w: 0, h: 0 })
   const root = useRef<HTMLParagraphElement>(null)
   const refs = useRef<Array<HTMLSpanElement | null>>([])
+  const inside = useRef(false)
 
   useEffect(() => {
     if (manual || paused || words.length < 2) return
-    const t = setInterval(() => setActive((i) => (i + 1) % words.length), interval)
+    const t = setInterval(() => {
+      if (!inside.current) setActive((i) => (i + 1) % words.length)
+    }, interval)
     return () => clearInterval(t)
   }, [manual, paused, interval, words.length])
 
@@ -55,8 +59,31 @@ export function FocusWords({
     return () => ro.disconnect()
   }, [active, text, words.length])
 
+  /** The focus goes to the word nearest to the mouse (the scale of a reduced card is undone). */
+  const follow = (e: React.PointerEvent) => {
+    const el = root.current
+    if (!el || e.pointerType !== 'mouse') return
+    const r = el.getBoundingClientRect()
+    const k = r.width / (el.offsetWidth || r.width)
+    const x = (e.clientX - r.left) / k
+    const y = (e.clientY - r.top) / k
+    inside.current = true
+    let best = 0
+    let near = Infinity
+    refs.current.forEach((w, i) => {
+      if (!w) return
+      const d = Math.hypot(x - (w.offsetLeft + w.offsetWidth / 2), (y - (w.offsetTop + w.offsetHeight / 2)) * 2)
+      if (d < near) {
+        near = d
+        best = i
+      }
+    })
+    setActive(best)
+  }
+
   const corner = 'absolute size-3 border-primary-emphasis'
   return (
+    <div onPointerMove={follow} onPointerLeave={() => (inside.current = false)} className="grid min-h-44 w-full place-items-center">
     <p ref={root} className={`relative flex flex-wrap justify-center gap-x-4 gap-y-2 text-3xl font-semibold tracking-tight text-fg select-none ${className}`}>
       <span className="sr-only">{text}</span>
       {words.map((word, i) => (
@@ -66,7 +93,6 @@ export function FocusWords({
           ref={(el) => {
             refs.current[i] = el
           }}
-          onPointerEnter={() => manual && setActive(i)}
           animate={{ filter: reduce || i === active ? 'blur(0px)' : `blur(${blur}px)`, opacity: i === active ? 1 : 0.55 }}
           transition={{ duration: reduce ? 0 : 0.4 }}
           className="relative px-1"
@@ -87,5 +113,6 @@ export function FocusWords({
         <span className={`${corner} right-0 bottom-0 border-r-2 border-b-2`} />
       </motion.span>
     </p>
+    </div>
   )
 }

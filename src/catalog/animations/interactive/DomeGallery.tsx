@@ -37,8 +37,8 @@ export interface DomeGalleryProps {
  * motion the dome only turns while dragged.
  */
 export function DomeGallery({
-  count = 36,
-  radius = 190,
+  count = 48,
+  radius = 210,
   autoRotate = true,
   className = '',
 }: DomeGalleryProps) {
@@ -115,7 +115,7 @@ export function DomeGallery({
       }}
       role="img"
       aria-label="Globo giratório de fotos; arraste para girar"
-      className={`relative h-80 w-[min(560px,100%)] max-w-full touch-none overflow-hidden rounded-2xl border border-border bg-surface select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'} ${className}`}
+      className={`relative h-[26rem] w-[min(640px,100%)] max-w-full touch-none overflow-hidden rounded-2xl bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent_85%)] select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'} ${className}`}
       style={{ perspective: 900 }}
     >
       <div ref={sphere} className="absolute top-1/2 left-1/2 size-0" style={{ transformStyle: 'preserve-3d' }}>
@@ -125,11 +125,12 @@ export function DomeGallery({
             src={PHOTOS[t.i % PHOTOS.length]}
             alt=""
             draggable={false}
-            className="absolute -top-8 -left-6 block h-16 w-12 max-w-none rounded-md border border-white/20 object-cover shadow-md"
+            className="absolute -top-10 -left-7 block h-20 w-14 max-w-none rounded-lg object-cover shadow-lg ring-1 ring-white/25"
             style={{ transform: `rotateY(${t.ry}deg) rotateX(${t.rx}deg) translateZ(${radius}px)`, backfaceVisibility: 'hidden' }}
           />
         ))}
       </div>
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,transparent_62%,var(--color-background)_100%)]" />
     </div>
   )
 }

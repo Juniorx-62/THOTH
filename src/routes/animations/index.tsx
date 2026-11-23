@@ -6,7 +6,7 @@ import { catalog } from '~/catalog'
 import { animationCategories, findAnimationCategory } from '~/catalog/categories'
 import type { AnimationDefinition, Gesture } from '~/catalog/types'
 import { Page, PageHeader } from '~/components/app/PageHeader'
-import { useReducedMotionPreference } from '~/components/app/preferences'
+import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { FitStage } from '~/components/preview/FitStage'
 import { LazyMount } from '~/components/preview/LazyMount'
 import { gestureInfo, PreviewCue } from '~/components/preview/PreviewCue'
@@ -109,6 +109,7 @@ interface Playback {
  * first ones). Memoized: filtering the list never re-renders a card that stays.
  */
 const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden }: { def: AnimationDefinition; reduced: boolean; eager: boolean; hidden: boolean }) {
+  const theme = useResolvedTheme()
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.5 })
   const [hover, setHover] = useState(false)
   // Scroll demos have a scroll area of their own: one that slides under a resting mouse while
@@ -215,7 +216,22 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
         aria-hidden
         className={cn('still-preview relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
       >
-        <LazyMount eager={eager} releaseMargin="800px 0px" className="absolute inset-0">
+        <LazyMount
+          eager={eager}
+          releaseMargin="2400px 0px"
+          className="absolute inset-0"
+          fallback={
+            <img
+              src={`/animations/thumbs/${def.id}-${theme}.webp`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              data-theme-image
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+              className="size-full object-cover object-center"
+            />
+          }
+        >
           <FitStage measure="box" maxScale={1} minScale={0.5} className="absolute inset-0" innerClassName={cn(!live && 'pointer-events-none')}>
             {demo}
           </FitStage>

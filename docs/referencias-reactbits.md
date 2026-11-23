@@ -155,6 +155,14 @@ Regras que passaram a valer para as peças novas:
 - Nada de `useState` em movimento do mouse: a posição vai direto para o DOM, por `ref` ou variável CSS.
 - Fotos de `public/fotos` e a logo oficial do THOTH no lugar de quadrados e iniciais.
 
+## Apresentação premium (23/11/2026)
+
+Depois de ver os cards na vitrine, três problemas foram corrigidos:
+
+- **O mouse não acompanhava o cursor nos cards.** A prévia do card é reduzida com `transform: scale`, então `getBoundingClientRect()` volta pixels reduzidos e 17 peças liam o ponteiro em pixels do tamanho cheio. Elas agora dividem pela escala (`rect.width / offsetWidth`), como o Dot Grid e o Click Spark já faziam. Teste: a lente fica sob o cursor com a prévia a 0,61.
+- **Peças com cara de componente barato.** Cada efeito agora aparece dentro do componente que o usaria (`definitions/scenes.tsx`): fundos e cursores num destaque de landing escuro, com a logo do THOTH, título, botões e retratos; cursores sobre uma foto real; menus, interruptores e cartões sobre uma foto escurecida. A Lente de revelação, o reflexo de produto e a transição em pixels viraram cartões completos (legendas, preço, botão).
+- **Fotos genéricas.** 18 fotos novas em `public/fotos/premium/` (paisagens, produtos e retratos), com créditos em `public/fotos/CREDITOS.md`. A exportação de animações em CSS passou a levar as fotos usadas no estilo.
+
 ## O que falta
 
 Nada, além do que ficou fora de escopo por decisão ([0011](DECISIONS/0011-3d-e-fisica-sem-dependencias.md)): Model Viewer e Lanyard em 3D, que dependem de three.js, rapier e de um modelo GLB.

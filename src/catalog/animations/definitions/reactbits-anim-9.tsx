@@ -1,6 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
+import { backdropScene } from './scenes'
 import { MaskReveal } from '../interactive/MaskReveal'
 import { SpringSwitch } from '../interactive/SpringSwitch'
 import { DynamicIsland } from '../interactive/DynamicIsland'
@@ -54,7 +55,8 @@ export const springSwitch = defineAnimation({
     stiffness: { type: 'number', label: 'Rigidez da mola', min: 120, max: 900, step: 10 },
     damping: { type: 'number', label: 'Amortecimento', min: 8, max: 40, step: 1 },
   },
-  ...fromFile({ source: springSwitchSource, Component: SpringSwitch, props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
+  ...fromFile({ source: springSwitchSource, Component: SpringSwitch,
+    Frame: backdropScene('/fotos/premium/toquio-neon.webp'), props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
 })
 
 const dynamicIslandSource = lazySource(() => import('../interactive/DynamicIsland.tsx?raw'))
@@ -76,7 +78,8 @@ export const dynamicIsland = defineAnimation({
     stiffness: { type: 'number', label: 'Rigidez da mola', min: 150, max: 800, step: 10 },
     damping: { type: 'number', label: 'Amortecimento', min: 12, max: 50, step: 1 },
   },
-  ...fromFile({ source: dynamicIslandSource, Component: DynamicIsland, props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
+  ...fromFile({ source: dynamicIslandSource, Component: DynamicIsland,
+    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'), props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
 })
 
 export const afterAudit = [maskReveal, springSwitch, dynamicIsland]

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
+import { backdropScene } from './scenes'
 import { GlassSurface } from '../interactive/GlassSurface'
 import { PixelCard } from '../interactive/PixelCard'
 import { AnimatedList } from '../interactive/AnimatedList'
@@ -77,7 +78,8 @@ export const pixelCard = defineAnimation({
     gap: { type: 'number', label: 'Tamanho do pixel', min: 4, max: 16, step: 1, unit: 'px' },
     speed: { type: 'number', label: 'Velocidade', min: 0.3, max: 3, step: 0.1 },
   },
-  ...fromFile({ source: pixelCardSource, Component: PixelCard, props: (p) => ({ gap: Number(p.gap), speed: Number(p.speed) }) }),
+  ...fromFile({ source: pixelCardSource, Component: PixelCard,
+    Frame: backdropScene('/fotos/premium/toquio-neon.webp'), props: (p) => ({ gap: Number(p.gap), speed: Number(p.speed) }) }),
   reference: { label: 'React Bits: Pixel Card', url: 'https://reactbits.dev/components/pixel-card' },
 })
 
@@ -100,7 +102,8 @@ export const animatedList = defineAnimation({
     stagger: { type: 'number', label: 'Intervalo entre itens', min: 0, max: 0.3, step: 0.01, unit: 's' },
     height: { type: 'number', label: 'Altura da área', min: 160, max: 400, step: 10, unit: 'px' },
   },
-  ...fromFile({ source: animatedListSource, Component: AnimatedList, props: (p) => ({ count: Number(p.count), stagger: Number(p.stagger), height: Number(p.height) }) }),
+  ...fromFile({ source: animatedListSource, Component: AnimatedList,
+    Frame: backdropScene('/fotos/premium/lago-dolomitas.webp'), props: (p) => ({ count: Number(p.count), stagger: Number(p.stagger), height: Number(p.height) }) }),
   reference: { label: 'React Bits: Animated List', url: 'https://reactbits.dev/components/animated-list' },
 })
 
@@ -147,7 +150,8 @@ export const scrollStack = defineAnimation({
     shrink: { type: 'number', label: 'Quanto encolhe', min: 0, max: 0.1, step: 0.005 },
     height: { type: 'number', label: 'Altura da área', min: 220, max: 440, step: 10, unit: 'px' },
   },
-  ...fromFile({ source: scrollStackSource, Component: ScrollStack, props: (p) => ({ count: Number(p.count), shrink: Number(p.shrink), height: Number(p.height) }) }),
+  ...fromFile({ source: scrollStackSource, Component: ScrollStack,
+    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'), props: (p) => ({ count: Number(p.count), shrink: Number(p.shrink), height: Number(p.height) }) }),
   reference: { label: 'React Bits: Scroll Stack', url: 'https://reactbits.dev/components/scroll-stack' },
 })
 
@@ -168,7 +172,8 @@ export const glassIcons = defineAnimation({
   controls: {
     tilt: { type: 'number', label: 'Inclinação do bloco', min: 0, max: 40, step: 1, unit: '°' },
   },
-  ...fromFile({ source: glassIconsSource, Component: GlassIcons, props: (p) => ({ tilt: Number(p.tilt) }) }),
+  ...fromFile({ source: glassIconsSource, Component: GlassIcons,
+    Frame: backdropScene('/fotos/premium/costa-turquesa.webp'), props: (p) => ({ tilt: Number(p.tilt) }) }),
   reference: { label: 'React Bits: Glass Icons', url: 'https://reactbits.dev/components/glass-icons' },
 })
 
@@ -189,7 +194,8 @@ export const elasticSlider = defineAnimation({
   controls: {
     stretch: { type: 'number', label: 'Quanto estica', min: 0, max: 1, step: 0.05 },
   },
-  ...fromFile({ source: elasticSliderSource, Component: ElasticSlider, props: (p) => ({ stretch: Number(p.stretch) }) }),
+  ...fromFile({ source: elasticSliderSource, Component: ElasticSlider,
+    Frame: backdropScene('/fotos/premium/lago-alpino.webp'), props: (p) => ({ stretch: Number(p.stretch) }) }),
   reference: { label: 'React Bits: Elastic Slider', url: 'https://reactbits.dev/components/elastic-slider' },
 })
 

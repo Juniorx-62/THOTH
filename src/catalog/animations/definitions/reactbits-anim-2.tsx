@@ -1,6 +1,6 @@
 import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
-import { FILL_SCENE, HeroScene } from './scenes'
+import { FILL_SCENE, HeroScene, backdropScene } from './scenes'
 import { lazySource } from './code-defaults'
 import { MagnetLines } from '../interactive/MagnetLines'
 import { TargetCursor } from '../interactive/TargetCursor'
@@ -118,6 +118,7 @@ export const magnetLines = defineAnimation({
   ...fromFile({
     source: magnetLinesSource,
     Component: MagnetLines,
+    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'),
     props: (p) => ({ columns: Number(p.columns), rows: Number(p.rows), lineLength: Number(p.lineLength), baseAngle: Number(p.baseAngle) }),
   }),
   reference: { label: 'React Bits: Magnet Lines', url: 'https://reactbits.dev/animations/magnet-lines' },
@@ -142,7 +143,8 @@ export const targetCursor = defineAnimation({
   controls: {
     size: { type: 'number', label: 'Tamanho da mira livre', min: 20, max: 64, step: 2, unit: 'px' },
   },
-  ...fromFile({ source: targetCursorSource, Component: TargetCursor, props: (p) => ({ size: Number(p.size) }) }),
+  ...fromFile({ source: targetCursorSource, Component: TargetCursor,
+    Frame: backdropScene('/fotos/premium/cidade-neon.webp'), props: (p) => ({ size: Number(p.size) }) }),
   reference: { label: 'React Bits: Target Cursor', url: 'https://reactbits.dev/animations/target-cursor' },
 })
 
@@ -212,6 +214,7 @@ export const logoLoop = defineAnimation({
   ...fromFile({
     source: logoLoopSource,
     Component: LogoLoop,
+    Frame: backdropScene('/fotos/premium/lago-alpino.webp'),
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'right' ? ('right' as const) : ('left' as const), slowOnHover: Boolean(p.slowOnHover) }),
     paused: 'paused',
   }),

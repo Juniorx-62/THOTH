@@ -1,6 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
+import { backdropScene } from './scenes'
 import { StaggeredMenu } from '../interactive/StaggeredMenu'
 import { BubbleMenu } from '../interactive/BubbleMenu'
 import { CardNav } from '../interactive/CardNav'
@@ -40,7 +41,8 @@ export const staggeredMenu = defineAnimation({
       ],
     },
   },
-  ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu, props: (p) => ({ stagger: Number(p.stagger), side: p.side === 'left' ? ('left' as const) : ('right' as const) }) }),
+  ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu,
+    Frame: backdropScene('/fotos/premium/lago-dolomitas.webp'), props: (p) => ({ stagger: Number(p.stagger), side: p.side === 'left' ? ('left' as const) : ('right' as const) }) }),
   reference: { label: 'React Bits: Staggered Menu', url: 'https://reactbits.dev/components/staggered-menu' },
 })
 
@@ -61,7 +63,8 @@ export const bubbleMenu = defineAnimation({
   controls: {
     stagger: { type: 'number', label: 'Intervalo entre bolhas', min: 0, max: 0.3, step: 0.01, unit: 's' },
   },
-  ...fromFile({ source: bubbleMenuSource, Component: BubbleMenu, props: (p) => ({ stagger: Number(p.stagger) }) }),
+  ...fromFile({ source: bubbleMenuSource, Component: BubbleMenu,
+    Frame: backdropScene('/fotos/premium/costa-turquesa.webp'), props: (p) => ({ stagger: Number(p.stagger) }) }),
   reference: { label: 'React Bits: Bubble Menu', url: 'https://reactbits.dev/components/bubble-menu' },
 })
 
@@ -82,7 +85,8 @@ export const cardNav = defineAnimation({
   controls: {
     stagger: { type: 'number', label: 'Intervalo entre cartões', min: 0, max: 0.3, step: 0.01, unit: 's' },
   },
-  ...fromFile({ source: cardNavSource, Component: CardNav, props: (p) => ({ stagger: Number(p.stagger) }) }),
+  ...fromFile({ source: cardNavSource, Component: CardNav,
+    Frame: backdropScene('/fotos/premium/cidade-neon.webp'), props: (p) => ({ stagger: Number(p.stagger) }) }),
   reference: { label: 'React Bits: Card Nav', url: 'https://reactbits.dev/components/card-nav' },
 })
 
@@ -117,6 +121,7 @@ export const infiniteScroll = defineAnimation({
   ...fromFile({
     source: infiniteScrollSource,
     Component: InfiniteScroll,
+    Frame: backdropScene('/fotos/premium/aurora-montanhas.webp'),
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'down' ? ('down' as const) : ('up' as const), slowOnHover: Boolean(p.slowOnHover) }),
     paused: 'paused',
   }),

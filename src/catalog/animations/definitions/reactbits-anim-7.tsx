@@ -1,6 +1,7 @@
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
+import { backdropScene } from './scenes'
 import { DecayCard } from '../interactive/DecayCard'
 import { FluidGlass } from '../interactive/FluidGlass'
 import { DomeGallery } from '../interactive/DomeGallery'
@@ -52,7 +53,8 @@ export const fluidGlass = defineAnimation({
     size: { type: 'number', label: 'Tamanho da lente', min: 70, max: 220, step: 5, unit: 'px' },
     refraction: { type: 'number', label: 'Quanto dobra', min: 0, max: 80, step: 2, unit: 'px' },
   },
-  ...fromFile({ source: fluidGlassSource, Component: FluidGlass, props: (p) => ({ size: Number(p.size), refraction: Number(p.refraction) }) }),
+  ...fromFile({ source: fluidGlassSource, Component: FluidGlass,
+    Frame: backdropScene('/fotos/premium/lago-dolomitas.webp'), props: (p) => ({ size: Number(p.size), refraction: Number(p.refraction) }) }),
   reference: { label: 'React Bits: Fluid Glass', url: 'https://reactbits.dev/components/fluid-glass' },
 })
 

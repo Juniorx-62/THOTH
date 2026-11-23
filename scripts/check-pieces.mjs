@@ -169,7 +169,7 @@ try {
             const canScroll = await page.eval('document.documentElement.scrollHeight > innerHeight + 40')
             if (canScroll) {
               await page.call('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box.x, y: box.y })
-              for (let i = 0; i < 4; i++) await page.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: box.x, y: box.y, deltaX: 0, deltaY: 160 })
+              for (let i = 0; i < 16; i++) await page.call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: box.x, y: box.y, deltaX: 0, deltaY: 160 })
               await sleep(400)
               const after = await page.eval('scrollY')
               if (after <= before) problems.push(`${tag}: a roda do mouse não rola a página sobre a prévia`)

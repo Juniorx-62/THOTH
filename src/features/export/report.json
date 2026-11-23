@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-21T23:45:35.196Z",
+ "generatedAt": "2026-11-22T02:07:56.733Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/157.0.8103.78",
@@ -17254,7 +17254,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "303 classes"
+      "detail": "302 classes"
      },
      "typecheck": {
       "ok": true,
@@ -17283,8 +17283,8 @@
      }
     },
     "issues": [],
-    "hash": "1bc53cd5528fa2",
-    "validatedAt": "2026-11-21T23:45:35.196Z"
+    "hash": "01ebf998788902",
+    "validatedAt": "2026-11-22T02:07:56.733Z"
    }
   },
   "layout:hero-sections": {
@@ -17904,7 +17904,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "318 classes"
+      "detail": "317 classes"
      },
      "typecheck": {
       "ok": true,
@@ -17933,8 +17933,8 @@
      }
     },
     "issues": [],
-    "hash": "05a9ad82865cc5",
-    "validatedAt": "2026-11-21T23:45:35.196Z"
+    "hash": "1c73faa6cc646d",
+    "validatedAt": "2026-11-22T02:07:56.733Z"
    }
   },
   "layout:how-it-works-sections": {

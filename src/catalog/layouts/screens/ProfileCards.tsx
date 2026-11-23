@@ -527,6 +527,8 @@ const presence: Record<AvatarStatus, { label: string; tone: BadgeTone }> = {
 
 interface Member {
   id: string
+  /** Example photo on THOTH, a literal path so the export carries the file. */
+  photo: string
   name: string
   role: string
   city: string
@@ -537,19 +539,19 @@ interface Member {
 }
 
 const team: Member[] = [
-  { id: 'ana', name: 'Ana Souza', role: 'Gerente de produto', city: 'São Paulo, SP', offset: -3, status: 'online', note: 'Disponível para conversar' },
-  { id: 'rafael', name: 'Rafael Lima', role: 'Desenvolvedor front-end', city: 'Recife, PE', offset: -3, status: 'busy', note: 'Em reunião até 15:30' },
-  { id: 'camila', name: 'Camila Rocha', role: 'Designer de produto', city: 'Porto Alegre, RS', offset: -3, status: 'online' },
-  { id: 'lucas', name: 'Lucas Martins', role: 'Desenvolvedor back-end', city: 'Manaus, AM', offset: -4, status: 'away', note: 'Volta às 15:00, horário dele' },
-  { id: 'beatriz', name: 'Beatriz Santos', role: 'Analista de dados', city: 'Belo Horizonte, MG', offset: -3, status: 'online' },
-  { id: 'thiago', name: 'Thiago Almeida', role: 'Suporte ao cliente', city: 'Rio Branco, AC', offset: -5, status: 'offline', note: 'Começa às 8:00, horário dele' },
-  { id: 'juliana', name: 'Juliana Costa', role: 'Líder de engenharia', city: 'Lisboa, Portugal', offset: 0, status: 'busy', note: 'Em foco, avisos pausados' },
-  { id: 'pedro', name: 'Pedro Oliveira', role: 'Desenvolvedor mobile', city: 'Fernando de Noronha, PE', offset: -2, status: 'away', note: 'No almoço' },
-  { id: 'larissa', name: 'Larissa Gomes', role: 'Redatora de conteúdo', city: 'Salvador, BA', offset: -3, status: 'online' },
-  { id: 'eduardo', name: 'Eduardo Ribeiro', role: 'Financeiro', city: 'Curitiba, PR', offset: -3, status: 'offline', note: 'De férias até 30/11/2026' },
+  { id: 'ana', photo: '/fotos/pessoas/ana.webp', name: 'Ana Souza', role: 'Gerente de produto', city: 'São Paulo, SP', offset: -3, status: 'online', note: 'Disponível para conversar' },
+  { id: 'rafael', photo: '/fotos/pessoas/rafael.webp', name: 'Rafael Lima', role: 'Desenvolvedor front-end', city: 'Recife, PE', offset: -3, status: 'busy', note: 'Em reunião até 15:30' },
+  { id: 'camila', photo: '/fotos/pessoas/camila.webp', name: 'Camila Rocha', role: 'Designer de produto', city: 'Porto Alegre, RS', offset: -3, status: 'online' },
+  { id: 'lucas', photo: '/fotos/pessoas/lucas.webp', name: 'Lucas Martins', role: 'Desenvolvedor back-end', city: 'Manaus, AM', offset: -4, status: 'away', note: 'Volta às 15:00, horário dele' },
+  { id: 'beatriz', photo: '/fotos/pessoas/beatriz.webp', name: 'Beatriz Santos', role: 'Analista de dados', city: 'Belo Horizonte, MG', offset: -3, status: 'online' },
+  { id: 'thiago', photo: '/fotos/pessoas/thiago.webp', name: 'Thiago Almeida', role: 'Suporte ao cliente', city: 'Rio Branco, AC', offset: -5, status: 'offline', note: 'Começa às 8:00, horário dele' },
+  { id: 'juliana', photo: '/fotos/pessoas/juliana.webp', name: 'Juliana Costa', role: 'Líder de engenharia', city: 'Lisboa, Portugal', offset: 0, status: 'busy', note: 'Em foco, avisos pausados' },
+  { id: 'pedro', photo: '/fotos/pessoas/pedro.webp', name: 'Pedro Oliveira', role: 'Desenvolvedor mobile', city: 'Fernando de Noronha, PE', offset: -2, status: 'away', note: 'No almoço' },
+  { id: 'larissa', photo: '/fotos/pessoas/larissa.webp', name: 'Larissa Gomes', role: 'Redatora de conteúdo', city: 'Salvador, BA', offset: -3, status: 'online' },
+  { id: 'eduardo', photo: '/fotos/pessoas/eduardo.webp', name: 'Eduardo Ribeiro', role: 'Financeiro', city: 'Curitiba, PR', offset: -3, status: 'offline', note: 'De férias até 30/11/2026' },
 ]
 
-const photoOf = (m: Member) => `/fotos/pessoas/${m.id}.webp`
+const photoOf = (m: Member) => m.photo
 
 /** "17:32 (3 h a mais que Brasília)" from the demo's fixed "now". */
 function localTime(offset: number) {

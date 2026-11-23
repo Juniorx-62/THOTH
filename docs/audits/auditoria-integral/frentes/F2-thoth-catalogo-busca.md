@@ -94,3 +94,39 @@ Todos os 82 componentes. Para cada controle do painel Propriedades: muda o valor
 | Combobox: "Texto de exemplo" | efeito visível ou explicação | sem efeito visível no estado padrão (há uma opção escolhida, e o campo mostra o nome dela); sem descrição | Reprovado → corrigido (F2-04) | select/definition.tsx |
 | "Voltar ao padrão" | restaura | restaurou em todos (cada controle partiu do padrão) | Aprovado | controls.jsonl |
 | Console durante as 431 trocas | sem erros | 0 erros | Aprovado | controls.jsonl |
+
+### Controles das animações (`MODE=anim controls.mjs`, painel Ajustes)
+
+| Cenário | Esperado | Obtido | Status | Evidência |
+|---|---|---|---|---|
+| Cada ajuste muda o código copiado (contrato de `AnimationDefinition.settings`) | todos | 66 animações, 275 ajustes acionados; 274 mudam o código exibido. O único que não muda o arquivo visível é `text-shimmer` → "Texto": a animação é CSS, e o texto vai para o HTML de exemplo (`html: (p) => <p class="text-shimmer">…`), não para o `.css` exibido | Aprovado | anim-controls.jsonl |
+| A demonstração acompanha | muda | 143 mudanças visíveis no HTML; as demais mudam só tempo, curva ou atraso (o DOM parado é o mesmo); demos contínuas comparadas pela estrutura | Aprovado | anim.log |
+| Console | sem erros | 0 | Aprovado | anim-controls.jsonl |
+
+### Kit HTML no THOTH (`kit.mjs`; prévia isolada em iframe `srcdoc`)
+
+| Cenário | Esperado | Obtido | Status | Evidência |
+|---|---|---|---|---|
+| Os 85 itens renderizam e iniciam o Orthos | conteúdo visível, `window.Orthos` | 85 de 85 com conteúdo (o `button` falhou só na primeira carga do roteiro e foi conferido na varredura: 13 elementos nas três larguras); `Orthos` presente em todos | Aprovado | kit.jsonl, scan.jsonl |
+| Tema claro e escuro (tecla t) | o iframe acompanha sem recarregar | `data-theme` dark→light e cor de fundo do corpo muda nos 84 medidos | Aprovado | kit.jsonl |
+| Movimento reduzido (`prefers-reduced-motion: reduce` emulado) | animações infinitas param | 13 itens têm animação infinita; com movimento reduzido todos caem a 0 (`badge`, `dirty`, `progress`, `logo-loader`, `banners`, `orbit`, `wait-long`, `sync`, `text-shimmer`, `marquee`, `marquee3d`, `retro-grid`, `aurora`); a mídia é vista dentro do iframe nos 85 | Aprovado | kit.jsonl |
+| Overflow dentro do iframe | nenhum | 0 | Aprovado | kit.jsonl |
+| Erros e HTTP ≥ 400 | nenhum | 0 | Aprovado | kit.jsonl |
+
+### Prévias dos modelos de tela e reconferências (`recheck.mjs`)
+
+| Cenário | Esperado | Obtido | Status | Evidência |
+|---|---|---|---|---|
+| 56 modelos de tela: a tela aparece no `LayoutFrame` | conteúdo visível | 56 de 56 com conteúdo, sem erros e sem overflow | Aprovado | recheck.json |
+| 8 páginas que tiveram carga incompleta na varredura (`switch`, `status-badge`, 6 do Kit) | conteúdo visível | 8 de 8 com prévia e sem erros | Aprovado | recheck.json |
+
+### Fidelidade do código (`fidelity.mjs`)
+
+Amostra de 28 componentes (botão, lista de opções, abas, diálogo, tabela de dados, seletor de data, deslizante, acordeão, aviso rápido, combobox, kanban, gráfico de linha, código de verificação, árvore, carrossel, paleta de comandos, etapas, etiquetas, seletor de cor, globo, avaliação, senha, roda, painel lateral, balão, anel de progresso, linha do tempo, área de soltar). Na aba React, abre o arquivo de entrada (`<NomeNoCódigo>.tsx`) e compara linha a linha com o arquivo em `src/catalog/components` (ignorando linhas de import, que a exportação reescreve); depois clica "Copiar arquivos" e lê a área de transferência.
+
+| Cenário | Esperado | Obtido | Status | Evidência |
+|---|---|---|---|---|
+| Arquivo exibido = arquivo-fonte que roda na prévia | idêntico fora dos imports | 28 de 28 com 0 linhas faltando; as "linhas a mais" são só os números da calha | Aprovado | fidelity.log |
+| Texto copiado contém o arquivo-fonte inteiro | idêntico fora dos imports | 28 de 28 com 0 linhas faltando | Aprovado | fidelity.log |
+| `files` existem e cobrem os imports | sim | validado por `check-catalog` (Nenhum erro) | Aprovado | saída do comando |
+| Descrição x comportamento (amostra de afirmações numéricas) | coerentes | Botão: "seis estilos, cinco tamanhos" = 6 variantes e 5 tamanhos no código (o painel expõe 4 tamanhos: `icon-sm` fica de fora, P4); Interruptor 3 tamanhos; Selo de status 6 cores e 3 estilos; Cartão 5 estilos + duas camadas; Indicador de carregamento 4 estilos; Esqueleto 4 modelos: todos conferem | Aprovado | definições |

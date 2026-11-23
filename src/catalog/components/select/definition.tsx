@@ -123,7 +123,7 @@ export const comboboxDefinition = defineComponent<ComboDemoProps>({
   controls: {
     multiple: { type: 'boolean', label: 'Várias opções', description: 'Marca e desmarca opções; a lista continua aberta' },
     allowCreate: { type: 'boolean', label: 'Permitir criar', description: 'Adiciona uma linha para criar a opção digitada' },
-    placeholder: { type: 'text', label: 'Texto de exemplo' },
+    placeholder: { type: 'text', label: 'Texto de exemplo', description: 'Aparece com o campo vazio: apague a opção escolhida para vê-lo' },
     disabled: { type: 'boolean', label: 'Desativado' },
   },
   variants: [

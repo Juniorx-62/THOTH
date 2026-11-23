@@ -1,0 +1,7 @@
+﻿{"n":6394,"terms":13221,"buildMs":"275","index":"1214 KB (gzip 354 KB)","manifest":"1335 KB (gzip 161 KB)","parseMs":"13","initMs":"42","queryAvg":"1.86","queryMax":"12.38","worst":"casa","typingAvg":"0.36"}
+{"n":10000,"terms":14676,"buildMs":"237","index":"2101 KB (gzip 601 KB)","manifest":"2122 KB (gzip 261 KB)","parseMs":"8","initMs":"46","queryAvg":"0.99","queryMax":"4.59","worst":"ca","typingAvg":"0.55"}
+{"n":20000,"terms":16455,"buildMs":"505","index":"4020 KB (gzip 1112 KB)","manifest":"4276 KB (gzip 542 KB)","parseMs":"15","initMs":"51","queryAvg":"1.09","queryMax":"6.11","worst":"ca","typingAvg":"0.72"}
+
+Fragmentos: 60 maiores: brands-s.json 602 KB, brands-c.json 565 KB, brands-p.json 538 KB, brands-t.json 390 KB, brands-a.json 368 KB total 9015 KB
+Crescimento previsto (linha+animados+3D): ×2.13; maiores categorias hoje → a 10 mil: interface 168→359, arrows 151→322, technology 124→265, home 117→250, animals 113→241
+Fragmento estimado da maior categoria a 10 mil: interface 246 KB, arrows 189 KB, technology 219 KB, home 225 KB, animals 239 KB

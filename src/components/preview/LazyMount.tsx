@@ -12,6 +12,8 @@ interface LazyMountProps extends HTMLAttributes<HTMLDivElement> {
    */
   releaseMargin?: string
   inert?: boolean
+  /** Shown while the children are not rendered (a still picture of them), so the box is never empty. */
+  fallback?: ReactNode
   children: ReactNode
 }
 
@@ -27,7 +29,7 @@ type IdleWindow = Window & { requestIdleCallback?: (cb: () => void, options?: { 
  * nothing moves when the children arrive. The render waits for an idle moment
  * (at most 300 ms), so a fast scroll does not mount a dozen demos in one frame.
  */
-export function LazyMount({ eager = false, rootMargin = '400px 0px', releaseMargin, children, ...rest }: LazyMountProps) {
+export function LazyMount({ eager = false, rootMargin = '900px 0px', releaseMargin, fallback = null, children, ...rest }: LazyMountProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(eager)
   // A card that moves to the top of the list renders at once and stays rendered.
@@ -48,7 +50,7 @@ export function LazyMount({ eager = false, rootMargin = '400px 0px', releaseMarg
       (entries) => {
         const hit = entries.some((e) => e.isIntersecting)
         if (!near && hit) {
-          if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setNear(true), { timeout: 300 })
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setNear(true), { timeout: 80 })
           else timer = setTimeout(() => setNear(true), 0)
         } else if (near && !hit) setNear(false)
       },
@@ -64,7 +66,7 @@ export function LazyMount({ eager = false, rootMargin = '400px 0px', releaseMarg
 
   return (
     <div ref={ref} {...rest}>
-      {near ? children : null}
+      {near ? children : fallback}
     </div>
   )
 }

@@ -1,0 +1,165 @@
+Ícones de linha: 2096; animados: 927
+Coordenadas: 70700; fora do meio-grid 13539 (19.1%); fora do quarto 9921 (14.0%)
+
+## muitas coordenadas fora do meio-grid (>6): 531
+  badge-alert 35
+  badge-check 40
+  badge-info 36
+  badge-x 34
+  dots-grid 9
+  eye-closed 7
+  link 12
+  loader 16
+  mouse-pointer 9
+  mouse-pointer-click 15
+  settings 48
+  spinner-dots 14
+  triangle-alert 9
+  unlink 8
+  refresh-ccw 11
+  refresh-cw 12
+  reload-dashed 25
+  rotate-3d 8
+  eraser 11
+  heading-2 7
+  heading-3 8
+  list-checks 9
+  list-ordered 9
+  pen 9
+  strikethrough 26
+  translate 12
+  app-window 7
+  layers 9
+  antenna 9
+  circuit-board 7
+
+## ponto fora de 0,9–1,25 (folga 0,75–1,5): 8
+  circle-dot r=3.5
+  spinner-dots r=1.75
+  spinner-dots r=1.6
+  square-dot r=2.5
+  regex r=2
+  record r=5
+  crossing r=2
+  locate-fixed r=2.5
+
+## descentrado (caixa >1,5 do centro): 52
+  eye-closed centro 12.0,14.0
+  mouse-pointer-click centro 10.1,12.1
+  list-plus centro 12.5,13.8
+  subscript centro 11.8,14.0
+  projector centro 12.0,13.8
+  signal-high centro 12.5,14.5
+  signal-low centro 12.5,16.5
+  wifi-high centro 12.0,14.6
+  wifi-low centro 12.0,16.6
+  bell centro 12.0,13.8
+  bell-minus centro 12.0,13.8
+  hand-grab centro 10.9,14.5
+  stapler centro 12.0,14.2
+  play centro 14.0,12.0
+  volume centro 8.0,12.0
+  volume-1 centro 10.0,12.0
+  bonsai centro 11.3,13.9
+  horizon centro 12.0,14.5
+  flamingo centro 13.8,12.0
+  hedgehog centro 12.1,15.5
+  nest centro 12.0,13.9
+  parrot centro 15.5,12.4
+  seahorse centro 14.5,11.8
+  seal centro 12.0,13.8
+  boat centro 12.0,14.3
+  toll centro 12.3,14.3
+  ruins centro 12.0,13.8
+  lever centro 12.0,14.0
+  inhaler centro 10.4,12.0
+  pregnancy centro 14.2,11.8
+
+## Sólido com corpo pequeno (<40 u² de caixa): 80
+  focus 36
+  menu-dot 12
+  range-slider 32
+  sliders 32
+  sliders-vertical 32
+  text-direction-ltr 31
+  text-direction-rtl 31
+  drone 35
+  api 25
+  network-nodes 25
+  webhook 16
+  accessibility 12
+  elder 16
+  person-arms-up 16
+  person-dancing 16
+  person-falling 16
+  person-raising-hand 16
+  person-running 16
+  person-sitting 16
+  person-standing 16
+  person-walking 16
+  wheelchair 12
+  career 11
+  roadmap 30
+  strategy 25
+  interest-rate 32
+  live-stream 16
+  podcast 36
+  story 25
+  equalizer 36
+
+## pequeno (<14 de lado maior): 23
+  x 12.0×12.0
+  arrow-down-left 10.0×10.0
+  arrow-down-right 10.0×10.0
+  arrow-up-left 10.0×10.0
+  arrow-up-right 10.0×10.0
+  caret-down 12.0×6.5
+  caret-right 6.5×12.0
+  chevron-down 12.0×6.0
+  chevron-first 10.0×12.0
+  chevron-last 10.0×12.0
+  chevron-left 6.0×12.0
+  chevron-right 6.0×12.0
+  chevron-up 12.0×6.0
+  chevrons-down 10.0×12.0
+  chevrons-left 12.0×10.0
+  chevrons-right 12.0×10.0
+  chevrons-up 10.0×12.0
+  wifi-high 12.3×9.2
+  wifi-low 6.1×5.2
+  currency-euro 12.8×13.0
+  greater-than 12.0×13.0
+  less-than 12.0×13.0
+  multiply 10.0×10.0
+
+## Sólido com muitos recortes por corpo (>6): 12
+  keyboard 10/1
+  payment-terminal 7/1
+  film 9/1
+  film-strip 9/1
+  gradient 10/1
+  abacus 10/1
+  calculator 10/1
+  building 10/1
+  office-building 7/1
+  chess-board 8/1
+  calendar-days 7/1
+  checkerboard 8/1
+
+## canto de retângulo grande fora de 2–3: 10
+  mouse 12×19 rx=6
+  backpack 14×15.5 rx=4
+  weight-scale 18×18 rx=4
+  fireplace 17×15.5 rx=1
+  rug 14×15 rx=1
+  dice 18×18 rx=4
+  rectangle-horizontal 19×14 rx=1
+  rectangle-vertical 14×19 rx=1
+  square 18×18 rx=1
+  square-rounded 18×18 rx=5
+
+## grande (>20,5): 1
+  bone-fracture 20.4×20.8
+
+## mais de 12 formas: 1
+  dots-pattern 13

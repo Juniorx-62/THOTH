@@ -227,8 +227,11 @@ export const compareSliderDefinition = defineComponent<CompareDemoProps>({
     jsx(
       'CompareSlider',
       {
-        before: { src: '/fotos/sem-tratamento.webp', alt: 'Foto sem tratamento de cor' },
-        after: { src: '/fotos/tratada.webp', alt: 'A mesma foto com as cores tratadas' },
+        // The demo's own photo (public/fotos/viagens): the untreated side is that photo with the grading taken away.
+        before: raw(
+          `<img src="${photo.src}" alt="Foto sem tratamento de cor" draggable={false} className="size-full object-cover" style={{ filter: 'saturate(0.3) contrast(0.82)' }} />`,
+        ),
+        after: { src: photo.src, alt: 'A mesma foto com as cores tratadas' },
         labels: ['Sem tratamento', 'Tratada'],
         defaultValue: p.start,
         orientation: p.orientation,

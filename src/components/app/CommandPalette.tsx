@@ -25,6 +25,7 @@ import { toggleTheme, useResolvedTheme } from './preferences'
 import { useHistory } from '~/data/stores/history'
 import { useReferences } from '~/data/stores/references'
 import { catalogEntries, globalSearch, kindLabels, referenceEntries, type SearchEntry, type SearchKind } from '~/features/search/search-index'
+import { normalize } from '~/lib/search'
 import { cn } from '~/lib/utils'
 
 const kindIcon: Record<SearchKind, IconSvgElement> = {
@@ -119,7 +120,9 @@ export function CommandPalette() {
       ]
     }
     const results = globalSearch(q, refs.items).slice(0, 40)
-    const order: SearchKind[] = ['component', 'kit', 'animation', 'layout', 'reference', 'example', 'category', 'page']
+    // Groups follow their best result (results come sorted by score): an exact page or screen
+    // name ("Configurações", "Rodapés") is not buried under components that only mention it.
+    const order: SearchKind[] = [...new Set(results.map((r) => r.kind))]
     const grouped = order.flatMap((kind) =>
       results
         .filter((r) => r.kind === kind)
@@ -127,7 +130,7 @@ export function CommandPalette() {
         .map((entry) => ({ type: 'entry' as const, entry, group: kindLabels[kind] })),
     )
     const cmd = commands
-      .filter((c) => c.title.toLowerCase().includes(q.toLowerCase()))
+      .filter((c) => normalize(c.title).includes(normalize(q)))
       .map((command) => ({ type: 'command' as const, command, group: 'Ações' }))
     return [...grouped, ...cmd]
   }, [query, refs.items, history.entries, commands])

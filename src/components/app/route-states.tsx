@@ -8,6 +8,7 @@ export function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
       <EmptyState
+        variant="page"
         icon={<HugeiconsIcon icon={CompassIcon} aria-hidden />}
         title="Página não encontrada"
         description="O endereço pode ter sido digitado errado, ou o item mudou de nome. Procure pelo nome na busca (Ctrl K, ou ⌘K no Mac) ou volte para o Início."
@@ -64,6 +65,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
     return (
       <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
         <EmptyState
+          variant="page"
           icon={<HugeiconsIcon icon={Alert02Icon} aria-hidden className="text-warning" />}
           title="O THOTH foi atualizado"
           description="Esta aba foi aberta antes da atualização e uma parte da página não pôde ser carregada. Recarregue a página para continuar. Seus dados estão guardados neste navegador e não foram afetados."
@@ -84,6 +86,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
   return (
     <div className="mx-auto flex min-h-[60dvh] max-w-lg items-center px-4">
       <EmptyState
+        variant="page"
         icon={<HugeiconsIcon icon={Alert02Icon} aria-hidden className="text-error" />}
         title="Algo deu errado ao abrir esta página"
         description={

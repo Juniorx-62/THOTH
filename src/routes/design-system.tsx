@@ -7,7 +7,7 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { CodePanel } from '~/components/code/CodePanel'
 import { Badge, Button, Dialog, DropdownMenu, Input, Select, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
-import { isTokenSet, tokenSetToCss, tokenSetToJson, type TokenSet } from '~/data/models/token-set'
+import { isTokenSet, tokenSetSlug, tokenSetToCss, tokenSetToJson, type TokenSet } from '~/data/models/token-set'
 import {
   allTokenSets,
   deleteTokenSet,
@@ -54,14 +54,20 @@ function Studio() {
 
   const css = useMemo(() => tokenSetToCss(set), [set])
   const json = useMemo(() => tokenSetToJson(set), [set])
-  const slug = set.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const slug = tokenSetSlug(set.name)
 
   const onImport = async (file: File | undefined) => {
     if (!file) return
     try {
-      const parsed = JSON.parse(await file.text())
-      const candidate = { ...parsed, name: parsed.$name ?? parsed.name }
-      if (!isTokenSet(candidate)) throw new Error('Este arquivo JSON não tem um conjunto de tokens do THOTH. Escolha um arquivo exportado nesta página.')
+      let parsed: Record<string, unknown> | null = null
+      try {
+        const json: unknown = JSON.parse(await file.text())
+        parsed = json && typeof json === 'object' && !Array.isArray(json) ? (json as Record<string, unknown>) : null
+      } catch {
+        throw new Error('Este arquivo não é um JSON válido. Escolha um arquivo exportado nesta página.')
+      }
+      const candidate = parsed && { ...parsed, name: parsed.$name ?? parsed.name }
+      if (!isTokenSet(candidate)) throw new Error('Este arquivo JSON não tem um conjunto de tokens completo do THOTH. Escolha um arquivo exportado nesta página.')
       const created = importTokenSet(candidate as TokenSet)
       toast({ title: 'Conjunto de tokens importado', description: created.name, variant: 'success' })
     } catch (e) {

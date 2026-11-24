@@ -43,7 +43,7 @@ export function HowItWorks() {
           .
         </p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Reveal>
           <Step n={1} title="Encontre" text="Busque pelo nome, em português ou em inglês, ou navegue pelas categorias.">
             <FindDemo />

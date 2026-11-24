@@ -285,7 +285,7 @@ function SingleFacet<T>({ facet, browse, hrefFor, loading, heading: H }: { facet
       >
         {option?.icon && <HugeiconsIcon icon={option.icon} aria-hidden className={cn('size-3.5 shrink-0', current ? 'text-fg' : 'text-fg-subtle')} />}
         <span className="min-w-0 flex-1 truncate">{option ? option.name : (facet.allLabel ?? 'Todos')}</span>
-        {!loading && <span className="font-mono text-2xs text-fg-subtle tabular-nums">{count}</span>}
+        {!loading && <span className={cn('font-mono text-2xs tabular-nums', current ? 'text-fg-muted' : 'text-fg-subtle')}>{count}</span>}
       </a>
     )
   }
@@ -377,7 +377,7 @@ function PrimaryChips<T>({ facet, browse, hrefFor, loading }: { facet: BrowseFac
       >
         {option?.icon && <HugeiconsIcon icon={option.icon} aria-hidden className={cn('size-3.5', current ? 'text-fg' : 'text-fg-subtle')} />}
         {option ? option.name : (facet.allLabel ?? 'Todos')}
-        {!loading && <span className="font-mono text-2xs text-fg-subtle tabular-nums">{count}</span>}
+        {!loading && <span className={cn('font-mono text-2xs tabular-nums', current ? 'text-fg-muted' : 'text-fg-subtle')}>{count}</span>}
       </a>
     )
   }

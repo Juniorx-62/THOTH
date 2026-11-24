@@ -15,19 +15,32 @@ interface SnippetsState {
   draft: PlaygroundDraft | null
 }
 
+/**
+ * Validates what was read from storage (it may be corrupted or from an older
+ * build). A project with no files, an unknown mode or repeated file names
+ * would leave the editor stuck or crash it, so those are dropped.
+ */
+export function migrateSnippets(data: unknown): SnippetsState | undefined {
+  const d = data as SnippetsState
+  const isFiles = (f: unknown): f is SnippetFile[] =>
+    Array.isArray(f) &&
+    f.length > 0 &&
+    f.every((x) => !!x && typeof x.name === 'string' && typeof x.content === 'string') &&
+    new Set(f.map((x) => x.name)).size === f.length
+  const isMode = (m: unknown): m is SnippetMode => m === 'react' || m === 'html'
+  if (!Array.isArray(d?.items)) return undefined
+  const draft = d.draft
+  return {
+    items: d.items.filter((s) => !!s && typeof s.id === 'string' && typeof s.title === 'string' && isMode(s.mode) && isFiles(s.files)),
+    draft: draft && typeof draft === 'object' && isMode(draft.mode) && isFiles(draft.files) ? { ...draft, title: typeof draft.title === 'string' ? draft.title : 'Sem título' } : null,
+  }
+}
+
 export const snippetsStore = createPersistentStore<SnippetsState>({
   key: 'snippets',
   version: 1,
   initial: () => ({ items: [], draft: null }),
-  migrate: (data) => {
-    const d = data as SnippetsState
-    const isFiles = (f: unknown) => Array.isArray(f) && f.every((x) => !!x && typeof x.name === 'string' && typeof x.content === 'string')
-    if (!Array.isArray(d?.items)) return undefined
-    return {
-      items: d.items.filter((s) => !!s && typeof s.id === 'string' && typeof s.title === 'string' && isFiles(s.files)),
-      draft: d.draft && isFiles(d.draft.files) ? d.draft : null,
-    }
-  },
+  migrate: migrateSnippets,
 })
 
 export function saveDraft(draft: PlaygroundDraft) {

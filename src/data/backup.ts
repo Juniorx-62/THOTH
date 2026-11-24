@@ -1,3 +1,4 @@
+import { dataLabel } from './events'
 import { getBackend } from './persistence'
 import { allStores, type PersistentStore } from './store'
 import { favoritesStore } from './stores/favorites'
@@ -23,6 +24,11 @@ export interface BackupFile {
 }
 
 const stores: PersistentStore<unknown>[] = [favoritesStore, historyStore, referencesStore, settingsStore, snippetsStore, tokenSetsStore] as PersistentStore<unknown>[]
+
+/** Erro com texto já escrito para a pessoa; qualquer outro erro vira texto fixo. */
+export class BackupError extends Error {}
+export const RESTORE_FALLBACK = 'Não foi possível ler o arquivo. Escolha uma cópia de segurança exportada pelo THOTH e tente de novo.'
+export const restoreErrorText = (e: unknown) => (e instanceof BackupError ? e.message : RESTORE_FALLBACK)
 
 const NOT_A_BACKUP = 'Este arquivo não é uma cópia de segurança do THOTH. Escolha o arquivo thoth-backup (.json) que você baixou em Configurações.'
 
@@ -63,13 +69,13 @@ const isImageDataUrl = (v: unknown) => typeof v === 'string' && /^data:image\/[\
  * saved in this browser.
  */
 export async function restoreBackup(file: unknown): Promise<void> {
-  if (!isObject(file) || file.app !== 'thoth' || !isObject(file.stores)) throw new Error(NOT_A_BACKUP)
+  if (!isObject(file) || file.app !== 'thoth' || !isObject(file.stores)) throw new BackupError(NOT_A_BACKUP)
   if (file.version !== 1 && file.version !== 2) {
-    throw new Error('Esta cópia de segurança foi feita por uma versão mais nova do THOTH. Atualize a página e tente de novo.')
+    throw new BackupError('Esta cópia de segurança foi feita por uma versão mais nova do THOTH. Atualize a página e tente de novo.')
   }
   const assets = file.assets ?? {}
   if (!isObject(assets) || !Object.values(assets).every(isImageDataUrl)) {
-    throw new Error('As imagens desta cópia de segurança estão num formato que o THOTH não aceita. Nada foi alterado.')
+    throw new BackupError('As imagens desta cópia de segurança estão num formato que o THOTH não aceita. Nada foi alterado.')
   }
 
   const accepted: Array<[PersistentStore<unknown>, unknown]> = []
@@ -78,7 +84,7 @@ export async function restoreBackup(file: unknown): Promise<void> {
     const entry = file.stores[store.key]
     const raw = file.version === 2 && isObject(entry) && 'v' in entry ? entry : { v: store.version, data: entry }
     const value = typeof raw.v === 'number' ? store.accept(raw.data, raw.v) : undefined
-    if (value === undefined) throw new Error(`A parte "${store.key}" desta cópia de segurança está danificada. Nada foi alterado.`)
+    if (value === undefined) throw new BackupError(`A parte de ${dataLabel(store.key)} desta cópia de segurança está danificada. Nada foi alterado.`)
     accepted.push([store, value])
   }
 

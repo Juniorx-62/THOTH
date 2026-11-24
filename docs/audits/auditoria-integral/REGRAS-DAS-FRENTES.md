@@ -1,5 +1,7 @@
 # Regras das frentes da auditoria integral
 
+> **Atualização de 23/11, 20:40:** o ritmo (lotes curtos, no máximo 2 agentes por vez, sempre Sonnet), o diário EM VOO e a retomada estão em [PLANO-DE-EXECUCAO.md](PLANO-DE-EXECUCAO.md) e valem junto com estas regras. Onde houver conflito sobre ritmo e checkpoints, vale o plano.
+
 Este arquivo orienta os agentes que executam as frentes da auditoria integral de 23/11/2026. A sessão principal (orquestrador) consolida tudo em [PROGRESSO.md](PROGRESSO.md) e [RELATORIO.md](RELATORIO.md).
 
 ## 1. Contexto
@@ -8,6 +10,7 @@ Este arquivo orienta os agentes que executam as frentes da auditoria integral de
 - Linha de base (01:01): THOTH `cbee2e9`, Orthos UI `dc94871`, GLYPHOS `e50bcc8`, árvores limpas. Depois disso, a execução noturna alterou no THOTH `src/features/export/assets.ts`, `assets.test.ts`, `graph.ts` e `report.json` e `src/catalog/layouts/screens/ProfileCards.tsx` (correção A-01), e criou os relatórios parciais.
 - O prompt da auditoria, com o texto integral do usuário, fica em `C:\Users\4Selet\.claude\scheduled-tasks\auditoria-integral-0100\SKILL.md`, da linha 61 em diante. Leia as seções da sua frente e, sempre, os princípios (linhas 77 a 128), os limites de autonomia (seção 8, linhas 740 a 776), os status (seção 9, linhas 777 a 800) e a postura (seção 11, linhas 868 a 879).
 - A execução noturna já validou, e não é preciso repetir salvo dúvida concreta: `npm run verify` e `npm run build` do THOTH e do GLYPHOS; `python build.py --check` e o hook de pre-commit do Orthos UI; as rotas HTTP do THOTH (200 e 404); a varredura dos SVGs do GLYPHOS; e o `check:exports` completo depois da correção A-01. Nada de interação, resoluções, teclado, Lighthouse, catálogos, playgrounds ou editor foi validado.
+- Padrões de qualidade do usuário para o THOTH: valem como definição de "bom" e nenhuma correção pode desfazê-los. Leia `C:\Users\4Selet\.claude\projects\C--Users-4Selet-www-THOTH\memory\padrao-de-qualidade-pecas.md` e `imagens-reais.md` antes de mexer em peças, telas ou animações (logo oficial, fotos reais de `public/fotos` e nunca degradê no lugar de foto, texto centralizado e não selecionável, animar só `transform`, `opacity` e `clip-path`). O trabalho do React Bits está pausado na branch `claude/reactbits-componentes-5b790d` e fica fora da auditoria.
 - Leia a documentação antes de alterar. THOTH: `docs/` (ARCHITECTURE, CONVENTIONS, DEVELOPMENT, TESTING, TEXTOS e DECISIONS) e as skills em `.claude/skills` (thoth-standards, element-auditor, html-kit-creator). Orthos UI: `CLAUDE.md` e `docs/`. GLYPHOS: `docs/` e as skills em `.claude/skills` (glyphos-standards, glyphos-icon-creator).
 
 ## 2. Limites inegociáveis

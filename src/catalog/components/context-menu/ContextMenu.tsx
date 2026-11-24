@@ -113,7 +113,7 @@ export function ContextMenu({ items, children, label, className }: ContextMenuPr
         aria-description="Clique com o botão direito ou pressione Shift+F10 para ver as ações"
         onContextMenu={onContextMenu}
         onKeyDown={onAreaKey}
-        className={cx('outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
+        className={cx('outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
       >
         {children}
       </div>

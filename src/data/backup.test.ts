@@ -45,7 +45,7 @@ test('a damaged part rejects the whole file and changes nothing', async () => {
   await favoritesStore.flush()
   await assert.rejects(
     restoreBackup({ app: 'thoth', version: 2, exportedAt: now, stores: { favorites: { v: 1, data: {} }, snippets: { v: 1, data: { items: [snippet] } } }, assets: {} }),
-    /favorites/,
+    /favoritos/,
   )
   assert.deepEqual(favoritesStore.getSnapshot().data.items.map((f) => f.id), ['button'])
   assert.equal(snippetsStore.getSnapshot().data.items.length, 0)
@@ -77,4 +77,11 @@ test('a backup restores to the same data', async () => {
 test('invalid entries inside a valid list are dropped, not kept', async () => {
   await restoreBackup({ app: 'thoth', version: 2, stores: { favorites: { v: 1, data: { items: [{ kind: 'component', id: 'ok', createdAt: now }, { nope: 1 }, null] } } }, assets: {} })
   assert.deepEqual(favoritesStore.getSnapshot().data.items.map((f) => f.id), ['ok'])
+})
+
+test('F13: erro da restauração mostra só texto fixo em português', async () => {
+  const { restoreErrorText, RESTORE_FALLBACK } = await import('./backup')
+  await assert.rejects(restoreBackup({ app: 'outro' }), (e) => restoreErrorText(e).startsWith('Este arquivo não é'))
+  assert.equal(restoreErrorText(new SyntaxError('Unexpected token < in JSON')), RESTORE_FALLBACK)
+  assert.equal(restoreErrorText('x'), RESTORE_FALLBACK)
 })

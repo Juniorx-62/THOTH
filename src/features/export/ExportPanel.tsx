@@ -230,8 +230,8 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
     setZipping(true)
     try {
       await downloadZip(impl)
-    } catch (e) {
-      toast({ title: 'Não foi possível montar o .zip', description: (e as Error).message, variant: 'error' })
+    } catch {
+      toast({ title: 'Não foi possível montar o .zip', description: 'Tente de novo. Se continuar, copie os arquivos um a um.', variant: 'error' })
     } finally {
       setZipping(false)
     }
@@ -294,7 +294,7 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
     setText(null)
     markdown(tech).then(
       (t) => alive && setText(t),
-      (e: Error) => alive && setText(`Não foi possível gerar o Markdown: ${e.message}`),
+      () => alive && setText('Não foi possível gerar o Markdown. Tente de novo.'),
     )
     return () => {
       alive = false

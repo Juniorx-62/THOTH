@@ -26,6 +26,7 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
   files: [
     { name: 'DropdownMenu.tsx', path: 'components/dropdown-menu/DropdownMenu.tsx' },
     { name: 'floating.ts', path: 'components/_shared/floating.ts' },
+    { name: 'Button.tsx', path: 'components/button/Button.tsx' },
   ],
   reference: { label: 'WAI-ARIA APG: botão de menu', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/' },
   defaultProps: { side: 'bottom', align: 'start', shortcuts: true, checkboxes: true, submenus: true },

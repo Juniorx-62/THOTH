@@ -221,7 +221,10 @@ export const navigationMenuDefinition = defineComponent<NavMenuDemoProps>({
   category: 'navigation',
   tags: ['menu', 'navegação', 'mega menu', 'cabeçalho', 'site', 'acordeão', 'teclado', 'navigation menu'],
   addedAt: '2026-11-15T20:00:00Z',
-  files: [{ name: 'NavigationMenu.tsx', path: 'components/navigation-menu/NavigationMenu.tsx' }],
+  files: [
+    { name: 'NavigationMenu.tsx', path: 'components/navigation-menu/NavigationMenu.tsx' },
+    { name: 'Button.tsx', path: 'components/button/Button.tsx' },
+  ],
   reference: { label: 'WAI-ARIA APG: menu de navegação com divulgação', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/' },
   defaultProps: { trigger: 'hover', openDelay: 150, descriptions: true, icons: true, featured: true, narrow: false, mobileOpen: false },
   controls: {

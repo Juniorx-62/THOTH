@@ -5,18 +5,19 @@ import { colors } from '@brand/tokens/source'
 import { AppShell } from '~/components/app/AppShell'
 import { themeBootScript } from '~/components/app/preferences'
 import { NotFound } from '~/components/app/route-states'
+import { rootTitle } from '~/lib/not-found-title'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '~/lib/site'
 import appCss from '~/styles/app.css?url'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url'
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: (ctx) => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       // Fallbacks for pages without their own head (e.g. "not found"); every page sets its own via ~/features/seo.
-      { title: `${SITE_NAME} · ${SITE_TAGLINE}` },
+      { title: rootTitle(ctx, `${SITE_NAME} · ${SITE_TAGLINE}`) },
       { name: 'description', content: SITE_DESCRIPTION },
       { name: 'theme-color', content: colors.dark.background },
       { name: 'color-scheme', content: 'dark light' },

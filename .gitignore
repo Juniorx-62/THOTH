@@ -6,3 +6,7 @@ dist
 .DS_Store
 .vercel
 .playwright-mcp
+
+.env
+.env.*
+!.env.example

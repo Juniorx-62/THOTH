@@ -13,6 +13,8 @@ export const SANDBOX_PLAYGROUND = 'allow-scripts allow-modals'
 /** "Validar agora": scripts only; the probe answers alert and confirm itself. */
 export const SANDBOX_VALIDATION = 'allow-scripts'
 import type { SnippetFile } from '~/data/types'
+import { consoleBridge } from './console-bridge'
+import { escapeScript, escapeStyle, jsonForScript } from './escape'
 import { KNOWN_VERSIONS, detectDependencies, packageName } from '~/lib/code/dependencies'
 import brandTailwind from '@brand/tokens/tailwind.css?raw'
 import brandColors from '@brand/tokens/colors.css?raw'
@@ -60,6 +62,8 @@ export interface CompileResult {
   ok: boolean
   modules: Record<string, string>
   dependencies: ResolvedDependency[]
+  /** Names of the project's .css files: `import './x.css'` resolves to them (all of them are injected in the page). */
+  styles: string[]
   error?: string
 }
 
@@ -97,7 +101,8 @@ export async function compileReact(files: SnippetFile[]): Promise<CompileResult>
         ok: false,
         modules: {},
         dependencies: [],
-        error: `${f.name}${err.loc ? ` (linha ${err.loc.line}, coluna ${err.loc.column})` : ''}: ${err.message.replace(/\s*\(\d+:\d+\)$/, '')}`,
+        styles: [],
+        error: `${f.name}${err.loc ? ` (linha ${err.loc.line}, coluna ${err.loc.column})` : ''}: ${err.message.replace(/^Error transforming [^:]+: /, '').replace(/\s*\(\d+:\d+\)$/, '')}`,
       }
     }
   }
@@ -105,41 +110,10 @@ export async function compileReact(files: SnippetFile[]): Promise<CompileResult>
     const only = s === packageName(s) ? named.get(s) : null
     return { specifier: s, url: cdnUrl(s, only ? [...only].sort() : undefined), version: KNOWN_VERSIONS[packageName(s)] }
   })
-  return { ok: true, modules, dependencies }
+  return { ok: true, modules, dependencies, styles: files.filter((f) => f.name.endsWith('.css')).map((f) => f.name) }
 }
 
-export const consoleBridge = `(() => {
-  const seen = new WeakSet();
-  const fmt = (v) => {
-    if (typeof v === 'string') return v;
-    if (v instanceof Error) return v.stack || v.message;
-    if (typeof v === 'function') return 'ƒ ' + (v.name || 'anonymous') + '()';
-    if (v instanceof Element) return '<' + v.tagName.toLowerCase() + '>';
-    try {
-      return JSON.stringify(v, (k, x) => {
-        if (typeof x === 'object' && x !== null) { if (seen.has(x)) return '[Circular]'; seen.add(x); }
-        if (typeof x === 'bigint') return x.toString() + 'n';
-        return x;
-      }, 2) ?? String(v);
-    } catch { return String(v); }
-  };
-  const send = (level, args) => { try { parent.postMessage({ __thoth: true, level, text: args.map(fmt).join(' ') }, '*'); } catch {} };
-  for (const level of ['log', 'info', 'warn', 'error', 'debug']) {
-    const original = console[level].bind(console);
-    console[level] = (...args) => { send(level, args); original(...args); };
-  }
-  window.__thothSend = send;
-  // Theme switches arrive as messages (no reload): repaint, then confirm on the next frame.
-  addEventListener('message', (e) => {
-    const t = e.source === parent && e.data && e.data.__thothTheme;
-    if (t !== 'dark' && t !== 'light') return;
-    document.documentElement.dataset.theme = t;
-    document.documentElement.style.colorScheme = t;
-    requestAnimationFrame(() => parent.postMessage({ __thothThemeAck: t }, '*'));
-  });
-  addEventListener('error', (e) => send('error', [e.message + (e.lineno ? ' (linha ' + e.lineno + ')' : '')]));
-  addEventListener('unhandledrejection', (e) => send('error', ['Promessa rejeitada sem tratamento: ' + fmt(e.reason)]));
-})();`
+export { consoleBridge }
 
 const head = (theme: string, extra = '') => `<!doctype html>
 <html lang="pt-BR" data-theme="${theme}">
@@ -157,12 +131,12 @@ export function buildHtmlDocument(files: SnippetFile[], theme: string): string {
   const css = files.filter((f) => f.name.endsWith('.css')).map((f) => f.content).join('\n')
   const js = files.filter((f) => /\.m?js$/.test(f.name)).map((f) => f.content).join('\n;\n')
   const body = html.replace(/<!doctype[^>]*>|<\/?html[^>]*>|<head>[\s\S]*?<\/head>|<\/?body[^>]*>/gi, '')
-  return `${head(theme, `<style>${tokenCss}\nhtml,body{margin:0;font-family:var(--font-sans);background:var(--color-background);color:var(--color-fg)}\n${css}</style>`)}
+  return `${head(theme, `<style>${tokenCss}\nhtml,body{margin:0;font-family:var(--font-sans);background:var(--color-background);color:var(--color-fg)}\n${escapeStyle(css)}</style>`)}
 <body>
 ${body}
 <script type="module">
 try {
-${js}
+${escapeScript(js)}
 } catch (e) { console.error(e); }
 </script>
 </body>
@@ -175,14 +149,15 @@ export function buildReactDocument(compiled: CompileResult, entry: string, css: 
     theme,
     `<script src="${TAILWIND_BROWSER}"></script>
 <style type="text/tailwindcss">${tailwindSource}</style>
-<style>html,body{margin:0;min-height:100%}#root{min-height:100vh}${css}</style>`,
+<style>html,body{margin:0;min-height:100%}#root{min-height:100vh}${escapeStyle(css)}</style>`,
   )}
 <body class="bg-background text-fg font-sans">
 <div id="root"></div>
 <script type="module">
-const modules = ${JSON.stringify(compiled.modules)};
-const deps = ${JSON.stringify(deps)};
-const entry = ${JSON.stringify(entry)};
+const modules = ${jsonForScript(compiled.modules)};
+const deps = ${jsonForScript(deps)};
+const entry = ${jsonForScript(entry)};
+const styles = ${jsonForScript(compiled.styles)};
 const external = {};
 try {
   await Promise.all(Object.entries(deps).map(async ([name, url]) => { external[name] = await import(url); }));
@@ -204,6 +179,8 @@ function load(file) {
   cache[file] = module;
   const require = (spec) => {
     if (external[spec]) return interop(external[spec]);
+    // CSS imports: the project's stylesheets are already in the page.
+    if (/\\.css$/.test(spec) && styles.some((s) => base(s) === base(spec) || s === spec.replace(/^\\.\\/?/, ''))) return {};
     const target = resolveFile(spec);
     if (!target) throw new Error('Não foi possível encontrar "' + spec + '", importado em ' + file + '. Crie esse arquivo no projeto ou importe um pacote npm pelo nome.');
     return load(target);

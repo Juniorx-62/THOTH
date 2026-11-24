@@ -7,7 +7,13 @@ export function createLocalStorageDriver(storage: Storage): PersistenceDriver {
     name: 'localstorage',
     async get<T>(key: string) {
       const raw = storage.getItem(PREFIX + key)
-      return raw == null ? undefined : (JSON.parse(raw) as T)
+      if (raw == null) return undefined
+      try {
+        return JSON.parse(raw) as T
+      } catch {
+        // Cut off or edited by hand: treated as nothing saved, so the page opens with the defaults.
+        return undefined
+      }
     },
     async set(key, value) {
       storage.setItem(PREFIX + key, JSON.stringify(value))

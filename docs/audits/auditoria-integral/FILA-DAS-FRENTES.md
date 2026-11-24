@@ -1,5 +1,7 @@
 # Fila das frentes
 
+> **Substituída em 23/11, às 20:40, por [PLANO-DE-EXECUCAO.md](PLANO-DE-EXECUCAO.md)** (lotes curtos, no máximo 2 agentes, diário EM VOO). Este arquivo fica como registro do plano original.
+
 Plano de delegação da auditoria integral (23/11/2026). No máximo 4 agentes por vez, por causa da memória do notebook. Cada brief segue o mesmo modelo das frentes já lançadas: ler [REGRAS-DAS-FRENTES.md](REGRAS-DAS-FRENTES.md), as seções indicadas do prompt (`C:\Users\4Selet\.claude\scheduled-tasks\auditoria-integral-0100\SKILL.md`) e o [RELATORIO.md](RELATORIO.md); trabalhar sem perguntar; entregar `frentes/F<n>-<tema>.md` e um resumo de até 500 palavras. Portas: CDP `9300 + n` e auxiliar `9400 + n`.
 
 ## Onda 1 (lançada às 06:30)

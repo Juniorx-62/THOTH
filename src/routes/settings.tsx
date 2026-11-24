@@ -5,7 +5,7 @@ import { DatabaseIcon, Delete02Icon, Download01Icon, HardDriveIcon, HistoryIcon,
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { ThothLogo } from '~/components/brand/Logo'
 import { Button, Dialog, Progress, RadioGroup, Switch, useToast } from '~/components/ui'
-import { createBackup, estimateStorage, resetAllData, restoreBackup } from '~/data/backup'
+import { createBackup, estimateStorage, resetAllData, restoreBackup, restoreErrorText } from '~/data/backup'
 import { getBackend } from '~/data/persistence'
 import { clearHistory, useHistory } from '~/data/stores/history'
 import { clearSeededReferences, useReferences } from '~/data/stores/references'
@@ -57,10 +57,16 @@ function SettingsPage() {
       downloadFile(`thoth-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), 'application/json')
       toast({ title: 'Cópia de segurança baixada', description: pluralize(Object.keys(backup.assets).length, 'imagem incluída', 'imagens incluídas'), variant: 'success' })
     } catch (e) {
-      toast({ title: 'Não foi possível criar a cópia de segurança', description: e instanceof Error ? e.message : String(e), variant: 'error' })
+      toast({ title: 'Não foi possível criar a cópia de segurança', description: 'Tente de novo. Se continuar, recarregue a página.', variant: 'error' })
     } finally {
       setBusy(false)
     }
+  }
+
+  const [pendingRestore, setPendingRestore] = useState<File | null>(null)
+  const pickBackup = (file: File | undefined) => {
+    if (fileRef.current) fileRef.current.value = ''
+    if (file) setPendingRestore(file)
   }
 
   const importData = async (file: File | undefined) => {
@@ -73,7 +79,7 @@ function SettingsPage() {
     } catch (e) {
       toast({
         title: 'Não foi possível restaurar',
-        description: e instanceof Error ? e.message : 'Arquivo inválido. Escolha uma cópia de segurança exportada pelo THOTH.',
+        description: restoreErrorText(e),
         variant: 'error',
       })
     } finally {
@@ -165,7 +171,7 @@ function SettingsPage() {
           <Button leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => void exportData()} loading={busy}>
             Exportar cópia de segurança
           </Button>
-          <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void importData(e.target.files?.[0])} />
+          <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => pickBackup(e.target.files?.[0])} />
           <Button variant="secondary" leftIcon={<HugeiconsIcon icon={Upload01Icon} aria-hidden />} onClick={() => fileRef.current?.click()} disabled={busy}>
             Restaurar cópia de segurança
           </Button>
@@ -215,6 +221,32 @@ function SettingsPage() {
           </p>
         </div>
       </Section>
+
+      <Dialog
+        open={pendingRestore !== null}
+        onOpenChange={(o) => !o && setPendingRestore(null)}
+        title="Restaurar esta cópia de segurança?"
+        description="Os dados deste navegador serão substituídos pelos do arquivo, e o que foi salvo depois dessa cópia se perde. Se puder precisar dos dados atuais, exporte uma cópia antes."
+        size="sm"
+        dismissible={false}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setPendingRestore(null)}>
+              Cancelar
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                const f = pendingRestore
+                setPendingRestore(null)
+                void importData(f ?? undefined)
+              }}
+            >
+              Restaurar
+            </Button>
+          </>
+        }
+      />
 
       <Dialog
         open={confirmReset}

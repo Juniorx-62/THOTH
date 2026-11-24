@@ -50,7 +50,7 @@ export function Masonry({
           className="relative mb-3 flex break-inside-avoid items-end overflow-hidden rounded-xl border border-border p-3"
           style={{ height: t.h, marginBottom: gap }}
         >
-          <img src={t.src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+          <img src={t.src} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
           <span className="relative -m-3 mt-auto w-[calc(100%+1.5rem)] bg-linear-to-t from-black/70 to-transparent p-3 text-sm font-semibold text-white">{t.title}</span>
         </motion.li>
       ))}

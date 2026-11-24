@@ -8,6 +8,7 @@ import { imageAccordionDefinition } from './image-accordion/definition'
 import { commandPaletteDefinition } from './command-palette/definition'
 import { expandableTabsDefinition } from './expandable-tabs/definition'
 import { wheelPickerDefinition } from './wheel-picker/definition'
+import { scratchRevealDefinition } from './scratch-reveal/definition'
 
 /**
  * New components (batch "21st"): patterns found while exploring the 21st.dev
@@ -26,6 +27,7 @@ export const extra21st: ComponentDefinition<any>[] = [
   commandPaletteDefinition,
   expandableTabsDefinition,
   wheelPickerDefinition,
+  scratchRevealDefinition,
 ]
 
 /* Same shape as sandbox-apps.ts; kept local so this file has no import cycle with it. */
@@ -194,5 +196,16 @@ import { DateWheelPicker, TimeWheelPicker } from './WheelPicker'`,
       </div>`,
     `  const [data, setData] = useState(new Date(1990, 5, 15))
   const [hora, setHora] = useState('09:30')`,
+  ),
+  'scratch-reveal': wrap(
+    `import { ScratchReveal } from './ScratchReveal'`,
+    `      <div className="w-full max-w-sm">
+        <ScratchReveal label="Cupom de desconto" onReveal={() => console.log('revelado')}>
+          <div className="flex flex-col items-center gap-1 px-6 py-10 text-center">
+            <p className="text-3xl font-semibold text-fg">20% de desconto</p>
+            <p className="font-mono text-sm text-fg-muted">AURORA20</p>
+          </div>
+        </ScratchReveal>
+      </div>`,
   ),
 }

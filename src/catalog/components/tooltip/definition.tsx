@@ -94,6 +94,7 @@ export const popoverDefinition = defineComponent<PopoverDemoProps>({
     { name: 'Popover.tsx', path: 'components/popover/Popover.tsx' },
     { name: 'floating.ts', path: 'components/_shared/floating.ts' },
     { name: 'focus.ts', path: 'components/_shared/focus.ts' },
+    { name: 'Button.tsx', path: 'components/button/Button.tsx' },
   ],
   reference: { label: 'MDN: conceitos da API Popover', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Popover_API' },
   defaultProps: { side: 'bottom', align: 'center', label: 'Configurações da prévia', sheetBelow: 640 },

@@ -4,7 +4,7 @@ import { createPersistentStore, useStore } from '../store'
 import type { Reference } from '../types'
 import { referenceSeed } from '../seed/references'
 import { removeFavoritesFor } from './favorites'
-import { createId, nowIso } from '~/lib/utils'
+import { createId, isValidUrl, nowIso } from '~/lib/utils'
 
 interface ReferencesState {
   items: Reference[]
@@ -16,9 +16,20 @@ export const referencesStore = createPersistentStore<ReferencesState>({
   initial: () => ({ items: referenceSeed() }),
   migrate: (data) => {
     const items = (data as ReferencesState)?.items
-    return Array.isArray(items)
-      ? { items: items.filter((r: Reference) => !!r && typeof r.id === 'string' && typeof r.title === 'string' && typeof r.url === 'string' && Array.isArray(r.tags)) }
-      : undefined
+    if (!Array.isArray(items)) return undefined
+    // Saved data and backups come from outside: the address is opened in a new
+    // tab and the cover is fetched, so only http(s) gets through.
+    return {
+      items: items
+        .filter((r: Reference) => !!r && typeof r.id === 'string' && typeof r.title === 'string' && typeof r.url === 'string' && isValidUrl(r.url) && Array.isArray(r.tags))
+        .map((r) => {
+          const img = r.image as Reference['image'] | undefined
+          const okImage = img && ((img.kind === 'asset' && typeof img.assetId === 'string') || (img.kind === 'url' && typeof img.src === 'string' && isValidUrl(img.src)))
+          if (okImage || !img) return r
+          const { image: _drop, ...rest } = r
+          return rest
+        }),
+    }
   },
 })
 

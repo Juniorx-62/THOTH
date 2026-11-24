@@ -414,7 +414,7 @@ export default function MonthCalendarLayout() {
                             onClick={() => selectDay(key)}
                             className={cx(
                               'flex min-h-14 w-full flex-col items-center gap-1 p-1 text-left transition-colors @2xl:min-h-24 @2xl:items-stretch @2xl:p-1.5',
-                              'outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                              'outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring',
                               isSelected ? 'bg-primary/8' : inMonth ? 'hover:bg-muted/50' : 'bg-background-subtle hover:bg-muted/50',
                             )}
                           >

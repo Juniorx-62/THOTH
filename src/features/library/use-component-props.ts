@@ -23,10 +23,16 @@ export function sanitizeProps(def: AnyDef, input?: Record<string, unknown>): Rec
   )
 }
 
+/** Longest text a prop may carry in the address: a huge URL makes the server answer 431 on reload. */
+export const MAX_URL_TEXT = 1500
+
 /** Props that differ from the defaults (primitives only), e.g. for a shareable URL. */
 export function changedProps(def: AnyDef, props: Record<string, unknown>): Record<string, unknown> | undefined {
   const entries = Object.entries(props).filter(
-    ([k, v]) => ['string', 'number', 'boolean'].includes(typeof v) && JSON.stringify(v) !== JSON.stringify(def.defaultProps[k]),
+    ([k, v]) =>
+      ['string', 'number', 'boolean'].includes(typeof v) &&
+      !(typeof v === 'string' && v.length > MAX_URL_TEXT) &&
+      JSON.stringify(v) !== JSON.stringify(def.defaultProps[k]),
   )
   return entries.length ? Object.fromEntries(entries) : undefined
 }

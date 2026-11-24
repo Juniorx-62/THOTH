@@ -30,6 +30,8 @@ import { Route as LayoutsIndexRouteImport } from './routes/layouts/index'
 import { Route as LayoutsLayoutIdRouteImport } from './routes/layouts/$layoutId'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
 import { Route as PlaygroundComponentIdRouteImport } from './routes/playground/$componentId'
+import { Route as SitesIndexRouteImport } from './routes/sites/index'
+import { Route as SitesSiteIdRouteImport } from './routes/sites/$siteId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -136,6 +138,16 @@ const PlaygroundComponentIdRoute = PlaygroundComponentIdRouteImport.update({
   path: '/playground/$componentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitesIndexRoute = SitesIndexRouteImport.update({
+  id: '/sites/',
+  path: '/sites/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitesSiteIdRoute = SitesSiteIdRouteImport.update({
+  id: '/sites/$siteId',
+  path: '/sites/$siteId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -153,12 +165,14 @@ export interface FileRoutesByFullPath {
   '/kit/$kitId': typeof KitKitIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
+  '/sites/$siteId': typeof SitesSiteIdRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/kit/': typeof KitIndexRoute
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
+  '/sites/': typeof SitesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -176,12 +190,14 @@ export interface FileRoutesByTo {
   '/kit/$kitId': typeof KitKitIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
+  '/sites/$siteId': typeof SitesSiteIdRoute
   '/animations': typeof AnimationsIndexRoute
   '/components': typeof ComponentsIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/kit': typeof KitIndexRoute
   '/layouts': typeof LayoutsIndexRoute
   '/playground': typeof PlaygroundIndexRoute
+  '/sites': typeof SitesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -200,12 +216,14 @@ export interface FileRoutesById {
   '/kit/$kitId': typeof KitKitIdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
+  '/sites/$siteId': typeof SitesSiteIdRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/kit/': typeof KitIndexRoute
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
+  '/sites/': typeof SitesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -225,12 +243,14 @@ export interface FileRouteTypes {
     | '/kit/$kitId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
+    | '/sites/$siteId'
     | '/animations/'
     | '/components/'
     | '/guides/'
     | '/kit/'
     | '/layouts/'
     | '/playground/'
+    | '/sites/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -248,12 +268,14 @@ export interface FileRouteTypes {
     | '/kit/$kitId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
+    | '/sites/$siteId'
     | '/animations'
     | '/components'
     | '/guides'
     | '/kit'
     | '/layouts'
     | '/playground'
+    | '/sites'
   id:
     | '__root__'
     | '/'
@@ -271,12 +293,14 @@ export interface FileRouteTypes {
     | '/kit/$kitId'
     | '/layouts/$layoutId'
     | '/playground/$componentId'
+    | '/sites/$siteId'
     | '/animations/'
     | '/components/'
     | '/guides/'
     | '/kit/'
     | '/layouts/'
     | '/playground/'
+    | '/sites/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -295,12 +319,14 @@ export interface RootRouteChildren {
   KitKitIdRoute: typeof KitKitIdRoute
   LayoutsLayoutIdRoute: typeof LayoutsLayoutIdRoute
   PlaygroundComponentIdRoute: typeof PlaygroundComponentIdRoute
+  SitesSiteIdRoute: typeof SitesSiteIdRoute
   AnimationsIndexRoute: typeof AnimationsIndexRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   KitIndexRoute: typeof KitIndexRoute
   LayoutsIndexRoute: typeof LayoutsIndexRoute
   PlaygroundIndexRoute: typeof PlaygroundIndexRoute
+  SitesIndexRoute: typeof SitesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -452,6 +478,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundComponentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sites/': {
+      id: '/sites/'
+      path: '/sites'
+      fullPath: '/sites/'
+      preLoaderRoute: typeof SitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sites/$siteId': {
+      id: '/sites/$siteId'
+      path: '/sites/$siteId'
+      fullPath: '/sites/$siteId'
+      preLoaderRoute: typeof SitesSiteIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -471,12 +511,14 @@ const rootRouteChildren: RootRouteChildren = {
   KitKitIdRoute: KitKitIdRoute,
   LayoutsLayoutIdRoute: LayoutsLayoutIdRoute,
   PlaygroundComponentIdRoute: PlaygroundComponentIdRoute,
+  SitesSiteIdRoute: SitesSiteIdRoute,
   AnimationsIndexRoute: AnimationsIndexRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   KitIndexRoute: KitIndexRoute,
   LayoutsIndexRoute: LayoutsIndexRoute,
   PlaygroundIndexRoute: PlaygroundIndexRoute,
+  SitesIndexRoute: SitesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

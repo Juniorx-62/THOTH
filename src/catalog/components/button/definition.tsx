@@ -4,6 +4,7 @@ import { defineComponent, options } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { Button, type ButtonSize, type ButtonVariant } from './Button'
 import { CopyButton } from './CopyButton'
+import { BUTTON_SIZE_OPTIONS, isIconSize } from './sizes'
 
 interface ButtonDemoProps {
   label: string
@@ -31,7 +32,7 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
   controls: {
     label: { type: 'text', label: 'Texto' },
     variant: { type: 'select', label: 'Variação', options: options('primary', 'secondary', 'outline', 'ghost', 'destructive', 'link') },
-    size: { type: 'segmented', label: 'Tamanho', options: [...options('sm', 'md', 'lg'), { value: 'icon', label: 'Só ícone' }] },
+    size: { type: 'segmented', label: 'Tamanho', options: BUTTON_SIZE_OPTIONS },
     icon: { type: 'segmented', label: 'Ícone', options: options('none', 'left', 'right') },
     loading: { type: 'boolean', label: 'Carregando', description: 'Desativa o botão e mostra um indicador de carregamento' },
     disabled: { type: 'boolean', label: 'Desativado' },
@@ -62,17 +63,17 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
         disabled={disabled}
         disabledReason={reason || undefined}
         fullWidth={fullWidth}
-        aria-label={size === 'icon' ? label : undefined}
-        leftIcon={icon === 'left' || size === 'icon' ? iconFor(variant) : undefined}
-        rightIcon={icon === 'right' && size !== 'icon' ? <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden /> : undefined}
+        aria-label={isIconSize(size) ? label : undefined}
+        leftIcon={icon === 'left' || isIconSize(size) ? iconFor(variant) : undefined}
+        rightIcon={icon === 'right' && !isIconSize(size) ? <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden /> : undefined}
       >
-        {size === 'icon' ? null : label}
+        {isIconSize(size) ? null : label}
       </Button>
     </div>
   ),
   usage: (p) => {
-    const left = p.icon === 'left' || p.size === 'icon'
-    const right = p.icon === 'right' && p.size !== 'icon'
+    const left = p.icon === 'left' || isIconSize(p.size)
+    const right = p.icon === 'right' && !isIconSize(p.size)
     const icons = [left && 'Add01Icon', right && 'ArrowRight02Icon'].filter(Boolean).join(', ')
     return (
       `import { Button } from './Button'\n` +
@@ -89,9 +90,9 @@ export const buttonDefinition = defineComponent<ButtonDemoProps>({
           fullWidth: p.fullWidth,
           leftIcon: left ? raw('<HugeiconsIcon icon={Add01Icon} aria-hidden />') : undefined,
           rightIcon: right ? raw('<HugeiconsIcon icon={ArrowRight02Icon} aria-hidden />') : undefined,
-          'aria-label': p.size === 'icon' ? p.label : undefined,
+          'aria-label': isIconSize(p.size) ? p.label : undefined,
         },
-        { defaults: { variant: 'primary', size: 'md' }, children: p.size === 'icon' ? '' : p.label },
+        { defaults: { variant: 'primary', size: 'md' }, children: isIconSize(p.size) ? '' : p.label },
       )
     )
   },

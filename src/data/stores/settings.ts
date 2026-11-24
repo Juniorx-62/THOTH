@@ -20,15 +20,34 @@ export const settingsStore = createPersistentStore<Settings>({
   version: 2,
   initial: () => ({ ...defaultSettings }),
   migrate: (data, from) =>
-    data && typeof data === 'object'
+    data && typeof data === 'object' && !Array.isArray(data)
       ? {
-          ...defaultSettings,
-          ...(data as Partial<Settings>),
+          ...sanitizeSettings(data as Record<string, unknown>),
           // v2: long lines wrap by default instead of scrolling sideways.
           ...(from < 2 ? { codeWrap: true } : {}),
         }
       : undefined,
 })
+
+const oneOf = <T,>(v: unknown, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback)
+
+/** Each saved setting keeps its value only if it is one this version knows; otherwise the default. */
+function sanitizeSettings(raw: Record<string, unknown>): Settings {
+  const d = defaultSettings
+  const bool = (k: 'codeWrap' | 'previewOutline' | 'sidebarCollapsed' | 'autoRunCode') => (typeof raw[k] === 'boolean' ? (raw[k] as boolean) : d[k])
+  return {
+    theme: oneOf(raw.theme, ['dark', 'light', 'system'], d.theme),
+    motion: oneOf(raw.motion, ['system', 'reduce', 'full'], d.motion),
+    previewBackground: oneOf(raw.previewBackground, ['grid', 'plain', 'checker'], d.previewBackground),
+    previewScene: oneOf(raw.previewScene, ['scene', 'effect'], d.previewScene),
+    codeWrap: bool('codeWrap'),
+    previewOutline: bool('previewOutline'),
+    sidebarCollapsed: bool('sidebarCollapsed'),
+    autoRunCode: bool('autoRunCode'),
+    exportTech: oneOf(raw.exportTech, ['react', 'html', null], d.exportTech),
+    inspirationView: oneOf(raw.inspirationView, ['grid', 'list'], d.inspirationView),
+  }
+}
 
 /** Mirrors the theme to localStorage so the inline boot script can paint without a flash. */
 export const THEME_STORAGE_KEY = 'thoth:theme-preference'

@@ -2,6 +2,18 @@
 
 Data: 2026-11-23 (execução autônoma noturna, 01:00 a 02:00, sem acompanhamento). Diário: [PROGRESSO.md](PROGRESSO.md).
 
+## 0. Atualização final (24/11): cobertura completa por lotes
+
+A execução noturna de 23/11 foi parcial. Entre 23/11 e 24/11 as frentes F1 a F14 rodaram em lotes (ver [PLANO-DE-EXECUCAO.md](PLANO-DE-EXECUCAO.md) e `frentes/`). **Esta seção substitui o "Não validado" das seções 1 e 8 para o que as frentes cobriram.** O que continua sem validação está listado abaixo.
+
+**Corrigido, com teste de regressão (P1/P2):** F1-01 a F1-03 (exportação), F2-02 (foco de teclado invisível em 6 peças), F3-03 e F3-07 (console em laço infinito congelava o navegador; rascunho vazio travava o editor), F3-01, F3-02 e F3-08 (sandbox e URL), F9-01 (`javascript:` em links de inspirações), F9-03 (JSON cortado no armazenamento), F10-01, F13-05 (restaurar backup sem confirmação), F14-03 (`/layouts` com TBT de 4 s no celular, agora 975 ms); no GLYPHOS F6-01 a F6-03, F7-01, F7-10, F7-11 e F10-06; no Orthos F4, F5, F8 e F10-09 (gaveta mobile não modal). Suítes ao fim: THOTH `npm test` 59/59, GLYPHOS 129/129, Orthos 301/301; `verify` e builds verdes nos três; Kit HTML idêntico à fonte do Orthos (SHA-1).
+
+**Abertos (P2):** F14-01 (chunk `catalog` de 2,4 MB, 661 KB gzip, carregado na primeira rota; exige separar por seção). **F14-07 (GLYPHOS) foi corrigido ao fim** com `aria-label` nos botões da navegação do exemplo. Demais abertos são P3/P4 (F2-06, F10-04, F11-01, F11-09 resolvido, F12-01 a F12-06, F14-02, F14-04, F14-06, F14-08, F14-09), listados em cada arquivo de `frentes/`.
+
+**Continua não validado:** leitor de tela real (NVDA, VoiceOver, TalkBack), Firefox e Safari, as folhas de contato do Playwright (a leitura de imagens foi bloqueada; a conferência veio das métricas do DOM), contraste de cores nos dois temas além dos pares da marca, amostras das telas (12 de 82 componentes, 8 de 85 do Kit, 10 de 154 animações, 12 de 56 modelos), 62 demos do Orthos, Esc nativo da tela cheia, 10 mil ícones sintéticos, `npm audit` (só `bun audit`, 0 vulnerabilidades) e segredos no histórico do git.
+
+**Decisões do dono:** CSP e HSTS (F12-02), `/layouts` sem busca (F2-06), `h1`/`main` duplicados nas prévias de telas (F11-01), ícones do GLYPHOS no THOTH exigem conversor (F13-02).
+
 ## 1. Resumo executivo
 
 **Cobertura real desta execução: parcial.** Rodei todos os portões automatizados dos três projetos, as validações de exportação do THOTH, os builds de produção, a suíte de componentes do Orthos no navegador, o teste do hook de pre-commit do Orthos e varreduras de segurança. **Não** cobri, por falta de tempo, a navegação manual tela a tela, a varredura nas sete resoluções, o Lighthouse, os testes de teclado e leitor de tela e o uso interativo dos catálogos e playgrounds. Esses itens estão como **Não validado** e não entram nas notas como se tivessem passado.
@@ -59,7 +71,25 @@ Data: 2026-11-23 (execução autônoma noturna, 01:00 a 02:00, sem acompanhament
 - Rodar `check:exports` em CI por mudança de arquivo (`--stale`), para pegar casos como o A-01 antes do push.
 - Expor no THOTH a contagem oficial de componentes do Orthos a partir de uma única fonte.
 
-## 8. Indicadores de qualidade (0 a 100)
+## 8. Indicadores de qualidade (0 a 100), revisados em 24/11
+
+Notas prudentes: o que só foi amostrado desconta nota; o que não foi testado fica de fora.
+
+| Critério | Nota | Base |
+|---|---|---|
+| Funcionamento | 90 | Portões, builds, 897 verificações de páginas, 431 controles, exportações 175/175 |
+| UX/UI | 80 | 56 rotas do THOTH em 7 larguras; folhas de contato não conferidas visualmente |
+| UX Writing | 85 | Varreduras sem achados graves; F11-06 e F11-08 corrigidos |
+| Acessibilidade | 80 | Foco, Tab e árvore de acessibilidade medidos; sem leitor de tela real |
+| Responsividade | 88 | Uma rolagem horizontal achada e corrigida; resto limpo |
+| Performance | 65 | Produção mobile entre 43 e 85; chunk de catálogo grande (F14-01) |
+| Segurança | 88 | Sem P1/P2 abertos; sandbox resistiu a cerca de 36 ataques; sem CSP |
+| Qualidade das exportações | 92 | 175 exportações sem falha |
+| Documentação | 80 | Contagens e terminologia conferidas por amostra |
+| Integração | 80 | Kit fiel ao Orthos; GLYPHOS não é usado pelo THOTH (F13-02) |
+
+(Tabela anterior, de 23/11, mantida abaixo como histórico.)
+
 
 Notas prudentes: quando a área não foi testada, a nota é "n/a", não um número alto.
 

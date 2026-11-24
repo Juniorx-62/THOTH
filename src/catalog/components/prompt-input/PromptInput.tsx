@@ -699,7 +699,7 @@ export function PromptInput({
                 aria-label={`Remover ${a.name}`}
                 className={cx(
                   'absolute top-1 right-1 grid size-4 place-items-center rounded-full bg-surface/90 text-fg-muted shadow-sm outline-offset-1',
-                  'scale-50 opacity-0 transition-all duration-200 group-hover/thumb:scale-100 group-hover/thumb:opacity-100 hover:scale-110 hover:text-fg',
+                  'scale-50 opacity-0 transition-[transform,opacity,color] duration-200 group-hover/thumb:scale-100 group-hover/thumb:opacity-100 hover:scale-110 hover:text-fg',
                   'focus-visible:scale-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring',
                   // Touch screens: always visible, and a 24 px target instead of 16 px.
                   'pointer-coarse:-top-1 pointer-coarse:-right-1 pointer-coarse:size-6 pointer-coarse:scale-100 pointer-coarse:opacity-100',

@@ -19,10 +19,9 @@ import {
   Sun03Icon,
   TerminalIcon,
 } from '@hugeicons/core-free-icons'
-import { catalog, getComponent, getExample } from '~/catalog'
 import { absolutizeAssets, getKitItem, loadKitDetail } from '~/catalog/kit'
 import { loadSources } from '~/catalog/sources'
-import { blankExample } from '~/catalog/examples/registry'
+import { blankExample, exampleRegistry } from '~/catalog/examples/registry'
 import { sandboxApps } from '~/catalog/components/sandbox-apps'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { Badge, Button, DropdownMenu, EmptyState, Kbd, Popover, Spinner, Switch, Tabs, Tooltip, useToast } from '~/components/ui'
@@ -32,6 +31,7 @@ import type { SnippetFile } from '~/data/types'
 import { detectDependencies } from '~/lib/code/dependencies'
 import { cn, copyText, downloadFile, formatRelativeTime } from '~/lib/utils'
 import { CodeEditor } from './CodeEditor'
+import { createLogBuffer } from './log-buffer'
 import { SANDBOX_PLAYGROUND, buildHtmlDocument, buildReactDocument, cdnUrl, compileReact, type ResolvedDependency } from '~/features/sandbox/sandbox'
 
 interface LogEntry {
@@ -44,11 +44,13 @@ interface LogEntry {
 type Status = 'idle' | 'compiling' | 'running' | 'error'
 
 const fromExample = (id: string): PlaygroundDraft | null => {
-  const ex = getExample(id)
+  const ex = exampleRegistry.find((e) => e.id === id)
   return ex ? { title: ex.title, mode: ex.mode, files: structuredClone(ex.files), origin: { kind: 'example', id } } : null
 }
 
 async function fromComponent(id: string): Promise<PlaygroundDraft | null> {
+  // The full catalogue (previews included) is only needed to test a component, so it loads on demand.
+  const { getComponent } = await import('~/catalog')
   const def = getComponent(id)
   if (!def) return null
   const app = sandboxApps[id]
@@ -117,6 +119,13 @@ export function CodePlayground({ search }: { search: { component?: string; examp
   const [addingFile, setAddingFile] = useState(false)
   const iframe = useRef<HTMLIFrameElement>(null)
   const logSeq = useRef(0)
+  // Console messages are queued and shown in batches: code that logs in a loop would freeze the app otherwise.
+  const logBuffer = useRef(createLogBuffer<LogEntry>(500))
+  const logTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const clearLogs = useCallback(() => {
+    logBuffer.current.clear()
+    setLogs([])
+  }, [])
   const theme = previewTheme ?? appTheme
   // Documents are built with the theme of the moment; later switches reach the
   // running preview as a message (no reload), see the effect below.
@@ -127,8 +136,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
     setDraft(next)
     setActiveFile(next.files[0]?.name ?? '')
     setResetKey((k) => k + 1)
-    setLogs([])
-  }, [])
+    clearLogs()
+  }, [clearLogs])
 
   // Initial project: URL intent → saved draft → first example.
   const initialized = useRef(false)
@@ -150,7 +159,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
         componentDraft ||
         (search.example && fromExample(search.example)) ||
         (search.new ? { ...structuredClone(blankExample('react')), origin: undefined, title: 'Sem título' } : null)
-      const initial = intent ?? state.draft ?? fromExample(catalog.examples[0].id)!
+      const initial = intent ?? state.draft ?? fromExample(exampleRegistry[0].id)!
       load(initial as PlaygroundDraft)
       if (intent) navigate({ to: '/code', search: {}, replace: true })
     })
@@ -173,17 +182,30 @@ export function CodePlayground({ search }: { search: { component?: string; examp
       if (!iframe.current || e.source !== iframe.current.contentWindow) return
       const data = e.data as { __thoth?: boolean; level?: LogEntry['level']; text?: string }
       if (!data?.__thoth || typeof data.text !== 'string') return
-      setLogs((l) => [...l.slice(-499), { id: ++logSeq.current, level: data.level ?? 'log', text: data.text!.slice(0, 20000), at: Date.now() }])
+      logBuffer.current.push({ id: ++logSeq.current, level: data.level ?? 'log', text: data.text.slice(0, 20000), at: Date.now() })
       if (data.level === 'error') setStatus('error')
+      logTimer.current ??= setTimeout(() => {
+        logTimer.current = null
+        const { items, dropped } = logBuffer.current.take()
+        if (!items.length) return
+        const note: LogEntry[] = dropped
+          ? [{ id: ++logSeq.current, level: 'system', text: `${dropped.toLocaleString('pt-BR')} mensagens foram omitidas: o código imprimiu rápido demais.`, at: Date.now() }]
+          : []
+        setLogs((l) => [...l, ...note, ...items].slice(-500))
+      }, 100)
     }
     window.addEventListener('message', onMessage)
-    return () => window.removeEventListener('message', onMessage)
+    return () => {
+      window.removeEventListener('message', onMessage)
+      if (logTimer.current) clearTimeout(logTimer.current)
+      logTimer.current = null
+    }
   }, [])
 
   const run = useCallback(async () => {
     if (!draft) return
     setStatus('compiling')
-    setLogs([])
+    clearLogs()
     if (draft.mode === 'html') {
       const js = draft.files.filter((f) => /\.m?js$/.test(f.name)).map((f) => f.content).join('\n')
       setDeps(
@@ -211,7 +233,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
     }
     setRunId((n) => n + 1)
     setStatus('running')
-  }, [draft])
+  }, [draft, clearLogs])
 
   // Theme switches repaint the running preview in place (the sandbox listens for
   // this message), so the code isn't rebuilt and nothing flashes.
@@ -277,10 +299,10 @@ export function CodePlayground({ search }: { search: { component?: string; examp
   const exampleMenu = useMemo(
     () => [
       { type: 'label' as const, label: 'React (precisa de internet)' },
-      ...catalog.examples.filter((e) => e.mode === 'react').map((e) => ({ label: e.title, onSelect: () => load(fromExample(e.id)!) })),
+      ...exampleRegistry.filter((e) => e.mode === 'react').map((e) => ({ label: e.title, onSelect: () => load(fromExample(e.id)!) })),
       { type: 'separator' as const },
       { type: 'label' as const, label: 'HTML · CSS · JS (funciona offline)' },
-      ...catalog.examples.filter((e) => e.mode === 'html').map((e) => ({ label: e.title, onSelect: () => load(fromExample(e.id)!) })),
+      ...exampleRegistry.filter((e) => e.mode === 'html').map((e) => ({ label: e.title, onSelect: () => load(fromExample(e.id)!) })),
     ],
     [load],
   )
@@ -491,6 +513,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             <Switch size="sm" checked={autoRunCode} onCheckedChange={(v) => updateSettings({ autoRunCode: v })} label="Executar ao editar" />
             <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
               <Kbd keys="mod+enter" /> executar <Kbd keys="mod+s" /> salvar
+              <span aria-hidden className="text-border">·</span> <Kbd keys="escape" /> e depois <Kbd keys="Tab" /> sai do editor
             </span>
           </div>
         </section>
@@ -560,7 +583,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                 ]}
               />
               {bottomTab === 'console' && logs.length > 0 && (
-                <button onClick={() => setLogs([])} className="ml-auto rounded px-2 py-1 text-xs text-fg-subtle hover:bg-muted hover:text-fg">
+                <button onClick={clearLogs} className="ml-auto rounded px-2 py-1 text-xs text-fg-subtle hover:bg-muted hover:text-fg">
                   Limpar
                 </button>
               )}

@@ -244,7 +244,10 @@ export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
   category: 'empty-states',
   tags: ['sem resultados', 'primeiro uso', 'vazio', 'marca', 'empty state'],
   addedAt: '2026-11-14T10:56:00Z',
-  files: [{ name: 'EmptyState.tsx', path: 'components/empty-state/EmptyState.tsx' }],
+  files: [
+    { name: 'EmptyState.tsx', path: 'components/empty-state/EmptyState.tsx' },
+    { name: 'Button.tsx', path: 'components/button/Button.tsx' },
+  ],
   reference: { label: 'Nielsen Norman Group: como projetar estados vazios', url: 'https://www.nngroup.com/articles/empty-state-interface-design/' },
   defaultProps: { variant: 'dashed', title: 'Nenhuma referência ainda', description: 'Guarde um site, uma captura de tela ou um padrão que você queira rever enquanto cria.', actions: true },
   controls: {

@@ -62,7 +62,7 @@ export function MoneyInput({ label, cents, onCentsChange, currency = 'BRL', loca
           {label}
         </label>
         {max !== undefined && (
-          <button type="button" onClick={() => onCentsChange(max)} className="text-xs font-medium text-primary-emphasis hover:underline">
+          <button type="button" onClick={() => onCentsChange(max)} className="text-xs font-medium text-primary-emphasis hover:underline pointer-coarse:py-2.5">
             {maxLabel}
           </button>
         )}

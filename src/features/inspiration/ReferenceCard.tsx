@@ -72,7 +72,7 @@ function TagChips({ tags, actions, activeTags, limit = TAGS_SHOWN }: { tags: str
             aria-label={`${on ? 'Deixar de filtrar' : 'Filtrar'} pela etiqueta ${t}`}
             onClick={() => actions.toggleTag(t)}
             className={cn(
-              'relative z-10 inline-flex h-5 max-w-40 items-center rounded-md px-1.5 text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring',
+              'relative z-10 inline-flex h-6 max-w-40 items-center rounded-md px-1.5 text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring',
               on ? 'bg-primary/14 text-primary-emphasis' : 'bg-muted text-fg-muted hover:text-fg',
             )}
           >

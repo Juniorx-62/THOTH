@@ -1,4 +1,4 @@
-import { BRAND_TOKEN_SET_ID, createBrandTokenSet, isTokenSet, type TokenSet } from '../models/token-set'
+import { BRAND_TOKEN_SET_ID, createBrandTokenSet, isTokenSet, pickTokenSet, type TokenSet } from '../models/token-set'
 import { createPersistentStore, useStore } from '../store'
 import { createId, nowIso } from '~/lib/utils'
 
@@ -66,7 +66,7 @@ export function deleteTokenSet(id: string) {
 
 export function importTokenSet(set: TokenSet): TokenSet {
   const now = nowIso()
-  const imported = { ...set, id: createId('tks'), builtIn: false, createdAt: now, updatedAt: now }
+  const imported: TokenSet = { ...pickTokenSet(set), id: createId('tks'), builtIn: false, createdAt: now, updatedAt: now }
   tokenSetsStore.set((s) => ({ activeId: imported.id, sets: [...s.sets, imported] }))
   return imported
 }

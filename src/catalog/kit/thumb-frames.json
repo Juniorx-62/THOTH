@@ -90,10 +90,10 @@
     "height": 360
   },
   "collapsible": {
-    "x": 0,
-    "y": 40,
-    "width": 640,
-    "height": 360
+    "x": 28,
+    "y": 50,
+    "width": 584,
+    "height": 329
   },
   "combobox": {
     "x": 0,

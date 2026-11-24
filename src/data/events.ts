@@ -20,3 +20,16 @@ export const dataEvents = {
     listeners.get(event)?.forEach((fn) => (fn as Listener<K>)(payload))
   },
 }
+
+/** Names the saved data for people (store keys are internal ids and must not reach the screen). */
+export function dataLabel(key: string): string {
+  const labels: Record<string, string> = {
+    favorites: 'favoritos',
+    history: 'histórico',
+    references: 'inspirações',
+    settings: 'configurações',
+    snippets: 'trechos salvos',
+    'token-sets': 'conjuntos de tokens',
+  }
+  return labels[key] ?? 'dados'
+}

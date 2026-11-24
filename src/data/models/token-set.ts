@@ -125,6 +125,8 @@ const block = (selector: string, vars: Record<string, string>) =>
     .join('\n')}\n}`
 
 export function tokenSetToCss(set: TokenSet): string {
+  // The name goes in a comment: it must not be able to close it.
+  const title = set.name.replace(/\s+/g, ' ').replace(/\*\//g, '* /')
   const dark = tokenSetToVars(set, 'dark')
   const light = tokenSetToVars(set, 'light')
   const themeKeys = (k: string) => k.startsWith('--color-') || k.startsWith('--shadow-')
@@ -132,7 +134,7 @@ export function tokenSetToCss(set: TokenSet): string {
   const darkOnly = Object.fromEntries(Object.entries(dark).filter(([k]) => themeKeys(k)))
   const lightOnly = Object.fromEntries(Object.entries(light).filter(([k]) => themeKeys(k)))
   return [
-    `/* ${set.name}: tokens de design exportados do Sistema de design do THOTH */`,
+    `/* ${title}: tokens de design exportados do Sistema de design do THOTH */`,
     block(':root', shared),
     block(":root,\n[data-theme='dark']", { 'color-scheme': 'dark', ...darkOnly }),
     block("[data-theme='light']", { 'color-scheme': 'light', ...lightOnly }),
@@ -144,18 +146,68 @@ export function tokenSetToJson(set: TokenSet): string {
   return JSON.stringify({ $name: set.name, ...rest }, null, 2)
 }
 
-/** Basic structural validation for imported token sets. */
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+/** A finite number from `min` up (a size, never negative). */
+const isAtLeast = (v: unknown, min: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min
+/** Text that goes into a CSS declaration as is: it can't end the declaration or the block. */
+export const isCssValue = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && !/[;{}\\<>]/.test(v)
+
+/**
+ * Whether a value read from outside (an imported file, saved data) is a whole
+ * token set that can be drawn and exported: every token present, numbers
+ * finite and not negative, colours in #RRGGBB, text safe to put in CSS.
+ */
 export function isTokenSet(value: unknown): value is TokenSet {
-  const v = value as TokenSet
-  return (
-    !!v &&
-    typeof v.name === 'string' &&
-    !!v.colors?.dark &&
-    !!v.colors?.light &&
-    colorTokenNames.every((n) => typeof v.colors.dark[n] === 'string' && typeof v.colors.light[n] === 'string') &&
-    !!v.typography?.scale &&
-    typeof v.spacing?.unit === 'number' &&
-    !!v.radius &&
-    !!v.shadows?.dark
-  )
+  const v = value as Record<string, unknown>
+  if (!isObject(v) || typeof v.name !== 'string' || !v.name.trim()) return false
+  const { colors: c, typography: t, spacing, radius: r, shadows: s, borders, opacity } = v
+  if (!isObject(c) || !isObject(t) || !isObject(spacing) || !isObject(r) || !isObject(s) || !isObject(borders) || !isObject(opacity)) return false
+  for (const theme of ['dark', 'light'] as const) {
+    const scale = c[theme]
+    const shadow = s[theme]
+    if (!isObject(scale) || !isObject(shadow)) return false
+    if (!colorTokenNames.every((n) => typeof scale[n] === 'string' && /^#[0-9a-f]{6}$/i.test(scale[n] as string))) return false
+    if (!shadowKeys.every((k) => isCssValue(shadow[k]))) return false
+  }
+  if (!isCssValue(t.sans) || !isCssValue(t.mono) || !isObject(t.scale)) return false
+  const scale = t.scale
+  const steps = Object.keys(scale)
+  if (!typeStepKeys.every((k) => steps.includes(k)) || !steps.every((k) => /^[\w-]+$/.test(k))) return false
+  for (const k of steps) {
+    const step = scale[k]
+    if (!isObject(step) || !isAtLeast(step.size, 0) || !isAtLeast(step.lineHeight, 0) || typeof step.tracking !== 'number' || !Number.isFinite(step.tracking)) return false
+  }
+  if (!isAtLeast(spacing.unit, 0)) return false
+  if (!radiusKeys.every((k) => isAtLeast(r[k], 0))) return false
+  if (!isAtLeast(borders.hairline, 0)) return false
+  return isAtLeast(opacity.disabled, 0) && (opacity.disabled as number) <= 1
+}
+
+/**
+ * Keeps only the fields of a token set (an imported file may carry others,
+ * like the `$name` the JSON export adds) and gives it a fresh identity.
+ */
+export function pickTokenSet(set: TokenSet): Omit<TokenSet, 'id' | 'createdAt' | 'updatedAt'> {
+  return {
+    name: set.name.trim(),
+    description: typeof set.description === 'string' ? set.description : '',
+    colors: structuredClone(set.colors),
+    typography: structuredClone(set.typography),
+    spacing: { unit: set.spacing.unit },
+    radius: structuredClone(set.radius),
+    shadows: structuredClone(set.shadows),
+    borders: { hairline: set.borders.hairline },
+    opacity: { disabled: set.opacity.disabled },
+  }
+}
+
+/** File name for an export: the set's name without accents or symbols. */
+export function tokenSetSlug(name: string): string {
+  const slug = name
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return slug || 'tokens'
 }

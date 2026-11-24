@@ -193,7 +193,10 @@ export const alertDefinition = defineComponent<AlertDemoProps>({
   category: 'alerts',
   tags: ['aviso', 'mensagem', 'faixa', 'destaque', 'callout', 'banner'],
   addedAt: '2026-11-15T09:10:00Z',
-  files: [{ name: 'Alert.tsx', path: 'components/alert/Alert.tsx' }],
+  files: [
+    { name: 'Alert.tsx', path: 'components/alert/Alert.tsx' },
+    { name: 'Button.tsx', path: 'components/button/Button.tsx' },
+  ],
   reference: { label: 'WAI-ARIA APG: padrão de alerta', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/' },
   defaultProps: {
     tone: 'warning',

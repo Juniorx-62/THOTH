@@ -6,10 +6,16 @@
    ===================================================================== */
 (function (global) {
   'use strict';
+  // segunda inclusão do script na mesma página (Turbo e htmx reexecutam <script>, HMR recarrega o módulo): é ignorada. Sem isto,
+  // os ouvintes globais ficavam em dobro (duas dicas ao mesmo tempo) e os contadores de id recomeçavam em 1 (ids repetidos).
+  if (global.Orthos && global.Orthos.components) return;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // endereço que chega por data-* (data-home, data-youtube…): esquemas que executam código viram "#" (o navegador ignora espaços e
+  // tabs no meio do esquema, então são tirados antes de comparar)
+  const safeUrl = u => /^(javascript|data|vbscript):/i.test(String(u ?? '').replace(/[\s\u0000-\u001f]+/g, '')) ? '#' : u;
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let uid = 0; const id = p => `${p}-${++uid}`;
 
@@ -41,7 +47,12 @@
     let top, left;
     if (side === 'top') top = a.top - p.height - gap; else if (side === 'bottom') top = a.bottom + gap; else top = a.top + a.height / 2 - p.height / 2;
     if (side === 'top' || side === 'bottom') left = align === 'center' ? a.left + a.width / 2 - p.width / 2 : align === 'end' ? a.right - p.width : a.left;
-    if (side === 'bottom' && top + p.height > v.bottom - 8 && a.top - p.height - gap > v.top + 8) { top = a.top - p.height - gap; pop.style.setProperty('--origin', 'bottom left'); } else pop.style.setProperty('--origin', side === 'top' ? 'bottom center' : 'top left');
+    else { // lados right e left: o balão fica ao lado da âncora, centrado na vertical
+      left = side === 'left' ? a.left - p.width - gap : a.right + gap;
+      if (side !== 'left' && left + p.width > vw - 8 && a.left - p.width - gap > 8) left = a.left - p.width - gap; // sem espaço à direita: vai para a esquerda
+      else if (side === 'left' && left < 8 && a.right + gap + p.width < vw - 8) left = a.right + gap;
+    }
+    if (side === 'bottom' && top + p.height > v.bottom - 8 && a.top - p.height - gap > v.top + 8) { top = a.top - p.height - gap; pop.style.setProperty('--origin', 'bottom left'); } else pop.style.setProperty('--origin', side === 'top' ? 'bottom center' : side === 'left' ? 'center right' : side === 'bottom' ? 'top left' : 'center left');
     left = Math.max(8, Math.min(left, vw - p.width - 8));
     top = Math.max(v.top + 8, Math.min(top, v.bottom - p.height - 8));
     pop.style.left = left + 'px'; pop.style.top = top + 'px';
@@ -89,7 +100,8 @@
     if (!pop || pop.hidden) return;
     pop.hidden = true; openPops.delete(pop);
     const owner = pop._owner || pop._anchor;
-    if (owner) { owner.setAttribute('aria-expanded', 'false'); if (focusBack) owner.focus(); }
+    // _noFocusBack: cartão de prévia (hovercard) abre sem tirar o foco de lugar, então fecha sem devolvê-lo
+    if (owner) { owner.setAttribute('aria-expanded', 'false'); if (focusBack && !pop._noFocusBack) owner.focus(); }
     pop._onClose && pop._onClose();
   }
   function closeAllPops(except) { openPops.forEach(p => { if (p !== except) closePop(p); }); }
@@ -142,6 +154,9 @@
     const d = e.target; if (d.tagName === 'DIALOG' && (d.classList.contains('ac-dialog') || d.classList.contains('ac-sheet'))) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(d); }
   });
   document.addEventListener('cancel', e => { if (e.target.matches('.ac-dialog, .ac-sheet')) { e.preventDefault(); close(e.target); } }, true);
+  // botão carregando não aceita clique: o pointer-events do CSS barra o mouse, mas Enter e Espaço ainda ativavam o botão
+  // (e reenviavam o formulário). Na captura da janela, antes de qualquer outro ouvinte.
+  addEventListener('click', e => { if (e.target.closest && e.target.closest('.ac-btn[data-loading="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
   /* ---------------- toast ----------------
      A região de avisos existe desde o carregamento (aria-live polite), para o leitor de tela anunciar até o primeiro
@@ -279,6 +294,8 @@
   C.menu = el => {
     const pop = $(el.dataset.target); if (!pop) return;
     pop.setAttribute('role', 'menu'); el.setAttribute('aria-haspopup', 'menu'); el.setAttribute('aria-expanded', 'false');
+    // menu sem nome próprio leva o nome do botão que o abre
+    if (!pop.hasAttribute('aria-label') && !pop.hasAttribute('aria-labelledby')) { el.id = el.id || id('menubtn'); pop.setAttribute('aria-labelledby', el.id); }
     const items = () => $$('.ac-menu__item', pop);
     items().forEach(i => i.setAttribute('role', 'menuitem'));
     const show = (focusLast) => { openPop(pop, el, { side: 'bottom', align: el.dataset.align || 'start' }); const it = items(); (focusLast ? it[it.length - 1] : it[0])?.focus(); };
@@ -474,8 +491,17 @@
       f.setAttribute('aria-invalid', !!m);
       return !m;
     };
+    // pressionar o botão de enviar tira o foco do campo; a mensagem de erro que o blur criava empurrava o botão para baixo
+    // antes de soltar, e o clique (que exige apertar e soltar no mesmo elemento) se perdia. Com o botão pressionado, a
+    // conferência do blur espera soltar: se o envio aconteceu, ele já conferiu tudo; se não, confere agora.
+    let pressing = null;
+    form.addEventListener('pointerdown', e => {
+      if (!e.target.closest('button:not([type]), [type="submit"]')) return;
+      pressing = new Set();
+      addEventListener('pointerup', () => setTimeout(() => { const p = pressing; pressing = null; p && p.forEach(f => show(f)); }), { once: true, capture: true });
+    }, true);
     $$('input, textarea, select', form).forEach(f => {
-      f.addEventListener('blur', () => { if (f.value || f.dataset.touched) { f.dataset.touched = 1; show(f); } });
+      f.addEventListener('blur', () => { if (f.value || f.dataset.touched) { f.dataset.touched = 1; if (pressing) pressing.add(f); else show(f); } });
       f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') show(f); });
     });
     // Só barra o envio quando há erro. Válido, emite "ac:valid" (cancelável) e o formulário segue o caminho normal;
@@ -578,11 +604,26 @@
     if (toque) { dlg.focus(); input.readOnly = false; } else input.focus();
   }
 
+  // balão de calendário (data e intervalo): o Tab que sairia do balão fecha e devolve o foco ao gatilho, em vez de levar o
+  // foco para o fim da página com o balão ainda aberto
+  function popTab(pop) {
+    pop.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const f = $$('button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])', pop).filter(x => x.tabIndex >= 0 && x.getClientRects().length);
+      if (!f.length || (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1])) { e.preventDefault(); closePop(pop, true); }
+    });
+  }
+  // gatilho rotulado por aria-labelledby (só o rótulo do campo): acrescenta o texto do valor, senão a data escolhida não
+  // entra no nome acessível
+  const labelValue = (el, lab) => { const ids = (el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean); if (!ids.length || !lab) return; lab.id = lab.id || id('val'); if (!ids.includes(lab.id)) el.setAttribute('aria-labelledby', [...ids, lab.id].join(' ')); };
+  // dia seguinte/anterior pelo calendário, não por 24 h: no fim do horário de verão o dia tem 25 h e a soma não saía do lugar
+  const addDays = (t, n) => { const d = new Date(+t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
   C.datepicker = el => {
     const pop = document.createElement('div'); pop.className = 'ac-pop'; pop.hidden = true; pop.style.padding = '0'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Escolher data'); document.body.appendChild(pop);
     let sel = null, view = new Date(); view.setDate(1);
     const lab = $('span', el), today = new Date(); today.setHours(0, 0, 0, 0);
     const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    labelValue(el, lab); popTab(pop);
     const render = () => {
       const y = view.getFullYear(), m = view.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
       let h = `<div class="ac-cal"><div class="ac-cal__head"><button class="ac-btn ac-btn--ghost ac-btn--icon ac-btn--sm" type="button" data-nav="-1" aria-label="Mês anterior">${icon('left')}</button><span aria-live="polite">${new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(view)}</span><button class="ac-btn ac-btn--ghost ac-btn--icon ac-btn--sm" type="button" data-nav="1" aria-label="Próximo mês">${icon('right')}</button></div><div class="ac-cal__grid" role="grid">`;
@@ -599,7 +640,7 @@
     pop.addEventListener('click', e => { const n = e.target.closest('[data-nav]'); if (n) { view.setMonth(view.getMonth() + +n.dataset.nav); render(); $(`[data-nav="${n.dataset.nav}"]`, pop).focus(); return; } const d = e.target.closest('.ac-cal__day'); if (d) pick(d.dataset.t); });
     pop.addEventListener('keydown', e => {
       const d = e.target.closest('.ac-cal__day'); if (!d) return; const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!step) return;
-      e.preventDefault(); const nd = new Date(+d.dataset.t + step * 864e5); nd.setHours(0, 0, 0, 0);
+      e.preventDefault(); const nd = addDays(d.dataset.t, step);
       let b = $(`[data-t="${+nd}"]`, pop); if (!b || b.hasAttribute('data-out')) { view = new Date(nd); view.setDate(1); render(); b = $(`[data-t="${+nd}"]`, pop); }
       b && b.focus();
     });
@@ -663,8 +704,10 @@
       const p = e.target.closest('[data-p]'); if (p && !p.disabled) { page = +p.dataset.p; render(); }
       if (e.target.closest('[data-clear]')) { q = search.value = ''; filt.value = ''; filt.dispatchEvent(new Event('change')); }
       if (e.target.closest('[data-bulk]')) {
-        const removed = rows.filter(r => sel.has(r.id)); const n = removed.length;
+        const removed = rows.filter(r => sel.has(r.id)); const n = removed.length, hadFocus = el.contains(document.activeElement);
         removed.forEach(r => rows.splice(rows.indexOf(r), 1)); sel.clear(); render();
+        // a barra de ações some junto com a seleção e levava o foco ao <body>: ele vai para "Selecionar página"
+        if (hadFocus) $('thead input', el).focus();
         toast({ title: `${n} registro${n > 1 ? 's' : ''} excluído${n > 1 ? 's' : ''}`, action: { label: 'Desfazer', onClick: () => { rows.push(...removed); rows.sort((a, b) => a.id - b.id); render(); } } });
       }
     });
@@ -735,8 +778,10 @@
 
   C.bars = el => {
     const v = el.dataset.values.split(',').map(Number), labs = (el.dataset.labels || '').split(','), mx = Math.max(...v);
-    el.classList.add('ac-bars'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.dataset.label || 'Gráfico de barras');
-    el.innerHTML = v.map((x, i) => `<span class="ac-bars__bar" tabindex="0" data-v="${esc((labs[i] ? labs[i] + ': ' : '') + x.toLocaleString('pt-BR'))}" style="height:${(x / mx * 100).toFixed(1)}%;animation-delay:${i * 40}ms"></span>`).join('');
+    // grupo com nome, e cada barra é uma imagem com o próprio nome ("Jan: 32"): as barras são focáveis (mostram o valor), então
+    // não podem ficar dentro de um role="img" (filhos de img são apresentacionais) nem sem nome
+    el.classList.add('ac-bars'); el.setAttribute('role', 'group'); el.setAttribute('aria-label', el.dataset.label || 'Gráfico de barras');
+    el.innerHTML = v.map((x, i) => `<span class="ac-bars__bar" role="img" aria-label="${esc((labs[i] || 'Barra ' + (i + 1)) + ': ' + x.toLocaleString('pt-BR'))}" tabindex="0" data-v="${esc((labs[i] ? labs[i] + ': ' : '') + x.toLocaleString('pt-BR'))}" style="height:${(x / mx * 100).toFixed(1)}%;animation-delay:${i * 40}ms"></span>`).join('');
   };
 
   C.copy = el => { el.addEventListener('click', async () => { try { await navigator.clipboard.writeText(el.dataset.copy || ''); toast({ type: 'success', title: 'Copiado' }); } catch (_) { toast({ type: 'danger', title: 'Não foi possível copiar' }); } }); };
@@ -818,6 +863,16 @@
 
   /* ======================= componentes adicionados após a pesquisa de 27/10/2026 ======================= */
 
+  // valor do item: data-value ou só o texto (sem o atalho <kbd> e sem ícones)
+  const itemValue = it => it.dataset.value || [...it.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() || it.textContent.trim();
+  // item marcável: alterna o checkbox e, no rádio, desmarca os outros do mesmo grupo (separadores dividem grupos)
+  function menuToggle(it) {
+    const r = it.getAttribute('role');
+    if (r === 'menuitemcheckbox') it.setAttribute('aria-checked', it.getAttribute('aria-checked') !== 'true');
+    else if (r === 'menuitemradio') { let n = it; while ((n = n.previousElementSibling) && !n.matches('.ac-menu__sep')); for (n = n ? n.nextElementSibling : it.parentElement.firstElementChild; n && !n.matches('.ac-menu__sep'); n = n.nextElementSibling) if (n.getAttribute('role') === 'menuitemradio') n.setAttribute('aria-checked', n === it); }
+  }
+  function menuSelect(host, pop, it) { menuToggle(it); closePop(pop, true); const ev = new CustomEvent('ac:select', { detail: itemValue(it), bubbles: true }); ev.item = it; host.dispatchEvent(ev); }
+
   // navegação por teclado comum aos menus (dropdown, contexto, barra de menus)
   function menuKeys(pop, onExit) {
     pop.addEventListener('keydown', e => {
@@ -880,6 +935,7 @@
     const pop = $(el.dataset.target); if (!pop) return;
     pop.classList.add('ac-pop', 'ac-popover'); pop.setAttribute('role', 'dialog'); pop.hidden = true;
     el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('aria-expanded', 'false'); el.setAttribute('aria-controls', pop.id);
+    popTab(pop); // o balão fica no fim do <body>: o Tab que sairia dele fecha e devolve o foco ao botão, em vez de ir ao começo da página
     el.addEventListener('click', () => {
       if (!pop.hidden) return closePop(pop, true);
       openPop(pop, el, { side: el.dataset.side || 'bottom', align: el.dataset.align || 'start' });
@@ -892,8 +948,10 @@
   C.hovercard = el => {
     const card = $(el.dataset.target); if (!card) return;
     card.classList.add('ac-pop', 'ac-hovercard'); card.hidden = true; card.id = card.id || id('hc');
+    // o cartão não é modal e abre com o mouse: o Esc o fecha sem puxar o foco para o link (puxar disparava o focus e reabria)
+    card._noFocusBack = true;
     let tIn, tOut;
-    const show = () => { clearTimeout(tOut); tIn = setTimeout(() => { if (!card.hidden) return; openPop(card, el, { side: 'bottom', align: 'start' }); el.setAttribute('aria-describedby', card.id); }, +el.dataset.delay || 500); };
+    const show = () => { clearTimeout(tOut); tIn = setTimeout(() => { if (!card.hidden) return; openPop(card, el, { side: 'bottom', align: 'start', onClose: () => el.removeAttribute('aria-describedby') }); el.setAttribute('aria-describedby', card.id); }, +el.dataset.delay || 500); };
     const hide = () => { clearTimeout(tIn); tOut = setTimeout(() => { closePop(card); el.removeAttribute('aria-describedby'); }, 250); };
     [el, card].forEach(n => { n.addEventListener('pointerenter', show); n.addEventListener('pointerleave', hide); });
     el.addEventListener('focus', show); el.addEventListener('blur', hide);
@@ -902,15 +960,16 @@
   /* Context menu: menu no botão direito (e Shift+F10 / tecla Menu no teclado). */
   C.contextmenu = area => {
     const pop = $(area.dataset.target); if (!pop) return;
-    pop.setAttribute('role', 'menu'); pop.hidden = true; $$('.ac-menu__item', pop).forEach(i => i.setAttribute('role', 'menuitem'));
+    pop.setAttribute('role', 'menu'); if (!pop.hasAttribute('aria-label')) pop.setAttribute('aria-label', area.getAttribute('aria-label') || 'Menu de contexto'); pop.hidden = true; $$('.ac-menu__item', pop).forEach(i => i.hasAttribute('role') || i.setAttribute('role', 'menuitem'));
     if (!area.hasAttribute('tabindex')) area.tabIndex = 0;
     area.setAttribute('aria-haspopup', 'menu');
     const anchorAt = (x, y) => { const a = document.createElement('span'); a.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:0;height:0`; document.body.appendChild(a); return a; };
-    const show = (x, y) => { const a = anchorAt(x, y); openPop(pop, a, { side: 'bottom', align: 'start', onClose: () => a.remove() }); pop._anchor = area; a.remove(); $('.ac-menu__item', pop)?.focus(); };
+    const show = (x, y) => { const a = anchorAt(x, y); openPop(pop, a, { side: 'bottom', align: 'start' }); a.remove(); pop._anchor = area; pop._owner = { setAttribute() {}, focus: () => area.focus() }; $('.ac-menu__item', pop)?.focus(); };
+    area.addEventListener('pointerdown', e => { if (e.button === 0 && !pop.hidden) closePop(pop); });
     area.addEventListener('contextmenu', e => { e.preventDefault(); show(e.clientX, e.clientY); });
     area.addEventListener('keydown', e => { if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { e.preventDefault(); const r = area.getBoundingClientRect(); show(r.left + 16, r.top + 16); } });
     menuKeys(pop);
-    pop.addEventListener('click', e => { const it = e.target.closest('.ac-menu__item'); if (it) { closePop(pop, true); area.dispatchEvent(new CustomEvent('ac:select', { detail: it.dataset.value || it.textContent.trim(), bubbles: true })); } });
+    pop.addEventListener('click', e => { const it = e.target.closest('.ac-menu__item'); if (it) menuSelect(area, pop, it); });
   };
 
   /* Menubar: barra de menus de aplicativo (Arquivo, Editar…). ← → trocam de menu, ↓ abre. */
@@ -918,7 +977,7 @@
     bar.setAttribute('role', 'menubar');
     const triggers = $$('.ac-menubar__trigger', bar);
     const pops = triggers.map(t => $(t.dataset.target));
-    triggers.forEach((t, i) => { t.setAttribute('role', 'menuitem'); t.setAttribute('aria-haspopup', 'menu'); t.setAttribute('aria-expanded', 'false'); t.tabIndex = i ? -1 : 0; const p = pops[i]; p.setAttribute('role', 'menu'); p.hidden = true; $$('.ac-menu__item', p).forEach(x => x.setAttribute('role', 'menuitem')); });
+    triggers.forEach((t, i) => { t.setAttribute('role', 'menuitem'); t.setAttribute('aria-haspopup', 'menu'); t.setAttribute('aria-expanded', 'false'); t.tabIndex = i ? -1 : 0; const p = pops[i]; p.setAttribute('role', 'menu'); if (!p.hasAttribute('aria-label')) p.setAttribute('aria-label', t.textContent.trim()); p.hidden = true; $$('.ac-menu__item', p).forEach(x => x.hasAttribute('role') || x.setAttribute('role', 'menuitem')); });
     const openAt = (i, focusItem = true) => { triggers.forEach(x => x.tabIndex = -1); triggers[i].tabIndex = 0; openPop(pops[i], triggers[i]); bar.dataset.open = i; if (focusItem) $('.ac-menu__item', pops[i])?.focus(); };
     const anyOpen = () => pops.some(p => !p.hidden);
     triggers.forEach((t, i) => {
@@ -928,8 +987,9 @@
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length; triggers.forEach(x => x.tabIndex = -1); triggers[n].tabIndex = 0; triggers[n].focus(); }
         if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAt(i); }
       });
+      t.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); });
       menuKeys(pops[i], e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); closePop(pops[i]); openAt((i + (e.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length); } });
-      pops[i].addEventListener('click', e => { const it = e.target.closest('.ac-menu__item'); if (it) { closePop(pops[i], true); bar.dispatchEvent(new CustomEvent('ac:select', { detail: it.dataset.value || it.textContent.trim(), bubbles: true })); } });
+      pops[i].addEventListener('click', e => { const it = e.target.closest('.ac-menu__item'); if (it) menuSelect(bar, pops[i], it); });
     });
   };
 
@@ -1080,9 +1140,10 @@
     const d0 = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
     const fmtS = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', ...(d.getFullYear() !== today.getFullYear() ? { year: 'numeric' } : {}) });
     const fmtL = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    labelValue(el, lab); popTab(pop);
     const presets = [
-      ['Hoje', () => [today, today]], ['Ontem', () => { const y = new Date(+today - day); return [y, y]; }],
-      ['Últimos 7 dias', () => [new Date(+today - 6 * day), today]], ['Últimos 30 dias', () => [new Date(+today - 29 * day), today]],
+      ['Hoje', () => [today, today]], ['Ontem', () => { const y = addDays(today, -1); return [y, y]; }],
+      ['Últimos 7 dias', () => [addDays(today, -6), today]], ['Últimos 30 dias', () => [addDays(today, -29), today]],
       ['Este mês', () => [new Date(today.getFullYear(), today.getMonth(), 1), today]],
       ['Mês passado', () => [new Date(today.getFullYear(), today.getMonth() - 1, 1), new Date(today.getFullYear(), today.getMonth(), 0)]]
     ];
@@ -1124,7 +1185,7 @@
     pop.addEventListener('pointerover', e => { const d = e.target.closest('.ac-cal__day'); if (d && a && !b && hover !== +d.dataset.t) { hover = +d.dataset.t; const f = document.activeElement; render(); f && f.dataset && f.dataset.t && $(`[data-t="${f.dataset.t}"]`, pop)?.focus(); } });
     pop.addEventListener('keydown', e => {
       const d = e.target.closest('.ac-cal__day'); if (!d) return; const s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!s) return;
-      e.preventDefault(); const nd = d0(+d.dataset.t + s * day); focusT = +nd; if (a && !b) hover = +nd;
+      e.preventDefault(); const nd = addDays(d.dataset.t, s); focusT = +nd; if (a && !b) hover = +nd;
       if (!$(`[data-t="${+nd}"]`, pop)) view = new Date(nd.getFullYear(), nd.getMonth() - (s > 0 ? 1 : 0), 1);
       render(); $(`[data-t="${+nd}"]`, pop)?.focus();
     });
@@ -1221,7 +1282,7 @@
     // ações padrão: o tipo diz o que fazem; com data-support, o 403 troca o "voltar" por "Falar com o suporte"
     const swap = code === '403' && !!d.support, kinds = swap ? ['support', 'home'] : (r[7] || 'primary secondary').split(/\s+/).slice(0, 2);
     const label = (k, i) => (k === 'home' && (d.homeLabel || (who !== 'guest' && L[who]))) || (swap ? L[k] : r[3 + i]) || L[k] || '';
-    const href = { home: d.home || '/', login: d.login || d.home || '/', support: d.support };
+    const href = { home: safeUrl(d.home || '/'), login: safeUrl(d.login || d.home || '/'), support: d.support && safeUrl(d.support) };
     const act = (k, i) => {
       const t = label(k, i); if (!t || (k === 'back' && history.length < 2)) return '';
       const at = `class="${i ? 'ac-result__link' : 'ac-btn ac-btn--lg'}" data-result-action="${i ? 'secondary' : 'primary'}" data-action="${esc(k)}"`;
@@ -1397,13 +1458,19 @@
     const from = o.logo instanceof Element ? o.logo._logo : null;
     if (from) { box._logo = from; from.svg ? renderLogoSvg(box, from.svg) : renderLogoImg(box, from.img); } else loadLogo(box, o.logo || '').catch(() => loadLogo(box, ''));
     const delay = o.delay ?? 250, min = o.min ?? 1000; let shownAt = 0, done = false;
-    const tShow = setTimeout(() => { shownAt = Date.now(); ov.dataset.on = 'true'; sr.textContent = o.text || 'Carregando'; replayLogo(box); }, delay);
+    // a tela cobre tudo, então o teclado também fica nela: sem isto o Tab alcançava controles escondidos por baixo (o foco volta a
+    // quem tinha quando a tela some, se ainda estiver nela)
+    const back = document.activeElement;
+    const trap = e => { if (e.key === 'Tab' && ov.dataset.on === 'true') { e.preventDefault(); ov.focus({ preventScroll: true }); } };
+    // mine: o foco estava na tela quando ela começou a sumir (ao ficar invisível o navegador já o solta)
+    const gone = mine => { document.removeEventListener('keydown', trap); ov.remove(); if (mine && back && back.isConnected && back.focus) back.focus({ preventScroll: true }); };
+    const tShow = setTimeout(() => { shownAt = Date.now(); ov.dataset.on = 'true'; sr.textContent = o.text || 'Carregando'; replayLogo(box); ov.tabIndex = -1; ov.focus({ preventScroll: true }); document.addEventListener('keydown', trap); }, delay);
     const keyHide = e => { if (e.key === 'Escape' && o.dismissible) hide(); };
     if (o.dismissible) { document.addEventListener('keydown', keyHide); ov.addEventListener('click', () => hide()); }
     function hide() {
       if (done) return; done = true; clearTimeout(tShow); document.removeEventListener('keydown', keyHide);
       if (!shownAt) { ov.remove(); return; }
-      setTimeout(() => { ov.dataset.on = 'false'; setTimeout(() => ov.remove(), 240); }, Math.max(0, min - (Date.now() - shownAt)));
+      setTimeout(() => { const mine = document.activeElement === ov; ov.dataset.on = 'false'; setTimeout(() => gone(mine), 240); }, Math.max(0, min - (Date.now() - shownAt)));
     }
     if (o.duration) setTimeout(hide, o.duration);
     return hide;
@@ -1521,8 +1588,9 @@
     };
     st.input.addEventListener('beforeinput', e => {
       const t = e.inputType || '';
-      if (t.startsWith('delete')) { e.preventDefault(); if (!st.filled) return; const c = t === 'deleteContentBackward' || t === 'deleteContentForward' ? Math.floor(st.cents / 10) : 0; update(c, c > 0); return; }
-      if (t === 'insertText' || t === 'insertReplacementText') { e.preventDefault(); const dg = (e.data || '').replace(/\D/g, ''); if (!dg || (String(st.cents).length + dg.length > MONEY_DIGITS && st.cents > 0)) return; const c = +(String(st.cents) + dg); update(c, c > 0 || st.filled); return; }
+      // com o valor inteiro selecionado (Ctrl+A, duplo clique), apagar zera em vez de tirar só o último dígito
+      if (t.startsWith('delete')) { e.preventDefault(); if (!st.filled) return; const all = st.input.selectionStart === 0 && st.input.selectionEnd === st.input.value.length; const c = !all && (t === 'deleteContentBackward' || t === 'deleteContentForward') ? Math.floor(st.cents / 10) : 0; update(c, c > 0); return; }
+      if (t === 'insertText' || t === 'insertReplacementText') { e.preventDefault(); const dg = (e.data || '').replace(/\D/g, ''); const all = st.filled && st.input.selectionStart === 0 && st.input.selectionEnd === st.input.value.length; if (all && dg) { update(+dg.slice(0, MONEY_DIGITS), true); return; } if (!dg || (String(st.cents).length + dg.length > MONEY_DIGITS && st.cents > 0)) return; const c = +(String(st.cents) + dg); update(c, c > 0 || st.filled); return; }
       if (t === 'insertFromPaste' || t === 'insertFromDrop') { e.preventDefault(); const dg = ((e.dataTransfer ? e.dataTransfer.getData('text') : e.data) || '').replace(/\D/g, '').slice(0, MONEY_DIGITS); if (dg) update(+dg, true); }
     });
     st.input.addEventListener('input', () => { const dg = st.input.value.replace(/\D/g, '').slice(0, MONEY_DIGITS), c = +(dg || 0); if (st.input.value !== fmtBRL(c) || !dg) update(c, c > 0); });
@@ -1661,7 +1729,7 @@
     handle.addEventListener('dblclick', () => { setCollapsed(false); apply(DEF, true); });
     handle.addEventListener('keydown', e => {
       const s = e.shiftKey ? 32 : 8, w = collapsed() ? COLLAPSE : cur;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); if (w - s < COLLAPSE) { setCollapsed(true); return; } apply(clamp(w - s), true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); if (w <= MIN || w - s < COLLAPSE) { /* na largura mínima, mais um passo recolhe (a seta simples parava em 200 px) */ setCollapsed(true); return; } apply(clamp(w - s), true); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); if (collapsed()) { setCollapsed(false); return; } apply(clamp(w + s), true); }
       else if (e.key === 'Home') { e.preventDefault(); apply(MIN, true); } else if (e.key === 'End') { e.preventDefault(); apply(MAX, true); }
     });
@@ -1702,7 +1770,17 @@
       row.addEventListener('click', e => { const b = e.target.closest('.ac-carousel__thumb'); if (b) go(+b.dataset.i); });
       el.insertBefore(row, bar);
     }
-    if (el.hasAttribute('data-lightbox') && pics.every(Boolean)) { const data = slides.map(imageData); pics.forEach((p, i) => p.addEventListener('click', () => lightbox(data, i, p))); }
+    // rola só a faixa de miniaturas, na horizontal: scrollIntoView rolava também a página e, ao iniciar, levava o leitor até o carrossel
+    const showThumb = b => { const row = b.parentElement, r = row.getBoundingClientRect(), x = b.getBoundingClientRect(); if (x.left < r.left) row.scrollLeft += x.left - r.left; else if (x.right > r.right) row.scrollLeft += x.right - r.right; };
+    // a foto que amplia também abre pelo teclado (como na galeria): botão com nome, Enter e Espaço
+    if (el.hasAttribute('data-lightbox') && pics.every(Boolean)) {
+      const data = slides.map(imageData);
+      pics.forEach((p, i) => {
+        p.tabIndex = 0; p.setAttribute('role', 'button'); p.setAttribute('aria-haspopup', 'dialog'); p.setAttribute('aria-label', 'Ampliar: ' + (p.alt || `imagem ${i + 1}`));
+        p.addEventListener('click', () => lightbox(data, i, p));
+        p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } });
+      });
+    }
     const dots = $$('.ac-carousel__dot', bar), pause = $('[data-car="pause"]', bar);
     const left = s => s.offsetLeft - (parseFloat(getComputedStyle(track).paddingLeft) || 0);
     const active = () => { const max = track.scrollWidth - track.clientWidth; if (max > 0 && track.scrollLeft >= max - 2) return n - 1; let b = 0, d = Infinity; slides.forEach((s, i) => { const x = Math.abs(left(s) - track.scrollLeft); if (x < d) { d = x; b = i; } }); return b; };
@@ -1714,7 +1792,7 @@
       if (i === cur) return;
       const first = cur < 0; cur = i;
       dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); d.tabIndex = k === i ? 0 : -1; });
-      thumbs.forEach((b, k) => { if (k === i) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else b.removeAttribute('aria-current'); });
+      thumbs.forEach((b, k) => { if (k === i) { b.setAttribute('aria-current', 'true'); showThumb(b); } else b.removeAttribute('aria-current'); });
       if (!first) el.dispatchEvent(new CustomEvent('ac:change', { detail: { index: i, total: n }, bubbles: true }));
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(sync); };
@@ -1883,7 +1961,7 @@
     const show = (i, dir = 0) => {
       i = (i + n) % n; if (i === cur) return; cur = i; const it = items[i];
       img.classList.remove('is-in'); img.style.setProperty('--dir', dir); void img.offsetWidth;
-      img.src = it.src; img.alt = it.alt; img.classList.add('is-in');
+      img.src = it.src; img.alt = it.alt || ''; img.classList.add('is-in'); // sem alt, o leitor de tela leria "undefined"
       cap.textContent = it.caption; cap.hidden = !it.caption;
       count.textContent = `${i + 1} de ${n}`;
       thumbs.forEach((t, k) => { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
@@ -2043,7 +2121,7 @@
     const hasCC = !!v.querySelector('track'), canPip = document.pictureInPictureEnabled && !v.disablePictureInPicture;
     const btn = (k, label, cls = '') => `<button type="button" class="ac-video__btn ${cls}" data-v="${k}" aria-label="${label}">${icon(k)}</button>`;
     const ui = document.createElement('div'); ui.className = 'ac-video__ui';
-    ui.innerHTML = `<div class="ac-video__top">${el.dataset.title ? `<span class="ac-video__pill ac-video__title">${esc(el.dataset.title)}</span>` : '<span></span>'}${el.dataset.youtube ? `<a class="ac-video__pill" href="${esc(el.dataset.youtube)}" target="_blank" rel="noopener noreferrer">${icon('youtube')}Assistir no YouTube</a>` : ''}</div>`
+    ui.innerHTML = `<div class="ac-video__top">${el.dataset.title ? `<span class="ac-video__pill ac-video__title">${esc(el.dataset.title)}</span>` : '<span></span>'}${el.dataset.youtube ? `<a class="ac-video__pill" href="${esc(safeUrl(el.dataset.youtube))}" target="_blank" rel="noopener noreferrer">${icon('youtube')}Assistir no YouTube</a>` : ''}</div>`
       + `<div class="ac-video__mid">${btn('back10', 'Voltar 10 segundos', 'ac-video__round')}${btn('play', 'Tocar', 'ac-video__round ac-video__big')}${btn('fwd10', 'Avançar 10 segundos', 'ac-video__round')}</div>`
       + `<div class="ac-video__bottom"><div class="ac-video__track"><span class="ac-video__buffer"></span><span class="ac-video__fill"></span><span class="ac-video__tip" aria-hidden="true">0:00</span><input class="ac-video__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Posição do vídeo"></div>`
       + `<div class="ac-video__row">${btn('play', 'Tocar', 'ac-video__toggle')}<span class="ac-video__vol">${btn('vol', 'Tirar o som')}<input class="ac-video__volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></span><span class="ac-video__time"><span data-v-now>0:00</span> / <span data-v-dur>0:00</span></span><span class="ac-video__space"></span>`
@@ -2262,7 +2340,7 @@
       let text = null;
       const finish = txt => {
         text = String(txt || '').trim(); const words = text.split(/(\s+)/); out.textContent = '';
-        if (reduce()) { out.textContent = text; acts.hidden = false; place(); return; }
+        if (reduce()) { out.textContent = text; acts.hidden = false; place(); $('button', acts).focus(); return; }
         out.setAttribute('aria-busy', 'true'); let i = 0;
         const step = () => { if (mode !== 'card') return; out.querySelectorAll('.is-new').forEach(s => s.classList.remove('is-new')); const s = document.createElement('span'); s.className = 'is-new'; s.textContent = words.slice(i, i + 2).join(''); out.appendChild(s); i += 2; place();
           if (i < words.length) streamT = setTimeout(step, 45); else { setTimeout(() => out.querySelectorAll('.is-new').forEach(n => n.classList.remove('is-new')), 400); out.removeAttribute('aria-busy'); acts.hidden = false; place(); $('button', acts).focus(); } };
@@ -2293,11 +2371,15 @@
       else if (k === 'discard') close(true);
     });
     pop.addEventListener('submit', e => { e.preventDefault(); const v = $('input', pop).value.trim(); if (v) answer(v); });
-    el.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); close(true); } });
+    // Esc fecha de vez: a seleção devolvida ao texto não reabre a barra até a pessoa mudar a seleção
+    let muted = null;
+    const same = (a, b) => a && b && a.startContainer === b.startContainer && a.startOffset === b.startOffset && a.endContainer === b.endContainer && a.endOffset === b.endOffset;
+    el.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); close(true); muted = range && range.cloneRange(); } });
     const onSel = () => {
       if (!el.isConnected) { document.removeEventListener('selectionchange', onSel); return; }
       if (mode === 'ask' || mode === 'card') return;
-      const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !doc.contains(s.anchorNode) || !doc.contains(s.focusNode)) { if (mode === 'bar' && !pop.contains(document.activeElement)) close(false); return; }
+      const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !doc.contains(s.anchorNode) || !doc.contains(s.focusNode)) { muted = null; if (mode === 'bar' && !pop.contains(document.activeElement)) close(false); return; }
+      if (muted && same(muted, s.getRangeAt(0))) return; muted = null;
       range = s.getRangeAt(0).cloneRange(); bar();
     };
     document.addEventListener('selectionchange', onSel);
@@ -2430,7 +2512,8 @@
     const front = () => ((Math.round(-a / step) % n) + n) % n;
     const paint = () => { spin.style.setProperty('--a', a.toFixed(2) + 'deg'); const f = front(); status.textContent = `${f + 1} de ${n}`; figs.forEach((fig, i) => fig.setAttribute('aria-hidden', i !== f)); };
     const snap = to => { spin.classList.add('is-snap'); a = to; paint(); idle = performance.now() + 2500; setTimeout(() => spin.classList.remove('is-snap'), 650); };
-    const loop = t => { raf = 0; if (!visible) return; if (auto && !drag && t > idle) { a -= .06; paint(); } raf = requestAnimationFrame(loop); };
+    // sem giro automático (data-static ou movimento reduzido) o laço nem começa: antes rodava a 60 quadros/s sem fazer nada
+    const loop = t => { raf = 0; if (!visible || !auto) return; if (!drag && t > idle) { a -= .06; paint(); } raf = requestAnimationFrame(loop); };
     bar.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) snap(Math.round(a / step) * step - +b.dataset.r * step); });
     stage.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); snap(Math.round(a / step) * step - d * step); } });
     stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, a }; stage.classList.add('is-drag'); stage.setPointerCapture(e.pointerId); });
@@ -2625,6 +2708,12 @@
       el.dispatchEvent(new CustomEvent('ac:dismiss', { detail: { id: it.id || '' }, bubbles: true }));
       show(i, true, 'Aviso dispensado. ');
       if (back && items.length) { const c = items[i]; ($('.ac-banners__close', c) || (next.hidden ? $('a, button', c) : next)).focus(); }
+      // era o último aviso: a faixa some e o foco não pode cair no <body>; vai para o próximo controle depois dela (ou o anterior)
+      else if (back) {
+        const all = $$('a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])').filter(n => !el.contains(n) && n.getClientRects().length && !n.closest('[inert]'));
+        const after = all.find(n => el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING) || all.reverse().find(n => el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING);
+        after && after.focus();
+      }
     });
     show(0);
   };

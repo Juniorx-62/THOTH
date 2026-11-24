@@ -82,7 +82,7 @@ export function Tour({ steps, open, onClose, padding = 6 }: TourProps) {
       <div
         aria-hidden
         onClick={() => finish(false)}
-        className="fixed z-[60] rounded-lg transition-all duration-300 ease-out"
+        className="fixed z-[60] rounded-lg transition-[top,left,width,height] duration-300 ease-out"
         style={
           rect
             ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height, boxShadow: '0 0 0 9999px rgb(0 0 0 / 0.55)' }
@@ -113,7 +113,7 @@ export function Tour({ steps, open, onClose, padding = 6 }: TourProps) {
               {step.title}
             </h2>
           </div>
-          <button type="button" onClick={() => finish(false)} aria-label="Pular tour" className="-mt-1 -mr-1 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg">
+          <button type="button" onClick={() => finish(false)} aria-label="Pular tour" className="-mt-1 -mr-1 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg pointer-coarse:size-10">
             <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
           </button>
         </div>
@@ -123,15 +123,15 @@ export function Tour({ steps, open, onClose, padding = 6 }: TourProps) {
         <div className="flex items-center gap-2">
           <span aria-hidden className="mr-auto flex gap-1">
             {steps.map((_, i) => (
-              <span key={i} className={cx('h-1.5 rounded-full transition-all', i === index ? 'w-4 bg-primary' : 'w-1.5 bg-border-strong')} />
+              <span key={i} className={cx('h-1.5 rounded-full transition-[background-color]', i === index ? 'w-4 bg-primary' : 'w-1.5 bg-border-strong')} />
             ))}
           </span>
           {index > 0 && (
-            <button type="button" onClick={back} className="h-7 rounded-md px-2.5 text-sm text-fg-muted hover:bg-muted hover:text-fg">
+            <button type="button" onClick={back} className="h-7 rounded-md px-2.5 text-sm text-fg-muted hover:bg-muted hover:text-fg pointer-coarse:h-10">
               Voltar
             </button>
           )}
-          <button type="button" onClick={next} className="h-7 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:bg-primary-hover">
+          <button type="button" onClick={next} className="h-7 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:bg-primary-hover pointer-coarse:h-10">
             {last ? 'Concluir' : 'Avançar'}
           </button>
         </div>

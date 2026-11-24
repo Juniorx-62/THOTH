@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import { dataEvents } from './events'
+import { dataEvents, dataLabel } from './events'
 import { getBackend } from './persistence'
 
 export type StoreStatus = 'loading' | 'ready' | 'error'
@@ -106,7 +106,7 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
     } catch (cause) {
       snapshot = { status: 'error', data: snapshot.data }
       emit()
-      dataEvents.emit('error', { message: `Não foi possível carregar os dados salvos neste navegador (${key}). Recarregue a página para tentar de novo.`, cause })
+      dataEvents.emit('error', { message: `Não foi possível carregar seus ${dataLabel(key)} salvos neste navegador. Recarregue a página para tentar de novo.`, cause })
       return snapshot.data
     } finally {
       loading = null
@@ -139,7 +139,7 @@ export function createPersistentStore<T>(options: StoreOptions<T>): PersistentSt
       dataEvents.emit('error', {
         message: quota
           ? 'O armazenamento do navegador está cheio e a última alteração não foi salva. Apague imagens ou trechos salvos que não usa mais.'
-          : `Não foi possível salvar a última alteração (${key}). Tente de novo em instantes.`,
+          : `Não foi possível salvar a última alteração em ${dataLabel(key)}. Tente de novo em instantes.`,
         cause,
       })
     }

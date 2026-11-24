@@ -416,7 +416,9 @@ function isSelfContainedElement(code: string) {
 
 export function animationCodeKind(code: string): AnimationCodeKind {
   const c = code.trim()
-  if (/(^|\n)\s*export\s+(default\s+)?function\s+[A-Z]/.test(c) && /from\s+['"](react|motion\/react)['"]/.test(c)) return 'module'
+  // A component file: an exported component plus a package import (react, motion/react, or only the icons
+  // when the effect is pure CSS, as in glass-icons).
+  if (/(^|\n)\s*export\s+(default\s+)?function\s+[A-Z]/.test(c) && /from\s+['"](?!\.)[^'"]+['"]/.test(c)) return 'module'
   if (isSelfContainedElement(c)) return 'element'
   const looksCss = /^(\/\*[\s\S]*?\*\/\s*)*(@keyframes|@property|@media|[.#\w[*:][^{;=()]*\{)/.test(c) && !/=>|\bfunction\b|\bconst\b|\bimport\b/.test(c)
   if (looksCss) return 'css'
@@ -636,9 +638,11 @@ export async function animationHtml(def: AnimationDefinition, params: AnimationP
   const markup = def.html?.(params) ?? cssMarkup(code)
   const css = stripMarkupComment(code)
   const tokens = tokenBlock(css)
-  const fileCss = `${tokens ? `${tokens}\n` : ''}${css}\n`
-  const body = markup ? fillPlaceholders(markup) : `<p>Aplique as classes de ${def.id}.css nos seus elementos.</p>`
-  // A plain HTML page: the photos sit next to it, at the same absolute paths the stylesheet uses (/fotos/…).
+  // A plain HTML page: the photos sit next to it (fotos/…) and the page and the stylesheet point to them
+  // with relative paths, so it also works opened straight from the folder (file://) or from a subfolder.
+  const relative = (s: string) => s.replace(/(["'(])\/(fotos|kit\/assets)\//g, '$1$2/')
+  const fileCss = `${tokens ? `${tokens}\n` : ''}${relative(css)}\n`
+  const body = markup ? relative(fillPlaceholders(markup)) : `<p>Aplique as classes de ${def.id}.css nos seus elementos.</p>`
   const assets: ExportAsset[] = [...new Set([...assetUrls(css), ...assetUrls(markup ?? '')])].map((url) => ({ path: url.slice(1), url }))
   const page = [
     '<!doctype html>',
@@ -666,7 +670,7 @@ export async function animationHtml(def: AnimationDefinition, params: AnimationP
     ],
     assets,
     dependencies: assetDep(assets),
-    steps: [`Copie ${def.id}.css para a sua folha de estilos.`, markup ? 'Use a marcação da página de exemplo.' : 'Aplique as classes nos seus elementos.', ...(assets.length ? ['As fotos do exemplo vêm no .zip (pasta public/): troque pelas suas.'] : [])],
+    steps: [`Copie ${def.id}.css para a sua folha de estilos.`, markup ? 'Use a marcação da página de exemplo.' : 'Aplique as classes nos seus elementos.', ...(assets.length ? ['As fotos do exemplo vêm no .zip, ao lado da página (pasta fotos/): troque pelas suas.'] : [])],
     portability: markup ? 'portable' : 'adaptable',
     notes: tokens ? ['Os tokens do THOTH usados vêm no topo do CSS (tema escuro e claro): troque pelos do seu projeto se quiser.'] : [],
     slug: `animation-html-${def.id}`,

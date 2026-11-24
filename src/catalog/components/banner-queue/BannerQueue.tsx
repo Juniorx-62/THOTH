@@ -64,25 +64,25 @@ export function BannerQueue({ banners, onDismiss, className }: BannerQueueProps)
           )}
         </span>
         {b.action && (
-          <button type="button" onClick={b.action.onClick} className="shrink-0 rounded-md bg-black/15 px-2.5 py-1 text-xs font-medium hover:bg-black/25">
+          <button type="button" onClick={b.action.onClick} className="shrink-0 rounded-md bg-black/15 px-2.5 py-1 text-xs font-medium outline-offset-[-2px] hover:bg-black/25 pointer-coarse:py-2">
             {b.action.label}
           </button>
         )}
         {sorted.length > 1 && (
           <span className="flex shrink-0 items-center">
-            <button type="button" aria-label="Mensagem anterior" onClick={() => setIndex((i) => (i - 1 + sorted.length) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
+            <button type="button" aria-label="Mensagem anterior" onClick={() => setIndex((i) => (i - 1 + sorted.length) % sorted.length)} className="grid size-6 place-items-center rounded outline-offset-[-2px] hover:bg-black/15 pointer-coarse:size-9">
               <HugeiconsIcon icon={ArrowLeft01Icon} className="size-3.5" aria-hidden />
             </button>
             <span className="px-1 font-mono text-2xs tabular-nums opacity-80">
               {index + 1} de {sorted.length}
             </span>
-            <button type="button" aria-label="Próxima mensagem" onClick={() => setIndex((i) => (i + 1) % sorted.length)} className="grid size-6 place-items-center rounded hover:bg-black/15">
+            <button type="button" aria-label="Próxima mensagem" onClick={() => setIndex((i) => (i + 1) % sorted.length)} className="grid size-6 place-items-center rounded outline-offset-[-2px] hover:bg-black/15 pointer-coarse:size-9">
               <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5" aria-hidden />
             </button>
           </span>
         )}
         {b.dismissible && onDismiss && (
-          <button type="button" aria-label="Fechar mensagem" onClick={() => onDismiss(b.id)} className="grid size-6 shrink-0 place-items-center rounded hover:bg-black/15">
+          <button type="button" aria-label="Fechar mensagem" onClick={() => onDismiss(b.id)} className="grid size-6 shrink-0 place-items-center rounded outline-offset-[-2px] hover:bg-black/15 pointer-coarse:size-9">
             <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
           </button>
         )}

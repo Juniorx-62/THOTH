@@ -84,7 +84,7 @@ export function NumberField({
   }
 
   const button =
-    'grid h-full w-9 shrink-0 place-items-center text-fg-muted transition-colors hover:bg-muted hover:text-fg disabled:pointer-events-none disabled:opacity-35'
+    'grid h-full w-9 pointer-coarse:w-11 shrink-0 place-items-center text-fg-muted transition-colors hover:bg-muted hover:text-fg disabled:pointer-events-none disabled:opacity-35'
 
   return (
     <div className={cx('flex flex-col gap-1.5', className)}>

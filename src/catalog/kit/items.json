@@ -699,8 +699,8 @@
   "keywords": [
    "data-ac=\"contextmenu\"",
    "data-ac=\"menubar\"",
-   "aria-checked",
    "data-value",
+   "aria-label",
    "ac:select"
   ]
  },

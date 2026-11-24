@@ -28,6 +28,7 @@ export const dialogDefinition = defineComponent<DialogDemoProps>({
   files: [
     { name: 'Dialog.tsx', path: 'components/dialog/Dialog.tsx' },
     { name: 'focus.ts', path: 'components/_shared/focus.ts' },
+    { name: 'Button.tsx', path: 'components/button/Button.tsx' },
   ],
   reference: { label: 'WAI-ARIA APG: diálogo (modal)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/' },
   defaultProps: { kind: 'form', size: 'md', dismissible: true, guardEdits: true, title: 'Convidar para a equipe' },

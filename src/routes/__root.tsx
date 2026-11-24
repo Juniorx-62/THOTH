@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
-import { HeadContent, Outlet, ScriptOnce, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, ScriptOnce, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { colors } from '@brand/tokens/source'
 import { AppShell } from '~/components/app/AppShell'
-import { themeBootScript } from '~/components/app/preferences'
+import { PreferencesProvider, themeBootScript } from '~/components/app/preferences'
 import { NotFound } from '~/components/app/route-states'
 import { rootTitle } from '~/lib/not-found-title'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '~/lib/site'
@@ -42,6 +42,15 @@ export const Route = createRootRoute({
 })
 
 function RootLayout() {
+  // The full-window site preview (opened in a new tab) is the site alone: no sidebar, no header.
+  const bare = useLocation({ select: (l) => l.pathname.startsWith('/sites/ver/') })
+  if (bare) {
+    return (
+      <PreferencesProvider>
+        <Outlet />
+      </PreferencesProvider>
+    )
+  }
   return (
     <AppShell>
       <Outlet />

@@ -9,6 +9,9 @@ import { commandPaletteDefinition } from './command-palette/definition'
 import { expandableTabsDefinition } from './expandable-tabs/definition'
 import { wheelPickerDefinition } from './wheel-picker/definition'
 import { scratchRevealDefinition } from './scratch-reveal/definition'
+import { holdButtonDefinition } from './hold-button/definition'
+import { overflowListDefinition } from './overflow-list/definition'
+import { newsStackDefinition } from './news-stack/definition'
 
 /**
  * New components (batch "21st"): patterns found while exploring the 21st.dev
@@ -28,6 +31,9 @@ export const extra21st: ComponentDefinition<any>[] = [
   expandableTabsDefinition,
   wheelPickerDefinition,
   scratchRevealDefinition,
+  holdButtonDefinition,
+  overflowListDefinition,
+  newsStackDefinition,
 ]
 
 /* Same shape as sandbox-apps.ts; kept local so this file has no import cycle with it. */
@@ -206,6 +212,40 @@ import { DateWheelPicker, TimeWheelPicker } from './WheelPicker'`,
             <p className="font-mono text-sm text-fg-muted">AURORA20</p>
           </div>
         </ScratchReveal>
+      </div>`,
+  ),
+  'hold-button': wrap(
+    `import { useState } from 'react'
+import { HoldButton } from './HoldButton'`,
+    `      <div className="flex flex-col items-center gap-3">
+        <HoldButton onConfirm={() => setTotal((n) => n + 1)}>Segure para excluir</HoldButton>
+        <p className="text-sm text-fg-muted">Projetos excluídos: {total}</p>
+      </div>`,
+    `  const [total, setTotal] = useState(0)`,
+  ),
+  'overflow-list': wrap(
+    `import { OverflowList } from './OverflowList'
+
+const etiquetas = ['Design', 'React', 'Acessibilidade', 'Animação', 'Tipografia', 'Componentes', 'Tokens', 'Motion']`,
+    `      <div className="w-full max-w-xs">
+        <OverflowList
+          label="Etiquetas do projeto"
+          items={etiquetas}
+          getKey={(t) => t}
+          renderItem={(t) => <span className="inline-flex h-7 items-center rounded-full border border-border bg-surface px-3 text-xs text-fg">{t}</span>}
+        />
+      </div>`,
+  ),
+  'news-stack': wrap(
+    `import { NewsStack, type NewsItem } from './NewsStack'
+
+const novidades: NewsItem[] = [
+  { id: 'a', tag: 'Novo', title: 'Exportação em Vue e Svelte', text: 'Os ícones agora saem como componentes Vue 3 e Svelte 5.', href: '#' },
+  { id: 'b', tag: 'Dica', title: 'Atalho para a busca', text: 'Aperte Ctrl K em qualquer página.', href: '#' },
+  { id: 'c', tag: 'Aviso', title: 'Manutenção no domingo', text: 'O site pode ficar fora do ar por alguns minutos.' },
+]`,
+    `      <div className="w-72 max-w-full">
+        <NewsStack items={novidades} onDismiss={(item) => console.log('dispensada', item.id)} />
       </div>`,
   ),
 }

@@ -32,6 +32,7 @@ import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
 import { Route as PlaygroundComponentIdRouteImport } from './routes/playground/$componentId'
 import { Route as SitesIndexRouteImport } from './routes/sites/index'
 import { Route as SitesSiteIdRouteImport } from './routes/sites/$siteId'
+import { Route as SitesVerSiteIdRouteImport } from './routes/sites/ver.$siteId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -148,6 +149,11 @@ const SitesSiteIdRoute = SitesSiteIdRouteImport.update({
   path: '/sites/$siteId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitesVerSiteIdRoute = SitesVerSiteIdRouteImport.update({
+  id: '/sites/ver/$siteId',
+  path: '/sites/ver/$siteId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/sites/': typeof SitesIndexRoute
+  '/sites/ver/$siteId': typeof SitesVerSiteIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/layouts': typeof LayoutsIndexRoute
   '/playground': typeof PlaygroundIndexRoute
   '/sites': typeof SitesIndexRoute
+  '/sites/ver/$siteId': typeof SitesVerSiteIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/sites/': typeof SitesIndexRoute
+  '/sites/ver/$siteId': typeof SitesVerSiteIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/layouts/'
     | '/playground/'
     | '/sites/'
+    | '/sites/ver/$siteId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/layouts'
     | '/playground'
     | '/sites'
+    | '/sites/ver/$siteId'
   id:
     | '__root__'
     | '/'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/layouts/'
     | '/playground/'
     | '/sites/'
+    | '/sites/ver/$siteId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   LayoutsIndexRoute: typeof LayoutsIndexRoute
   PlaygroundIndexRoute: typeof PlaygroundIndexRoute
   SitesIndexRoute: typeof SitesIndexRoute
+  SitesVerSiteIdRoute: typeof SitesVerSiteIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -492,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitesSiteIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sites/ver/$siteId': {
+      id: '/sites/ver/$siteId'
+      path: '/sites/ver/$siteId'
+      fullPath: '/sites/ver/$siteId'
+      preLoaderRoute: typeof SitesVerSiteIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -519,6 +539,7 @@ const rootRouteChildren: RootRouteChildren = {
   LayoutsIndexRoute: LayoutsIndexRoute,
   PlaygroundIndexRoute: PlaygroundIndexRoute,
   SitesIndexRoute: SitesIndexRoute,
+  SitesVerSiteIdRoute: SitesVerSiteIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -5,7 +5,7 @@ import { getSite, pageSections } from '~/catalog/sites'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
-import { Badge } from '~/components/ui'
+import { Badge, buttonClasses } from '~/components/ui'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { CopyForAi } from '~/features/library/CopyForAi'
 import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
@@ -58,6 +58,9 @@ function SiteDetail() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <a href={`/sites/ver/${site.id}?pagina=${encodeURIComponent(current)}`} target="_blank" rel="noopener" className={buttonClasses('outline', 'md')}>
+            Abrir em nova guia
+          </a>
           <CopyForAi getText={() => sitePrompt(site, current, pageIds)} label="Copiar prompt da página" what={`Prompt para replicar ${current === site.pages[0] ? 'a página inicial' : `a página ${current}`}`} />
           <CopyForAi getText={() => sitePrompt(site)} label="Copiar prompt do site" what="Prompt para replicar a página inicial" />
         </div>

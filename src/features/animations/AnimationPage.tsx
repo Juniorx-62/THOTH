@@ -196,13 +196,13 @@ export function AnimationPage({ id }: { id: string }) {
               <PreviewCanvas
                 theme={theme ?? appTheme}
                 background={previewBackground}
-                minHeight="clamp(260px, 30vw + 120px, 380px)"
+                minHeight={def.previewMinHeight ?? 'clamp(260px, 30vw + 120px, 380px)'}
                 allowMotion={motionAllowed || !timeline}
                 label={`Demonstração: ${def.name}`}
               >
                 <SceneModeContext.Provider value={sceneMode}>
                   <div className={def.category === 'text' ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
-                      <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} />
+                      <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} setParam={set} />
                     </div>
                 </SceneModeContext.Provider>
               </PreviewCanvas>

@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { AnimationParams } from '../../types'
 import { HeroCopy, type HeroCopyProps } from './scene-parts'
+import { useSceneChrome } from '../scene-mode'
 
 /*
  * Demo scenes (lab only): a real piece of interface around an effect, so it is
@@ -24,14 +25,17 @@ type SceneFrame = ComponentType<{ params: AnimationParams; children: ReactNode }
 const FRAME =
   'relative isolate @container aspect-[16/10] w-full max-w-[820px] overflow-hidden rounded-2xl bg-[#08090c] shadow-xl ring-1 ring-white/10'
 
+const FRAME_FULL = 'relative isolate @container size-full overflow-hidden rounded-2xl bg-[#08090c] shadow-xl ring-1 ring-white/10'
+
 /** An effect behind the copy of a hero (the effect is the Frame's child). */
 export function heroScene(copy?: HeroCopyProps): SceneFrame {
   return function HeroSceneFrame({ children }) {
+    const chrome = useSceneChrome()
     return (
-      <div data-theme="dark" className={FRAME}>
+      <div data-theme="dark" className={chrome.full ? FRAME_FULL : FRAME}>
         <div className="absolute inset-0 overflow-hidden">{children}</div>
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/10 to-black/55" />
-        <HeroCopy {...copy} />
+        {chrome.dim && <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/10 to-black/55" />}
+        {chrome.copy !== false && <HeroCopy {...copy} {...chrome.copy} />}
       </div>
     )
   }

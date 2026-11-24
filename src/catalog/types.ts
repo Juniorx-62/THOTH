@@ -96,6 +96,8 @@ export interface AnimationDemoProps {
   loop: boolean
   /** A list card at rest: CSS demos show their natural markup (the visible frame) instead of freezing at the first keyframe. */
   parked?: boolean
+  /** Lets a demo change a parameter of the page (a switcher inside the preview that also changes the code). */
+  setParam?: (name: string, value: AnimationParamValue) => void
 }
 
 export type AnimationSetting = 'duration' | 'delay' | 'easing'
@@ -153,6 +155,8 @@ export interface AnimationDefinition {
   example?: (params: AnimationParams) => string
   /** The demo stages the piece in a scene that the page can switch off ("Só o efeito"). */
   hasScene?: boolean
+  /** CSS min-height of the preview stage, for a piece that needs more room than the default. */
+  previewMinHeight?: string
   reference?: SourceReference
 }
 

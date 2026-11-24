@@ -26,7 +26,9 @@ Plano, ainda não implementado: página de **modelos de página em HTML puro** e
 
 ## GLYPHOS
 
-Plano, ainda não implementado: **ajuste de espessura do traço** na exportação (já é 1,5 por padrão), **cópia em lote** de um conjunto de ícones como sprite SVG, **busca por significado** (sinônimos pt/en) e **coleções por contexto de uso** (interface de pagamento, painel, loja).
+**Correção:** a primeira versão deste plano propunha ajuste de traço, sprite em lote, busca por sinônimos e coleções por uso. Foi escrita sem ler o projeto: os quatro já existem (controle de traço, `sprite.svg` e ZIP, léxico pt/en, coleções temáticas).
+
+**Feito:** exportação em **Vue 3** e **Svelte 5** (props de tamanho, cor e traço), com teste unitário. Pendente: incluir Vue e Svelte no ZIP em lote e conferir os componentes gerados compilando em Vue e Svelte de verdade.
 
 ## Como conferir
 

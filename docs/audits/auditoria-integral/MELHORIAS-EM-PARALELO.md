@@ -35,3 +35,6 @@ Ponto único de registro do trabalho da sessão de melhorias (pesquisa de refer�
 3. Conferir `scratch-reveal` com mouse e toque reais (a raspagem foi testada só com eventos simulados).
 4. Conferir os componentes Vue e Svelte do GLYPHOS compilando de verdade (hoje só há teste de texto).
 5. Lembrar que as três árvores têm alterações não commitadas, misturadas com as da auditoria.
+
+## Varredura de `/sites` (resolvida)
+`check:pages --only=/sites` dava "0 páginas" porque o **Git Bash converte `--only=/sites` em `C:/Program Files/Git/sites`**; o script estava certo. Use PowerShell, ou `MSYS_NO_PATHCONV=1` no Git Bash. Contra `https://thoth-lab.vercel.app`: `/sites` e os 8 modelos, 9 páginas por 2 larguras, **18 verificações, 0 com problema** (sem erro de console, sem estouro de largura). O `check:pages` completo no servidor de desenvolvimento segue sujeito a estouro de memória, como a auditoria relatou.

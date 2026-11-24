@@ -72,13 +72,23 @@ function layoutBox(root: HTMLElement) {
   let t = Infinity
   let r = -Infinity
   let b = -Infinity
-  for (const child of root.children) {
-    if (!(child instanceof HTMLElement) || !child.offsetWidth || !child.offsetHeight) continue
-    l = Math.min(l, child.offsetLeft)
-    t = Math.min(t, child.offsetTop)
-    r = Math.max(r, child.offsetLeft + child.offsetWidth)
-    b = Math.max(b, child.offsetTop + child.offsetHeight)
+  // `display: contents` wrappers have no box of their own: measure what they hold, or a demo
+  // wrapped in one is never measured and its card stays invisible.
+  const walk = (parent: Element) => {
+    for (const child of parent.children) {
+      if (!(child instanceof HTMLElement)) continue
+      if (getComputedStyle(child).display === 'contents') {
+        walk(child)
+        continue
+      }
+      if (!child.offsetWidth || !child.offsetHeight) continue
+      l = Math.min(l, child.offsetLeft)
+      t = Math.min(t, child.offsetTop)
+      r = Math.max(r, child.offsetLeft + child.offsetWidth)
+      b = Math.max(b, child.offsetTop + child.offsetHeight)
+    }
   }
+  walk(root)
   return Number.isFinite(l) ? { x: l, y: t, w: r - l, h: b - t } : null
 }
 

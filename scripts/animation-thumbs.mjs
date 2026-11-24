@@ -43,12 +43,12 @@ try {
         if (!box) return null
         box.scrollIntoView({ block: 'center' })
         for (let i = 0; i < 80; i++) {
-          if (box.querySelector('div > div *')) break
+          if (box.querySelector('.origin-top-left')?.style.opacity === '1') break
           await new Promise((r) => setTimeout(r, 50))
         }
         await new Promise((r) => setTimeout(r, 350))
         const r = box.getBoundingClientRect()
-        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, mounted: !!box.querySelector('div > div *') }
+        return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, mounted: box.querySelector('.origin-top-left')?.style.opacity === '1' }
       })()`)
       if (!rect || !rect.mounted) {
         missing.push(`${id}-${theme}`)

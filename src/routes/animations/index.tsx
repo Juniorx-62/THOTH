@@ -188,7 +188,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
   const demo = useMemo(
     () => (
       <div className={def.category === 'text' ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
-        <Demo params={def.defaults} playing={playing} iteration={run.iteration} loop={run.loop} />
+        <Demo params={def.defaults} playing={playing} iteration={run.iteration} loop={run.loop} parked={!playing} />
       </div>
     ),
     [Demo, def.category, def.defaults, playing, run.iteration, run.loop],

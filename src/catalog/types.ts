@@ -94,6 +94,8 @@ export interface AnimationDemoProps {
   /** Increments on restart — demos re-run when it changes. */
   iteration: number
   loop: boolean
+  /** A list card at rest: CSS demos show their natural markup (the visible frame) instead of freezing at the first keyframe. */
+  parked?: boolean
 }
 
 export type AnimationSetting = 'duration' | 'delay' | 'easing'

@@ -148,18 +148,20 @@ export function scopeCss(css: string, scope: string) {
   return [
     ...keyframes,
     `@scope (${root}) {\n${rules.join('\n')}\n}`,
+    `${root}[data-parked], ${root}[data-parked] *, ${root}[data-parked] *::before, ${root}[data-parked] *::after { animation: none !important; }`,
     `${root}[data-paused], ${root}[data-paused] *, ${root}[data-paused] *::before, ${root}[data-paused] *::after { animation-play-state: paused !important; }`,
   ].join('\n')
 }
 
 export function fromCss({ css, html }: { css: (p: AnimationParams) => string; html: (p: AnimationParams) => string }): AnimationSource {
-  function CssDemo({ params, playing, iteration }: AnimationDemoProps) {
+  function CssDemo({ params, playing, iteration, parked }: AnimationDemoProps) {
     const scope = `a${useId().replace(/[^\w-]/g, '')}`
     return (
       <div
         key={iteration}
         data-anim={scope}
         data-paused={playing ? undefined : ''}
+        data-parked={parked && !playing ? '' : undefined}
         className="w-full max-w-full"
         // Sample links (href="#") stay on the lab page instead of jumping to its top.
         onClick={(e) => {

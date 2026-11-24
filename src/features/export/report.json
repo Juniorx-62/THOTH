@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-24T22:08:57.276Z",
+ "generatedAt": "2026-11-24T23:26:38.963Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/157.0.8103.78",
@@ -22120,6 +22120,156 @@
     "issues": [],
     "hash": "1ccd464b84fa69",
     "validatedAt": "2026-11-24T22:08:57.276Z"
+   }
+  },
+  "component:hold-button": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "4 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "38 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "6 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0ea249b4896ebf",
+    "validatedAt": "2026-11-24T23:26:38.963Z"
+   }
+  },
+  "component:overflow-list": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "4 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "36 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "21 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1ec1b8baa181d6",
+    "validatedAt": "2026-11-24T23:26:38.963Z"
+   }
+  },
+  "component:news-stack": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "4 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "52 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "32 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "3 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "02d0f327fe1f41",
+    "validatedAt": "2026-11-24T23:26:38.963Z"
    }
   }
  }

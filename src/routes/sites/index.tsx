@@ -16,7 +16,7 @@ export const Route = createFileRoute('/sites/')({
   component: SiteGallery,
 })
 
-const EAGER_CARDS = 2
+const EAGER_CARDS = 0 // as miniaturas trazem o <h1> de cada site: montam após a hidratação, para o HTML do servidor ter só o título da página
 
 function SiteGallery() {
   const [segment, setSegment] = useState<string | null>(null)

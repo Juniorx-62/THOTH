@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getLayout } from '~/catalog'
 import { getSite, pageSections } from '~/catalog/sites'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
@@ -33,6 +33,9 @@ function SiteDetail() {
   const previewBackground = useSetting('previewBackground')
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [viewport, setViewport] = useState<PreviewViewport>('full')
+  // A prévia é só demonstração e traz o próprio <h1> do site: monta depois da hidratação para o HTML do servidor ter um único <h1> (o título da página).
+  const [previewReady, setPreviewReady] = useState(false)
+  useEffect(() => setPreviewReady(true), [])
   const [page, setPage] = useState<{ id: string; name: string }>({ id, name: site.pages[0]! })
   const current = page.id === id && site.pages.includes(page.name) ? page.name : site.pages[0]!
   const pageIds = pageSections(site, current)
@@ -89,7 +92,11 @@ function SiteDetail() {
         ))}
       </div>
       <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
-        <LayoutOnPage key={current} Component={() => <SiteComposition site={composed} />} theme={theme ?? appTheme} viewport={viewport} />
+        {previewReady ? (
+          <LayoutOnPage key={current} Component={() => <SiteComposition site={composed} />} theme={theme ?? appTheme} viewport={viewport} />
+        ) : (
+          <div className="min-h-[60vh]" aria-hidden="true" />
+        )}
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-3">

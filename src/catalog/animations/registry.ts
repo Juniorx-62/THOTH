@@ -19,9 +19,11 @@ import { extraAnimations } from './registry-extra'
 import { depthAnimations } from './registry-3d'
 import { animations21st } from './registry-21st'
 import { reactBitsAnimations } from './registry-reactbits'
+import { applyFamilies } from './families/family'
+import { FAMILIES } from './families'
 
 /** Every animation in the lab. Add new ones in ./definitions and list them here. */
-export const animationRegistry: AnimationDefinition[] = [
+const baseRegistry: AnimationDefinition[] = [
   fadeUp,
   scaleIn,
   slideIn,
@@ -64,3 +66,6 @@ export const animationRegistry: AnimationDefinition[] = [
   ...animations21st,
   ...reactBitsAnimations,
 ]
+
+/** The registry the app uses: every family replaces its members by one piece with the effect chosen inside it. */
+export const animationRegistry: AnimationDefinition[] = applyFamilies(baseRegistry, FAMILIES)

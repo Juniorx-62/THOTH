@@ -19,6 +19,7 @@ import { Badge, Button, Kbd, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { EasingCurve } from '~/features/animations/EasingCurve'
+import { FamilyPage } from '~/features/animations/FamilyPage'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
@@ -36,7 +37,12 @@ const triggerHint = {
 
 
 
+/** A family of effects (one piece, the effect chosen inside it) has its own page; every other animation uses the classic one. */
 export function AnimationPage({ id }: { id: string }) {
+  return getAnimation(id)?.family ? <FamilyPage id={id} /> : <ClassicAnimationPage id={id} />
+}
+
+function ClassicAnimationPage({ id }: { id: string }) {
   const def = getAnimation(id)!
   const reduced = useReducedMotionPreference()
   const appTheme = useResolvedTheme()

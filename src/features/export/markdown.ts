@@ -148,6 +148,7 @@ export const MARKDOWN_FIELDS = {
     // Only the demo's staging in the lab (a scene around the piece): never in the code.
     hasScene: 'ignorado',
     previewMinHeight: 'ignorado',
+    family: 'ignorado',
     reference: 'ignorado',
   } satisfies Coverage<AnimationDefinition>,
   layout: {

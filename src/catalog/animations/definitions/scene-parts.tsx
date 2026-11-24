@@ -1,3 +1,5 @@
+import { useSceneChrome } from '../scene-mode'
+
 /*
  * Pieces of the demo scenes (lab only): the THOTH logo, a face pile with real
  * portraits and the copy of a hero in miniature. Sizes use container query
@@ -50,13 +52,17 @@ export interface HeroCopyProps {
  * with two buttons and a line of social proof with real portraits. Decoration
  * for the preview, so it ignores the pointer.
  */
-export function HeroCopy({
-  eyebrow = 'Edição 2027',
-  title = 'Interfaces que se movem com você',
-  text = 'Componentes prontos, com código para copiar.',
-  primary = 'Começar agora',
-  secondary = 'Ver código',
-}: HeroCopyProps) {
+export function HeroCopy(props: HeroCopyProps) {
+  const chrome = useSceneChrome()
+  // A piece made to judge an effect can take the text away, or dress it with another page's copy.
+  if (chrome.copy === false) return null
+  const {
+    eyebrow = 'Edição 2027',
+    title = 'Interfaces que se movem com você',
+    text = 'Componentes prontos, com código para copiar.',
+    primary = 'Começar agora',
+    secondary = 'Ver código',
+  } = { ...props, ...chrome.copy }
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col px-[4.5cqw] py-[3.6cqw] text-fg">
       <div className="flex items-center justify-between">

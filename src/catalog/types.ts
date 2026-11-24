@@ -157,6 +157,8 @@ export interface AnimationDefinition {
   hasScene?: boolean
   /** CSS min-height of the preview stage, for a piece that needs more room than the default. */
   previewMinHeight?: string
+  /** Set on a family of effects: one piece whose page lets you choose the effect inside it (animations/families). */
+  family?: import('./animations/families/family').FamilyApi
   reference?: SourceReference
 }
 

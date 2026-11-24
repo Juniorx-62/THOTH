@@ -47,12 +47,13 @@ export const HeroScene = heroScene()
 /** A photo under an effect; the copy goes in as the effect's children (see photoStage). */
 export function photoScene(src: string, copy?: HeroCopyProps, position = 'center'): SceneFrame {
   return function PhotoSceneFrame({ children }) {
+    const chrome = useSceneChrome()
     return (
-      <div data-theme="dark" className={FRAME}>
+      <div data-theme="dark" className={chrome.full ? FRAME_FULL : FRAME}>
         <img src={src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" style={{ objectPosition: position }} />
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/55 via-black/25 to-black/65" />
+        {chrome.dim && <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/55 via-black/25 to-black/65" />}
         <div className="absolute inset-0">{children}</div>
-        {copy && <HeroCopy {...copy} />}
+        {copy && chrome.copy !== false && <HeroCopy {...copy} />}
       </div>
     )
   }

@@ -1,9 +1,17 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { FlowShader } from './FlowShader'
+import { GlslShader } from './GlslShader'
 import { buildCss, textColor, type StudioState } from './model'
 
 /** The background itself: the CSS kinds as a styled box, the shader as a canvas. Fills its parent. */
-export function Backdrop({ state, paused = false }: { state: StudioState; paused?: boolean }) {
+export function Backdrop({ state, paused = false, onGlslError }: { state: StudioState; paused?: boolean; onGlslError?: (message: string) => void }) {
+  if (state.kind === 'glsl') {
+    return (
+      <div className="absolute inset-0 -z-10">
+        <GlslShader source={state.glsl} colors={state.stops.map((s) => s.color)} speed={state.speed} grain={state.grain} paused={paused} onError={onGlslError} />
+      </div>
+    )
+  }
   if (state.kind === 'shader') {
     return (
       <div className="absolute inset-0 -z-10">
@@ -53,12 +61,12 @@ const COPY = {
  * translucent glass, to judge the background with real text on it. "vazio"
  * shows the background alone.
  */
-export function TestSite({ state, paused }: { state: StudioState; paused?: boolean }) {
+export function TestSite({ state, paused, onGlslError }: { state: StudioState; paused?: boolean; onGlslError?: (message: string) => void }) {
   const ink = textColor(state)
   const copy = state.site === 'vazio' ? null : COPY[state.site]
   return (
     <div className="@container relative isolate size-full overflow-hidden" style={{ color: ink }}>
-      <Backdrop state={state} paused={paused} />
+      <Backdrop state={state} paused={paused} onGlslError={onGlslError} />
       {copy && (
         <div className="flex size-full flex-col overflow-y-auto px-[5cqw] py-[3cqw]">
           <div className="flex items-center justify-between">

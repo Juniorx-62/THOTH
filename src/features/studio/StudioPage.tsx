@@ -3,7 +3,7 @@
  * copy the code. Everything lives in one state object (./model); the preview
  * and the code panel are two views of it.
  */
-import { useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Delete02Icon, FullScreenIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
 import { withDefaults } from '~/catalog/animations/definitions/code-defaults'
@@ -13,7 +13,8 @@ import { ControlField } from '~/components/preview/ControlField'
 import { Badge, Button, useToast } from '~/components/ui'
 import { cn, copyText } from '~/lib/utils'
 import flowSource from './FlowShader.tsx?raw'
-import { DEFAULT_STATE, KINDS, MAX_STOPS, PRESETS, buildCss, encodeState, verdict, worstContrast, type BgKind, type Motion, type StudioState, type TestSiteId, type TextTone } from './model'
+import glslSource from './GlslShader.tsx?raw'
+import { DEFAULT_GLSL, DEFAULT_STATE, KINDS, MAX_STOPS, PRESETS, buildCss, defaultSpot, encodeState, verdict, worstContrast, type BgKind, type Motion, type StudioState, type TestSiteId, type TextTone } from './model'
 import { removeBackground, saveBackground, useSavedBackgrounds } from './saved'
 import { TestSite } from './TestSite'
 
@@ -53,19 +54,35 @@ export function StudioPage() {
   const saved = useSavedBackgrounds()
   const set = <K extends keyof StudioState>(k: K, v: StudioState[K]) => setState((s) => ({ ...s, [k]: v }))
   const shader = state.kind === 'shader'
+  const glsl = state.kind === 'glsl'
+  const mesh = state.kind === 'mesh'
+  const maxStops = shader || glsl ? 4 : MAX_STOPS
   const positioned = state.kind === 'linear' || state.kind === 'radial' || state.kind === 'conic'
+  const [glslError, setGlslError] = useState('')
+  const [editPoints, setEditPoints] = useState(true)
+  // Typing in the shader editor recompiles it: the preview follows a beat later, so typing stays light.
+  const previewState = useDeferredValue(state)
 
   const setStop = (i: number, patch: Partial<StudioState['stops'][number]>) => setState((s) => ({ ...s, stops: s.stops.map((st, j) => (j === i ? { ...st, ...patch } : st)) }))
   const addStop = () =>
     setState((s) => {
       const last = s.stops[s.stops.length - 1]!
-      return s.stops.length >= (s.kind === 'shader' ? 4 : MAX_STOPS) ? s : { ...s, stops: [...s.stops, { color: last.color, at: 100 }] }
+      return s.stops.length >= (s.kind === 'shader' || s.kind === 'glsl' ? 4 : MAX_STOPS) ? s : { ...s, stops: [...s.stops, { color: last.color, at: 100 }] }
     })
   const removeStop = (i: number) => setState((s) => (s.stops.length <= 2 ? s : { ...s, stops: s.stops.filter((_, j) => j !== i) }))
 
   const ratio = worstContrast(state)
   const css = useMemo(() => (shader ? '' : buildCss(state)), [state, shader])
   const files = useMemo(() => {
+    if (glsl) {
+      // The shader goes into the component as a template string, so backslashes, backticks and ${ are escaped.
+      const escaped = state.glsl.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')
+      const code = withDefaults(glslSource, { colors: state.stops.map((s) => s.color), speed: state.speed, grain: state.grain }).replace(/\/\*GLSL_START\*\/[\s\S]*?\/\*GLSL_END\*\//, () => `/*GLSL_START*/ \`${escaped}\` /*GLSL_END*/`)
+      return [
+        { name: 'GlslShader.tsx', code },
+        { name: 'Uso.tsx', code: `import { GlslShader } from './GlslShader'\n\nexport function Hero() {\n  return (\n    <section className="relative isolate min-h-dvh overflow-hidden">\n      <div className="absolute inset-0 -z-10">\n        <GlslShader />\n      </div>\n      {/* seu conteúdo aqui */}\n    </section>\n  )\n}\n` },
+      ]
+    }
     if (shader) {
       const colors = [...state.stops].sort((a, b) => a.at - b.at).map((s) => s.color)
       return [
@@ -77,12 +94,12 @@ export function StudioPage() {
       { name: 'fundo.css', code: css },
       { name: 'index.html', code: `<section class="fundo">\n  <!-- seu conteúdo aqui -->\n</section>\n` },
     ]
-  }, [shader, state, css])
+  }, [shader, glsl, state, css])
 
   const copy = async () => {
     try {
       await copyText(files[0]!.code)
-      toast({ title: 'Código copiado', description: shader ? 'Componente FlowShader.tsx com os valores do estúdio.' : 'CSS do fundo com os valores do estúdio.', variant: 'success' })
+      toast({ title: 'Código copiado', description: glsl ? 'Componente GlslShader.tsx com o seu shader.' : shader ? 'Componente FlowShader.tsx com os valores do estúdio.' : 'CSS do fundo com os valores do estúdio.', variant: 'success' })
     } catch {
       toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' })
     }
@@ -151,13 +168,15 @@ export function StudioPage() {
                 </li>
               ))}
             </ul>
-            <Button variant="outline" size="sm" leftIcon={<HugeiconsIcon icon={PlusSignIcon} aria-hidden />} onClick={addStop} disabled={state.stops.length >= (shader ? 4 : MAX_STOPS)}>
+            <Button variant="outline" size="sm" leftIcon={<HugeiconsIcon icon={PlusSignIcon} aria-hidden />} onClick={addStop} disabled={state.stops.length >= maxStops}>
               Adicionar cor
             </Button>
           </Panel>
 
           <Panel title="Movimento e textura">
-            {shader ? (
+            {glsl ? (
+              <ControlField name="speed" control={{ type: 'number', label: 'Velocidade do tempo (u_time)', min: 0, max: 2, step: 0.05 }} value={state.speed} onChange={(v) => set('speed', Number(v))} />
+            ) : shader ? (
               <>
                 <ControlField name="speed" control={{ type: 'number', label: 'Velocidade do fluxo', min: 0, max: 2, step: 0.05 }} value={state.speed} onChange={(v) => set('speed', Number(v))} />
                 <ControlField name="scale" control={{ type: 'number', label: 'Tamanho das formas', min: 0.5, max: 4, step: 0.1 }} value={state.scale} onChange={(v) => set('scale', Number(v))} />
@@ -208,7 +227,8 @@ export function StudioPage() {
 
         <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-[calc(var(--layout-header)+1rem)] lg:h-fit">
           <div ref={stage} role="region" aria-label="Site de teste" className="relative h-[clamp(380px,66vh,780px)] overflow-hidden rounded-2xl border border-border bg-black fullscreen:h-screen fullscreen:rounded-none">
-            <TestSite state={state} />
+            <TestSite state={previewState} onGlslError={setGlslError} />
+            {mesh && editPoints && <MeshHandles stops={state.stops} onMove={(i, x, y) => setStop(i, { x: Math.round(x), y: Math.round(y) })} />}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div role="group" aria-label="Site de teste" className="inline-flex rounded-lg border border-border bg-surface p-0.5">
@@ -218,20 +238,29 @@ export function StudioPage() {
                 </button>
               ))}
             </div>
-            <div role="group" aria-label="Cor do texto" className="inline-flex rounded-lg border border-border bg-surface p-0.5">
-              {TEXTS.map((s) => (
-                <button key={s.value} type="button" aria-pressed={state.text === s.value} onClick={() => set('text', s.value)} className={cn('rounded-md px-3 py-1.5 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring', state.text === s.value ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
-                  {s.label}
-                </button>
-              ))}
-            </div>
-            <span title="Menor contraste entre o texto e qualquer uma das cores do fundo">
-              <Badge tone={ratio >= 4.5 ? 'success' : ratio >= 3 ? 'warning' : 'error'}>
-                Contraste {ratio.toFixed(1)}:1 · {verdict(ratio)}
-              </Badge>
-            </span>
-            <div className="ml-auto flex gap-2">
-              <a href={`/studio/ver?d=${encodeState(state)}`} target="_blank" rel="noopener" className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm text-fg outline-none hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring">
+            {state.site !== 'vazio' && (
+              <>
+              <div role="group" aria-label="Cor do texto" className="inline-flex rounded-lg border border-border bg-surface p-0.5">
+                {TEXTS.map((s) => (
+                  <button key={s.value} type="button" aria-pressed={state.text === s.value} onClick={() => set('text', s.value)} className={cn('rounded-md px-3 py-1.5 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring', state.text === s.value ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+              <span title="Menor contraste entre o texto e qualquer uma das cores do fundo">
+                <Badge tone={ratio >= 4.5 ? 'success' : ratio >= 3 ? 'warning' : 'error'}>
+                  Contraste {ratio.toFixed(1)}:1 · {verdict(ratio)}
+                </Badge>
+              </span>
+              </>
+            )}
+            {mesh && (
+              <Button variant="outline" aria-pressed={editPoints} onClick={() => setEditPoints((v) => !v)}>
+                {editPoints ? 'Esconder pontos' : 'Editar pontos'}
+              </Button>
+            )}
+            <div className="ml-auto flex flex-wrap gap-2">
+              <a href={`/studio/ver?d=${encodeState(state)}`} target="_blank" rel="noopener" className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm whitespace-nowrap text-fg outline-none hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring">
                 Abrir em nova guia
               </a>
               <Button variant="outline" leftIcon={<HugeiconsIcon icon={FullScreenIcon} aria-hidden />} onClick={fullscreen}>
@@ -240,9 +269,82 @@ export function StudioPage() {
               <Button onClick={copy}>Copiar código</Button>
             </div>
           </div>
+          {glsl && (
+            <Panel title="Código do shader" aside={<Button variant="ghost" size="sm" onClick={() => set('glsl', DEFAULT_GLSL)}>Restaurar exemplo</Button>}>
+              <label className="sr-only" htmlFor="studio-glsl">Código do fragment shader (GLSL)</label>
+              <textarea
+                id="studio-glsl"
+                value={state.glsl}
+                onChange={(e) => set('glsl', e.target.value)}
+                spellCheck={false}
+                autoCapitalize="off"
+                rows={18}
+                aria-invalid={!!glslError}
+                aria-describedby={glslError ? 'studio-glsl-erro' : undefined}
+                className="w-full resize-y rounded-lg border border-border bg-surface p-3 font-mono text-xs leading-relaxed text-fg outline-none focus-visible:outline-2 focus-visible:outline-ring"
+              />
+              {glslError ? (
+                <pre id="studio-glsl-erro" role="alert" className="max-h-40 overflow-auto rounded-lg border border-danger/40 bg-danger/10 p-3 font-mono text-xs whitespace-pre-wrap text-fg">{glslError}</pre>
+              ) : (
+                <p className="text-xs text-fg-subtle">Compilou sem erros. Disponíveis: u_res, u_time, u_grain e as cores u_c0 a u_c3 (as cores abaixo, em ordem).</p>
+              )}
+            </Panel>
+          )}
+
           <CodeBlock files={files} maxHeight={420} />
         </div>
       </div>
     </Page>
+  )
+}
+
+const clamp = (n: number) => Math.min(100, Math.max(0, n))
+
+/**
+ * The blobs of a mesh, as handles over the stage: drag one (mouse or finger)
+ * or focus it and use the arrows (Shift for bigger steps). The first colour is
+ * the base of the mesh and has no handle.
+ */
+function MeshHandles({ stops, onMove }: { stops: StudioState['stops']; onMove: (i: number, x: number, y: number) => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  const move = (i: number, e: PointerEvent) => {
+    const r = box.current?.getBoundingClientRect()
+    if (r && r.width && r.height) onMove(i, clamp(((e.clientX - r.left) / r.width) * 100), clamp(((e.clientY - r.top) / r.height) * 100))
+  }
+  return (
+    <div ref={box} className="pointer-events-none absolute inset-0 z-20">
+      {stops.slice(1).map((st, k) => {
+        const i = k + 1
+        const [dx, dy] = defaultSpot(k)
+        const x = st.x ?? dx
+        const y = st.y ?? dy
+        return (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Ponto da cor ${i + 1}, em ${Math.round(x)}% e ${Math.round(y)}%. Arraste ou use as setas.`}
+            className="pointer-events-auto absolute size-7 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-2 border-white shadow-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
+            style={{ left: `${x}%`, top: `${y}%`, background: st.color }}
+            onPointerDown={(e) => {
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId)
+              } catch {
+                /* no active pointer (a synthetic event): the drag still works inside the stage */
+              }
+            }}
+            onPointerMove={(e) => e.buttons === 1 && move(i, e)}
+            onKeyDown={(e) => {
+              const step = e.shiftKey ? 5 : 1
+              const d: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }
+              const delta = d[e.key]
+              if (delta) {
+                e.preventDefault()
+                onMove(i, clamp(x + delta[0]), clamp(y + delta[1]))
+              }
+            }}
+          />
+        )
+      })}
+    </div>
   )
 }

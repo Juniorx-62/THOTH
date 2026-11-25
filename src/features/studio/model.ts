@@ -4,7 +4,7 @@
  * only draws what this returns, and the code panel shows the same strings the
  * preview runs.
  */
-export type BgKind = 'linear' | 'radial' | 'conic' | 'mesh' | 'shader'
+export type BgKind = 'linear' | 'radial' | 'conic' | 'mesh' | 'shader' | 'glsl'
 export type Motion = 'none' | 'rotate' | 'flow' | 'hue'
 export type TextTone = 'auto' | 'light' | 'dark'
 export type TestSiteId = 'saas' | 'loja' | 'portfolio' | 'vazio'
@@ -13,6 +13,9 @@ export interface Stop {
   color: string
   /** 0 to 100, for the linear, radial and conic kinds. */
   at: number
+  /** Where the colour sits, in %, for the mesh kind (dragged on the stage). Absent: the default spot. */
+  x?: number
+  y?: number
 }
 
 export interface StudioState {
@@ -30,6 +33,8 @@ export interface StudioState {
   speed: number
   scale: number
   warp: number
+  /** Fragment shader source, for the glsl kind. */
+  glsl: string
   site: TestSiteId
   text: TextTone
 }
@@ -40,9 +45,38 @@ export const KINDS: Array<{ id: BgKind; label: string }> = [
   { id: 'conic', label: 'Cônico' },
   { id: 'mesh', label: 'Malha' },
   { id: 'shader', label: 'Shader fluido' },
+  { id: 'glsl', label: 'Shader em código' },
 ]
 
 export const MAX_STOPS = 6
+
+/** The shader the "Shader em código" kind starts with: it uses the four colours of the studio and the time. */
+export const DEFAULT_GLSL = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+
+// Disponíveis: u_res (tamanho em px), u_time (segundos, já com a velocidade),
+// u_grain (granulado, 0 a 0.3) e as quatro cores do estúdio u_c0 a u_c3.
+uniform vec2 u_res;
+uniform float u_time, u_grain;
+uniform vec3 u_c0, u_c1, u_c2, u_c3;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float t = u_time;
+  float w = sin(uv.x * 6.0 + t) + sin(uv.y * 8.0 - t * 1.3) + sin((uv.x + uv.y) * 5.0 + t * 0.7);
+  float k = clamp(w / 6.0 + 0.5, 0.0, 1.0) * 3.0;
+  vec3 col = mix(u_c0, u_c1, smoothstep(0.0, 1.0, k));
+  col = mix(col, u_c2, smoothstep(1.0, 2.0, k));
+  col = mix(col, u_c3, smoothstep(2.0, 3.0, k));
+  col += (hash(gl_FragCoord.xy + t) - 0.5) * u_grain;
+  gl_FragColor = vec4(col, 1.0);
+}
+`
 
 export const DEFAULT_STATE: StudioState = {
   kind: 'mesh',
@@ -61,7 +95,8 @@ export const DEFAULT_STATE: StudioState = {
   speed: 0.35,
   scale: 1.4,
   warp: 0.8,
-  site: 'saas',
+  glsl: DEFAULT_GLSL,
+  site: 'vazio',
   text: 'auto',
 }
 
@@ -70,6 +105,7 @@ export const PRESETS: Array<{ name: string; state: Partial<StudioState> }> = [
   { name: 'Pôr do sol', state: { kind: 'linear', angle: 160, stops: [{ color: '#1e1b4b', at: 0 }, { color: '#be185d', at: 50 }, { color: '#fb923c', at: 100 }], motion: 'hue' } },
   { name: 'Papel', state: { kind: 'radial', x: 30, y: 20, stops: [{ color: '#fff7ed', at: 0 }, { color: '#fde68a', at: 55 }, { color: '#fecdd3', at: 100 }], motion: 'none', text: 'dark' } },
   { name: 'Neon', state: { kind: 'conic', angle: 0, stops: [{ color: '#0b0b12', at: 0 }, { color: '#22d3ee', at: 30 }, { color: '#a855f7', at: 60 }, { color: '#0b0b12', at: 100 }], motion: 'rotate' } },
+  { name: 'Ondas (código)', state: { kind: 'glsl', stops: [{ color: '#0a0f24', at: 0 }, { color: '#2563eb', at: 33 }, { color: '#22d3ee', at: 66 }, { color: '#f0f9ff', at: 100 }] } },
   { name: 'Fluxo azul', state: { kind: 'shader', stops: [{ color: '#0b1020', at: 0 }, { color: '#1d4ed8', at: 33 }, { color: '#38bdf8', at: 66 }, { color: '#e0f2fe', at: 100 }] } },
   { name: 'Brasa', state: { kind: 'shader', warp: 1.2, scale: 1.8, stops: [{ color: '#0c0a09', at: 0 }, { color: '#7f1d1d', at: 33 }, { color: '#ea580c', at: 66 }, { color: '#fde047', at: 100 }] } },
 ]
@@ -120,6 +156,10 @@ const GRAIN =
 const sorted = (s: StudioState) => [...s.stops].sort((a, b) => a.at - b.at)
 const list = (s: StudioState) => sorted(s).map((st) => `${st.color} ${Math.round(st.at)}%`).join(', ')
 
+const SPOTS: Array<[number, number]> = [[18, 22], [82, 18], [78, 82], [20, 80], [50, 50], [50, 10]]
+/** Where the i-th blob of a mesh sits until it is dragged. */
+export const defaultSpot = (i: number): [number, number] => SPOTS[i % SPOTS.length]!
+
 /** The value of `background` for the CSS kinds (not for the shader). */
 export function gradientValue(s: StudioState, angleVar = false): string {
   const angle = angleVar ? 'var(--ang)' : `${Math.round(s.angle)}deg`
@@ -131,11 +171,13 @@ export function gradientValue(s: StudioState, angleVar = false): string {
     case 'conic':
       return `conic-gradient(from ${angle} at ${Math.round(s.x)}% ${Math.round(s.y)}%, ${list(s)}, ${sorted(s)[0]!.color} 100%)`
     case 'mesh': {
-      const cs = sorted(s)
-      // Blobs of colour spread around the box over the first colour.
-      const spots = [[18, 22], [82, 18], [78, 82], [20, 80], [50, 50], [50, 10]]
-      const blobs = cs.slice(1).map((st, i) => `radial-gradient(at ${spots[i % spots.length]![0]}% ${spots[i % spots.length]![1]}%, ${st.color} 0, transparent 58%)`)
-      return `${blobs.join(',\n    ')},\n    ${cs[0]!.color}`
+      // Blobs of colour over the first colour, each at its own spot (dragged on the stage, or the default one).
+      const [base, ...blobs] = s.stops
+      const layers = blobs.map((st, i) => {
+        const [dx, dy] = defaultSpot(i)
+        return `radial-gradient(at ${Math.round(st.x ?? dx)}% ${Math.round(st.y ?? dy)}%, ${st.color} 0, transparent 58%)`
+      })
+      return [...layers, base!.color].join(',\n    ')
     }
     default:
       return ''
@@ -166,7 +208,11 @@ export function buildCss(s: StudioState, selector = '.fundo'): string {
 /* -------------------------------------------------------------- sharing */
 
 /** The state in a URL-safe string, to open the test site in a new tab. */
-export const encodeState = (s: StudioState) => btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+export const encodeState = (s: StudioState) => {
+  // The shader source is long: only a state that uses it carries it.
+  const { glsl, ...rest } = s
+  return btoa(unescape(encodeURIComponent(JSON.stringify(s.kind === 'glsl' ? { ...rest, glsl } : rest)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
 
 export function decodeState(raw: string | undefined): StudioState {
   if (!raw) return DEFAULT_STATE

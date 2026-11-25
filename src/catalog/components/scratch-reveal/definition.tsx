@@ -51,7 +51,8 @@ export const scratchRevealDefinition = defineComponent<ScratchDemoProps>({
   a11y: [
     'Raspar exige um ponteiro, então há sempre um botão "Revelar agora" que mostra tudo; ele é alcançável pelo Tab e funciona com Enter e Espaço.',
     'O conteúdo sob a cobertura continua no texto da página (a cobertura é só visual), e o leitor de tela é avisado quando ele é revelado.',
-    'A cobertura usa a cor do texto do tema, por isso mantém contraste nos temas claro e escuro.',
+    'A cobertura é uma película prateada opaca, igual nos dois temas, e o texto de baixo não aparece através dela. O botão “Cobrir de novo” volta ao começo.',
+    'No toque, a página continua rolando na vertical; raspe de lado a lado ou na diagonal. O botão “Revelar agora” serve a quem prefere não raspar.',
     'Com movimento reduzido, a cobertura some sem esmaecer.',
   ],
 })

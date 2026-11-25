@@ -103,8 +103,10 @@ function FamilyStage(props: AnimationDemoProps & { api: FamilyApi }) {
 }
 
 export function buildFamily(cfg: FamilyConfig, pool: AnimationDefinition[]): AnimationDefinition {
-  const test = typeof cfg.members === 'function' ? cfg.members : (d: AnimationDefinition) => (cfg.members as string[]).includes(d.id)
-  const members = pool.filter(test)
+  // An explicit list keeps ITS order (best first); a test keeps the order of the registry.
+  const members = Array.isArray(cfg.members)
+    ? cfg.members.map((id) => pool.find((d) => d.id === id)).filter((d): d is AnimationDefinition => !!d)
+    : pool.filter(cfg.members)
   if (members.length === 0) throw new Error(`família ${cfg.id}: sem membros`)
   if (Array.isArray(cfg.members)) {
     const missing = cfg.members.filter((id) => !members.some((m) => m.id === id))
@@ -162,7 +164,8 @@ export function buildFamily(cfg: FamilyConfig, pool: AnimationDefinition[]): Ani
 export function applyFamilies(registry: AnimationDefinition[], configs: FamilyConfig[]): AnimationDefinition[] {
   let out = registry
   for (const cfg of configs) {
-    const family = buildFamily(cfg, registry)
+    // The pool is what is left of the registry: a member already taken by an earlier family, or a family itself, is never a member again.
+    const family = buildFamily(cfg, out.filter((d) => !d.family))
     const memberIds = new Set((family.family?.members ?? []).map((m) => m.id))
     const at = out.findIndex((d) => memberIds.has(d.id))
     out = out.filter((d) => !memberIds.has(d.id))

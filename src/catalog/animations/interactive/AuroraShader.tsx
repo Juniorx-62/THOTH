@@ -51,8 +51,8 @@ vec3 shade(vec2 uv, vec2 p, vec2 m, float t) {
 }
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res;
-  vec2 m = (u_mouse * u_res - 0.5 * u_res) / u_res.y * 2.0;
-  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y * 2.0 - m * 0.05 * u_hover;
+  vec2 m = (u_mouse * u_res - 0.5 * u_res) / min(u_res.x, u_res.y) * 2.0;
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y) * 2.0 - m * 0.05 * u_hover;
   gl_FragColor = vec4(shade(uv, p, m, u_time), 1.0);
 }`
 

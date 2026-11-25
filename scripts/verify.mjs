@@ -22,6 +22,7 @@ const steps = [
   ['Dependências', [node, 'scripts/check-deps.mjs']],
   ['Marca', [node, ...TS, 'scripts/generate-brand.ts', '--check']],
   ['Catálogo', [node, 'scripts/check-catalog.mjs']],
+  ['Exclusões', [node, 'scripts/check-removals.mjs']],
   ['Exemplos de uso', [node, 'scripts/check-snippets.mjs']],
 ]
 

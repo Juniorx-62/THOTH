@@ -20,3 +20,7 @@
 - **Feito:** tokens e primitivos de marca em `brand/tokens/source.ts`; `npm run brand`; `verify` 6/6; telas Componentes e Sistema de design vistas no escuro, sem erros de console. Tag `ponto-seguro-2026-11-25`; ramo local `trabalho/identidade-e-recuperacao` (sem push).
 - **Limite:** tema claro só conferido por contraste calculado e uma captura forçada por atributo (não pelo botão do app).
 - **Próxima ação:** verificar tema claro pelo botão, celular, demais telas; depois TASKS P1.
+
+## 2026-11-25 (4)
+- **Feito:** guarda de exclusões no `verify` (seção 19), 546 arquivos no snapshot. `verify` 7/7.
+- **Próxima ação:** tema claro pelo botão do app, celular, peças com cor fixa; avaliação individual das peças (TASKS P1).

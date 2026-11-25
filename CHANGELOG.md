@@ -18,3 +18,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Paleta migrada para Grafite & Índigo (ADR 0012): neutros frios, camadas mais separadas, primário `#5B7CFA`/`#3550D6`, logo e ícones regenerados.
 ### Correções
 - `readableOn` usa o novo preto de tinta.
+
+### Infraestrutura (guarda de exclusões)
+- `scripts/check-removals.mjs` (no `verify`, passo "Exclusões"): arquivo de `src/catalog` que sumir sem cópia em `archive/recuperados` reprova. Snapshot em `docs/recovery/catalogo-snapshot.txt` (`--write` o atualiza). Testado: removida uma cópia do arquivo, falhou; restaurada, passou.

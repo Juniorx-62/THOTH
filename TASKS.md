@@ -16,7 +16,7 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [ ] Decidir sobre o commit `9029075` (`recuperado/telas-replicas`) (P0)
 - [ ] Conferir equivalência das 20 peças de `c284b01` e a 8ª peça de fundo (P1)
 - [ ] Avaliar peças individualmente com evidência; só então marcar testado/validado (P1, depende das anteriores)
-- [ ] Verificação que acuse peça órfã ou exclusão sem arquivar, dentro de `verify` (P1)
+- [x] Guarda de exclusões no verify (`check-removals`); falta detectar peças órfãs e referências quebradas (P1)
 - [ ] Hooks de continuidade, testados antes de ligar (P2)
 - [ ] Área "Recuperados" na interface, com filtro por status (P2, depende do inventário)
 - [ ] Tutoriais por peça e ambiente de testes isolado (P2)

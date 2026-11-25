@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DEFAULT_GLSL, DEFAULT_STATE, buildCss, decodeState, defaultSpot, encodeState, gradientValue, verdict, worstContrast, type StudioState } from './model'
+import { DEFAULT_GLSL, DEFAULT_STATE, KINDS, PRESETS, buildCss, decodeState, defaultSpot, encodeState, exportConfig, gradientValue, parseConfig, randomStops, sanitizeState, verdict, worstContrast, type StudioState } from './model'
 
 const mesh = (stops: StudioState['stops']): StudioState => ({ ...DEFAULT_STATE, kind: 'mesh', stops })
 
@@ -62,4 +62,45 @@ test('o contraste reprova texto branco sobre cor clara e aprova sobre cor escura
   const escuro: StudioState = { ...DEFAULT_STATE, text: 'light', stops: [{ color: '#000000', at: 0 }, { color: '#111111', at: 100 }] }
   assert.equal(verdict(worstContrast(claro)), 'Reprovado')
   assert.equal(verdict(worstContrast(escuro)), 'AAA')
+})
+
+test('sanitizeState descarta o que não é válido e limita os números', () => {
+  const s = sanitizeState({ kind: 'nada', stops: [{ color: 'vermelho', at: 5 }, { color: '#FF0000', at: 500 }, { color: '#00ff00', at: -4, x: 120, y: 10 }], grain: 9, duration: 'x', site: 'hack', extra: 1 })
+  assert.equal(s.kind, DEFAULT_STATE.kind)
+  assert.deepEqual(s.stops, [{ color: '#ff0000', at: 100 }, { color: '#00ff00', at: 0, x: 100, y: 10 }])
+  assert.equal(s.grain, 0.3)
+  assert.equal(s.duration, DEFAULT_STATE.duration)
+  assert.equal(s.site, 'vazio')
+  assert.ok(!('extra' in s))
+  assert.deepEqual(sanitizeState(null).stops, DEFAULT_STATE.stops)
+  assert.equal(sanitizeState({ kind: 'shader', stops: Array.from({ length: 6 }, () => ({ color: '#000000', at: 0 })) }).stops.length, 4)
+})
+
+test('a configuração em JSON vai e volta, e arquivos ruins são recusados com a razão', () => {
+  const s: StudioState = { ...DEFAULT_STATE, kind: 'conic', angle: 77, motion: 'rotate' }
+  const back = parseConfig(exportConfig(s))
+  assert.ok(back.ok && back.state.angle === 77 && back.state.kind === 'conic')
+  assert.ok(parseConfig(JSON.stringify(s)).ok, 'aceita o estado sem o envelope')
+  const bad = parseConfig('{')
+  assert.ok(!bad.ok && /JSON/.test(bad.error))
+  const nope = parseConfig('{"a":1}')
+  assert.ok(!nope.ok && /configuração/.test(nope.error))
+})
+
+test('a paleta aleatória tem o número de cores pedido, em hexadecimal e em ordem', () => {
+  let seed = 7
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  const stops = randomStops(4, rand)
+  assert.equal(stops.length, 4)
+  assert.ok(stops.every((st) => /^#[0-9a-f]{6}$/.test(st.color)))
+  assert.deepEqual(stops.map((st) => st.at), [0, 33, 67, 100])
+})
+
+test('as predefinições são válidas: sanitizar não muda nada e cada tipo aparece', () => {
+  for (const p of PRESETS) {
+    const full = { ...DEFAULT_STATE, ...p.state }
+    assert.deepEqual(sanitizeState(full).stops.map((x) => x.color), full.stops.map((x) => x.color), p.name)
+  }
+  for (const k of KINDS) assert.ok(PRESETS.some((p) => p.state.kind === k.id), k.id)
+  assert.ok(PRESETS.length >= 16)
 })

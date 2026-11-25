@@ -4,6 +4,8 @@
  * only draws what this returns, and the code panel shows the same strings the
  * preview runs.
  */
+import { GLSL_EXAMPLES } from './glsl'
+
 export type BgKind = 'linear' | 'radial' | 'conic' | 'mesh' | 'shader' | 'glsl'
 export type Motion = 'none' | 'rotate' | 'flow' | 'hue'
 export type TextTone = 'auto' | 'light' | 'dark'
@@ -51,32 +53,7 @@ export const KINDS: Array<{ id: BgKind; label: string }> = [
 export const MAX_STOPS = 6
 
 /** The shader the "Shader em código" kind starts with: it uses the four colours of the studio and the time. */
-export const DEFAULT_GLSL = `#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-
-// Disponíveis: u_res (tamanho em px), u_time (segundos, já com a velocidade),
-// u_grain (granulado, 0 a 0.3) e as quatro cores do estúdio u_c0 a u_c3.
-uniform vec2 u_res;
-uniform float u_time, u_grain;
-uniform vec3 u_c0, u_c1, u_c2, u_c3;
-
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-
-void main() {
-  vec2 uv = gl_FragCoord.xy / u_res;
-  float t = u_time;
-  float w = sin(uv.x * 6.0 + t) + sin(uv.y * 8.0 - t * 1.3) + sin((uv.x + uv.y) * 5.0 + t * 0.7);
-  float k = clamp(w / 6.0 + 0.5, 0.0, 1.0) * 3.0;
-  vec3 col = mix(u_c0, u_c1, smoothstep(0.0, 1.0, k));
-  col = mix(col, u_c2, smoothstep(1.0, 2.0, k));
-  col = mix(col, u_c3, smoothstep(2.0, 3.0, k));
-  col += (hash(gl_FragCoord.xy + t) - 0.5) * u_grain;
-  gl_FragColor = vec4(col, 1.0);
-}
-`
+export const DEFAULT_GLSL = GLSL_EXAMPLES[0]!.source
 
 export const DEFAULT_STATE: StudioState = {
   kind: 'mesh',
@@ -100,14 +77,30 @@ export const DEFAULT_STATE: StudioState = {
   text: 'auto',
 }
 
-export const PRESETS: Array<{ name: string; state: Partial<StudioState> }> = [
-  { name: 'Aurora', state: { kind: 'mesh', stops: [{ color: '#06141f', at: 0 }, { color: '#0ea5a4', at: 35 }, { color: '#22c55e', at: 70 }, { color: '#7c3aed', at: 100 }], motion: 'flow' } },
-  { name: 'Pôr do sol', state: { kind: 'linear', angle: 160, stops: [{ color: '#1e1b4b', at: 0 }, { color: '#be185d', at: 50 }, { color: '#fb923c', at: 100 }], motion: 'hue' } },
-  { name: 'Papel', state: { kind: 'radial', x: 30, y: 20, stops: [{ color: '#fff7ed', at: 0 }, { color: '#fde68a', at: 55 }, { color: '#fecdd3', at: 100 }], motion: 'none', text: 'dark' } },
-  { name: 'Neon', state: { kind: 'conic', angle: 0, stops: [{ color: '#0b0b12', at: 0 }, { color: '#22d3ee', at: 30 }, { color: '#a855f7', at: 60 }, { color: '#0b0b12', at: 100 }], motion: 'rotate' } },
-  { name: 'Ondas (código)', state: { kind: 'glsl', stops: [{ color: '#0a0f24', at: 0 }, { color: '#2563eb', at: 33 }, { color: '#22d3ee', at: 66 }, { color: '#f0f9ff', at: 100 }] } },
-  { name: 'Fluxo azul', state: { kind: 'shader', stops: [{ color: '#0b1020', at: 0 }, { color: '#1d4ed8', at: 33 }, { color: '#38bdf8', at: 66 }, { color: '#e0f2fe', at: 100 }] } },
-  { name: 'Brasa', state: { kind: 'shader', warp: 1.2, scale: 1.8, stops: [{ color: '#0c0a09', at: 0 }, { color: '#7f1d1d', at: 33 }, { color: '#ea580c', at: 66 }, { color: '#fde047', at: 100 }] } },
+const st = (...c: string[]): Stop[] => c.map((color, i) => ({ color, at: Math.round((i / Math.max(1, c.length - 1)) * 100) }))
+const gl = (i: number) => GLSL_EXAMPLES[i]!.source
+
+export const PRESETS: Array<{ name: string; group: 'Degradês' | 'Malhas' | 'Shaders' | 'Código'; state: Partial<StudioState> }> = [
+  { name: 'Pôr do sol', group: 'Degradês', state: { kind: 'linear', angle: 160, stops: st('#1e1b4b', '#be185d', '#fb923c'), motion: 'hue' } },
+  { name: 'Oceano', group: 'Degradês', state: { kind: 'linear', angle: 200, stops: st('#020617', '#0e7490', '#67e8f9'), motion: 'flow' } },
+  { name: 'Lavanda', group: 'Degradês', state: { kind: 'linear', angle: 120, stops: st('#ede9fe', '#c4b5fd', '#f9a8d4'), motion: 'none', text: 'dark' } },
+  { name: 'Grafite', group: 'Degradês', state: { kind: 'linear', angle: 180, stops: st('#09090b', '#27272a', '#52525b'), motion: 'none', grain: 0.12 } },
+  { name: 'Papel', group: 'Degradês', state: { kind: 'radial', x: 30, y: 20, stops: st('#fff7ed', '#fde68a', '#fecdd3'), motion: 'none', text: 'dark' } },
+  { name: 'Eclipse', group: 'Degradês', state: { kind: 'radial', x: 50, y: 110, stops: st('#fb923c', '#7c2d12', '#0c0a09'), motion: 'none' } },
+  { name: 'Neon', group: 'Degradês', state: { kind: 'conic', angle: 0, stops: st('#0b0b12', '#22d3ee', '#a855f7', '#0b0b12'), motion: 'rotate' } },
+  { name: 'Prisma', group: 'Degradês', state: { kind: 'conic', angle: 30, x: 50, y: 50, stops: st('#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7'), motion: 'rotate', duration: 24 } },
+  { name: 'Aurora', group: 'Malhas', state: { kind: 'mesh', stops: st('#06141f', '#0ea5a4', '#22c55e', '#7c3aed'), motion: 'flow' } },
+  { name: 'Floresta', group: 'Malhas', state: { kind: 'mesh', stops: st('#052e16', '#166534', '#84cc16', '#14b8a6'), motion: 'flow', duration: 26 } },
+  { name: 'Algodão-doce', group: 'Malhas', state: { kind: 'mesh', stops: st('#fdf2f8', '#f9a8d4', '#a5b4fc', '#99f6e4'), motion: 'flow', text: 'dark', grain: 0.05 } },
+  { name: 'Vinho', group: 'Malhas', state: { kind: 'mesh', stops: st('#1c0a14', '#9f1239', '#f97316', '#6d28d9'), motion: 'none', grain: 0.1 } },
+  { name: 'Fluxo azul', group: 'Shaders', state: { kind: 'shader', stops: st('#0b1020', '#1d4ed8', '#38bdf8', '#e0f2fe') } },
+  { name: 'Brasa', group: 'Shaders', state: { kind: 'shader', warp: 1.2, scale: 1.8, stops: st('#0c0a09', '#7f1d1d', '#ea580c', '#fde047') } },
+  { name: 'Neblina', group: 'Shaders', state: { kind: 'shader', warp: 0.5, scale: 0.9, speed: 0.15, stops: st('#f8fafc', '#cbd5e1', '#94a3b8', '#e2e8f0'), text: 'dark', grain: 0.04 } },
+  { name: 'Plasma', group: 'Shaders', state: { kind: 'shader', warp: 2, scale: 2.4, speed: 0.6, stops: st('#09090b', '#7c3aed', '#ec4899', '#facc15') } },
+  { name: 'Ondas (código)', group: 'Código', state: { kind: 'glsl', glsl: gl(0), stops: st('#0a0f24', '#2563eb', '#22d3ee', '#f0f9ff') } },
+  { name: 'Lanterna (código)', group: 'Código', state: { kind: 'glsl', glsl: gl(1), stops: st('#050816', '#312e81', '#6366f1', '#e0e7ff') } },
+  { name: 'Anéis (código)', group: 'Código', state: { kind: 'glsl', glsl: gl(2), stops: st('#04100c', '#065f46', '#34d399', '#ecfdf5') } },
+  { name: 'Pontos (código)', group: 'Código', state: { kind: 'glsl', glsl: gl(3), stops: st('#0c0a09', '#9a3412', '#fb923c', '#ffedd5') } },
 ]
 
 /* ------------------------------------------------------------------ colour */
@@ -184,25 +177,108 @@ export function gradientValue(s: StudioState, angleVar = false): string {
   }
 }
 
+const rotates = (s: StudioState) => s.motion === 'rotate' && (s.kind === 'linear' || s.kind === 'conic')
+
+/** The `animation` value of the background (and its size), or empty for a still one. */
+export function animationOf(s: StudioState): { animation: string; size: string } {
+  if (s.motion === 'flow') return { animation: `fundo-fluxo ${s.duration}s ease-in-out infinite`, size: '200% 200%' }
+  if (rotates(s)) return { animation: `fundo-giro ${s.duration}s linear infinite`, size: '' }
+  if (s.motion === 'hue') return { animation: `fundo-matiz ${s.duration}s linear infinite`, size: '' }
+  return { animation: '', size: '' }
+}
+
+/** The @property and @keyframes the motion needs (empty for a still background). */
+export function keyframesCss(s: StudioState): string[] {
+  const out: string[] = []
+  if (rotates(s)) out.push(`@property --ang {\n  syntax: '<angle>';\n  inherits: false;\n  initial-value: ${Math.round(s.angle)}deg;\n}`)
+  if (s.motion === 'flow') out.push(`@keyframes fundo-fluxo {\n  0%, 100% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n}`)
+  if (rotates(s)) out.push(`@keyframes fundo-giro {\n  to { --ang: ${Math.round(s.angle) + 360}deg; }\n}`)
+  if (s.motion === 'hue') out.push(`@keyframes fundo-matiz {\n  to { filter: hue-rotate(360deg); }\n}`)
+  return out
+}
+
+/** The grain, as a layer over the background (`selector::after`). */
+export const grainRule = (s: StudioState, selector: string) =>
+  `${selector}::after {\n  content: '';\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background-image: ${GRAIN};\n  opacity: ${s.grain.toFixed(2)};\n  mix-blend-mode: overlay;\n  pointer-events: none;\n}`
+
 /** The CSS the studio runs and shows: a class with the background, its motion and the grain. */
 export function buildCss(s: StudioState, selector = '.fundo'): string {
-  const body = gradientValue(s, s.motion === 'rotate' && (s.kind === 'linear' || s.kind === 'conic'))
+  const body = gradientValue(s, rotates(s))
+  const { animation, size } = animationOf(s)
+  const frames = keyframesCss(s)
   const out: string[] = []
-  const rotate = s.motion === 'rotate' && (s.kind === 'linear' || s.kind === 'conic')
-  if (rotate) out.push(`@property --ang {\n  syntax: '<angle>';\n  inherits: false;\n  initial-value: ${Math.round(s.angle)}deg;\n}\n`)
+  if (rotates(s)) out.push(frames.shift()! + '\n')
   const decl = [`position: relative;`, `isolation: isolate;`, `overflow: hidden;`, `background: ${body};`]
-  if (s.motion === 'flow') decl.push(`background-size: 200% 200%;`, `animation: fundo-fluxo ${s.duration}s ease-in-out infinite;`)
-  if (rotate) decl.push(`animation: fundo-giro ${s.duration}s linear infinite;`)
-  if (s.motion === 'hue') decl.push(`animation: fundo-matiz ${s.duration}s linear infinite;`)
+  if (size) decl.push(`background-size: ${size};`)
+  if (animation) decl.push(`animation: ${animation};`)
   out.push(`${selector} {\n  ${decl.join('\n  ')}\n}`)
-  if (s.grain > 0) {
-    out.push(`${selector}::after {\n  content: '';\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background-image: ${GRAIN};\n  opacity: ${s.grain.toFixed(2)};\n  mix-blend-mode: overlay;\n  pointer-events: none;\n}`)
-  }
-  if (s.motion === 'flow') out.push(`@keyframes fundo-fluxo {\n  0%, 100% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n}`)
-  if (rotate) out.push(`@keyframes fundo-giro {\n  to { --ang: ${Math.round(s.angle) + 360}deg; }\n}`)
-  if (s.motion === 'hue') out.push(`@keyframes fundo-matiz {\n  to { filter: hue-rotate(360deg); }\n}`)
+  if (s.grain > 0) out.push(grainRule(s, selector))
+  out.push(...frames)
   out.push(`@media (prefers-reduced-motion: reduce) {\n  ${selector} { animation: none; }\n}`)
   return out.join('\n\n')
+}
+
+/* ----------------------------------------------------------- sanitising */
+
+const HEX = /^#[0-9a-fA-F]{6}$/
+const num = (v: unknown, min: number, max: number, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback)
+const oneOf = <T extends string>(v: unknown, list: readonly T[], fallback: T): T => (typeof v === 'string' && (list as readonly string[]).includes(v) ? (v as T) : fallback)
+
+/** Any parsed JSON into a valid state: unknown fields are dropped, bad values fall back to the default. Used for URLs, files and storage. */
+export function sanitizeState(input: unknown): StudioState {
+  const d = DEFAULT_STATE
+  const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
+  const kind = oneOf(o.kind, KINDS.map((k) => k.id), d.kind)
+  const raw = Array.isArray(o.stops) ? o.stops : []
+  const stops: Stop[] = raw
+    .filter((x): x is Record<string, unknown> => !!x && typeof x === 'object' && HEX.test(String((x as Record<string, unknown>).color)))
+    .slice(0, MAX_STOPS)
+    .map((x) => {
+      const stop: Stop = { color: String(x.color).toLowerCase(), at: num(x.at, 0, 100, 0) }
+      if (typeof x.x === 'number' && typeof x.y === 'number') {
+        stop.x = num(x.x, 0, 100, 50)
+        stop.y = num(x.y, 0, 100, 50)
+      }
+      return stop
+    })
+  const final = stops.length >= 2 ? stops : d.stops
+  return {
+    kind,
+    stops: kind === 'shader' || kind === 'glsl' ? final.slice(0, 4) : final,
+    angle: num(o.angle, 0, 360, d.angle),
+    x: num(o.x, 0, 100, d.x),
+    y: num(o.y, 0, 100, d.y),
+    motion: oneOf(o.motion, ['none', 'rotate', 'flow', 'hue'] as const, d.motion),
+    duration: num(o.duration, 2, 60, d.duration),
+    grain: num(o.grain, 0, 0.3, d.grain),
+    speed: num(o.speed, 0, 2, d.speed),
+    scale: num(o.scale, 0.5, 4, d.scale),
+    warp: num(o.warp, 0, 2.5, d.warp),
+    glsl: typeof o.glsl === 'string' && o.glsl.length <= 20000 ? o.glsl : d.glsl,
+    site: oneOf(o.site, ['saas', 'loja', 'portfolio', 'vazio'] as const, d.site),
+    text: oneOf(o.text, ['auto', 'light', 'dark'] as const, d.text),
+  }
+}
+
+/* ------------------------------------------------------------- JSON file */
+
+export const CONFIG_FORMAT = 'thoth-studio'
+
+/** The configuration as a JSON file: easy to keep, version and send. */
+export const exportConfig = (s: StudioState) => JSON.stringify({ formato: CONFIG_FORMAT, versao: 1, estado: s }, null, 2)
+
+/** Reads a configuration file. Accepts the exported shape or a bare state. */
+export function parseConfig(text: string): { ok: true; state: StudioState } | { ok: false; error: string } {
+  if (text.length > 200_000) return { ok: false, error: 'O arquivo é grande demais para ser uma configuração do estúdio.' }
+  let json: unknown
+  try {
+    json = JSON.parse(text)
+  } catch {
+    return { ok: false, error: 'O arquivo não é um JSON válido.' }
+  }
+  const body = json && typeof json === 'object' && 'estado' in json ? (json as { estado: unknown }).estado : json
+  if (!body || typeof body !== 'object' || !('kind' in body) || !('stops' in body)) return { ok: false, error: 'Não parece uma configuração do estúdio (faltam o tipo e as cores).' }
+  return { ok: true, state: sanitizeState(body) }
 }
 
 /* -------------------------------------------------------------- sharing */
@@ -218,8 +294,31 @@ export function decodeState(raw: string | undefined): StudioState {
   if (!raw) return DEFAULT_STATE
   try {
     const json = decodeURIComponent(escape(atob(raw.replace(/-/g, '+').replace(/_/g, '/'))))
-    return { ...DEFAULT_STATE, ...(JSON.parse(json) as Partial<StudioState>) }
+    return sanitizeState(JSON.parse(json))
   } catch {
     return DEFAULT_STATE
   }
+}
+
+/* --------------------------------------------------------------- random */
+
+const toHex = (h: number, s: number, l: number) => {
+  const a = s * Math.min(l, 1 - l)
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12
+    return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0')
+  }
+  return `#${f(0)}${f(8)}${f(4)}`
+}
+
+/** A harmonious palette from a hue: dark base first, then lighter colours that drift around the hue. `rand` returns 0..1. */
+export function randomStops(count: number, rand: () => number = Math.random): Stop[] {
+  const hue = rand() * 360
+  const spread = 30 + rand() * 90
+  const light = rand() > 0.25
+  return Array.from({ length: count }, (_, i) => {
+    const t = count === 1 ? 0 : i / (count - 1)
+    const l = light ? 0.1 + t * 0.55 : 0.95 - t * 0.5
+    return { color: toHex((hue + t * spread + 360) % 360, 0.55 + rand() * 0.35, l), at: Math.round(t * 100) }
+  })
 }

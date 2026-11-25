@@ -21,7 +21,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 u_res;
+uniform vec2 u_res, u_mouse;
 uniform float u_time, u_grain;
 uniform vec3 u_c0, u_c1, u_c2, u_c3;
 void main() {
@@ -91,6 +91,16 @@ export function GlslShader({
     let raf = 0
     let time = 0
     let last = performance.now()
+    // The pointer, in canvas pixels with the origin at the bottom left (like gl_FragCoord), eased so it glides.
+    const target = [0, 0]
+    const mouse = [0, 0]
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height) return
+      target[0] = ((e.clientX - r.left) / r.width) * el.width
+      target[1] = (1 - (e.clientY - r.top) / r.height) * el.height
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -108,10 +118,18 @@ export function GlslShader({
       last = now
       if (!s.paused && !reduce) time += dt * s.speed
       resize()
+      if (mouse[0] === 0 && mouse[1] === 0) {
+        mouse[0] = target[0] = el.width / 2
+        mouse[1] = target[1] = el.height / 2
+      }
+      const k = reduce ? 1 : 1 - Math.exp(-dt * 6)
+      mouse[0] += (target[0]! - mouse[0]!) * k
+      mouse[1] += (target[1]! - mouse[1]!) * k
       const cs = [...s.colors]
       while (cs.length < 4) cs.push(cs[cs.length - 1] ?? '#000000')
       cs.slice(0, 4).forEach((c, i) => gl.uniform3fv(u(`u_c${i}`), rgb(c)))
       gl.uniform2f(u('u_res'), el.width, el.height)
+      gl.uniform2f(u('u_mouse'), mouse[0]!, mouse[1]!)
       gl.uniform1f(u('u_time'), time)
       gl.uniform1f(u('u_grain'), s.grain)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -137,6 +155,7 @@ export function GlslShader({
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
+      window.removeEventListener('pointermove', onMove)
       ro.disconnect()
       gl.deleteProgram(program)
       // Free the context only when the canvas really left the page: React may run this cleanup and mount again on the same element.

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { StudioState } from './model'
+import { sanitizeState, type StudioState } from './model'
 
 /** The studio's saved backgrounds, kept in this browser only (local-first: nothing leaves the device). */
 export interface SavedBackground {
@@ -18,7 +18,7 @@ function read(): SavedBackground[] {
   if (cache) return cache
   try {
     const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY)
-    cache = raw ? (JSON.parse(raw) as SavedBackground[]) : []
+    cache = raw ? (JSON.parse(raw) as SavedBackground[]).filter((b) => b && typeof b.id === 'string').map((b) => ({ ...b, name: String(b.name ?? 'Sem nome'), state: sanitizeState(b.state) })) : []
   } catch {
     cache = []
   }

@@ -11,7 +11,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { FullScreenIcon, PauseIcon, PlayIcon, RepeatIcon, Search01Icon, UndoIcon } from '@hugeicons/core-free-icons'
 import { getAnimation } from '~/catalog'
 import { lazySources } from '~/catalog/animations/definitions/code-defaults'
-import { EFFECT_KEY, SCENES, SCENE_KEY, type SceneId } from '~/catalog/animations/families/family'
+import { EFFECT_KEY, FamilyStageContext, SCENES, SCENE_KEY, type SceneId } from '~/catalog/animations/families/family'
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams } from '~/catalog/types'
 import { Page } from '~/components/app/PageHeader'
@@ -126,7 +126,9 @@ export function FamilyPage({ id }: { id: string }) {
               className="relative h-[clamp(340px,62vh,760px)] overflow-hidden rounded-2xl border border-border bg-[#08090c] text-fg fullscreen:h-screen fullscreen:rounded-none"
             >
               <div className="grid size-full place-items-center select-none">
-                <Demo params={params} playing={playing} iteration={iteration} loop={loop} />
+                <FamilyStageContext.Provider value>
+                  <Demo params={params} playing={playing} iteration={iteration} loop={loop} />
+                </FamilyStageContext.Provider>
               </div>
               <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white/90 backdrop-blur">{member.name}</span>
             </div>

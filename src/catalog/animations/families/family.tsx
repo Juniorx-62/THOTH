@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react'
 import { defineAnimation } from '../../define'
 import type { AnimationDefinition, AnimationDemoProps, AnimationParamValue, AnimationParams, Control } from '../../types'
 import type { AnimationSource } from '../source'
@@ -15,6 +16,9 @@ import { easings, offeredSettings } from '../runtime'
  *   cena                how the stage dresses the effect (SCENES below)
  *   `<member>.<name>`   a member's own setting (so each effect keeps its own values)
  */
+/** True inside the family's own page, where the stage has a height of its own: only there the full-size stage is used. */
+export const FamilyStageContext = createContext(false)
+
 export const EFFECT_KEY = 'efeito'
 export const SCENE_KEY = 'cena'
 
@@ -84,8 +88,8 @@ function FamilyStage(props: AnimationDemoProps & { api: FamilyApi }) {
   const member = api.chosen(demoProps.params)
   const Demo = member.Demo
   const scene = SCENES[api.scene(demoProps.params)]
-  // A gallery card at rest: the first member as it is, no dressing.
-  if (demoProps.parked) {
+  // Anywhere but the family page (a gallery card, resting or live): the member as it is. The full-size stage needs a parent with a height.
+  if (!useContext(FamilyStageContext) || demoProps.parked) {
     return <Demo key={member.id} {...demoProps} params={api.own(demoProps.params)} />
   }
   return (

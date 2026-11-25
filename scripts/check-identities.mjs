@@ -20,13 +20,15 @@ const pairs = [
   ['primary-emphasis', 'background', 4.5], ['accent', 'background', 4.5], ['accent', 'surface', 4.5], ['accent-fg', 'accent', 4.5], ['primary-emphasis', 'surface', 4.5], ['ring', 'background', 3], ['border-strong', 'background', 3], ['border-strong', 'surface', 3],
 ]
 let fail = 0
+let blocks = 0
 const re = /\[data-identity='(\w)'\]\[data-theme='(\w+)'\]\s*\{([^}]*)\}/g
 for (const m of css.matchAll(re)) {
   const t = Object.fromEntries([...m[3].matchAll(/--color-([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((x) => [x[1], x[2]]))
+  blocks++
   for (const [a, b, min] of pairs) {
     const r = cr(t[a], t[b])
     if (r < min) { fail++; console.error(`${m[1]}/${m[2]} ${a} sobre ${b}: ${r.toFixed(2)} < ${min}`) }
   }
 }
 if (fail) { console.error(`${fail} par(es) abaixo do mínimo`); process.exit(1) }
-console.log('ok: contraste AA nas 6 combinações de identidade e tema')
+console.log(`ok: contraste AA nas ${blocks} combinações de identidade e tema`)

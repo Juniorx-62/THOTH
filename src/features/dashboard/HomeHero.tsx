@@ -5,6 +5,7 @@ import { ArrowDown02Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-ic
 import { catalog } from '~/catalog'
 import { Avatar } from '~/catalog/components/avatar/Avatar'
 import { useShell } from '~/components/app/shell-context'
+import { Rotator, trackPointer, WordReveal } from '~/components/app/TextMotion'
 import { Badge, Button, buttonClasses, Kbd, Progress, Switch, useToast } from '~/components/ui'
 import { cn } from '~/lib/utils'
 
@@ -21,9 +22,11 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
   return (
     <section aria-labelledby="home-title" className="grid items-center gap-10 pt-2 pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 lg:pt-6 lg:pb-16">
       <div className="flex min-w-0 flex-col gap-5">
-        <span className="inscription text-primary-emphasis">Laboratório de front-end</span>
+        <span className="inscription text-primary-emphasis">
+          Laboratório de front-end · <Rotator words={['componentes', 'animações', 'telas inteiras', 'efeitos']} />
+        </span>
         <h1 id="home-title" className="text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl">
-          Encontre, teste e copie peças de interface prontas.
+          <WordReveal text="Encontre, teste e copie peças de interface prontas." shimmerLast />
         </h1>
         <p className="max-w-xl text-base text-pretty text-fg-muted sm:text-md">
           O THOTH reúne componentes, animações e telas inteiras que funcionam de verdade. Você vê cada peça ao vivo, ajusta do seu jeito e leva o código
@@ -92,7 +95,7 @@ function LiveScene() {
   return (
     <figure aria-label="Exemplo ao vivo feito com componentes do THOTH" className="relative min-w-0">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 -inset-y-6 -z-10 rounded-[2rem] lg:-inset-x-6 bg-[radial-gradient(60%_60%_at_60%_40%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent)]" />
-      <div className="rounded-2xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-lg)]">
+      <div onPointerMove={trackPointer} className="spotlight rounded-2xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-lg)]">
         <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
           <span className="size-2 rounded-full bg-fg-subtle/30" />
           <span className="size-2 rounded-full bg-fg-subtle/30" />

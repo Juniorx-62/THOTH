@@ -37,3 +37,7 @@
 
 ## 2026-11-25 (7)
 - **Feedback do usuário:** azul demais, falta paleta de várias cores que se casem; logo não pode ser só um T. Feito: ADR 0013, símbolo Lua e amostra, paleta violeta+ouro+sálvia+rosa; B e C com 2º matiz. GLYPHOS/Orthos intocados.
+
+## 2026-11-25 (8)
+- **Pedido:** mais variações, texturas de fundo, movimento nas frases, elementos de sites de primeira linha. Feito: effects.css, TextMotion (WordReveal, Rotator, spotlight), identidades D/E/F. QA em segundo plano parado para não contaminar; reexecutar com a árvore estável.
+- **Achado na medição:** o título perdia os espaços entre palavras (inline-block); corrigido.

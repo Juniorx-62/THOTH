@@ -11,10 +11,13 @@ export const Route = createFileRoute('/identidades')({
   component: IdentitiesPage,
 })
 
-type Id = 'a' | 'b' | 'c'
+type Id = 'a' | 'b' | 'c' | 'd' | 'e' | 'f'
 const identities: { id: Id; name: string; tagline: string; role: string; base: 'dark' | 'light' }[] = [
   { id: 'a', name: 'A · Editorial', tagline: 'Grafite, marfim e violeta. Títulos com serifa, cantos quase retos, contraste controlado.', role: 'Documentação e leitura longa', base: 'dark' },
   { id: 'b', name: 'B · Clara', tagline: 'Areia, carvão e verde ácido. Cantos generosos, leve e próxima; energia só no que se pode clicar.', role: 'Descoberta e exploração', base: 'light' },
+  { id: 'd', name: 'D · Ouro moderno', tagline: 'Tinta quente com ouro na ação e violeta de apoio. Sofisticação com calor.', role: 'Marca e apresentação', base: 'dark' },
+  { id: 'e', name: 'E · Aurora', tagline: 'Tinta violeta com brilho de aurora e menta de apoio. Profundidade e foco no escuro.', role: 'Uso imersivo, tema escuro', base: 'dark' },
+  { id: 'f', name: 'F · Neutro suave', tagline: 'Pedra quente, violeta contido e ouro queimado. Acolhedor e atemporal.', role: 'Leitura confortável', base: 'light' },
   { id: 'c', name: 'C · Técnica', tagline: 'Preto azulado, branco e ciano. Cantos retos, bordas nítidas, ar de ferramenta.', role: 'Precisão e produtividade', base: 'dark' },
 ]
 

@@ -38,3 +38,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Infraestrutura (fotos)
 - `scripts/check-photos.mjs` (passo "Fotos" do `verify`): WebP válido, tamanho documentado, crédito em CREDITOS.md, uso em `src/` e caminhos citados existentes (inclui as fotos do Kit HTML). Avisos de peso listados.
+
+### Novas funcionalidades (texturas e movimento, 25/11)
+- Texturas de fundo (`src/styles/effects.css`): brilho de cor, grade de pontos/linhas que some para baixo e grão fino; intensidade por identidade (`--fx-*`).
+- Texto com movimento: título do início entra palavra por palavra, última palavra com brilho que atravessa, termo que alterna no eyebrow, brilho que segue o cursor no cartão de exemplo. Só CSS e transform/opacity; movimento reduzido mantém tudo visível.
+- Identidades D (Ouro moderno), E (Aurora) e F (Neutro suave), além de A, B e C; contraste AA nas 12 combinações.

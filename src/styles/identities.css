@@ -217,3 +217,216 @@
   --radius-xl: 8px;
   --radius-2xl: 10px;
 }
+
+/* ---------- D · Ouro moderno: tinta quente + ouro como ação + violeta de apoio ---------- */
+[data-identity='d'][data-theme='dark'] {
+  --color-background: #141210;
+  --color-background-subtle: #181512;
+  --color-surface: #1e1a16;
+  --color-surface-elevated: #26211b;
+  --color-surface-overlay: #2e2822;
+  --color-muted: #28231d;
+  --color-border: #38312a;
+  --color-border-strong: #7a6f61;
+  --color-fg: #f4eee2;
+  --color-fg-muted: #bdb3a2;
+  --color-fg-subtle: #9a907f;
+  --color-fg-disabled: #5c554a;
+  --color-primary: #e3b25c;
+  --color-primary-hover: #efc677;
+  --color-primary-fg: #1a1408;
+  --color-primary-emphasis: #f0c77e;
+  --color-secondary: #28231d;
+  --color-secondary-hover: #322c25;
+  --color-secondary-fg: #f4eee2;
+  --color-accent: #a895ff;
+  --color-accent-fg: #14102a;
+  --color-ring: #efc677;
+  --color-chart-1: #e3b25c;
+  --color-chart-2: #a895ff;
+  --color-chart-3: #7cc4a4;
+  --color-chart-4: #e77fa8;
+  --color-chart-5: #8f8576;
+}
+[data-identity='d'][data-theme='light'] {
+  --color-background: #f7f2e8;
+  --color-background-subtle: #f0eadc;
+  --color-surface: #fffdf8;
+  --color-surface-elevated: #fffdf8;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #ece5d6;
+  --color-border: #ddd4c0;
+  --color-border-strong: #857a65;
+  --color-fg: #1c1a16;
+  --color-fg-muted: #57524a;
+  --color-fg-subtle: #6b665c;
+  --color-fg-disabled: #b5ad9c;
+  --color-primary: #e3b25c;
+  --color-primary-hover: #d6a147;
+  --color-primary-fg: #1a1408;
+  --color-primary-emphasis: #7a5208;
+  --color-secondary: #ece5d6;
+  --color-secondary-hover: #e3dac7;
+  --color-secondary-fg: #1c1a16;
+  --color-accent: #5b43d6;
+  --color-accent-fg: #ffffff;
+  --color-ring: #7a5208;
+  --color-chart-1: #b07d24;
+  --color-chart-2: #5b43d6;
+  --color-chart-3: #1f8a6a;
+  --color-chart-4: #b83a78;
+  --color-chart-5: #8a8378;
+}
+[data-identity='d'] {
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --fx-glow-a: 14%;
+  --fx-glow-b: 8%;
+}
+
+/* ---------- E · Aurora: tinta violeta + violeta vivo + menta ---------- */
+[data-identity='e'][data-theme='dark'] {
+  --color-background: #0e0b18;
+  --color-background-subtle: #120f1f;
+  --color-surface: #181429;
+  --color-surface-elevated: #1f1a35;
+  --color-surface-overlay: #272142;
+  --color-muted: #1d1830;
+  --color-border: #2d2648;
+  --color-border-strong: #6b6296;
+  --color-fg: #f2effa;
+  --color-fg-muted: #b5aecf;
+  --color-fg-subtle: #918ab0;
+  --color-fg-disabled: #4f4870;
+  --color-primary: #9b7bff;
+  --color-primary-hover: #ad94ff;
+  --color-primary-fg: #0e0a24;
+  --color-primary-emphasis: #c2aeff;
+  --color-secondary: #1d1830;
+  --color-secondary-hover: #251f3d;
+  --color-secondary-fg: #f2effa;
+  --color-accent: #5eead4;
+  --color-accent-fg: #04201c;
+  --color-ring: #b9a4ff;
+  --color-chart-1: #9b7bff;
+  --color-chart-2: #5eead4;
+  --color-chart-3: #f0abfc;
+  --color-chart-4: #fbbf77;
+  --color-chart-5: #8b84ad;
+}
+[data-identity='e'][data-theme='light'] {
+  --color-background: #f6f3ff;
+  --color-background-subtle: #efebfb;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e9e4f8;
+  --color-border: #d9d2ee;
+  --color-border-strong: #7c72a6;
+  --color-fg: #15112b;
+  --color-fg-muted: #4d4770;
+  --color-fg-subtle: #625c85;
+  --color-fg-disabled: #b4aed0;
+  --color-primary: #5b3fd9;
+  --color-primary-hover: #4b30c2;
+  --color-primary-fg: #ffffff;
+  --color-primary-emphasis: #4b30c2;
+  --color-secondary: #e9e4f8;
+  --color-secondary-hover: #ded7f3;
+  --color-secondary-fg: #15112b;
+  --color-accent: #0d6f68;
+  --color-accent-fg: #ffffff;
+  --color-ring: #5b3fd9;
+  --color-chart-1: #5b3fd9;
+  --color-chart-2: #0d6f68;
+  --color-chart-3: #b0309b;
+  --color-chart-4: #b45309;
+  --color-chart-5: #7a74a0;
+}
+[data-identity='e'] {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 22px;
+  --fx-glow-a: 28%;
+  --fx-glow-b: 18%;
+  --fx-grain: 0.05;
+}
+
+/* ---------- F · Neutro suave: pedra quente + violeta contido + ouro queimado ---------- */
+[data-identity='f'][data-theme='light'] {
+  --color-background: #f3efe8;
+  --color-background-subtle: #ece7de;
+  --color-surface: #fbf9f5;
+  --color-surface-elevated: #fdfcf9;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e6e0d5;
+  --color-border: #d9d2c4;
+  --color-border-strong: #857c6b;
+  --color-fg: #2a2622;
+  --color-fg-muted: #5e574e;
+  --color-fg-subtle: #6f675c;
+  --color-fg-disabled: #b9b1a3;
+  --color-primary: #6f5bd8;
+  --color-primary-hover: #5e4ac4;
+  --color-primary-fg: #ffffff;
+  --color-primary-emphasis: #5b47c4;
+  --color-secondary: #e6e0d5;
+  --color-secondary-hover: #ddd6c8;
+  --color-secondary-fg: #2a2622;
+  --color-accent: #8f5f1a;
+  --color-accent-fg: #ffffff;
+  --color-ring: #6f5bd8;
+  --color-chart-1: #6f5bd8;
+  --color-chart-2: #a8741f;
+  --color-chart-3: #3f8a73;
+  --color-chart-4: #b4527a;
+  --color-chart-5: #8c8372;
+}
+[data-identity='f'][data-theme='dark'] {
+  --color-background: #1c1a18;
+  --color-background-subtle: #201e1b;
+  --color-surface: #252320;
+  --color-surface-elevated: #2d2a26;
+  --color-surface-overlay: #35312c;
+  --color-muted: #2b2824;
+  --color-border: #3c3832;
+  --color-border-strong: #837b6e;
+  --color-fg: #f1ece3;
+  --color-fg-muted: #bab2a4;
+  --color-fg-subtle: #9a9284;
+  --color-fg-disabled: #5e584e;
+  --color-primary: #a798f5;
+  --color-primary-hover: #b9acfa;
+  --color-primary-fg: #14102a;
+  --color-primary-emphasis: #c3b8fb;
+  --color-secondary: #2b2824;
+  --color-secondary-hover: #35312c;
+  --color-secondary-fg: #f1ece3;
+  --color-accent: #d9b06a;
+  --color-accent-fg: #1a1408;
+  --color-ring: #b9acfa;
+  --color-chart-1: #a798f5;
+  --color-chart-2: #d9b06a;
+  --color-chart-3: #8ccbb0;
+  --color-chart-4: #e394b3;
+  --color-chart-5: #928a7c;
+}
+[data-identity='f'] {
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --fx-glow-a: 6%;
+  --fx-glow-b: 5%;
+  --fx-grain: 0.065;
+  --fx-dots: 5%;
+}

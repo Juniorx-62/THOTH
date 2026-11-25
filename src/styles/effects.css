@@ -1,0 +1,143 @@
+/*
+ * Texturas de fundo e movimento de texto (referências: Linear, Vercel, Stripe, Raycast).
+ *
+ * Tudo vem dos tokens de cor, então segue o tema e a identidade. Só transform e
+ * opacity animam; movimento reduzido ([data-motion='reduce']) já zera as animações
+ * em app.css e aqui os textos continuam visíveis (as animações só partem de "from").
+ * Cada identidade ajusta a intensidade com as variáveis --fx-*.
+ */
+
+:root {
+  --fx-grain: 0.045; /* opacidade do grão (0 desliga) */
+  --fx-glow-a: 13%; /* brilho de cor no canto superior direito */
+  --fx-glow-b: 7%; /* brilho do segundo matiz, no canto superior esquerdo */
+  --fx-dots: 9%; /* pontos da grade */
+  --fx-lines: 0%; /* linhas da grade (identidade técnica) */
+  --fx-grid-size: 22px;
+}
+[data-theme='light'] {
+  --fx-grain: 0.06;
+  --fx-glow-a: 9%;
+  --fx-glow-b: 6%;
+  --fx-dots: 12%;
+}
+
+/* Camada atrás do conteúdo: brilho de cor + grade que some para baixo. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60rem 28rem at 85% -8%, color-mix(in oklab, var(--color-primary) var(--fx-glow-a), transparent), transparent 70%),
+    radial-gradient(44rem 22rem at 8% -6%, color-mix(in oklab, var(--color-accent) var(--fx-glow-b), transparent), transparent 70%),
+    radial-gradient(color-mix(in oklab, var(--color-fg) var(--fx-dots), transparent) 1px, transparent 1.4px),
+    linear-gradient(to right, color-mix(in oklab, var(--color-fg) var(--fx-lines), transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) var(--fx-lines), transparent) 1px, transparent 1px);
+  background-size: auto, auto, var(--fx-grid-size) var(--fx-grid-size), var(--fx-grid-size) var(--fx-grid-size), var(--fx-grid-size) var(--fx-grid-size);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 38%, transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 38%, transparent 78%);
+}
+
+/* Grão fino por cima de tudo (papel/filme): quebra o chapado dos fundos, sem interferir no clique. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: var(--fx-grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* Frase que entra palavra por palavra (cada <span> leva --i com a posição). Sem JavaScript. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+.word-reveal > span {
+  display: inline-block;
+  animation: word-in 0.75s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+  animation-delay: calc(var(--i, 0) * 65ms + 100ms);
+}
+
+/* Palavra de destaque com um brilho que atravessa (Stripe/Linear): só nesse trecho, devagar. */
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.text-shimmer {
+  color: var(--color-fg);
+  background-image: linear-gradient(100deg, var(--color-fg) 40%, var(--color-accent) 50%, var(--color-fg) 60%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 7s linear 1.2s infinite;
+}
+
+/* Termo que alterna (todos empilhados na mesma célula: a largura é a do maior, sem pulo de layout). */
+.rotator {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+.rotator > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition:
+    opacity 0.5s var(--ease-emphasized, ease),
+    transform 0.5s var(--ease-emphasized, ease);
+}
+.rotator > span[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Brilho que acompanha o cursor (Raycast/Linear): o JavaScript só atualiza --mx e --my. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 62%);
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* ---- Intensidade por identidade ---- */
+[data-identity='a'] {
+  --fx-glow-a: 11%;
+  --fx-glow-b: 9%;
+}
+[data-identity='b'] {
+  --fx-glow-a: 0%;
+  --fx-glow-b: 0%;
+  --fx-grain: 0.075; /* papel */
+  --fx-dots: 0%;
+}
+[data-identity='c'] {
+  --fx-dots: 0%;
+  --fx-lines: 6%; /* grade técnica */
+  --fx-grid-size: 32px;
+  --fx-glow-a: 12%;
+  --fx-glow-b: 0%;
+}

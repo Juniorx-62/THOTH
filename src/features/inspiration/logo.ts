@@ -1,4 +1,5 @@
-import type { Reference, ReferenceLogo } from '~/data/types'
+import type { Reference } from '~/data/types'
+import { isReferenceLogo } from '~/data/logo-guard'
 import { hashString, hostname } from '~/lib/utils'
 
 /** Logo files of the starter references: extension and which plate reads best (see scripts/fetch-logos.mjs). */
@@ -32,17 +33,7 @@ export function monogram(url: string): { letter: string; tone: number } {
   return { letter, tone: hashString(hostname(url)) % TONES }
 }
 
-export function isReferenceLogo(v: unknown): v is ReferenceLogo {
-  if (!v || typeof v !== 'object') return false
-  const l = v as { kind?: unknown; src?: unknown }
-  if (l.kind === 'monogram') return true
-  if (l.kind !== 'url' || typeof l.src !== 'string') return false
-  try {
-    return /^https?:$/.test(new URL(l.src).protocol)
-  } catch {
-    return false
-  }
-}
+export { isReferenceLogo }
 
 /** What to draw for a reference: its own choice, else the starter file, else a monogram. */
 export function resolveLogo(r: Pick<Reference, 'id' | 'url' | 'logo'>, files: LogoManifest): ResolvedLogo {

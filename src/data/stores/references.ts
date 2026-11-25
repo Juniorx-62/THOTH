@@ -4,7 +4,7 @@ import { createPersistentStore, useStore } from '../store'
 import type { Reference } from '../types'
 import { addedReferenceIds, referenceSeed } from '../seed/references'
 import { removeFavoritesFor } from './favorites'
-import { isReferenceLogo } from '~/features/inspiration/logo'
+import { isReferenceLogo } from '~/data/logo-guard'
 import { createId, isValidUrl, nowIso } from '~/lib/utils'
 
 interface ReferencesState {

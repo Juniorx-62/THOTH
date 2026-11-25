@@ -1,0 +1,16 @@
+# Registro de sessões
+
+## 2026-11-25
+- **Objetivo:** corrigir o projeto, diagnosticar e criar base de continuidade e inventário de removidos.
+- **Feito:** `bun install`; `isReferenceLogo` movido para `src/data/logo-guard.ts`; `verify` aprovado; build ok; histórico investigado e 49 arquivos arquivados; documentos de continuidade criados.
+- **Arquivos:** `src/data/logo-guard.ts`, `src/data/stores/references.ts`, `src/features/inspiration/logo.ts`, `archive/**`, `docs/recovery/INVENTARIO-REMOVIDOS.md`, `CLAUDE.md`, `RECOVERY.md`, `PROJECT_STATE.md`, `TASKS.md`, `SESSION_LOG.md`, `CHANGELOG.md`, `src/routeTree.gen.ts` (regenerado).
+- **Testes:** `verify` ok antes de `archive/`; reexecutar.
+- **Pendências:** ver `TASKS.md`. Nada commitado.
+- **Próxima ação:** `npm run verify`; pedir ao usuário o ponto de recuperação visual.
+
+## 2026-11-25 (2)
+- **Objetivo:** estudo de identidade visual (seção 25 do briefing).
+- **Feito:** `docs/identity/gerar-comparacao.mjs` gera `comparacao-identidades.html` (3 identidades, mesma estrutura, claro/escuro, contraste WCAG calculado). Nada em `src/` ou `brand/` foi alterado.
+- **Achados:** tokens atuais com fundo→superfície 1,06:1 (camadas quase invisíveis) e azul primário como texto 3,88:1 (reprova AA para texto). Na proposta B o âmbar do primário coincide com o aviso (warning): conflito semântico a resolver.
+- **Pendências:** usuário escolher a direção; migração controlada via `brand/tokens/source.ts` + `npm run brand`.
+- **Próxima ação:** aguardar a escolha; depois ADR e migração dos tokens.

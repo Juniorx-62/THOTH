@@ -1,4 +1,5 @@
 import {
+  Archive01Icon,
   BookOpen01Icon,
   ComponentIcon,
   Globe02Icon,
@@ -59,6 +60,7 @@ export const navGroups: NavGroup[] = [
       { id: 'studio', label: 'Estúdio de shaders', to: '/studio', icon: PaintBrush02Icon, shortcut: 'g t', description: 'Crie degradês e shaders e teste num site' },
       { id: 'design-system', label: 'Sistema de design', to: '/design-system', icon: PaintBoardIcon, shortcut: 'g s', description: 'Cores, fontes, espaçamentos, cantos e sombras' },
       { id: 'inspiration', label: 'Inspirações', to: '/inspiration', icon: Idea01Icon, shortcut: 'g i', description: 'Sites e referências que você salvou' },
+      { id: 'recovery', label: 'Recuperados', to: '/recovery', icon: Archive01Icon, shortcut: 'g r', description: 'Peças removidas do catálogo, guardadas como referência' },
     ],
   },
 ]

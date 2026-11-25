@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs start" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs stop" }] }]
+  }
+}

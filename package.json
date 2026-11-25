@@ -20,6 +20,7 @@
     "kit:import": "node scripts/import-orthos.mjs",
     "kit:thumbs": "node scripts/kit-thumbs.mjs",
     "animations:thumbs": "node scripts/animation-thumbs.mjs",
+    "recovery:index": "node scripts/index-archive.mjs",
     "check:removals": "node scripts/check-removals.mjs",
     "check:catalog": "node scripts/check-catalog.mjs",
     "catalog:index": "node scripts/check-catalog.mjs --write",

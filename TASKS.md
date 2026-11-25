@@ -32,3 +32,8 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [x] Executado (86 peças, 430 verificações); relatório em docs/audits/QA-COMPONENTES-2026-11-25.md
 - [ ] Reexecutar com a árvore parada; investigar `globe` (canvas liso) e `radio-group` (roda do mouse); `scratch-reveal` em `FLAT_OK` (P1)
 - [ ] QA de animações (`check-pieces animations --all`) (P1)
+
+## Fotos (25/11)
+- [x] Validação das 97 fotos de `public/fotos` e das do Kit (`check:photos`): sem erro; avisos de peso (6 fotos acima do limite; 8 JPEGs do Kit entre 400 e 900 KB) (P2)
+- [ ] Trocar fotos de pessoas e roupas: **bloqueado**, preciso ver as imagens (leitura de imagem bloqueada) e baixar de fonte licenciada com crédito; usar `docs/audits/fotos-folha-de-contato.html` (P2)
+- [ ] Converter os JPEGs pesados do Kit para WebP no navegador (P2)

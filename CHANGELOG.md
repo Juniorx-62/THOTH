@@ -35,3 +35,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Paleta multicolor (ADR 0013): violeta + ouro + sálvia e rosa de apoio, neutros com matiz; substitui o índigo único.
 - Símbolo "Lua e amostra" (crescente + losango) no lugar do "T"; logos, ícones, favicon e OG regenerados. Indicador de seleção do menu em ouro. Loader da marca atualizado.
 - `/identidades`: acento próprio e faixa de paleta em cada identidade.
+
+### Infraestrutura (fotos)
+- `scripts/check-photos.mjs` (passo "Fotos" do `verify`): WebP válido, tamanho documentado, crédito em CREDITOS.md, uso em `src/` e caminhos citados existentes (inclui as fotos do Kit HTML). Avisos de peso listados.

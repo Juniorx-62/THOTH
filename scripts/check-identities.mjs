@@ -17,7 +17,7 @@ const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); re
 const pairs = [
   ['fg', 'background', 4.5], ['fg', 'surface', 4.5], ['fg-muted', 'surface', 4.5], ['fg-muted', 'background', 4.5],
   ['fg-subtle', 'surface', 4.5], ['fg-subtle', 'background', 4.5], ['primary-fg', 'primary', 4.5], ['primary-fg', 'primary-hover', 4.5],
-  ['primary-emphasis', 'background', 4.5], ['primary-emphasis', 'surface', 4.5], ['ring', 'background', 3], ['border-strong', 'background', 3], ['border-strong', 'surface', 3],
+  ['primary-emphasis', 'background', 4.5], ['accent', 'background', 4.5], ['accent', 'surface', 4.5], ['accent-fg', 'accent', 4.5], ['primary-emphasis', 'surface', 4.5], ['ring', 'background', 3], ['border-strong', 'background', 3], ['border-strong', 'surface', 3],
 ]
 let fail = 0
 const re = /\[data-identity='(\w)'\]\[data-theme='(\w+)'\]\s*\{([^}]*)\}/g

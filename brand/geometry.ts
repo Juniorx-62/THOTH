@@ -5,24 +5,26 @@
  * components are generated from these paths. Coordinates live on a 28-unit
  * grid.
  *
- * The mark is a "T" cut like a reed pen: a flat crossbar over a stem whose
- * foot is bevelled at 45°. The triangle that the cut removes is set aside in
- * the accent colour: the chip of a pen being shaped, the pixel of a lab
- * sample. Drawn only with straight lines, so it holds at 16 px.
+ * "Lua e amostra": a large crescent and a diamond sitting in its bite.
+ * The crescent is the moon of Thoth, keeper of time and measure, and its
+ * long curve echoes the ibis beak, without drawing a bird. The diamond is the
+ * sample of a laboratory: the unit of an interface, a pixel turned on its
+ * corner. One neutral shape and one coloured shape, built from two circular
+ * arcs and four straight lines, so it holds at 16 px.
  */
 
 /** Symbol viewBox: 28 × 28. */
 export const SYMBOL_VIEWBOX = '0 0 28 28'
 
-/** The T: crossbar 22 × 5, stem 5 wide, foot bevelled. Spans 3–25 on both axes' centre. */
-export const MARK_BODY_PATH = 'M3 4H25V9H16.5V19L11.5 24V9H3Z'
+/** The crescent: circle r12.5 at (14,14) minus circle r10.2 at (19.5,8.5). */
+export const MARK_BODY_PATH = 'M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z'
 
-/** The chip: the triangle the bevel removes, moved 7 digits to the right. */
-export const MARK_ACCENT_PATH = 'M23.5 19V24H18.5Z'
+/** The sample: a diamond of half-diagonal 4.4 centred in the bite. */
+export const MARK_ACCENT_PATH = 'M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z'
 
-/** Favicon-optimised symbol (16–32 px): heavier crossbar and stem, larger chip. */
-export const MARK_BODY_PATH_SMALL = 'M2 3H26V9.5H17V19.5L11 25.5V9.5H2Z'
-export const MARK_ACCENT_PATH_SMALL = 'M24.5 19.5V25.5H18.5Z'
+/** Favicon-optimised symbol (16–32 px): heavier crescent, larger diamond. */
+export const MARK_BODY_PATH_SMALL = 'M13.24 1.22A13 13 0 1 0 26.98 14.96A9.8 9.8 0 0 1 13.24 1.22Z'
+export const MARK_ACCENT_PATH_SMALL = 'M19.8 3.4L24.6 8.2L19.8 13L15 8.2Z'
 
 /**
  * Wordmark — geometric capitals drawn on a 20-digit cap height with a

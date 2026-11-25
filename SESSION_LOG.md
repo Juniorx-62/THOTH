@@ -34,3 +34,6 @@
 - **Missão nova (apresentação de direção visual):** três identidades aplicáveis ao THOTH inteiro e página `/identidades`. Nenhuma escolhida; app segue na identidade atual.
 - **Restrição do usuário:** NÃO alterar GLYPHOS nem Orthos UI. Eu havia testado camadas neles; tudo desfeito (status limpo nos dois).
 - **Pendente:** QA de componentes em segundo plano (resultado não lido); decisão do usuário sobre a identidade; celular e demais telas nas três.
+
+## 2026-11-25 (7)
+- **Feedback do usuário:** azul demais, falta paleta de várias cores que se casem; logo não pode ser só um T. Feito: ADR 0013, símbolo Lua e amostra, paleta violeta+ouro+sálvia+rosa; B e C com 2º matiz. GLYPHOS/Orthos intocados.

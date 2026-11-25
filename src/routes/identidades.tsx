@@ -18,6 +18,17 @@ const identities: { id: Id; name: string; tagline: string; role: string; base: '
   { id: 'c', name: 'C · Técnica', tagline: 'Preto azulado, branco e ciano. Cantos retos, bordas nítidas, ar de ferramenta.', role: 'Precisão e produtividade', base: 'dark' },
 ]
 
+const swatches: [string, string][] = [
+  ['ação', '--color-primary'],
+  ['seleção', '--color-accent'],
+  ['série 3', '--color-chart-3'],
+  ['série 4', '--color-chart-4'],
+  ['sucesso', '--color-success'],
+  ['aviso', '--color-warning'],
+  ['erro', '--color-error'],
+  ['info', '--color-info'],
+]
+
 const rows = [
   { name: 'Botão', kind: 'Ação', status: 'Testado' },
   { name: 'Tabela', kind: 'Dados', status: 'Cadastrado' },
@@ -53,7 +64,7 @@ function Frame({ id, name, tagline, role, base }: (typeof identities)[number]) {
               aria-current={i === 0 ? 'page' : undefined}
               className={cn(
                 'rounded-md px-2 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-ring',
-                i === 0 ? 'bg-muted text-fg shadow-[inset_2px_0_0_var(--color-primary)]' : 'text-fg-muted hover:bg-muted hover:text-fg',
+                i === 0 ? 'bg-muted text-fg shadow-[inset_2px_0_0_var(--color-accent)]' : 'text-fg-muted hover:bg-muted hover:text-fg',
               )}
             >
               {l}
@@ -88,7 +99,7 @@ function Frame({ id, name, tagline, role, base }: (typeof identities)[number]) {
                       type="button"
                       aria-pressed={selected === i}
                       onClick={() => setSelected(i)}
-                      className={cn('w-full py-2 text-left hover:text-primary-emphasis focus-visible:outline-2 focus-visible:outline-ring', selected === i && 'font-semibold text-primary-emphasis')}
+                      className={cn('w-full py-2 text-left hover:text-accent focus-visible:outline-2 focus-visible:outline-ring', selected === i && 'font-semibold text-accent')}
                     >
                       {r.name}
                     </button>
@@ -117,6 +128,18 @@ function Frame({ id, name, tagline, role, base }: (typeof identities)[number]) {
           <div className="flex flex-col gap-2" aria-label="Carregando">
             <Skeleton className="h-3 w-2/3" />
             <Skeleton className="h-3 w-1/2" />
+          </div>
+
+          <div aria-label="Paleta" role="group" className="flex flex-col gap-1.5">
+            <span className="inscription text-fg-subtle">Paleta</span>
+            <div className="flex flex-wrap gap-1.5 text-[11px] text-fg-muted">
+              {swatches.map(([label, v]) => (
+                <span key={label} className="flex items-center gap-1">
+                  <span aria-hidden className="size-3.5 rounded-sm border border-border-strong" style={{ background: `var(${v})` }} />
+                  {label}
+                </span>
+              ))}
+            </div>
           </div>
 
           <EmptyState variant="compact" title="Nenhum favorito ainda" description="Marque uma peça com a estrela para encontrá-la aqui." />
@@ -148,7 +171,7 @@ function IdentitiesPage() {
         ))}
       </div>
       <p className="mt-4 max-w-3xl text-sm text-fg-muted">
-        Critério do guia: o destaque é reservado a ações primárias, seleção e feedback; neutros sustentam o resto. Contraste AA conferido por <code>node scripts/check-identities.mjs</code>.
+        Cada identidade tem duas cores de marca com papéis distintos (ação e seleção), séries de apoio para dados e as cores de estado; neutros com matiz próprio sustentam o resto. O destaque continua reservado a ação, seleção e feedback. Contraste AA conferido por <code>node scripts/check-identities.mjs</code>.
       </p>
     </Page>
   )

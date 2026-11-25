@@ -21,7 +21,7 @@ export function ThothSymbol({ size = 24, tone = 'brand', className, title }: Sym
       aria-hidden={title ? undefined : true}
       className={cn('shrink-0', className)}
     >
-      <path d={MARK_ACCENT_PATH} className={tone === 'brand' ? 'fill-primary-emphasis' : 'fill-current'} />
+      <path d={MARK_ACCENT_PATH} className={tone === 'brand' ? 'fill-accent' : 'fill-current'} />
       <path d={MARK_BODY_PATH} fillRule="evenodd" className="fill-current" />
     </svg>
   )

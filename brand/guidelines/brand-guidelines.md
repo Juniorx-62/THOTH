@@ -29,35 +29,24 @@ A inspiração egípcia aparece **na geometria, no método e nos materiais**, nu
 
 ### Significado do nome
 
-Em grego o nome é escrito **Θώθ** — começa com a letra *theta* (Θ). Essa letra é o ponto de partida do símbolo.
+Em grego o nome é escrito **Θώθ**. Thoth era o deus da escrita, da medida e da lua: três ideias que o símbolo traduz sem desenhar a figura do deus.
 
 ---
 
-## 2. O símbolo — “Stylus Theta”
+## 2. O símbolo — “Lua e amostra”
 
-![Lockups finais](./assets/final-lockups.png)
+Dois elementos:
 
-Dois elementos, quatro leituras:
+1. **O crescente** — a lua de Thoth, medida do tempo. A curva longa ecoa o bico do íbis, sem desenhar a ave.
+2. **O losango** — a amostra do laboratório: a unidade de uma interface, um pixel virado sobre a ponta. Fica na concavidade do crescente, como se a lua o segurasse.
 
-1. **O anel** — o disco lunar (Thoth era o deus que mede o tempo pela lua) e, ao mesmo tempo, o **O** do logotipo.
-2. **O estilete** — a barra do Θ desenhada como o cálamo do escriba: grossa na raiz e afinando até a ponta. A curva descendente da ponta lembra, de forma abstrata, o **bico do íbis**.
-3. Juntos formam um **Θ**, inicial de Θώθ.
-4. A ponta para antes do anel. Essa pequena tensão sugere um traço ainda sendo escrito: o laboratório como trabalho em andamento.
+Um elemento neutro e um colorido (ouro), duas formas simples: funciona em 16 px e em um único tom.
 
 ### Construção
 
-O símbolo é desenhado sobre uma grade de **28 × 28 unidades**. O côvado real egípcio era dividido em 28 dígitos, então cada unidade da grade equivale a um “dígito”.
+Grade de **28 × 28**. Crescente: círculo de raio 12,5 em (14, 14) menos o círculo de raio 10,2 em (19,5; 8,5). Losango: meia-diagonal 4,4 centrada na concavidade em (19,6; 8,4). A versão para 16–32 px tem crescente mais grosso e losango maior. A geometria está em `brand/geometry.ts`.
 
-| Elemento | Medida (dígitos) |
-| --- | --- |
-| Anel — diâmetro externo | 25 (raio 12,5) |
-| Anel — diâmetro interno | 16 (raio 8) |
-| Espessura do anel | 4,5 |
-| Estilete — espessura na raiz | 4,5 (igual ao anel) |
-| Estilete — raiz | entra no anel e é coberto por ele; a junção segue a curva interna |
-| Ponta do estilete | (7,95; 17,35), cerca de 1,15 dígito antes da borda interna |
-
-Ordem de pintura: **o estilete primeiro, o anel por cima**. Assim a junção bicolor fica limpa.
+Os dois elementos não se tocam: não há ordem de pintura a respeitar.
 
 Para 16–32 px existe uma geometria reforçada (`RING_PATH_SMALL`, `STYLUS_PATH_SMALL`), usada no favicon: anel e estilete mais grossos, para continuarem legíveis.
 

@@ -30,3 +30,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 ### Novas funcionalidades (identidades em teste)
 - `/identidades`: três direções (Editorial, Clara, Técnica) na mesma interface; `?identidade=a|b|c|atual` aplica no app inteiro; `check:identities` no `verify`.
 - Novo símbolo "T" com base chanfrada; ícones, favicon e imagem de compartilhamento regenerados (`npm run icons`).
+
+### Alterações visuais (paleta e símbolo, 25/11 noite)
+- Paleta multicolor (ADR 0013): violeta + ouro + sálvia e rosa de apoio, neutros com matiz; substitui o índigo único.
+- Símbolo "Lua e amostra" (crescente + losango) no lugar do "T"; logos, ícones, favicon e OG regenerados. Indicador de seleção do menu em ouro. Loader da marca atualizado.
+- `/identidades`: acento próprio e faixa de paleta em cada identidade.

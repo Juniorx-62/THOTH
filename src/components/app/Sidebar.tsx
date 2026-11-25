@@ -69,7 +69,7 @@ function NavLink({
           layoutId="nav-stylus"
           aria-hidden
           transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
-          className="absolute top-1.5 bottom-1.5 -left-2 w-[3px] rounded-r-full bg-primary-emphasis"
+          className="absolute top-1.5 bottom-1.5 -left-2 w-[3px] rounded-r-full bg-accent"
         />
       )}
       <Tooltip content={item.label} shortcut={item.shortcut.toUpperCase()} side="right" disabled={!collapsed}>

@@ -1,6 +1,6 @@
 # 0012. Identidade visual: Grafite & Índigo
 
-Data: 2026-11-25. Status: aceita.
+Data: 2026-11-25. Status: substituída pela 0013.
 
 ## Contexto
 O sistema tinha neutros quentes quase pretos com camadas indistinguíveis (fundo → superfície 1,06:1), azul primário e ocre. Três propostas foram comparadas com a mesma estrutura em `docs/identity/comparacao-identidades.html` (contraste WCAG calculado).

@@ -1,6 +1,6 @@
 # Identidades visuais em teste (THOTH)
 
-Fonte: apresentação "Direção Visual — Laboratórios Front-end" (nov/2026). Três direções independentes, aplicadas à **mesma interface** com os componentes reais. Nenhuma foi escolhida: o app continua na identidade atual (ADR 0012) até a decisão.
+Fonte: apresentação "Direção Visual — Laboratórios Front-end" (nov/2026). Três direções independentes, aplicadas à **mesma interface** com os componentes reais. O app usa a paleta multicolor da ADR 0013 (a base da A); B e C continuam como alternativas testáveis.
 
 ## Como ver
 - Página **Ferramentas, Identidades** (`/identidades`): três quadros lado a lado, com tema claro/escuro por quadro, foco por Tab e botão "Aplicar no app".
@@ -12,7 +12,9 @@ Fonte: apresentação "Direção Visual — Laboratórios Front-end" (nov/2026).
 | | A · Editorial | B · Clara | C · Técnica |
 |---|---|---|---|
 | Base | Grafite `#141416`, marfim `#F1ECE0` | Areia `#EEE8DA`, carvão `#1C1D19` | Preto azulado `#070B12`, branco `#F4F7FB` |
-| Destaque (só ações, seleção e foco) | Violeta `#8E7CF8` / `#5B43D6` | Verde ácido `#C5F135` (texto `#3D6500`) | Ciano `#22D3EE` / `#0E7490` |
+| Ação | Violeta `#8E7CF8` / `#5B43D6` | Verde ácido `#C5F135` (texto `#3D6500`) | Ciano `#22D3EE` / `#0E7490` |
+| Seleção e localização (2º matiz) | Ouro `#E3B25C` / `#8A5F0F` | Verde-azulado `#2DD4BF` / `#0D6F68` | Âmbar `#FFB547` / `#A15C00` |
+| Apoio para dados | Sálvia, rosa | Âmbar, framboesa | Violeta, verde |
 | Forma | Cantos 2–8 px, serifa nos títulos | Cantos 6–24 px, generosos | Cantos 2–8 px, bordas nítidas |
 | Personalidade | Sofisticação silenciosa | Leveza e energia pontual | Precisão de ferramenta |
 | Indicada para | Documentação, leitura | Descoberta, exploração | Produtividade, uso intenso |

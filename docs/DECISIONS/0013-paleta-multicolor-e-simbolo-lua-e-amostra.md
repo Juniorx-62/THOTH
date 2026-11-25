@@ -1,6 +1,6 @@
 # 0013. Paleta multicolor e símbolo "Lua e amostra"
 
-Data: 2026-11-25. Status: aceita. Substitui a 0012.
+Data: 2026-11-25. Status: substituída pela 0015. Substitui a 0012.
 
 ## Contexto
 A identidade da 0012 girava em torno de um só matiz (azul-índigo) e o símbolo (um "T" estilizado) era só uma letra. O pedido: cores que se casem, com contraste, e uma identidade própria.

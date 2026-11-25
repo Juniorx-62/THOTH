@@ -25,7 +25,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
         <span className="inscription text-primary-emphasis">
           Laboratório de front-end · <Rotator words={['componentes', 'animações', 'telas inteiras', 'efeitos']} />
         </span>
-        <h1 id="home-title" className="text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl">
+        <h1 id="home-title" className="font-display text-4xl text-balance text-fg sm:text-6xl">
           <WordReveal text="Encontre, teste e copie peças de interface prontas." shimmerLast />
         </h1>
         <p className="max-w-xl text-base text-pretty text-fg-muted sm:text-md">

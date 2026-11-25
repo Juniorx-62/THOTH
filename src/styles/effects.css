@@ -80,25 +80,26 @@
 }
 
 /* ====================================================================== */
-/* G · Escriba: estrutura editorial (régua, marcas de corte, título serifado) */
+/* Escriba Malaquita: estrutura editorial do site (régua, marcas, títulos) */
 /* ====================================================================== */
 
-[data-identity='g'] {
+:root {
   --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 }
 
-/* Títulos em serifa de exibição (peso único: nada de negrito sintético). */
-[data-identity='g'] :is(h1, h2) {
+/* Títulos de página e de seção em serifa de exibição (peso único: nada de negrito sintético).
+   Só nos títulos do app: prévias de componentes e de sites mantêm as próprias fontes. */
+.font-display {
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.015em;
 }
-[data-identity='g'] h1 {
+h1.font-display {
   line-height: 1.04;
 }
 
-/* A palavra de destaque vira itálico em cinábrio, sem brilho animado. */
-[data-identity='g'] .text-shimmer {
+/* Palavra de destaque do título do início: itálico em menta, sem animação. */
+.text-shimmer {
   background: none;
   -webkit-text-fill-color: currentColor;
   color: var(--color-accent);
@@ -106,13 +107,13 @@
   animation: none;
 }
 
-/* Régua graduada sob o cabeçalho de cada página: 8 px entre marcas, uma maior a cada 56 (7 dígitos de 8 px). */
-[data-identity='g'] .page-rule {
+/* Régua graduada sob o cabeçalho de cada página: marcas de 8 px, uma maior a cada 56 (eco da grade de 28 dígitos do símbolo). */
+.page-rule {
   position: relative;
   border-bottom: 1px solid var(--color-fg);
   margin-bottom: 12px;
 }
-[data-identity='g'] .page-rule::after {
+.page-rule::after {
   content: '';
   position: absolute;
   left: 0;
@@ -130,11 +131,11 @@
 }
 
 /* Marcas de corte nos cantos de uma peça em destaque (como num impresso em prova). */
-[data-identity='g'] .crop-marks {
+.crop-marks {
   position: relative;
   --crop: color-mix(in oklab, var(--color-fg) 60%, transparent);
 }
-[data-identity='g'] .crop-marks::before {
+.crop-marks::before {
   content: '';
   position: absolute;
   inset: -12px;
@@ -151,19 +152,7 @@
   background-repeat: no-repeat;
 }
 
-/* Brilho do cursor em cinábrio, mais discreto. */
-[data-identity='g'] .spotlight::after {
+/* Brilho do cursor em menta, discreto. */
+.spotlight::after {
   background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 11%, transparent), transparent 62%);
-}
-
-/* Voz dos títulos escolhida em Configurações (vence a da identidade). */
-html[data-title='sem-serifa'] :is(h1, h2) {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-html[data-title='serifa'] :is(h1, h2) {
-  font-family: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.015em;
 }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="THOTH">
   <title>THOTH</title>
-  <rect width="96" height="96" rx="22" fill="#B07A12"/>
+  <rect width="96" height="96" rx="22" fill="#0B7A66"/>
   <g transform="translate(20 20) scale(2)">
     <path fill="#FFFFFF" d="M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z"/>
     <path fill="#FFFFFF" fill-rule="evenodd" d="M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z"/>

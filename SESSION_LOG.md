@@ -54,3 +54,6 @@
 ## 2026-11-25 (12)
 - **Correção de rumo:** o usuário queria ajustar a identidade do SITE no próprio site, não seletores escondidos nem artefatos. Feito: painel em Configurações (escolha + ajustes finos). Testado no Chrome: troca, raio, título, cor, tema claro (destaque recalculado), recarregar, restaurar, sem erro de console.
 - **Aviso operacional:** instalar pacote com o servidor de desenvolvimento ligado deixa "Outdated Optimize Dep"; reiniciar o servidor.
+
+## 2026-11-25 (13)
+- **Correção de rumo (de novo):** o pedido era uma identidade geral aplicada, sem seletor. Feito: Escriba Malaquita nos tokens do site, seletor/variantes removidos, ADR 0015. Medido no Chrome: título serifado, botão lima com texto escuro (contraste AA), régua nas páginas internas, sem rolagem lateral, sem erro de console.

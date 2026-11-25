@@ -9,7 +9,6 @@
 /* Variants, animation tokens, utilities and page base that the catalogue's
    components rely on. Shared with the exported thoth-theme.css. */
 @import './catalog.css';
-@import './identities.css';
 @import './effects.css';
 
 @source '../../brand';

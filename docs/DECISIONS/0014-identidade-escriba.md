@@ -1,6 +1,6 @@
 # 0014. Identidade "Escriba" como padrão e fim das texturas decorativas
 
-Data: 2026-11-25. Status: aceita. Complementa a 0013.
+Data: 2026-11-25. Status: substituída pela 0015. Complementa a 0013.
 
 ## Contexto
 As variações anteriores trocavam só a paleta (quase sempre violeta e ouro) e usavam textura genérica de fundo (grão, brilho, pontos). O pedido: uma variação que preste e sem textura de enfeite.

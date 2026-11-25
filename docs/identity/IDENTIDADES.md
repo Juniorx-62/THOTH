@@ -1,3 +1,9 @@
+# Identidade do THOTH
+
+**Identidade em vigor: Escriba Malaquita** ([ADR 0015](../DECISIONS/0015-identidade-unica-escriba-malaquita.md)). É a única do site: não há seletor de paleta.
+
+As identidades exploradas antes (A a L, as 10 direções do briefing e as propostas iniciais) ficam abaixo e no UI Lab (`docs/identity/ui-lab/`) só como registro. As seções seguintes descrevem o que foi testado, não o que está no ar.
+
 # Identidades visuais em teste (THOTH)
 
 Fonte: apresentação "Direção Visual — Laboratórios Front-end" (nov/2026). Três direções independentes, aplicadas à **mesma interface** com os componentes reais. O app usa a paleta multicolor da ADR 0013 (a base da A); B e C continuam como alternativas testáveis.

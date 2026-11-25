@@ -17,7 +17,7 @@ export function PageHeader({ eyebrow, title, description, actions, className, ch
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex min-w-0 max-w-2xl flex-col gap-1.5">
           {eyebrow && <span className="inscription text-fg-subtle">{eyebrow}</span>}
-          <h1 className="text-2xl font-semibold tracking-tight text-fg text-balance">{title}</h1>
+          <h1 className="font-display text-3xl text-fg text-balance sm:text-4xl">{title}</h1>
           {description && <p className="text-base text-fg-muted text-balance">{description}</p>}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -45,7 +45,7 @@ export function SectionHeader({ title, action, id, level = 2 }: { title: string;
   const Heading = level === 3 ? 'h3' : 'h2'
   return (
     <div className="mb-3 flex min-h-control-sm items-center justify-between gap-4">
-      <Heading id={id} className="text-md font-medium tracking-tight text-fg">
+      <Heading id={id} className="font-display text-xl text-fg">
         {title}
       </Heading>
       {action}

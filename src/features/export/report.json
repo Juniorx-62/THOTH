@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-25T11:20:50.191Z",
+ "generatedAt": "2026-11-25T14:37:27.146Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/157.0.8103.78",
@@ -15166,7 +15166,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "38 classes"
+      "detail": "39 classes"
      },
      "typecheck": {
       "ok": true,
@@ -15195,8 +15195,8 @@
      }
     },
     "issues": [],
-    "hash": "0ea249b4896ebf",
-    "validatedAt": "2026-11-24T23:26:38.963Z"
+    "hash": "03be91b1847770",
+    "validatedAt": "2026-11-25T14:37:27.146Z"
    }
   },
   "component:overflow-list": {
@@ -15216,7 +15216,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "36 classes"
+      "detail": "40 classes"
      },
      "typecheck": {
       "ok": true,
@@ -15245,8 +15245,8 @@
      }
     },
     "issues": [],
-    "hash": "1ec1b8baa181d6",
-    "validatedAt": "2026-11-24T23:26:38.963Z"
+    "hash": "1b33d8f9152384",
+    "validatedAt": "2026-11-25T14:37:27.146Z"
    }
   },
   "component:news-stack": {

@@ -24,3 +24,8 @@
 ## 2026-11-25 (4)
 - **Feito:** guarda de exclusões no `verify` (seção 19), 546 arquivos no snapshot. `verify` 7/7.
 - **Próxima ação:** tema claro pelo botão do app, celular, peças com cor fixa; avaliação individual das peças (TASKS P1).
+
+## 2026-11-25 (5)
+- **Feito:** hooks SessionStart e Stop (`.claude/settings.json` + `scripts/continuity-status.mjs`, testados à mão); página `/recovery` (49 peças, filtro por grupo e busca, checada no celular); 3 guias novos (avaliar peça, animações, memória); `docs/plugins-and-tools/FERRAMENTAS.md` (nenhuma ferramenta instalada, com motivo).
+- **Em curso:** QA no navegador de todos os componentes (`check-pieces components --all`) para atribuir o status "testado" só com evidência.
+- **Próxima ação:** ler o resultado do QA; registrar status por peça; QA de animações; tema claro; commit.

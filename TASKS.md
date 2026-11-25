@@ -17,10 +17,10 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [ ] Conferir equivalência das 20 peças de `c284b01` e a 8ª peça de fundo (P1)
 - [ ] Avaliar peças individualmente com evidência; só então marcar testado/validado (P1, depende das anteriores)
 - [x] Guarda de exclusões no verify (`check-removals`); falta detectar peças órfãs e referências quebradas (P1)
-- [ ] Hooks de continuidade, testados antes de ligar (P2)
-- [ ] Área "Recuperados" na interface, com filtro por status (P2, depende do inventário)
+- [x] Hooks SessionStart e Stop testados (PreCompact/PostCompact/SessionEnd não implementados: sem ganho determinístico)
+- [x] Área Recuperados na interface
 - [ ] Tutoriais por peça e ambiente de testes isolado (P2)
-- [ ] Pesquisa e instalação de skills/ferramentas (Playwright, shadcn MCP, etc.), conferindo licença e risco; **exige autorização por instalação** (P3)
+- [x] Ferramentas pesquisadas e documentadas; nenhuma instalada (docs/plugins-and-tools)
 - [ ] Central de Prompts completa, divisão do `catalog`, redução de `public/` (P2/P1)
 
 ## Identidade visual (seção 25)

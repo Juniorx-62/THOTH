@@ -21,3 +21,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Infraestrutura (guarda de exclusões)
 - `scripts/check-removals.mjs` (no `verify`, passo "Exclusões"): arquivo de `src/catalog` que sumir sem cópia em `archive/recuperados` reprova. Snapshot em `docs/recovery/catalogo-snapshot.txt` (`--write` o atualiza). Testado: removida uma cópia do arquivo, falhou; restaurada, passou.
+
+### Novas funcionalidades (25/11, noite)
+- Ferramentas, Recuperados: lista das 49 peças arquivadas, com motivo, decisão e comando para recuperar (`/recovery`, `noindex`).
+- Guias: "Como avaliar uma peça", "Animações: CSS, WAAPI ou Motion", "Memória do laboratório".
+- Hooks de continuidade (SessionStart e Stop) e `npm run recovery:index`.

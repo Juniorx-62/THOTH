@@ -8,6 +8,19 @@ import type { ComponentType } from 'react'
 import Cais from './authored/Cais'
 import Basis from './authored/Basis'
 import Volta from './authored/Volta'
+import Fluxo from './authored/Fluxo'
+import Nimbo from './authored/Nimbo'
+import Lume from './authored/Lume'
+import CasaAurora from './authored/CasaAurora'
+import Margem from './authored/Margem'
+import Pulso from './authored/Pulso'
+import ConfSul from './authored/ConfSul'
+import Alicerce from './authored/Alicerce'
+import Trilha from './authored/Trilha'
+import Pipe from './authored/Pipe'
+import CasaPao from './authored/CasaPao'
+import MareViva from './authored/MareViva'
+import Vila from './authored/Vila'
 
 export interface SiteTemplate {
   id: string
@@ -102,166 +115,309 @@ Movimento: revelar blocos com fade e subida ao entrar na tela, respeitando prefe
 
 Texto em português do Brasil, específico (bateria, garantia, prazo de entrega), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
   },
+  {
+    id: 'saas-produto',
+    name: 'Fluxo · relatórios financeiros',
+    segment: 'Software',
+    description: 'Site de um produto por assinatura: a interface do produto desenhada na abertura, recursos em grade assimétrica, preços com troca mensal e anual.',
+    tags: ['saas', 'produto', 'preços', 'autoral'],
+    sections: [],
+    Component: Fluxo,
+    pages: ['Início'],
+    direction: 'Azul-noite com um halo de luz atrás do produto; a própria interface desenhada na abertura; grade de recursos assimétrica.',
+    checklist: ['Preço visível, com a troca mensal e anual funcionando', 'Segurança dos dados explicada antes do cadastro', 'Número de clientes e prazo de teste sem exagero', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de um produto por assinatura: a interface do produto desenhada na abertura, recursos em grade assimétrica, preços com troca mensal e anual.
+
+Direção de arte: Fundo azul-noite (#060a18), painéis #0d1326, azul (#6d8bff) e menta (#5eead4) como únicas cores vivas, halo de luz desfocado atrás do produto.
+
+Estrutura: barra com marca e botão de teste; abertura centralizada com selo, título "O fechamento do mês, sem planilha." e a interface do produto desenhada em CSS (barra lateral, três indicadores e gráfico de barras); grade de 4 recursos em duas larguras alternadas; faixa de 3 números; três planos de preço; perguntas em <details>; rodapé.
+
+Interação: troca mensal/anual que recalcula o preço (anual = 10 meses) e mostra o valor cobrado por ano.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'lancamento-lista-espera',
+    name: 'Nimbo · lista de espera',
+    segment: 'Software',
+    description: 'Página de pré-lançamento: foto de céu noturno em tela cheia, um campo de e-mail que valida e confirma no lugar, com posição na fila.',
+    tags: ['lista de espera', 'pré-lançamento', 'cadastro', 'autoral'],
+    sections: [],
+    Component: Nimbo,
+    pages: ['Início'],
+    direction: 'Uma foto de céu noturno em tela cheia, texto centralizado e um único campo. Nada compete com o cadastro.',
+    checklist: ['Validação do e-mail com mensagem clara e foco no erro', 'Confirmação por e-mail (dupla) e opção de sair da lista', 'Consentimento de LGPD junto ao campo', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, página de pré-lançamento: foto de céu noturno em tela cheia, um campo de e-mail que valida e confirma no lugar, com posição na fila.
+
+Direção de arte: Foto de aurora sobre montanhas em tela cheia, com degradê escuro, texto claro (#f4f6ff) e vidro fosco nos cartões.
+
+Estrutura: barra com marca em caixa alta e contador de pessoas na fila; abertura centralizada com título "O caderno que organiza sozinho." e formulário; três cartões de promessas; rodapé mínimo.
+
+Interação: formulário que valida o e-mail (erro com role="alert") e troca por um cartão de confirmação com a posição na fila.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'agencia-portfolio',
+    name: 'Lume · estúdio de design',
+    segment: 'Serviços',
+    description: 'Portfólio de um estúdio: título gigante, trabalhos em fotos de ponta a ponta com filtro por tipo, serviços numerados e contato em letras grandes.',
+    tags: ['portfólio', 'agência', 'projetos', 'autoral'],
+    sections: [],
+    Component: Lume,
+    pages: ['Início'],
+    direction: 'Tipografia gigante em preto sobre off-white, o trabalho em fotos de ponta a ponta, lista de serviços numerada e filtro de projetos que filtra de verdade.',
+    checklist: ['Cada projeto com problema, resultado e ano', 'Filtro por tipo de trabalho com estado visível', 'E-mail de contato em destaque no rodapé', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, portfólio de um estúdio: título gigante, trabalhos em fotos de ponta a ponta com filtro por tipo, serviços numerados e contato em letras grandes.
+
+Direção de arte: Off-white (#ecebe6) e preto (#0d0d0d), cinza quente para texto secundário, nenhuma cor de acento; títulos com tracking negativo.
+
+Estrutura: barra com marca e botão; título gigante "Design que se faz notar."; grade de 6 projetos em fotos com nome, tipo, ano e resumo; seção escura de 3 serviços numerados; depoimento grande; rodapé escuro com e-mail em letras enormes.
+
+Interação: filtro por tipo de trabalho (Tudo, Marca, Site, Movimento) que filtra a grade e atualiza a contagem.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'loja-virtual',
+    name: 'Casa Aurora · loja de objetos',
+    segment: 'Comércio',
+    description: 'Loja de objetos para casa e dia a dia: barra de avisos, coleções, filtro por categoria e uma sacola que soma de verdade.',
+    tags: ['loja', 'produtos', 'sacola', 'autoral'],
+    sections: [],
+    Component: CasaAurora,
+    pages: ['Início'],
+    direction: 'Bege quente, terracota e preto; fotos de produto em quadros iguais; filtro por categoria e sacola que soma de verdade.',
+    checklist: ['Frete e troca visíveis antes da compra', 'Sacola com contagem e total atualizados', 'Preço formatado em reais e estados de foco nos botões', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, loja de objetos para casa e dia a dia: barra de avisos, coleções, filtro por categoria e uma sacola que soma de verdade.
+
+Direção de arte: Fundo bege (#f2ece2), tinta (#231f1a), terracota (#b4532a) como acento, cantos arredondados nas fotos.
+
+Estrutura: barra de avisos escura (frete grátis, desconto no Pix); cabeçalho com marca, links e sacola com total; abertura em duas colunas (texto e foto); quatro coleções em fotos; a loja com filtro e quatro produtos; faixa escura de três garantias; rodapé.
+
+Interação: filtro por categoria e botão "Adicionar à sacola" que incrementa a quantidade e soma o total no cabeçalho.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'blog-publicacao',
+    name: 'Margem · revista digital',
+    segment: 'Conteúdo',
+    description: 'Revista digital de viagens e cultura: matéria de capa, mais lidas, leituras com filtro por assunto, botão de guardar e carta semanal.',
+    tags: ['blog', 'revista', 'editorial', 'autoral'],
+    sections: [],
+    Component: Margem,
+    pages: ['Início'],
+    direction: 'Papel quente, tinta escura e títulos serifados grandes; matéria de capa, lista de leitura com filtro e botão de guardar que conta de verdade.',
+    checklist: ['Tempo de leitura, autor e assunto em cada matéria', 'Filtro por assunto e lista de leitura funcionando', 'Assinatura da carta com campo de e-mail rotulado', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, revista digital de viagens e cultura: matéria de capa, mais lidas, leituras com filtro por assunto, botão de guardar e carta semanal.
+
+Direção de arte: Papel (#f4efe6), tinta (#1c1a17), vermelho-tijolo (#a8321f) só nos rótulos; títulos em serifa (Georgia) e interface em sem-serifa.
+
+Estrutura: cabeçalho de jornal com data, nome grande e seções; matéria de capa com foto 16:10 e lista "mais lidas" numerada ao lado; leituras em duas colunas com miniatura quadrada; faixa escura da carta semanal; rodapé.
+
+Interação: filtro por assunto, botão "Guardar" que alterna e atualiza a contagem da lista de leitura no cabeçalho.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'aplicativo-mobile',
+    name: 'Pulso · aplicativo de corrida',
+    segment: 'Software',
+    description: 'Página de um aplicativo de corrida: celular desenhado em CSS que troca de tela, recursos, avaliações e perguntas.',
+    tags: ['aplicativo', 'celular', 'download', 'autoral'],
+    sections: [],
+    Component: Pulso,
+    pages: ['Início'],
+    direction: 'Creme com verde-limão e tinta quase preta; o celular desenhado em CSS é o protagonista e troca de tela de verdade.',
+    checklist: ['Selos das lojas acima da dobra', 'Nota média e número de avaliações visíveis', 'Plano gratuito e preço do plano pago explícitos', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, página de um aplicativo de corrida: celular desenhado em CSS que troca de tela, recursos, avaliações e perguntas.
+
+Direção de arte: Creme (#f6f4ec), tinta (#121510), verde-limão (#c8f03c) como acento; cantos muito arredondados.
+
+Estrutura: barra com marca e botão baixar; abertura em duas colunas (título "Corra mais longe, sem pensar no plano.", selos das lojas) e um celular desenhado em CSS; seção escura de 3 recursos; 2 avaliações com foto; perguntas; rodapé.
+
+Interação: o celular tem três abas (Hoje, Semana, Plano) que trocam o conteúdo da tela e a barra de progresso.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'comunidade-evento',
+    name: 'Conf Sul · conferência',
+    segment: 'Eventos',
+    description: 'Site de uma conferência: abertura em foto noturna, programação com troca de dia e de trilha, palestrantes e três ingressos.',
+    tags: ['evento', 'conferência', 'programação', 'autoral'],
+    sections: [],
+    Component: ConfSul,
+    pages: ['Início'],
+    direction: 'Noturna: foto de rua com neon em tela cheia, magenta e ciano sobre preto; programação com troca de dia e de trilha.',
+    checklist: ['Data, cidade e vagas restantes juntas na abertura', 'Programação filtrável por dia e trilha', 'Acessibilidade e código de conduta descritos', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma conferência: abertura em foto noturna, programação com troca de dia e de trilha, palestrantes e três ingressos.
+
+Direção de arte: Fundo preto (#07060d), painéis #100e1a, magenta (#ff3d9a) e ciano (#38e1ff) como únicas cores vivas; foto de Tóquio com neon.
+
+Estrutura: abertura com foto noturna, título "Design e tecnologia, depois do pôr do sol." e contagem de vagas; programação em lista por horário; quatro palestrantes com foto; três ingressos; perguntas; rodapé.
+
+Interação: botões de dia e de trilha que filtram a programação, com estado vazio.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'institucional-carreiras',
+    name: 'Alicerce · construtora e vagas',
+    segment: 'Empresa',
+    description: 'Site institucional de uma construtora: números, valores, e uma lista de vagas com filtro por área e detalhes que abrem.',
+    tags: ['institucional', 'vagas', 'carreiras', 'autoral'],
+    sections: [],
+    Component: Alicerce,
+    pages: ['Início'],
+    direction: 'Institucional e sólido: concreto claro com azul-petróleo, tipografia firme, números grandes e vagas com filtro por área.',
+    checklist: ['Faixa salarial ou benefícios das vagas', 'Filtro por área e detalhes acessíveis por teclado', 'Dados legais e contato de imprensa no rodapé', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site institucional de uma construtora: números, valores, e uma lista de vagas com filtro por área e detalhes que abrem.
+
+Direção de arte: Concreto claro (#eceeed), tinta (#0f1c20), azul-petróleo (#0e5a66); cantos retos, sem arredondamento.
+
+Estrutura: barra com marca e botão; abertura com título "Construímos para durar mais do que o financiamento." e foto de fachada; quatro números; três regras com foto; seção escura de vagas; rodapé.
+
+Interação: filtro por área e cada vaga abre os detalhes com botão de candidatura (aria-expanded).
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'curso-online',
+    name: 'Trilha · curso online',
+    segment: 'Educação',
+    description: 'Página de venda de um curso: currículo em módulos que abrem, professores com rosto e cartão de matrícula fixo com parcelamento ajustável.',
+    tags: ['curso', 'educação', 'matrícula', 'autoral'],
+    sections: [],
+    Component: Trilha,
+    pages: ['Início'],
+    direction: 'Papel azulado, tinta marinho e um laranja de destaque; currículo em módulos que abrem e cartão de matrícula fixo ao lado.',
+    checklist: ['Currículo completo e carga horária visíveis', 'Garantia e política de reembolso claras', 'Parcelamento e preço à vista sem letra miúda', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, página de venda de um curso: currículo em módulos que abrem, professores com rosto e cartão de matrícula fixo com parcelamento ajustável.
+
+Direção de arte: Papel azulado (#f1f4fa), tinta (#121a33), laranja (#ff6a2b) como acento.
+
+Estrutura: barra com marca; coluna principal com selo da turma, título "Design de interfaces, do zero ao primeiro portfólio.", currículo em 4 módulos, professores, depoimentos e perguntas; coluna lateral fixa com o cartão de matrícula.
+
+Interação: módulos do currículo que abrem e um controle de parcelas que recalcula o valor mensal.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'produto-desenvolvedores',
+    name: 'Pipe · API de e-mail',
+    segment: 'Software',
+    description: 'Site de uma API de e-mail: código em abas de linguagem com botão de copiar, calculadora de preço por volume e changelog.',
+    tags: ['api', 'desenvolvedores', 'código', 'autoral'],
+    sections: [],
+    Component: Pipe,
+    pages: ['Início'],
+    direction: 'Grafite com verde de terminal; o código é o protagonista: abas de linguagem, botão de copiar e calculadora de preço por volume.',
+    checklist: ['Exemplo de código que roda como está', 'Preço por volume calculável sem falar com vendas', 'Status e changelog acessíveis', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma API de e-mail: código em abas de linguagem com botão de copiar, calculadora de preço por volume e changelog.
+
+Direção de arte: Grafite (#0b0d0c), painéis #121513, verde de terminal (#4ade80); fonte monoespaçada nos números e no código.
+
+Estrutura: barra com marca em monoespaçada; abertura com título "E-mail transacional que simplesmente chega.", três números e um bloco de código; calculadora de preço; changelog em lista; perguntas; rodapé.
+
+Interação: abas de linguagem (curl, Node, Python) que trocam o código, botão copiar, e um controle de volume mensal que calcula o preço.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'restaurante',
+    name: 'Casa Pão · padaria e cafeteria',
+    segment: 'Gastronomia',
+    description: 'Site de uma padaria: fotos de comida, cardápio por categoria com preços, horários e reserva de mesa que valida e confirma.',
+    tags: ['padaria', 'cardápio', 'reserva', 'autoral'],
+    sections: [],
+    Component: CasaPao,
+    pages: ['Início'],
+    direction: 'Marrom-café e creme, título serifado grande, fotos de comida ocupando a página e cardápio por categoria com preços.',
+    checklist: ['Cardápio em texto com preços e atualizado', 'Horários e endereço à vista', 'Reserva com validação e confirmação no lugar', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma padaria: fotos de comida, cardápio por categoria com preços, horários e reserva de mesa que valida e confirma.
+
+Direção de arte: Creme (#f5ecdf), marrom-café (#2a1d14), crosta (#b8651b); títulos em serifa (Georgia).
+
+Estrutura: barra com marca; abertura com título "Pão quente, todo dia, às 6h30." e foto de pães em arco; seção escura de cardápio com abas; bloco da casa com foto e horários; cartão de reserva; rodapé.
+
+Interação: abas do cardápio (Pães, Cafés, Doces) e formulário de reserva que valida nome e horário e confirma no lugar.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'ong-causa',
+    name: 'Maré Viva · ONG do litoral',
+    segment: 'Causas',
+    description: 'Site de uma ONG: foto do mar em tela cheia, números de impacto, doação que explica o que cada valor paga e voluntariado.',
+    tags: ['ong', 'doação', 'impacto', 'autoral'],
+    sections: [],
+    Component: MareViva,
+    pages: ['Início'],
+    direction: 'Azul-marinho e turquesa sobre branco; fotos do mar em tela cheia; números de impacto com fonte e doação que explica o que cada valor paga.',
+    checklist: ['Prestação de contas e relatório publicados', 'Doação mensal ou única, com recibo', 'CNPJ e dados legais no rodapé', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma ONG: foto do mar em tela cheia, números de impacto, doação que explica o que cada valor paga e voluntariado.
+
+Direção de arte: Branco-azulado (#f4f9fa), marinho (#06232f), turquesa (#0a7c8f), coral (#ff6b4a) só nos botões de ação.
+
+Estrutura: abertura em foto de costa turquesa com título "O mar devolve o que a gente deixa nele."; quatro números de impacto; bloco escuro de doação; voluntariado com foto; transparência em perguntas; rodapé.
+
+Interação: escolha de frequência (todo mês, uma vez) e de valor, que mostra o que o valor paga e atualiza o texto do botão.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
+  {
+    id: 'clinica-saude',
+    name: 'Vila · clínica de saúde',
+    segment: 'Saúde',
+    description: 'Site de uma clínica: especialidades com preço, equipe com registro profissional, convênios e agendamento que valida e confirma.',
+    tags: ['clínica', 'saúde', 'agendamento', 'autoral'],
+    sections: [],
+    Component: Vila,
+    pages: ['Início'],
+    direction: 'Calma e confiável: branco-gelo com verde-sálvia, tipografia amigável, rostos e registros profissionais e agendamento que valida.',
+    checklist: ['Registro profissional de cada profissional', 'Agendamento com validação e confirmação', 'Aviso de privacidade para dados de saúde (LGPD)', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma clínica: especialidades com preço, equipe com registro profissional, convênios e agendamento que valida e confirma.
+
+Direção de arte: Branco-gelo (#f5f8f5), tinta (#17261f), verde-sálvia (#2f7d5b) e verde claro (#e3eee6).
+
+Estrutura: barra com marca; abertura com selo, título "Cuidado que começa ouvindo." e retrato; quatro especialidades com preço e convênios; equipe de três com CRM; três passos; cartão verde de agendamento; perguntas; rodapé.
+
+Interação: formulário de agendamento (especialidade, nome, telefone, dia) que valida e confirma no lugar.
+
+Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
+  },
 ]
 
 export const siteTemplates: SiteTemplate[] = [
   ...authored,
-  {
-    id: 'saas-produto',
-    name: 'SaaS de produto',
-    segment: 'Software',
-    description: 'Página de um produto por assinatura: promessa, prova social, recursos, preços e perguntas.',
-    tags: ['saas', 'conversão', 'preços', 'landing'],
-    sections: ['announcement-banners', 'navigation-bars', 'hero-sections', 'logo-sections', 'feature-sections', 'how-it-works-sections', 'social-proof-sections', 'pricing-plans', 'faq-sections', 'cta-sections', 'footer-sections'],
-    pages: ['Início', 'Recursos', 'Preços', 'Clientes', 'Blog', 'Changelog', 'Entrar e criar conta', 'Contato'],
-    inner: { Recursos: ['hero-sections', 'feature-sections', 'bento-tiles', 'integrations-directory', 'comparison-sections', 'cta-sections'], Preços: ['pricing-plans', 'comparison-sections', 'faq-sections', 'cta-sections'], Clientes: ['social-proof-sections', 'stats-sections', 'logo-sections', 'cta-sections'], Blog: ['blog-sections', 'newsletter-signup'], Changelog: ['changelog-sections', 'newsletter-signup'], 'Entrar e criar conta': ['auth-screens'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Direto e concreto: um benefício por frase, números reais, captura de tela do produto no destaque. Uma ação principal por tela.',
-    checklist: ['Uma chamada principal repetida no topo, no meio e no fim', 'Preço visível sem pedir e-mail', 'Prova social com nome, cargo e empresa', ...common],
-  },
-  {
-    id: 'lancamento-lista-espera',
-    name: 'Lançamento com lista de espera',
-    segment: 'Software',
-    description: 'Página curta para validar uma ideia: destaque, o que vem aí, perguntas e cadastro na lista.',
-    tags: ['pré-lançamento', 'lista de espera', 'curta'],
-    sections: ['navigation-bars', 'hero-sections', 'bento-tiles', 'how-it-works-sections', 'faq-sections', 'waitlist-signup', 'footer-sections'],
-    pages: ['Início', 'Obrigado', 'Política de privacidade'],
-    inner: { Obrigado: ['hero-sections', 'newsletter-signup'], 'Política de privacidade': ['about-sections'] },
-    direction: 'Ousado e curto. Uma promessa, uma prévia visual, um campo de e-mail. Nada que distraia do cadastro.',
-    checklist: ['Confirmação por e-mail (dupla) e página de obrigado', 'Contador ou prazo só se for verdadeiro', 'Consentimento de LGPD junto ao campo', ...common],
-  },
-  {
-    id: 'agencia-portfolio',
-    name: 'Agência e portfólio',
-    segment: 'Serviços',
-    description: 'Site de estúdio ou profissional: trabalhos em destaque, processo, equipe e contato.',
-    tags: ['portfólio', 'agência', 'cases', 'equipe'],
-    sections: ['navigation-bars', 'hero-sections', 'showcase-sections', 'photo-gallery', 'stats-sections', 'about-sections', 'team-sections', 'social-proof-sections', 'contact-sections', 'footer-sections'],
-    pages: ['Início', 'Trabalhos', 'Caso de estudo', 'Serviços', 'Sobre', 'Contato'],
-    inner: { Trabalhos: ['photo-gallery', 'showcase-sections', 'cta-sections'], 'Caso de estudo': ['hero-sections', 'stats-sections', 'photo-gallery', 'social-proof-sections', 'cta-sections'], Serviços: ['feature-sections', 'how-it-works-sections', 'pricing-plans', 'cta-sections'], Sobre: ['about-sections', 'timeline-sections', 'team-sections'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Editorial: imagens grandes, pouca cor de interface, títulos expressivos. O trabalho é o protagonista.',
-    checklist: ['Cada caso conta problema, processo e resultado medido', 'Imagens otimizadas (WebP/AVIF) com carregamento preguiçoso', 'Contato em até dois cliques de qualquer página', ...common],
-  },
-  {
-    id: 'loja-virtual',
-    name: 'Loja virtual',
-    segment: 'Comércio',
-    description: 'Vitrine de e-commerce: produtos, destaques, avaliações e newsletter.',
-    tags: ['e-commerce', 'loja', 'produtos', 'newsletter'],
-    sections: ['announcement-banners', 'navigation-bars', 'hero-sections', 'storefront-sections', 'bento-tiles', 'social-proof-sections', 'newsletter-signup', 'faq-sections', 'footer-sections'],
-    pages: ['Início', 'Categoria', 'Produto', 'Carrinho', 'Checkout', 'Pedidos', 'Trocas e devoluções'],
-    inner: { Categoria: ['storefront-sections', 'newsletter-signup'], Produto: ['product-page', 'social-proof-sections'], Carrinho: ['storefront-sections'], Checkout: ['checkout'], Pedidos: ['order-history'], 'Trocas e devoluções': ['faq-sections', 'contact-sections'] },
-    direction: 'Confiança e clareza: preço, prazo e frete aparecem cedo; fotos consistentes; avaliações reais.',
-    checklist: ['Frete e prazo calculáveis antes do checkout', 'Estados de estoque e de erro em cada produto', 'Pix, cartão e boleto com texto claro', ...common],
-  },
-  {
-    id: 'blog-publicacao',
-    name: 'Blog e publicação',
-    segment: 'Conteúdo',
-    description: 'Site de conteúdo: artigos em destaque, autores e assinatura da newsletter.',
-    tags: ['blog', 'conteúdo', 'newsletter', 'autores'],
-    sections: ['navigation-bars', 'hero-sections', 'blog-sections', 'newsletter-signup', 'about-sections', 'footer-sections'],
-    pages: ['Início', 'Artigo', 'Categoria', 'Autor', 'Busca', 'Sobre', 'Assinar'],
-    inner: { Artigo: ['blog-sections', 'newsletter-signup'], Categoria: ['blog-sections'], Autor: ['profile-cards', 'blog-sections'], Busca: ['blog-sections'], Sobre: ['about-sections', 'team-sections'], Assinar: ['newsletter-signup', 'faq-sections'] },
-    direction: 'Leitura em primeiro lugar: coluna de 65 caracteres, tipografia generosa, pouca decoração.',
-    checklist: ['Tempo de leitura e data em cada artigo', 'Dados estruturados de artigo (JSON-LD)', 'Feed RSS e mapa do site', ...common],
-  },
-  {
-    id: 'aplicativo-mobile',
-    name: 'Aplicativo móvel',
-    segment: 'Software',
-    description: 'Página de download de um app: destaque com telas, recursos, avaliações e lojas.',
-    tags: ['app', 'download', 'mobile'],
-    sections: ['navigation-bars', 'hero-sections', 'feature-sections', 'showcase-sections', 'stats-sections', 'social-proof-sections', 'download-sections', 'faq-sections', 'footer-sections'],
-    pages: ['Início', 'Recursos', 'Suporte', 'Privacidade', 'Termos'],
-    inner: { Recursos: ['feature-sections', 'bento-tiles', 'download-sections'], Suporte: ['faq-sections', 'contact-sections'], Privacidade: ['about-sections'], Termos: ['about-sections'] },
-    direction: 'Visual e rápido: capturas de tela reais em aparelhos, selo das lojas acima da dobra, nota média visível.',
-    checklist: ['Links universais para App Store e Google Play', 'Capturas de tela atualizadas com a versão atual', 'Página de privacidade exigida pelas lojas', ...common],
-  },
-  {
-    id: 'comunidade-evento',
-    name: 'Evento e comunidade',
-    segment: 'Eventos',
-    description: 'Site de conferência ou comunidade: programação, pessoas, patrocinadores e ingressos.',
-    tags: ['evento', 'conferência', 'comunidade', 'ingressos'],
-    sections: ['announcement-banners', 'navigation-bars', 'hero-sections', 'timeline-sections', 'team-sections', 'logo-sections', 'pricing-plans', 'faq-sections', 'cta-sections', 'footer-sections'],
-    pages: ['Início', 'Programação', 'Palestrantes', 'Ingressos', 'Local', 'Patrocine'],
-    inner: { Programação: ['timeline-sections', 'cta-sections'], Palestrantes: ['team-sections', 'cta-sections'], Ingressos: ['pricing-plans', 'faq-sections'], Local: ['contact-sections', 'faq-sections'], Patrocine: ['logo-sections', 'pricing-plans', 'contact-sections'] },
-    direction: 'Energia e urgência honesta: data, local e vagas restantes no topo; programação clara por trilha.',
-    checklist: ['Data, local e fuso sempre juntos', 'Programação exportável para o calendário', 'Código de conduta publicado', ...common],
-  },
-  {
-    id: 'institucional-carreiras',
-    name: 'Institucional e carreiras',
-    segment: 'Empresa',
-    description: 'Site de empresa: quem somos, números, vagas abertas e jeito de contratar.',
-    tags: ['institucional', 'vagas', 'cultura', 'equipe'],
-    sections: ['navigation-bars', 'hero-sections', 'about-sections', 'stats-sections', 'timeline-sections', 'team-sections', 'careers-sections', 'contact-sections', 'footer-sections'],
-    pages: ['Início', 'Sobre', 'Cultura', 'Vagas', 'Imprensa', 'Contato'],
-    inner: { Sobre: ['about-sections', 'timeline-sections', 'stats-sections'], Cultura: ['team-sections', 'social-proof-sections', 'photo-gallery'], Vagas: ['careers-sections', 'faq-sections'], Imprensa: ['blog-sections', 'contact-sections'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Sóbrio e humano: fotos de pessoas reais, valores com exemplos, processo seletivo explicado.',
-    checklist: ['Vagas com faixa salarial e etapas do processo', 'Dados de contato de imprensa', 'Acessibilidade declarada', ...common],
-  },
-  {
-    id: 'curso-online',
-    name: 'Curso online',
-    segment: 'Educação',
-    description: 'Página de venda de um curso: promessa, método, instrutores, depoimentos, preços e perguntas.',
-    tags: ['curso', 'educação', 'turma', 'instrutores', 'matrícula'],
-    sections: ['announcement-banners', 'navigation-bars', 'hero-sections', 'logo-sections', 'how-it-works-sections', 'feature-sections', 'social-proof-sections', 'team-sections', 'pricing-plans', 'faq-sections', 'cta-sections', 'footer-sections'],
-    pages: ['Início', 'Curso', 'Instrutores', 'Preços', 'Blog', 'Entrar'],
-    inner: { Curso: ['hero-sections', 'how-it-works-sections', 'feature-sections', 'faq-sections', 'cta-sections'], Instrutores: ['team-sections', 'social-proof-sections', 'cta-sections'], Preços: ['pricing-plans', 'comparison-sections', 'faq-sections'], Blog: ['blog-sections', 'newsletter-signup'], Entrar: ['auth-screens'] },
-    direction: 'Motivador e concreto: o que a pessoa sabe fazer no fim, em quanto tempo, com quem aprende. Provas reais (projetos de alunos) em vez de promessas.',
-    checklist: ['Resultado do aluno descrito em uma frase', 'Currículo completo visível antes da compra', 'Garantia e política de reembolso claras', 'Turma com data e vagas, só se forem verdadeiras', ...common],
-  },
-  {
-    id: 'produto-desenvolvedores',
-    name: 'Produto para desenvolvedores',
-    segment: 'Software',
-    description: 'Site de uma API ou ferramenta de desenvolvimento: código no destaque, integrações, changelog e preços.',
-    tags: ['api', 'desenvolvedores', 'integrações', 'changelog', 'documentação'],
-    sections: ['navigation-bars', 'hero-sections', 'logo-sections', 'feature-sections', 'integrations-directory', 'comparison-sections', 'changelog-sections', 'pricing-plans', 'faq-sections', 'cta-sections', 'footer-sections'],
-    pages: ['Início', 'Integrações', 'Changelog', 'Preços', 'Contato'],
-    inner: { Integrações: ['integrations-directory', 'cta-sections'], Changelog: ['changelog-sections', 'newsletter-signup'], Preços: ['pricing-plans', 'comparison-sections', 'faq-sections'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Técnico e sem enrolação: um trecho de código que funciona no destaque, tempo até a primeira chamada, limites e preços sem letra miúda.',
-    checklist: ['Exemplo de código copiável e testado', 'Status e histórico de incidentes linkados', 'Limites de uso e preço por volume explícitos', 'Versão da API e política de mudanças', ...common],
-  },
-  {
-    id: 'restaurante',
-    name: 'Restaurante e cafeteria',
-    segment: 'Serviços',
-    description: 'Site de casa de comida: ambiente, pratos em destaque, galeria, história e reserva de mesa.',
-    tags: ['restaurante', 'cardápio', 'reserva', 'galeria', 'gastronomia'],
-    sections: ['navigation-bars', 'hero-sections', 'showcase-sections', 'photo-gallery', 'about-sections', 'social-proof-sections', 'contact-sections', 'footer-sections'],
-    pages: ['Início', 'Cardápio', 'Sobre', 'Reservas', 'Contato'],
-    inner: { Cardápio: ['showcase-sections', 'photo-gallery', 'cta-sections'], Sobre: ['about-sections', 'team-sections', 'photo-gallery'], Reservas: ['contact-sections', 'faq-sections'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Sensorial e acolhedor: fotos reais dos pratos e do salão, preços no cardápio, horário e endereço sempre à vista.',
-    checklist: ['Cardápio em texto (não só em imagem) e atualizado', 'Horários, endereço e mapa a um toque no celular', 'Reserva com confirmação por mensagem', 'Alergênicos e opções vegetarianas indicados', ...common],
-  },
-  {
-    id: 'ong-causa',
-    name: 'ONG e causa social',
-    segment: 'Empresa',
-    description: 'Site de organização sem fins lucrativos: causa, impacto em números, linha do tempo, voluntariado e doação.',
-    tags: ['ong', 'causa', 'impacto', 'voluntariado', 'doação'],
-    sections: ['navigation-bars', 'hero-sections', 'stats-sections', 'about-sections', 'timeline-sections', 'team-sections', 'social-proof-sections', 'newsletter-signup', 'cta-sections', 'footer-sections'],
-    pages: ['Início', 'Nossa causa', 'Impacto', 'Voluntariado', 'Doar', 'Contato'],
-    inner: { 'Nossa causa': ['about-sections', 'timeline-sections', 'team-sections'], Impacto: ['stats-sections', 'social-proof-sections', 'blog-sections'], Voluntariado: ['careers-sections', 'faq-sections', 'contact-sections'], Doar: ['pricing-plans', 'faq-sections', 'cta-sections'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Humano e transparente: histórias de pessoas, números de impacto com a fonte, e para onde vai cada real doado.',
-    checklist: ['Prestação de contas e relatório anual publicados', 'Doação em poucos passos, com recibo', 'CNPJ e dados legais no rodapé', 'Consentimento de LGPD no cadastro de doadores', ...common],
-  },
-  {
-    id: 'clinica-saude',
-    name: 'Clínica e saúde',
-    segment: 'Serviços',
-    description: 'Site de clínica ou consultório: especialidades, equipe, convênios, perguntas e agendamento.',
-    tags: ['clínica', 'saúde', 'agendamento', 'equipe', 'convênios'],
-    sections: ['navigation-bars', 'hero-sections', 'feature-sections', 'team-sections', 'how-it-works-sections', 'social-proof-sections', 'faq-sections', 'contact-sections', 'footer-sections'],
-    pages: ['Início', 'Especialidades', 'Equipe', 'Convênios', 'Agendar', 'Contato'],
-    inner: { Especialidades: ['feature-sections', 'faq-sections', 'cta-sections'], Equipe: ['team-sections', 'social-proof-sections'], Convênios: ['logo-sections', 'faq-sections', 'contact-sections'], Agendar: ['how-it-works-sections', 'contact-sections'], Contato: ['contact-sections', 'faq-sections'] },
-    direction: 'Calmo e confiável: linguagem simples, rostos e nomes da equipe, registro profissional visível, nada de promessa de cura.',
-    checklist: ['Registro profissional (CRM, CRO etc.) de cada profissional', 'Agendamento que funciona no celular em até três passos', 'Convênios aceitos e valores de consulta particular', 'Aviso de privacidade para dados de saúde (LGPD)', ...common],
-  },
 ]
 
 export const siteSegments = [...new Set(siteTemplates.map((s) => s.segment))]

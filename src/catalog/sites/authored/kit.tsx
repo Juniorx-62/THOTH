@@ -46,3 +46,23 @@ export function Reveal({ children, delay = 0, className, as: Tag = 'div' }: { ch
 export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
   <p className={cx('text-xs font-medium tracking-[0.14em] uppercase', className)}>{children}</p>
 )
+
+/** Questions and answers in <details>, coloured by the site that uses it. */
+export function Faq({ items, muted, line, accent }: { items: Array<[string, string]>; muted: string; line: string; accent?: string }) {
+  return (
+    <div className="divide-y" style={{ borderColor: line }}>
+      {items.map(([q, a]) => (
+        <details key={q} className="group py-5" style={{ borderColor: line }}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium outline-none focus-visible:underline">
+            {q}
+            <span aria-hidden className="text-xl leading-none transition-transform group-open:rotate-45" style={accent ? { color: accent } : undefined}>+</span>
+          </summary>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed" style={{ color: muted }}>{a}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
+
+/** The photo folders the authored sites draw from. */
+export const photo = (path: string) => `/fotos/${path}.webp`

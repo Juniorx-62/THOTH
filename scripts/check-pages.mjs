@@ -16,6 +16,8 @@ const args = process.argv.slice(2)
 const origin = args.find((a) => /^https?:/.test(a)) ?? 'http://localhost:3000'
 const only = args.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 const shots = args.find((a) => a.startsWith('--shots='))?.slice(8)
+/** Pages that no index links to (e.g. /sites/ver/<id>): --extra=/a,/b */
+const extra = args.find((a) => a.startsWith('--extra='))?.slice(8).split(',')
 if (shots) mkdirSync(shots, { recursive: true })
 
 const viewports = [
@@ -36,6 +38,7 @@ try {
   }
   await boot.close()
   paths = [...new Set(paths.map((p) => p.split('#')[0].split('?')[0]))].filter((p) => !/\.[a-z0-9]+$/i.test(p))
+  if (extra) paths = [...new Set([...paths, ...extra])]
   if (only) paths = paths.filter((p) => only.some((o) => p === o || p.startsWith(o + '/') || p.startsWith(o + '?')))
   console.log(`${paths.length} páginas × ${viewports.length} larguras`)
 

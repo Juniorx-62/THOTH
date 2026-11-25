@@ -99,7 +99,7 @@ export const layoutsHead = () =>
 export const sitesHead = () =>
   sectionHead(
     SECTIONS.sites,
-    'Modelos de site completos em React: SaaS, loja, portfólio e mais',
+    'Modelos de site em React: SaaS, loja, blog e mais',
     `${siteTemplates.length} sites inteiros montados com seções prontas, com mapa de páginas, direção visual e checklist para quem vai desenvolver.`,
     siteTemplates.map((t) => ({ name: t.name, path: `/sites/${t.id}` })),
   )

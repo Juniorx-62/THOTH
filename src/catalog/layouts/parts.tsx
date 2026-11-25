@@ -47,14 +47,14 @@ export interface NavEntry {
 }
 
 /** Sidebar + topbar application frame. Sidebar collapses to a top strip below @3xl. */
-export function AppFrame({ nav, title, actions, children }: { nav: NavEntry[]; title: string; actions?: ReactNode; children: ReactNode }) {
+export function AppFrame({ nav, title, actions, brand = 'Northwind', children }: { nav: NavEntry[]; title: string; actions?: ReactNode; brand?: string; children: ReactNode }) {
   return (
     <div className="@container min-h-full bg-background text-fg">
       <div className="flex min-h-[560px] flex-col @3xl:flex-row">
         <aside className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-border bg-background-subtle px-3 py-2 @3xl:w-52 @3xl:flex-col @3xl:items-stretch @3xl:border-r @3xl:border-b-0 @3xl:px-3 @3xl:py-4">
           <div className="mr-2 flex items-center gap-2 px-2 pb-0 @3xl:mr-0 @3xl:pb-4">
             <span className="size-5 rounded-md bg-primary" />
-            <span className="text-sm font-semibold whitespace-nowrap">Northwind</span>
+            <span className="text-sm font-semibold whitespace-nowrap">{brand}</span>
           </div>
           {nav.map((n) => (
             <span

@@ -164,6 +164,8 @@ export const MARKDOWN_FIELDS = {
     files: 'lido',
     // How the lab frames the screen (on the page or in a window): nothing for whoever copies it.
     inline: 'ignorado',
+    // Crédito das telas estudadas, mostrado na página do modelo; não entra no que se copia.
+    references: 'ignorado',
   } satisfies Coverage<LayoutDefinition>,
   kitItem: {
     id: 'lido',

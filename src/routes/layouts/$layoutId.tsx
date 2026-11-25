@@ -107,6 +107,20 @@ function LayoutDetail() {
         <section className="min-w-0">
           <SectionHeader title="Estrutura" />
           <p className="mb-4 font-mono text-xs text-fg-muted">{def.grid}</p>
+          {def.references && (
+            <p className="mb-4 text-sm text-fg-muted">
+              Referências estudadas:{' '}
+              {def.references.map((r, i) => (
+                <span key={r.url}>
+                  {i > 0 && ', '}
+                  <a href={r.url} target="_blank" rel="noreferrer" className="text-fg underline underline-offset-2">
+                    {r.name}
+                  </a>
+                </span>
+              ))}
+              . Estrutura e ritmo, com código e texto próprios.
+            </p>
+          )}
           <ol className="flex flex-col gap-3">
             {def.structure.map((r, i) => (
               <li key={r.name} className="flex gap-3">

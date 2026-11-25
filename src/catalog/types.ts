@@ -198,6 +198,8 @@ export interface LayoutDefinition {
   files: SourceFile[]
   /** The screen reads as a page: the lab shows it on the page at its natural height, with no window that scrolls inside. */
   inline?: boolean
+  /** Telas reais estudadas para a estrutura, a densidade e o ritmo; o código, o texto e as imagens são próprios. */
+  references?: Array<{ name: string; url: string }>
 }
 
 /* ---------------------------------------------------------------------- */

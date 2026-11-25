@@ -27,3 +27,8 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [x] Estudo e comparação das 3 propostas (`docs/identity/comparacao-identidades.html`)
 - [x] Direção escolhida autonomamente: A, ADR 0012
 - [ ] Revisar páginas no tema claro e no celular; peças do catálogo com cor fixa
+
+## QA de componentes (25/11)
+- [x] Executado (86 peças, 430 verificações); relatório em docs/audits/QA-COMPONENTES-2026-11-25.md
+- [ ] Reexecutar com a árvore parada; investigar `globe` (canvas liso) e `radio-group` (roda do mouse); `scratch-reveal` em `FLAT_OK` (P1)
+- [ ] QA de animações (`check-pieces animations --all`) (P1)

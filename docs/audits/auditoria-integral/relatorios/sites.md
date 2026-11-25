@@ -45,3 +45,7 @@ Código: `src/catalog/sites/authored/*.tsx`, registro e construtor de prompt em 
 - `check-exports` não se aplica: modelos de site não são peças com exportação. A seção "Antes de publicar" e o prompt foram revisados à mão.
 - O botão "Copiar prompt da página" e "do site" continuam iguais nos modelos de uma página; a unificação do rótulo é de outra sessão.
 - Publicação e conferência do deploy: ver abaixo.
+
+## Publicação
+
+Commit 5fec432 na main. Deploy da Vercel: success. Em produção (thoth-lab.vercel.app): /sites, /sites/zenite-agencia-webgl, /sites/ver/sorriso-odontologia e /sites/ver/pluma-estudio-3d respondem 200; ids antigos (por exemplo /sites/cais-viagens) respondem 404 por terem saído. Não abri as páginas em produção no navegador: só conferi o código de resposta.

@@ -36,3 +36,9 @@ GLYPHOS e Orthos UI **não foram alterados**, por instrução do usuário. As ca
 
 ## G · Escriba (padrão atual) e remoção das texturas
 Ver [ADR 0014](../DECISIONS/0014-identidade-escriba.md). As texturas de fundo (grão, brilho e pontos) da versão anterior foram removidas; a estrutura (régua, marcas de corte, título serifado) tomou o lugar.
+
+## H a L: paletas de referência (vivas, em trios)
+Baseadas em seis paletas enviadas pelo usuário (25/11/2026): lima + verde-floresta + menta (H), violeta + amarelo (I), ciano + rosa (J), magenta + preto (K), laranja-vermelho + preto (L). Cada uma tem tema claro e escuro, raios próprios e título pesado (peso 700, espaçamento -0,03 em).
+- **Ajuste de contraste:** lima, amarelo e rosa vivo não passam como *texto* sobre fundo claro; viram preenchimento de botão com texto escuro, e o texto de destaque usa a versão escura da mesma cor (por exemplo verde `#1a5c16` no lugar da lima, mostarda `#7a6200` no lugar do amarelo).
+- Veja em `?identidade=h|i|j|k|l` ou na página Identidades. Contraste AA nas 24 combinações (`npm run check:identities`).
+- A G · Escriba continua como padrão até o usuário escolher.

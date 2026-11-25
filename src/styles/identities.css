@@ -489,3 +489,354 @@
   --radius-xl: 4px;
   --radius-2xl: 6px;
 }
+
+/* ===== Paletas de referência (H a L): trios vivos de alto contraste, título pesado ===== */
+
+/* ---------- H · Lima: lima + verde-floresta + menta ---------- */
+[data-identity='h'][data-theme='light'] {
+  --color-background: #f4f7e9;
+  --color-background-subtle: #ecf1dc;
+  --color-surface: #fcfdf7;
+  --color-surface-elevated: #fcfdf7;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e5ecd0;
+  --color-border: #d3dcb8;
+  --color-border-strong: #6f7f52;
+  --color-fg: #112c0f;
+  --color-fg-muted: #3f5a3c;
+  --color-fg-subtle: #55704f;
+  --color-fg-disabled: #b5c09c;
+  --color-primary: #c9fa64;
+  --color-primary-hover: #b9ee4a;
+  --color-primary-fg: #112c0f;
+  --color-primary-emphasis: #1a5c16;
+  --color-secondary: #e5ecd0;
+  --color-secondary-hover: #dbe4c2;
+  --color-secondary-fg: #112c0f;
+  --color-accent: #0b7a66;
+  --color-accent-fg: #ffffff;
+  --color-ring: #1a5c16;
+  --color-chart-1: #1a5c16;
+  --color-chart-2: #0b7a66;
+  --color-chart-3: #8fbf1f;
+  --color-chart-4: #5b43d6;
+  --color-chart-5: #7a8a5c;
+}
+[data-identity='h'][data-theme='dark'] {
+  --color-background: #0a1a09;
+  --color-background-subtle: #0d2010;
+  --color-surface: #112c0f;
+  --color-surface-elevated: #173a14;
+  --color-surface-overlay: #1e481a;
+  --color-muted: #153512;
+  --color-border: #24521f;
+  --color-border-strong: #5f9a55;
+  --color-fg: #f1fbdc;
+  --color-fg-muted: #b4cf9a;
+  --color-fg-subtle: #8fae78;
+  --color-fg-disabled: #4c6b44;
+  --color-primary: #c9fa64;
+  --color-primary-hover: #d8ff85;
+  --color-primary-fg: #112c0f;
+  --color-primary-emphasis: #c9fa64;
+  --color-secondary: #153512;
+  --color-secondary-hover: #1c4417;
+  --color-secondary-fg: #f1fbdc;
+  --color-accent: #2dd4b0;
+  --color-accent-fg: #04201a;
+  --color-ring: #c9fa64;
+  --color-chart-1: #c9fa64;
+  --color-chart-2: #2dd4b0;
+  --color-chart-3: #f2d45c;
+  --color-chart-4: #e58fb1;
+  --color-chart-5: #7a9a68;
+}
+[data-identity='h'] {
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+}
+
+/* ---------- I · Violeta e amarelo ---------- */
+[data-identity='i'][data-theme='light'] {
+  --color-background: #f3f0fa;
+  --color-background-subtle: #ebe6f6;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e6e0f4;
+  --color-border: #d6cdea;
+  --color-border-strong: #7f6cb0;
+  --color-fg: #1a0b3a;
+  --color-fg-muted: #4b3d78;
+  --color-fg-subtle: #6a5c97;
+  --color-fg-disabled: #b8aedb;
+  --color-primary: #6410c9;
+  --color-primary-hover: #5009a8;
+  --color-primary-fg: #ffffff;
+  --color-primary-emphasis: #5009a8;
+  --color-secondary: #e6e0f4;
+  --color-secondary-hover: #dcd4ee;
+  --color-secondary-fg: #1a0b3a;
+  --color-accent: #7a6200;
+  --color-accent-fg: #ffffff;
+  --color-ring: #6410c9;
+  --color-chart-1: #6410c9;
+  --color-chart-2: #b8a000;
+  --color-chart-3: #0f8a6f;
+  --color-chart-4: #c2307f;
+  --color-chart-5: #8a7fb0;
+}
+[data-identity='i'][data-theme='dark'] {
+  --color-background: #0f0620;
+  --color-background-subtle: #140828;
+  --color-surface: #1b0d38;
+  --color-surface-elevated: #241248;
+  --color-surface-overlay: #2d1859;
+  --color-muted: #20104a;
+  --color-border: #34206a;
+  --color-border-strong: #7a5bc2;
+  --color-fg: #f5f1ff;
+  --color-fg-muted: #bfb2e6;
+  --color-fg-subtle: #9a8bc9;
+  --color-fg-disabled: #54447f;
+  --color-primary: #fdeb14;
+  --color-primary-hover: #fff25a;
+  --color-primary-fg: #1a1500;
+  --color-primary-emphasis: #fdeb14;
+  --color-secondary: #20104a;
+  --color-secondary-hover: #2a1760;
+  --color-secondary-fg: #f5f1ff;
+  --color-accent: #a974ff;
+  --color-accent-fg: #10052a;
+  --color-ring: #fdeb14;
+  --color-chart-1: #a974ff;
+  --color-chart-2: #fdeb14;
+  --color-chart-3: #5eead4;
+  --color-chart-4: #ff6fb1;
+  --color-chart-5: #9a8bc9;
+}
+[data-identity='i'] {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+}
+
+/* ---------- J · Ciano e rosa ---------- */
+[data-identity='j'][data-theme='light'] {
+  --color-background: #eefafc;
+  --color-background-subtle: #e3f5f8;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #d8f0f4;
+  --color-border: #c3e3e9;
+  --color-border-strong: #4f8a96;
+  --color-fg: #08242b;
+  --color-fg-muted: #35606a;
+  --color-fg-subtle: #4c7480;
+  --color-fg-disabled: #a9cdd4;
+  --color-primary: #ec3f97;
+  --color-primary-hover: #e4348c;
+  --color-primary-fg: #1a0511;
+  --color-primary-emphasis: #b01a68;
+  --color-secondary: #d8f0f4;
+  --color-secondary-hover: #cce8ee;
+  --color-secondary-fg: #08242b;
+  --color-accent: #0a7886;
+  --color-accent-fg: #ffffff;
+  --color-ring: #b01a68;
+  --color-chart-1: #0a7886;
+  --color-chart-2: #ec3f97;
+  --color-chart-3: #e0a100;
+  --color-chart-4: #6d56e0;
+  --color-chart-5: #5f98a3;
+}
+[data-identity='j'][data-theme='dark'] {
+  --color-background: #061418;
+  --color-background-subtle: #091a1f;
+  --color-surface: #0e252b;
+  --color-surface-elevated: #143038;
+  --color-surface-overlay: #1b3d46;
+  --color-muted: #123038;
+  --color-border: #1f4852;
+  --color-border-strong: #4f95a3;
+  --color-fg: #eafcff;
+  --color-fg-muted: #a9d3db;
+  --color-fg-subtle: #82b3bd;
+  --color-fg-disabled: #3f6a74;
+  --color-primary: #ec3f97;
+  --color-primary-hover: #ff6bb0;
+  --color-primary-fg: #1a0511;
+  --color-primary-emphasis: #ff7cbc;
+  --color-secondary: #123038;
+  --color-secondary-hover: #19414b;
+  --color-secondary-fg: #eafcff;
+  --color-accent: #40c3d6;
+  --color-accent-fg: #03181c;
+  --color-ring: #40c3d6;
+  --color-chart-1: #40c3d6;
+  --color-chart-2: #ec3f97;
+  --color-chart-3: #f2d45c;
+  --color-chart-4: #a99cff;
+  --color-chart-5: #82b3bd;
+}
+[data-identity='j'] {
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+}
+
+/* ---------- K · Magenta e preto ---------- */
+[data-identity='k'][data-theme='light'] {
+  --color-background: #ffffff;
+  --color-background-subtle: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #efefef;
+  --color-border: #dcdcdc;
+  --color-border-strong: #767676;
+  --color-fg: #000000;
+  --color-fg-muted: #4d4d4d;
+  --color-fg-subtle: #666666;
+  --color-fg-disabled: #b8b8b8;
+  --color-primary: #d6007f;
+  --color-primary-hover: #b80069;
+  --color-primary-fg: #ffffff;
+  --color-primary-emphasis: #b80069;
+  --color-secondary: #efefef;
+  --color-secondary-hover: #e5e5e5;
+  --color-secondary-fg: #000000;
+  --color-accent: #000000;
+  --color-accent-fg: #ffffff;
+  --color-ring: #d6007f;
+  --color-chart-1: #d6007f;
+  --color-chart-2: #000000;
+  --color-chart-3: #0098b0;
+  --color-chart-4: #b89b00;
+  --color-chart-5: #808080;
+}
+[data-identity='k'][data-theme='dark'] {
+  --color-background: #000000;
+  --color-background-subtle: #070707;
+  --color-surface: #0e0e0e;
+  --color-surface-elevated: #161616;
+  --color-surface-overlay: #1f1f1f;
+  --color-muted: #181818;
+  --color-border: #2a2a2a;
+  --color-border-strong: #7a7a7a;
+  --color-fg: #ffffff;
+  --color-fg-muted: #bdbdbd;
+  --color-fg-subtle: #9a9a9a;
+  --color-fg-disabled: #555555;
+  --color-primary: #ff169c;
+  --color-primary-hover: #ff4db3;
+  --color-primary-fg: #000000;
+  --color-primary-emphasis: #ff5cb8;
+  --color-secondary: #181818;
+  --color-secondary-hover: #222222;
+  --color-secondary-fg: #ffffff;
+  --color-accent: #ffffff;
+  --color-accent-fg: #000000;
+  --color-ring: #ff5cb8;
+  --color-chart-1: #ff169c;
+  --color-chart-2: #ffffff;
+  --color-chart-3: #00e0ff;
+  --color-chart-4: #ffd400;
+  --color-chart-5: #9a9a9a;
+}
+[data-identity='k'] {
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+}
+
+/* ---------- L · Laranja vivo ---------- */
+[data-identity='l'][data-theme='light'] {
+  --color-background: #fffaf7;
+  --color-background-subtle: #fff1ea;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #ffe8de;
+  --color-border: #f2d3c5;
+  --color-border-strong: #9a6a58;
+  --color-fg: #0a0a0a;
+  --color-fg-muted: #4a4440;
+  --color-fg-subtle: #655c56;
+  --color-fg-disabled: #c9b9b0;
+  --color-primary: #ff422a;
+  --color-primary-hover: #ee3118;
+  --color-primary-fg: #000000;
+  --color-primary-emphasis: #c42b14;
+  --color-secondary: #ffe8de;
+  --color-secondary-hover: #ffdccc;
+  --color-secondary-fg: #0a0a0a;
+  --color-accent: #0a0a0a;
+  --color-accent-fg: #ffffff;
+  --color-ring: #c42b14;
+  --color-chart-1: #c42b14;
+  --color-chart-2: #0a0a0a;
+  --color-chart-3: #b45309;
+  --color-chart-4: #6d56e0;
+  --color-chart-5: #8c7a70;
+}
+[data-identity='l'][data-theme='dark'] {
+  --color-background: #0a0a0a;
+  --color-background-subtle: #101010;
+  --color-surface: #171717;
+  --color-surface-elevated: #1f1f1f;
+  --color-surface-overlay: #282828;
+  --color-muted: #1c1c1c;
+  --color-border: #2e2e2e;
+  --color-border-strong: #7f7f7f;
+  --color-fg: #ffffff;
+  --color-fg-muted: #c0bab6;
+  --color-fg-subtle: #9d9792;
+  --color-fg-disabled: #58534f;
+  --color-primary: #ff422a;
+  --color-primary-hover: #ff5a44;
+  --color-primary-fg: #000000;
+  --color-primary-emphasis: #ff6e58;
+  --color-secondary: #1c1c1c;
+  --color-secondary-hover: #262626;
+  --color-secondary-fg: #ffffff;
+  --color-accent: #ffffff;
+  --color-accent-fg: #0a0a0a;
+  --color-ring: #ff6e58;
+  --color-chart-1: #ff422a;
+  --color-chart-2: #ffffff;
+  --color-chart-3: #ffb020;
+  --color-chart-4: #7f9be0;
+  --color-chart-5: #9d9792;
+}
+[data-identity='l'] {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+}
+
+[data-identity='h'] :is(h1, h2),
+[data-identity='i'] :is(h1, h2),
+[data-identity='j'] :is(h1, h2),
+[data-identity='k'] :is(h1, h2),
+[data-identity='l'] :is(h1, h2) {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}

@@ -47,3 +47,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 ### Alterações visuais (Escriba, 25/11)
 - Removidas as texturas decorativas de fundo (grão, brilho, pontos).
 - Nova identidade G · Escriba como padrão (ADR 0014): pergaminho e tinta, cinábrio em seleção e marcas, títulos em Instrument Serif, régua graduada nas páginas e marcas de corte no destaque. `?identidade=atual` volta ao visual anterior.
+
+### Alterações visuais (paletas de referência)
+- Identidades H (Lima), I (Violeta e amarelo), J (Ciano e rosa), K (Magenta e preto) e L (Laranja vivo), a partir de paletas enviadas pelo usuário; contraste AA nas 24 combinações.

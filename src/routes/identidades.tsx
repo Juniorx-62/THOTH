@@ -11,9 +11,14 @@ export const Route = createFileRoute('/identidades')({
   component: IdentitiesPage,
 })
 
-type Id = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g'
+type Id = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l'
 const identities: { id: Id; name: string; tagline: string; role: string; base: 'dark' | 'light' }[] = [
   { id: 'g', name: 'G · Escriba', tagline: 'Pergaminho e tinta, títulos serifados, régua graduada e cinábrio só em seleção. Estrutura editorial, sem textura de enfeite.', role: 'Padrão recomendado', base: 'light' },
+  { id: 'h', name: 'H · Lima', tagline: 'Lima, verde-floresta e menta. Energia fresca, texto sempre em verde-escuro.', role: 'Descoberta e exploração', base: 'light' },
+  { id: 'i', name: 'I · Violeta e amarelo', tagline: 'Violeta profundo com amarelo como ação. Contraste máximo e ousadia.', role: 'Marca com personalidade', base: 'dark' },
+  { id: 'j', name: 'J · Ciano e rosa', tagline: 'Ciano gelado com rosa vivo na ação. Leve, jovem e muito legível.', role: 'Uso amigável', base: 'light' },
+  { id: 'k', name: 'K · Magenta e preto', tagline: 'Preto puro, branco e um magenta só. Radical e sem enfeite.', role: 'Impacto e foco', base: 'dark' },
+  { id: 'l', name: 'L · Laranja vivo', tagline: 'Laranja-vermelho, branco e preto. Direto, quente e de alto contraste.', role: 'Ação e energia', base: 'light' },
   { id: 'a', name: 'A · Editorial', tagline: 'Grafite, marfim e violeta. Títulos com serifa, cantos quase retos, contraste controlado.', role: 'Documentação e leitura longa', base: 'dark' },
   { id: 'b', name: 'B · Clara', tagline: 'Areia, carvão e verde ácido. Cantos generosos, leve e próxima; energia só no que se pode clicar.', role: 'Descoberta e exploração', base: 'light' },
   { id: 'd', name: 'D · Ouro moderno', tagline: 'Tinta quente com ouro na ação e violeta de apoio. Sofisticação com calor.', role: 'Marca e apresentação', base: 'dark' },

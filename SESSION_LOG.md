@@ -44,3 +44,6 @@
 
 ## 2026-11-25 (9)
 - **Pedido:** tirar texturas genéricas e estruturar uma variação que preste (mensagem cortada em "Toma tipo", sem a referência). Feito: ADR 0014, identidade G padrão, effects.css sem texturas. Aguardando o olhar do usuário sobre o resultado.
+
+## 2026-11-25 (10)
+- **Pedido:** usuário enviou 6 paletas vivas (lima/verde, violeta/amarelo, ciano/rosa, magenta/preto, laranja/preto) como direção. Feito: identidades H a L completas, claro e escuro. G segue como padrão; escolha pendente do usuário.

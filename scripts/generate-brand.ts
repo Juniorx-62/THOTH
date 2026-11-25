@@ -10,10 +10,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  RING_PATH,
-  RING_PATH_SMALL,
-  STYLUS_PATH,
-  STYLUS_PATH_SMALL,
+  MARK_BODY_PATH,
+  MARK_BODY_PATH_SMALL,
+  MARK_ACCENT_PATH,
+  MARK_ACCENT_PATH_SMALL,
   SYMBOL_VIEWBOX,
   WORDMARK_HEIGHT,
   WORDMARK_PATH,
@@ -83,7 +83,7 @@ const svgDoc = (viewBox: string, w: number, h: number, title: string, body: stri
 const symbolBody = (p: Palette, indent = '  ') =>
   // The stylus is painted first; its root sits inside the ring stroke, so the
   // ring covers the joint and the seam follows the inner circle exactly.
-  `${indent}<path fill="${p.stylus}" d="${STYLUS_PATH}"/>\n${indent}<path fill="${p.ring}" fill-rule="evenodd" d="${RING_PATH}"/>`
+  `${indent}<path fill="${p.stylus}" d="${MARK_ACCENT_PATH}"/>\n${indent}<path fill="${p.ring}" fill-rule="evenodd" d="${MARK_BODY_PATH}"/>`
 
 const wordmarkBody = (p: Palette, indent = '  ') =>
   `${indent}<path fill="${p.word}" fill-rule="evenodd" d="${WORDMARK_PATH}"/>`
@@ -161,8 +161,8 @@ function generateIcons() {
   // Favicon: heavier small-size geometry, adapts to the browser colour scheme.
   const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SYMBOL_VIEWBOX}" width="32" height="32">
   <style>.r{fill:${logoColors.ink}}.s{fill:${logoColors.blueOnLight}}@media (prefers-color-scheme:dark){.r{fill:${logoColors.papyrus}}.s{fill:${logoColors.blueOnDark}}}</style>
-  <path class="s" d="${STYLUS_PATH_SMALL}"/>
-  <path class="r" fill-rule="evenodd" d="${RING_PATH_SMALL}"/>
+  <path class="s" d="${MARK_ACCENT_PATH_SMALL}"/>
+  <path class="r" fill-rule="evenodd" d="${MARK_BODY_PATH_SMALL}"/>
 </svg>
 `
   out('brand/icons/favicon.svg', favicon)
@@ -175,8 +175,8 @@ function generateIcons() {
   <rect width="${size}" height="${size}" rx="${rx}" fill="${logoColors.carbon}"/>
   <rect x="1" y="1" width="${size - 2}" height="${size - 2}" rx="${rx - 1}" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
   <g transform="translate(${offset} ${offset}) scale(${symbol / 28})">
-    <path fill="${logoColors.blueOnDark}" d="${STYLUS_PATH}"/>
-    <path fill="${logoColors.papyrus}" fill-rule="evenodd" d="${RING_PATH}"/>
+    <path fill="${logoColors.blueOnDark}" d="${MARK_ACCENT_PATH}"/>
+    <path fill="${logoColors.papyrus}" fill-rule="evenodd" d="${MARK_BODY_PATH}"/>
   </g>
 </svg>
 `

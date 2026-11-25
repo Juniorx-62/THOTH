@@ -79,16 +79,8 @@ export function Spinner({ variant = 'ring', size = 'md', tone = 'primary', label
       )}
       {variant === 'stylus' && (
         <svg width={px} height={px} viewBox="0 0 28 28" aria-hidden>
-          <path
-            d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z"
-            fill="currentColor"
-            className="origin-[23.5px_14px] animate-stylus"
-          />
-          <path
-            fillRule="evenodd"
-            d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z"
-            className="fill-fg"
-          />
+          <path d="M23.5 19V24H18.5Z" fill="currentColor" className="animate-pulse" />
+          <path d="M3 4H25V9H16.5V19L11.5 24V9H3Z" className="fill-fg" />
         </svg>
       )}
     </span>

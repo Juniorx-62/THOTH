@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="THOTH">
   <title>THOTH</title>
-  <path fill="#12141C" d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z"/>
-  <path fill="#12141C" fill-rule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z"/>
+  <path fill="#12141C" d="M23.5 19V24H18.5Z"/>
+  <path fill="#12141C" fill-rule="evenodd" d="M3 4H25V9H16.5V19L11.5 24V9H3Z"/>
 </svg>

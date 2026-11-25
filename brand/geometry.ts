@@ -3,33 +3,26 @@
  *
  * Every logo file in /brand/logo and the <ThothSymbol/> / <ThothLogo/> React
  * components are generated from these paths. Coordinates live on a 28-unit
- * grid: the Egyptian royal cubit was divided into 28 digits, so one grid unit
- * equals one "digit".
+ * grid.
+ *
+ * The mark is a "T" cut like a reed pen: a flat crossbar over a stem whose
+ * foot is bevelled at 45°. The triangle that the cut removes is set aside in
+ * the accent colour: the chip of a pen being shaped, the pixel of a lab
+ * sample. Drawn only with straight lines, so it holds at 16 px.
  */
 
-/** Symbol viewBox: one cubit (28 × 28 digits). */
+/** Symbol viewBox: 28 × 28. */
 export const SYMBOL_VIEWBOX = '0 0 28 28'
 
-/**
- * The lunar disc — a ring (outer Ø 25, inner Ø 16, stroke 4.5 digits).
- * Even-odd fill.
- */
-export const RING_PATH =
-  'M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z'
+/** The T: crossbar 22 × 5, stem 5 wide, foot bevelled. Spans 3–25 on both axes' centre. */
+export const MARK_BODY_PATH = 'M3 4H25V9H16.5V19L11.5 24V9H3Z'
 
-/**
- * The stylus — the crossbar of the Θ drawn as a tapering reed pen / ibis
- * beak. Rooted in the right side of the ring (same 4.5-digit thickness as the
- * ring), it tapers to a point that stops short of the ring, leaving a gap.
- */
-export const STYLUS_PATH =
-  'M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z'
+/** The chip: the triangle the bevel removes, moved 7 digits to the right. */
+export const MARK_ACCENT_PATH = 'M23.5 19V24H18.5Z'
 
-/** Favicon-optimised symbol (16–32 px): heavier ring and stylus. */
-export const RING_PATH_SMALL =
-  'M14 1a13 13 0 1 1 0 26a13 13 0 0 1 0-26Zm0 5.2a7.8 7.8 0 1 0 0 15.6a7.8 7.8 0 0 0 0-15.6Z'
-export const STYLUS_PATH_SMALL =
-  'M24 11.4V16.6H15.2C12.2 16.6 10 17 8.2 17.9C8.9 13.6 11.5 11.4 15.2 11.4Z'
+/** Favicon-optimised symbol (16–32 px): heavier crossbar and stem, larger chip. */
+export const MARK_BODY_PATH_SMALL = 'M2 3H26V9.5H17V19.5L11 25.5V9.5H2Z'
+export const MARK_ACCENT_PATH_SMALL = 'M24.5 19.5V25.5H18.5Z'
 
 /**
  * Wordmark — geometric capitals drawn on a 20-digit cap height with a

@@ -2,7 +2,7 @@
   <title>THOTH</title>
   <rect width="96" height="96" rx="22" fill="#3550D6"/>
   <g transform="translate(20 20) scale(2)">
-    <path fill="#FFFFFF" d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z"/>
-    <path fill="#FFFFFF" fill-rule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z"/>
+    <path fill="#FFFFFF" d="M23.5 19V24H18.5Z"/>
+    <path fill="#FFFFFF" fill-rule="evenodd" d="M3 4H25V9H16.5V19L11.5 24V9H3Z"/>
   </g>
 </svg>

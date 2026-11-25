@@ -1,4 +1,4 @@
-import { RING_PATH, STYLUS_PATH, SYMBOL_VIEWBOX, WORDMARK_PATH, WORDMARK_VIEWBOX } from '@brand/geometry'
+import { MARK_BODY_PATH, MARK_ACCENT_PATH, SYMBOL_VIEWBOX, WORDMARK_PATH, WORDMARK_VIEWBOX } from '@brand/geometry'
 import { cn } from '~/lib/utils'
 
 interface SymbolProps {
@@ -21,8 +21,8 @@ export function ThothSymbol({ size = 24, tone = 'brand', className, title }: Sym
       aria-hidden={title ? undefined : true}
       className={cn('shrink-0', className)}
     >
-      <path d={STYLUS_PATH} className={tone === 'brand' ? 'fill-primary-emphasis' : 'fill-current'} />
-      <path d={RING_PATH} fillRule="evenodd" className="fill-current" />
+      <path d={MARK_ACCENT_PATH} className={tone === 'brand' ? 'fill-primary-emphasis' : 'fill-current'} />
+      <path d={MARK_BODY_PATH} fillRule="evenodd" className="fill-current" />
     </svg>
   )
 }

@@ -47,3 +47,6 @@
 
 ## 2026-11-25 (10)
 - **Pedido:** usuário enviou 6 paletas vivas (lima/verde, violeta/amarelo, ciano/rosa, magenta/preto, laranja/preto) como direção. Feito: identidades H a L completas, claro e escuro. G segue como padrão; escolha pendente do usuário.
+
+## 2026-11-25 (11)
+- **Pedido:** página de laboratório (UI Lab) em React/Tailwind/lucide com as 10 direções do briefing + todas as identidades geradas. Feito: `docs/identity/ui-lab/` (App.tsx estrito, build, HTML único) e artefato publicado. Testado no Chrome: 26 identidades, troca de modo, interruptor, slider, magnético, cópia (com seleção de reserva), celular sem rolagem lateral, sem erro de console.

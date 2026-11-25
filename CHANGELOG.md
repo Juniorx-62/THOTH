@@ -50,3 +50,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Alterações visuais (paletas de referência)
 - Identidades H (Lima), I (Violeta e amarelo), J (Ciano e rosa), K (Magenta e preto) e L (Laranja vivo), a partir de paletas enviadas pelo usuário; contraste AA nas 24 combinações.
+
+### Novas funcionalidades (UI Lab)
+- `docs/identity/ui-lab/`: laboratório de componentes em arquivo único (`App.tsx`) com 26 identidades, quatro instrumentos interativos e HTML compilado (`ui-lab.html`). `lucide-react` entra só como dependência de desenvolvimento.

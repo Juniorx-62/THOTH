@@ -11,3 +11,6 @@ dist
 .env.*
 !.env.example
 .qa-visual/
+
+# UI Lab (saída da compilação; o HTML único fica em docs/identity/ui-lab/ui-lab.html)
+docs/identity/ui-lab/dist/

@@ -15,6 +15,7 @@ import { EFFECT_KEY, FamilyStageContext, SCENES, SCENE_KEY, type SceneId } from 
 import { findAnimationCategory } from '~/catalog/categories'
 import type { AnimationParams } from '~/catalog/types'
 import { Page } from '~/components/app/PageHeader'
+import { StageInvite } from './StageInvite'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { ControlField } from '~/components/preview/ControlField'
 import { Badge, Button, useToast } from '~/components/ui'
@@ -25,6 +26,11 @@ import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { CopyForAi } from '~/features/library/CopyForAi'
 import { cn, copyText } from '~/lib/utils'
+
+/** Families whose effect answers the pointer: their stage plays a demonstration until the visitor takes over. */
+const INVITE_FAMILIES = new Set(['cursor-effects', 'hover-effects', 'menu-effects'])
+/** Families that answer a press: the stage shows a tip until the first press. */
+const TAP_FAMILIES = new Set(['click-effects'])
 
 const triggerHint = {
   hover: 'Passe o mouse sobre o palco para ver o efeito.',
@@ -130,6 +136,7 @@ export function FamilyPage({ id }: { id: string }) {
                   <Demo params={params} playing={playing} iteration={iteration} loop={loop} />
                 </FamilyStageContext.Provider>
               </div>
+              <StageInvite stage={stage} active={(INVITE_FAMILIES.has(def.id) || TAP_FAMILIES.has(def.id)) && (!reduced || playing)} tap={TAP_FAMILIES.has(def.id)} touchHint="Demonstração: toque e arraste o dedo no palco" />
               <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-xs text-white/90 backdrop-blur">{member.name}</span>
             </div>
           </MotionConfig>

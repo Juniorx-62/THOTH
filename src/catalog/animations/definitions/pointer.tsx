@@ -53,11 +53,11 @@ export const dotGrid = defineAnimation({
 
 export const stickyCursor = defineAnimation({
   id: 'sticky-cursor',
-  name: 'Cursor que gruda nos itens',
+  name: 'Destaque que segue o item',
   description:
-    'Dentro da área, o cursor vira um ponto que segue o mouse com efeito de mola e, sobre um link ou botão, se estica até abraçar o item. Quando o mouse sai, o destaque volta para a seção atual. O foco do teclado e o toque também movem o destaque.',
+    'Numa barra de navegação, um destaque desliza com mola até o item sob o mouse e se estica para abraçá-lo. Quando o mouse sai, ele volta para a seção atual. O foco do teclado e o toque também movem o destaque.',
   category: 'hover',
-  tags: ['cursor', 'ponteiro', 'destaque', 'navegação', 'mola', 'clip-path'],
+  tags: ['menu', 'abas', 'destaque', 'indicador', 'navegação', 'mola', 'clip-path', 'cursor que gruda'],
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',

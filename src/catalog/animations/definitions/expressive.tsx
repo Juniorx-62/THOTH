@@ -263,14 +263,14 @@ export const spotlight = defineAnimation({
 
 /* ------------------------------------------------------------- Morph icon */
 
-/** The button with its aria-expanded spelled out under it (read from the button itself, with :has). */
+/** The button with its state (open or closed) written under it (read from the button itself, with :has). */
 function MenuState({ children }: { children: ReactNode }) {
   return (
     <div className="group/menu flex flex-col items-center gap-4 p-8">
       {children}
       <span aria-hidden className="font-mono text-xs text-fg-subtle">
-        <span className="group-has-[[aria-expanded=true]]/menu:hidden">aria-expanded="false"</span>
-        <span className="hidden group-has-[[aria-expanded=true]]/menu:inline">aria-expanded="true"</span>
+        <span className="group-has-[[aria-expanded=true]]/menu:hidden">Menu fechado</span>
+        <span className="hidden group-has-[[aria-expanded=true]]/menu:inline">Menu aberto</span>
       </span>
     </div>
   )

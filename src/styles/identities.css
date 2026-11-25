@@ -284,8 +284,6 @@
   --radius-lg: 8px;
   --radius-xl: 12px;
   --radius-2xl: 16px;
-  --fx-glow-a: 14%;
-  --fx-glow-b: 8%;
 }
 
 /* ---------- E · Aurora: tinta violeta + violeta vivo + menta ---------- */
@@ -354,9 +352,6 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 22px;
-  --fx-glow-a: 28%;
-  --fx-glow-b: 18%;
-  --fx-grain: 0.05;
 }
 
 /* ---------- F · Neutro suave: pedra quente + violeta contido + ouro queimado ---------- */
@@ -425,8 +420,72 @@
   --radius-lg: 14px;
   --radius-xl: 18px;
   --radius-2xl: 24px;
-  --fx-glow-a: 6%;
-  --fx-glow-b: 5%;
-  --fx-grain: 0.065;
-  --fx-dots: 5%;
+}
+
+/* ---------- G · Escriba: pergaminho e tinta, cinábrio só em seleção e marcas ---------- */
+[data-identity='g'][data-theme='dark'] {
+  --color-background: #12110e;
+  --color-background-subtle: #161410;
+  --color-surface: #1b1915;
+  --color-surface-elevated: #23201b;
+  --color-surface-overlay: #2b2822;
+  --color-muted: #24211c;
+  --color-border: #34302a;
+  --color-border-strong: #7d766a;
+  --color-fg: #efe9db;
+  --color-fg-muted: #b9b1a1;
+  --color-fg-subtle: #968e7f;
+  --color-fg-disabled: #5a5449;
+  --color-primary: #efe9db;
+  --color-primary-hover: #f8f3e7;
+  --color-primary-fg: #12110e;
+  --color-primary-emphasis: #ff8a66;
+  --color-secondary: #24211c;
+  --color-secondary-hover: #2e2a24;
+  --color-secondary-fg: #efe9db;
+  --color-accent: #ff7a55;
+  --color-accent-fg: #1a0a05;
+  --color-ring: #ff8a66;
+  --color-chart-1: #ff7a55;
+  --color-chart-2: #e0b45a;
+  --color-chart-3: #6fbf9e;
+  --color-chart-4: #7f9be0;
+  --color-chart-5: #968e7f;
+}
+[data-identity='g'][data-theme='light'] {
+  --color-background: #f4f0e6;
+  --color-background-subtle: #ece7da;
+  --color-surface: #fbf9f3;
+  --color-surface-elevated: #fdfbf7;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e8e2d3;
+  --color-border: #d8d0bd;
+  --color-border-strong: #8b8372;
+  --color-fg: #17150f;
+  --color-fg-muted: #57524a;
+  --color-fg-subtle: #6a6559;
+  --color-fg-disabled: #b6ae9c;
+  --color-primary: #17150f;
+  --color-primary-hover: #2b2820;
+  --color-primary-fg: #f4f0e6;
+  --color-primary-emphasis: #b8341a;
+  --color-secondary: #e8e2d3;
+  --color-secondary-hover: #ded7c5;
+  --color-secondary-fg: #17150f;
+  --color-accent: #c23a1d;
+  --color-accent-fg: #ffffff;
+  --color-ring: #c23a1d;
+  --color-chart-1: #c23a1d;
+  --color-chart-2: #a8741f;
+  --color-chart-3: #2f7d63;
+  --color-chart-4: #3c5ba8;
+  --color-chart-5: #8c8372;
+}
+[data-identity='g'] {
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
 }

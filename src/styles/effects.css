@@ -1,56 +1,12 @@
 /*
- * Texturas de fundo e movimento de texto (referências: Linear, Vercel, Stripe, Raycast).
+ * Movimento de texto e estrutura editorial (referências de princípio: Linear, Vercel,
+ * Stripe, Raycast, composição de impressos). Sem texturas decorativas: nada de grão,
+ * brilho de fundo ou pontos. A personalidade vem da tipografia e de uma régua graduada,
+ * ligada à grade de 28 "dígitos" do símbolo da marca.
  *
- * Tudo vem dos tokens de cor, então segue o tema e a identidade. Só transform e
- * opacity animam; movimento reduzido ([data-motion='reduce']) já zera as animações
- * em app.css e aqui os textos continuam visíveis (as animações só partem de "from").
- * Cada identidade ajusta a intensidade com as variáveis --fx-*.
+ * Só transform e opacity animam; movimento reduzido ([data-motion='reduce']) já zera as
+ * animações em app.css e os textos continuam visíveis (as animações só partem de "from").
  */
-
-:root {
-  --fx-grain: 0.045; /* opacidade do grão (0 desliga) */
-  --fx-glow-a: 13%; /* brilho de cor no canto superior direito */
-  --fx-glow-b: 7%; /* brilho do segundo matiz, no canto superior esquerdo */
-  --fx-dots: 9%; /* pontos da grade */
-  --fx-lines: 0%; /* linhas da grade (identidade técnica) */
-  --fx-grid-size: 22px;
-}
-[data-theme='light'] {
-  --fx-grain: 0.06;
-  --fx-glow-a: 9%;
-  --fx-glow-b: 6%;
-  --fx-dots: 12%;
-}
-
-/* Camada atrás do conteúdo: brilho de cor + grade que some para baixo. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(60rem 28rem at 85% -8%, color-mix(in oklab, var(--color-primary) var(--fx-glow-a), transparent), transparent 70%),
-    radial-gradient(44rem 22rem at 8% -6%, color-mix(in oklab, var(--color-accent) var(--fx-glow-b), transparent), transparent 70%),
-    radial-gradient(color-mix(in oklab, var(--color-fg) var(--fx-dots), transparent) 1px, transparent 1.4px),
-    linear-gradient(to right, color-mix(in oklab, var(--color-fg) var(--fx-lines), transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) var(--fx-lines), transparent) 1px, transparent 1px);
-  background-size: auto, auto, var(--fx-grid-size) var(--fx-grid-size), var(--fx-grid-size) var(--fx-grid-size), var(--fx-grid-size) var(--fx-grid-size);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 38%, transparent 78%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 38%, transparent 78%);
-}
-
-/* Grão fino por cima de tudo (papel/filme): quebra o chapado dos fundos, sem interferir no clique. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  pointer-events: none;
-  opacity: var(--fx-grain);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
-  background-size: 180px 180px;
-}
 
 /* Frase que entra palavra por palavra (cada <span> leva --i com a posição). Sem JavaScript. */
 @keyframes word-in {
@@ -123,21 +79,79 @@ body::before {
   opacity: 1;
 }
 
-/* ---- Intensidade por identidade ---- */
-[data-identity='a'] {
-  --fx-glow-a: 11%;
-  --fx-glow-b: 9%;
+/* ====================================================================== */
+/* G · Escriba: estrutura editorial (régua, marcas de corte, título serifado) */
+/* ====================================================================== */
+
+[data-identity='g'] {
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 }
-[data-identity='b'] {
-  --fx-glow-a: 0%;
-  --fx-glow-b: 0%;
-  --fx-grain: 0.075; /* papel */
-  --fx-dots: 0%;
+
+/* Títulos em serifa de exibição (peso único: nada de negrito sintético). */
+[data-identity='g'] :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
-[data-identity='c'] {
-  --fx-dots: 0%;
-  --fx-lines: 6%; /* grade técnica */
-  --fx-grid-size: 32px;
-  --fx-glow-a: 12%;
-  --fx-glow-b: 0%;
+[data-identity='g'] h1 {
+  line-height: 1.04;
+}
+
+/* A palavra de destaque vira itálico em cinábrio, sem brilho animado. */
+[data-identity='g'] .text-shimmer {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-accent);
+  font-style: italic;
+  animation: none;
+}
+
+/* Régua graduada sob o cabeçalho de cada página: 8 px entre marcas, uma maior a cada 56 (7 dígitos de 8 px). */
+[data-identity='g'] .page-rule {
+  position: relative;
+  border-bottom: 1px solid var(--color-fg);
+  margin-bottom: 12px;
+}
+[data-identity='g'] .page-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-fg) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-fg) 1px, transparent 1px);
+  background-size:
+    8px 5px,
+    56px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Marcas de corte nos cantos de uma peça em destaque (como num impresso em prova). */
+[data-identity='g'] .crop-marks {
+  position: relative;
+  --crop: color-mix(in oklab, var(--color-fg) 60%, transparent);
+}
+[data-identity='g'] .crop-marks::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--crop), var(--crop)) 0 0 / 12px 1px,
+    linear-gradient(var(--crop), var(--crop)) 0 0 / 1px 12px,
+    linear-gradient(var(--crop), var(--crop)) 100% 0 / 12px 1px,
+    linear-gradient(var(--crop), var(--crop)) 100% 0 / 1px 12px,
+    linear-gradient(var(--crop), var(--crop)) 0 100% / 12px 1px,
+    linear-gradient(var(--crop), var(--crop)) 0 100% / 1px 12px,
+    linear-gradient(var(--crop), var(--crop)) 100% 100% / 12px 1px,
+    linear-gradient(var(--crop), var(--crop)) 100% 100% / 1px 12px;
+  background-repeat: no-repeat;
+}
+
+/* Brilho do cursor em cinábrio, mais discreto. */
+[data-identity='g'] .spotlight::after {
+  background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 11%, transparent), transparent 62%);
 }

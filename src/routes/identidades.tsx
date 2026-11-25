@@ -11,8 +11,9 @@ export const Route = createFileRoute('/identidades')({
   component: IdentitiesPage,
 })
 
-type Id = 'a' | 'b' | 'c' | 'd' | 'e' | 'f'
+type Id = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g'
 const identities: { id: Id; name: string; tagline: string; role: string; base: 'dark' | 'light' }[] = [
+  { id: 'g', name: 'G · Escriba', tagline: 'Pergaminho e tinta, títulos serifados, régua graduada e cinábrio só em seleção. Estrutura editorial, sem textura de enfeite.', role: 'Padrão recomendado', base: 'light' },
   { id: 'a', name: 'A · Editorial', tagline: 'Grafite, marfim e violeta. Títulos com serifa, cantos quase retos, contraste controlado.', role: 'Documentação e leitura longa', base: 'dark' },
   { id: 'b', name: 'B · Clara', tagline: 'Areia, carvão e verde ácido. Cantos generosos, leve e próxima; energia só no que se pode clicar.', role: 'Descoberta e exploração', base: 'light' },
   { id: 'd', name: 'D · Ouro moderno', tagline: 'Tinta quente com ouro na ação e violeta de apoio. Sofisticação com calor.', role: 'Marca e apresentação', base: 'dark' },
@@ -153,8 +154,7 @@ function Frame({ id, name, tagline, role, base }: (typeof identities)[number]) {
 }
 
 function applyIdentity(id: Id | 'atual') {
-  if (id === 'atual') localStorage.removeItem('thoth.identity')
-  else localStorage.setItem('thoth.identity', id)
+  localStorage.setItem('thoth.identity', id)
   if (id === 'atual') delete document.documentElement.dataset.identity
   else document.documentElement.dataset.identity = id
 }

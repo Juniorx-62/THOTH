@@ -33,3 +33,6 @@ GLYPHOS e Orthos UI **não foram alterados**, por instrução do usuário. As ca
 - **D · Ouro moderno:** tinta quente, ouro na ação, violeta de apoio. **E · Aurora:** tinta violeta com brilho de aurora e menta de apoio. **F · Neutro suave:** pedra quente, violeta contido e ouro queimado. Use `?identidade=d|e|f`.
 - **Texturas** (`src/styles/effects.css`): brilho de cor no topo, grade que some para baixo e grão fino, ajustados por identidade (B tem papel, C tem grade técnica, E tem aurora forte).
 - **Movimento de texto:** título entra palavra por palavra, brilho na última palavra, termo que alterna e brilho que segue o cursor. Referências de princípio: Linear (brilho sutil e grade), Vercel (grade técnica), Stripe (brilho que atravessa), Raycast (foco no cursor). Só `transform` e `opacity` animam; com movimento reduzido tudo fica visível e parado.
+
+## G · Escriba (padrão atual) e remoção das texturas
+Ver [ADR 0014](../DECISIONS/0014-identidade-escriba.md). As texturas de fundo (grão, brilho e pontos) da versão anterior foram removidas; a estrutura (régua, marcas de corte, título serifado) tomou o lugar.

@@ -41,3 +41,6 @@
 ## 2026-11-25 (8)
 - **Pedido:** mais variações, texturas de fundo, movimento nas frases, elementos de sites de primeira linha. Feito: effects.css, TextMotion (WordReveal, Rotator, spotlight), identidades D/E/F. QA em segundo plano parado para não contaminar; reexecutar com a árvore estável.
 - **Achado na medição:** o título perdia os espaços entre palavras (inline-block); corrigido.
+
+## 2026-11-25 (9)
+- **Pedido:** tirar texturas genéricas e estruturar uma variação que preste (mensagem cortada em "Toma tipo", sem a referência). Feito: ADR 0014, identidade G padrão, effects.css sem texturas. Aguardando o olhar do usuário sobre o resultado.

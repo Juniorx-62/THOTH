@@ -144,6 +144,9 @@ export interface ReferenceCategory {
 export const referenceCategories: ReferenceCategory[] = [
   { id: 'product-ui', name: 'Interface de produto', icon: AppWindowIcon },
   { id: 'design-system', name: 'Sistema de design', icon: PaintBoardIcon },
+  { id: '3d', name: 'Efeitos 3D e shaders', icon: ThreeDRotateIcon },
+  { id: 'components', name: 'Componentes e blocos', icon: GridViewIcon },
+  { id: 'gallery', name: 'Galerias de sites e telas', icon: Image01Icon },
   { id: 'landing', name: 'Página de apresentação', icon: WebDesign01Icon },
   { id: 'motion', name: 'Animação', icon: Motion02Icon },
   { id: 'typography', name: 'Tipografia', icon: TextFontIcon },

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getBackend } from '../persistence'
 import { createPersistentStore, useStore } from '../store'
 import type { Reference } from '../types'
-import { referenceSeed } from '../seed/references'
+import { ADDED_REFERENCE_IDS, referenceSeed } from '../seed/references'
 import { removeFavoritesFor } from './favorites'
 import { createId, isValidUrl, nowIso } from '~/lib/utils'
 
@@ -12,15 +12,14 @@ interface ReferencesState {
 
 export const referencesStore = createPersistentStore<ReferencesState>({
   key: 'references',
-  version: 1,
+  version: 2,
   initial: () => ({ items: referenceSeed() }),
-  migrate: (data) => {
+  migrate: (data, from) => {
     const items = (data as ReferencesState)?.items
     if (!Array.isArray(items)) return undefined
     // Saved data and backups come from outside: the address is opened in a new
     // tab and the cover is fetched, so only http(s) gets through.
-    return {
-      items: items
+    const kept = items
         .filter((r: Reference) => !!r && typeof r.id === 'string' && typeof r.title === 'string' && typeof r.url === 'string' && isValidUrl(r.url) && Array.isArray(r.tags))
         .map((r) => {
           const img = r.image as Reference['image'] | undefined
@@ -28,8 +27,15 @@ export const referencesStore = createPersistentStore<ReferencesState>({
           if (okImage || !img) return r
           const { image: _drop, ...rest } = r
           return rest
-        }),
+        })
+    // Version 2 brought a larger starter list. A list saved before it gets the new ones once, at the end, and
+    // never again: what the person deleted stays deleted.
+    if (from < 2) {
+      const have = new Set(kept.map((r) => r.id))
+      const added = referenceSeed().filter((r) => ADDED_REFERENCE_IDS.has(r.id) && !have.has(r.id))
+      return { items: [...kept, ...added] }
     }
+    return { items: kept }
   },
 })
 

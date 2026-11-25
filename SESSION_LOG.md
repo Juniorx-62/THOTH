@@ -14,3 +14,9 @@
 - **Achados:** tokens atuais com fundo→superfície 1,06:1 (camadas quase invisíveis) e azul primário como texto 3,88:1 (reprova AA para texto). Na proposta B o âmbar do primário coincide com o aviso (warning): conflito semântico a resolver.
 - **Pendências:** usuário escolher a direção; migração controlada via `brand/tokens/source.ts` + `npm run brand`.
 - **Próxima ação:** aguardar a escolha; depois ADR e migração dos tokens.
+
+## 2026-11-25 (3) — autonomia
+- **Decisão:** A (Grafite & Índigo), revisando a inclinação anterior por C: C colide menta × success, B colide âmbar × warning. ADR 0012.
+- **Feito:** tokens e primitivos de marca em `brand/tokens/source.ts`; `npm run brand`; `verify` 6/6; telas Componentes e Sistema de design vistas no escuro, sem erros de console. Tag `ponto-seguro-2026-11-25`; ramo local `trabalho/identidade-e-recuperacao` (sem push).
+- **Limite:** tema claro só conferido por contraste calculado e uma captura forçada por atributo (não pelo botão do app).
+- **Próxima ação:** verificar tema claro pelo botão, celular, demais telas; depois TASKS P1.

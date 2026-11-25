@@ -12,3 +12,9 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Documentos de continuidade: `CLAUDE.md`, `RECOVERY.md`, `PROJECT_STATE.md`, `TASKS.md`, `SESSION_LOG.md`.
 ### Remoções
 - Nenhuma.
+
+## 2026-11-25 (identidade)
+### Alterações visuais
+- Paleta migrada para Grafite & Índigo (ADR 0012): neutros frios, camadas mais separadas, primário `#5B7CFA`/`#3550D6`, logo e ícones regenerados.
+### Correções
+- `readableOn` usa o novo preto de tinta.

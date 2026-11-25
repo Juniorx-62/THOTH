@@ -3,7 +3,7 @@
 Atualizado: 2026-11-25.
 
 **Fase:** A (diagnóstico) e B (plano) entregues no chat; C (recuperação) em início.
-**Objetivo em andamento:** escolha da identidade visual (comparação pronta em `docs/identity/`), depois inventário e avaliação das peças.
+**Objetivo em andamento:** identidade A migrada (ADR 0012); falta revisão em tema claro, celular e demais telas; depois avaliação das peças.
 
 ## Feito (verificado)
 - `bun install` e correção de camada (`src/data/logo-guard.ts`): `npm run verify` passa nas 6 verificações.

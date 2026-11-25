@@ -41,8 +41,8 @@ export function contrastGrade(ratio: number): ContrastGrade {
 }
 
 /** Pick black or white text for a background. */
-export function readableOn(hex: string): '#FFFFFF' | '#0B0B0A' {
-  return contrastRatio(hex, '#FFFFFF') >= contrastRatio(hex, '#0B0B0A') ? '#FFFFFF' : '#0B0B0A'
+export function readableOn(hex: string): '#FFFFFF' | '#0B0C10' {
+  return contrastRatio(hex, '#FFFFFF') >= contrastRatio(hex, '#0B0C10') ? '#FFFFFF' : '#0B0C10'
 }
 
 export function hexToHsl(hex: string): [number, number, number] {

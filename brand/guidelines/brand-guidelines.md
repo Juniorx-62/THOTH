@@ -107,11 +107,11 @@ O escriba egípcio trabalhava com tinta de carbono sobre papiro; os pigmentos er
 
 | Cor | Hex | Papel |
 | --- | --- | --- |
-| **Carbon** | `#0B0B0A` | Tinta preta: fundo escuro, texto no tema claro |
+| **Carbon** | `#0B0C10` | Tinta preta: fundo escuro, texto no tema claro |
 | **Graphite** | `#232320` | Superfícies e controles secundários |
 | **Basalt** | `#86847C` | Texto terciário, detalhes quietos |
-| **Papyrus** | `#EDEBE5` / `#F7F6F2` | Texto no tema escuro; fundo do tema claro |
-| **Egyptian Blue** | `#2B4FD8` (claro) · `#5B7FF5` (escuro) | **Cor de destaque da marca** |
+| **Papyrus** | `#EDEBE5` / `#F6F7FB` | Texto no tema escuro; fundo do tema claro |
+| **Egyptian Blue** | `#3550D6` (claro) · `#5B7FF5` (escuro) | **Cor de destaque da marca** |
 | **Ochre** | `#D4AA5E` | Rubricas: favoritos e destaques raros |
 
 ### Por que Egyptian Blue
@@ -126,10 +126,10 @@ Definidos para os dois temas em `brand/tokens/source.ts` (os valores abaixo são
 
 | Papel pedido | Token | Escuro | Claro |
 | --- | --- | --- | --- |
-| Primary | `--color-primary` | `#3F63E6` | `#2B4FD8` |
+| Primary | `--color-primary` | `#5B7CFA` | `#3550D6` |
 | Secondary | `--color-secondary` | `#232320` | `#EEECE6` |
 | Accent | `--color-accent` | `#D4AA5E` | `#9A6B1E` |
-| Background | `--color-background` | `#0B0B0A` | `#F7F6F2` |
+| Background | `--color-background` | `#0B0C10` | `#F6F7FB` |
 | Surface | `--color-surface` | `#131312` | `#FFFFFF` |
 | Surface Elevated | `--color-surface-elevated` | `#191917` | `#FFFFFF` + sombra |
 | Border | `--color-border` | `#262623` | `#E3E1DA` |

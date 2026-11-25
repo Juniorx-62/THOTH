@@ -1,11 +1,12 @@
-import { useMemo } from 'react'
+import { useMemo, type ComponentType } from 'react'
 import { getLayout } from '~/catalog'
 import type { SiteTemplate } from '~/catalog/sites'
 
 /** Monta um site inteiro empilhando as seções do catálogo, na ordem do modelo. */
-export function SiteComposition({ site }: { site: { sections: string[] } }) {
+export function SiteComposition({ site }: { site: { sections: string[]; Component?: ComponentType } }) {
+  const Own = site.Component
   return useMemo(
-    () => (
+    () => Own ? <Own /> : (
       <>
         {site.sections.map((id) => {
           const Section = getLayout(id)?.Component
@@ -13,7 +14,7 @@ export function SiteComposition({ site }: { site: { sections: string[] } }) {
         })}
       </>
     ),
-    [site.sections],
+    [site.sections, Own],
   )
 }
 
@@ -26,6 +27,7 @@ const sectionBlock = (id: string, i: number) => {
 
 /** Prompt completo para colar numa IA (Claude, ChatGPT, Cursor, v0...) e replicar o site, no padrão do 21st.dev. */
 export const sitePrompt = (site: SiteTemplate, page?: string, pageIds?: string[]) => {
+  if (site.prompt) return site.prompt
   const ids = pageIds ?? site.sections
   const scope = page && page !== site.pages[0] ? `a página "${page}"` : 'a página inicial'
   return [

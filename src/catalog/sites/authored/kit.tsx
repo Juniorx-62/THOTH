@@ -1,0 +1,48 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+
+/**
+ * Pieces shared by the authored sites (each one a whole site with its own art
+ * direction, copy and photos, not a stack of generic sections).
+ */
+export const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
+
+/**
+ * Fades its content up when it scrolls into view. It shows at once for reduced
+ * motion, in a still picture (an inert ancestor: the gallery cards) and where
+ * IntersectionObserver is missing, so nothing is ever left invisible.
+ */
+export function Reveal({ children, delay = 0, className, as: Tag = 'div' }: { children: ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'section' | 'article' }) {
+  const ref = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || el.closest('[inert]') || !('IntersectionObserver' in window)) {
+      setShown(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const style: CSSProperties = { transitionDelay: shown ? `${delay}ms` : '0ms' }
+  return (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    <Tag ref={ref as any} style={style} className={cx('transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none', shown ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0', className)}>
+      {children}
+    </Tag>
+  )
+}
+
+/** A small label above a heading: number and name of the section. */
+export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <p className={cx('text-xs font-medium tracking-[0.14em] uppercase', className)}>{children}</p>
+)

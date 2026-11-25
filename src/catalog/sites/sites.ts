@@ -4,14 +4,23 @@
  * briefing que um desenvolvedor precisa para construir aquele tipo de site:
  * mapa de páginas, tom, o que medir e o que não esquecer.
  */
+import type { ComponentType } from 'react'
+import Cais from './authored/Cais'
+import Basis from './authored/Basis'
+import Volta from './authored/Volta'
+
 export interface SiteTemplate {
   id: string
   name: string
   segment: string
   description: string
   tags: string[]
-  /** Ids de seções de `layouts`, de cima para baixo. */
+  /** Ids de seções de `layouts`, de cima para baixo. Vazio num site autoral (que tem `Component`). */
   sections: string[]
+  /** Site autoral: um site inteiro escrito à mão, com direção de arte, texto e fotos próprios. */
+  Component?: ComponentType
+  /** Prompt escrito à mão para replicar um site autoral. */
+  prompt?: string
   /** Páginas que o site completo costuma ter. */
   pages: string[]
   /** Seções das páginas internas, por nome de página (a primeira, "Início", usa `sections`). Menu e rodapé são acrescentados. */
@@ -29,7 +38,74 @@ const common = [
   'Título, descrição e imagem de compartilhamento por página',
 ]
 
+const authored: SiteTemplate[] = [
+  {
+    id: 'cais-viagens',
+    name: 'Cais · agência de viagens',
+    segment: 'Viagens',
+    description: 'Site editorial de uma agência de viagens: fotos grandes, destinos com preço, método de trabalho, depoimentos e perguntas.',
+    tags: ['viagens', 'editorial', 'fotos', 'agência', 'autoral'],
+    sections: [],
+    Component: Cais,
+    pages: ['Início'],
+    direction: 'Editorial e quente: papel claro, tinta quase preta e um único acento terracota. Fotos grandes, títulos em duas camadas e texto específico do assunto.',
+    checklist: ['Preço e o que está incluso à vista', 'Foto de cada destino com texto alternativo', 'Alternativa para dia de chuva em cada roteiro', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, o site de uma agência de viagens autoral chamada "Cais", numa única página com rolagem.
+
+Direção de arte: editorial e quente. Fundo papel (#f3eee4), tinta quase preta (#1b1a17), cinza quente para texto secundário (#7a7468) e um único acento terracota (#c2512b). Cantos bem arredondados, fotos grandes, títulos em duas camadas (frase firme em tinta, continuação em cinza). Sem gradientes.
+
+Estrutura: barra flutuante em forma de pílula no topo; abertura com foto larga e título "Viagens que começam antes de você sair de casa."; "Destinos" (5 cards com foto, estado, dias, preço "a partir de" e uma frase de contexto); seção escura "Como planejamos" em 3 passos numerados; tabela de preços acessível (caption, th scope); 3 depoimentos com foto e destino; perguntas em <details>; rodapé escuro com e-mail e WhatsApp.
+
+Movimento: revelar cada bloco com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion. Fotos com zoom leve no hover.
+
+Texto em português do Brasil, específico (preços, regras de cancelamento, tamanho de grupo), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
+  },
+  {
+    id: 'basis-camisetas',
+    name: 'Basis · loja de uma camiseta',
+    segment: 'Comércio',
+    description: 'Página de produto de uma marca de camisetas: galeria que troca com a cor, tamanhos, ficha técnica, medidas e avaliações.',
+    tags: ['loja', 'produto', 'camiseta', 'seletor de cor', 'autoral'],
+    sections: [],
+    Component: Basis,
+    pages: ['Início'],
+    direction: 'Produto em primeiro lugar: fundo quase branco, preto absoluto e nenhuma cor de interface além das cores da própria camiseta.',
+    checklist: ['Foto muda com a cor e o nome da cor aparece', 'Tabela de medidas com a linha do tamanho escolhido em destaque', 'Frete, troca e prazo antes do botão de compra', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, a página de produto de uma marca de camisetas chamada "Basis", que vende um único modelo em quatro cores.
+
+Direção de arte: o produto em primeiro lugar. Fundo quase branco (#f7f6f2), preto absoluto (#0c0c0c), cinza quente para texto secundário (#6b6a66). Nenhuma cor de interface: as únicas cores são as da própria camiseta (areia, azul-anil, cinza, verde-musgo).
+
+Estrutura: cabeçalho simples (marca em caixa alta com espaçamento, 4 links, sacola); duas colunas: galeria de 3 fotos (uma grande e duas menores) e coluna de compra fixa ao rolar, com título "Uma camiseta. Bem feita.", preço com parcelamento, seletor de cor (radio com círculos), seletor de tamanho (PP a GG), botão "Adicionar à sacola" que repete cor e tamanho, e três linhas de frete e troca. Ao trocar a cor, as 3 fotos e o nome da cor mudam. Seção escura "Ficha" em lista de definição (tecido, modelagem, costura, lavagem, origem). Tabela de medidas acessível que destaca a linha do tamanho escolhido. Três avaliações e rodapé.
+
+Movimento: revelar blocos com fade e subida ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico e sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
+  },
+  {
+    id: 'volta-fone',
+    name: 'Volta · lançamento de um fone',
+    segment: 'Produto',
+    description: 'Página de pré-venda de um fone de ouvido: abertura em foto de produto, números grandes, recursos em duas colunas, preços e perguntas.',
+    tags: ['lançamento', 'produto', 'escuro', 'pré-venda', 'autoral'],
+    sections: [],
+    Component: Volta,
+    pages: ['Início'],
+    direction: 'Escuro e de produto: fundo preto, uma única cor viva (amarelo) que vem da própria foto, números grandes e blocos que entram com a rolagem.',
+    checklist: ['Prazo e regra de cobrança da pré-venda explícitos', 'Garantia e devolução descritas', 'Números com a condição de medição', ...common],
+    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, a página de lançamento (pré-venda) de um fone de ouvido chamado "Volta One".
+
+Direção de arte: escura e de produto. Fundo #08080a, painéis #111114, linhas rgba(255,255,255,.1), texto secundário rgba(255,255,255,.62) e uma única cor viva, amarelo #facc15, usada em números, rótulos e no botão principal. Fotos de produto de ponta a ponta com cantos bem arredondados.
+
+Estrutura: cabeçalho com marca "Volta." e botão "Pré-venda"; abertura centralizada com rótulo, título "Silêncio, com volume." em duas camadas, texto, dois botões e uma foto larga do fone cortada na base; quatro números grandes (40 h, −38 dB, 248 g, 5 min) com legenda; dois blocos de recurso em duas colunas (foto e texto, invertendo o lado); seção de painel com dois cartões de preço (o da edição limitada com borda amarela); perguntas em <details>; rodapé.
+
+Movimento: revelar blocos com fade e subida ao entrar na tela, respeitando prefers-reduced-motion.
+
+Texto em português do Brasil, específico (bateria, garantia, prazo de entrega), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
+  },
+]
+
 export const siteTemplates: SiteTemplate[] = [
+  ...authored,
   {
     id: 'saas-produto',
     name: 'SaaS de produto',

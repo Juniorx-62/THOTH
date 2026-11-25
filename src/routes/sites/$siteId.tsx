@@ -39,7 +39,7 @@ function SiteDetail() {
   const [page, setPage] = useState<{ id: string; name: string }>({ id, name: site.pages[0]! })
   const current = page.id === id && site.pages.includes(page.name) ? page.name : site.pages[0]!
   const pageIds = pageSections(site, current)
-  const composed = { sections: pageIds }
+  const composed = { sections: pageIds, Component: site.Component }
   const sections = pageIds.map((sid) => getLayout(sid)).filter((l) => !!l)
 
   return (

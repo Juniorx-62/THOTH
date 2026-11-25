@@ -28,7 +28,7 @@ function SitePreview() {
   const navigate = useNavigate({ from: Route.fullPath })
   const site = getSite(id)!
   const current = pagina && site.pages.includes(pagina) ? pagina : site.pages[0]!
-  const composed = useMemo(() => ({ sections: pageSections(site, current) }), [site, current])
+  const composed = useMemo(() => ({ sections: pageSections(site, current), Component: site.Component }), [site, current])
 
   return (
     <div className="min-h-dvh bg-background font-sans text-fg">

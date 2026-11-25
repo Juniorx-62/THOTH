@@ -7,6 +7,7 @@ import { createReference, deleteAsset, storeReferenceImage, updateReference, typ
 import type { Reference, ReferenceImage } from '~/data/types'
 import { cn, isValidUrl } from '~/lib/utils'
 import { ReferenceCover, siteName } from './ReferenceCover'
+import { siteIconCandidates } from './logo'
 
 /** What a quick add brings: a link and/or an image pasted or dropped on the board. */
 export interface ReferenceDraft {
@@ -73,6 +74,8 @@ export function ReferenceForm({ open, onOpenChange, reference, draft, onSaved }:
   const [uploading, setUploading] = useState(false)
   const [imageMode, setImageMode] = useState<'upload' | 'url'>('upload')
   const [imageUrl, setImageUrl] = useState('')
+  /** Opt-in: show the icon the site itself serves. Loading it contacts the site. */
+  const [fetchIcon, setFetchIcon] = useState(false)
   /** Assets uploaded in this session but not saved — removed on cancel. */
   const pendingAssets = useRef<string[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
@@ -90,7 +93,9 @@ export function ReferenceForm({ open, onOpenChange, reference, draft, onSaved }:
       description: base.description,
       notes: base.notes,
       image: base.image,
+      logo: base.logo,
     })
+    setFetchIcon(base.logo?.kind === 'url')
     setImageMode(base.image?.kind === 'url' ? 'url' : 'upload')
     setImageUrl(base.image?.kind === 'url' ? base.image.src : '')
     setErrors({})
@@ -155,7 +160,7 @@ export function ReferenceForm({ open, onOpenChange, reference, draft, onSaved }:
     }
     setErrors(next)
     if (Object.keys(next).length) return
-    const input: ReferenceInput = { ...values, title: values.title.trim(), url: values.url.trim(), image }
+    const input: ReferenceInput = { ...values, title: values.title.trim(), url: values.url.trim(), image, logo: fetchIcon ? { kind: 'url', src: siteIconCandidates(values.url.trim())[0] } : values.logo?.kind === 'url' ? undefined : values.logo }
     // Keep only the screenshot that ends up attached.
     const kept = image?.kind === 'asset' ? image.assetId : null
     pendingAssets.current = pendingAssets.current.filter((id) => id !== kept)
@@ -243,7 +248,7 @@ export function ReferenceForm({ open, onOpenChange, reference, draft, onSaved }:
             >
               {values.image?.kind === 'asset' ? (
                 <>
-                  <ReferenceCover reference={{ image: values.image, url: values.url || 'https://example.com', title: values.title }} className="h-40 w-full" />
+                  <ReferenceCover reference={{ id: reference?.id ?? 'novo', logo: values.logo, image: values.image, url: values.url || 'https://example.com', title: values.title }} className="h-40 w-full" />
                   <Button
                     type="button"
                     size="sm"
@@ -270,6 +275,13 @@ export function ReferenceForm({ open, onOpenChange, reference, draft, onSaved }:
           {errors.image && <p className="text-xs text-error">{errors.image}</p>}
         </div>
 
+        <div className="flex flex-col gap-1 sm:col-span-2">
+          <label className="flex items-start gap-2 text-sm text-fg">
+            <input type="checkbox" checked={fetchIcon} onChange={(e) => setFetchIcon(e.target.checked)} className="mt-0.5 size-4 accent-[var(--primary)]" />
+            <span>Mostrar o ícone do próprio site</span>
+          </label>
+          <p className="pl-6 text-xs text-fg-subtle">Sem isso, a referência usa uma letra colorida. Ao ligar, o seu navegador pede o ícone ao site toda vez que o cartão aparece, e o site fica sabendo que você o consultou. A captura de tela, se houver, continua tendo prioridade.</p>
+        </div>
         <Field label="Categoria">
           {(f) => (
             <Select

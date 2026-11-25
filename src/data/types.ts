@@ -16,11 +16,18 @@ export interface HistoryEntry {
 
 export type ReferenceImage = { kind: 'asset'; assetId: string } | { kind: 'url'; src: string }
 
+/**
+ * The site's mark. Absent = the starter logo for seeded references, a monogram
+ * otherwise. `url` is an icon the person chose to fetch from the site itself.
+ */
+export type ReferenceLogo = { kind: 'monogram' } | { kind: 'url'; src: string }
+
 export interface Reference {
   id: string
   title: string
   url: string
   image?: ReferenceImage
+  logo?: ReferenceLogo
   category: string
   tags: string[]
   description: string

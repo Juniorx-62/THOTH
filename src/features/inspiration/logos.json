@@ -1,0 +1,682 @@
+{
+  "seed-aceternity": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://ui.aceternity.com/apple-icon.png?2deb28af3ac52d4d"
+  },
+  "seed-active-theory": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://activetheory.net/assets/meta/apple-touch-icon.png"
+  },
+  "seed-animata": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://animata.design/apple-touch-icon.png"
+  },
+  "seed-ant-design": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://gw.alipayobjects.com/zos/antfincdn/UmVnt3t4T0/antd.png"
+  },
+  "seed-apg": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"
+  },
+  "seed-apple": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.apple.com/apple-touch-icon.png"
+  },
+  "seed-auto-animate": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://auto-animate.formkit.com/assets/favicon-C1f1LLf8.svg"
+  },
+  "seed-awwwards": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.awwwards.com/apple-touch-icon.png"
+  },
+  "seed-axe": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.deque.com/wp-content/uploads/2025/10/favicon.svg"
+  },
+  "seed-baymard": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://baymard.com/favicon.ico"
+  },
+  "seed-behance": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.behance.net/apple-touch-icon.png"
+  },
+  "seed-bolt": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://bolt.new/static/favicon.svg"
+  },
+  "seed-bruno-simon": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://bruno-simon.com/favicons/apple-touch-icon.png"
+  },
+  "seed-can-i-use": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://caniuse.com/img/favicon-128.png"
+  },
+  "seed-carbon": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.carbondesignsystem.com/favicon.svg"
+  },
+  "seed-chakra": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://chakra-ui.com/favicon.ico?favicon.3r3cm3ezx_ick.ico"
+  },
+  "seed-codrops": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://tympanus.net/apple-touch-icon.png"
+  },
+  "seed-collect-ui": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://collectui.com/favicon.png"
+  },
+  "seed-color-hunt": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://colorhunt.co/img/colorhunt-favicon.svg?2"
+  },
+  "seed-component-gallery": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://component.gallery/apple-touch-icon.png"
+  },
+  "seed-coolors": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://coolors.co/assets/img/favicon.png"
+  },
+  "seed-cosmos": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.cosmos.so/apple-icon.png?apple-icon.2e21fxh1087ib.png"
+  },
+  "seed-css-design-awards": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.cssdesignawards.com/apple-touch-icon.png"
+  },
+  "seed-css-gradient": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://cssgradient.io/icon.svg?a62173ca109fae84"
+  },
+  "seed-css-tricks": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://css-tricks.com/favicon.svg"
+  },
+  "seed-daisyui": {
+    "ext": "svg",
+    "plate": "dark",
+    "source": "https://img.daisyui.com/images/daisyui/mark.svg"
+  },
+  "seed-easings": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://easings.net/96.8aa68ac4.png"
+  },
+  "seed-every-layout": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://every-layout.dev/images/favicon.png"
+  },
+  "seed-figma": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://static.figma.com/app/icon/2/favicon.svg"
+  },
+  "seed-flowbite": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://flowbite.com/apple-touch-icon.png"
+  },
+  "seed-font-awesome": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://fontawesome.com/images/favicon/icon.svg"
+  },
+  "seed-fonts-in-use": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://assets.fontsinuse.com/images/icons/apple-touch-icon-180x180.png"
+  },
+  "seed-fontshare": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.fontshare.com/static/favicon.png"
+  },
+  "seed-fontsource": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://fontsource.org/apple-touch-icon.png"
+  },
+  "seed-framer": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://framerusercontent.com/images/aXvo6HfUhqvR7oFjFL8b4AcyGfg.png"
+  },
+  "seed-fwa": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://thefwa.com/favicon.svg"
+  },
+  "seed-geist": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://vercel.com/apple-touch-icon.png"
+  },
+  "seed-godly": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://recent.design/favicon.svg"
+  },
+  "seed-google-fonts": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.gstatic.com/images/icons/material/apps/fonts/1x/catalog/v5/favicon.svg"
+  },
+  "seed-govuk": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://design-system.service.gov.uk/assets/images/favicon.svg"
+  },
+  "seed-gsap": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://gsap.com/apple-touch-icon.png"
+  },
+  "seed-haikei": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://haikei.app/favicon.ico"
+  },
+  "seed-heroicons": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://heroicons.com/_next/static/media/apple-touch-icon.822687be.png"
+  },
+  "seed-hugeicons": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://hugeicons.com/favicon.ico?favicon.b96070e4.ico"
+  },
+  "seed-hyperui": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.hyperui.dev/favicon.ico"
+  },
+  "seed-iconify": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://iconify.design/favicon.svg"
+  },
+  "seed-iconoir": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://iconoir.com/favicon.png"
+  },
+  "seed-josh-comeau": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.joshwcomeau.com/favicon.png"
+  },
+  "seed-land-book": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://land-book.com/favicon.ico"
+  },
+  "seed-landingfolio": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.landingfolio.com/favicon.ico"
+  },
+  "seed-lapa-ninja": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.lapa.ninja/apple-touch-icon.png"
+  },
+  "seed-laws-of-ux": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://lawsofux.com/icons/favicon.svg"
+  },
+  "seed-lenis": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://lenis.dev/apple-touch-icon.png"
+  },
+  "seed-lighthouse": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/chrome/images/touchicon-180.png"
+  },
+  "seed-linear": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://linear.app/static/favicon.svg?v=2"
+  },
+  "seed-lordicon": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://lordicon.com/media/assets/favicon/apple-touch-icon.png"
+  },
+  "seed-lottiefiles": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://lottiefiles.com/icons/favicon.svg"
+  },
+  "seed-lovable": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://lovable.dev/apple-touch-icon.png"
+  },
+  "seed-lucide": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://lucide.dev/apple-touch-icon.png"
+  },
+  "seed-lusion": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://lusion.co/assets/meta/apple-touch-icon.png"
+  },
+  "seed-magic-ui": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://magicui.design/favicon.ico?favicon.2i_1dllw8049l.ico"
+  },
+  "seed-mantine": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://mantine.dev/favicon.svg"
+  },
+  "seed-material-3": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://m3.material.io/static/assets/m3-favicon.svg"
+  },
+  "seed-material-symbols": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.gstatic.com/images/icons/material/apps/fonts/1x/catalog/v5/favicon.svg"
+  },
+  "seed-mdn": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://developer.mozilla.org/favicon.svg"
+  },
+  "seed-minimal-gallery": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://21ef0880.delivery.rocketcdn.me/wp-content/themes/minimalgallery/assets/favicon/apple-touch-icon.png"
+  },
+  "seed-mobbin": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://mobbin.com/mobbin-marketing-pages/images/apple-touch-icon.png"
+  },
+  "seed-motion": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://motion.dev/favicon.svg"
+  },
+  "seed-motion-primitives": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://motion-primitives.com/icon.ico?71bbcdb60d31e7d3"
+  },
+  "seed-mui": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://mui.com/static/favicon.svg"
+  },
+  "seed-nextjs": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://nextjs.org/favicon.ico?favicon.38folom4sz_yx.ico"
+  },
+  "seed-nngroup": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://media.nngroup.com/static/img/favicon.ico"
+  },
+  "seed-notion": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.notion.com/front-static/shared/logos/block-sticker.svg"
+  },
+  "seed-oklch": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://oklch.com/oklch-BhPJAgVY.svg"
+  },
+  "seed-one-page-love": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://onepagelove.com/favicon.ico"
+  },
+  "seed-open-design": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://r.open-design.ai/files/f6843349fba478ad7249f9c71cc5ae0a9ff9986b081b5b3a40eb8e0e86eadd5c"
+  },
+  "seed-open-props": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://open-props.style/apple-touch-icon.png"
+  },
+  "seed-page-flows": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://pageflows.com/static/website/images/apple-icon-180x180.png"
+  },
+  "seed-pagespeed": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://www.gstatic.com/pagespeed/insights/ui/logo/favicon_48.png"
+  },
+  "seed-pangram-pangram": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://pangrampangram.com/cdn/shop/t/52/assets/favicon.svg?v=122938295410217013321758638064"
+  },
+  "seed-penpot": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://penpot.app/favicon.ico"
+  },
+  "seed-phosphor": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://phosphoricons.com/favicon-192.png"
+  },
+  "seed-pinterest": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://s.pinimg.com/webapp/logo_transparent_144x144-3da7a67b.png"
+  },
+  "seed-polaris": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://shopify.dev/favicon.ico"
+  },
+  "seed-poly-haven": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://polyhaven.com/apple-touch-icon.png"
+  },
+  "seed-r3f": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://r3f.docs.pmnd.rs/apple-touch-icon.png"
+  },
+  "seed-radix": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.radix-ui.com/favicon-black.svg"
+  },
+  "seed-radix-colors": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.radix-ui.com/favicon-black.svg"
+  },
+  "seed-raycast": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.raycast.com/favicon-production.png"
+  },
+  "seed-react-bits": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://reactbits.dev/apple-touch-icon.png"
+  },
+  "seed-react-dev": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://react.dev/apple-touch-icon.png"
+  },
+  "seed-real-favicon": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://realfavicongenerator.net/icon0.svg?89f32b2d1aa090a7"
+  },
+  "seed-realtime-colors": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.realtimecolors.com/favicon.png"
+  },
+  "seed-refactoring-ui": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://refactoringui.com/apple-touch-icon.png"
+  },
+  "seed-refero": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://refero.design/apple-icon-180x180.png"
+  },
+  "seed-remix-icon": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.remixicon.com/img/remixicon-logo.svg"
+  },
+  "seed-resend": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://resend.com/static/favicons/favicon-marketing@180x180.png?v=1"
+  },
+  "seed-rive": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://framerusercontent.com/images/FSsYG2seqqLjyfBuDVWltK1xYs.png"
+  },
+  "seed-saas-landing-page": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://saaslandingpage.com/wp-content/themes/saaslandingpage/dist/images/apple-touch-icon.png"
+  },
+  "seed-savee": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://st.savee-cdn.com/favicons/apple-icon-180x180.png"
+  },
+  "seed-schema-org": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://schema.org/docs/favicon.ico"
+  },
+  "seed-search-central": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/developers/images/touchicon-180-new.png"
+  },
+  "seed-shadcn": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://ui.shadcn.com/apple-touch-icon.png"
+  },
+  "seed-shadergradient": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://framerusercontent.com/images/ddKsbSCnuwitwNKu4sRpXTfamkk.png"
+  },
+  "seed-shots": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://shots.so/image/apple-touch-icon.png"
+  },
+  "seed-sketchfab": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://static.sketchfab.com/static/builds/web/dist/static/assets/images/favicon/e59d7f2ff579bbf9d20771b3d4d8c6a7-v2.png"
+  },
+  "seed-smashing": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://www.smashingmagazine.com/images/favicon/favicon.svg"
+  },
+  "seed-spline": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://spline.design/images/icon_favicon32x32.png"
+  },
+  "seed-squoosh": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://squoosh.app/c/icon-large-maskable-c2078ced.png"
+  },
+  "seed-stackblitz": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://stackblitz.com/_astro/favicon.svg"
+  },
+  "seed-stitch": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.gstatic.com/labs-code/stitch/favicon-512x512.png"
+  },
+  "seed-storybook": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://storybook.js.org/icon.svg"
+  },
+  "seed-stripe": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg"
+  },
+  "seed-stripe-docs": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://b.stripecdn.com/docs-statics-srv/assets/921608d6a923bcf8ba2e6f94c712c4dc.svg"
+  },
+  "seed-supabase": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://supabase.com/dashboard/favicon/apple-icon-180x180.png"
+  },
+  "seed-tabler-icons": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://tabler.io/favicon.ico?favicon.1wwitlnk8ws_k.ico"
+  },
+  "seed-tailwind": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://tailwindcss.com/favicons/apple-touch-icon.png?v=4"
+  },
+  "seed-tanstack": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://tanstack.com/favicon-light.svg"
+  },
+  "seed-three-examples": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://threejs.org/files/favicon_white.ico"
+  },
+  "seed-twentyfirst": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://21st.dev/apple-touch-icon.png"
+  },
+  "seed-type-scale": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://typescale.com/wp-content/themes/typescale/favicon/favicon.ico?ver=1.2.49"
+  },
+  "seed-typewolf": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.typewolf.com/apple-touch-icon.png"
+  },
+  "seed-ui-patterns": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://ui-patterns.com/assets/images/favicon-big.png"
+  },
+  "seed-uiverse": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://uiverse.io/apple-touch-icon.png"
+  },
+  "seed-undraw": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://undraw.co/apple-touch-icon.png"
+  },
+  "seed-unicorn-studio": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://www.unicorn.studio/favicon.png"
+  },
+  "seed-unsplash": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://unsplash.com/apple-touch-icon.png"
+  },
+  "seed-untitled-ui": {
+    "ext": "webp",
+    "plate": "dark",
+    "source": "https://cdn.prod.website-files.com/636496d3f0ebfdaba9784655/67088485a5dd10fa877ae7db_favicon-256px.png"
+  },
+  "seed-utopia": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://utopia.fyi/apple-touch-icon.png"
+  },
+  "seed-v0": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://v0.app/assets/apple-icon.png"
+  },
+  "seed-vercel": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-256x256.png"
+  },
+  "seed-vite": {
+    "ext": "svg",
+    "plate": "light",
+    "source": "https://vite.dev/logo-without-border.svg"
+  },
+  "seed-wave": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://wave.webaim.org/favicon.ico"
+  },
+  "seed-web-dev": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://www.gstatic.com/devrel-devsite/prod/vc11e4c9d4c060345ba98585d538d4546e842f4a6ee5c5f9e85be4bd345767217/web/images/touchicon-180.png"
+  },
+  "seed-webaim-contrast": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://webaim.org/media/favicon.ico"
+  },
+  "seed-webflow": {
+    "ext": "webp",
+    "plate": "light",
+    "source": "https://cdn.prod.website-files.com/686294e263eb7e215bd232f7/686d53d0446d4237b2f38c5f_webclip.png"
+  }
+}

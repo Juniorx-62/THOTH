@@ -4,6 +4,7 @@ import { createPersistentStore, useStore } from '../store'
 import type { Reference } from '../types'
 import { addedReferenceIds, referenceSeed } from '../seed/references'
 import { removeFavoritesFor } from './favorites'
+import { isReferenceLogo } from '~/features/inspiration/logo'
 import { createId, isValidUrl, nowIso } from '~/lib/utils'
 
 interface ReferencesState {
@@ -12,7 +13,7 @@ interface ReferencesState {
 
 export const referencesStore = createPersistentStore<ReferencesState>({
   key: 'references',
-  version: 4,
+  version: 5,
   initial: () => ({ items: referenceSeed() }),
   migrate: (data, from) => {
     const items = (data as ReferencesState)?.items
@@ -24,13 +25,13 @@ export const referencesStore = createPersistentStore<ReferencesState>({
         .map((r) => {
           const img = r.image as Reference['image'] | undefined
           const okImage = img && ((img.kind === 'asset' && typeof img.assetId === 'string') || (img.kind === 'url' && typeof img.src === 'string' && isValidUrl(img.src)))
-          if (okImage || !img) return r
-          const { image: _drop, ...rest } = r
-          return rest
+          const base = okImage || !img ? r : (({ image: _drop, ...rest }) => rest)(r)
+          // Version 5 added `logo`: keep a valid one, drop anything else (data from outside).
+          return base.logo === undefined || isReferenceLogo(base.logo) ? base : (({ logo: _l, ...rest }) => rest)(base)
         })
     // Versions 2 to 4 brought a larger starter list. A list saved before them gets the new ones once, at the end,
     // and never again: what the person deleted stays deleted.
-    if (from < 4) {
+    if (from < 4) {  // versions 2 to 4 only; 5 added the logo field and needs no new items
       const want = addedReferenceIds(from)
       const have = new Set(kept.map((r) => r.id))
       const added = referenceSeed().filter((r) => want.has(r.id) && !have.has(r.id))

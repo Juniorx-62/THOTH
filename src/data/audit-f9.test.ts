@@ -16,14 +16,24 @@ const { contrastRatio, contrastGrade } = await import('../lib/color')
 const ref = (over: Record<string, unknown>) => ({ id: 'r1', title: 'T', url: 'https://example.com', tags: [], category: 'c', description: '', notes: '', createdAt: '', updatedAt: '', ...over })
 
 test('referência com endereço que não é http(s) é descartada ao ler dados de fora', () => {
-  const out = referencesStore.accept({ items: [ref({}), ref({ id: 'r2', url: 'javascript:alert(1)' }), ref({ id: 'r3', url: 'data:text/html,x' })] }, 1)
+  const out = referencesStore.accept({ items: [ref({}), ref({ id: 'r2', url: 'javascript:alert(1)' }), ref({ id: 'r3', url: 'data:text/html,x' })] }, 2)
   assert.deepEqual(out?.items.map((r) => r.id), ['r1'])
 })
 
 test('imagem por endereço só vale se for http(s); data: e javascript: são removidos', () => {
-  const out = referencesStore.accept({ items: [ref({ image: { kind: 'url', src: 'javascript:alert(1)' } }), ref({ id: 'r2', image: { kind: 'url', src: 'https://a.com/x.png' } })] }, 1)
+  const out = referencesStore.accept({ items: [ref({ image: { kind: 'url', src: 'javascript:alert(1)' } }), ref({ id: 'r2', image: { kind: 'url', src: 'https://a.com/x.png' } })] }, 2)
   assert.equal(out?.items[0].image, undefined)
   assert.deepEqual(out?.items[1].image, { kind: 'url', src: 'https://a.com/x.png' })
+})
+
+test('lista salva na versão 1 recebe as referências novas uma vez; na versão 2 nada é acrescentado', () => {
+  const old = referencesStore.accept({ items: [ref({ id: 'minha' })] }, 1)
+  const ids = old?.items.map((r) => r.id) ?? []
+  assert.ok(ids.includes('minha'), 'o que a pessoa salvou continua')
+  assert.ok(ids.includes('seed-three-examples') && ids.includes('seed-mobbin'), 'as novas entram')
+  assert.equal(new Set(ids).size, ids.length, 'sem repetição')
+  const again = referencesStore.accept({ items: [ref({ id: 'minha' })] }, 2)
+  assert.deepEqual(again?.items.map((r) => r.id), ['minha'])
 })
 
 test('configurações com valores inválidos voltam ao padrão, campo a campo', () => {

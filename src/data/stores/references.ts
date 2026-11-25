@@ -12,7 +12,7 @@ interface ReferencesState {
 
 export const referencesStore = createPersistentStore<ReferencesState>({
   key: 'references',
-  version: 3,
+  version: 4,
   initial: () => ({ items: referenceSeed() }),
   migrate: (data, from) => {
     const items = (data as ReferencesState)?.items
@@ -28,9 +28,9 @@ export const referencesStore = createPersistentStore<ReferencesState>({
           const { image: _drop, ...rest } = r
           return rest
         })
-    // Versions 2 and 3 brought a larger starter list. A list saved before them gets the new ones once, at the end,
+    // Versions 2 to 4 brought a larger starter list. A list saved before them gets the new ones once, at the end,
     // and never again: what the person deleted stays deleted.
-    if (from < 3) {
+    if (from < 4) {
       const want = addedReferenceIds(from)
       const have = new Set(kept.map((r) => r.id))
       const added = referenceSeed().filter((r) => want.has(r.id) && !have.has(r.id))

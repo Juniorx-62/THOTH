@@ -16,12 +16,12 @@ const { contrastRatio, contrastGrade } = await import('../lib/color')
 const ref = (over: Record<string, unknown>) => ({ id: 'r1', title: 'T', url: 'https://example.com', tags: [], category: 'c', description: '', notes: '', createdAt: '', updatedAt: '', ...over })
 
 test('referência com endereço que não é http(s) é descartada ao ler dados de fora', () => {
-  const out = referencesStore.accept({ items: [ref({}), ref({ id: 'r2', url: 'javascript:alert(1)' }), ref({ id: 'r3', url: 'data:text/html,x' })] }, 3)
+  const out = referencesStore.accept({ items: [ref({}), ref({ id: 'r2', url: 'javascript:alert(1)' }), ref({ id: 'r3', url: 'data:text/html,x' })] }, 4)
   assert.deepEqual(out?.items.map((r) => r.id), ['r1'])
 })
 
 test('imagem por endereço só vale se for http(s); data: e javascript: são removidos', () => {
-  const out = referencesStore.accept({ items: [ref({ image: { kind: 'url', src: 'javascript:alert(1)' } }), ref({ id: 'r2', image: { kind: 'url', src: 'https://a.com/x.png' } })] }, 3)
+  const out = referencesStore.accept({ items: [ref({ image: { kind: 'url', src: 'javascript:alert(1)' } }), ref({ id: 'r2', image: { kind: 'url', src: 'https://a.com/x.png' } })] }, 4)
   assert.equal(out?.items[0].image, undefined)
   assert.deepEqual(out?.items[1].image, { kind: 'url', src: 'https://a.com/x.png' })
 })
@@ -29,11 +29,11 @@ test('imagem por endereço só vale se for http(s); data: e javascript: são rem
 test('lista salva numa versão antiga recebe só as referências que ainda não viu, uma vez', () => {
   const ids = (v: number) => referencesStore.accept({ items: [ref({ id: 'minha' })] }, v)?.items.map((r) => r.id) ?? []
   const v1 = ids(1)
-  const v2 = ids(2)
-  assert.ok(v1.includes('minha') && v1.includes('seed-three-examples') && v1.includes('seed-lucide'), 'da versão 1 vêm as duas levas')
-  assert.ok(v2.includes('seed-lucide') && !v2.includes('seed-three-examples'), 'da versão 2 vem só a terceira leva')
+  const v3 = ids(3)
+  assert.ok(v1.includes('minha') && v1.includes('seed-three-examples') && v1.includes('seed-lucide') && v1.includes('seed-open-design'), 'da versão 1 vêm todas as levas')
+  assert.ok(v3.includes('seed-open-design') && !v3.includes('seed-lucide'), 'da versão 3 vem só a quarta leva')
   assert.equal(new Set(v1).size, v1.length, 'sem repetição')
-  assert.deepEqual(ids(3), ['minha'], 'na versão atual nada é acrescentado')
+  assert.deepEqual(ids(4), ['minha'], 'na versão atual nada é acrescentado')
 })
 
 test('configurações com valores inválidos voltam ao padrão, campo a campo', () => {

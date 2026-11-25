@@ -6,6 +6,8 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
 import { DataStatesGuide } from '~/features/guides/DataStatesGuide'
 import { FeedbackGuide } from '~/features/guides/FeedbackGuide'
+import { TextGuide } from '~/features/guides/TextGuide'
+import { textGuides } from '~/features/guides/text-guides'
 import { UseInProjectGuide } from '~/features/guides/UseInProjectGuide'
 import { guideHead } from '~/features/seo/page-heads'
 
@@ -36,7 +38,7 @@ function GuideDetail() {
           ))}
         </div>
       </PageHeader>
-      {guide.id === 'use-in-project' ? <UseInProjectGuide /> : guide.id === 'feedback-hierarchy' ? <FeedbackGuide /> : <DataStatesGuide />}
+      {guide.id in textGuides ? <TextGuide id={guide.id} /> : guide.id === 'use-in-project' ? <UseInProjectGuide /> : guide.id === 'feedback-hierarchy' ? <FeedbackGuide /> : <DataStatesGuide />}
 
       <RelatedItems title="Componentes usados neste guia" items={parts.map((c) => ({ href: `/components/${c.id}`, name: c.name }))} />
 

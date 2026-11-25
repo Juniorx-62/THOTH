@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, CheckListIcon, Layers01Icon, Rocket01Icon } from '@hugeicons/core-free-icons'
+import { Archive01Icon, ArrowRight02Icon, CheckListIcon, Layers01Icon, Motion02Icon, Rocket01Icon } from '@hugeicons/core-free-icons'
 import { guides } from '~/catalog/guides'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
@@ -12,7 +12,7 @@ export const Route = createFileRoute('/guides/')({
   component: GuidesPage,
 })
 
-const icons = { 'use-in-project': Rocket01Icon, 'feedback-hierarchy': Layers01Icon, 'data-states': CheckListIcon }
+const icons = { 'use-in-project': Rocket01Icon, 'feedback-hierarchy': Layers01Icon, 'data-states': CheckListIcon, 'avaliar-uma-peca': CheckListIcon, 'animacoes-css-waapi-motion': Motion02Icon, 'memoria-e-continuidade': Archive01Icon }
 
 function GuidesPage() {
   return (

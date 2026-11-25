@@ -1,26 +1,32 @@
 /**
- * Modelos de site: sites inteiros montados com as seções do catálogo de
- * Modelos de tela. Cada modelo é uma ordem de seções (ids de `layouts`) mais o
- * briefing que um desenvolvedor precisa para construir aquele tipo de site:
- * mapa de páginas, tom, o que medir e o que não esquecer.
+ * Modelos de site: réplicas de templates e sites reais. Cada modelo é um site
+ * inteiro escrito à mão no THOTH que reproduz a estrutura, o ritmo, a escala
+ * tipográfica e o comportamento de um original identificado em `reference`.
+ * Não há código, texto, logotipo nem imagem do original: só o desenho e o
+ * comportamento, com texto em português e fotos de `public/fotos`.
  */
 import type { ComponentType } from 'react'
-import Cais from './authored/Cais'
-import Basis from './authored/Basis'
-import Volta from './authored/Volta'
-import Fluxo from './authored/Fluxo'
-import Nimbo from './authored/Nimbo'
-import Lume from './authored/Lume'
-import CasaAurora from './authored/CasaAurora'
-import Margem from './authored/Margem'
-import Pulso from './authored/Pulso'
-import ConfSul from './authored/ConfSul'
-import Alicerce from './authored/Alicerce'
-import Trilha from './authored/Trilha'
-import Pipe from './authored/Pipe'
-import CasaPao from './authored/CasaPao'
-import MareViva from './authored/MareViva'
-import Vila from './authored/Vila'
+import Sorriso from './authored/Sorriso'
+import Assinatura from './authored/Assinatura'
+import Brisa from './authored/Brisa'
+import Zenite from './authored/Zenite'
+import Mosaico from './authored/Mosaico'
+import Funil from './authored/Funil'
+import Plano from './authored/Plano'
+import Prancha from './authored/Prancha'
+import Rolo from './authored/Rolo'
+import Planta from './authored/Planta'
+import Prensa from './authored/Prensa'
+import Pluma from './authored/Pluma'
+
+export interface SiteReference {
+  /** Nome do original replicado. */
+  name: string
+  /** Endereço público do original (a demonstração ou a página do template). */
+  url: string
+  /** Onde o original foi estudado e o que foi medido. */
+  note: string
+}
 
 export interface SiteTemplate {
   id: string
@@ -28,12 +34,16 @@ export interface SiteTemplate {
   segment: string
   description: string
   tags: string[]
-  /** Ids de seções de `layouts`, de cima para baixo. Vazio num site autoral (que tem `Component`). */
+  /** Ids de seções de `layouts`, de cima para baixo. Vazio numa réplica (que tem `Component`). */
   sections: string[]
-  /** Site autoral: um site inteiro escrito à mão, com direção de arte, texto e fotos próprios. */
+  /** Site inteiro escrito à mão. */
   Component?: ComponentType
-  /** Prompt escrito à mão para replicar um site autoral. */
+  /** Prompt para replicar a réplica; montado por `replica()`. */
   prompt?: string
+  /** O original identificável que o modelo replica. */
+  reference?: SiteReference
+  /** Seções de uma réplica, de cima para baixo (a lista da página do modelo). */
+  outline?: string[]
   /** Páginas que o site completo costuma ter. */
   pages: string[]
   /** Seções das páginas internas, por nome de página (a primeira, "Início", usa `sections`). Menu e rodapé são acrescentados. */
@@ -51,374 +61,225 @@ const common = [
   'Título, descrição e imagem de compartilhamento por página',
 ]
 
-const authored: SiteTemplate[] = [
-  {
-    id: 'cais-viagens',
-    name: 'Cais · agência de viagens',
-    segment: 'Viagens',
-    description: 'Site editorial de uma agência de viagens: fotos grandes, destinos com preço, método de trabalho, depoimentos e perguntas.',
-    tags: ['viagens', 'editorial', 'fotos', 'agência', 'autoral'],
+interface ReplicaInput {
+  id: string
+  name: string
+  segment: string
+  description: string
+  tags: string[]
+  Component: ComponentType
+  reference: SiteReference
+  direction: string
+  outline: string[]
+  /** Comportamentos que o original tem e a réplica reproduz. */
+  behaviors: string[]
+  /** Fotos de `public/fotos` usadas, ou `ilustração própria`. */
+  images: string
+  checklist: string[]
+  pages?: string[]
+}
+
+/** Monta o modelo e o prompt de uma réplica a partir dos mesmos dados que a página mostra. */
+function replica(i: ReplicaInput): SiteTemplate {
+  const prompt = [
+    `Construa, em React 19 + TypeScript + Tailwind CSS 4, uma página no estilo de "${i.reference.name}" (${i.reference.url}): ${i.description}`,
+    `\nReplique o desenho e o comportamento, nunca o código, o texto, o logotipo nem as imagens do original. Escreva textos próprios em português do Brasil, específicos do assunto e sem "Lorem ipsum".`,
+    `\n## Direção visual\n${i.direction}`,
+    `\n## Estrutura, de cima para baixo\n${i.outline.map((s, n) => `${n + 1}. ${s}`).join('\n')}`,
+    `\n## Comportamento\n${i.behaviors.map((b) => `- ${b}`).join('\n')}`,
+    `\n## Imagens\n${i.images}`,
+    '\n## Requisitos técnicos\n- Responsivo de 375 a 1440 px com container queries e sem rolagem lateral.\n- Acessibilidade: landmarks, um único h1, foco visível, teclado completo, contraste AA e `prefers-reduced-motion` respeitado (sem movimento, mostre o estado final).\n- Componentes pequenos, sem dependências além de React e, se precisar de movimento, `motion/react`.',
+    `\n## Antes de terminar, confira\n${[...i.checklist, ...common].map((c) => `- [ ] ${c}`).join('\n')}`,
+  ].join('\n')
+  return {
+    id: i.id,
+    name: i.name,
+    segment: i.segment,
+    description: i.description,
+    tags: [...i.tags, 'réplica'],
     sections: [],
-    Component: Cais,
-    pages: ['Início'],
-    direction: 'Editorial e quente: papel claro, tinta quase preta e um único acento terracota. Fotos grandes, títulos em duas camadas e texto específico do assunto.',
-    checklist: ['Preço e o que está incluso à vista', 'Foto de cada destino com texto alternativo', 'Alternativa para dia de chuva em cada roteiro', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, o site de uma agência de viagens autoral chamada "Cais", numa única página com rolagem.
-
-Direção de arte: editorial e quente. Fundo papel (#f3eee4), tinta quase preta (#1b1a17), cinza quente para texto secundário (#7a7468) e um único acento terracota (#c2512b). Cantos bem arredondados, fotos grandes, títulos em duas camadas (frase firme em tinta, continuação em cinza). Sem gradientes.
-
-Estrutura: barra flutuante em forma de pílula no topo; abertura com foto larga e título "Viagens que começam antes de você sair de casa."; "Destinos" (5 cards com foto, estado, dias, preço "a partir de" e uma frase de contexto); seção escura "Como planejamos" em 3 passos numerados; tabela de preços acessível (caption, th scope); 3 depoimentos com foto e destino; perguntas em <details>; rodapé escuro com e-mail e WhatsApp.
-
-Movimento: revelar cada bloco com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion. Fotos com zoom leve no hover.
-
-Texto em português do Brasil, específico (preços, regras de cancelamento, tamanho de grupo), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
-  },
-  {
-    id: 'basis-camisetas',
-    name: 'Basis · loja de uma camiseta',
-    segment: 'Comércio',
-    description: 'Página de produto de uma marca de camisetas: galeria que troca com a cor, tamanhos, ficha técnica, medidas e avaliações.',
-    tags: ['loja', 'produto', 'camiseta', 'seletor de cor', 'autoral'],
-    sections: [],
-    Component: Basis,
-    pages: ['Início'],
-    direction: 'Produto em primeiro lugar: fundo quase branco, preto absoluto e nenhuma cor de interface além das cores da própria camiseta.',
-    checklist: ['Foto muda com a cor e o nome da cor aparece', 'Tabela de medidas com a linha do tamanho escolhido em destaque', 'Frete, troca e prazo antes do botão de compra', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, a página de produto de uma marca de camisetas chamada "Basis", que vende um único modelo em quatro cores.
-
-Direção de arte: o produto em primeiro lugar. Fundo quase branco (#f7f6f2), preto absoluto (#0c0c0c), cinza quente para texto secundário (#6b6a66). Nenhuma cor de interface: as únicas cores são as da própria camiseta (areia, azul-anil, cinza, verde-musgo).
-
-Estrutura: cabeçalho simples (marca em caixa alta com espaçamento, 4 links, sacola); duas colunas: galeria de 3 fotos (uma grande e duas menores) e coluna de compra fixa ao rolar, com título "Uma camiseta. Bem feita.", preço com parcelamento, seletor de cor (radio com círculos), seletor de tamanho (PP a GG), botão "Adicionar à sacola" que repete cor e tamanho, e três linhas de frete e troca. Ao trocar a cor, as 3 fotos e o nome da cor mudam. Seção escura "Ficha" em lista de definição (tecido, modelagem, costura, lavagem, origem). Tabela de medidas acessível que destaca a linha do tamanho escolhido. Três avaliações e rodapé.
-
-Movimento: revelar blocos com fade e subida ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico e sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
-  },
-  {
-    id: 'volta-fone',
-    name: 'Volta · lançamento de um fone',
-    segment: 'Produto',
-    description: 'Página de pré-venda de um fone de ouvido: abertura em foto de produto, números grandes, recursos em duas colunas, preços e perguntas.',
-    tags: ['lançamento', 'produto', 'escuro', 'pré-venda', 'autoral'],
-    sections: [],
-    Component: Volta,
-    pages: ['Início'],
-    direction: 'Escuro e de produto: fundo preto, uma única cor viva (amarelo) que vem da própria foto, números grandes e blocos que entram com a rolagem.',
-    checklist: ['Prazo e regra de cobrança da pré-venda explícitos', 'Garantia e devolução descritas', 'Números com a condição de medição', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, a página de lançamento (pré-venda) de um fone de ouvido chamado "Volta One".
-
-Direção de arte: escura e de produto. Fundo #08080a, painéis #111114, linhas rgba(255,255,255,.1), texto secundário rgba(255,255,255,.62) e uma única cor viva, amarelo #facc15, usada em números, rótulos e no botão principal. Fotos de produto de ponta a ponta com cantos bem arredondados.
-
-Estrutura: cabeçalho com marca "Volta." e botão "Pré-venda"; abertura centralizada com rótulo, título "Silêncio, com volume." em duas camadas, texto, dois botões e uma foto larga do fone cortada na base; quatro números grandes (40 h, −38 dB, 248 g, 5 min) com legenda; dois blocos de recurso em duas colunas (foto e texto, invertendo o lado); seção de painel com dois cartões de preço (o da edição limitada com borda amarela); perguntas em <details>; rodapé.
-
-Movimento: revelar blocos com fade e subida ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico (bateria, garantia, prazo de entrega), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries.`,
-  },
-  {
-    id: 'saas-produto',
-    name: 'Fluxo · relatórios financeiros',
-    segment: 'Software',
-    description: 'Site de um produto por assinatura: a interface do produto desenhada na abertura, recursos em grade assimétrica, preços com troca mensal e anual.',
-    tags: ['saas', 'produto', 'preços', 'autoral'],
-    sections: [],
-    Component: Fluxo,
-    pages: ['Início'],
-    direction: 'Azul-noite com um halo de luz atrás do produto; a própria interface desenhada na abertura; grade de recursos assimétrica.',
-    checklist: ['Preço visível, com a troca mensal e anual funcionando', 'Segurança dos dados explicada antes do cadastro', 'Número de clientes e prazo de teste sem exagero', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de um produto por assinatura: a interface do produto desenhada na abertura, recursos em grade assimétrica, preços com troca mensal e anual.
-
-Direção de arte: Fundo azul-noite (#060a18), painéis #0d1326, azul (#6d8bff) e menta (#5eead4) como únicas cores vivas, halo de luz desfocado atrás do produto.
-
-Estrutura: barra com marca e botão de teste; abertura centralizada com selo, título "O fechamento do mês, sem planilha." e a interface do produto desenhada em CSS (barra lateral, três indicadores e gráfico de barras); grade de 4 recursos em duas larguras alternadas; faixa de 3 números; três planos de preço; perguntas em <details>; rodapé.
-
-Interação: troca mensal/anual que recalcula o preço (anual = 10 meses) e mostra o valor cobrado por ano.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'lancamento-lista-espera',
-    name: 'Nimbo · lista de espera',
-    segment: 'Software',
-    description: 'Página de pré-lançamento: foto de céu noturno em tela cheia, um campo de e-mail que valida e confirma no lugar, com posição na fila.',
-    tags: ['lista de espera', 'pré-lançamento', 'cadastro', 'autoral'],
-    sections: [],
-    Component: Nimbo,
-    pages: ['Início'],
-    direction: 'Uma foto de céu noturno em tela cheia, texto centralizado e um único campo. Nada compete com o cadastro.',
-    checklist: ['Validação do e-mail com mensagem clara e foco no erro', 'Confirmação por e-mail (dupla) e opção de sair da lista', 'Consentimento de LGPD junto ao campo', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, página de pré-lançamento: foto de céu noturno em tela cheia, um campo de e-mail que valida e confirma no lugar, com posição na fila.
-
-Direção de arte: Foto de aurora sobre montanhas em tela cheia, com degradê escuro, texto claro (#f4f6ff) e vidro fosco nos cartões.
-
-Estrutura: barra com marca em caixa alta e contador de pessoas na fila; abertura centralizada com título "O caderno que organiza sozinho." e formulário; três cartões de promessas; rodapé mínimo.
-
-Interação: formulário que valida o e-mail (erro com role="alert") e troca por um cartão de confirmação com a posição na fila.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'agencia-portfolio',
-    name: 'Lume · estúdio de design',
-    segment: 'Serviços',
-    description: 'Portfólio de um estúdio: título gigante, trabalhos em fotos de ponta a ponta com filtro por tipo, serviços numerados e contato em letras grandes.',
-    tags: ['portfólio', 'agência', 'projetos', 'autoral'],
-    sections: [],
-    Component: Lume,
-    pages: ['Início'],
-    direction: 'Tipografia gigante em preto sobre off-white, o trabalho em fotos de ponta a ponta, lista de serviços numerada e filtro de projetos que filtra de verdade.',
-    checklist: ['Cada projeto com problema, resultado e ano', 'Filtro por tipo de trabalho com estado visível', 'E-mail de contato em destaque no rodapé', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, portfólio de um estúdio: título gigante, trabalhos em fotos de ponta a ponta com filtro por tipo, serviços numerados e contato em letras grandes.
-
-Direção de arte: Off-white (#ecebe6) e preto (#0d0d0d), cinza quente para texto secundário, nenhuma cor de acento; títulos com tracking negativo.
-
-Estrutura: barra com marca e botão; título gigante "Design que se faz notar."; grade de 6 projetos em fotos com nome, tipo, ano e resumo; seção escura de 3 serviços numerados; depoimento grande; rodapé escuro com e-mail em letras enormes.
-
-Interação: filtro por tipo de trabalho (Tudo, Marca, Site, Movimento) que filtra a grade e atualiza a contagem.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'loja-virtual',
-    name: 'Casa Aurora · loja de objetos',
-    segment: 'Comércio',
-    description: 'Loja de objetos para casa e dia a dia: barra de avisos, coleções, filtro por categoria e uma sacola que soma de verdade.',
-    tags: ['loja', 'produtos', 'sacola', 'autoral'],
-    sections: [],
-    Component: CasaAurora,
-    pages: ['Início'],
-    direction: 'Bege quente, terracota e preto; fotos de produto em quadros iguais; filtro por categoria e sacola que soma de verdade.',
-    checklist: ['Frete e troca visíveis antes da compra', 'Sacola com contagem e total atualizados', 'Preço formatado em reais e estados de foco nos botões', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, loja de objetos para casa e dia a dia: barra de avisos, coleções, filtro por categoria e uma sacola que soma de verdade.
-
-Direção de arte: Fundo bege (#f2ece2), tinta (#231f1a), terracota (#b4532a) como acento, cantos arredondados nas fotos.
-
-Estrutura: barra de avisos escura (frete grátis, desconto no Pix); cabeçalho com marca, links e sacola com total; abertura em duas colunas (texto e foto); quatro coleções em fotos; a loja com filtro e quatro produtos; faixa escura de três garantias; rodapé.
-
-Interação: filtro por categoria e botão "Adicionar à sacola" que incrementa a quantidade e soma o total no cabeçalho.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'blog-publicacao',
-    name: 'Margem · revista digital',
-    segment: 'Conteúdo',
-    description: 'Revista digital de viagens e cultura: matéria de capa, mais lidas, leituras com filtro por assunto, botão de guardar e carta semanal.',
-    tags: ['blog', 'revista', 'editorial', 'autoral'],
-    sections: [],
-    Component: Margem,
-    pages: ['Início'],
-    direction: 'Papel quente, tinta escura e títulos serifados grandes; matéria de capa, lista de leitura com filtro e botão de guardar que conta de verdade.',
-    checklist: ['Tempo de leitura, autor e assunto em cada matéria', 'Filtro por assunto e lista de leitura funcionando', 'Assinatura da carta com campo de e-mail rotulado', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, revista digital de viagens e cultura: matéria de capa, mais lidas, leituras com filtro por assunto, botão de guardar e carta semanal.
-
-Direção de arte: Papel (#f4efe6), tinta (#1c1a17), vermelho-tijolo (#a8321f) só nos rótulos; títulos em serifa (Georgia) e interface em sem-serifa.
-
-Estrutura: cabeçalho de jornal com data, nome grande e seções; matéria de capa com foto 16:10 e lista "mais lidas" numerada ao lado; leituras em duas colunas com miniatura quadrada; faixa escura da carta semanal; rodapé.
-
-Interação: filtro por assunto, botão "Guardar" que alterna e atualiza a contagem da lista de leitura no cabeçalho.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'aplicativo-mobile',
-    name: 'Pulso · aplicativo de corrida',
-    segment: 'Software',
-    description: 'Página de um aplicativo de corrida: celular desenhado em CSS que troca de tela, recursos, avaliações e perguntas.',
-    tags: ['aplicativo', 'celular', 'download', 'autoral'],
-    sections: [],
-    Component: Pulso,
-    pages: ['Início'],
-    direction: 'Creme com verde-limão e tinta quase preta; o celular desenhado em CSS é o protagonista e troca de tela de verdade.',
-    checklist: ['Selos das lojas acima da dobra', 'Nota média e número de avaliações visíveis', 'Plano gratuito e preço do plano pago explícitos', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, página de um aplicativo de corrida: celular desenhado em CSS que troca de tela, recursos, avaliações e perguntas.
-
-Direção de arte: Creme (#f6f4ec), tinta (#121510), verde-limão (#c8f03c) como acento; cantos muito arredondados.
-
-Estrutura: barra com marca e botão baixar; abertura em duas colunas (título "Corra mais longe, sem pensar no plano.", selos das lojas) e um celular desenhado em CSS; seção escura de 3 recursos; 2 avaliações com foto; perguntas; rodapé.
-
-Interação: o celular tem três abas (Hoje, Semana, Plano) que trocam o conteúdo da tela e a barra de progresso.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'comunidade-evento',
-    name: 'Conf Sul · conferência',
-    segment: 'Eventos',
-    description: 'Site de uma conferência: abertura em foto noturna, programação com troca de dia e de trilha, palestrantes e três ingressos.',
-    tags: ['evento', 'conferência', 'programação', 'autoral'],
-    sections: [],
-    Component: ConfSul,
-    pages: ['Início'],
-    direction: 'Noturna: foto de rua com neon em tela cheia, magenta e ciano sobre preto; programação com troca de dia e de trilha.',
-    checklist: ['Data, cidade e vagas restantes juntas na abertura', 'Programação filtrável por dia e trilha', 'Acessibilidade e código de conduta descritos', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma conferência: abertura em foto noturna, programação com troca de dia e de trilha, palestrantes e três ingressos.
-
-Direção de arte: Fundo preto (#07060d), painéis #100e1a, magenta (#ff3d9a) e ciano (#38e1ff) como únicas cores vivas; foto de Tóquio com neon.
-
-Estrutura: abertura com foto noturna, título "Design e tecnologia, depois do pôr do sol." e contagem de vagas; programação em lista por horário; quatro palestrantes com foto; três ingressos; perguntas; rodapé.
-
-Interação: botões de dia e de trilha que filtram a programação, com estado vazio.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'institucional-carreiras',
-    name: 'Alicerce · construtora e vagas',
-    segment: 'Empresa',
-    description: 'Site institucional de uma construtora: números, valores, e uma lista de vagas com filtro por área e detalhes que abrem.',
-    tags: ['institucional', 'vagas', 'carreiras', 'autoral'],
-    sections: [],
-    Component: Alicerce,
-    pages: ['Início'],
-    direction: 'Institucional e sólido: concreto claro com azul-petróleo, tipografia firme, números grandes e vagas com filtro por área.',
-    checklist: ['Faixa salarial ou benefícios das vagas', 'Filtro por área e detalhes acessíveis por teclado', 'Dados legais e contato de imprensa no rodapé', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site institucional de uma construtora: números, valores, e uma lista de vagas com filtro por área e detalhes que abrem.
-
-Direção de arte: Concreto claro (#eceeed), tinta (#0f1c20), azul-petróleo (#0e5a66); cantos retos, sem arredondamento.
-
-Estrutura: barra com marca e botão; abertura com título "Construímos para durar mais do que o financiamento." e foto de fachada; quatro números; três regras com foto; seção escura de vagas; rodapé.
-
-Interação: filtro por área e cada vaga abre os detalhes com botão de candidatura (aria-expanded).
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'curso-online',
-    name: 'Trilha · curso online',
-    segment: 'Educação',
-    description: 'Página de venda de um curso: currículo em módulos que abrem, professores com rosto e cartão de matrícula fixo com parcelamento ajustável.',
-    tags: ['curso', 'educação', 'matrícula', 'autoral'],
-    sections: [],
-    Component: Trilha,
-    pages: ['Início'],
-    direction: 'Papel azulado, tinta marinho e um laranja de destaque; currículo em módulos que abrem e cartão de matrícula fixo ao lado.',
-    checklist: ['Currículo completo e carga horária visíveis', 'Garantia e política de reembolso claras', 'Parcelamento e preço à vista sem letra miúda', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, página de venda de um curso: currículo em módulos que abrem, professores com rosto e cartão de matrícula fixo com parcelamento ajustável.
-
-Direção de arte: Papel azulado (#f1f4fa), tinta (#121a33), laranja (#ff6a2b) como acento.
-
-Estrutura: barra com marca; coluna principal com selo da turma, título "Design de interfaces, do zero ao primeiro portfólio.", currículo em 4 módulos, professores, depoimentos e perguntas; coluna lateral fixa com o cartão de matrícula.
-
-Interação: módulos do currículo que abrem e um controle de parcelas que recalcula o valor mensal.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'produto-desenvolvedores',
-    name: 'Pipe · API de e-mail',
-    segment: 'Software',
-    description: 'Site de uma API de e-mail: código em abas de linguagem com botão de copiar, calculadora de preço por volume e changelog.',
-    tags: ['api', 'desenvolvedores', 'código', 'autoral'],
-    sections: [],
-    Component: Pipe,
-    pages: ['Início'],
-    direction: 'Grafite com verde de terminal; o código é o protagonista: abas de linguagem, botão de copiar e calculadora de preço por volume.',
-    checklist: ['Exemplo de código que roda como está', 'Preço por volume calculável sem falar com vendas', 'Status e changelog acessíveis', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma API de e-mail: código em abas de linguagem com botão de copiar, calculadora de preço por volume e changelog.
-
-Direção de arte: Grafite (#0b0d0c), painéis #121513, verde de terminal (#4ade80); fonte monoespaçada nos números e no código.
-
-Estrutura: barra com marca em monoespaçada; abertura com título "E-mail transacional que simplesmente chega.", três números e um bloco de código; calculadora de preço; changelog em lista; perguntas; rodapé.
-
-Interação: abas de linguagem (curl, Node, Python) que trocam o código, botão copiar, e um controle de volume mensal que calcula o preço.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'restaurante',
-    name: 'Casa Pão · padaria e cafeteria',
-    segment: 'Gastronomia',
-    description: 'Site de uma padaria: fotos de comida, cardápio por categoria com preços, horários e reserva de mesa que valida e confirma.',
-    tags: ['padaria', 'cardápio', 'reserva', 'autoral'],
-    sections: [],
-    Component: CasaPao,
-    pages: ['Início'],
-    direction: 'Marrom-café e creme, título serifado grande, fotos de comida ocupando a página e cardápio por categoria com preços.',
-    checklist: ['Cardápio em texto com preços e atualizado', 'Horários e endereço à vista', 'Reserva com validação e confirmação no lugar', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma padaria: fotos de comida, cardápio por categoria com preços, horários e reserva de mesa que valida e confirma.
-
-Direção de arte: Creme (#f5ecdf), marrom-café (#2a1d14), crosta (#b8651b); títulos em serifa (Georgia).
-
-Estrutura: barra com marca; abertura com título "Pão quente, todo dia, às 6h30." e foto de pães em arco; seção escura de cardápio com abas; bloco da casa com foto e horários; cartão de reserva; rodapé.
-
-Interação: abas do cardápio (Pães, Cafés, Doces) e formulário de reserva que valida nome e horário e confirma no lugar.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'ong-causa',
-    name: 'Maré Viva · ONG do litoral',
-    segment: 'Causas',
-    description: 'Site de uma ONG: foto do mar em tela cheia, números de impacto, doação que explica o que cada valor paga e voluntariado.',
-    tags: ['ong', 'doação', 'impacto', 'autoral'],
-    sections: [],
-    Component: MareViva,
-    pages: ['Início'],
-    direction: 'Azul-marinho e turquesa sobre branco; fotos do mar em tela cheia; números de impacto com fonte e doação que explica o que cada valor paga.',
-    checklist: ['Prestação de contas e relatório publicados', 'Doação mensal ou única, com recibo', 'CNPJ e dados legais no rodapé', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma ONG: foto do mar em tela cheia, números de impacto, doação que explica o que cada valor paga e voluntariado.
-
-Direção de arte: Branco-azulado (#f4f9fa), marinho (#06232f), turquesa (#0a7c8f), coral (#ff6b4a) só nos botões de ação.
-
-Estrutura: abertura em foto de costa turquesa com título "O mar devolve o que a gente deixa nele."; quatro números de impacto; bloco escuro de doação; voluntariado com foto; transparência em perguntas; rodapé.
-
-Interação: escolha de frequência (todo mês, uma vez) e de valor, que mostra o que o valor paga e atualiza o texto do botão.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
-  {
-    id: 'clinica-saude',
-    name: 'Vila · clínica de saúde',
+    Component: i.Component,
+    reference: i.reference,
+    outline: i.outline,
+    pages: i.pages ?? ['Início'],
+    direction: i.direction,
+    checklist: [...i.checklist, ...common],
+    prompt,
+  }
+}
+
+const replicas: SiteTemplate[] = [
+  replica({
+    id: 'sorriso-odontologia',
+    name: 'Sorriso · clínica odontológica',
     segment: 'Saúde',
-    description: 'Site de uma clínica: especialidades com preço, equipe com registro profissional, convênios e agendamento que valida e confirma.',
-    tags: ['clínica', 'saúde', 'agendamento', 'autoral'],
-    sections: [],
-    Component: Vila,
-    pages: ['Início'],
-    direction: 'Calma e confiável: branco-gelo com verde-sálvia, tipografia amigável, rostos e registros profissionais e agendamento que valida.',
-    checklist: ['Registro profissional de cada profissional', 'Agendamento com validação e confirmação', 'Aviso de privacidade para dados de saúde (LGPD)', ...common],
-    prompt: `Construa, em React 19 + TypeScript + Tailwind CSS 4, site de uma clínica: especialidades com preço, equipe com registro profissional, convênios e agendamento que valida e confirma.
-
-Direção de arte: Branco-gelo (#f5f8f5), tinta (#17261f), verde-sálvia (#2f7d5b) e verde claro (#e3eee6).
-
-Estrutura: barra com marca; abertura com selo, título "Cuidado que começa ouvindo." e retrato; quatro especialidades com preço e convênios; equipe de três com CRM; três passos; cartão verde de agendamento; perguntas; rodapé.
-
-Interação: formulário de agendamento (especialidade, nome, telefone, dia) que valida e confirma no lugar.
-
-Movimento: revelar os blocos com fade e subida de 20 px ao entrar na tela, respeitando prefers-reduced-motion.
-
-Texto em português do Brasil, específico do assunto (preços, regras, nomes de verdade), sem "Lorem ipsum". Responsivo de 375 a 1440 px com container queries e sem rolagem lateral. Foco visível e uso completo pelo teclado.`,
-  },
+    description: 'Site de uma clínica odontológica: abertura só de tipografia, cuidados em cartões, equipe em retratos grandes sobre uma seção que escurece ao rolar, avaliações em faixa horizontal, primeira consulta em três passos, tabela de preços e perguntas.',
+    tags: ['saúde', 'clínica', 'tipografia', 'equipe'],
+    Component: Sorriso,
+    reference: { name: 'Aurea dental studio', url: 'https://dental-studio-v1.21st.app', note: 'Demonstração pública no 21st.dev: estrutura de seções, hierarquia e comportamento de rolagem lidos no navegador.' },
+    direction: 'Branco, tinta #171717 e cinza quente #f3f3f2. Uma só cor de acento: nenhuma. Títulos em peso médio com 2 camadas (tinta e cinza), botões pretos, cantos de 16 px e barra flutuante translúcida com desfoque.',
+    outline: ['Barra flutuante com marca, 5 links e botão preto', 'Abertura só com título em duas camadas e dois botões', 'Cuidado de todo dia: 4 cartões que invertem no hover', 'Equipe: 4 retratos 4:5 sobre fundo que escurece com a rolagem', 'Avaliações em faixa horizontal com setas e teclado', 'Um começo claro: 3 passos', 'Tabela de preços', 'Perguntas em sanfona', 'Rodapé escuro com endereço, horário e contato'],
+    behaviors: ['O fundo da seção da equipe vai do branco ao preto conforme ela sobe na tela (variável CSS --p ligada à rolagem; parado com movimento reduzido).', 'Faixa de avaliações com scroll-snap, botões anterior/próxima e setas do teclado quando focada.', 'Cartões de cuidado invertem para preto no hover.', 'Blocos entram com fade e subida.'],
+    images: 'Retratos de public/fotos/premium (retrato-ana, retrato-caio, retrato-clara, retrato-rafael).',
+    checklist: ['Registro profissional (CRO) de cada dentista', 'Valores e forma de pagamento antes do contato', 'Aviso de privacidade para dados de saúde (LGPD)'],
+  }),
+  replica({
+    id: "assinatura-portfolio",
+    name: "Assinatura · portfólio pessoal",
+    segment: "Portfólio",
+    description: "Portfólio mínimo de uma pesquisadora: nome em assinatura manuscrita, uma linha de apresentação e seções numeradas numa coluna estreita (sobre, trabalhos, experiência, links, formação).",
+    tags: ["portfólio","minimalista","pessoal","tipografia"],
+    Component: Assinatura,
+    reference: { name: "Glass portfolio", url: "https://glass-portfolio-v1.21st.app", note: "Demonstração pública no 21st.dev: conteúdo de cada seção e a coluna única lidos no navegador." },
+    direction: "Branco, tinta #161616 e cinza #8a8a88. Nome em assinatura manuscrita (itálico cursivo), texto de 14 px, coluna de 576 px e linhas finas #ececea. Nenhuma cor de acento.",
+    outline: ["Abertura de 78% da altura com a assinatura e uma linha cinza","1 Sobre","2 Trabalhos selecionados (duas organizações)","3 Experiência em três colunas (ano, cargo, lugar)","4 Em outros lugares (links sublinhados)","5 Formação"],
+    behaviors: ["Nas linhas de experiência, passar o mouse ou focar escurece as outras (opacidade).","Cada seção entra com fade e subida."],
+    images: "Sem fotos: só tipografia.",
+    checklist: ["Links externos com rótulo claro","Data de cada experiência em texto, não só em imagem"],
+  }),
+  replica({
+    id: "brisa-suplementos",
+    name: "Brisa · loja de suplementos",
+    segment: "Comércio",
+    description: "Loja pequena de suplementos e creme para as mãos: barra com Menu e Carrinho em pílulas, título em degradê sobre uma foto grande de cantos redondos, três produtos com carrinho funcional, ingredientes em sanfona, notas de cuidado e perguntas.",
+    tags: ["loja","saúde","produto","degradê"],
+    Component: Brisa,
+    reference: { name: "YukoHealth storefront", url: "https://yukohealth-storefront-v1.21st.app", note: "Demonstração pública no 21st.dev: ordem das seções, textos de apoio e o aviso flutuante lidos no navegador." },
+    direction: "Fundo #fafafa, tinta #18181b e cinza #71717a. O único toque de cor é o degradê azul para rosa no título. Cantos de 28 px, cartões cinza #efeff1 e botões em pílula.",
+    outline: ["Barra com Menu, marca e Carrinho","Título em degradê, foto larga e aviso flutuante","Três produtos com preço e botão de carrinho","Saiba o que entra: sanfona de 3 perguntas","Notas de cuidado: 2 artigos","Perguntas frequentes","Rodapé"],
+    behaviors: ["O carrinho conta os itens; o produto esgotado fica desativado.","O aviso sobre a foto pode ser fechado.","Sanfona com aria-expanded; perguntas em details."],
+    images: "Foto de public/fotos/premium/recife-aereo; frascos em SVG próprio.",
+    checklist: ["Aviso de que o suplemento não substitui orientação médica","Preço e frete antes do carrinho"],
+  }),
+  replica({
+    id: "zenite-agencia-webgl",
+    name: "Zênite · agência com fundo em WebGL",
+    segment: "Agência",
+    description: "Agência de marketing: fundo preto com uma mancha verde-neon gerada por shader WebGL que segue o ponteiro, título gigante em caixa alta, texto que acende letra por letra com a rolagem, faixa em movimento e serviços em sanfona.",
+    tags: ["agência","webgl","shader","escuro"],
+    Component: Zenite,
+    reference: { name: "ZEN, customizable WebGL shader agency", url: "https://zen-customizable-webgl-shader-agency-template-v2.21st.app", note: "Demonstração pública no 21st.dev: abertura sobre shader, texto sobre nós letra por letra, faixa de serviços e lista de serviços lidos no navegador." },
+    direction: "Preto #050505, verde-neon #9bff3c e branco. Títulos em peso 900, caixa alta e entrelinha de 0,9. O shader é um fragment shader próprio (ruído e mancha que segue o mouse).",
+    outline: ["Abertura de tela cheia com shader, barra e título gigante","Sobre nós: parágrafo que acende letra por letra","Faixa de serviços em movimento contínuo","Serviços em sanfona numerada","Rodapé com chamada grande"],
+    behaviors: ["O shader WebGL acompanha o ponteiro com atraso suave, pausa fora da tela e vira um quadro parado com movimento reduzido.","Cada letra do parágrafo sobre acende conforme ele sobe na tela.","A faixa corre em laço e para com movimento reduzido.","Sanfona de serviços com altura animada."],
+    images: "Sem fotos: o fundo é o shader e a faixa é só texto.",
+    checklist: ["Alternativa estática quando WebGL falha","Contraste do verde sobre preto conferido"],
+  }),
+  replica({
+    id: "mosaico-assistente-ia",
+    name: "Mosaico · assistente de IA",
+    segment: "SaaS e IA",
+    description: "Página de um assistente de IA: abertura em tela cheia sobre foto escura de paisagem, título grande à esquerda, apoiadores, três cenas de produto em cartões e casos de uso em abas.",
+    tags: ["saas","ia","escuro","produto"],
+    Component: Mosaico,
+    reference: { name: "Mosa AI", url: "https://mosa-ai-v1.21st.app", note: "Demonstração pública no 21st.dev: abertura, linha de apoiadores, cenas de produto e casos de uso lidos no navegador." },
+    direction: "Preto #0a0b0c, painéis #131517, linhas rgba(255,255,255,.1). Títulos leves, rótulos mono em caixa alta e botões retos, um branco e um de vidro.",
+    outline: ["Abertura de tela cheia com foto, título, dois botões e apoiadores","Apresentando o Mensagem: 3 cartões de cena (automação, escrita, foco)","Casos de uso em 4 abas com exemplo de pedido","Chamada final e rodapé"],
+    behaviors: ["As abas de casos de uso funcionam com clique e setas do teclado.","O cursor do rascunho pisca (parado com movimento reduzido).","Cartões entram em sequência."],
+    images: "public/fotos/premium/lago-alpino-noite na abertura; cenas em CSS.",
+    checklist: ["Quem apoia é fictício e deve ser trocado","Exemplo de pedido real em cada caso"],
+  }),
+  replica({
+    id: "funil-crm",
+    name: "Funil · painel de CRM",
+    segment: "Painel",
+    description: "Painel de CRM com funil de oportunidades: barra lateral de registros, filtro por responsável e quadro kanban em cinco colunas com valor, empresa, data e responsável; cartões mudam de coluna e as somas se atualizam.",
+    tags: ["painel","crm","kanban","dashboard"],
+    Component: Funil,
+    reference: { name: "AI CRM dashboard", url: "https://21st.dev/@larsen66/templates/ai-crm-dashboard", note: "Imagem de capa da página do template no 21st.dev (barra lateral, colunas e cartões); o template não tem demonstração pública, então o comportamento é interpretado." },
+    direction: "Claro e denso: fundo #fbfbfa, barra lateral #f5f5f3, linhas #ebebe8, texto de 13 px e um ponto colorido por etapa (cinza, azul, âmbar, vermelho, verde).",
+    outline: ["Barra lateral: A seguir, Tarefas, Conversas, Registros, Listas","Cabeçalho com título, filtro por responsável e total","Cinco colunas: Qualificação, Descoberta, Proposta, Negociação, Ganho","Cartões com nome, empresa, valor, responsável e data"],
+    behaviors: ["Cada cartão tem botões para mover à coluna anterior ou seguinte; a soma e a contagem de cada coluna se recalculam.","O filtro por responsável recalcula tudo.","Mudança de coluna é anunciada num aria-live."],
+    images: "Avatares de public/fotos/pessoas.",
+    checklist: ["Estado vazio da coluna","Valores em reais com separador de milhar"],
+  }),
+  replica({
+    id: "plano-pilates",
+    name: "Plano · estúdio de pilates",
+    segment: "Fitness",
+    description: "Estúdio de pilates: aulas em linhas finas, seletor de dias da semana e tabela de horários com filtros por aula e professora e reserva que muda o estado da linha.",
+    tags: ["fitness","agenda","estúdio","reserva"],
+    Component: Plano,
+    reference: { name: "Forma pilates studio", url: "https://21st.dev/@larsen66/templates/forma-pilates-studio", note: "Imagem de capa da página do template no 21st.dev (lista de aulas e agenda semanal com dia ativo em verde); o template não tem demonstração pública no link usado." },
+    direction: "Branco, tinta #1b1c1a, cinza #7b7d78 e um verde-sálvia #a9bf8e só no dia ativo e nos botões. Títulos leves, linhas finas e cantos redondos.",
+    outline: ["Cabeçalho com marca e botão de reserva","Abertura com título leve e foto larga","Aulas: 4 linhas com seta","Próximas aulas: dias da semana, filtros e tabela","Rodapé"],
+    behaviors: ["Os sete dias são abas (setas do teclado trocam de dia).","Filtros por aula e por professora; sem resultado mostra um estado vazio.","Reservar muda o botão e desconta uma vaga; aula lotada vira lista de espera."],
+    images: "public/fotos/colecoes/fitness.",
+    checklist: ["Política de cancelamento visível","Vagas atualizadas ao reservar"],
+  }),
+  replica({
+    id: "prancha-skate",
+    name: "Prancha · loja de shapes de skate",
+    segment: "Comércio",
+    description: "Loja de shapes: tela de entrada com porcentagem, shape preto com filete dourado flutuando sobre a marca em pincelada, troca de cor, botão veja na parede e sacola.",
+    tags: ["loja","skate","produto","carregamento"],
+    Component: Prancha,
+    reference: { name: "Slab skate shop", url: "https://skateboard-shop-e-commerce-landing-page-v2.21st.app", note: "Demonstração pública no 21st.dev: entrada com contador, shape sobre a marca gigante e card do produto lidos no navegador." },
+    direction: "Fundo rosado #faeeee, tinta #161616 e a marca em itálico preto 900 com rosa translúcido. Rótulos pequenos em caixa alta e botões retos.",
+    outline: ["Entrada com contador de 000% a 100%","Topo com marca, links e sacola","Shape flutuando sobre a marca gigante","Vitrine: quadro do shape, nome, preço e cores","Frete, lixa e troca"],
+    behaviors: ["O contador sobe até 100% e então revela a página (direto com movimento reduzido).","O shape flutua; trocar a cor atualiza o desenho, o nome e o preço.","Veja na parede reduz o shape e muda o fundo."],
+    images: "Shape em SVG próprio; sem fotos.",
+    checklist: ["Medidas do shape e tabela de truques","Prazo de entrega por região"],
+  }),
+  replica({
+    id: "rolo-app-camera",
+    name: "Rolo · app de câmera de filme",
+    segment: "Landing de produto",
+    description: "Landing de um app de câmera de 36 poses: entrada com número em pontos, título condensado laranja, seletor de filme que muda a câmera, álbum por QR e um assistente de três passos para criar o rolo.",
+    tags: ["landing","app","câmera","escuro"],
+    Component: Rolo,
+    reference: { name: "Shutter Roll", url: "https://film-camera-app-scroll-landing-page-v1.21st.app", note: "Demonstração pública no 21st.dev: carregamento em pontos, seletor de filme, álbum e assistente de nome do rolo lidos no navegador." },
+    direction: "Oliva escuro em degradê (#5a5c3a para #2e2f20), laranja #f5a524 e branco. Títulos condensados em caixa alta; números em pontos.",
+    outline: ["Entrada com número 01 a 36 em pontos","Abertura Mire. Clique. Guarde.","Seletor de filme e celular com visor","Uma leitura, a turma toda: álbum por QR","Dê um nome ao rolo: assistente de 3 passos","Chamada final"],
+    behaviors: ["O contador em pontos sobe até 36 e libera a página.","Escolher um filme (clique ou setas) muda a cor do visor e a nota.","O assistente de 3 passos confirma no lugar."],
+    images: "Sem fotos: visor, QR e números em CSS.",
+    checklist: ["Política de privacidade do álbum","Quem pode ver o rolo antes de revelar"],
+  }),
+  replica({
+    id: "planta-portfolio-ia",
+    name: "Planta · portfólio de design para IA",
+    segment: "Portfólio",
+    description: "Portfólio de uma designer de interfaces para IA, todo em azul-tinta: frase de abertura em serifa com ícones e fotos duotone no texto, etiquetas de arquivo, rótulos de agentes, seções com § e interruptor de trama.",
+    tags: ["portfólio","ia","duotone","tipografia"],
+    Component: Planta,
+    reference: { name: "Synapse Folio", url: "https://ai-designer-blueprint-portfolio-template-v1.21st.app", note: "Demonstração pública no 21st.dev: abertura com ícones e imagens no texto, etiquetas de arquivo, seções § e vagas de projeto lidas no navegador." },
+    direction: "Branco-azulado #f6f6fc e azul-tinta #2a3ca8 em tudo (texto, linhas, imagens duotone). Serifa leve enorme na abertura e rótulos mono pequenos.",
+    outline: ["Barra com nome, pular abertura e hora","Frase de abertura com ícone e foto dentro do texto","Duas imagens com etiqueta de arquivo e rótulo de agente","Em essência: afirmação em caixa alta","§01 Trabalhos selecionados: 3 vagas","§02 Clientes"],
+    behaviors: ["Interruptor liga e desliga a trama de projeto ao fundo.","As linhas de projeto invertem para azul ao passar o mouse.","Fotos duotone por CSS (cinza multiplicado por azul)."],
+    images: "Fotos de public/fotos/premium em duotone azul.",
+    checklist: ["Texto alternativo das imagens duotone","Contraste do azul sobre branco conferido"],
+  }),
+  replica({
+    id: "prensa-editora",
+    name: "Prensa · catálogo de uma editora",
+    segment: "Editorial",
+    description: "Catálogo de uma editora de livros: barra mono com colchetes, grade de capas tipográficas que levantam ao passar o mouse, filtro por tema e painel do livro com preço e carrinho.",
+    tags: ["editorial","livros","catálogo","mono"],
+    Component: Prensa,
+    reference: { name: "Stripe Press", url: "https://press.stripe.com", note: "Site público: lista de lançamentos, rótulos entre colchetes e grade de capas lidos no navegador; títulos, capas e textos aqui são inventados." },
+    direction: "Papel #f1eee7 e tinta #171717. Rótulos mono em caixa alta com colchetes, títulos em serifa e capas em cores sólidas com tipografia grande.",
+    outline: ["Barra com marca, lançamentos e carrinho","Título em serifa e filtros por tema","Grade de capas (12 livros) com título e preço","Painel do livro com sinopse e carrinho"],
+    behaviors: ["Capas levantam no hover e no foco.","O filtro por tema recalcula a grade.","O painel é um diálogo que fecha com Esc."],
+    images: "Capas desenhadas em CSS; sem fotos.",
+    checklist: ["Painel com foco e Esc","Preço e autor em texto na capa e abaixo dela"],
+  }),
+  replica({
+    id: "pluma-estudio-3d",
+    name: "Pluma · estúdio criativo em cenas 3D",
+    segment: "Agência 3D",
+    description: "Estúdio em cenas de tela cheia: piso em grade em perspectiva, mascote lustrosa que segue o ponteiro, letras extrudadas, navegação por pontos e teclado e cena final com formulário.",
+    tags: ["agência","3d","cenas","css 3d"],
+    Component: Pluma,
+    reference: { name: "Kora, 3D creative agency", url: "https://kora-3d-agency.vercel.app/", note: "Demonstração pública do template: cenas, botão Explorar, navegação por pontos e cena final escura lidos no navegador. O original usa Three.js; esta réplica usa CSS 3D e SVG." },
+    direction: "Roxo escuro #150b2e, grade lilás em perspectiva, mascote em degradê lilás e letras brancas extrudadas por sombras. Rótulos pequenos em caixa alta com espaçamento largo.",
+    outline: ["Cena 1: abertura com letras gigantes, mascote e Explorar","Cena 2: trabalhos em três cartões","Cena 3: método em três passos","Cena 4: contato com forma iridescente e formulário"],
+    behaviors: ["A mascote e as letras se movem com o ponteiro (parallax).","Pontos, setas e Page Up/Down trocam de cena.","O formulário confirma no lugar."],
+    images: "Mascote e letras em SVG e CSS próprios.",
+    checklist: ["Navegação por teclado entre as cenas","Movimento do ponteiro respeita movimento reduzido"],
+  }),
 ]
 
-export const siteTemplates: SiteTemplate[] = [
-  ...authored,
-]
+export const siteTemplates: SiteTemplate[] = [...replicas]
 
 export const siteSegments = [...new Set(siteTemplates.map((s) => s.segment))]
 /** Seções de uma página: a inicial usa `sections`; as internas ganham o menu e o rodapé do site. */

@@ -66,6 +66,20 @@ function SiteDetail() {
         </div>
       </header>
 
+      {site.reference && (
+        <aside aria-label="Original replicado" className="mb-4 rounded-xl border border-border bg-surface p-4 text-sm">
+          <p className="inscription text-fg-subtle">Original replicado</p>
+          <p className="mt-1 text-fg">
+            <a href={site.reference.url} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">
+              {site.reference.name}<span className="sr-only"> (abre em nova guia)</span>
+            </a>
+            <span className="text-fg-muted"> · {site.reference.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+          </p>
+          <p className="mt-2 text-fg-muted">{site.reference.note}</p>
+          <p className="mt-2 text-fg-muted">Replicamos o desenho e o comportamento, não o código, o texto, o logotipo nem as imagens do original.</p>
+        </aside>
+      )}
+
       <PreviewToolbar
         className="mb-3"
         theme={theme ?? appTheme}
@@ -75,7 +89,7 @@ function SiteDetail() {
         viewport={viewport}
         onViewportChange={setViewport}
       >
-        <span className="ml-auto font-mono text-xs text-fg-subtle">{current} · {sections.length} seções · dados de exemplo</span>
+        <span className="ml-auto font-mono text-xs text-fg-subtle">{current} · {site.outline?.length ?? sections.length} seções · dados de exemplo</span>
       </PreviewToolbar>
       <div role="tablist" aria-label="Páginas do site" className="mb-3 flex flex-wrap gap-1.5">
         {site.pages.map((p) => (
@@ -119,6 +133,12 @@ function SiteDetail() {
         <section className="min-w-0">
           <SectionHeader title={`Seções: ${current}`} />
           <ol className="flex flex-col gap-2">
+            {site.outline?.map((o, i) => (
+              <li key={o} className="flex items-center gap-3 text-sm">
+                <span className="grid size-6 shrink-0 place-items-center rounded-md border border-border-strong font-mono text-2xs text-fg-muted">{i + 1}</span>
+                <span className="text-fg">{o}</span>
+              </li>
+            ))}
             {sections.map((l, i) => (
               <li key={l.id} className="flex items-center gap-3 text-sm">
                 <span className="grid size-6 shrink-0 place-items-center rounded-md border border-border-strong font-mono text-2xs text-fg-muted">{i + 1}</span>

@@ -66,3 +66,40 @@ export function Faq({ items, muted, line, accent }: { items: Array<[string, stri
 
 /** The photo folders the authored sites draw from. */
 export const photo = (path: string) => `/fotos/${path}.webp`
+
+/**
+ * Writes `--p` (0 to 1) on the element while it scrolls into view: 0 when its top
+ * edge is at the bottom of the screen, 1 once it has risen `span` of the screen.
+ * Stays at `rest` for reduced motion and in still pictures.
+ */
+export function useScrollVar<T extends HTMLElement>(span = 0.7, rest = 1) {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || el.closest('[inert]')) {
+      el.style.setProperty('--p', String(rest))
+      return
+    }
+    let raf = 0
+    const tick = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight || 800
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * span)))
+      el.style.setProperty('--p', p.toFixed(3))
+    }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    tick()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [span, rest])
+  return ref
+}

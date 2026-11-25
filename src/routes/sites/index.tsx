@@ -66,7 +66,7 @@ function SiteGallery() {
               </div>
               <p className="line-clamp-2 text-sm text-fg-muted">{site.description}</p>
               <p className="font-mono text-xs text-fg-subtle">
-                {site.sections.filter((id) => getLayout(id)).length} seções · {site.pages.length} páginas
+                {site.reference ? `Réplica de ${site.reference.name} · ${site.outline?.length ?? 0} seções` : `${site.sections.filter((id) => getLayout(id)).length} seções · ${site.pages.length} páginas`}
               </p>
             </div>
           </article>

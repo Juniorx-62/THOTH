@@ -57,3 +57,6 @@
 
 ## 2026-11-25 (13)
 - **Correção de rumo (de novo):** o pedido era uma identidade geral aplicada, sem seletor. Feito: Escriba Malaquita nos tokens do site, seletor/variantes removidos, ADR 0015. Medido no Chrome: título serifado, botão lima com texto escuro (contraste AA), régua nas páginas internas, sem rolagem lateral, sem erro de console.
+
+## 2026-11-25 (14)
+- **Pedido:** artefato para VALIDAR a identidade nova do site (não as 26 antigas). Feito: `docs/identity/quadro/` e artefato publicado. Testado no Chrome: tema, abas, contagem de aprovação, 0 falhas de contraste, sem rolagem lateral, sem erro de console.

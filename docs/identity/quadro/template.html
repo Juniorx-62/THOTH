@@ -1,0 +1,227 @@
+<title>Identidade do THOTH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Escriba Malaquita · tokens reais do site (brand/tokens/colors.css). Dark-first, como o site. */
+:root{{{TOK_DARK}}color-scheme:dark;
+  --serif:'Instrument Serif','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){{{TOK_LIGHT}}color-scheme:light}}
+:root[data-theme="light"]{{{TOK_LIGHT}}color-scheme:light}
+:root[data-theme="dark"]{{{TOK_DARK}}color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--background);color:var(--fg);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 80px}
+.mono{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08}
+h3{font:500 15px/1.3 var(--sans);margin:0}
+p{margin:0}
+.dim{color:var(--fg-muted)}.sub{color:var(--fg-subtle)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.on-light{display:none}
+:root[data-theme="light"] .on-dark{display:none}:root[data-theme="light"] .on-light{display:block}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .on-dark{display:none}:root:not([data-theme="dark"]) .on-light{display:block}}
+:root[data-theme="dark"] .on-light{display:none}:root[data-theme="dark"] .on-dark{display:block}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:6px 28px}
+.logo{width:150px}
+.toggle{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:var(--surface);color:var(--fg);border:1px solid var(--border-strong);border-radius:2px;cursor:pointer;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.toggle:active,.btn:active,.tab:active{transform:scale(.98)}
+.rule{border-bottom:1px solid var(--fg);position:relative;margin-bottom:12px}
+.rule::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;background-image:linear-gradient(to right,color-mix(in oklab,var(--fg) 55%,transparent) 1px,transparent 1px),linear-gradient(to right,var(--fg) 1px,transparent 1px);background-size:8px 5px,56px 10px;background-repeat:repeat-x}
+.hero{padding-block:36px 40px;display:grid;gap:18px}
+.hero .lead{max-width:62ch;font-size:17px;color:var(--fg-muted)}
+.pill{display:inline-flex;gap:8px;align-items:center;color:var(--primary-emphasis)}
+section.blk{padding-block:56px 8px}
+section.blk>header{display:grid;gap:8px;margin-bottom:22px;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:18px}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab{height:34px;padding:0 14px;background:transparent;color:var(--fg-muted);border:1px solid var(--border);border-radius:2px;font:500 13px var(--sans);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-color:var(--accent);background:var(--surface-elevated)}
+.shot{margin:0;border:1px solid var(--border-strong);border-radius:2px;overflow:hidden;background:var(--surface)}
+.shot img{display:block;width:100%;height:auto}
+.shot.phone{max-width:340px}
+.shot figcaption{padding:8px 12px;border-top:1px solid var(--border);color:var(--fg-subtle)}
+.brand{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tile{border:1px solid var(--border);border-radius:2px;padding:22px;display:grid;gap:14px;place-items:center;min-height:130px}
+.tile.d{background:#0B120A}.tile.l{background:#F4F6EA}
+.sizes{display:flex;align-items:flex-end;gap:18px}
+.sizes>div{width:var(--w)}
+.grp{margin-bottom:22px}.grp h4{margin:0 0 10px;color:var(--fg-subtle)}
+.sw{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.s{display:grid;gap:5px}.s i{display:block;height:46px;border:1px solid var(--border-strong);border-radius:2px}
+.s b{color:var(--fg-muted);font-weight:500}.s code{font:12px var(--mono);color:var(--fg)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-subtle)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td.ok{color:var(--primary-emphasis)}td.no{color:var(--error);font-weight:600}
+.scroll{overflow-x:auto}
+.type{display:grid;gap:22px}
+.row{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.demo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.crop{position:relative;margin:14px;padding:26px;background:var(--surface);border:1px solid var(--border)}
+.crop::before{content:'';position:absolute;inset:-12px;pointer-events:none;--c:color-mix(in oklab,var(--fg) 60%,transparent);background:linear-gradient(var(--c),var(--c)) 0 0/12px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 12px;background-repeat:no-repeat}
+@keyframes win{from{opacity:0;transform:translateY(.5em)}}
+.words span{display:inline-block;animation:win .75s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*65ms + 100ms)}
+.words em{font-style:italic;color:var(--accent)}
+:root[data-theme="light"] .words em{color:var(--accent)}
+.rot{display:inline-grid}.rot>span{grid-area:1/1;opacity:0;transform:translateY(.6em);transition:opacity .5s,transform .5s}.rot>span.on{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:2px;border:1px solid transparent;font:500 14px var(--sans);cursor:pointer;transition:transform .12s,background-color .15s,border-color .15s}
+.btn.p{background:var(--primary);color:var(--primary-fg)}.btn.p:hover{background:var(--primary-hover)}
+.btn.s2{background:var(--secondary);color:var(--fg);border-color:var(--border)}
+.btn.o{background:transparent;color:var(--fg);border-color:var(--border-strong)}
+.btn.g{background:transparent;color:var(--fg-muted)}.btn.g:hover{background:var(--muted);color:var(--fg)}
+.btn.d{background:var(--error);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.field{display:grid;gap:6px;font-size:13px;color:var(--fg-muted)}
+.inp{height:38px;padding:0 12px;background:var(--surface);color:var(--fg);border:1px solid var(--border-strong);border-radius:2px;font:14px var(--sans);width:100%}
+.inp.bad{border-color:var(--error)}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:2px;font:500 12px var(--sans);background:var(--muted);color:var(--fg-muted)}
+.badge.p{background:color-mix(in oklab,var(--primary) 16%,transparent);color:var(--primary-emphasis)}
+.badge.a{background:color-mix(in oklab,var(--accent) 16%,transparent);color:var(--accent)}
+.badge.ok{background:color-mix(in oklab,var(--success) 16%,transparent);color:var(--success)}
+.badge.wn{background:color-mix(in oklab,var(--warning) 16%,transparent);color:var(--warning)}
+.badge.er{background:color-mix(in oklab,var(--error) 16%,transparent);color:var(--error)}
+.sw2{position:relative;width:44px;height:24px;border-radius:2px;border:1px solid var(--border-strong);background:var(--muted);cursor:pointer;display:inline-block}
+.sw2 input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.sw2 i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:1px;background:var(--fg-subtle);transition:transform .35s cubic-bezier(.34,1.6,.5,1),background-color .2s}
+.sw2:has(input:checked){background:color-mix(in oklab,var(--primary) 30%,var(--surface))}
+.sw2:has(input:checked) i{transform:translateX(20px);background:var(--primary)}
+.sw2:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:2px}
+.bar{height:6px;background:var(--muted);border-radius:1px;overflow:hidden}.bar i{display:block;height:100%;width:64%;background:var(--primary)}
+.alert{padding:12px 14px;border:1px solid color-mix(in oklab,var(--error) 45%,transparent);background:color-mix(in oklab,var(--error) 10%,transparent);border-radius:2px;font-size:14px}
+.stack{display:grid;gap:14px}.wrapr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sum{display:inline-flex;gap:14px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><div class="on-dark">{{LOGO_H_DARK}}</div><div class="on-light">{{LOGO_H_LIGHT}}</div></div>
+    <button class="toggle" id="mode" type="button" aria-label="Alternar entre tema claro e escuro">Tema: <span id="modeName">escuro</span></button>
+  </header>
+
+  <div class="hero">
+    <span class="mono pill">Escriba Malaquita · identidade única do site · ADR 0015</span>
+    <h1 class="words" id="heroTitle">Identidade do THOTH para validar</h1>
+    <p class="lead">Este quadro mostra a identidade que está no ar, com os tokens reais do site. Veja as telas, confira cada critério e marque o que você aprova. O que eu medi está separado do que só você pode julgar.</p>
+    <div class="rule" style="max-width:520px" aria-hidden="true"></div>
+  </div>
+
+  <section class="blk">
+    <header><span class="mono sub">01 · O site</span><h2>As telas, de verdade</h2><p class="dim">Capturas do próprio site rodando, nos dois temas. Troque o tema no botão do topo.</p></header>
+    <div class="tabs" role="tablist">{{TABS}}</div>
+    {{PANELS}}
+  </section>
+
+  <section class="blk">
+    <header><span class="mono sub">02 · Marca</span><h2>Lua e amostra</h2><p class="dim">Um crescente (a lua de Thoth, a medida do tempo) segurando um losango (a amostra do laboratório). No app o losango é lima no escuro e verde-menta no claro.</p></header>
+    <div class="brand">
+      <div class="tile d"><div style="width:190px">{{LOGO_H_DARK}}</div><span class="mono" style="color:#8FA37C">Sobre tinta</span></div>
+      <div class="tile l"><div style="width:190px">{{LOGO_H_LIGHT}}</div><span class="mono" style="color:#55704F">Sobre papel</span></div>
+      <div class="tile d"><div class="sizes"><div style="--w:64px">{{LOGO_S_DARK}}</div><div style="--w:32px">{{LOGO_S_DARK}}</div><div style="--w:16px">{{LOGO_S_DARK}}</div></div><span class="mono" style="color:#8FA37C">64 · 32 · 16 px</span></div>
+      <div class="tile l"><div class="sizes"><div style="--w:64px">{{LOGO_S_LIGHT}}</div><div style="--w:32px">{{LOGO_S_LIGHT}}</div><div style="--w:16px">{{LOGO_S_LIGHT}}</div></div><span class="mono" style="color:#55704F">64 · 32 · 16 px</span></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <header><span class="mono sub">03 · Cor</span><h2>Lima, menta e verdes</h2><p class="dim">Lima para ação, menta para seleção e localização, neutros com matiz verde para tudo o mais, e as cores de estado separadas. Todos os valores vêm do site.</p></header>
+    <div class="on-dark">{{SW_DARK}}<div class="card scroll"><h3 style="margin-bottom:8px">Contraste (WCAG 2.2) · tema escuro</h3><table><thead><tr><th>Par</th><th>Razão</th><th>Mínimo</th><th>Resultado</th></tr></thead><tbody>{{CR_DARK}}</tbody></table></div></div>
+    <div class="on-light">{{SW_LIGHT}}<div class="card scroll"><h3 style="margin-bottom:8px">Contraste (WCAG 2.2) · tema claro</h3><table><thead><tr><th>Par</th><th>Razão</th><th>Mínimo</th><th>Resultado</th></tr></thead><tbody>{{CR_LIGHT}}</tbody></table></div></div>
+  </section>
+
+  <section class="blk">
+    <header><span class="mono sub">04 · Tipografia</span><h2>Serifa para títulos, Geist para o resto</h2><p class="dim">Instrument Serif só nos títulos de página e de seção; Geist no texto de interface; Geist Mono nos rótulos técnicos.</p></header>
+    <div class="card type">
+      <div class="row"><span class="mono sub">Início · 60 px · Instrument Serif</span><div style="font:400 clamp(38px,7vw,60px)/1.04 var(--serif);letter-spacing:-.015em">Encontre, teste e copie <em style="color:var(--accent)">prontas.</em></div></div>
+      <div class="row"><span class="mono sub">Título de página · 36 px</span><div style="font:400 36px/1.08 var(--serif);letter-spacing:-.015em">Componentes React com código copiável</div></div>
+      <div class="row"><span class="mono sub">Título de seção · 20 px</span><div style="font:400 20px/1.2 var(--serif)">Botões, campos e tabelas</div></div>
+      <div class="row"><span class="mono sub">Corpo · 14 a 16 px · Geist</span><p style="max-width:62ch">O THOTH reúne componentes, animações e telas inteiras que funcionam de verdade. Você vê cada peça ao vivo, ajusta do seu jeito e leva o código para o seu projeto.</p></div>
+      <div class="row" style="border:0;padding:0"><span class="mono sub">Rótulo · 11 px · Geist Mono</span><span class="mono">Laboratório de front-end · 92 componentes</span></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <header><span class="mono sub">05 · Estrutura e movimento</span><h2>Régua, marcas de corte e frases</h2><p class="dim">No lugar de textura de fundo: uma régua graduada sob o título de cada página (marcas de 8 px, maior a cada 56, eco da grade de 28 dígitos do símbolo), marcas de corte no destaque do início e movimento só nas frases.</p></header>
+    <div class="demo">
+      <div class="card stack"><span class="mono sub">Régua sob o título</span><h2 style="font-size:30px">Guias</h2><div class="rule" aria-hidden="true"></div></div>
+      <div class="stack"><span class="mono sub" style="padding-left:14px">Marcas de corte</span><div class="crop"><h3>Exemplo ao vivo</h3><p class="dim" style="margin-top:6px">A peça em destaque ganha cantos de prova.</p></div></div>
+      <div class="card stack"><span class="mono sub">Frase que entra e termo que alterna</span>
+        <div style="font:400 30px/1.1 var(--serif)" class="words" id="demoWords"></div>
+        <p class="mono dim">Laboratório de front-end · <span class="rot" id="rot"><span class="on">componentes</span><span>animações</span><span>telas inteiras</span><span>efeitos</span></span></p>
+        <button class="btn o" id="replay" type="button" style="justify-self:start">Repetir entrada</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <header><span class="mono sub">06 · Componentes</span><h2>Como as peças ficam</h2><p class="dim">Réplicas em CSS com os mesmos tokens (as peças reais estão nas capturas acima). Passe o mouse, use Tab para ver o foco.</p></header>
+    <div class="demo">
+      <div class="card stack"><span class="mono sub">Botões</span><div class="wrapr"><button class="btn p" type="button">Copiar código</button><button class="btn s2" type="button">Cancelar</button><button class="btn o" type="button">Detalhes</button><button class="btn g" type="button">Mais</button><button class="btn d" type="button">Excluir</button><button class="btn p" type="button" disabled>Indisponível</button></div></div>
+      <div class="card stack"><span class="mono sub">Campos</span><label class="field" for="f1">Nome do recurso<input id="f1" class="inp" value="sidebar-v2"></label><label class="field" for="f2">Endereço<input id="f2" class="inp bad" value="htp//exemplo" aria-invalid="true"><span style="color:var(--error)">Endereço inválido. Comece com https://</span></label></div>
+      <div class="card stack"><span class="mono sub">Selos e estados</span><div class="wrapr"><span class="badge">Cadastrado</span><span class="badge p">Testado</span><span class="badge a">Seleção</span><span class="badge ok">Sucesso</span><span class="badge wn">Aviso</span><span class="badge er">Erro</span></div><div class="alert" role="alert">Não foi possível salvar. Verifique a conexão e tente de novo.</div></div>
+      <div class="card stack"><span class="mono sub">Interruptor e progresso</span><label class="wrapr" style="gap:12px"><span class="sw2"><input type="checkbox" checked aria-label="Avisar quando alguém comentar"><i></i></span>Avisar quando alguém comentar</label><div class="bar" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso"><i></i></div></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <header><span class="mono sub">07 · Validação</span><h2>O que você aprova</h2><p class="dim">Critérios do guia de direção visual. A coluna do meio diz o que eu medi e o que depende do seu olhar. Marque o que você aprova; a contagem fica salva neste navegador.</p></header>
+    <div class="card scroll"><table><thead><tr><th>Grupo</th><th>Critério</th><th>O que eu medi</th><th>Aprovo</th></tr></thead><tbody>{{CRITERIA}}</tbody></table>
+      <p class="mono" style="margin-top:14px" role="status" aria-live="polite" id="count">0 de {{NCRIT}} aprovados</p></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement
+  var saved = null
+  try { saved = localStorage.getItem('thoth.quadro.theme') } catch (e) {}
+  var start = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  function setTheme(t) {
+    root.setAttribute('data-theme', t)
+    document.getElementById('modeName').textContent = t === 'dark' ? 'escuro' : 'claro'
+    try { localStorage.setItem('thoth.quadro.theme', t) } catch (e) {}
+  }
+  setTheme(start)
+  document.getElementById('mode').addEventListener('click', function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') })
+
+  var tabs = document.querySelectorAll('.tab')
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)) })
+      document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== b.getAttribute('data-tab') })
+    })
+  })
+
+  function words(el, text, italicLast) {
+    el.innerHTML = ''
+    var parts = text.split(' ')
+    parts.forEach(function (w, i) {
+      var s = document.createElement('span'); s.style.setProperty('--i', i)
+      if (italicLast && i === parts.length - 1) { var e = document.createElement('em'); e.textContent = w; s.appendChild(e) } else s.textContent = w
+      el.appendChild(s)
+      if (i < parts.length - 1) el.appendChild(document.createTextNode(' '))
+    })
+  }
+  words(document.getElementById('demoWords'), 'Encontre, teste e copie peças prontas.', true)
+  document.getElementById('replay').addEventListener('click', function () { words(document.getElementById('demoWords'), 'Encontre, teste e copie peças prontas.', true) })
+
+  var rot = document.getElementById('rot').children, n = 0
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduce) setInterval(function () { rot[n].classList.remove('on'); n = (n + 1) % rot.length; rot[n].classList.add('on') }, 2600)
+
+  var boxes = document.querySelectorAll('input[data-k]'), total = boxes.length
+  function recount() {
+    var c = 0; boxes.forEach(function (b) { if (b.checked) c++ })
+    document.getElementById('count').textContent = c + ' de ' + total + ' aprovados'
+  }
+  boxes.forEach(function (b) {
+    try { b.checked = localStorage.getItem('thoth.quadro.' + b.getAttribute('data-k')) === '1' } catch (e) {}
+    b.addEventListener('change', function () { try { localStorage.setItem('thoth.quadro.' + b.getAttribute('data-k'), b.checked ? '1' : '0') } catch (e) {} recount() })
+  })
+  recount()
+})()
+</script>

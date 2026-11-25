@@ -28,7 +28,7 @@ const results = []
 try {
   // Route list comes from the app itself: the main pages plus every link on the catalogue indexes.
   const boot = await chrome.newPage()
-  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/sites', '/guides', '/playground/button', '/code', '/design-system', '/inspiration', '/settings']
+  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/sites', '/guides', '/playground/button', '/code', '/design-system', '/studio', '/inspiration', '/settings']
   for (const index of ['/components', '/kit', '/animations', '/layouts', '/sites', '/guides']) {
     await boot.goto(origin + index, { waitMs: 1200 })
     const links = await boot.eval(`[...document.querySelectorAll('main a[href], a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('${index}/'))`)

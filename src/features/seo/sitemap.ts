@@ -26,6 +26,7 @@ export function indexablePaths(): string[] {
     ...guides.map((g) => `/guides/${g.id}`),
     '/code',
     '/design-system',
+    '/studio',
   ]
 }
 

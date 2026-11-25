@@ -8,6 +8,7 @@ import {
   LayoutTemplateIcon,
   Motion02Icon,
   PaintBoardIcon,
+  PaintBrush02Icon,
   Settings01Icon,
   SlidersHorizontalIcon,
   SourceCodeIcon,
@@ -55,6 +56,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { id: 'playground', label: 'Área de testes', to: '/playground', icon: SlidersHorizontalIcon, shortcut: 'g p', description: 'Mude as propriedades de um componente e veja na hora' },
       { id: 'code', label: 'Editor de código', to: '/code', icon: SourceCodeIcon, shortcut: 'g e', description: 'Escreva e rode código com prévia ao vivo' },
+      { id: 'studio', label: 'Estúdio de shaders', to: '/studio', icon: PaintBrush02Icon, shortcut: 'g t', description: 'Crie degradês e shaders e teste num site' },
       { id: 'design-system', label: 'Sistema de design', to: '/design-system', icon: PaintBoardIcon, shortcut: 'g s', description: 'Cores, fontes, espaçamentos, cantos e sombras' },
       { id: 'inspiration', label: 'Inspirações', to: '/inspiration', icon: Idea01Icon, shortcut: 'g i', description: 'Sites e referências que você salvou' },
     ],

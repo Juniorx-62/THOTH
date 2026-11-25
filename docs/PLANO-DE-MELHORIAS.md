@@ -16,6 +16,9 @@ Resultado de uma pesquisa de referências na web e do que foi decidido para cada
 | Cada site com páginas internas navegáveis (preços, produto, artigo) em vez de só a página inicial | **Feita**: seletor de páginas na prévia, cada página com suas seções, menu e rodapé |
 | **Copiar prompt** (padrão 21st.dev): botões "Copiar prompt do site" e "Copiar prompt da página", com objetivo, direção, seções com estrutura e grade, requisitos técnicos e checklist, prontos para colar numa IA | **Feita** |
 | Novo componente **Raspadinha** (`scratch-reveal`), do Ink Reveal do 21st.dev | **Feita** |
+| **Famílias de efeitos** (fundos, cursor, texto, clique): cada família é um só componente com o efeito escolhido dentro; página nova com palco grande, seletor com miniaturas e ajustes do efeito | **Feita** (3D, rolagem e entrada seguem avulsos) |
+| **Estúdio de shaders e degradês** (`/studio`): degradê linear, radial, cônico, malha e shader fluido; cores, movimento e granulado; site de teste (aplicativo, loja, portfólio), contraste do texto, salvar no navegador, abrir em nova guia e copiar o código | **Feita** (primeira versão) |
+| 13 modelos de site, "Abrir em nova guia" (`/sites/ver/<id>`) | **Feita** |
 | Exportar o site inteiro (um arquivo por seção + página que as une) | Próxima |
 | Modelos enviados pela pessoa (importar uma composição própria de seções) | Ideia |
 | Engenharia reversa assistida: colar a URL de uma referência e gerar o briefing de seções, tokens e tipografia | Ideia (exige cuidado com direitos autorais: só estrutura e medidas, nunca o código ou o texto copiado) |

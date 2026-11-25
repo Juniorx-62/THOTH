@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getBackend } from '../persistence'
 import { createPersistentStore, useStore } from '../store'
 import type { Reference } from '../types'
-import { ADDED_REFERENCE_IDS, referenceSeed } from '../seed/references'
+import { addedReferenceIds, referenceSeed } from '../seed/references'
 import { removeFavoritesFor } from './favorites'
 import { createId, isValidUrl, nowIso } from '~/lib/utils'
 
@@ -12,7 +12,7 @@ interface ReferencesState {
 
 export const referencesStore = createPersistentStore<ReferencesState>({
   key: 'references',
-  version: 2,
+  version: 3,
   initial: () => ({ items: referenceSeed() }),
   migrate: (data, from) => {
     const items = (data as ReferencesState)?.items
@@ -28,11 +28,12 @@ export const referencesStore = createPersistentStore<ReferencesState>({
           const { image: _drop, ...rest } = r
           return rest
         })
-    // Version 2 brought a larger starter list. A list saved before it gets the new ones once, at the end, and
-    // never again: what the person deleted stays deleted.
-    if (from < 2) {
+    // Versions 2 and 3 brought a larger starter list. A list saved before them gets the new ones once, at the end,
+    // and never again: what the person deleted stays deleted.
+    if (from < 3) {
+      const want = addedReferenceIds(from)
       const have = new Set(kept.map((r) => r.id))
-      const added = referenceSeed().filter((r) => ADDED_REFERENCE_IDS.has(r.id) && !have.has(r.id))
+      const added = referenceSeed().filter((r) => want.has(r.id) && !have.has(r.id))
       return { items: [...kept, ...added] }
     }
     return { items: kept }

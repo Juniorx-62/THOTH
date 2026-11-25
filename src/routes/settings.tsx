@@ -14,6 +14,7 @@ import { updateSettings, useSettings } from '~/data/stores/settings'
 import type { MotionPreference, PreviewBackground, ThemePreference } from '~/data/types'
 import { downloadFile, formatBytes, pluralize } from '~/lib/utils'
 import { privateHead } from '~/features/seo/page-heads'
+import { IdentityPanel } from '~/features/identity/IdentityPanel'
 
 export const Route = createFileRoute('/settings')({
   head: () => privateHead('Configurações', '/settings', 'Preferências do THOTH neste navegador: tema, movimento e cópia de segurança dos seus dados.'),
@@ -122,6 +123,10 @@ function SettingsPage() {
             { value: 'checker', label: 'Xadrez' },
           ]}
         />
+      </Section>
+
+      <Section title="Identidade visual" description="Escolha a cara do site e ajuste cantos, títulos e cor de ação. Vale para todas as telas e fica salvo neste navegador.">
+        <IdentityPanel />
       </Section>
 
       <Section title="Movimento" description="Com o movimento reduzido, as demonstrações de Animações não começam sozinhas, mas você ainda pode reproduzi-las quando quiser.">

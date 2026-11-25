@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge, Button, EmptyState, Input, Skeleton } from '~/components/ui'
+import { setIdentity } from '~/features/identity/identity'
 import { privateHead } from '~/features/seo/page-heads'
 import { cn } from '~/lib/utils'
 
@@ -159,9 +160,7 @@ function Frame({ id, name, tagline, role, base }: (typeof identities)[number]) {
 }
 
 function applyIdentity(id: Id | 'atual') {
-  localStorage.setItem('thoth.identity', id)
-  if (id === 'atual') delete document.documentElement.dataset.identity
-  else document.documentElement.dataset.identity = id
+  setIdentity(id)
 }
 
 function IdentitiesPage() {

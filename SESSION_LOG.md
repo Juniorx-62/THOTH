@@ -50,3 +50,7 @@
 
 ## 2026-11-25 (11)
 - **Pedido:** página de laboratório (UI Lab) em React/Tailwind/lucide com as 10 direções do briefing + todas as identidades geradas. Feito: `docs/identity/ui-lab/` (App.tsx estrito, build, HTML único) e artefato publicado. Testado no Chrome: 26 identidades, troca de modo, interruptor, slider, magnético, cópia (com seleção de reserva), celular sem rolagem lateral, sem erro de console.
+
+## 2026-11-25 (12)
+- **Correção de rumo:** o usuário queria ajustar a identidade do SITE no próprio site, não seletores escondidos nem artefatos. Feito: painel em Configurações (escolha + ajustes finos). Testado no Chrome: troca, raio, título, cor, tema claro (destaque recalculado), recarregar, restaurar, sem erro de console.
+- **Aviso operacional:** instalar pacote com o servidor de desenvolvimento ligado deixa "Outdated Optimize Dep"; reiniciar o servidor.

@@ -155,3 +155,15 @@
 [data-identity='g'] .spotlight::after {
   background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 11%, transparent), transparent 62%);
 }
+
+/* Voz dos títulos escolhida em Configurações (vence a da identidade). */
+html[data-title='sem-serifa'] :is(h1, h2) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+html[data-title='serifa'] :is(h1, h2) {
+  font-family: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}

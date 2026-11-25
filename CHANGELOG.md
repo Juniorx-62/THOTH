@@ -53,3 +53,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Novas funcionalidades (UI Lab)
 - `docs/identity/ui-lab/`: laboratório de componentes em arquivo único (`App.tsx`) com 26 identidades, quatro instrumentos interativos e HTML compilado (`ui-lab.html`). `lucide-react` entra só como dependência de desenvolvimento.
+
+### Novas funcionalidades (identidade ajustável no site)
+- Configurações, Identidade visual: escolha entre 13 identidades e ajustes finos (cantos, voz dos títulos, cor de ação) com contraste calculado, aplicados na hora e salvos no navegador.

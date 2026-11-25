@@ -109,7 +109,7 @@ export function HoldButton({ children, onConfirm, duration = 1200, holdingLabel 
       onBlur={release}
       onContextMenu={(e) => e.preventDefault()}
       className={cx(
-        'relative isolate inline-flex h-10 min-w-44 touch-none items-center justify-center overflow-hidden rounded-lg border px-4 text-sm font-medium outline-none select-none',
+        'relative isolate inline-flex h-10 pointer-coarse:h-11 min-w-44 touch-none items-center justify-center overflow-hidden rounded-lg border px-4 text-sm font-medium outline-none select-none',
         tone === 'danger' ? 'border-danger/40 text-danger' : 'border-primary/40 text-primary-emphasis',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50',
         className,

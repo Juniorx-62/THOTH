@@ -146,7 +146,7 @@ export function VariantStrip({
               aria-pressed={active === v.name}
               onClick={() => onApply(v.name)}
               className={cn(
-                'h-7 rounded-md border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring',
+                'h-7 pointer-coarse:h-11 rounded-md border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring',
                 active === v.name
                   ? 'border-primary/60 bg-primary/12 text-primary-emphasis'
                   : 'border-border bg-surface text-fg-muted hover:border-border-strong hover:text-fg',

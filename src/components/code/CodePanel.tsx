@@ -61,7 +61,7 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
               aria-label="Quebrar linhas longas"
               onClick={() => updateSettings({ codeWrap: !codeWrap })}
               className={cn(
-                'grid size-7 place-items-center rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring',
+                'grid size-7 pointer-coarse:size-11 place-items-center rounded-md hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring',
                 codeWrap ? 'text-fg' : 'text-fg-subtle',
               )}
             >
@@ -73,7 +73,7 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
               type="button"
               aria-label={`Baixar ${file.name}`}
               onClick={() => downloadFile(file.name, file.code)}
-              className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+              className="grid size-7 pointer-coarse:size-11 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
             >
               <HugeiconsIcon icon={Download01Icon} className="size-3.5" aria-hidden />
             </button>

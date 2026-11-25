@@ -63,7 +63,7 @@ export function OverflowList<T>({ items, renderItem, getKey, max = Infinity, gap
 
   const hidden = items.length - fit
   const shown = open ? items : items.slice(0, fit)
-  const chip = 'inline-flex h-7 shrink-0 items-center rounded-full border border-border bg-surface px-2.5 text-xs font-medium text-fg-muted outline-none hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring'
+  const chip = 'relative inline-flex h-7 shrink-0 after:absolute after:-inset-x-1.5 after:-inset-y-3 after:content-[""] items-center rounded-full border border-border bg-surface px-2.5 text-xs font-medium text-fg-muted outline-none hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring'
 
   return (
     <div ref={box} className={cx('relative w-full', className)}>

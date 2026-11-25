@@ -29,7 +29,7 @@ const fade = (collapsed: boolean) =>
   cn('transition-opacity ease-standard', collapsed ? 'opacity-0 duration-100' : 'opacity-100 delay-75 duration-200')
 
 const ROW =
-  'relative flex h-8 w-full items-center gap-2.5 overflow-hidden rounded-md px-2.5 text-sm whitespace-nowrap outline-offset-[-2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring'
+  'relative flex h-8 pointer-coarse:h-11 w-full items-center gap-2.5 overflow-hidden rounded-md px-2.5 text-sm whitespace-nowrap outline-offset-[-2px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring'
 
 function isActive(pathname: string, to: string) {
   if (to === '/') return pathname === '/'
@@ -161,7 +161,7 @@ export function SidebarContent({
             type="button"
             onClick={onClose}
             aria-label="Fechar navegação"
-            className="-mr-1.5 ml-auto grid size-8 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+            className="-mr-1.5 ml-auto grid size-8 pointer-coarse:size-11 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
           >
             <HugeiconsIcon icon={Cancel01Icon} className="size-4" aria-hidden />
           </button>
@@ -177,7 +177,7 @@ export function SidebarContent({
               setPaletteOpen(true)
             }}
             aria-label={collapsed ? 'Buscar' : undefined}
-            className="flex h-8 w-full items-center gap-2.5 overflow-hidden rounded-md border border-border bg-surface px-[9px] text-sm whitespace-nowrap text-fg-subtle shadow-highlight transition-colors hover:border-border-strong hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            className="flex h-8 pointer-coarse:h-11 w-full items-center gap-2.5 overflow-hidden rounded-md border border-border bg-surface px-[9px] text-sm whitespace-nowrap text-fg-subtle shadow-highlight transition-colors hover:border-border-strong hover:text-fg-muted focus-visible:outline-2 focus-visible:outline-ring"
           >
             <HugeiconsIcon icon={Search01Icon} className="size-4 shrink-0" aria-hidden />
             <span className={cn('min-w-0 flex-1 overflow-hidden text-left', fade(collapsed))}>Buscar…</span>

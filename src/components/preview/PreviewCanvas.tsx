@@ -166,7 +166,7 @@ function ToolButton({
         aria-pressed={pressed}
         onClick={onClick}
         className={cn(
-          'grid size-control-md place-items-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4',
+          'grid size-control-md pointer-coarse:size-11 place-items-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4',
           pressed ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg',
         )}
       >
@@ -238,7 +238,7 @@ export function PreviewToolbar({
                 aria-pressed={scene === value}
                 onClick={() => onSceneChange(value)}
                 className={cn(
-                  'h-control-md rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring',
+                  'h-control-md pointer-coarse:h-11 rounded-md px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring',
                   scene === value ? 'bg-surface-elevated text-fg shadow-xs ring-1 ring-border-strong' : 'text-fg-subtle hover:text-fg',
                 )}
               >
@@ -271,7 +271,7 @@ export function PreviewToolbar({
                     type="button"
                     onClick={onCustomSizeReset}
                     aria-label="Voltar à largura total"
-                    className="grid size-control-md place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                    className="grid size-control-md pointer-coarse:size-11 place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
                   </button>
@@ -295,7 +295,7 @@ export function PreviewToolbar({
             aria-pressed={!!inspect}
             onClick={() => onInspectChange(!inspect)}
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-3.5',
+              'inline-flex h-8 pointer-coarse:h-11 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-3.5',
               inspect
                 ? 'border-primary/60 bg-primary/12 text-primary-emphasis'
                 : 'border-border bg-background-subtle text-fg-muted hover:border-border-strong hover:text-fg',

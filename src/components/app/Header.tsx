@@ -57,11 +57,11 @@ export function Header() {
         onClick={() => setMobileNavOpen(true)}
         aria-label="Abrir navegação"
         aria-expanded={mobileNavOpen}
-        className="-ml-1.5 grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
+        className="-ml-1.5 grid size-8 pointer-coarse:size-11 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
       >
         <HugeiconsIcon icon={Menu01Icon} className="size-4" aria-hidden />
       </button>
-      <Link to="/" aria-label="THOTH: início" className="grid size-8 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
+      <Link to="/" aria-label="THOTH: início" className="grid size-8 pointer-coarse:size-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-ring lg:hidden">
         <ThothSymbol size={20} />
       </Link>
 
@@ -87,7 +87,7 @@ export function Header() {
           type="button"
           onClick={() => setPaletteOpen(true)}
           aria-label="Buscar"
-          className="grid size-8 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
+          className="grid size-8 pointer-coarse:size-11 place-items-center rounded-md text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring lg:hidden"
         >
           <HugeiconsIcon icon={Search01Icon} className="size-4" aria-hidden />
         </button>

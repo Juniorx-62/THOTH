@@ -327,7 +327,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
           value={draft.title}
           onChange={(e) => setDraft({ ...draft, title: e.target.value })}
           aria-label="Título do projeto"
-          className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-sm font-medium text-fg outline-none hover:bg-muted/60 focus:bg-muted pointer-coarse:text-base sm:max-w-64"
+          className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-sm font-medium text-fg outline-none focus-visible:outline-2 focus-visible:outline-ring hover:bg-muted/60 focus:bg-muted pointer-coarse:text-base sm:max-w-64"
         />
         <Badge mono tone={draft.mode === 'react' ? 'primary' : 'neutral'}>
           {draft.mode === 'react' ? 'React · TSX' : 'HTML · CSS · JS'}
@@ -605,7 +605,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                         (l.level === 'log' || l.level === 'debug') && 'text-fg',
                       )}
                     >
-                      <span className="shrink-0 text-fg-disabled">{new Date(l.at).toLocaleTimeString('pt-BR', { hour12: false })}</span>
+                      <span className="shrink-0 text-fg-subtle">{new Date(l.at).toLocaleTimeString('pt-BR', { hour12: false })}</span>
                       <span className="min-w-0 break-words">{l.text}</span>
                     </div>
                   ))

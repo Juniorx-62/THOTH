@@ -27,7 +27,7 @@ const flag = (name) => args.find((a) => a === `--${name}` || a.startsWith(`--${n
 const positional = args.filter((a) => !a.startsWith('--'))
 
 /** Canvas que fica vazio de propósito até o mouse chegar: não conta como "liso". */
-const FLAT_OK = new Set(['pixel-card', 'splash-cursor', 'ghost-cursor', 'swarm-cursor', 'pixel-trail', 'ribbons'])
+const FLAT_OK = new Set(['scratch-reveal', 'pixel-card', 'splash-cursor', 'ghost-cursor', 'swarm-cursor', 'pixel-trail', 'ribbons'])
 const KINDS = ['animations', 'components']
 
 const index = JSON.parse(readFileSync(resolve(ROOT, 'src/catalog/catalog-index.json'), 'utf8'))
@@ -127,7 +127,7 @@ try {
           // A canvas that draws one flat colour is a shader that failed or an effect that never started.
           await page.eval("document.querySelector('main canvas')?.scrollIntoView({ block: 'center' })")
           await sleep(600)
-          const flat = await page.eval(`new Promise((ok) => requestAnimationFrame(() => {
+          const measureFlat = () => page.eval(`new Promise((ok) => requestAnimationFrame(() => {
             const c = document.querySelector('main canvas')
             if (!c) return ok(null)
             try {
@@ -142,7 +142,7 @@ try {
                 let min = 765
                 let max = 0
                 for (let i = 0; i < d.length; i += 4) {
-                  const v = d[i] + d[i + 1] + d[i + 2]
+                  const v = d[i] + d[i + 1] + d[i + 2] + d[i + 3] // inclui o alfa: um canvas transparente com pontos finos (globo) não é liso
                   if (v < min) min = v
                   if (v > max) max = v
                 }
@@ -153,9 +153,17 @@ try {
               ok(null)
             }
           }))`)
+          // Peças que carregam dados antes de desenhar (globo) precisam de mais tempo: só vale como liso se continuar assim por ~9 s.
+          let flat = await measureFlat()
+          for (let n = 0; flat === true && n < 9; n++) {
+            await sleep(1000)
+            flat = await measureFlat()
+          }
           if (flat === true && !FLAT_OK.has(id)) problems.push(`${tag}: o canvas está de uma cor só (shader com erro ou efeito parado)`)
 
-          const errs = page.errors().filter((e) => !/favicon|Failed to load resource.*404/i.test(e))
+          // No tema claro a própria ferramenta troca data-theme depois do carregamento; se a peça hidrata depois disso, o React avisa de uma
+          // divergência de atributos que o usuário nunca vê (o script de abertura aplica o tema antes da hidratação). Só vale no escuro.
+          const errs = page.errors().filter((e) => !/favicon|Failed to load resource.*404/i.test(e) && !(theme === 'light' && /hydrated but some attributes/i.test(e)))
           for (const e of errs.slice(0, 3)) problems.push(`${tag}: console: ${e.slice(0, 200)}`)
 
           // Mouse wheel over the preview must scroll the page when it can scroll.

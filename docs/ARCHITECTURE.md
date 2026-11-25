@@ -215,7 +215,15 @@ Calculada pelo montador, nunca escrita à mão:
 
 Os componentes usam classes de token (`bg-surface`, `text-fg`, `h-control-md`, `inscription`, `animate-scale-in`) que um Tailwind 4 padrão não gera. `theme.ts` monta um arquivo a partir de `brand/tokens/*.css` e de `src/styles/catalog.css` (variantes, animações, utilitários e base da página que os componentes usam; o `app.css` importa o mesmo arquivo, então os dois nunca divergem). Os `--color-*: initial` do app ficam de fora: o tema **acrescenta** as cores do THOTH sem apagar as do projeto. Os nomes que os dois têm (`text-sm`, `rounded-lg`, `shadow-md`, `font-sans`) passam a valer como no THOTH, e o painel avisa.
 
-### Markdown para IA
+### Copiar prompt e a aba "Prompt para IA"
+
+Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Kit HTML, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`; os **modelos de site** usam `site-prompt.ts`.
+
+**Modelos de site: um botão só.** O prompt traz o site inteiro (objetivo, mapa de páginas, direção visual, requisitos, checklist) e detalha a **página aberta**, que o texto indica pelo nome ("Página tratada neste prompt"). Nos modelos de uma página só, página e site são a mesma coisa; num site com várias páginas, abra a página e copie de novo. Nos sites autorais o texto traz a especificação escrita à mão (cores, estrutura, textos, movimento) e as imagens usadas, lidas do código do site.
+
+`scripts/check-prompts.mjs` gera e confere o texto de todos os itens (seções obrigatórias, nenhum placeholder, nenhum caminho local); `--dump=pasta` grava os textos para leitura.
+
+### Conteúdo do prompt
 
 `exportMarkdown(bundle, { target })` escreve: objetivo, contexto visual (tabela de cores com os valores dos dois temas, lida das classes do código), tecnologia de destino (e se há implementação pronta, equivalente ou nenhuma), comportamento (variações, estados, guia do Kit, tempos e curva das animações), propriedades, responsividade, acessibilidade, dependências, o código de referência e as instruções de implementação. Um **perfil** por tipo de recurso (formulário, sobreposição, navegação, dados, gráfico, aviso, carregamento, ação, mídia, animação, tela) acrescenta o que aquele tipo precisa acertar. Sem implementação no destino, o código do outro formato entra como referência de comportamento.
 

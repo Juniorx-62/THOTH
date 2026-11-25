@@ -24,7 +24,7 @@ import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyForAi } from '~/features/library/CopyForAi'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 
@@ -137,7 +137,7 @@ function ClassicAnimationPage({ id }: { id: string }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
+          <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código desta animação, com os ajustes da tela" />
           <FavoriteButton kind="animation" id={def.id} name={def.name} withLabel hotkey />
         </div>
       </header>

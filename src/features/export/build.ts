@@ -168,7 +168,7 @@ export async function componentHtml(def: AnyDef): Promise<ExportResult> {
   if (!pair) {
     return unavailable(
       'html',
-      'Não há versão em HTML, CSS e JavaScript puro deste componente, nem um equivalente no Kit HTML. Use “Markdown para IA” com destino HTML para pedir a implementação a uma IA, com este código como referência de comportamento.',
+      'Não há versão em HTML, CSS e JavaScript puro deste componente, nem um equivalente no Kit HTML. Use “Prompt para IA” com destino HTML para pedir a implementação a uma IA, com este código como referência de comportamento.',
     )
   }
   return kitAsCounterpart(pair, def.name)
@@ -239,7 +239,7 @@ export async function layoutHtml(def: LayoutDefinition): Promise<ExportResult> {
   if (!pair) {
     return unavailable(
       'html',
-      'Esta tela só existe em React. O Kit HTML tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Markdown para IA” com destino HTML para pedir a versão em HTML puro.',
+      'Esta tela só existe em React. O Kit HTML tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
     )
   }
   return kitAsCounterpart(pair, def.name)
@@ -618,7 +618,7 @@ export default function App() {
   return {
     ...unavailable(
       'react',
-      'O código abaixo usa variáveis e estado do componente onde ele entra, então não dá para exportá-lo como um projeto que roda sozinho. Copie o trecho para dentro do seu componente, ou use “Markdown para IA” para pedir a uma IA que o encaixe.',
+      'O código abaixo usa variáveis e estado do componente onde ele entra, então não dá para exportá-lo como um projeto que roda sozinho. Copie o trecho para dentro do seu componente, ou use “Prompt para IA” para pedir a uma IA que o encaixe.',
     ),
     title: 'Trecho, não um componente pronto.',
   }
@@ -631,8 +631,8 @@ export async function animationHtml(def: AnimationDefinition, params: AnimationP
     return unavailable(
       'html',
       def.engine === 'css'
-        ? 'Esta animação usa CSS, mas depende de JavaScript ligado ao React para funcionar. Use “Markdown para IA” com destino HTML para pedir a versão em JavaScript puro.'
-        : 'Esta animação usa o Motion para React. Não há versão em HTML, CSS e JavaScript puro equivalente no THOTH; use “Markdown para IA” com destino HTML para pedir uma com CSS ou a Web Animations API.',
+        ? 'Esta animação usa CSS, mas depende de JavaScript ligado ao React para funcionar. Use “Prompt para IA” com destino HTML para pedir a versão em JavaScript puro.'
+        : 'Esta animação usa o Motion para React. Não há versão em HTML, CSS e JavaScript puro equivalente no THOTH; use “Prompt para IA” com destino HTML para pedir uma com CSS ou a Web Animations API.',
     )
   }
   const markup = def.html?.(params) ?? cssMarkup(code)

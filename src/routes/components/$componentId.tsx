@@ -16,7 +16,7 @@ import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { ComponentStage, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
-import { CopyForAi } from '~/features/library/CopyForAi'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { useComponentProps } from '~/features/library/use-component-props'
 import { componentHead } from '~/features/seo/page-heads'
 
@@ -71,7 +71,7 @@ function ComponentDetail() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
+            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente" />
             <FavoriteButton kind="component" id={def.id} name={def.name} withLabel hotkey />
             <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />

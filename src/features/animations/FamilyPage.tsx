@@ -24,7 +24,7 @@ import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyForAi } from '~/features/library/CopyForAi'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { cn, copyText } from '~/lib/utils'
 
 /** Families whose effect answers the pointer: their stage plays a demonstration until the visitor takes over. */
@@ -115,7 +115,7 @@ export function FamilyPage({ id }: { id: string }) {
           <p className="text-base text-fg-muted">{def.description}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
+          <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código do efeito escolhido, com os ajustes da tela" />
           <FavoriteButton kind="animation" id={def.id} name={def.name} withLabel hotkey />
         </div>
       </header>

@@ -1,5 +1,5 @@
 /**
- * "Markdown para IA": a technical spec of a catalogue item, written so an AI
+ * "Prompt para IA": a technical spec of a catalogue item, written so an AI
  * assistant (Claude, ChatGPT…) can implement it in another project without
  * access to THOTH. Built from the item's real data — description, controls,
  * variants, accessibility notes, tokens read from its code and the export's
@@ -422,7 +422,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     objective = [
       def.description,
       '',
-      `É um ${PROFILE_NAME[profile]} (categoria “${category}” do THOTH; nome no código: \`${techName(def)}\`). O resultado esperado é o mesmo componente funcionando no projeto de destino, com as variações, os estados e a acessibilidade abaixo.`,
+      `Tipo: ${PROFILE_NAME[profile]} (categoria “${category}” do THOTH; nome no código: \`${techName(def)}\`). O resultado esperado é o mesmo componente funcionando no projeto de destino, com as variações, os estados e a acessibilidade abaixo.`,
       ...(def.tags.length ? ['', `Palavras-chave: ${def.tags.join(', ')}.`] : []),
     ]
     visual = [
@@ -453,7 +453,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     objective = [
       item.description,
       '',
-      `É um ${PROFILE_NAME[profile]} do Kit HTML do THOTH (biblioteca Orthos UI, grupo “${findKitGroup(item.group)?.name ?? item.group}”). O resultado esperado é o mesmo componente, com o mesmo comportamento e acessibilidade.`,
+      `Tipo: ${PROFILE_NAME[profile]}, do Kit HTML do THOTH (biblioteca Orthos UI, grupo “${findKitGroup(item.group)?.name ?? item.group}”). O resultado esperado é o mesmo componente, com o mesmo comportamento e acessibilidade.`,
     ]
     visual = [
       'Tema claro por padrão, com escuro pelo sistema ou por data-theme="dark"; cantos de 8 a 18 px, bordas finas, sombras suaves e fonte Geist/Inter (ou a do sistema).',
@@ -525,8 +525,8 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     a11y = []
   }
 
-  // The UI's advice ("use o Markdown para IA…") makes no sense inside the Markdown itself.
-  const reason = isAvailable(impl) ? '' : impl.reason.replace(/[^.]*Markdown para IA[^.]*\.\s*/g, '').trim()
+  // The UI's advice ("use o prompt para IA…") makes no sense inside the Markdown itself.
+  const reason = isAvailable(impl) ? '' : impl.reason.replace(/[^.]*Prompt para IA[^.]*\.\s*/g, '').trim()
   const targetNote = targetImpl
     ? targetImpl.relation === 'native'
       ? `Há uma implementação pronta nesta tecnologia (abaixo). Portabilidade: ${PORTABILITY_LABEL[targetImpl.portability]}.`

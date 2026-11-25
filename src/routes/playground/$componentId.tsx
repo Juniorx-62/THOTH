@@ -16,6 +16,7 @@ import { useInspecting, useInspectorController } from '~/features/inspector/use-
 import { parseFrameSize, type FrameSize } from '~/features/inspector/ViewportResizer'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { ComponentStage, PropsPanel, VariantStrip } from '~/features/library/ComponentParts'
 import { changedProps, useComponentProps } from '~/features/library/use-component-props'
 import { useElementWidth } from '~/lib/use-element-width'
@@ -140,6 +141,7 @@ function Playground() {
         </div>
         <p className="hidden min-w-0 flex-1 truncate text-sm text-fg-muted md:block">{def.description}</p>
         <div className="ml-auto flex shrink-0 items-center gap-1">
+          <CopyPrompt size="sm" getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente, com as propriedades escolhidas aqui" />
           <FavoriteButton kind="component" id={def.id} name={def.name} hotkey />
           <Tooltip content="Copiar o link desta configuração">
             <button

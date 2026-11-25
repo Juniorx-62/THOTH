@@ -150,7 +150,7 @@ export function ExportPanel({
           items={[
             { id: 'react', label: 'React', icon: <HugeiconsIcon icon={ReactIcon} aria-hidden /> },
             { id: 'html', label: 'HTML', icon: <HugeiconsIcon icon={Html5Icon} aria-hidden /> },
-            { id: 'markdown', label: 'Markdown para IA', icon: <HugeiconsIcon icon={AiMagicIcon} aria-hidden /> },
+            { id: 'markdown', label: 'Prompt para IA', icon: <HugeiconsIcon icon={AiMagicIcon} aria-hidden /> },
           ]}
         />
       </div>
@@ -188,7 +188,7 @@ export function ExportPanel({
                 {impl?.reason}
               </p>
               <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={AiMagicIcon} aria-hidden />} onClick={() => state.setView('markdown')}>
-                Ver o Markdown para {TECH_LABEL[tech]}
+                Ver o prompt para {TECH_LABEL[tech]}
               </Button>
             </div>
           </div>
@@ -203,7 +203,7 @@ export function ExportPanel({
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             <Button size="sm" leftIcon={<HugeiconsIcon icon={AiMagicIcon} aria-hidden />} onClick={() => state.setView('markdown')}>
-              Ver o Markdown para {TECH_LABEL[tech]}
+              Ver o prompt para {TECH_LABEL[tech]}
             </Button>
             {isAvailable(bundle[tech === 'html' ? 'react' : 'html']) && (
               <Button size="sm" variant="secondary" onClick={() => state.setTech(tech === 'html' ? 'react' : 'html')}>
@@ -304,7 +304,7 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
   const copy = () =>
     text &&
     copyText(text).then(
-      () => toast({ title: 'Markdown copiado', description: 'Cole no Claude, no ChatGPT ou em outra IA, dentro do projeto de destino.', variant: 'success' }),
+      () => toast({ title: 'Prompt copiado', description: 'Cole numa IA (Claude, ChatGPT…) dentro do projeto de destino.', variant: 'success' }),
       () => toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' }),
     )
   return (
@@ -322,14 +322,14 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
             { id: 'html', label: 'HTML' },
           ]}
         />
-        <p className="basis-full text-xs text-fg-subtle">Especificação completa (objetivo, visual, comportamento, propriedades, acessibilidade, dependências e código de referência) para colar numa IA.</p>
+        <p className="basis-full text-xs text-fg-subtle">Este é o texto que o botão “Copiar prompt” da página copia: objetivo, visual, comportamento, propriedades, acessibilidade, dependências e código de referência, para colar numa IA.</p>
       </div>
       {text === null ? (
         <div className="p-3" role="status" aria-label="Gerando o Markdown">
           <Skeleton height={240} />
         </div>
       ) : (
-        <CodePanel key={name} files={[{ name, label: 'Markdown', code: text }]} maxHeight={maxHeight} ariaLabel="Markdown para IA" className="min-h-0 flex-1 rounded-none border-0" />
+        <CodePanel key={name} files={[{ name, label: 'Prompt', code: text }]} maxHeight={maxHeight} ariaLabel="Prompt para IA (Markdown)" className="min-h-0 flex-1 rounded-none border-0" />
       )}
       <div className="flex flex-wrap items-center gap-1.5 border-t border-border px-2 py-1.5">
         <span className="mr-auto pl-1 text-2xs text-fg-subtle">{text ? `${Math.round(text.length / 1000)} mil caracteres` : ''}</span>
@@ -337,7 +337,7 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
           Baixar .md
         </Button>
         <Button size="sm" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copy} disabled={!text}>
-          Copiar Markdown
+          Copiar prompt
         </Button>
       </div>
     </>

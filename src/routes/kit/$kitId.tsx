@@ -13,7 +13,7 @@ import { Badge, Button, buttonClasses, EmptyState } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyForAi } from '~/features/library/CopyForAi'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { useKitDetail } from '~/features/kit/use-kit-detail'
 import { kitItemHead } from '~/features/seo/page-heads'
 import { KitDocs, KitWorkbench, type KitDocsData } from '~/features/kit/KitDetailParts'
@@ -75,7 +75,7 @@ function KitDetailPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {/* Always present, so the buttons beside it don't move when the details arrive; a click before that waits for them. */}
-            <CopyForAi getText={() => exp.markdown()} target={exp.tech} />
+            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste item do Kit HTML" />
             <FavoriteButton kind="kit" id={item.id} name={item.name} withLabel hotkey />
             <Link to="/code" search={{ kit: item.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SourceCodeIcon} className="size-4" aria-hidden />

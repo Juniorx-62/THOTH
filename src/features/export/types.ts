@@ -5,7 +5,7 @@
  * typed by hand per item except the counterpart table (counterparts.ts).
  */
 
-/** Code formats. "Markdown para IA" is a way of delivering either of them, not a format of its own. */
+/** Code formats. "Prompt para IA" is a way of delivering either of them, not a format of its own. */
 export type ExportFormat = 'react' | 'html'
 
 export type ResourceKind = 'component' | 'kit' | 'animation' | 'layout'

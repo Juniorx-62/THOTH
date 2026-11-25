@@ -7,9 +7,10 @@ import { useResolvedTheme } from '~/components/app/preferences'
 import { PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { Badge, buttonClasses } from '~/components/ui'
 import { updateSettings, useSetting } from '~/data/stores/settings'
-import { CopyForAi } from '~/features/library/CopyForAi'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
-import { SiteComposition, sitePrompt } from '~/features/layouts/SiteComposition'
+import { SiteComposition } from '~/features/layouts/SiteComposition'
+import { sitePrompt } from '~/features/layouts/site-prompt'
 import { siteHead } from '~/features/seo/page-heads'
 import { cn } from '~/lib/utils'
 
@@ -61,8 +62,7 @@ function SiteDetail() {
           <a href={`/sites/ver/${site.id}?pagina=${encodeURIComponent(current)}`} target="_blank" rel="noopener" className={buttonClasses('outline', 'md')}>
             Abrir em nova guia
           </a>
-          <CopyForAi getText={() => sitePrompt(site, current, pageIds)} label="Copiar prompt da página" what={`Prompt para replicar ${current === site.pages[0] ? 'a página inicial' : `a página ${current}`}`} />
-          <CopyForAi getText={() => sitePrompt(site)} label="Copiar prompt do site" what="Prompt para replicar a página inicial" />
+          <CopyPrompt getText={() => sitePrompt(site, current, pageIds)} target="react" what={site.pages.length > 1 ? `o prompt da página “${current}” deste site (com o mapa do site inteiro)` : 'o prompt do site inteiro (página única), com textos, seções e imagens'} />
         </div>
       </header>
 

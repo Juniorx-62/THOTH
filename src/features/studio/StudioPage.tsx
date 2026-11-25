@@ -21,6 +21,8 @@ import { canRedo, canUndo, initHistory, push, redo, undo, type History } from '.
 import { DEFAULT_STATE, KINDS, MAX_STOPS, PRESETS, defaultSpot, encodeState, exportConfig, parseConfig, randomStops, verdict, worstContrast, type BgKind, type Motion, type StudioState, type TestSiteId, type TextTone } from './model'
 import { removeBackground, saveBackground, useSavedBackgrounds } from './saved'
 import { TestSite } from './TestSite'
+import { studioPrompt } from './studio-prompt'
+import { CopyPrompt } from '~/features/library/CopyPrompt'
 
 const GlslEditor = lazy(() => import('./GlslEditor'))
 
@@ -258,9 +260,10 @@ export function StudioPage() {
                 Aplicar no site
               </a>
             </div>
-            <Button onClick={copy} className="ml-auto">
-              Copiar código
-            </Button>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <CopyPrompt getText={() => studioPrompt(state, files, activeFormat)} target={glsl || shader || activeFormat === 'react' ? 'react' : 'html'} what="a especificação e o código deste fundo, no formato aberto" />
+              <Button onClick={copy}>Copiar código</Button>
+            </div>
           </div>
 
           {glsl && (

@@ -122,6 +122,13 @@ export function useExportState(
   const markdown = useCallback(
     async (target?: ExportFormat) => {
       const m = await load()
+      // Some animations download their source after the page opens: a prompt copied before that
+      // would say "ainda está carregando", so wait for them and build again.
+      if (item.kind === 'animation') {
+        const { lazySources } = await import('~/catalog/animations/definitions/code-defaults')
+        await lazySources.loadAll()
+        return m.exportMarkdown(await m.loadExport(item, { props, params }), { target: target ?? tech, props, params })
+      }
       const b = bundleRef.current ?? (await m.loadExport(item, { props, params }))
       return m.exportMarkdown(b, { target: target ?? tech, props, params })
     },

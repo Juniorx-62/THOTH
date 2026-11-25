@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CodeRouteImport } from './routes/code'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as IdentidadesRouteImport } from './routes/identidades'
 import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RecoveryRouteImport } from './routes/recovery'
@@ -55,6 +56,11 @@ const DesignSystemRoute = DesignSystemRouteImport.update({
 const FavoritesRoute = FavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdentidadesRoute = IdentidadesRouteImport.update({
+  id: '/identidades',
+  path: '/identidades',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InspirationRoute = InspirationRouteImport.update({
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
+  '/identidades': typeof IdentidadesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/recovery': typeof RecoveryRoute
@@ -207,6 +214,7 @@ export interface FileRoutesByTo {
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
+  '/identidades': typeof IdentidadesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/recovery': typeof RecoveryRoute
@@ -237,6 +245,7 @@ export interface FileRoutesById {
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
+  '/identidades': typeof IdentidadesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/recovery': typeof RecoveryRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/code'
     | '/design-system'
     | '/favorites'
+    | '/identidades'
     | '/inspiration'
     | '/llms.txt'
     | '/recovery'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/code'
     | '/design-system'
     | '/favorites'
+    | '/identidades'
     | '/inspiration'
     | '/llms.txt'
     | '/recovery'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/code'
     | '/design-system'
     | '/favorites'
+    | '/identidades'
     | '/inspiration'
     | '/llms.txt'
     | '/recovery'
@@ -356,6 +368,7 @@ export interface RootRouteChildren {
   CodeRoute: typeof CodeRoute
   DesignSystemRoute: typeof DesignSystemRoute
   FavoritesRoute: typeof FavoritesRoute
+  IdentidadesRoute: typeof IdentidadesRoute
   InspirationRoute: typeof InspirationRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   RecoveryRoute: typeof RecoveryRoute
@@ -409,6 +422,13 @@ declare module '@tanstack/react-router' {
       path: '/favorites'
       fullPath: '/favorites'
       preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/identidades': {
+      id: '/identidades'
+      path: '/identidades'
+      fullPath: '/identidades'
+      preLoaderRoute: typeof IdentidadesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inspiration': {
@@ -580,6 +600,7 @@ const rootRouteChildren: RootRouteChildren = {
   CodeRoute: CodeRoute,
   DesignSystemRoute: DesignSystemRoute,
   FavoritesRoute: FavoritesRoute,
+  IdentidadesRoute: IdentidadesRoute,
   InspirationRoute: InspirationRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   RecoveryRoute: RecoveryRoute,

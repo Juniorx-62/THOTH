@@ -22,6 +22,7 @@
     "animations:thumbs": "node scripts/animation-thumbs.mjs",
     "icons": "node --import ./scripts/lib/register-ts.mjs scripts/render-icons.mjs",
     "recovery:index": "node scripts/index-archive.mjs",
+    "check:identities": "node scripts/check-identities.mjs",
     "check:removals": "node scripts/check-removals.mjs",
     "check:catalog": "node scripts/check-catalog.mjs",
     "catalog:index": "node scripts/check-catalog.mjs --write",

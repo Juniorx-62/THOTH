@@ -1,0 +1,28 @@
+# Identidades visuais em teste (THOTH)
+
+Fonte: apresentação "Direção Visual — Laboratórios Front-end" (nov/2026). Três direções independentes, aplicadas à **mesma interface** com os componentes reais. Nenhuma foi escolhida: o app continua na identidade atual (ADR 0012) até a decisão.
+
+## Como ver
+- Página **Ferramentas, Identidades** (`/identidades`): três quadros lado a lado, com tema claro/escuro por quadro, foco por Tab e botão "Aplicar no app".
+- App inteiro: abra qualquer página com `?identidade=a`, `b`, `c` (ou `atual` para voltar). Fica salvo no navegador (`thoth.identity`).
+- Contraste AA das 6 combinações: `npm run check:identities` (também roda no `npm run verify`).
+- Código: `src/styles/identities.css` (cor, raio, voz dos títulos). Sem `data-identity`, nada muda.
+
+## As três direções
+| | A · Editorial | B · Clara | C · Técnica |
+|---|---|---|---|
+| Base | Grafite `#141416`, marfim `#F1ECE0` | Areia `#EEE8DA`, carvão `#1C1D19` | Preto azulado `#070B12`, branco `#F4F7FB` |
+| Destaque (só ações, seleção e foco) | Violeta `#8E7CF8` / `#5B43D6` | Verde ácido `#C5F135` (texto `#3D6500`) | Ciano `#22D3EE` / `#0E7490` |
+| Forma | Cantos 2–8 px, serifa nos títulos | Cantos 6–24 px, generosos | Cantos 2–8 px, bordas nítidas |
+| Personalidade | Sofisticação silenciosa | Leveza e energia pontual | Precisão de ferramenta |
+| Indicada para | Documentação, leitura | Descoberta, exploração | Produtividade, uso intenso |
+
+## Leitura crítica (não vinculante)
+- **Contraste:** as seis combinações passam AA para texto, botão, foco e borda de campo (3:1).
+- **A:** a serifa é o diferencial; depende de fonte do sistema (Iowan/Palatino/Georgia), então varia por sistema.
+- **B:** a mais distinta, mas o verde ácido como fundo de botão só funciona com texto escuro; como texto sobre areia exige o verde-escuro. Exige disciplina para o destaque não vazar.
+- **C:** a mais próxima de ferramentas de desenvolvedor; também a mais comum no mercado.
+- **Não validado:** uso real por pessoas, celular, e as demais telas do THOTH nas três identidades. As telas só foram vistas em `/identidades`, `/components` (escuro).
+
+## Fora do escopo desta etapa
+GLYPHOS e Orthos UI **não foram alterados**, por instrução do usuário. As camadas que testei neles foram desfeitas e os repositórios estão limpos.

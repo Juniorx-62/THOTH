@@ -26,3 +26,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Ferramentas, Recuperados: lista das 49 peças arquivadas, com motivo, decisão e comando para recuperar (`/recovery`, `noindex`).
 - Guias: "Como avaliar uma peça", "Animações: CSS, WAAPI ou Motion", "Memória do laboratório".
 - Hooks de continuidade (SessionStart e Stop) e `npm run recovery:index`.
+
+### Novas funcionalidades (identidades em teste)
+- `/identidades`: três direções (Editorial, Clara, Técnica) na mesma interface; `?identidade=a|b|c|atual` aplica no app inteiro; `check:identities` no `verify`.
+- Novo símbolo "T" com base chanfrada; ícones, favicon e imagem de compartilhamento regenerados (`npm run icons`).

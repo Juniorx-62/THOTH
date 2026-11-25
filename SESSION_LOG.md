@@ -29,3 +29,8 @@
 - **Feito:** hooks SessionStart e Stop (`.claude/settings.json` + `scripts/continuity-status.mjs`, testados à mão); página `/recovery` (49 peças, filtro por grupo e busca, checada no celular); 3 guias novos (avaliar peça, animações, memória); `docs/plugins-and-tools/FERRAMENTAS.md` (nenhuma ferramenta instalada, com motivo).
 - **Em curso:** QA no navegador de todos os componentes (`check-pieces components --all`) para atribuir o status "testado" só com evidência.
 - **Próxima ação:** ler o resultado do QA; registrar status por peça; QA de animações; tema claro; commit.
+
+## 2026-11-25 (6)
+- **Missão nova (apresentação de direção visual):** três identidades aplicáveis ao THOTH inteiro e página `/identidades`. Nenhuma escolhida; app segue na identidade atual.
+- **Restrição do usuário:** NÃO alterar GLYPHOS nem Orthos UI. Eu havia testado camadas neles; tudo desfeito (status limpo nos dois).
+- **Pendente:** QA de componentes em segundo plano (resultado não lido); decisão do usuário sobre a identidade; celular e demais telas nas três.

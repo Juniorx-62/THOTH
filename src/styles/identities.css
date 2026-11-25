@@ -1,0 +1,183 @@
+/*
+ * Identidades visuais em teste (docs/identity/IDENTIDADES.md).
+ *
+ * Camadas sobre os tokens de brand/tokens: só cor, raio e voz dos títulos.
+ * Valem para o app inteiro (<html data-identity="a|b|c">) ou para qualquer
+ * trecho (<div data-identity="a" data-theme="dark">), como a página
+ * /identidades. Sem data-identity, o app usa a identidade atual (ADR 0012).
+ * Contraste conferido por scripts/check-identities.mjs.
+ */
+
+/* ---------- A · Editorial: grafite + marfim + violeta ---------- */
+[data-identity='a'][data-theme='dark'] {
+  --color-background: #141416;
+  --color-background-subtle: #17171a;
+  --color-surface: #1c1c20;
+  --color-surface-elevated: #232328;
+  --color-surface-overlay: #2a2a30;
+  --color-muted: #26262b;
+  --color-border: #2e2e34;
+  --color-border-strong: #6d6d78;
+  --color-fg: #f1ece0;
+  --color-fg-muted: #b3aea2;
+  --color-fg-subtle: #918c80;
+  --color-fg-disabled: #55524b;
+  --color-primary: #8e7cf8;
+  --color-primary-hover: #a092ff;
+  --color-primary-fg: #12102a;
+  --color-primary-emphasis: #b7abff;
+  --color-secondary: #26262b;
+  --color-secondary-hover: #2e2e34;
+  --color-secondary-fg: #f1ece0;
+  --color-accent: #b7abff;
+  --color-ring: #a092ff;
+}
+[data-identity='a'][data-theme='light'] {
+  --color-background: #f6f1e6;
+  --color-background-subtle: #efe9db;
+  --color-surface: #fffdf8;
+  --color-surface-elevated: #fffdf8;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #ece6d8;
+  --color-border: #ddd5c2;
+  --color-border-strong: #8a806a;
+  --color-fg: #1b1b1e;
+  --color-fg-muted: #55524b;
+  --color-fg-subtle: #6b675d;
+  --color-fg-disabled: #b5ae9e;
+  --color-primary: #5b43d6;
+  --color-primary-hover: #4b34be;
+  --color-primary-fg: #ffffff;
+  --color-primary-emphasis: #4a34b8;
+  --color-secondary: #ece6d8;
+  --color-secondary-hover: #e3dccb;
+  --color-secondary-fg: #1b1b1e;
+  --color-accent: #4a34b8;
+  --color-ring: #5b43d6;
+}
+[data-identity='a'] {
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+}
+/* Voz editorial: títulos com serifa do sistema (sem fonte nova), corpo na Geist. */
+[data-identity='a'] :is(h1, h2) {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- B · Clara: areia + carvão + verde ácido ---------- */
+[data-identity='b'][data-theme='light'] {
+  --color-background: #eee8da;
+  --color-background-subtle: #e7e0cf;
+  --color-surface: #f8f4ea;
+  --color-surface-elevated: #fbf8f0;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e3dcc9;
+  --color-border: #d6cdb6;
+  --color-border-strong: #837960;
+  --color-fg: #1c1d19;
+  --color-fg-muted: #4f5048;
+  --color-fg-subtle: #66675d;
+  --color-fg-disabled: #a9a58f;
+  --color-primary: #c5f135;
+  --color-primary-hover: #b4e01f;
+  --color-primary-fg: #182000;
+  --color-primary-emphasis: #3d6500;
+  --color-secondary: #e3dcc9;
+  --color-secondary-hover: #d9d1bb;
+  --color-secondary-fg: #1c1d19;
+  --color-accent: #3d6500;
+  --color-ring: #3d6500;
+}
+[data-identity='b'][data-theme='dark'] {
+  --color-background: #141510;
+  --color-background-subtle: #181a13;
+  --color-surface: #1d1f17;
+  --color-surface-elevated: #24271d;
+  --color-surface-overlay: #2b2f22;
+  --color-muted: #262920;
+  --color-border: #33372a;
+  --color-border-strong: #70765a;
+  --color-fg: #efebdd;
+  --color-fg-muted: #b0ad9c;
+  --color-fg-subtle: #8f8c7c;
+  --color-fg-disabled: #55574a;
+  --color-primary: #c5f135;
+  --color-primary-hover: #d3fa55;
+  --color-primary-fg: #182000;
+  --color-primary-emphasis: #d3fa55;
+  --color-secondary: #262920;
+  --color-secondary-hover: #2f3327;
+  --color-secondary-fg: #efebdd;
+  --color-accent: #d3fa55;
+  --color-ring: #d3fa55;
+}
+[data-identity='b'] {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+}
+
+/* ---------- C · Técnica: preto azulado + branco + ciano ---------- */
+[data-identity='c'][data-theme='dark'] {
+  --color-background: #070b12;
+  --color-background-subtle: #0a0f18;
+  --color-surface: #0e1420;
+  --color-surface-elevated: #141c2b;
+  --color-surface-overlay: #1a2336;
+  --color-muted: #131a28;
+  --color-border: #1f2a3e;
+  --color-border-strong: #5d7194;
+  --color-fg: #f4f7fb;
+  --color-fg-muted: #a3b0c5;
+  --color-fg-subtle: #7e8ca4;
+  --color-fg-disabled: #46526a;
+  --color-primary: #22d3ee;
+  --color-primary-hover: #4fddf2;
+  --color-primary-fg: #03161b;
+  --color-primary-emphasis: #67e3f6;
+  --color-secondary: #131a28;
+  --color-secondary-hover: #1a2336;
+  --color-secondary-fg: #f4f7fb;
+  --color-accent: #67e3f6;
+  --color-ring: #67e3f6;
+}
+[data-identity='c'][data-theme='light'] {
+  --color-background: #f4f7fb;
+  --color-background-subtle: #edf1f7;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-muted: #e6ebf3;
+  --color-border: #d4dce8;
+  --color-border-strong: #8190a8;
+  --color-fg: #0a101c;
+  --color-fg-muted: #46536b;
+  --color-fg-subtle: #5a6882;
+  --color-fg-disabled: #a8b3c6;
+  --color-primary: #0e7490;
+  --color-primary-hover: #0b6179;
+  --color-primary-fg: #ffffff;
+  --color-primary-emphasis: #0b6179;
+  --color-secondary: #e6ebf3;
+  --color-secondary-hover: #dbe2ee;
+  --color-secondary-fg: #0a101c;
+  --color-accent: #0b6179;
+  --color-ring: #0e7490;
+}
+[data-identity='c'] {
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+}

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-24T23:53:28.254Z",
+ "generatedAt": "2026-11-25T02:52:33.195Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/157.0.8103.78",
@@ -12109,1464 +12109,6 @@
     "validatedAt": "2026-11-24T19:38:23.365Z"
    }
   },
-  "animation:fade-up": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "3 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "194c858d874988",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:scale-in": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "3 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1f0cc1677b7847",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:slide-in": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "3 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "13cea15470e0f9",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:hover-lift": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "3 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1765dea845dcb1",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:underline-grow": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "4 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "15a6c3851e4357",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "3 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "016f33b029a98b",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:dock-magnify": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "41 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "36 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "6 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1d2071c61f92cd",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:dot-grid": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "29 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "009df6503e2e72",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:magnifier-lens": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "32 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "8 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "002c5cc6c1aeaa",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:dots-wave": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "15d784456c3344",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1090a192e542c6",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:skeleton-shimmer": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "121b082ccff8c1",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "004e807e298a5f",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:stylus-loader": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "05fd4b955d6f33",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "4 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "15d8ed1a69c8c0",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:scroll-text-reveal": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "24 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "26 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1004122555fb2e",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:container-scroll": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "76 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "33 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "120c23430bbfab",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:holo-card": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "46 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "12 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1e94222578683a",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:ring-carousel": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "59 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "38 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "2 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0ab4bcfcabef5d",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:cube-3d": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "39 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "32 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1d4ca73e1cc7e2",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:depth-parallax": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "80 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "15 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1ec1fcb7786516",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:page-turn": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "57 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "20 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1ffdb2576dfb58",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:tag-sphere": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "12 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "18 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "6 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1b909888687d92",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:fan-cards": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "48 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "20 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "5 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0aa91a896e0400",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:button-3d": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "25 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "07f5b8c717c978",
-    "validatedAt": "2026-11-24T19:38:23.365Z"
-   }
-  },
-  "animation:marquee": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "21 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "03c8aadcdd0135",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "20 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "06de9509bb3d10",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:border-beam": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "8 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "062175e391f395",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "129588a2c6d138",
-    "validatedAt": "2026-11-19T23:49:49.206Z"
-   }
-  },
-  "animation:sparkles-text": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "13 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "37 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "04b57303199ed0",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:animated-beam": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "20 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "34 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0e85adce0e9454",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:path-marquee": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "27 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "75 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "088d1a42751c46",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
   "layout:app-shell": {
    "react": {
     "status": "pass-deps",
@@ -14954,606 +13496,6 @@
     },
     "issues": [],
     "hash": "1de75077c8bc36",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:stagger-list": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "20 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "12 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "02b2874b4ae9f1",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:fade-out": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "30 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "10 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1dfb4fdfec1830",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:collapse-remove": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "21 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1b5ceaa2408578",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:swipe-dismiss": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "33 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "11 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "14bf3261328cfa",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:magnetic-button": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "12 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0ad75ab2a49d6e",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:directional-page": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "31 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "12 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "3 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "05021501d93955",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:shared-element": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "39 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "8 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "3 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1d442443c72d05",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:scroll-reveal": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "42 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "76 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1bdfc7e3e1855b",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:scroll-progress": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "25 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "19 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "15c100614c7710",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:progressive-blur": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "46 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "79 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1ee8927b75175b",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:tilt-3d": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "30 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0a1f1d81f68a6d",
-    "validatedAt": "2026-11-20T02:13:00.898Z"
-   }
-  },
-  "animation:flip-card": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "39 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "14 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "059b5f059df6ba",
     "validatedAt": "2026-11-20T02:13:00.898Z"
    }
   },
@@ -17107,1460 +15049,6 @@
     "validatedAt": "2026-11-23T09:59:31.092Z"
    }
   },
-  "animation:masonry": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "30 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "29 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "14b288def2914b",
-    "validatedAt": "2026-11-24T19:38:23.365Z"
-   }
-  },
-  "animation:chroma-grid": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "38 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "54 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "14d471a8c17808",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:magic-bento": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "84 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "61 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0fed988ba446bb",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:flowing-menu": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "53 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "27 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1281994e71e110",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:glass-surface": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "23 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "8 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1445bc580a0648",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:pixel-card": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "30 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0240407acdc32b",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:grid-motion": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "43 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "259 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1a8efd3e70bc3e",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:decay-card": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "20 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "13699778d65064",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:fluid-glass": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "25 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "01d3ef57d94753",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:mask-reveal": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "58 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "13 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "07ee51e4c75b79",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:glare-hover": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "11 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0acd56a4674df2",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "10 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "13f6348b6d53b5",
-    "validatedAt": "2026-11-24T19:38:23.365Z"
-   }
-  },
-  "animation:pixel-transition": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "50 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "15 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "022fc76e4414ac",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:sticker-peel": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "47 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "14 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "05ba4b391a6067",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:animated-list": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "52 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "77 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "06d82e40e847de",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:scroll-stack": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "46 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "39 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1a63a3ebff8525",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:infinite-scroll": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "54 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "138 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0541aa94c7aac3",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:velocity-marquee": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "29 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "18 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1c5c1ef05c7da5",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:dome-gallery": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "29 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "51 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "05085ef2e0ef36",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:flying-posters": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "32 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "26 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "07eee5bf7bad76",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:cube-grid": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "29 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "737 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1dd6eebcb68df7",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:orbit-images": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "18 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "10 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "03aa87d47dc9a7",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:star-border": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1c8c4993fec1cd",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "4 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1e4df8d9e1d66c",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:antigravity": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1311436b4d91e0",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:logo-loop": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "23 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "111 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "01a9c2b9cc2708",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:ballpit": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "12ed11b8e57d30",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:film-grain": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "23 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "4 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1ab7dde23bf055",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:electric-border": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "25 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "9 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "05664cf0dcf4a5",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
-  "animation:meta-balls": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "9 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "02f0de842318f5",
-    "validatedAt": "2026-11-23T09:59:31.092Z"
-   }
-  },
   "component:scratch-reveal": {
    "react": {
     "status": "pass-deps",
@@ -18607,58 +15095,8 @@
      }
     },
     "issues": [],
-    "hash": "14b344ac36b004",
-    "validatedAt": "2026-11-24T19:38:23.365Z"
-   }
-  },
-  "animation:glass-icons": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "57 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "50 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "5 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0b47ef24e0d648",
-    "validatedAt": "2026-11-24T19:38:23.365Z"
+    "hash": "055c0559f60798",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
    }
   },
   "animation:backdrop-picker": {
@@ -18707,8 +15145,8 @@
      }
     },
     "issues": [],
-    "hash": "1ccd464b84fa69",
-    "validatedAt": "2026-11-24T22:08:57.276Z"
+    "hash": "1dc5ca71504e94",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
    }
   },
   "component:hold-button": {
@@ -18878,7 +15316,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "10 classes"
+      "detail": "22 classes"
      },
      "typecheck": {
       "ok": true,
@@ -18907,8 +15345,8 @@
      }
     },
     "issues": [],
-    "hash": "15125c837eab51",
-    "validatedAt": "2026-11-24T23:53:28.254Z"
+    "hash": "03b58af7c179eb",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
    }
   },
   "animation:click-effects": {
@@ -18920,14 +15358,15 @@
      },
      "files": {
       "ok": true,
-      "detail": "2 arquivos"
+      "detail": "3 arquivos"
      },
      "deps": {
       "ok": true,
-      "detail": "motion, react, react-dom"
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
      },
      "classes": {
-      "ok": null
+      "ok": true,
+      "detail": "19 classes"
      },
      "typecheck": {
       "ok": true,
@@ -18939,14 +15378,14 @@
      },
      "render": {
       "ok": true,
-      "detail": "2 elementos visíveis"
+      "detail": "1 elementos visíveis"
      },
      "a11y": {
       "ok": true
      },
      "interaction": {
       "ok": true,
-      "detail": "1 controles"
+      "detail": "sem controles"
      },
      "responsive": {
       "ok": true
@@ -18956,8 +15395,8 @@
      }
     },
     "issues": [],
-    "hash": "1eb02e82b735ed",
-    "validatedAt": "2026-11-24T23:53:28.254Z"
+    "hash": "1e95d50a9f1ee8",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
    }
   },
   "animation:text-effects": {
@@ -19008,6 +15447,383 @@
     "issues": [],
     "hash": "14b77215ca7e31",
     "validatedAt": "2026-11-24T23:53:28.254Z"
+   }
+  },
+  "animation:entrance-exit": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "20 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1a64615388efe9",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   }
+  },
+  "animation:hover-effects": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "84 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "092f2329e8dd75",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   }
+  },
+  "animation:menu-effects": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "31 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "110a2c71912952",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   }
+  },
+  "animation:loading-transition": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "39 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18c681e5058204",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   }
+  },
+  "animation:scroll-effects": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "46 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "060d9f22128587",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   }
+  },
+  "animation:depth-effects": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "46 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18f640eb311320",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   }
+  },
+  "animation:ambient-effects": {
+   "react": {
+    "status": "pass",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "2 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "react, react-dom"
+     },
+     "classes": {
+      "ok": null
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "8 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "163a0d70f12b54",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
+   },
+   "html": {
+    "status": "pass",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "7 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1c1d457cbd7a87",
+    "validatedAt": "2026-11-25T02:52:33.195Z"
    }
   }
  }

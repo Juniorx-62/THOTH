@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-25T02:52:33.195Z",
+ "generatedAt": "2026-11-25T11:20:50.191Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/157.0.8103.78",
@@ -15562,11 +15562,11 @@
      },
      "deps": {
       "ok": true,
-      "detail": "motion, react, react-dom"
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
      },
      "classes": {
       "ok": true,
-      "detail": "31 classes"
+      "detail": "41 classes"
      },
      "typecheck": {
       "ok": true,
@@ -15595,8 +15595,8 @@
      }
     },
     "issues": [],
-    "hash": "110a2c71912952",
-    "validatedAt": "2026-11-25T02:52:33.195Z"
+    "hash": "0e6bcdf46fc95f",
+    "validatedAt": "2026-11-25T11:20:50.191Z"
    }
   },
   "animation:loading-transition": {

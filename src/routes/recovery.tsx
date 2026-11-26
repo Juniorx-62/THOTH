@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Badge } from '~/components/ui'
 import { archivedPieces } from '~/features/recovery/archive-index.generated'
-import { commitInfo, statusTone } from '~/features/recovery/status'
+import { commitInfo, statusTone, type RecoveryStatus } from '~/features/recovery/status'
 import { privateHead } from '~/features/seo/page-heads'
 import { cn } from '~/lib/utils'
 
@@ -13,14 +13,19 @@ export const Route = createFileRoute('/recovery')({
   component: RecoveryPage,
 })
 
+const statuses: Array<RecoveryStatus | 'Todos'> = ['Todos', 'Substituído', 'Descontinuado', 'Não conferido']
 const groups = ['Todos', ...Array.from(new Set(archivedPieces.map((p) => p.group))).sort()]
 
 function RecoveryPage() {
   const [group, setGroup] = useState('Todos')
+  const [status, setStatus] = useState<RecoveryStatus | 'Todos'>('Todos')
   const [q, setQ] = useState('')
   const list = useMemo(
-    () => archivedPieces.filter((p) => (group === 'Todos' || p.group === group) && p.name.toLowerCase().includes(q.trim().toLowerCase())),
-    [group, q],
+    () =>
+      archivedPieces.filter(
+        (p) => (group === 'Todos' || p.group === group) && (status === 'Todos' || commitInfo[p.commit]?.status === status) && p.name.toLowerCase().includes(q.trim().toLowerCase()),
+      ),
+    [group, status, q],
   )
   return (
     <Page>
@@ -50,9 +55,23 @@ function RecoveryPage() {
           </button>
         ))}
       </div>
+      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por status">
+        <span className="text-sm text-fg-subtle">Status:</span>
+        {statuses.map((st) => (
+          <button
+            key={st}
+            type="button"
+            aria-pressed={st === status}
+            onClick={() => setStatus(st)}
+            className={cn('h-9 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring', st === status ? 'border-primary bg-primary/14 text-primary-emphasis' : 'border-border text-fg-muted hover:bg-muted')}
+          >
+            {st}
+          </button>
+        ))}
+      </div>
       <p className="mb-3 text-sm text-fg-muted" role="status">{list.length} de {archivedPieces.length} peças</p>
       {list.length === 0 ? (
-        <p className="rounded-lg border border-border bg-surface p-6 text-center text-fg-muted">Nenhuma peça com esse nome. Limpe a busca ou escolha outro grupo.</p>
+        <p className="rounded-lg border border-border bg-surface p-6 text-center text-fg-muted">Nenhuma peça com esse nome. Limpe a busca ou escolha outro grupo ou status.</p>
       ) : (
         <ul className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => {

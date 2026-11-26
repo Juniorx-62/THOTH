@@ -81,3 +81,6 @@
 - **Feito (não commitado até este checkpoint):** novo `HomeHero` (manchete maior, números em fileira, composição de 3 cartões sobrepostos: código, perfil/publicação, tokens), `Areas` em blocos com miniaturas reais, `DesignOverview` no topo do Sistema de design (conjunto ativo, paleta, contraste AA calculado, tipografia, cantos e estados).
 - **Estado:** compila (`tsc`); `verify` ainda não rodado depois destas mudanças; sem validação visual (leitura de imagem bloqueada).
 - **Links dos artefatos publicados:** identidade (validação) https://claude.ai/artifact/X94rsbzCqK4iVvNS56XcyU · todas as identidades https://claude.ai/artifact/VJXtqMmvKGEELEwBcqLk15 · UI Lab https://claude.ai/artifact/BTpyyKoBVHCiomBPqczY26. Geradores: `docs/identity/quadro/`, `docs/identity/todas/`, `docs/identity/ui-lab/`.
+
+## 2026-11-25 (21)
+- **Início e Sistema de design validados por medição:** escala tipográfica estendida (`text-5xl` a `text-7xl` em `brand/tokens/source.ts`, porque as classes não existiam e o título saía com 16 px); composição do início dentro da figura de 1024 a 1920 px; sem rolagem lateral nem erro de console em 1440 e 390 px; `verify` passa. Falta o olhar do usuário e o QA completo.

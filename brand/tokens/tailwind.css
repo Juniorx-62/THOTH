@@ -74,6 +74,15 @@
   --text-4xl: 3rem;
   --text-4xl--line-height: 3.25rem;
   --text-4xl--letter-spacing: -0.032em;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 3.5rem;
+  --text-5xl--letter-spacing: -0.04em;
+  --text-6xl: 4.25rem;
+  --text-6xl--line-height: 4.25rem;
+  --text-6xl--letter-spacing: -0.04em;
+  --text-7xl: 5rem;
+  --text-7xl--line-height: 5rem;
+  --text-7xl--letter-spacing: -0.04em;
 
   --tracking-tighter: -0.03em;
   --tracking-tight: -0.018em;

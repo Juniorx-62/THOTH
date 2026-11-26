@@ -258,6 +258,9 @@ export const typeScale: Record<string, TypeStep> = {
   '2xl': { size: '2rem', lineHeight: '2.375rem', tracking: '-0.022em', usage: 'Títulos de página (H1) e números grandes' },
   '3xl': { size: '2.25rem', lineHeight: '2.5rem', tracking: '-0.028em', usage: 'Vitrine (título principal da página inicial no celular)' },
   '4xl': { size: '3rem', lineHeight: '3.25rem', tracking: '-0.032em', usage: 'Vitrine grande (título principal da página inicial)' },
+  '5xl': { size: '3.5rem', lineHeight: '3.5rem', tracking: '-0.04em', usage: 'Exibição: manchete da página inicial em telas médias' },
+  '6xl': { size: '4.25rem', lineHeight: '4.25rem', tracking: '-0.04em', usage: 'Exibição grande: manchete da página inicial em telas largas' },
+  '7xl': { size: '5rem', lineHeight: '5rem', tracking: '-0.04em', usage: 'Exibição máxima: letras de amostra e números de vitrine' },
 }
 
 export const fontWeights = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const

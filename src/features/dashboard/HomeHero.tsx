@@ -26,7 +26,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
           <span aria-hidden className="size-1.5 rounded-full bg-primary" />
           Laboratório de front-end · <Rotator words={['componentes', 'animações', 'telas inteiras', 'efeitos']} />
         </span>
-        <h1 id="home-title" className="font-display text-5xl text-balance text-fg sm:text-6xl xl:text-7xl">
+        <h1 id="home-title" className="font-display text-4xl text-balance text-fg sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
           <WordReveal text="Encontre, teste e copie peças de interface prontas." shimmerLast />
         </h1>
         <p className="max-w-xl text-lg text-pretty text-fg-muted">
@@ -134,7 +134,7 @@ function Composition() {
   return (
     <figure aria-label="Exemplo ao vivo feito com componentes do THOTH" className="relative mx-auto w-full max-w-md min-w-0 lg:mx-0 lg:min-h-[34rem] lg:max-w-none">
       {/* peça de trás: código copiável */}
-      <div className="absolute top-2 left-0 z-0 hidden w-[56%] -rotate-3 rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block">
+      <div className="absolute top-2 left-3 z-0 hidden w-[56%] -rotate-3 rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block">
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="inscription text-fg-subtle">Código</span>
           <button
@@ -176,7 +176,7 @@ function Composition() {
       </div>
 
       {/* peça da frente: tokens */}
-      <div className="absolute right-0 bottom-0 z-20 hidden w-[44%] rotate-2 rounded-xl border border-border-strong bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block" aria-hidden>
+      <div className="absolute right-3 bottom-3 z-20 hidden w-[44%] rotate-2 rounded-xl border border-border-strong bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block" aria-hidden>
         <span className="inscription text-fg-subtle">Tokens ao vivo</span>
         <div className="mt-3 flex items-center gap-1.5">
           {['bg-primary', 'bg-accent', 'bg-fg', 'bg-surface', 'bg-border-strong'].map((c) => (

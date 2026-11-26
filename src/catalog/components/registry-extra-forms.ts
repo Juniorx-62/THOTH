@@ -15,6 +15,9 @@ import { signaturePadDefinition } from './signature-pad/definition'
 import { aspectFrameDefinition } from './aspect-frame/definition'
 import { checklistDefinition } from './checklist/definition'
 import { voiceNoteDefinition } from './voice-note/definition'
+import { pullToRefreshDefinition } from './pull-to-refresh/definition'
+import { huddleBarDefinition } from './huddle-bar/definition'
+import { generateButtonDefinition } from './generate-button/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
@@ -41,6 +44,9 @@ export const extraForms: ComponentDefinition<any>[] = [
   aspectFrameDefinition,
   checklistDefinition,
   voiceNoteDefinition,
+  pullToRefreshDefinition,
+  huddleBarDefinition,
+  generateButtonDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
 ]
@@ -145,6 +151,38 @@ import { VoiceNote } from './VoiceNote'`,
     `  const onda = Array.from({ length: 40 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.sin(i * 0.9)))
   const [posicao, setPosicao] = useState<number>(0)
   const [tocando, setTocando] = useState<boolean>(false)`,
+  ),
+  'pull-to-refresh': wrap(
+    `import { PullToRefresh } from './PullToRefresh'`,
+    `      <div className="w-full max-w-sm">
+        <PullToRefresh onRefresh={() => new Promise<void>((ok) => setTimeout(ok, 1000))}>
+          <ul>
+            <li className="border-b px-4 py-3 text-sm">Entrega 4821 saiu para a rota</li>
+            <li className="px-4 py-3 text-sm">Pagamento de #3310 confirmado</li>
+          </ul>
+        </PullToRefresh>
+      </div>`,
+    ``,
+  ),
+  'huddle-bar': wrap(
+    `import { useState } from 'react'
+import { HuddleBar } from './HuddleBar'`,
+    `      <div className="w-full max-w-md">
+        <HuddleBar title="Revisão do lançamento" participants={pessoas} muted={mudo} onMutedChange={setMudo} onLeave={() => console.log('saiu da chamada')} />
+      </div>`,
+    `  const pessoas = [{ id: '1', name: 'Ana Souza', speaking: true }, { id: '2', name: 'Bruno Lima' }, { id: '3', name: 'Carla Dias' }]
+  const [mudo, setMudo] = useState<boolean>(false)`,
+  ),
+  'generate-button': wrap(
+    `import { useEffect, useState } from 'react'
+import { GenerateButton, type GenerateStatus } from './GenerateButton'`,
+    `      <GenerateButton status={estado} onGenerate={() => setEstado('generating')} onCancel={() => setEstado('idle')} />`,
+    `  const [estado, setEstado] = useState<GenerateStatus>('idle')
+  useEffect(() => {
+    if (estado !== 'generating') return
+    const t = setTimeout(() => setEstado('done'), 2500)
+    return () => clearTimeout(t)
+  }, [estado])`,
   ),
   'slide-confirm': wrap(
     `import { useState } from 'react'

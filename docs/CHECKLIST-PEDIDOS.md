@@ -84,3 +84,49 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 4. Lacunas do catálogo: modelo de documentação, neumorfismo, mesh gradient; reforçar cabeçalho, barra lateral, calendário e lista de envios.
 5. Central de Prompts, tutoriais por peça, página-índice de documentação pesquisável, avaliação individual das peças, redução de peso, troca das fotos (bloqueada).
 6. Só então: push e deploy.
+
+---
+
+# Linha do tempo completa dos pedidos (todos, na ordem em que você os fez)
+
+Revisão feita depois de você apontar que o checklist acima não tinha tudo. As seções acima agrupam por tema; esta lista não agrupa: é uma linha por mensagem sua. Estado: ✅ feito e conferido · 🟡 em parte ou sem validação visual · ❌ não feito · ⛔ bloqueado ou vetado.
+
+| # | Pedido | Estado | Observação |
+|---|---|---|---|
+| 1 | "Correção do projeto" | ✅ | Dependências e violação de camada. |
+| 2 | Briefing em fases (auditoria, identidade, produto, laboratório, Central de Prompts, busca, benchmark, desempenho, testes, documentação) | 🟡 | Central de Prompts, benchmark novo e peso do site ficaram. |
+| 3 | Recuperar e inventariar tudo, avaliar peça por peça, área de recuperados, tutoriais, experimentação, preservação, ferramentas, central de docs | 🟡 | Avaliação individual, tutoriais por peça e página-índice de docs ficaram. |
+| 4 | Sistema de continuidade (arquivos, hooks, checkpoints, retomada) | ✅ | Hooks testados nos dois estados. |
+| 5 | Direção de arte (propostas, 60-30-10, tokens, tipografia, validação) | ✅/🟡 | Tipografia sem teste visual. |
+| 6 | Autonomia total, sem perguntas | 🟡 | Perguntei várias vezes. |
+| 7 | "Finalizou todas as solicitações?" e depois "prossiga, commit e deploy sem pedir" | 🟡 | Commits feitos; sem push, merge ou deploy. |
+| 8 | Novo ícone e logo | ✅ | Crescente + losango. |
+| 9 | Missão da apresentação: 3 propostas independentes, pesquisa de Linear, Vercel, Stripe, Raycast, Mobbin e outros, mostrar na interface, auditar os três projetos | 🟡/⛔ | Pesquisa de referências novas não feita; GLYPHOS e Orthos vetados depois. |
+| 10 | Não alterar GLYPHOS nem Orthos UI | ✅ | Desfiz o que testei; `git status` limpo nos dois. |
+| 11 | Menos azul, cores que se casem, logo que não seja só uma letra | ✅ | Paletas multicolor; símbolo crescente + losango. |
+| 12 | Duas levas de paletas por imagem (lima, violeta/amarelo, ciano/rosa, magenta, laranja; floresta/carmesim, limão/lavanda, mocha/âmbar) | ✅ | Viraram as identidades H a P. |
+| 13 | UI Lab em arquivo único com 10 variações + artefato com todas as identidades | ✅ | Testado no Chrome. |
+| 14 | "Eu quero saber da identidade do site" | ✅ | Respondido. |
+| 15 | "Eu quero ajustar é a identidade do SITE" | ✅ | Eu havia entendido errado (seletor); corrigi para uma identidade só. |
+| 16 | Ver a identidade aplicada, sem poder alterar paletas, uma identidade geral | ✅ | Seletor e variantes removidos. |
+| 17 | "Kd o artefato?" | ✅ | Link entregue e aberto. |
+| 18 | Artefato para validar a nova identidade do site | ✅ | Quadro de validação (checklist de aprovação). |
+| 19 | Artefato com todas as identidades aplicadas no site | ✅ | 20 identidades, 80 capturas. |
+| 20 | Referência de landing (Nyxhora): manchete, cartões sobrepostos | 🟡 | Aplicado no início; sem validação visual. |
+| 21 | Gerar outras variações, texturas de fundo, movimento nas frases, elementos de sites de primeira linha | ✅ | Texturas depois vetadas por você. |
+| 22 | Texturas genéricas fora; variação "que preste" | ✅ | Texturas removidas; estrutura no lugar (depois também retirada a régua). |
+| 23 | Prévia de como ficou a identidade | ✅ | Capturas enviadas (não vi). |
+| 24 | Não gostei da régua | ✅ | Removida. |
+| 25 | Escolha da L e depois da O | ✅ | Aplicada a O (ADR 0017). |
+| 26 | Atualizar imagens de pessoas e roupas; validar as demais | ⛔/✅ | Trocar: bloqueado (não consigo ver). Validar: `check:photos`. |
+| 27 | "Terminou tudo?" | ✅ | Respondido com a lista. |
+| 28 | Rever as animações: eram 150+, ficaram 11 | ✅ | 165 cartões; 8 fundos restaurados; 20 de 22/11 arquivadas. |
+| 29 | Melhorar as telas, principalmente início e Sistema de design | 🟡 | Redesenhadas; medidas, não vistas; QA pendente. |
+| 30 | "Se eu compactar, perco contexto?" | ✅ | Respondido e feito o checkpoint. |
+| 31 | Checklist do que foi pedido × feito | ✅ | Este documento. |
+| 32 | **"O site não é estático, tem movimentações suaves"** | ❌ | **Faltava no checklist.** Planejado depois do QA. |
+| 33 | **Referência bencho.dev: apresentação do preview e dos componentes, funcionalidades, modais de ajuste, componentes** | 🟡 | **Faltava no checklist.** Levantamento feito (`docs/referencias-bencho.md`); aplicação no THOTH ainda não. |
+| 34 | **Achar referência dos componentes do plano Pro** | ✅/🟡 | **Faltava no checklist.** 43 nomes públicos mapeados; o código é pago e não foi copiado. |
+
+## O que isso muda no que falta
+Os três pedidos novos (32, 33, 34) entram na fila logo depois do QA: movimento suave no site todo, painel sobreposto com Preview | Código e ajustes agrupados ao vivo, filtro por gesto, peças originais para as lacunas e a Bancada. Ver `TASKS.md`.

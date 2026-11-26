@@ -94,3 +94,6 @@
 ## 2026-11-25 (23)
 - **Pedido:** usar bencho.dev como referência para refazer apresentação de preview, ajustes em modal e componentes; achar referências dos componentes do plano Pro. Feito: levantamento público (vitrine, painel de bloco, Bench, Finds, 43 nomes de blocos) em `docs/referencias-bencho.md`. Sem copiar código; Pro é pago.
 - Aplicação no THOTH fica para depois do QA (não editar `src` durante a rodada).
+
+## 2026-11-25 (24)
+- **Feedback:** o checklist estava incompleto. Refeito como linha do tempo de 34 pedidos em `docs/CHECKLIST-PEDIDOS.md`; faltavam o pedido de movimento suave, a referência bencho.dev e as referências do plano Pro. Se houver outros, o usuário deve apontar.

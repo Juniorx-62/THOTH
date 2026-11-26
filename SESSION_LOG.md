@@ -60,3 +60,6 @@
 
 ## 2026-11-25 (14)
 - **Pedido:** artefato para VALIDAR a identidade nova do site (não as 26 antigas). Feito: `docs/identity/quadro/` e artefato publicado. Testado no Chrome: tema, abas, contagem de aprovação, 0 falhas de contraste, sem rolagem lateral, sem erro de console.
+
+## 2026-11-25 (15)
+- **Pedido:** artefato com TODAS as identidades aplicadas no site, para validar. Feito: 20 identidades (A a L recuperadas do Git, ADR 0012 e 0013, 2 propostas iniciais, N a P das novas referências), 80 capturas do site real, artefato publicado e republicado. O site em vigor segue sendo Escriba Malaquita.

@@ -1,0 +1,183 @@
+<title>Identidades do THOTH</title>
+<style>
+/* Tokens do site (Escriba Malaquita). Dark-first, como o site. */
+:root{--bg:#0B120A;--bg2:#0E170D;--surface:#121D11;--elev:#182615;--muted:#182615;--border:#2A3D27;--strong:#4F6B49;--fg:#F0F5E3;--fg2:#B3C4A0;--fg3:#8FA37C;--lime:#C9FA64;--lime-fg:#112C0F;--mint:#2DD4B0;--ring:#C9FA64;--ok:#5CC48F;--bad:#F2555A;color-scheme:dark;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Palatino Linotype',Georgia,serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F4F6EA;--bg2:#ECF0DC;--surface:#FCFDF7;--elev:#FCFDF7;--muted:#E4EBD0;--border:#D2DBB9;--strong:#8FA079;--fg:#112C0F;--fg2:#3F5A3C;--fg3:#55704F;--lime:#C9FA64;--lime-fg:#112C0F;--mint:#0B7A66;--ring:#1A5C16;--ok:#186C42;--bad:#AF272F;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F4F6EA;--bg2:#ECF0DC;--surface:#FCFDF7;--elev:#FCFDF7;--muted:#E4EBD0;--border:#D2DBB9;--strong:#8FA079;--fg:#112C0F;--fg2:#3F5A3C;--fg3:#55704F;--lime:#C9FA64;--lime-fg:#112C0F;--mint:#0B7A66;--ring:#1A5C16;--ok:#186C42;--bad:#AF272F;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0B120A;--bg2:#0E170D;--surface:#121D11;--elev:#182615;--muted:#182615;--border:#2A3D27;--strong:#4F6B49;--fg:#F0F5E3;--fg2:#B3C4A0;--fg3:#8FA37C;--lime:#C9FA64;--lime-fg:#112C0F;--mint:#2DD4B0;--ring:#C9FA64;--ok:#5CC48F;--bad:#F2555A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.mono{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.wrap{max-width:1500px;margin:0 auto;padding-block:18px 60px}
+h1{font:400 clamp(30px,4.6vw,52px)/1.04 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font:400 26px/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+p{margin:0}.dim{color:var(--fg2)}.sub{color:var(--fg3)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.top{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding-block:6px 18px;border-bottom:1px solid var(--fg);position:relative;margin-bottom:22px}
+.top::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;background-image:linear-gradient(to right,color-mix(in oklab,var(--fg) 55%,transparent) 1px,transparent 1px),linear-gradient(to right,var(--fg) 1px,transparent 1px);background-size:8px 5px,56px 10px;background-repeat:repeat-x}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:2px;border:1px solid var(--strong);background:var(--surface);color:var(--fg);font:500 13px var(--sans);cursor:pointer;transition:transform .12s,background-color .15s,border-color .15s}
+.btn:hover{border-color:var(--fg2)}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--lime);border-color:var(--lime);color:var(--lime-fg)}
+.btn[aria-pressed="true"]{border-color:var(--mint);background:var(--elev)}
+.btn.p[aria-pressed="true"]{background:var(--lime);border-color:var(--lime)}
+.app{display:grid;gap:22px;grid-template-columns:minmax(0,330px) minmax(0,1fr);align-items:start}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:18px;max-height:calc(100vh - 150px);overflow:auto;padding-right:6px;position:sticky;top:12px}
+@media (max-width:900px){.list{position:static;max-height:none;overflow:visible}}
+.grp h3{margin:0 0 8px;color:var(--fg3)}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;margin-bottom:6px;background:var(--surface);border:1px solid var(--border);border-radius:2px;color:var(--fg);cursor:pointer}
+.item:hover{border-color:var(--strong)}
+.item[aria-current="true"]{border-color:var(--mint);background:var(--elev)}
+.sw{display:grid;grid-template-columns:2fr 1fr 1fr;height:30px;overflow:hidden;border:1px solid var(--strong);border-radius:2px}
+.nm{min-width:0}.nm b{display:block;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm span{display:block;font-size:11px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk{font:600 11px var(--mono);min-width:22px;text-align:right}
+.mk.y{color:var(--mint)}.mk.n{color:var(--bad)}.mk.q{color:var(--fg3)}
+.view{display:grid;gap:14px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.stage.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+figure{margin:0;border:1px solid var(--strong);border-radius:2px;overflow:hidden;background:var(--surface)}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1280/800;background:var(--bg2)}
+figcaption{padding:8px 12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;color:var(--fg3)}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.fact{padding:10px 12px;border:1px solid var(--border);border-radius:2px;background:var(--surface)}
+.fact b{display:block;font:500 20px var(--sans);font-variant-numeric:tabular-nums}
+.note{padding:12px 14px;border:1px solid var(--border);border-left:3px solid var(--mint);background:var(--surface);border-radius:2px;color:var(--fg2);max-width:80ch}
+textarea{width:100%;min-height:96px;background:var(--surface);color:var(--fg);border:1px solid var(--strong);border-radius:2px;padding:10px;font:12px/1.5 var(--mono);resize:vertical}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div style="display:grid;gap:8px">
+      <span class="mono sub">THOTH · validação de identidade</span>
+      <h1>Todas as identidades, aplicadas no site</h1>
+    </div>
+    <div class="bar">
+      <button class="btn" id="mode" type="button" aria-label="Alternar o tema do site mostrado e desta página">Tema: <span id="modeName">escuro</span></button>
+    </div>
+  </header>
+
+  <p class="note" style="margin-bottom:22px">Cada captura é o <b>site de verdade</b> (Início e Componentes) com a identidade aplicada, nos dois temas. As identidades A a L foram recuperadas do Git e reaplicadas sobre o site atual; as de ADR 0012 e 0013 são os tokens daquelas versões; as duas propostas iniciais têm tokens derivados de quatro cores. A régua e as marcas de corte só aparecem onde a identidade as tinha. Marque o que você aprova e copie o resumo para me mandar.</p>
+
+  <div class="app">
+    <nav class="list" aria-label="Identidades" id="list"></nav>
+
+    <div class="view">
+      <div style="display:grid;gap:4px"><h2 id="vName"></h2><p class="dim" id="vAbout"></p></div>
+      <div class="bar" role="tablist" aria-label="Telas">
+        <button class="btn" type="button" data-screen="inicio" aria-pressed="true">Início</button>
+        <button class="btn" type="button" data-screen="componentes" aria-pressed="false">Componentes</button>
+        <span style="flex:1"></span>
+        <button class="btn" type="button" id="cmp" aria-pressed="false">Comparar com a em vigor</button>
+        <button class="btn" type="button" id="prev" aria-label="Identidade anterior">←</button>
+        <button class="btn" type="button" id="next" aria-label="Próxima identidade">→</button>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="facts" id="facts"></div>
+      <div class="bar" id="verdict">
+        <button class="btn p" type="button" data-v="y" aria-pressed="false">Escolho esta</button>
+        <button class="btn" type="button" data-v="q" aria-pressed="false">Talvez</button>
+        <button class="btn" type="button" data-v="n" aria-pressed="false">Descarto</button>
+        <span class="mono sub">Salvo neste navegador. Setas do teclado também trocam de identidade.</span>
+      </div>
+      <section style="display:grid;gap:8px;margin-top:6px" aria-label="Resumo da escolha">
+        <h3 class="mono sub" style="margin:0">Resumo para me mandar</h3>
+        <textarea id="summary" readonly aria-label="Resumo da escolha"></textarea>
+        <div class="bar"><button class="btn" id="copy" type="button">Copiar resumo</button><span class="mono sub" id="copyState" role="status" aria-live="polite"></span></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="data">{{DATA}}</script>
+<script type="application/json" id="imgs">{{IMGS}}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('data').textContent)
+  var imgs = JSON.parse(document.getElementById('imgs').textContent)
+  var root = document.documentElement
+  var st = { i: 0, screen: 'inicio', cmp: false, theme: 'dark', v: {} }
+  function get(k) { try { return localStorage.getItem('thoth.todas.' + k) } catch (e) { return null } }
+  function put(k, v) { try { localStorage.setItem('thoth.todas.' + k, v) } catch (e) {} }
+  st.theme = get('theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  try { st.v = JSON.parse(get('v') || '{}') } catch (e) { st.v = {} }
+  var i0 = parseInt(get('i') || '0', 10); if (i0 >= 0 && i0 < data.length) st.i = i0
+
+  var groups = [['vigor', 'Em vigor no site'], ['camada', 'Camadas testadas no site (A a L)'], ['adr', 'Versões anteriores do site'], ['inicial', 'Propostas iniciais']]
+  var list = document.getElementById('list')
+  function mark(id) { var v = st.v[id]; return v === 'y' ? '<span class="mk y" title="Escolhida">★</span>' : v === 'n' ? '<span class="mk n" title="Descartada">✕</span>' : v === 'q' ? '<span class="mk q" title="Talvez">?</span>' : '<span class="mk"></span>' }
+  function renderList() {
+    list.innerHTML = ''
+    groups.forEach(function (g) {
+      var items = data.filter(function (d) { return d.kind === g[0] }); if (!items.length) return
+      var sec = document.createElement('div'); sec.className = 'grp'
+      sec.innerHTML = '<h3 class="mono">' + g[1] + '</h3>'
+      items.forEach(function (d) {
+        var idx = data.indexOf(d), sw = d[st.theme].sw
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'item'; b.setAttribute('aria-current', String(idx === st.i))
+        b.innerHTML = '<span class="sw" aria-hidden="true"><i style="background:' + sw[0] + '"></i><i style="background:' + sw[2] + '"></i><i style="background:' + sw[3] + '"></i></span><span class="nm"><b>' + d.name + '</b><span>' + d.about + '</span></span>' + mark(d.id)
+        b.addEventListener('click', function () { st.i = idx; render() })
+        sec.appendChild(b)
+      })
+      list.appendChild(sec)
+    })
+  }
+  function fig(d, label) {
+    var src = imgs[d.id + '-' + st.screen + '-' + st.theme]
+    return '<figure><img src="' + src + '" alt="' + d.name + ': ' + (st.screen === 'inicio' ? 'Início' : 'Componentes') + ' no tema ' + (st.theme === 'dark' ? 'escuro' : 'claro') + '"><figcaption class="mono"><span>' + d.name + '</span><span>' + label + '</span></figcaption></figure>'
+  }
+  function summary() {
+    var pick = function (v) { return data.filter(function (d) { return st.v[d.id] === v }).map(function (d) { return d.name }) }
+    var y = pick('y'), q = pick('q'), n = pick('n')
+    return 'Escolhida: ' + (y.length ? y.join('; ') : '(nenhuma ainda)') + '\nTalvez: ' + (q.length ? q.join('; ') : '-') + '\nDescartadas: ' + (n.length ? n.join('; ') : '-')
+  }
+  function render() {
+    var d = data[st.i], cur = data[0]
+    root.setAttribute('data-theme', st.theme)
+    document.getElementById('modeName').textContent = st.theme === 'dark' ? 'escuro' : 'claro'
+    document.getElementById('vName').textContent = d.name
+    document.getElementById('vAbout').textContent = d.about
+    var stage = document.getElementById('stage')
+    stage.className = 'stage' + (st.cmp && d.id !== cur.id ? ' two' : '')
+    stage.innerHTML = (st.cmp && d.id !== cur.id ? fig(cur, 'em vigor') : '') + fig(d, st.cmp && d.id !== cur.id ? 'esta' : (d.kind === 'vigor' ? 'em vigor' : ''))
+    var m = d[st.theme]
+    function f(label, v) { return '<div class="fact"><span class="mono sub">' + label + '</span><b>' + v.toFixed(1) + ':1</b><span class="mono ' + (v >= 4.5 ? '' : 'sub') + '" style="color:' + (v >= 4.5 ? 'var(--mint)' : 'var(--bad)') + '">' + (v >= 7 ? 'AAA' : v >= 4.5 ? 'AA' : 'abaixo de AA') + '</span></div>' }
+    document.getElementById('facts').innerHTML = f('Texto / fundo', m.txt) + f('Texto do botão / botão', m.btn) + f('Destaque (links) / fundo', m.link)
+    document.querySelectorAll('[data-screen]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-screen') === st.screen)) })
+    document.getElementById('cmp').setAttribute('aria-pressed', String(st.cmp))
+    document.querySelectorAll('#verdict [data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(st.v[d.id] === b.getAttribute('data-v'))) })
+    document.getElementById('summary').value = summary()
+    put('i', st.i); put('theme', st.theme)
+    renderList()
+  }
+  document.getElementById('mode').addEventListener('click', function () { st.theme = st.theme === 'dark' ? 'light' : 'dark'; render() })
+  document.querySelectorAll('[data-screen]').forEach(function (b) { b.addEventListener('click', function () { st.screen = b.getAttribute('data-screen'); render() }) })
+  document.getElementById('cmp').addEventListener('click', function () { st.cmp = !st.cmp; render() })
+  document.getElementById('prev').addEventListener('click', function () { st.i = (st.i - 1 + data.length) % data.length; render() })
+  document.getElementById('next').addEventListener('click', function () { st.i = (st.i + 1) % data.length; render() })
+  document.querySelectorAll('#verdict [data-v]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = data[st.i].id, v = b.getAttribute('data-v')
+      if (v === 'y') Object.keys(st.v).forEach(function (k) { if (st.v[k] === 'y') delete st.v[k] }) // uma só escolhida
+      st.v[id] = st.v[id] === v ? undefined : v
+      if (st.v[id] === undefined) delete st.v[id]
+      put('v', JSON.stringify(st.v)); render()
+    })
+  })
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return
+    if (e.key === 'ArrowRight') { st.i = (st.i + 1) % data.length; render() }
+    else if (e.key === 'ArrowLeft') { st.i = (st.i - 1 + data.length) % data.length; render() }
+  })
+  document.getElementById('copy').addEventListener('click', function () {
+    var ta = document.getElementById('summary'), state = document.getElementById('copyState')
+    function done(ok) { state.textContent = ok ? 'Copiado' : 'Sem acesso à área de transferência: texto selecionado, use Ctrl+C'; setTimeout(function () { state.textContent = '' }, 2200) }
+    ta.removeAttribute('readonly'); ta.select()
+    var p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(ta.value) : Promise.reject()
+    p.then(function () { done(true) }, function () { var ok = false; try { ok = document.execCommand('copy') } catch (e) {} done(ok) }).then(function () { ta.setAttribute('readonly', '') })
+  })
+  render()
+})()
+</script>

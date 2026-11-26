@@ -1,0 +1,562 @@
+[
+ {
+  "id": "m",
+  "name": "Escriba Malaquita",
+  "about": "Em vigor no site",
+  "kind": "vigor",
+  "dark": {
+   "sw": [
+    "#0B120A",
+    "#121D11",
+    "#C9FA64",
+    "#2DD4B0"
+   ],
+   "btn": 12.5,
+   "txt": 17.1,
+   "link": 15.7
+  },
+  "light": {
+   "sw": [
+    "#F4F6EA",
+    "#FCFDF7",
+    "#C9FA64",
+    "#0B7A66"
+   ],
+   "btn": 12.5,
+   "txt": 13.8,
+   "link": 7.4
+  }
+ },
+ {
+  "id": "g",
+  "name": "G · Escriba",
+  "about": "Pergaminho, tinta e cinábrio; títulos serifados e régua",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#12110e",
+    "#1b1915",
+    "#efe9db",
+    "#ff7a55"
+   ],
+   "btn": 15.6,
+   "txt": 15.6,
+   "link": 8.2
+  },
+  "light": {
+   "sw": [
+    "#f4f0e6",
+    "#fbf9f3",
+    "#17150f",
+    "#c23a1d"
+   ],
+   "btn": 16.0,
+   "txt": 16.0,
+   "link": 5.2
+  }
+ },
+ {
+  "id": "a",
+  "name": "A · Editorial",
+  "about": "Grafite, marfim e violeta; títulos serifados",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#141316",
+    "#1e1b20",
+    "#8e7cf8",
+    "#e3b25c"
+   ],
+   "btn": 5.6,
+   "txt": 16.0,
+   "link": 9.1
+  },
+  "light": {
+   "sw": [
+    "#f6f1e6",
+    "#fffdf8",
+    "#5b43d6",
+    "#8a5f0f"
+   ],
+   "btn": 6.5,
+   "txt": 15.3,
+   "link": 7.5
+  }
+ },
+ {
+  "id": "b",
+  "name": "B · Clara",
+  "about": "Areia, carvão e verde ácido; cantos generosos",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#141510",
+    "#1d1f17",
+    "#c5f135",
+    "#2dd4bf"
+   ],
+   "btn": 12.9,
+   "txt": 15.4,
+   "link": 15.4
+  },
+  "light": {
+   "sw": [
+    "#eee8da",
+    "#f8f4ea",
+    "#c5f135",
+    "#0d6f68"
+   ],
+   "btn": 12.9,
+   "txt": 13.9,
+   "link": 5.6
+  }
+ },
+ {
+  "id": "c",
+  "name": "C · Técnica",
+  "about": "Preto azulado, branco e ciano; cantos retos",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#070b12",
+    "#0e1420",
+    "#22d3ee",
+    "#ffb547"
+   ],
+   "btn": 10.2,
+   "txt": 18.3,
+   "link": 13.0
+  },
+  "light": {
+   "sw": [
+    "#f4f7fb",
+    "#ffffff",
+    "#0e7490",
+    "#a15c00"
+   ],
+   "btn": 5.4,
+   "txt": 17.7,
+   "link": 6.5
+  }
+ },
+ {
+  "id": "d",
+  "name": "D · Ouro moderno",
+  "about": "Tinta quente, ouro na ação e violeta de apoio",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#141210",
+    "#1e1a16",
+    "#e3b25c",
+    "#a895ff"
+   ],
+   "btn": 9.4,
+   "txt": 16.2,
+   "link": 11.7
+  },
+  "light": {
+   "sw": [
+    "#f7f2e8",
+    "#fffdf8",
+    "#e3b25c",
+    "#5b43d6"
+   ],
+   "btn": 9.4,
+   "txt": 15.6,
+   "link": 6.2
+  }
+ },
+ {
+  "id": "e",
+  "name": "E · Aurora",
+  "about": "Tinta violeta, violeta vivo e menta",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#0e0b18",
+    "#181429",
+    "#9b7bff",
+    "#5eead4"
+   ],
+   "btn": 6.1,
+   "txt": 17.1,
+   "link": 10.0
+  },
+  "light": {
+   "sw": [
+    "#f6f3ff",
+    "#ffffff",
+    "#5b3fd9",
+    "#0d6f68"
+   ],
+   "btn": 6.7,
+   "txt": 16.7,
+   "link": 7.7
+  }
+ },
+ {
+  "id": "f",
+  "name": "F · Neutro suave",
+  "about": "Pedra quente, violeta contido, ouro queimado",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#1c1a18",
+    "#252320",
+    "#a798f5",
+    "#d9b06a"
+   ],
+   "btn": 7.4,
+   "txt": 14.7,
+   "link": 9.6
+  },
+  "light": {
+   "sw": [
+    "#f3efe8",
+    "#fbf9f5",
+    "#6f5bd8",
+    "#8f5f1a"
+   ],
+   "btn": 5.0,
+   "txt": 13.1,
+   "link": 5.8
+  }
+ },
+ {
+  "id": "h",
+  "name": "H · Lima",
+  "about": "Lima, verde-floresta e menta (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#0a1a09",
+    "#112c0f",
+    "#c9fa64",
+    "#2dd4b0"
+   ],
+   "btn": 12.5,
+   "txt": 16.8,
+   "link": 14.9
+  },
+  "light": {
+   "sw": [
+    "#f4f7e9",
+    "#fcfdf7",
+    "#c9fa64",
+    "#0b7a66"
+   ],
+   "btn": 12.5,
+   "txt": 13.9,
+   "link": 7.5
+  }
+ },
+ {
+  "id": "i",
+  "name": "I · Violeta e amarelo",
+  "about": "Violeta profundo e amarelo na ação (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#0f0620",
+    "#1b0d38",
+    "#fdeb14",
+    "#a974ff"
+   ],
+   "btn": 14.8,
+   "txt": 17.7,
+   "link": 16.0
+  },
+  "light": {
+   "sw": [
+    "#f3f0fa",
+    "#ffffff",
+    "#6410c9",
+    "#7a6200"
+   ],
+   "btn": 8.5,
+   "txt": 16.2,
+   "link": 9.6
+  }
+ },
+ {
+  "id": "j",
+  "name": "J · Ciano e rosa",
+  "about": "Ciano gelado e rosa vivo (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#061418",
+    "#0e252b",
+    "#ec3f97",
+    "#40c3d6"
+   ],
+   "btn": 5.3,
+   "txt": 17.7,
+   "link": 7.9
+  },
+  "light": {
+   "sw": [
+    "#eefafc",
+    "#ffffff",
+    "#ec3f97",
+    "#0a7886"
+   ],
+   "btn": 5.3,
+   "txt": 15.2,
+   "link": 6.2
+  }
+ },
+ {
+  "id": "k",
+  "name": "K · Magenta e preto",
+  "about": "Preto puro e um magenta (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#000000",
+    "#0e0e0e",
+    "#ff169c",
+    "#ffffff"
+   ],
+   "btn": 5.8,
+   "txt": 21.0,
+   "link": 7.5
+  },
+  "light": {
+   "sw": [
+    "#ffffff",
+    "#ffffff",
+    "#d6007f",
+    "#000000"
+   ],
+   "btn": 5.0,
+   "txt": 21.0,
+   "link": 6.5
+  }
+ },
+ {
+  "id": "l",
+  "name": "L · Laranja vivo",
+  "about": "Laranja-vermelho, branco e preto (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#0a0a0a",
+    "#171717",
+    "#ff422a",
+    "#ffffff"
+   ],
+   "btn": 6.1,
+   "txt": 19.8,
+   "link": 7.2
+  },
+  "light": {
+   "sw": [
+    "#fffaf7",
+    "#ffffff",
+    "#ff422a",
+    "#0a0a0a"
+   ],
+   "btn": 6.1,
+   "txt": 19.1,
+   "link": 5.5
+  }
+ },
+ {
+  "id": "n",
+  "name": "N · Floresta e carmesim",
+  "about": "Verde-floresta, carvão e carmesim; títulos serifados (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#08110C",
+    "#11201A",
+    "#A31C1B",
+    "#7CC4A4"
+   ],
+   "btn": 7.7,
+   "txt": 16.7,
+   "link": 7.6
+  },
+  "light": {
+   "sw": [
+    "#F3EFE8",
+    "#FBF9F4",
+    "#A31C1B",
+    "#1F5C3F"
+   ],
+   "btn": 7.7,
+   "txt": 15.6,
+   "link": 6.7
+  }
+ },
+ {
+  "id": "o",
+  "name": "O · Limão e lavanda",
+  "about": "Limão, carvão e lavanda elétrica; títulos pesados (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#171717",
+    "#212121",
+    "#FFF21A",
+    "#A668FF"
+   ],
+   "btn": 15.3,
+   "txt": 16.5,
+   "link": 15.3
+  },
+  "light": {
+   "sw": [
+    "#F7F6F0",
+    "#FFFFFF",
+    "#FFF21A",
+    "#7036D6"
+   ],
+   "btn": 15.3,
+   "txt": 16.6,
+   "link": 5.9
+  }
+ },
+ {
+  "id": "p",
+  "name": "P · Mocha e âmbar",
+  "about": "Mocha, âmbar queimado e champanhe; títulos serifados (referência sua)",
+  "kind": "camada",
+  "dark": {
+   "sw": [
+    "#17110C",
+    "#231A13",
+    "#C8792C",
+    "#F4D9A0"
+   ],
+   "btn": 5.6,
+   "txt": 15.9,
+   "link": 8.9
+  },
+  "light": {
+   "sw": [
+    "#FBF3E4",
+    "#FFFBF3",
+    "#C8792C",
+    "#5B4632"
+   ],
+   "btn": 5.6,
+   "txt": 14.7,
+   "link": 6.1
+  }
+ },
+ {
+  "id": "t04",
+  "name": "Violeta e ouro",
+  "about": "ADR 0013, padrão anterior",
+  "kind": "adr",
+  "dark": {
+   "sw": [
+    "#141316",
+    "#1E1B20",
+    "#8E7CF8",
+    "#E3B25C"
+   ],
+   "btn": 5.6,
+   "txt": 16.0,
+   "link": 9.1
+  },
+  "light": {
+   "sw": [
+    "#F6F1E6",
+    "#FFFDF8",
+    "#5B43D6",
+    "#8A5F0F"
+   ],
+   "btn": 6.5,
+   "txt": 15.3,
+   "link": 7.5
+  }
+ },
+ {
+  "id": "t03",
+  "name": "Grafite e índigo",
+  "about": "ADR 0012",
+  "kind": "adr",
+  "dark": {
+   "sw": [
+    "#0B0C10",
+    "#15171F",
+    "#5B7CFA",
+    "#E3B25C"
+   ],
+   "btn": 5.2,
+   "txt": 17.2,
+   "link": 9.5
+  },
+  "light": {
+   "sw": [
+    "#F6F7FB",
+    "#FFFFFF",
+    "#3550D6",
+    "#8A5F0F"
+   ],
+   "btn": 6.4,
+   "txt": 17.2,
+   "link": 7.6
+  }
+ },
+ {
+  "id": "t01",
+  "name": "Obsidiana e âmbar",
+  "about": "Proposta inicial B (tokens derivados)",
+  "kind": "inicial",
+  "dark": {
+   "sw": [
+    "#0b0e13",
+    "#12161d",
+    "#e8a93b",
+    "#6fa3e8"
+   ],
+   "btn": 10.2,
+   "txt": 16.7,
+   "link": 9.4
+  },
+  "light": {
+   "sw": [
+    "#faf8f3",
+    "#ffffff",
+    "#e8a93b",
+    "#2f5fa8"
+   ],
+   "btn": 10.2,
+   "txt": 17.8,
+   "link": 4.9
+  }
+ },
+ {
+  "id": "t02",
+  "name": "Verdigris e coral",
+  "about": "Proposta inicial C (tokens derivados)",
+  "kind": "inicial",
+  "dark": {
+   "sw": [
+    "#08110f",
+    "#0f1c19",
+    "#3dd6a3",
+    "#f27a5e"
+   ],
+   "btn": 11.3,
+   "txt": 16.5,
+   "link": 10.3
+  },
+  "light": {
+   "sw": [
+    "#f3f8f6",
+    "#ffffff",
+    "#0b7a58",
+    "#b8412a"
+   ],
+   "btn": 5.3,
+   "txt": 17.6,
+   "link": 5.0
+  }
+ }
+]

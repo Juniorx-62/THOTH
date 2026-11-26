@@ -2,6 +2,7 @@ import type { LayoutDefinition } from '../types'
 import { defineLayout } from '../define'
 import BentoGrid from './screens/BentoGrid'
 import Booking from './screens/Booking'
+import DocsPage from './screens/DocsPage'
 import CancelSubscription from './screens/CancelSubscription'
 import Inbox from './screens/Inbox'
 import LandingPage from './screens/LandingPage'
@@ -206,5 +207,24 @@ export const extraLayouts: LayoutDefinition[] = [
     ],
     Component: Booking,
     files: [{ name: 'Booking.tsx', path: 'layouts/screens/Booking.tsx' }],
+  }),
+  defineLayout({
+    id: 'docs-page',
+    name: 'Página de documentação',
+    description:
+      'Documentação de um produto com menu lateral por grupos e busca, páginas com título, trechos de código com botão de copiar, avisos e links para a página anterior e a próxima, e um índice da página nas telas largas.',
+    category: 'Estrutura de aplicativo',
+    tags: ['documentação', 'docs', 'api', 'guia', 'menu lateral', 'busca', 'código'],
+    addedAt: '2026-11-26T16:00:00Z',
+    grid: 'Menu de 224 px + texto de até 672 px a partir de 768 px · índice da página de 192 px a partir de 1024 px · abaixo de 768 px o menu abre e fecha por um botão',
+    structure: [
+      { name: 'Cabeçalho', detail: 'Nome do produto e, abaixo de 768 px, o botão Menu que abre e fecha a navegação.' },
+      { name: 'Menu lateral', detail: 'Busca que filtra as páginas e grupos de páginas; a atual fica marcada. Sem resultado, aparece uma mensagem com o termo buscado.' },
+      { name: 'Artigo', detail: 'Título, resumo e seções com título; trechos de código com botão Copiar (avisa “Copiado”) e avisos destacados.' },
+      { name: 'Páginas vizinhas', detail: 'Botões para a página anterior e a próxima, no fim do artigo.' },
+      { name: 'Nesta página', detail: 'Índice com links para as seções da página atual; aparece só nas telas largas.' },
+    ],
+    Component: DocsPage,
+    files: [{ name: 'DocsPage.tsx', path: 'layouts/screens/DocsPage.tsx' }],
   }),
 ]

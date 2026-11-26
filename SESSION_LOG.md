@@ -101,3 +101,7 @@
 ## 2026-11-26 (25)
 - **Movimento suave** (transição entre páginas, entrada de página, contadores, flutuação, elevação) e **filtro por gesto** na galeria de animações (automática 86, passar o mouse 96, clicar 26, arrastar 8, rolar 8): feitos no worktree, integrados ao ramo principal (merge 0c8da68). `verify` passa nas 9 etapas.
 - **QA completo:** 1255 verificações; 3 falhas, todas 500 do servidor dev; as duas páginas respondem 200 depois. `launch.json` revertido.
+
+## 2026-11-26 (26)
+- **Painel de ajustes ao vivo** sobre a prévia em `/components/<id>` (botão "Ajustes (n)", Esc fecha); medido em 1440 e 390 px.
+- **Peças novas** (lacunas do bencho, implementação própria): `slide-confirm` (Deslizar para confirmar) e `emoji-reactions` (Reações com emoji). Testadas no navegador (teclado, ponteiro, Esc, 375 px, relatório de acessibilidade limpo, console sem erro); `verify` passa; catálogo agora com 88 componentes. Faltam: pull, step-player, time-scrubber, context-meter, label-input, aspect, signature e outras; Bancada.

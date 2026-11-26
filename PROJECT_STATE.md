@@ -21,8 +21,8 @@ Pacote `catalog` de 1,9 MB; `public/` com 76 MB; telas e tema claro mal verifica
 `npm run verify`: aprovado em 26/11 nas 9 etapas, depois do merge de `trabalho/telas-e-movimento` (commit 0c8da68). QA: 86 componentes e 165 animações, 1255 verificações, 3 falhas (500 do dev server; radar-chart e grid-distortion respondem 200 depois). Navegador: só início e Componentes.
 
 ## Próximo passo exato
-1. Painel sobreposto Preview | Código com ajustes agrupados ao vivo (inspirado no bencho, sem copiar código).
-2. Peças originais para as lacunas do bencho (emoji-reactions, slide-confirm, signature, pull, step-player, time-scrubber, context-meter, label-input, aspect) e a Bancada.
+1. Peças originais que faltam para as lacunas do bencho (signature, pull, step-player, time-scrubber, context-meter, label-input, aspect...) e a Bancada. Já feitas: slide-confirm, emoji-reactions. Painel de ajustes ao vivo: feito.
+2. Cada peça nova: Write (não heredoc grande), `npm run catalog:index`, `verify`, teste no navegador.
 3. Rerodar o QA nas peças novas; marcar "testada" só nas limpas.
 4. Push e deploy (autorizados) quando o QA estiver limpo. Worktree `../THOTH-wt` e porta 3050: remover ao final.
 Perguntas abertas: restaurar as 20 peças de 22/11? Esconder as famílias da galeria?

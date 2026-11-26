@@ -8,6 +8,7 @@ import { editableDefinition } from './editable/definition'
 import { colorPickerDefinition } from './color-picker/definition'
 import { timeFieldDefinition } from './time-field/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
+import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
 /**
  * New components (batch "forms"). Each one lives in its own folder,
@@ -25,6 +26,7 @@ export const extraForms: ComponentDefinition<any>[] = [
   buttonGroupDefinition,
   splitButtonDefinition,
   slideConfirmDefinition,
+  emojiReactionsDefinition,
 ]
 
 /** Same shape as sandbox-apps.ts: imports, JSX body and optional hooks inside App(). */
@@ -58,6 +60,22 @@ import { SlideConfirm } from './SlideConfirm'`,
         <SlideConfirm label="Deslize para pagar" doneLabel="Pagamento enviado" confirmed={pago} onConfirm={() => setPago(true)} />
       </div>`,
     `  const [pago, setPago] = useState<boolean>(false)`,
+  ),
+  'emoji-reactions': wrap(
+    `import { useState } from 'react'
+import { EmojiReactions, type Reaction } from './EmojiReactions'`,
+    `      <div className="w-full max-w-sm">
+        <EmojiReactions
+          reactions={reacoes}
+          palette={[{ emoji: '🎉', name: 'Festa' }, { emoji: '❤️', name: 'Coração' }]}
+          onToggle={(emoji) =>
+            setReacoes((lista) =>
+              lista.map((r) => (r.emoji === emoji ? { ...r, count: r.count + (r.mine ? -1 : 1), mine: !r.mine } : r)),
+            )
+          }
+        />
+      </div>`,
+    `  const [reacoes, setReacoes] = useState<Reaction[]>([{ emoji: '👍', name: 'Joinha', count: 12, mine: true }])`,
   ),
   rating: wrap(
     `import { useState } from 'react'\nimport { Rating } from './Rating'`,

@@ -7,6 +7,10 @@ import { buttonGroupDefinition, splitButtonDefinition } from './button-group/def
 import { editableDefinition } from './editable/definition'
 import { colorPickerDefinition } from './color-picker/definition'
 import { timeFieldDefinition } from './time-field/definition'
+import { contextMeterDefinition } from './context-meter/definition'
+import { timeScrubberDefinition } from './time-scrubber/definition'
+import { labelInputDefinition } from './label-input/definition'
+import { stepPlayerDefinition } from './step-player/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
@@ -25,6 +29,10 @@ export const extraForms: ComponentDefinition<any>[] = [
   checkboxGroupDefinition,
   buttonGroupDefinition,
   splitButtonDefinition,
+  contextMeterDefinition,
+  timeScrubberDefinition,
+  labelInputDefinition,
+  stepPlayerDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
 ]
@@ -52,6 +60,39 @@ export const extraFormsSandbox: Record<string, string> = {
         <p className="text-sm opacity-70">Valores sem máscara: {[cpf, phone, cep].filter(Boolean).join(' · ') || '(vazio)'}</p>
       </div>`,
     `  const [cpf, setCpf] = useState('')\n  const [phone, setPhone] = useState('')\n  const [cep, setCep] = useState('')`,
+  ),
+  'context-meter': wrap(
+    `import { ContextMeter } from './ContextMeter'`,
+    `      <div className="w-full max-w-sm">
+        <ContextMeter label="Contexto da conversa" used={64000} total={200000} unit="tokens" />
+      </div>`,
+    ``,
+  ),
+  'time-scrubber': wrap(
+    `import { useState } from 'react'
+import { TimeScrubber } from './TimeScrubber'`,
+    `      <div className="w-full max-w-sm">
+        <TimeScrubber label="Posição do áudio" value={posicao} duration={214} onValueChange={setPosicao} />
+      </div>`,
+    `  const [posicao, setPosicao] = useState<number>(75)`,
+  ),
+  'label-input': wrap(
+    `import { useState } from 'react'
+import { LabelInput } from './LabelInput'`,
+    `      <div className="w-full max-w-sm">
+        <LabelInput label="E-mail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} hint="Usamos só para enviar o recibo." />
+      </div>`,
+    `  const [email, setEmail] = useState<string>('')`,
+  ),
+  'step-player': wrap(
+    `import { useState } from 'react'
+import { StepPlayer } from './StepPlayer'`,
+    `      <div className="w-full max-w-md">
+        <StepPlayer steps={passos} index={passo} onIndexChange={setPasso} playing={tocando} onPlayingChange={setTocando} />
+      </div>`,
+    `  const passos = [{ title: 'Conta', description: 'Crie o acesso.' }, { title: 'Equipe' }, { title: 'Publicar' }]
+  const [passo, setPasso] = useState<number>(0)
+  const [tocando, setTocando] = useState<boolean>(false)`,
   ),
   'slide-confirm': wrap(
     `import { useState } from 'react'

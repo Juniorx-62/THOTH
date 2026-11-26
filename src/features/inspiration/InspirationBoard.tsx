@@ -201,7 +201,7 @@ export function InspirationBoard() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Ferramentas"
+        eyebrow="Referência"
         title="Inspirações"
         description={
           <>

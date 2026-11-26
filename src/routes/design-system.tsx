@@ -32,7 +32,7 @@ export const Route = createFileRoute('/design-system')({
     tab: tabs.includes(s.tab as StudioTab) ? (s.tab as StudioTab) : undefined,
   }),
   head: () => designSystemHead(),
-  staticData: { crumb: 'Sistema de design', trail: [{ label: 'Ferramentas' }] },
+  staticData: { crumb: 'Sistema de design', trail: [{ label: 'Referência' }] },
   component: Studio,
 })
 
@@ -83,7 +83,7 @@ function Studio() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Ferramentas"
+        eyebrow="Referência"
         title="Sistema de design"
         description="Tokens de design são os valores de cor, fonte, espaçamento e forma reutilizados em toda a interface. Mude qualquer um e veja os componentes reais se ajustarem na hora. Depois, exporte o resultado como variáveis CSS ou JSON."
         actions={

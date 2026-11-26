@@ -8,7 +8,7 @@ import { guidesHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/guides/')({
   head: () => guidesHead(),
-  staticData: { crumb: 'Guias', trail: [{ label: 'Biblioteca' }] },
+  staticData: { crumb: 'Guias', trail: [{ label: 'Referência' }] },
   component: GuidesPage,
 })
 
@@ -18,7 +18,7 @@ function GuidesPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Biblioteca"
+        eyebrow="Referência"
         title="Guias"
         description="Explicações sobre como combinar vários componentes numa tela: quando usar cada um e por quê, com exemplos ao vivo montados com as peças da biblioteca."
       />

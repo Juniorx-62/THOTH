@@ -12,6 +12,6 @@ export const Route = createFileRoute('/inspiration')({
     new: s.new ? (1 as const) : undefined,
   }),
   head: () => privateHead('Inspirações', '/inspiration', 'Guarde sites, capturas de tela e anotações que inspiram você e consulte enquanto cria. As referências ficam salvas neste navegador.'),
-  staticData: { crumb: 'Inspirações', trail: [{ label: 'Ferramentas' }] },
+  staticData: { crumb: 'Inspirações', trail: [{ label: 'Referência' }] },
   component: InspirationBoard,
 })

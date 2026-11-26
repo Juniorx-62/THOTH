@@ -9,7 +9,7 @@ import { cn } from '~/lib/utils'
 
 export const Route = createFileRoute('/recovery')({
   head: () => privateHead('Recuperados: peças removidas do catálogo', '/recovery', 'Peças que saíram do catálogo e continuam guardadas no Git como referência histórica.'),
-  staticData: { crumb: 'Recuperados', trail: [{ label: 'Ferramentas' }] },
+  staticData: { crumb: 'Recuperados', trail: [{ label: 'Referência' }] },
   component: RecoveryPage,
 })
 
@@ -30,7 +30,7 @@ function RecoveryPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Memória técnica"
+        eyebrow="Referência"
         title="Recuperados"
         description="Peças que saíram do catálogo. O código fica no Git e em archive/, fora do app: aqui estão só o histórico e como trazê-las de volta. Nenhuma é recomendada para novos projetos."
       />

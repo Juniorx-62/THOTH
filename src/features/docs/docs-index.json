@@ -144,6 +144,12 @@
   "group": "Decisões (ADRs)"
  },
  {
+  "path": "docs/DECISIONS/0019-menu-por-intencao.md",
+  "title": "0019. Menu organizado por intenção, com a página inicial lendo a mesma lista",
+  "summary": "Data: 2026-11-26. Status: aceita. Substitui a organização do menu usada até 25/11.",
+  "group": "Decisões (ADRs)"
+ },
+ {
   "path": "docs/DECISIONS/README.md",
   "title": "Decisões de arquitetura",
   "summary": "Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e o que ela implica. Uma decisão nova ganha o próximo número; uma decisão revista ganha um registro novo, que aponta para o antigo.",

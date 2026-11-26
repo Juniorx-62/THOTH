@@ -13,8 +13,11 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Modelo de tela "Página de documentação".
 - Galeria de animações: filtro por gesto. Recuperados: filtro por status.
 - Movimento suave no site: transição entre páginas, entrada de página, contadores, flutuação e elevação (respeitam "reduzir movimento").
+### Organização do site
+- Menu em quatro grupos por intenção (Geral, Biblioteca, Ferramentas, Referência), com a página inicial lendo a mesma lista; trilhas e rótulos de página alinhados (ADR 0019). Bancada, Central de Prompts, Documentação e Recuperados mudaram de grupo; os atalhos continuam os mesmos.
 ### Correções
 - `data-table` e `action-bar` renderizam sem o provedor de avisos do app; `pull-to-refresh` deixa a roda do mouse passar para a página.
+- Página inicial: o bloco Componentes não estoura mais a largura no celular (o número passou de 99).
 ### Infraestrutura
 - `npm run docs:index` (índice da documentação, conferido no `verify`); `scripts/qa-shards.mjs` (QA em fatias); `scripts/evaluate-pieces.mjs`.
 

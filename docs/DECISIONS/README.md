@@ -15,3 +15,11 @@ Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e 
 | [0009](0009-validacao-automatica-no-github.md) | A validação das exportações roda sozinha no GitHub, só para o que mudou |
 | [0010](0010-animacoes-de-uma-fonte-so.md) | Cada animação tem uma fonte só: a prévia executa o código que a pessoa copia |
 | [0011](0011-3d-e-fisica-sem-dependencias.md) | 3D e física sem bibliotecas novas: WebGL puro e física própria; Model Viewer e Lanyard 3D ficam de fora |
+| [0012](0012-identidade-grafite-e-indigo.md) | Identidade visual: Grafite & Índigo |
+| [0013](0013-paleta-multicolor-e-simbolo-lua-e-amostra.md) | Paleta multicolor e símbolo "Lua e amostra" |
+| [0014](0014-identidade-escriba.md) | Identidade "Escriba" como padrão e fim das texturas decorativas |
+| [0015](0015-identidade-unica-escriba-malaquita.md) | Identidade única do site: Escriba Malaquita |
+| [0016](0016-identidade-l-laranja-vivo.md) | Identidade do site: L · Laranja vivo |
+| [0017](0017-identidade-o-limao-e-lavanda.md) | Identidade do site: O · Limão e lavanda |
+| [0018](0018-animacoes-individuais-e-familias-extras.md) | Animações individuais de volta; famílias como cartões extras |
+| [0019](0019-menu-por-intencao.md) | Menu organizado por intenção, com a página inicial lendo a mesma lista |

@@ -1,22 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState, type ReactNode } from 'react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
-import {
-  ArrowRight02Icon,
-  BookOpen01Icon,
-  ComponentIcon,
-  HtmlFile01Icon,
-  Idea01Icon,
-  LayoutTemplateIcon,
-  Motion02Icon,
-  Notification01Icon,
-  PaintBoardIcon,
-  SourceCodeIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, ComponentIcon, Globe02Icon, HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Notification01Icon } from '@hugeicons/core-free-icons'
 import { catalog, getAnimation } from '~/catalog'
 import { BarChart } from '~/catalog/components/bar-chart/BarChart'
 import { guides } from '~/catalog/guides'
 import { getKitItem, loadKitDetail, type KitDetail } from '~/catalog/kit'
+import { navGroups } from '~/components/app/navigation'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { Button, Skeleton, Switch, useToast } from '~/components/ui'
 import { useReferences } from '~/data/stores/references'
@@ -32,7 +22,7 @@ const tileBase =
 
 function TileHead({ icon, title, count, unit, big }: { icon: IconSvgElement; title: string; count?: number | null; unit?: string; big?: boolean }) {
   return (
-    <span className="flex items-center justify-between gap-3">
+    <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <span className="flex items-center gap-2.5">
         <span className="grid size-8 place-items-center rounded-md border border-border-strong text-fg-muted transition-colors group-hover:border-primary group-hover:text-primary-emphasis">
           <HugeiconsIcon icon={icon} className="size-4" aria-hidden />
@@ -55,12 +45,12 @@ function TileHead({ icon, title, count, unit, big }: { icon: IconSvgElement; tit
 export function Areas() {
   const { data: refs, status } = useReferences()
   const theme = useResolvedTheme()
-  const tools: { to: string; icon: IconSvgElement; title: string; text: string; count?: number | null; unit?: string }[] = [
-    { to: '/guides', icon: BookOpen01Icon, title: 'Guias', text: 'Como combinar componentes em situações reais, com exemplos ao vivo.', count: guides.length, unit: 'guias' },
-    { to: '/code', icon: SourceCodeIcon, title: 'Editor de código', text: 'Escreva HTML, CSS, JavaScript ou React e veja o resultado na hora.' },
-    { to: '/design-system', icon: PaintBoardIcon, title: 'Sistema de design', text: 'Mude cores, fontes e espaçamentos, confira o contraste e exporte.' },
-    { to: '/inspiration', icon: Idea01Icon, title: 'Inspirações', text: 'Guarde sites e telas que te inspiram, com imagem, etiquetas e notas.', count: status === 'loading' ? null : refs.items.length, unit: 'salvas' },
-  ]
+  // Ferramentas and Referência come from the same list as the menu, so the two never disagree.
+  const counts: Record<string, { count: number | null; unit: string }> = {
+    guides: { count: guides.length, unit: 'guias' },
+    inspiration: { count: status === 'loading' ? null : refs.items.length, unit: 'salvas' },
+  }
+  const rows = navGroups.filter((g) => g.label === 'Ferramentas' || g.label === 'Referência')
   return (
     <section aria-labelledby="areas-title">
       <div className="mb-8 flex max-w-2xl flex-col gap-3">
@@ -70,7 +60,7 @@ export function Areas() {
         </h2>
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-4">
+      <div className="grid gap-3 lg:grid-cols-4 [&>*]:min-w-0">
         <Reveal className="lg:col-span-2 lg:row-span-2">
           <Link to="/components" className={cn(tileBase, 'h-full gap-6 p-6')}>
             <TileHead icon={ComponentIcon} title="Componentes" count={catalog.components.length} unit="componentes" big />
@@ -110,31 +100,39 @@ export function Areas() {
           </Link>
         </Reveal>
 
-        <Reveal delay={180} className="lg:col-span-2">
-          <Link to="/layouts" className={cn(tileBase, 'h-full gap-4 p-5')}>
+        <Reveal delay={180}>
+          <Link to="/layouts" className={cn(tileBase, 'h-full gap-3 p-5')}>
             <TileHead icon={LayoutTemplateIcon} title="Modelos de tela" count={catalog.layouts.length} unit="telas" />
-            <span className="max-w-lg text-sm text-fg-muted">Telas completas e seções de site, prontas para adaptar: painéis, login, pagamento, destaques e rodapés.</span>
-            <span aria-hidden className="mt-auto flex flex-wrap gap-2">
-              {['Painéis', 'Entrar e cadastrar', 'Pagamento', 'Destaques', 'Rodapés', 'Perfil'].map((t) => (
-                <span key={t} className="inline-flex h-7 items-center rounded-full border border-border-strong px-3 text-xs text-fg-muted">
-                  {t}
-                </span>
-              ))}
-            </span>
+            <span className="text-sm text-fg-muted">Telas completas e seções de site, prontas para adaptar: painéis, login, pagamento e rodapés.</span>
+          </Link>
+        </Reveal>
+
+        <Reveal delay={240}>
+          <Link to="/sites" className={cn(tileBase, 'h-full gap-3 p-5')}>
+            <TileHead icon={Globe02Icon} title="Modelos de site" />
+            <span className="text-sm text-fg-muted">Sites inteiros prontos, com mapa de páginas e checklist de publicação.</span>
           </Link>
         </Reveal>
       </div>
 
-      <ul className="m-0 mt-3 grid list-none overflow-hidden rounded-2xl border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 1 }}>
-        {tools.map((a) => (
-          <li key={a.to} className="bg-surface">
-            <Link to={a.to} className="group flex h-full flex-col gap-2 p-5 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
-              <TileHead icon={a.icon} title={a.title} count={a.count} unit={a.unit} />
-              <span className="text-sm text-fg-muted">{a.text}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {rows.map((g) => (
+        <div key={g.label} className="mt-6">
+          <h3 className="inscription mb-2 text-fg-subtle">{g.label}</h3>
+          <ul className="m-0 grid list-none overflow-hidden rounded-2xl border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-5" style={{ gap: 1 }}>
+            {g.items.map((a) => {
+              const c = counts[a.id]
+              return (
+                <li key={a.id} className="bg-surface">
+                  <Link to={a.to} className="group flex h-full flex-col gap-2 p-5 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
+                    <TileHead icon={a.icon} title={a.label} count={c?.count} unit={c?.unit} />
+                    <span className="text-sm text-fg-muted">{a.description}</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
     </section>
   )
 }

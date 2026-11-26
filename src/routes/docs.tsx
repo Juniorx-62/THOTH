@@ -16,7 +16,7 @@ export const Route = createFileRoute('/docs')({
     doc: typeof s.doc === 'string' ? s.doc.slice(0, 200) : '',
   }),
   head: () => privateHead('Documentação', '/docs', 'Toda a documentação do projeto num lugar só, com busca: arquitetura, decisões, auditorias, identidade visual e recuperação.'),
-  staticData: { crumb: 'Documentação', trail: [{ label: 'Geral' }] },
+  staticData: { crumb: 'Documentação', trail: [{ label: 'Referência' }] },
   component: DocsPage,
 })
 
@@ -24,7 +24,7 @@ function DocsPage() {
   const { q, group, doc } = Route.useSearch()
   return (
     <Page>
-      <PageHeader title="Documentação" description="Tudo o que está em docs/, num lugar só e com busca: arquitetura, decisões, auditorias, identidade visual e recuperação. Os documentos são lidos aqui mesmo." />
+      <PageHeader eyebrow="Referência" title="Documentação" description="Tudo o que está em docs/, num lugar só e com busca: arquitetura, decisões, auditorias, identidade visual e recuperação. Os documentos são lidos aqui mesmo." />
       <DocsHub q={q} group={group} doc={doc} />
     </Page>
   )

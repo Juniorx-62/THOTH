@@ -19,7 +19,7 @@ import { cn } from '~/lib/utils'
 import { animationsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/animations/')({
-  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category', 'engine']),
+  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category', 'engine', 'gesture']),
   head: () => animationsHead(),
   staticData: { crumb: 'Animações', trail: [{ label: 'Biblioteca' }] },
   component: AnimationLab,
@@ -39,6 +39,12 @@ const engines = [
   { id: 'motion', name: 'Motion (React)', icon: ReactIcon, description: 'Feitas com Motion, a biblioteca de animação para React que o THOTH usa.' },
 ]
 
+/** Filter by what a person does to the example (the way Bencho groups its blocks: Hover, Press, Drag...). */
+const gestureOptions = [
+  { id: 'timeline', name: triggerInfo.timeline.label, icon: triggerInfo.timeline.icon, description: 'Tocam sozinhas, sem precisar de nenhuma interação.' },
+  ...(['hover', 'press', 'drag', 'scroll'] as const).map((g) => ({ id: g, name: gestureInfo[g].label, icon: gestureInfo[g].icon, description: `${gestureInfo[g].hint}: respondem a este gesto.` })),
+]
+
 const config: BrowseConfig<AnimationDefinition> = {
   items: catalog.animations,
   key: (a) => a.id,
@@ -47,6 +53,7 @@ const config: BrowseConfig<AnimationDefinition> = {
   facets: [
     { param: 'category', label: 'Categoria', allLabel: 'Todas', select: 'single', options: animationCategories, of: (a) => a.category },
     { param: 'engine', label: 'Tecnologia', allLabel: 'Todas', select: 'single', options: engines, of: (a) => a.engine },
+    { param: 'gesture', label: 'Gesto', allLabel: 'Todos', select: 'single', options: gestureOptions, of: (a) => (a.trigger === 'timeline' ? ['timeline', ...(a.gestures ?? [])] : gesturesOf(a)) },
   ],
   fields: (a) => [
     { value: a.name, weight: 4 },

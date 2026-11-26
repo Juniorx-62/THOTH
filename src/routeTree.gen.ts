@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BenchRouteImport } from './routes/bench'
 import { Route as CodeRouteImport } from './routes/code'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as FavoritesRouteImport } from './routes/favorites'
@@ -40,6 +41,11 @@ import { Route as SitesVerSiteIdRouteImport } from './routes/sites/ver.$siteId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BenchRoute = BenchRouteImport.update({
+  id: '/bench',
+  path: '/bench',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CodeRoute = CodeRouteImport.update({
@@ -175,6 +181,7 @@ const SitesVerSiteIdRoute = SitesVerSiteIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
@@ -234,6 +242,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
@@ -265,6 +274,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bench'
     | '/code'
     | '/design-system'
     | '/favorites'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bench'
     | '/code'
     | '/design-system'
     | '/favorites'
@@ -323,6 +334,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/bench'
     | '/code'
     | '/design-system'
     | '/favorites'
@@ -353,6 +365,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BenchRoute: typeof BenchRoute
   CodeRoute: typeof CodeRoute
   DesignSystemRoute: typeof DesignSystemRoute
   FavoritesRoute: typeof FavoritesRoute
@@ -388,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bench': {
+      id: '/bench'
+      path: '/bench'
+      fullPath: '/bench'
+      preLoaderRoute: typeof BenchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/code': {
@@ -577,6 +597,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BenchRoute: BenchRoute,
   CodeRoute: CodeRoute,
   DesignSystemRoute: DesignSystemRoute,
   FavoritesRoute: FavoritesRoute,

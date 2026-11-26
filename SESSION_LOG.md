@@ -105,3 +105,8 @@
 ## 2026-11-26 (26)
 - **Painel de ajustes ao vivo** sobre a prévia em `/components/<id>` (botão "Ajustes (n)", Esc fecha); medido em 1440 e 390 px.
 - **Peças novas** (lacunas do bencho, implementação própria): `slide-confirm` (Deslizar para confirmar) e `emoji-reactions` (Reações com emoji). Testadas no navegador (teclado, ponteiro, Esc, 375 px, relatório de acessibilidade limpo, console sem erro); `verify` passa; catálogo agora com 88 componentes. Faltam: pull, step-player, time-scrubber, context-meter, label-input, aspect, signature e outras; Bancada.
+
+## 2026-11-26 (27)
+- **13 peças novas** (lacunas do bencho, implementação própria): Deslizar para confirmar, Reações com emoji, Medidor de uso, Barra de tempo, Campo com rótulo flutuante, Passo a passo com reprodução, Campo de assinatura, Moldura de proporção, Lista de tarefas, Mensagem de voz, Puxar para atualizar, Barra de chamada, Botão de gerar. Cada uma: teclado, ponteiro, relatório de acessibilidade limpo, 375 px sem rolagem lateral, console sem erro. Defeitos achados e corrigidos no caminho: alça não voltava (slide-confirm), hidratação (voice-note), caminho de foto inexistente (aspect-frame, barrado pelo teste).
+- **Bancada** (`/bench`, `g b`): canvas com peças vivas, arrastar, setas (Shift mais rápido), travar, zoom 50 a 150%, buscar e adicionar, remover, persistente e no backup (`src/data/stores/bench.ts`, testado). Botão "Adicionar à bancada" em cada componente.
+- Dev server: depois de reinício forçado, `504 Outdated Optimize Dep` e página sem hidratar; resolvido apagando `node_modules/.vite` (cache) e subindo de novo.

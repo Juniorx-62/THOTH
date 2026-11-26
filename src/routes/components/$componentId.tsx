@@ -11,6 +11,7 @@ import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/It
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { Badge, buttonClasses, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
+import { AddToBenchButton } from '~/features/bench/AddToBenchButton'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
@@ -74,6 +75,7 @@ function ComponentDetail() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente" />
+            <AddToBenchButton id={def.id} name={def.name} />
             <FavoriteButton kind="component" id={def.id} name={def.name} withLabel hotkey />
             <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />

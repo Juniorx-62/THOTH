@@ -74,8 +74,8 @@ export const glitchText = defineAnimation({
       const slow = Number(p.duration)
       // Under the mouse the same jolts come three times as often.
       const fast = Math.max(300, Math.round(slow / 3))
-      const a = p.colors ? 'var(--color-error, #F2555A)' : 'var(--color-fg, #EDEBE5)'
-      const b = p.colors ? 'var(--color-info, #45B5D9)' : 'var(--color-fg, #EDEBE5)'
+      const a = p.colors ? 'var(--color-error, #FF5C7C)' : 'var(--color-fg, #F6F6F0)'
+      const b = p.colors ? 'var(--color-info, #6FB3E0)' : 'var(--color-fg, #F6F6F0)'
       return `/* Texto com falha: duas cópias recortadas em faixas saltam para os lados por
    um instante. Os saltos são em degraus (steps), por isso não há curva. */
 .glitch {
@@ -88,7 +88,7 @@ export const glitchText = defineAnimation({
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--color-fg, #EDEBE5);
+  color: var(--color-fg, #F6F6F0);
 }
 .glitch__slice {
   position: absolute;
@@ -210,8 +210,8 @@ export const gradientText = defineAnimation({
   letter-spacing: -0.03em;
   background-image: linear-gradient(${p.angle}deg,
     var(--color-primary-emphasis, #6F8CF0),
-    var(--color-accent, #D4AA5E),
-    var(--color-info, #45B5D9),
+    var(--color-accent, #A668FF),
+    var(--color-info, #6FB3E0),
     var(--color-primary-emphasis, #6F8CF0));
   background-size: 300% 300%;
   -webkit-background-clip: text;
@@ -264,7 +264,7 @@ export const strokeText = defineAnimation({
   font-size: 96px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  fill: var(--color-fg, #EDEBE5);
+  fill: var(--color-fg, #F6F6F0);
   fill-opacity: 0;
   stroke: var(--color-primary-emphasis, #6F8CF0);
   stroke-width: ${p.width}px;

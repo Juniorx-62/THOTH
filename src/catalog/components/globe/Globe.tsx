@@ -83,7 +83,7 @@ function landDots(count: number) {
 }
 
 type RGB = [number, number, number]
-/** Theme tokens are hex ("#3F63E6"); rgb() works too. Anything else falls back to grey. */
+/** Theme tokens are hex ("#FFF21A"); rgb() works too. Anything else falls back to grey. */
 function rgbOf(color: string): RGB {
   const c = color.trim()
   const hex = c.replace('#', '')
@@ -187,7 +187,7 @@ export function Globe({
     const s = state.current
     let size = 0
     let dpr = 1
-    let colors: Record<'fg' | 'tone' | 'surface' | 'overlay' | 'rim', RGB> = { fg: [136, 136, 136], tone: [63, 99, 230], surface: [19, 19, 18], overlay: [29, 29, 27], rim: [54, 53, 49] }
+    let colors: Record<'fg' | 'tone' | 'surface' | 'overlay' | 'rim', RGB> = { fg: [246, 246, 240], tone: [255, 242, 26], surface: [33, 33, 33], overlay: [51, 51, 51], rim: [122, 122, 122] }
     let mono = 'ui-monospace, monospace'
     let colorsRead = 0
 

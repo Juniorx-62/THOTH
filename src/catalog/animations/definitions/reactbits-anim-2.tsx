@@ -50,7 +50,7 @@ export const starBorder = defineAnimation({
   overflow: hidden;
   padding: 2px 0;
   border-radius: 20px;
-  color: var(--color-fg, #EDEBE5);
+  color: var(--color-fg, #F6F6F0);
   text-decoration: none;
   isolation: isolate;
 }
@@ -80,7 +80,7 @@ export const starBorder = defineAnimation({
   padding: 14px 28px;
   border: 1px solid var(--color-border-strong, #363531);
   border-radius: 20px;
-  background: var(--color-surface-elevated, #191917);
+  background: var(--color-surface-elevated, #2a2a2a);
   font-size: 1rem;
   font-weight: 600;
   text-align: center;

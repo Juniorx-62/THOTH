@@ -11,14 +11,14 @@ interface ColorDemoProps {
 }
 
 const palette = [
-  { value: '#3F63E6', label: 'Azul' },
-  { value: '#45B5D9', label: 'Ciano' },
+  { value: '#FFF21A', label: 'Limão' },
+  { value: '#6FB3E0', label: 'Ciano' },
   { value: '#45B97C', label: 'Verde' },
-  { value: '#D4AA5E', label: 'Dourado' },
+  { value: '#A668FF', label: 'Lavanda' },
   { value: '#F08A3E', label: 'Laranja' },
-  { value: '#F2555A', label: 'Vermelho' },
+  { value: '#FF5C7C', label: 'Vermelho' },
   { value: '#8B5CF6', label: 'Roxo' },
-  { value: '#EDEBE5', label: 'Areia' },
+  { value: '#F6F6F0', label: 'Osso' },
   { value: '#1D1D1B', label: 'Grafite' },
 ]
 
@@ -47,9 +47,9 @@ export const colorPickerDefinition = defineComponent<ColorDemoProps>({
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'ColorPicker.tsx', path: 'components/color-picker/ColorPicker.tsx' }],
   reference: { label: 'WAI-ARIA APG: controles deslizantes de cor', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-color-viewer/' },
-  defaultProps: { value: '#3F63E6', alpha: false, presets: true, copyable: true, disabled: false },
+  defaultProps: { value: '#FFF21A', alpha: false, presets: true, copyable: true, disabled: false },
   controls: {
-    value: { type: 'text', label: 'Cor inicial', placeholder: '#3F63E6' },
+    value: { type: 'text', label: 'Cor inicial', placeholder: '#FFF21A' },
     alpha: { type: 'boolean', label: 'Transparência', description: 'O código ganha mais dois dígitos (#RRGGBBAA)' },
     presets: { type: 'boolean', label: 'Cores prontas' },
     copyable: { type: 'boolean', label: 'Botão de copiar' },
@@ -57,7 +57,7 @@ export const colorPickerDefinition = defineComponent<ColorDemoProps>({
   },
   variants: [
     { name: 'Cor da marca', props: {} },
-    { name: 'Com transparência', props: { alpha: true, value: '#3F63E6B3' } },
+    { name: 'Com transparência', props: { alpha: true, value: '#FFF21AB3' } },
     { name: 'Só o seletor', props: { presets: false, copyable: false, value: '#45B97C' } },
   ],
   states: [
@@ -75,7 +75,7 @@ export const colorPickerDefinition = defineComponent<ColorDemoProps>({
         value: raw('cor'),
         onValueChange: raw('setCor'),
         alpha: p.alpha,
-        presets: p.presets ? raw("['#3F63E6', '#45B97C', '#D4AA5E', '#F2555A', { value: '#1D1D1B', label: 'Grafite' }]") : undefined,
+        presets: p.presets ? raw("['#FFF21A', '#45B97C', '#A668FF', '#FF5C7C', { value: '#1D1D1B', label: 'Grafite' }]") : undefined,
         copyable: p.copyable,
         disabled: p.disabled,
       },

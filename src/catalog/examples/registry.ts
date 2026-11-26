@@ -183,8 +183,8 @@ p {
         content: `<main class="card">
   <h1>Verificador de contraste</h1>
   <div class="row">
-    <label>Texto <input type="color" id="fg" value="#edebe5"></label>
-    <label>Fundo <input type="color" id="bg" value="#2b4fd8"></label>
+    <label>Texto <input type="color" id="fg" value="#171717"></label>
+    <label>Fundo <input type="color" id="bg" value="#fff21a"></label>
   </div>
   <div id="sample" class="sample">Um jabuti xereta viu dez cegonhas</div>
   <output id="result"></output>

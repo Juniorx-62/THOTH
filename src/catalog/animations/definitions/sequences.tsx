@@ -60,7 +60,7 @@ export const dotsWave = defineAnimation({
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-primary-emphasis, #8ea6ff);
+  background: var(--color-primary-emphasis, #fff21a);
   animation: wave ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms infinite both;
 }
 ${[1, 2, 3, 4].map((i) => `.dot:nth-child(${i + 1}) { animation-delay: ${p.delay + Number(p.stagger) * i}ms; }`).join('\n')}
@@ -104,7 +104,7 @@ export const shimmer = defineAnimation({
   padding: 16px;
   border: 1px solid var(--color-border, #262623);
   border-radius: var(--radius-xl, 14px);
-  background: var(--color-surface, #131312);
+  background: var(--color-surface, #212121);
 }
 .skeleton-row {
   display: flex;
@@ -165,11 +165,11 @@ export const stylusLoader = defineAnimation({
   height: 64px;
 }
 .stylus {
-  fill: var(--color-primary-emphasis, #8ea6ff);
+  fill: var(--color-primary-emphasis, #fff21a);
   transform-origin: 23.5px 14px; /* raiz do estilete, em unidades do símbolo */
   animation: write ${p.duration}ms ${cssEasing(p.easing)}${cssDelay(p)} infinite both;
 }
-.disc { fill: var(--color-fg, #edebe5); }
+.disc { fill: var(--color-fg, #f6f6f0); }
 @media (prefers-reduced-motion: reduce) {
   .stylus { animation: none; }
 }`,

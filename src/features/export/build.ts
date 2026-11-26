@@ -471,7 +471,7 @@ export async function animationReact(def: AnimationDefinition, params: Animation
   const kind = animationCodeKind(code)
   const name = pascal(def.id)
   const slug = `animation-${def.id}`
-  const box = `<div style={{ width: 96, height: 96, borderRadius: 16, background: '#3F63E6' }} />`
+  const box = `<div style={{ width: 96, height: 96, borderRadius: 16, background: '#FFF21A' }} />`
 
   if (kind === 'module') {
     const exported = /export\s+(default\s+)?function\s+([A-Z]\w*)/.exec(code)

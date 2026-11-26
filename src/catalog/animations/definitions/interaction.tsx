@@ -107,7 +107,7 @@ export const underline = defineAnimation({
   bottom: 0;
   height: 2px;
   border-radius: 999px;
-  background: var(--color-primary-emphasis, #3f63e6);
+  background: var(--color-primary-emphasis, #fff21a);
   transform: scaleX(0);
   transform-origin: ${p.origin};
   transition: transform ${p.duration}ms ${cssEasing(p.easing)}${p.delay ? ` ${p.delay}ms` : ''};

@@ -69,8 +69,8 @@ export const glareHover = defineAnimation({
   overflow: hidden;
   border: 1px solid var(--color-border-strong, #363531);
   border-radius: 20px;
-  background: var(--color-surface-elevated, #191917);
-  color: var(--color-fg, #EDEBE5);
+  background: var(--color-surface-elevated, #2a2a2a);
+  color: var(--color-fg, #F6F6F0);
   text-decoration: none;
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.28);
 }

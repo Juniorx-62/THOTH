@@ -157,9 +157,9 @@ export const aurora = defineAnimation({
   filter: blur(${p.blur}px);
   animation: aurora-drift-a ${Number(p.duration) / 1000}s ${cssEasing(p.easing)}${delayCss(p.delay)} infinite both;
 }
-.aurora__blob--a { left: -40px; top: -40px; background: var(--color-primary, #3F63E6); }
-.aurora__blob--b { right: -40px; bottom: -40px; background: var(--color-chart-3, #45B5D9); animation-name: aurora-drift-b; }
-.aurora__blob--c { left: 33.333%; top: 25%; background: var(--color-chart-2, #D4AA5E); animation-name: aurora-drift-c; }
+.aurora__blob--a { left: -40px; top: -40px; background: var(--color-primary, #FFF21A); }
+.aurora__blob--b { right: -40px; bottom: -40px; background: var(--color-chart-3, #6FB3E0); animation-name: aurora-drift-b; }
+.aurora__blob--c { left: 33.333%; top: 25%; background: var(--color-chart-2, #A668FF); animation-name: aurora-drift-c; }
 .aurora__title {
   position: relative;
   margin: 0;

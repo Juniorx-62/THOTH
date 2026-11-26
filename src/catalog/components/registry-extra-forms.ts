@@ -123,10 +123,10 @@ export const extraFormsSandbox: Record<string, string> = {
     `import { useState } from 'react'\nimport { ColorPicker } from './ColorPicker'`,
     `      <div className="flex flex-col items-center gap-4">
         <ColorPicker label="Cor da marca" value={cor} onValueChange={setCor} alpha
-          presets={['#3F63E6', '#45B97C', '#D4AA5E', '#F2555A', { value: '#1D1D1B', label: 'Grafite' }]} />
+          presets={['#FFF21A', '#45B97C', '#A668FF', '#FF5C7C', { value: '#1D1D1B', label: 'Grafite' }]} />
         <p className="text-sm opacity-70">Cor escolhida: {cor}</p>
       </div>`,
-    `  const [cor, setCor] = useState('#3F63E6')`,
+    `  const [cor, setCor] = useState('#FFF21A')`,
   ),
   'time-field': wrap(
     `import { useState } from 'react'\nimport { TimeField } from './TimeField'`,

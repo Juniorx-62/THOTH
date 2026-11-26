@@ -35,11 +35,11 @@ export const effectTones = toneOptions('primary', 'accent', 'info', 'success', '
 
 /** Dark-theme values of the effect tones: the fallback when the page has no THOTH tokens. */
 const toneFallback: Record<string, string> = {
-  primary: '#3F63E6',
-  accent: '#D4AA5E',
-  info: '#45B5D9',
+  primary: '#FFF21A',
+  accent: '#A668FF',
+  info: '#6FB3E0',
   success: '#45B97C',
-  error: '#F2555A',
+  error: '#FF5C7C',
 }
 
 /** The transition of one twinkle, without the delay (the component waits on its own). */
@@ -87,7 +87,7 @@ export const borderBeam = defineAnimation({
   padding: 20px;
   border: 1px solid var(--color-border-strong, #363531);
   border-radius: 20px;
-  background: var(--color-surface-elevated, #191917);
+  background: var(--color-surface-elevated, #2a2a2a);
   box-shadow: var(--shadow-lg, 0 16px 40px -8px rgb(0 0 0 / 0.65));
 }
 .beam-card__eyebrow {
@@ -105,7 +105,7 @@ export const borderBeam = defineAnimation({
   line-height: 2.125rem;
   font-weight: 600;
   letter-spacing: -0.022em;
-  color: var(--color-fg, #EDEBE5);
+  color: var(--color-fg, #F6F6F0);
 }
 .beam-card__price small {
   font-size: 0.8125rem;
@@ -128,7 +128,7 @@ export const borderBeam = defineAnimation({
   font-size: 0.8125rem;
   line-height: 1.25rem;
   font-weight: 500;
-  background: var(--color-primary, #3F63E6);
+  background: var(--color-primary, #FFF21A);
   color: var(--color-primary-fg, #FFFFFF);
 }
 

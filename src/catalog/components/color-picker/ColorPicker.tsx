@@ -35,7 +35,7 @@ export function hsvToRgb({ h, s, v }: Pick<Hsva, 'h' | 's' | 'v'>): [number, num
   return [f(5), f(3), f(1)]
 }
 
-/** "#3F63E6", "#3f6", "3F63E680" → HSVA. Returns null for anything else. */
+/** "#FFF21A", "#3f6", "3F63E680" → HSVA. Returns null for anything else. */
 export function hexToHsva(hex: string): Hsva | null {
   const m = hex.trim().replace(/^#/, '')
   if (!/^([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(m)) return null

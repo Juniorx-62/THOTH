@@ -45,7 +45,7 @@ export function toHex(c: Rgba): string {
   return `#${hex2(c.r)}${hex2(c.g)}${hex2(c.b)}`
 }
 
-/** "#EDEBE5", or "#EDEBE5 · 60%" when translucent: short enough for a tooltip row. */
+/** "#F6F6F0", or "#F6F6F0 · 60%" when translucent: short enough for a tooltip row. */
 export function describeColor(c: Rgba): string {
   return c.a >= 0.995 ? toHex(c) : `${toHex(c)} · ${Math.round(c.a * 100)}%`
 }

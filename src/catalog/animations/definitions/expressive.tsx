@@ -125,7 +125,7 @@ export const textShimmer = defineAnimation({
   background-image: linear-gradient(${p.angle}deg,
     var(--color-fg-subtle, #86847c) 0%,
     var(--color-fg-subtle, #86847c) ${50 - half}%,
-    var(--color-fg, #edebe5) 50%,
+    var(--color-fg, #f6f6f0) 50%,
     var(--color-fg-subtle, #86847c) ${50 + half}%,
     var(--color-fg-subtle, #86847c) 100%);
   background-size: 250% 100%;

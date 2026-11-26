@@ -1,3 +1,4 @@
+import { PieceStatusBadge } from './PieceStatusBadge'
 import { memo, useMemo } from 'react'
 import { Link } from '@tanstack/react-router'
 import type { ComponentDefinition } from '~/catalog/types'
@@ -73,7 +74,10 @@ export const ComponentCard = memo(function ComponentCard({
           </code>
           <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{def.description}</p>
           {/* The category name only when it adds something: "Abas" in the Abas category says it twice. */}
-          <span className="inscription mt-auto min-h-5.5 pt-1.5 text-fg-subtle">{category && category.name !== def.name ? category.name : null}</span>
+          <span className="mt-auto flex min-h-5.5 items-center gap-2 pt-1.5">
+            <span className="inscription text-fg-subtle">{category && category.name !== def.name ? category.name : null}</span>
+            <PieceStatusBadge id={def.id} compact />
+          </span>
         </div>
         <div className="relative z-10">
           <FavoriteButton kind="component" id={def.id} name={def.name} />

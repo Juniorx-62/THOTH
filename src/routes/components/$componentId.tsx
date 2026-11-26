@@ -18,6 +18,8 @@ import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { ComponentStage, PropsPanel, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
 import { CopyPrompt } from '~/features/library/CopyPrompt'
+import { PieceStatusBadge } from '~/features/library/PieceStatusBadge'
+import { PieceTutorial } from '~/features/library/PieceTutorial'
 import { useComponentProps } from '~/features/library/use-component-props'
 import { componentHead } from '~/features/seo/page-heads'
 
@@ -65,7 +67,8 @@ function ComponentDetail() {
               Nome no código: <code className="font-mono text-fg-muted">{techName(def)}</code>
             </p>
             <p className="text-base text-fg-muted">{def.description}</p>
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <PieceStatusBadge id={def.id} />
               {def.tags.map((t) => (
                 <Badge key={t} tone="outline">
                   {t}
@@ -189,6 +192,10 @@ function ComponentDetail() {
             </section>
           )}
         </div>
+      </div>
+
+      <div className="mt-12">
+        <PieceTutorial def={def} props={state.props} />
       </div>
 
       {/* The longest part of the page takes the whole width and lays itself out in columns. */}

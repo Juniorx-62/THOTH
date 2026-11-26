@@ -72,3 +72,71 @@
 h1.font-display {
   line-height: 1.02;
 }
+
+/* ====================================================================== */
+/* Movimento do site: suave, curto e só com transform e opacity           */
+/* ====================================================================== */
+
+/* Entrada de cada página: sobe 8 px e aparece. Termina SEM transform (sem fill "forwards"), para não
+   criar bloco de contenção de elementos fixos dentro da página. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.page-enter {
+  animation: page-in 0.45s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+}
+
+/* Flutuação lenta das peças em destaque do início (usa a propriedade `translate`, que não briga com `rotate`). */
+@keyframes float-y {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -8px;
+  }
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite alternate;
+}
+.float-slow-b {
+  animation: float-y 9s ease-in-out -3s infinite alternate;
+}
+
+/* Elevação suave ao passar o mouse (blocos e cartões). */
+.lift {
+  transition:
+    translate 0.25s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)),
+    border-color 0.2s,
+    background-color 0.2s;
+}
+@media (hover: hover) {
+  .lift:hover {
+    translate: 0 -3px;
+  }
+}
+
+/* Transição entre páginas: o fundo e o menu não mudam; o conteúdo troca com um fade curto. */
+::view-transition-old(root) {
+  animation: 140ms ease both vt-out;
+}
+::view-transition-new(root) {
+  animation: 260ms var(--ease-emphasized, ease) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+html[data-motion='reduce']::view-transition-group(*),
+html[data-motion='reduce']::view-transition-old(*),
+html[data-motion='reduce']::view-transition-new(*) {
+  animation-duration: 0.01ms !important;
+}

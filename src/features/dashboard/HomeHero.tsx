@@ -4,7 +4,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowDown02Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
 import { Avatar } from '~/catalog/components/avatar/Avatar'
-import { Rotator, trackPointer, WordReveal } from '~/components/app/TextMotion'
+import { CountUp, Rotator, trackPointer, WordReveal } from '~/components/app/TextMotion'
 import { useShell } from '~/components/app/shell-context'
 import { Badge, Button, buttonClasses, Kbd, Progress, Switch, useToast } from '~/components/ui'
 import { cn } from '~/lib/utils'
@@ -61,7 +61,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
               )}
             >
               <Link to={s.to} className="group flex flex-col gap-1 px-4 py-4 first:pl-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring sm:first:pl-0">
-                <span className="font-display text-4xl leading-none tabular-nums text-fg">{s.value}</span>
+                <span className="font-display text-4xl leading-none tabular-nums text-fg"><CountUp value={s.value} /></span>
                 <span className="text-xs text-fg-subtle group-hover:text-fg-muted">{s.label}</span>
               </Link>
             </li>
@@ -134,7 +134,7 @@ function Composition() {
   return (
     <figure aria-label="Exemplo ao vivo feito com componentes do THOTH" className="relative mx-auto w-full max-w-md min-w-0 lg:mx-0 lg:min-h-[34rem] lg:max-w-none">
       {/* peça de trás: código copiável */}
-      <div className="absolute top-2 left-3 z-0 hidden w-[56%] -rotate-3 rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block">
+      <div className="float-slow-b absolute top-2 left-3 z-0 hidden w-[56%] -rotate-3 rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block">
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="inscription text-fg-subtle">Código</span>
           <button
@@ -176,7 +176,7 @@ function Composition() {
       </div>
 
       {/* peça da frente: tokens */}
-      <div className="absolute right-3 bottom-3 z-20 hidden w-[44%] rotate-2 rounded-xl border border-border-strong bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block" aria-hidden>
+      <div className="float-slow absolute right-3 bottom-3 z-20 hidden w-[44%] rotate-2 rounded-xl border border-border-strong bg-surface-elevated p-4 shadow-[var(--shadow-lg)] lg:block" aria-hidden>
         <span className="inscription text-fg-subtle">Tokens ao vivo</span>
         <div className="mt-3 flex items-center gap-1.5">
           {['bg-primary', 'bg-accent', 'bg-fg', 'bg-surface', 'bg-border-strong'].map((c) => (

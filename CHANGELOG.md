@@ -2,6 +2,22 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-11-26
+### Novas funcionalidades
+- Bancada (`/bench`, `g b`): mesa de peças vivas com arrastar, setas, travar, zoom, busca para adicionar, persistência e backup; botão "Adicionar à bancada" em cada componente.
+- Painel "Ajustes" ao vivo sobre a prévia de cada componente.
+- Central de documentação (`/docs`, `g o`): 98 documentos com busca sem acento, filtro por grupo e leitor.
+- Central de Prompts (`/prompts`, `g m`): 6 modelos com variáveis, prévia, copiar e versões salvas (todos "cadastrado").
+- "Passo a passo" gerado para cada componente; selo "Testada" nos 101 componentes; avaliação individual em `docs/audits/AVALIACAO-PECAS.md`.
+- 17 componentes novos: Deslizar para confirmar, Reações com emoji, Medidor de uso, Barra de tempo, Campo com rótulo flutuante, Passo a passo com reprodução, Campo de assinatura, Moldura de proporção, Lista de tarefas, Mensagem de voz, Puxar para atualizar, Barra de chamada, Botão de gerar, Fundo em malha de gradiente, Superfície suave (e as duas primeiras do dia).
+- Modelo de tela "Página de documentação".
+- Galeria de animações: filtro por gesto. Recuperados: filtro por status.
+- Movimento suave no site: transição entre páginas, entrada de página, contadores, flutuação e elevação (respeitam "reduzir movimento").
+### Correções
+- `data-table` e `action-bar` renderizam sem o provedor de avisos do app; `pull-to-refresh` deixa a roda do mouse passar para a página.
+### Infraestrutura
+- `npm run docs:index` (índice da documentação, conferido no `verify`); `scripts/qa-shards.mjs` (QA em fatias); `scripts/evaluate-pieces.mjs`.
+
 ## 2026-11-25
 ### Correções
 - Camada: `isReferenceLogo` movido para `src/data/logo-guard.ts` (`data/` não pode importar `features/`).

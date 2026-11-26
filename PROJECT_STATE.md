@@ -2,7 +2,7 @@
 
 Atualizado: 2026-11-26.
 
-**Fase:** identidade O aplicada (ADR 0017), animações restauradas (ADR 0018), movimento suave e filtro por gesto integrados ao ramo principal; QA completo rodado (3 falhas = 500 passageiros do servidor); falta painel Preview | Código, peças das lacunas do bencho e push/deploy.
+**Fase:** identidade O, movimento suave, Bancada, Central de docs e de Prompts, 17 peças novas, status "testada" nos 101 componentes e QA completo limpo (componentes e animações). Falta publicar.
 **Objetivo em andamento:** fechar a lista de `docs/CHECKLIST-PEDIDOS.md` (pedidos × estado) sem editar `src` durante o QA.
 
 ## Feito (verificado)
@@ -21,7 +21,6 @@ Pacote `catalog` de 1,9 MB; `public/` com 76 MB; telas e tema claro mal verifica
 `npm run verify`: aprovado em 26/11 nas 9 etapas, depois do merge de `trabalho/telas-e-movimento` (commit 0c8da68). QA: 86 componentes e 165 animações, 1255 verificações, 3 falhas (500 do dev server; radar-chart e grid-distortion respondem 200 depois). Navegador: só início e Componentes.
 
 ## Próximo passo exato
-1. Rodar o QA completo de novo (inclui as 13 peças novas e a Bancada) e ler o resultado; marcar "testada" só nas limpas.
-2. Peso do catálogo e das imagens; itens ❌/🟡 restantes de `docs/CHECKLIST-PEDIDOS.md`.
-3. Push e deploy (autorizados) com o QA limpo.
-Perguntas abertas: restaurar as 20 peças de 22/11? Esconder as famílias da galeria?
+1. Push do ramo e, com o `verify` e o build passando, integrar na `main` (a Vercel publica a cada push na `main`).
+2. Depois: avaliação individual de animações, telas e Kit; peças específicas do bencho; recodificar o vídeo do Kit quando houver `ffmpeg`.
+Decisões tomadas (sem pergunta): as 20 peças de 22/11 continuam arquivadas (foram consolidadas por repetirem outras); as famílias de efeitos continuam como extras na galeria (ADR 0018).

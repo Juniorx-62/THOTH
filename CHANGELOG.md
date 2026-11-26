@@ -64,3 +64,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Remoções
 - Régua graduada sob o título das páginas (`.page-rule`): retirada do site por decisão do usuário. Marcas de corte e títulos serifados permanecem.
+
+### Alterações visuais (identidade escolhida, 25/11)
+- Identidade L · Laranja vivo aplicada ao site (ADR 0016): laranja `#FF422A` na ação, preto e branco, títulos Geist 800, cantos de 4 a 18 px; aviso em âmbar e erro em vermelho-rosado. Logo (losango laranja), ícones, favicon e imagem de compartilhamento regenerados.
+### Remoções
+- Serifa Instrument Serif (pacote removido), marcas de corte do destaque do início e destaque em itálico da manchete.

@@ -1,4 +1,4 @@
-"""Gera quadro.html: quadro de validação da identidade em vigor (Escriba Malaquita), a partir dos tokens reais.
+"""Gera quadro.html: quadro de validação da identidade em vigor (L · Laranja vivo), a partir dos tokens reais.
 Uso: python docs/identity/quadro/build.py   (antes: node ...shots5.mjs para atualizar img/)
 O HTML não leva <html>/<head>/<body>: serve como página de artefato.
 """
@@ -70,9 +70,9 @@ def contrast_rows(theme):
     t = T[theme]
     pairs = [
         ('Texto / fundo', 'fg', 'background', 4.5), ('Texto secundário / superfície', 'fg-muted', 'surface', 4.5),
-        ('Texto terciário / superfície', 'fg-subtle', 'surface', 4.5), ('Texto do botão / botão (lima)', 'primary-fg', 'primary', 4.5),
-        ('Destaque (links) / fundo', 'primary-emphasis', 'background', 4.5), ('Menta / superfície', 'accent', 'surface', 3),
-        ('Rótulo sobre menta', 'accent-fg', 'accent', 4.5), ('Foco / fundo', 'ring', 'background', 3),
+        ('Texto terciário / superfície', 'fg-subtle', 'surface', 4.5), ('Texto do botão / botão (laranja)', 'primary-fg', 'primary', 4.5),
+        ('Destaque (links) / fundo', 'primary-emphasis', 'background', 4.5), ('Acento / superfície', 'accent', 'surface', 3),
+        ('Rótulo sobre acento', 'accent-fg', 'accent', 4.5), ('Foco / fundo', 'ring', 'background', 3),
         ('Erro / superfície', 'error', 'surface', 3), ('Sucesso / superfície', 'success', 'surface', 3),
     ]
     rows = ''
@@ -95,16 +95,16 @@ for i, (k, v) in enumerate(labels):
     panels += '<figure class="shot%s" data-panel="%s"%s><img class="on-dark" src="%s" alt="%s no tema escuro"><img class="on-light" src="%s" alt="%s no tema claro"><figcaption class="mono">%s · captura real do site</figcaption></figure>' % (' phone' if k == 'celular' else '', k, '' if i == 0 else ' hidden', shots[(k, 'dark')], v, shots[(k, 'light')], v, v)
 
 criteria = [
-    ('Identidade', 'A personalidade é reconhecível?', 'Lima + menta sobre tinta verde, títulos serifados e régua. Não há outro site com este conjunto, mas a leitura de "personalidade" é sua.'),
-    ('Identidade', 'A paleta tem hierarquia?', 'Ação em lima, seleção em menta, o resto neutro com matiz verde; estados em cores próprias. Medido: texto de botão 11:1 sobre a lima.'),
-    ('Identidade', 'A tipografia é consistente?', 'Duas famílias de interface (Geist e Geist Mono) e uma serifa só nos títulos de página e de seção.'),
-    ('Usabilidade', 'A tarefa principal é óbvia?', 'No início: "Explorar componentes" é o único botão em lima. Precisa do seu olhar.'),
-    ('Usabilidade', 'A navegação é previsível?', 'Não mudei a estrutura do menu. Só a cor e o indicador de seleção (menta).'),
-    ('Usabilidade', 'O conteúdo é fácil de escanear?', 'Títulos serifados maiores separam as seções. Precisa do seu olhar.'),
+    ('Identidade', 'A personalidade é reconhecível?', 'Laranja vivo sobre preto e branco, títulos pesados e apertados, cantos pequenos. A leitura de "personalidade" é sua.'),
+    ('Identidade', 'A paleta tem hierarquia?', 'Ação em laranja, o resto em neutros; estados em cores próprias (aviso em âmbar, erro em vermelho-rosado). Medido: texto preto sobre o laranja, 6:1.'),
+    ('Identidade', 'A tipografia é consistente?', 'Uma família de interface (Geist) em dois pesos de uso, títulos em 800, e Geist Mono nos rótulos.'),
+    ('Usabilidade', 'A tarefa principal é óbvia?', 'No início: "Explorar componentes" é o único botão laranja. Precisa do seu olhar.'),
+    ('Usabilidade', 'A navegação é previsível?', 'Não mudei a estrutura do menu. Só as cores e o indicador de seleção (branco no escuro, preto no claro).'),
+    ('Usabilidade', 'O conteúdo é fácil de escanear?', 'Títulos pesados e maiores separam as seções. Precisa do seu olhar.'),
     ('Implementação', 'Responsivo em larguras reais?', 'Conferido em 1440 e 390 px, sem rolagem lateral, em início, Componentes, Guias e Configurações.'),
-    ('Implementação', 'Teclado e foco funcionam?', 'O anel de foco usa a lima (escuro) ou o verde-floresta (claro), com contraste de 3:1 ou mais. Não testei com leitor de tela.'),
+    ('Implementação', 'Teclado e foco funcionam?', 'O anel de foco é laranja claro no escuro e laranja escuro no claro, com contraste de 3:1 ou mais. Não testei com leitor de tela.'),
     ('Implementação', 'Estados e feedback estão completos?', 'Os estados dos componentes seguem os do THOTH; não refiz cada um. Veja a seção de componentes abaixo.'),
-    ('Acabamento', 'Sem ruído decorativo?', 'Textura de fundo removida. Restam as marcas de corte e o movimento das frases.'),
+    ('Acabamento', 'Sem ruído decorativo?', 'Sem textura, régua nem marcas de corte. Resta o movimento das frases do início.'),
     ('Acabamento', 'A animação tem propósito?', 'Só nas frases do início (entrada, termo que alterna, brilho do cursor). Respeita "reduzir movimento".'),
     ('Acabamento', 'Sem desalinhamentos ou bugs?', 'Sem erro de console nas telas conferidas. Peças com cor própria (animações, seletor de cor, globo) ainda não foram migradas.'),
 ]

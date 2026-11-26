@@ -1,11 +1,9 @@
 /*
- * Movimento de texto e estrutura editorial (referências de princípio: Linear, Vercel,
- * Stripe, Raycast, composição de impressos). Sem texturas decorativas: nada de grão,
- * brilho de fundo ou pontos. A personalidade vem da tipografia e de uma régua graduada,
- * ligada à grade de 28 "dígitos" do símbolo da marca.
- *
- * Só transform e opacity animam; movimento reduzido ([data-motion='reduce']) já zera as
- * animações em app.css e os textos continuam visíveis (as animações só partem de "from").
+ * Movimento de texto e títulos (identidade L · Laranja vivo, ADR 0016).
+ * Sem texturas decorativas, sem régua, sem marcas de corte: a personalidade vem da cor,
+ * do contraste e de títulos pesados. Só transform e opacity animam; movimento reduzido
+ * ([data-motion='reduce']) já zera as animações em app.css e os textos continuam visíveis
+ * (as animações só partem de "from").
  */
 
 /* Frase que entra palavra por palavra (cada <span> leva --i com a posição). Sem JavaScript. */
@@ -21,24 +19,9 @@
   animation-delay: calc(var(--i, 0) * 65ms + 100ms);
 }
 
-/* Palavra de destaque com um brilho que atravessa (Stripe/Linear): só nesse trecho, devagar. */
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
-}
-.text-shimmer {
-  color: var(--color-fg);
-  background-image: linear-gradient(100deg, var(--color-fg) 40%, var(--color-accent) 50%, var(--color-fg) 60%);
-  background-size: 200% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 7s linear 1.2s infinite;
+/* Palavra de destaque da manchete do início, em laranja (a cor de ação da marca). */
+.hero-accent {
+  color: var(--color-primary-emphasis);
 }
 
 /* Termo que alterna (todos empilhados na mesma célula: a largura é a do maior, sem pulo de layout). */
@@ -73,63 +56,19 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s;
-  background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 62%);
+  background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 62%);
 }
 .spotlight:hover::after {
   opacity: 1;
 }
 
-/* ====================================================================== */
-/* Escriba Malaquita: estrutura editorial do site (marcas de corte e títulos) */
-/* ====================================================================== */
-
-:root {
-  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-}
-
-/* Títulos de página e de seção em serifa de exibição (peso único: nada de negrito sintético).
-   Só nos títulos do app: prévias de componentes e de sites mantêm as próprias fontes. */
+/* Títulos de página e de seção: sans pesada e apertada. Só nos títulos do app: prévias de
+   componentes e de sites mantêm as próprias fontes. */
 .font-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 h1.font-display {
-  line-height: 1.04;
-}
-
-/* Palavra de destaque do título do início: itálico em menta, sem animação. */
-.text-shimmer {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--color-accent);
-  font-style: italic;
-  animation: none;
-}
-
-/* Marcas de corte nos cantos de uma peça em destaque (como num impresso em prova). */
-.crop-marks {
-  position: relative;
-  --crop: color-mix(in oklab, var(--color-fg) 60%, transparent);
-}
-.crop-marks::before {
-  content: '';
-  position: absolute;
-  inset: -12px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--crop), var(--crop)) 0 0 / 12px 1px,
-    linear-gradient(var(--crop), var(--crop)) 0 0 / 1px 12px,
-    linear-gradient(var(--crop), var(--crop)) 100% 0 / 12px 1px,
-    linear-gradient(var(--crop), var(--crop)) 100% 0 / 1px 12px,
-    linear-gradient(var(--crop), var(--crop)) 0 100% / 12px 1px,
-    linear-gradient(var(--crop), var(--crop)) 0 100% / 1px 12px,
-    linear-gradient(var(--crop), var(--crop)) 100% 100% / 12px 1px,
-    linear-gradient(var(--crop), var(--crop)) 100% 100% / 1px 12px;
-  background-repeat: no-repeat;
-}
-
-/* Brilho do cursor em menta, discreto. */
-.spotlight::after {
-  background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 11%, transparent), transparent 62%);
+  line-height: 1.02;
 }

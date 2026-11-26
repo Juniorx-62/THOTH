@@ -1,9 +1,37 @@
 [
  {
+  "id": "l",
+  "name": "L · Laranja vivo",
+  "about": "Laranja-vermelho, branco e preto: em vigor no site (escolhida)",
+  "kind": "vigor",
+  "dark": {
+   "sw": [
+    "#0a0a0a",
+    "#171717",
+    "#ff422a",
+    "#ffffff"
+   ],
+   "btn": 6.1,
+   "txt": 19.8,
+   "link": 7.2
+  },
+  "light": {
+   "sw": [
+    "#fffaf7",
+    "#ffffff",
+    "#ff422a",
+    "#0a0a0a"
+   ],
+   "btn": 6.1,
+   "txt": 19.1,
+   "link": 5.5
+  }
+ },
+ {
   "id": "m",
   "name": "Escriba Malaquita",
-  "about": "Em vigor no site",
-  "kind": "vigor",
+  "about": "Lima, menta e verdes, títulos serifados (anterior)",
+  "kind": "camada",
   "dark": {
    "sw": [
     "#0B120A",
@@ -333,34 +361,6 @@
    "btn": 5.0,
    "txt": 21.0,
    "link": 6.5
-  }
- },
- {
-  "id": "l",
-  "name": "L · Laranja vivo",
-  "about": "Laranja-vermelho, branco e preto (referência sua)",
-  "kind": "camada",
-  "dark": {
-   "sw": [
-    "#0a0a0a",
-    "#171717",
-    "#ff422a",
-    "#ffffff"
-   ],
-   "btn": 6.1,
-   "txt": 19.8,
-   "link": 7.2
-  },
-  "light": {
-   "sw": [
-    "#fffaf7",
-    "#ffffff",
-    "#ff422a",
-    "#0a0a0a"
-   ],
-   "btn": 6.1,
-   "txt": 19.1,
-   "link": 5.5
   }
  },
  {

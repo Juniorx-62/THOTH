@@ -9,7 +9,7 @@ export function WordReveal({ text, shimmerLast }: { text: string; shimmerLast?: 
     <span className="word-reveal">
       {words.map((w, i) => (
         <Fragment key={`${w}-${i}`}>
-          <span style={{ '--i': i } as CSSProperties} className={shimmerLast && i === words.length - 1 ? 'text-shimmer' : undefined}>
+          <span style={{ '--i': i } as CSSProperties} className={shimmerLast && i === words.length - 1 ? 'hero-accent' : undefined}>
             {w}
           </span>
           {i < words.length - 1 ? ' ' : ''}

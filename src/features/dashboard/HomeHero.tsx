@@ -93,7 +93,7 @@ function LiveScene() {
   }
 
   return (
-    <figure aria-label="Exemplo ao vivo feito com componentes do THOTH" className="crop-marks relative min-w-0">
+    <figure aria-label="Exemplo ao vivo feito com componentes do THOTH" className="relative min-w-0">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 -inset-y-6 -z-10 rounded-[2rem] lg:-inset-x-6 bg-[radial-gradient(60%_60%_at_60%_40%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent)]" />
       <div onPointerMove={trackPointer} className="spotlight rounded-2xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-lg)]">
         <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">

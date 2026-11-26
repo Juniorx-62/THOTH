@@ -66,3 +66,6 @@
 
 ## 2026-11-25 (16)
 - **Feedback:** usuário não gostou da régua. Removida do site, dos quadros de validação e da documentação (ADR 0015 ajustada). Capturas e artefatos regenerados.
+
+## 2026-11-25 (17)
+- **Decisão do usuário:** escolheu a L · Laranja vivo no artefato de identidades. Aplicada ao site (ADR 0016). Medido: títulos Geist 800, destaque laranja AA, botão laranja com texto preto, sem erro de console; contraste AA nos dois temas. Quadros de validação republicados com a L.

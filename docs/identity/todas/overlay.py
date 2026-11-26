@@ -94,7 +94,8 @@ for i in r2.P:
 
 # ── 4) lista e metadados ──
 LIST = [
-    ('m', 'Escriba Malaquita', 'Em vigor no site', 'vigor'),
+    ('l', 'L · Laranja vivo', 'Laranja-vermelho, branco e preto: em vigor no site (escolhida)', 'vigor'),
+    ('m', 'Escriba Malaquita', 'Lima, menta e verdes, títulos serifados (anterior)', 'camada'),
     ('g', 'G · Escriba', 'Pergaminho, tinta e cinábrio; títulos serifados e régua', 'camada'),
     ('a', 'A · Editorial', 'Grafite, marfim e violeta; títulos serifados', 'camada'),
     ('b', 'B · Clara', 'Areia, carvão e verde ácido; cantos generosos', 'camada'),
@@ -106,7 +107,6 @@ LIST = [
     ('i', 'I · Violeta e amarelo', 'Violeta profundo e amarelo na ação (referência sua)', 'camada'),
     ('j', 'J · Ciano e rosa', 'Ciano gelado e rosa vivo (referência sua)', 'camada'),
     ('k', 'K · Magenta e preto', 'Preto puro e um magenta (referência sua)', 'camada'),
-    ('l', 'L · Laranja vivo', 'Laranja-vermelho, branco e preto (referência sua)', 'camada'),
     ('n', 'N · Floresta e carmesim', 'Verde-floresta, carvão e carmesim; títulos serifados (referência sua)', 'camada'),
     ('o', 'O · Limão e lavanda', 'Limão, carvão e lavanda elétrica; títulos pesados (referência sua)', 'camada'),
     ('p', 'P · Mocha e âmbar', 'Mocha, âmbar queimado e champanhe; títulos serifados (referência sua)', 'camada'),
@@ -115,8 +115,8 @@ LIST = [
     ('t01', 'Obsidiana e âmbar', 'Proposta inicial B (tokens derivados)', 'inicial'),
     ('t02', 'Verdigris e coral', 'Proposta inicial C (tokens derivados)', 'inicial'),
 ]
-current = {}
-cur = rd(os.path.join(os.path.abspath(os.path.join(here, '..', '..', '..')), 'brand', 'tokens', 'colors.css'))
+import subprocess
+cur = subprocess.run(['git', 'show', 'c171f54:brand/tokens/colors.css'], capture_output=True, text=True, encoding='utf-8', cwd=os.path.abspath(os.path.join(here, '..', '..', '..'))).stdout
 for th, rx in (('dark', r"(?::root,\s*)?\[data-theme='dark'\]"), ('light', r"\[data-theme='light'\]")):
     m = re.search(rx + r"\s*\{([^}]*)\}", cur)
     TOK[('m', th)] = dict(re.findall(r'--color-([\w-]+):\s*(#[0-9A-Fa-f]{6})', m.group(1)))

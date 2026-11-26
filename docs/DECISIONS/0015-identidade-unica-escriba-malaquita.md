@@ -1,6 +1,6 @@
 # 0015. Identidade única do site: Escriba Malaquita
 
-Data: 2026-11-25. Status: aceita. Substitui as 0013 e 0014.
+Data: 2026-11-25. Status: substituída pela 0016. Substitui as 0013 e 0014.
 
 ## Contexto
 O briefing pedia **uma** identidade geral para o site. Entreguei seletores, variantes e um painel de escolha, o que não era o pedido. As referências do usuário (paletas vivas em trios de alto contraste) e as críticas (azul demais, tom único, textura genérica, logo que não seja só uma letra) pedem uma identidade decidida e aplicada.

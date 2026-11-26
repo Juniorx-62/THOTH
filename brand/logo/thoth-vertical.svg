@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103.6 91.2" width="103.6" height="91.2" role="img" aria-label="THOTH">
   <title>THOTH</title>
   <g transform="translate(23.799999999999997 0) scale(2)">
-    <path fill="#0B7A66" d="M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z"/>
-    <path fill="#112C0F" fill-rule="evenodd" d="M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z"/>
+    <path fill="#FF422A" d="M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z"/>
+    <path fill="#0A0A0A" fill-rule="evenodd" d="M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z"/>
   </g>
   <g transform="translate(0 70.6)">
-    <path fill="#112C0F" fill-rule="evenodd" d="M0 0h17v3.2h-6.9V20h-3.2V3.2H0ZM20.8 0h3.2v8.45h10V0h3.2v20h-3.2v-8.45h-10V20H20.8ZM52.4 -0.6a10.6 10.6 0 1 1 0 21.2a10.6 10.6 0 0 1 0-21.2Zm0 3.35a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 0 0 0-14.5ZM66.4 0h17v3.2h-6.9V20h-3.2V3.2H66.4ZM87.2 0h3.2v8.45h10V0h3.2v20h-3.2v-8.45h-10V20H87.2Z"/>
+    <path fill="#0A0A0A" fill-rule="evenodd" d="M0 0h17v3.2h-6.9V20h-3.2V3.2H0ZM20.8 0h3.2v8.45h10V0h3.2v20h-3.2v-8.45h-10V20H20.8ZM52.4 -0.6a10.6 10.6 0 1 1 0 21.2a10.6 10.6 0 0 1 0-21.2Zm0 3.35a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 0 0 0-14.5ZM66.4 0h17v3.2h-6.9V20h-3.2V3.2H66.4ZM87.2 0h3.2v8.45h10V0h3.2v20h-3.2v-8.45h-10V20H87.2Z"/>
   </g>
 </svg>

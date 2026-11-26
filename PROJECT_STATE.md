@@ -2,8 +2,8 @@
 
 Atualizado: 2026-11-25.
 
-**Fase:** A (diagnóstico) e B (plano) entregues no chat; C (recuperação) em início.
-**Objetivo em andamento:** identidade A migrada (ADR 0012); falta revisão em tema claro, celular e demais telas; depois avaliação das peças.
+**Fase:** identidade escolhida e aplicada (L · Laranja vivo, ADR 0016); falta migrar peças com cor fixa e validar celular e telas restantes.
+**Objetivo em andamento:** validar a L no site (quadro de validação publicado) e migrar o catálogo com cor fixa.
 
 ## Feito (verificado)
 - `bun install` e correção de camada (`src/data/logo-guard.ts`): `npm run verify` passa nas 6 verificações.
@@ -21,4 +21,4 @@ Pacote `catalog` de 1,9 MB; `public/` com 76 MB; telas e tema claro mal verifica
 `npm run verify`: aprovado em 25/11 (antes de criar `archive/`; reexecutar). Navegador: só início e Componentes.
 
 ## Próximo passo exato
-Rodar `npm run verify` para confirmar que `archive/` não afeta nada; depois decidir com o usuário sobre o commit `9029075` do ramo `recuperado/telas-replicas` e sobre o ponto de recuperação visual (pergunta pendente).
+Confirmar com o usuário o que ajustar na L (cores, títulos, bordas); depois migrar peças do catálogo com cor fixa (animações, seletor de cor, globo) e reexecutar o QA de componentes e animações com a árvore estável.

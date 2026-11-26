@@ -1,9 +1,8 @@
 <title>Identidade do THOTH</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Escriba Malaquita · tokens reais do site (brand/tokens/colors.css). Dark-first, como o site. */
+/* L · Laranja vivo · tokens reais do site (brand/tokens/colors.css). Dark-first, como o site. */
 :root{{{TOK_DARK}}color-scheme:dark;
-  --serif:'Instrument Serif','Iowan Old Style','Palatino Linotype',Georgia,serif;
   --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){{{TOK_LIGHT}}color-scheme:light}}
@@ -13,7 +12,7 @@
 body{background:var(--background);color:var(--fg);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto;padding-block:20px 80px}
 .mono{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
-h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1,h2{font-family:var(--sans);font-weight:800;letter-spacing:-.04em;text-wrap:balance;margin:0}
 h1{font-size:clamp(40px,7vw,72px);line-height:1.02}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.08}
 h3{font:500 15px/1.3 var(--sans);margin:0}
@@ -45,7 +44,7 @@ section.blk>header{display:grid;gap:8px;margin-bottom:22px;max-width:70ch}
 .shot figcaption{padding:8px 12px;border-top:1px solid var(--border);color:var(--fg-subtle)}
 .brand{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .tile{border:1px solid var(--border);border-radius:2px;padding:22px;display:grid;gap:14px;place-items:center;min-height:130px}
-.tile.d{background:#0B120A}.tile.l{background:#F4F6EA}
+.tile.d{background:#0A0A0A}.tile.l{background:#FFFAF7}
 .sizes{display:flex;align-items:flex-end;gap:18px}
 .sizes>div{width:var(--w)}
 .grp{margin-bottom:22px}.grp h4{margin:0 0 10px;color:var(--fg-subtle)}
@@ -60,12 +59,9 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td.ok{color:var(--prim
 .type{display:grid;gap:22px}
 .row{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--border)}
 .demo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.crop{position:relative;margin:14px;padding:26px;background:var(--surface);border:1px solid var(--border)}
-.crop::before{content:'';position:absolute;inset:-12px;pointer-events:none;--c:color-mix(in oklab,var(--fg) 60%,transparent);background:linear-gradient(var(--c),var(--c)) 0 0/12px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 12px;background-repeat:no-repeat}
 @keyframes win{from{opacity:0;transform:translateY(.5em)}}
 .words span{display:inline-block;animation:win .75s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*65ms + 100ms)}
-.words em{font-style:italic;color:var(--accent)}
-:root[data-theme="light"] .words em{color:var(--accent)}
+.words em{font-style:normal;color:var(--primary-emphasis)}
 .rot{display:inline-grid}.rot>span{grid-area:1/1;opacity:0;transform:translateY(.6em);transition:opacity .5s,transform .5s}.rot>span.on{opacity:1;transform:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:2px;border:1px solid transparent;font:500 14px var(--sans);cursor:pointer;transition:transform .12s,background-color .15s,border-color .15s}
 .btn.p{background:var(--primary);color:var(--primary-fg)}.btn.p:hover{background:var(--primary-hover)}
@@ -103,7 +99,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td.ok{color:var(--prim
   </header>
 
   <div class="hero">
-    <span class="mono pill">Escriba Malaquita · identidade única do site · ADR 0015</span>
+    <span class="mono pill">L · Laranja vivo · identidade única do site · ADR 0016</span>
     <h1 class="words" id="heroTitle">Identidade do THOTH para validar</h1>
     <p class="lead">Este quadro mostra a identidade que está no ar, com os tokens reais do site. Veja as telas, confira cada critério e marque o que você aprova. O que eu medi está separado do que só você pode julgar.</p>
   </div>
@@ -115,38 +111,37 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td.ok{color:var(--prim
   </section>
 
   <section class="blk">
-    <header><span class="mono sub">02 · Marca</span><h2>Lua e amostra</h2><p class="dim">Um crescente (a lua de Thoth, a medida do tempo) segurando um losango (a amostra do laboratório). No app o losango é lima no escuro e verde-menta no claro.</p></header>
+    <header><span class="mono sub">02 · Marca</span><h2>Lua e amostra</h2><p class="dim">Um crescente (a lua de Thoth, a medida do tempo) segurando um losango (a amostra do laboratório). No app o losango é laranja vivo nos dois temas.</p></header>
     <div class="brand">
-      <div class="tile d"><div style="width:190px">{{LOGO_H_DARK}}</div><span class="mono" style="color:#8FA37C">Sobre tinta</span></div>
-      <div class="tile l"><div style="width:190px">{{LOGO_H_LIGHT}}</div><span class="mono" style="color:#55704F">Sobre papel</span></div>
-      <div class="tile d"><div class="sizes"><div style="--w:64px">{{LOGO_S_DARK}}</div><div style="--w:32px">{{LOGO_S_DARK}}</div><div style="--w:16px">{{LOGO_S_DARK}}</div></div><span class="mono" style="color:#8FA37C">64 · 32 · 16 px</span></div>
-      <div class="tile l"><div class="sizes"><div style="--w:64px">{{LOGO_S_LIGHT}}</div><div style="--w:32px">{{LOGO_S_LIGHT}}</div><div style="--w:16px">{{LOGO_S_LIGHT}}</div></div><span class="mono" style="color:#55704F">64 · 32 · 16 px</span></div>
+      <div class="tile d"><div style="width:190px">{{LOGO_H_DARK}}</div><span class="mono" style="color:#9D9792">Sobre tinta</span></div>
+      <div class="tile l"><div style="width:190px">{{LOGO_H_LIGHT}}</div><span class="mono" style="color:#655C56">Sobre papel</span></div>
+      <div class="tile d"><div class="sizes"><div style="--w:64px">{{LOGO_S_DARK}}</div><div style="--w:32px">{{LOGO_S_DARK}}</div><div style="--w:16px">{{LOGO_S_DARK}}</div></div><span class="mono" style="color:#9D9792">64 · 32 · 16 px</span></div>
+      <div class="tile l"><div class="sizes"><div style="--w:64px">{{LOGO_S_LIGHT}}</div><div style="--w:32px">{{LOGO_S_LIGHT}}</div><div style="--w:16px">{{LOGO_S_LIGHT}}</div></div><span class="mono" style="color:#655C56">64 · 32 · 16 px</span></div>
     </div>
   </section>
 
   <section class="blk">
-    <header><span class="mono sub">03 · Cor</span><h2>Lima, menta e verdes</h2><p class="dim">Lima para ação, menta para seleção e localização, neutros com matiz verde para tudo o mais, e as cores de estado separadas. Todos os valores vêm do site.</p></header>
+    <header><span class="mono sub">03 · Cor</span><h2>Laranja, preto e branco</h2><p class="dim">Laranja vivo para ação e foco; preto, branco e neutros quentes para todo o resto. Aviso em âmbar e erro em vermelho-rosado, afastados do laranja da marca para não se confundirem com ela. Todos os valores vêm do site.</p></header>
     <div class="on-dark">{{SW_DARK}}<div class="card scroll"><h3 style="margin-bottom:8px">Contraste (WCAG 2.2) · tema escuro</h3><table><thead><tr><th>Par</th><th>Razão</th><th>Mínimo</th><th>Resultado</th></tr></thead><tbody>{{CR_DARK}}</tbody></table></div></div>
     <div class="on-light">{{SW_LIGHT}}<div class="card scroll"><h3 style="margin-bottom:8px">Contraste (WCAG 2.2) · tema claro</h3><table><thead><tr><th>Par</th><th>Razão</th><th>Mínimo</th><th>Resultado</th></tr></thead><tbody>{{CR_LIGHT}}</tbody></table></div></div>
   </section>
 
   <section class="blk">
-    <header><span class="mono sub">04 · Tipografia</span><h2>Serifa para títulos, Geist para o resto</h2><p class="dim">Instrument Serif só nos títulos de página e de seção; Geist no texto de interface; Geist Mono nos rótulos técnicos.</p></header>
+    <header><span class="mono sub">04 · Tipografia</span><h2>Sans pesada nos títulos</h2><p class="dim">Geist em peso 800 e espaçamento apertado nos títulos de página e de seção; Geist no texto de interface; Geist Mono nos rótulos técnicos.</p></header>
     <div class="card type">
-      <div class="row"><span class="mono sub">Início · 60 px · Instrument Serif</span><div style="font:400 clamp(38px,7vw,60px)/1.04 var(--serif);letter-spacing:-.015em">Encontre, teste e copie <em style="color:var(--accent)">prontas.</em></div></div>
-      <div class="row"><span class="mono sub">Título de página · 36 px</span><div style="font:400 36px/1.08 var(--serif);letter-spacing:-.015em">Componentes React com código copiável</div></div>
-      <div class="row"><span class="mono sub">Título de seção · 20 px</span><div style="font:400 20px/1.2 var(--serif)">Botões, campos e tabelas</div></div>
+      <div class="row"><span class="mono sub">Início · 60 px · Geist 800</span><div style="font:800 clamp(38px,7vw,60px)/1.02 var(--sans);letter-spacing:-.04em">Encontre, teste e copie <em style="font-style:normal;color:var(--primary-emphasis)">prontas.</em></div></div>
+      <div class="row"><span class="mono sub">Título de página · 36 px · Geist 800</span><div style="font:800 36px/1.05 var(--sans);letter-spacing:-.04em">Componentes React com código copiável</div></div>
+      <div class="row"><span class="mono sub">Título de seção · 20 px · Geist 800</span><div style="font:800 20px/1.2 var(--sans);letter-spacing:-.04em">Botões, campos e tabelas</div></div>
       <div class="row"><span class="mono sub">Corpo · 14 a 16 px · Geist</span><p style="max-width:62ch">O THOTH reúne componentes, animações e telas inteiras que funcionam de verdade. Você vê cada peça ao vivo, ajusta do seu jeito e leva o código para o seu projeto.</p></div>
       <div class="row" style="border:0;padding:0"><span class="mono sub">Rótulo · 11 px · Geist Mono</span><span class="mono">Laboratório de front-end · 92 componentes</span></div>
     </div>
   </section>
 
   <section class="blk">
-    <header><span class="mono sub">05 · Estrutura e movimento</span><h2>Marcas de corte e frases</h2><p class="dim">No lugar de textura de fundo: marcas de corte no destaque do início e movimento só nas frases.</p></header>
+    <header><span class="mono sub">05 · Estrutura e movimento</span><h2>Movimento das frases</h2><p class="dim">Sem textura de fundo, sem régua e sem marcas de corte: a personalidade vem da cor, do contraste e de títulos pesados. O movimento fica só nas frases do início.</p></header>
     <div class="demo">
-      <div class="stack"><span class="mono sub" style="padding-left:14px">Marcas de corte</span><div class="crop"><h3>Exemplo ao vivo</h3><p class="dim" style="margin-top:6px">A peça em destaque ganha cantos de prova.</p></div></div>
       <div class="card stack"><span class="mono sub">Frase que entra e termo que alterna</span>
-        <div style="font:400 30px/1.1 var(--serif)" class="words" id="demoWords"></div>
+        <div style="font:800 30px/1.1 var(--sans);letter-spacing:-.04em" class="words" id="demoWords"></div>
         <p class="mono dim">Laboratório de front-end · <span class="rot" id="rot"><span class="on">componentes</span><span>animações</span><span>telas inteiras</span><span>efeitos</span></span></p>
         <button class="btn o" id="replay" type="button" style="justify-self:start">Repetir entrada</button>
       </div>

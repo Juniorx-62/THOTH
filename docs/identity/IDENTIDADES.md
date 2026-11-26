@@ -2,7 +2,7 @@
 
 > A régua graduada sob os títulos, citada nas seções abaixo, foi **retirada do site** em 25/11 (não agradou). As marcas de corte ficam.
 
-**Identidade em vigor: Escriba Malaquita** ([ADR 0015](../DECISIONS/0015-identidade-unica-escriba-malaquita.md)). É a única do site: não há seletor de paleta.
+**Identidade em vigor: L · Laranja vivo** ([ADR 0016](../DECISIONS/0016-identidade-l-laranja-vivo.md), escolhida pelo usuário em 25/11). É a única do site: não há seletor de paleta.
 
 As identidades exploradas antes (A a L, as 10 direções do briefing e as propostas iniciais) ficam abaixo e no UI Lab (`docs/identity/ui-lab/`) só como registro. As seções seguintes descrevem o que foi testado, não o que está no ar.
 

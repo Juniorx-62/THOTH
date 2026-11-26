@@ -63,3 +63,6 @@
 
 ## 2026-11-25 (15)
 - **Pedido:** artefato com TODAS as identidades aplicadas no site, para validar. Feito: 20 identidades (A a L recuperadas do Git, ADR 0012 e 0013, 2 propostas iniciais, N a P das novas referências), 80 capturas do site real, artefato publicado e republicado. O site em vigor segue sendo Escriba Malaquita.
+
+## 2026-11-25 (16)
+- **Feedback:** usuário não gostou da régua. Removida do site, dos quadros de validação e da documentação (ADR 0015 ajustada). Capturas e artefatos regenerados.

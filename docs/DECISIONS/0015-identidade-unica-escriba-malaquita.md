@@ -9,7 +9,7 @@ O briefing pedia **uma** identidade geral para o site. Entreguei seletores, vari
 Uma identidade, nos tokens do site (`brand/tokens/source.ts`), sem seletor de paleta:
 - **Cor:** lima `#C9FA64` para ação (texto verde-floresta `#112C0F` sobre ela), menta `#2DD4B0` (escuro) e `#0B7A66` (claro) para seleção, localização e o losango do símbolo. Neutros com matiz verde: tinta `#0B120A` e osso `#F0F5E3` no escuro; papel `#F4F6EA` e floresta `#112C0F` no claro. Apoio para dados: âmbar, rosa e musgo. Cores de estado (sucesso, aviso, erro, informação) separadas. A família é a malaquita, pigmento verde dos escribas.
 - **Tipografia:** títulos de página e de seção em Instrument Serif; corpo em Geist; rótulos técnicos em Geist Mono.
-- **Estrutura no lugar de textura:** régua graduada sob o título de cada página (marcas de 8 px, maiores a cada 56, eco da grade de 28 dígitos do símbolo), marcas de corte no exemplo em destaque do início, cantos de 1 a 8 px e bordas finas. Movimento só em texto (palavra por palavra, termo que alterna, brilho que acompanha o cursor), respeitando movimento reduzido.
+- **Estrutura no lugar de textura:** marcas de corte no exemplo em destaque do início, cantos de 1 a 8 px e bordas finas. (A régua graduada sob os títulos foi testada e retirada em 25/11 por não agradar.) Movimento só em texto (palavra por palavra, termo que alterna, brilho que acompanha o cursor), respeitando movimento reduzido.
 - **Símbolo:** crescente + losango ("Lua e amostra"); o losango em lima no escuro e em verde-menta no claro.
 - Contraste AA conferido nos dois temas por `npm run check:contrast` (parte do `verify`).
 

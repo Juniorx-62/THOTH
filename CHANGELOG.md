@@ -61,3 +61,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Identidade única do site: Escriba Malaquita (ADR 0015), aplicada nos tokens: lima + menta + neutros verdes, títulos em Instrument Serif, régua graduada e marcas de corte, cantos de 1 a 8 px. Logo, ícones, favicon e imagem de compartilhamento regenerados.
 ### Remoções
 - Seletor de identidades (Configurações), página Identidades, camadas A a L (`identities.css`) e `?identidade=`. Registro das variantes em `docs/identity/`.
+
+### Remoções
+- Régua graduada sob o título das páginas (`.page-rule`): retirada do site por decisão do usuário. Marcas de corte e títulos serifados permanecem.

@@ -13,7 +13,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ eyebrow, title, description, actions, className, children }: PageHeaderProps) {
   return (
-    <header className={cn('page-rule flex flex-col gap-4 pb-6', className)}>
+    <header className={cn('flex flex-col gap-4 pb-6', className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex min-w-0 max-w-2xl flex-col gap-1.5">
           {eyebrow && <span className="inscription text-fg-subtle">{eyebrow}</span>}

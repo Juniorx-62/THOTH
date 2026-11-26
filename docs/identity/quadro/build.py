@@ -100,11 +100,11 @@ criteria = [
     ('Identidade', 'A tipografia é consistente?', 'Duas famílias de interface (Geist e Geist Mono) e uma serifa só nos títulos de página e de seção.'),
     ('Usabilidade', 'A tarefa principal é óbvia?', 'No início: "Explorar componentes" é o único botão em lima. Precisa do seu olhar.'),
     ('Usabilidade', 'A navegação é previsível?', 'Não mudei a estrutura do menu. Só a cor e o indicador de seleção (menta).'),
-    ('Usabilidade', 'O conteúdo é fácil de escanear?', 'Títulos serifados maiores e régua separam as seções. Precisa do seu olhar.'),
+    ('Usabilidade', 'O conteúdo é fácil de escanear?', 'Títulos serifados maiores separam as seções. Precisa do seu olhar.'),
     ('Implementação', 'Responsivo em larguras reais?', 'Conferido em 1440 e 390 px, sem rolagem lateral, em início, Componentes, Guias e Configurações.'),
     ('Implementação', 'Teclado e foco funcionam?', 'O anel de foco usa a lima (escuro) ou o verde-floresta (claro), com contraste de 3:1 ou mais. Não testei com leitor de tela.'),
     ('Implementação', 'Estados e feedback estão completos?', 'Os estados dos componentes seguem os do THOTH; não refiz cada um. Veja a seção de componentes abaixo.'),
-    ('Acabamento', 'Sem ruído decorativo?', 'Textura de fundo removida. Restam régua, marcas de corte e o movimento das frases.'),
+    ('Acabamento', 'Sem ruído decorativo?', 'Textura de fundo removida. Restam as marcas de corte e o movimento das frases.'),
     ('Acabamento', 'A animação tem propósito?', 'Só nas frases do início (entrada, termo que alterna, brilho do cursor). Respeita "reduzir movimento".'),
     ('Acabamento', 'Sem desalinhamentos ou bugs?', 'Sem erro de console nas telas conferidas. Peças com cor própria (animações, seletor de cor, globo) ainda não foram migradas.'),
 ]

@@ -11,12 +11,12 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 ## 2. Briefing inicial (seções 1 a 15)
 | Pedido | Estado | Evidência / o que falta |
 |---|---|---|
-| Fase A: diagnóstico | 🟡 | Entregue só no chat. **Falta registrar em arquivo** (`docs/audits/DIAGNOSTICO.md`). |
+| Fase A: diagnóstico | ✅ | Registrado em `docs/audits/DIAGNOSTICO.md` (com o que mudou desde então). |
 | Fase B: plano P0 a P3 | 🟡 | Entregue no chat e em `TASKS.md`; sem dono nem datas. |
 | Preservação: ponto seguro, sem comandos destrutivos | ✅ | Tag `ponto-seguro-2026-11-25`, ramo `trabalho/identidade-e-recuperacao`, nenhum reset/clean. |
-| Etapa 2: identidade visual (marca, cores, tipografia, espaço, design system) | ✅/🟡 | Identidade O aplicada (ADR 0017), logo e ícones novos, contraste AA calculado. **Falta:** estudo tipográfico escrito, documento 60-30-10 com medição. |
+| Etapa 2: identidade visual (marca, cores, tipografia, espaço, design system) | ✅/🟡 | Identidade O aplicada (ADR 0017), logo e ícones novos, contraste AA calculado. Estudo tipográfico (`TIPOGRAFIA.md`, análise sem renderização comparativa) e 60-30-10 medido (`DISTRIBUICAO-60-30-10.md`) escritos. |
 | Etapa 3: classificar funcionalidades (manter, melhorar, reformular, remover, adicionar) | 🟡 | Classificação preliminar só no chat; não documentada nem validada com uso. |
-| Etapa 4: laboratório (componentes, páginas, animações, design systems, efeitos) | 🟡 | Catálogo existe (86 componentes, 85 do Kit, 165 animações, 56 telas). **Falta:** conferir cobertura contra a lista que você deu (botões, inputs, calendários…). |
+| Etapa 4: laboratório (componentes, páginas, animações, design systems, efeitos) | 🟡 | Catálogo existe (86 componentes, 85 do Kit, 165 animações, 56 telas). Cobertura conferida (`docs/component-inventory/`): todos os termos de componentes têm peça; lacunas reais em modelo de documentação, neumorfismo e mesh gradient; fracos: cabeçalho, barra lateral, calendário e lista de envios. |
 | Etapa 5: Central de Prompts (categorias, variáveis, versões, níveis cadastrado/testado/validado) | ❌ | Só existe o botão "Copiar prompt". |
 | 7.1: editor e personalização, favoritos, versões | 🟡 | Área de testes, editor de código e favoritos existem; versões não. |
 | Etapa 6: busca, filtros, coleções, histórico recente | 🟡 | Busca global, filtros e favoritos existem; coleções personalizadas e histórico não verificados. |
@@ -29,7 +29,7 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 | Pedido | Estado | Evidência / o que falta |
 |---|---|---|
 | 16.1 histórico, ramos, reflog, stash | ✅ | 49 arquivos removidos arquivados em `archive/`; reflog e stashes vazios; 3 ramos remotos analisados. |
-| 16.2 inventário **integral** (todos os recursos) | 🟡 | Só dos removidos (`docs/recovery/`). **Falta o inventário dos ativos.** |
+| 16.2 inventário **integral** (todos os recursos) | ✅/🟡 | Removidos (`docs/recovery/`) e ativos (`docs/component-inventory/INVENTARIO-ATIVOS.md`, gerado). Faltam dependências e variantes por peça. |
 | 16.3 avaliação individual (A a G) | ❌ | Nenhuma peça foi avaliada individualmente. |
 | 16.4 área própria com recuperados | 🟡 | Página Recuperados com busca e filtro por grupo. **Falta** filtro por status/tecnologia, prévia e código. |
 | 17 tutoriais completos por peça | ❌ | 3 guias gerais; a página de cada peça já traz descrição, variantes e acessibilidade. |
@@ -44,17 +44,17 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 | CLAUDE.md, PROJECT_STATE, TASKS, SESSION_LOG, CHANGELOG, RECOVERY | ✅ | Criados e atualizados a cada etapa. |
 | DECISIONS.md | 🟡 | Usei as ADRs de `docs/DECISIONS/` (já existiam) em vez de um arquivo novo. |
 | Hooks SessionStart e Stop | ✅ | Testados à mão. |
-| Hooks PreCompact, PostCompact, SessionEnd | ❌ | Não implementados. |
-| Retomada documentada | ✅ | `RECOVERY.md` e hook de início. **Não testei** uma nova sessão nem uma interrupção simulada. |
+| Hooks PreCompact, PostCompact, SessionEnd | ✅ | Implementados em `scripts/continuity-status.mjs` e ligados em `.claude/settings.json`; testados à mão nos dois estados. |
+| Retomada documentada | ✅ | `RECOVERY.md` e hook de início. Interrupção simulada testada: com trabalho depois do checkpoint os hooks avisam, com o checkpoint em dia confirmam. **Não testei** uma sessão nova de ponta a ponta. |
 
 ## 5. Identidade e direção de arte (seção 25 e apresentação)
 | Pedido | Estado | Evidência / o que falta |
 |---|---|---|
 | 25.1 avaliar a identidade atual | ✅ | Medi camadas e contraste (1,06:1 entre fundo e superfície, etc.). |
 | 25.2 pelo menos três propostas completas | ✅ | Muitas (A a P, mais as 10 do briefing no UI Lab). |
-| 25.3 regra 60-30-10 | ❌ | Não documentei nem medi. |
+| 25.3 regra 60-30-10 | ✅ | Medido por amostragem de 1.000 pontos por página: estrutura 64% a 70%, superfícies 23% a 24%, destaque cerca de 1% (proposital: destaque raro). |
 | 25.4 sistema cromático com tokens | ✅ | `brand/tokens/source.ts`, gerado, com teste de contraste no `verify`. |
-| 25.5 estudo tipográfico (Inter, Geist, Manrope, …) | ❌ | Mantive a Geist sem documentar a comparação. |
+| 25.5 estudo tipográfico (Inter, Geist, Manrope, …) | 🟡 | Comparação por critérios documentada; **sem teste visual** lado a lado. |
 | 25.7 três demonstrações comparáveis com a mesma estrutura | ✅ | Páginas e artefatos com a mesma estrutura. |
 | 25.8 validar em contextos (dashboard, formulários, modais, celular…) | 🟡 | Início, Componentes, Guias, Configurações, Sistema de design; modais e formulários não. |
 | Aplicar nos três projetos (apresentação) | ⛔ | Você vetou GLYPHOS e Orthos UI; ambos estão intocados (conferido). |
@@ -77,9 +77,10 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 | Commit/deploy sem pedir | 🟡 | Commits locais feitos. **Sem push, merge no `main` nem deploy** (aguardando o QA). |
 | "Não faça perguntas" | 🟡 | **Falhei em parte**: perguntei várias vezes ao fim das respostas, por incerteza real sobre direção visual. |
 
-## O que ainda vou fazer (nesta ordem)
-1. QA completo de componentes e animações com a árvore parada.
-2. Documentos que faltam e não dependem de olhar: diagnóstico, estudo tipográfico, 60-30-10 medido, cobertura da lista de componentes, inventário dos ativos.
-3. Status "testada" nas peças que passarem sem achado, e exibição do status na biblioteca.
-4. Hooks restantes e um teste real de retomada.
-5. Só depois: push e deploy.
+## O que ainda falta (nesta ordem)
+1. Ler o QA completo de componentes e animações (em andamento) e corrigir os defeitos reais.
+2. Movimento suave em todo o site (pedido novo: "não é um site estático"), sem textura de fundo.
+3. Status "testada" nas peças limpas e exibição do status na biblioteca.
+4. Lacunas do catálogo: modelo de documentação, neumorfismo, mesh gradient; reforçar cabeçalho, barra lateral, calendário e lista de envios.
+5. Central de Prompts, tutoriais por peça, página-índice de documentação pesquisável, avaliação individual das peças, redução de peso, troca das fotos (bloqueada).
+6. Só então: push e deploy.

@@ -2,8 +2,8 @@
 
 Atualizado: 2026-11-25.
 
-**Fase:** identidade O · Limão e lavanda aplicada (ADR 0017); animações restauradas (ADR 0018); melhorando as telas (início e Sistema de design), ainda não validado.
-**Objetivo em andamento:** deixar o início e o Sistema de design com cara de site premium (pedido do usuário), depois reexecutar o QA de componentes e animações com a árvore parada.
+**Fase:** identidade O aplicada (ADR 0017), animações restauradas (ADR 0018), início e Sistema de design redesenhados (sem validação visual); QA completo em andamento; movimento suave do site por fazer.
+**Objetivo em andamento:** fechar a lista de `docs/CHECKLIST-PEDIDOS.md` (pedidos × estado) sem editar `src` durante o QA.
 
 ## Feito (verificado)
 - `bun install` e correção de camada (`src/data/logo-guard.ts`): `npm run verify` passa nas 6 verificações.
@@ -21,6 +21,7 @@ Pacote `catalog` de 1,9 MB; `public/` com 76 MB; telas e tema claro mal verifica
 `npm run verify`: aprovado em 25/11 (antes de criar `archive/`; reexecutar). Navegador: só início e Componentes.
 
 ## Próximo passo exato
-1. Início e Sistema de design (arquivos novos/alterados: `src/features/dashboard/HomeHero.tsx`, `src/features/dashboard/Showcase.tsx` (função `Areas`), `src/features/design-system/DesignOverview.tsx`, `src/routes/design-system.tsx`): rodar `npm run verify`, abrir no navegador e conferir. Medido até aqui: sem rolagem lateral nem erro de console em 1440 e 390 px. **Pendente:** na composição do início, em larguras de 1024 a 1920 px, dois dos três cartões sobrepostos passam alguns px da caixa da figura (rotação); o título medido pode ter sido outro `h1` (conferir o `h1#home-title`). Capturas em `scratchpad/telas/` (não versionadas; gerar de novo com `docs/identity/quadro/capturas.mjs` como modelo).
-2. Reexecutar o QA: `BASE=http://localhost:3000 node scripts/check-pieces.mjs components --all` e `... animations --all` com a árvore parada (nada de editar `src` durante a rodada).
-3. Perguntas abertas ao usuário: restaurar as 20 peças animadas removidas em 22/11 (`archive/recuperados/c284b01-*`)? Esconder as famílias da galeria por duplicarem os efeitos?
+1. Quando o QA (`qa-componentes-rodada2.txt`, `qa-animacoes.txt` em `docs/audits/`) terminar: ler, separar artefato de defeito, corrigir os defeitos reais e marcar "testada" só nas peças limpas.
+2. Implementar o movimento suave do site (pedido do usuário: "não é um site estático"): entrada de seções ao rolar, transição entre páginas (View Transitions), elevação em hover, contadores que sobem, flutuação lenta das peças do início; respeitar "reduzir movimento"; sem textura de fundo.
+3. Depois: push do ramo e deploy (autorizados pelo usuário), só com o QA limpo.
+Perguntas abertas: restaurar as 20 peças de 22/11 (`archive/recuperados/c284b01-*`)? Esconder as famílias da galeria?

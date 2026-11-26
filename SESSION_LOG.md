@@ -84,3 +84,9 @@
 
 ## 2026-11-25 (21)
 - **Início e Sistema de design validados por medição:** escala tipográfica estendida (`text-5xl` a `text-7xl` em `brand/tokens/source.ts`, porque as classes não existiam e o título saía com 16 px); composição do início dentro da figura de 1024 a 1920 px; sem rolagem lateral nem erro de console em 1440 e 390 px; `verify` passa. Falta o olhar do usuário e o QA completo.
+
+## 2026-11-25 (22)
+- **Checklist dos pedidos** em `docs/CHECKLIST-PEDIDOS.md`. **Docs novos:** 60-30-10 medido, estudo tipográfico, diagnóstico, inventário dos ativos e cobertura (lacunas: documentação, neumorfismo, mesh gradient; fracos: header, sidebar, calendário, lista de envios).
+- **Hooks:** SessionStart, PreCompact, PostCompact, Stop e SessionEnd implementados em `scripts/continuity-status.mjs`. Testados: com trabalho depois do checkpoint avisam "desatualizado"; com o checkpoint em dia confirmam.
+- **Pedido novo do usuário:** o site não pode ser estático, deve ter movimentos suaves (referência bencho.dev). Entra depois do QA.
+- QA completo rodando em segundo plano (resultado em `docs/audits/`).

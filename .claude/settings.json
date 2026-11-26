@@ -1,6 +1,9 @@
 {
   "hooks": {
     "SessionStart": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs start" }] }],
-    "Stop": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs stop" }] }]
+    "PreCompact": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs precompact" }] }],
+    "PostCompact": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs postcompact" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs stop" }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "command", "command": "node scripts/continuity-status.mjs end" }] }]
   }
 }

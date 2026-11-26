@@ -24,6 +24,9 @@ import { volumeControlDefinition } from './volume-control/definition'
 import { dragBallDefinition } from './drag-ball/definition'
 import { assetSwapDefinition } from './asset-swap/definition'
 import { foldingBillDefinition } from './folding-bill/definition'
+import { actionNodeDefinition } from './action-node/definition'
+import { taskStackDefinition } from './task-stack/definition'
+import { speedDialDefinition } from './speed-dial/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
@@ -59,6 +62,9 @@ export const extraForms: ComponentDefinition<any>[] = [
   dragBallDefinition,
   assetSwapDefinition,
   foldingBillDefinition,
+  actionNodeDefinition,
+  taskStackDefinition,
+  speedDialDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
 ]
@@ -249,6 +255,42 @@ import { FoldingBill } from './FoldingBill'`,
       </div>`,
     `  const itens = [{ label: 'Risoto de cogumelos', cents: 5800 }, { label: 'Salada da casa', cents: 2900 }, { label: 'Suco de laranja (2)', cents: 2400 }]
   const [aberta, setAberta] = useState<boolean>(false)`,
+  ),
+  'action-node': wrap(
+    `import { useState } from 'react'
+import { ActionNode } from './ActionNode'`,
+    `      <div className="flex w-full max-w-sm flex-col gap-6">
+        <ActionNode title="Novo pedido pago" description="Quando o pagamento for aprovado" status="done" selected={selecionado} onSelect={() => setSelecionado(true)} connectors={{ bottom: true }} />
+        <ActionNode title="Enviar recibo" description="E-mail ao cliente" status="running" enabled={ligado} onEnabledChange={setLigado} connectors={{ top: true }} />
+      </div>`,
+    `  const [selecionado, setSelecionado] = useState<boolean>(false)
+  const [ligado, setLigado] = useState<boolean>(true)`,
+  ),
+  'task-stack': wrap(
+    `import { useState } from 'react'
+import { TaskStack } from './TaskStack'`,
+    `      <div className="w-full max-w-sm">
+        <TaskStack
+          title="Para hoje"
+          tasks={tarefas}
+          onToggle={(id) => setTarefas((l) => l.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))}
+          expanded={aberta}
+          onExpandedChange={setAberta}
+        />
+      </div>`,
+    `  const [tarefas, setTarefas] = useState([
+    { id: 'a', label: 'Responder o orçamento', done: false },
+    { id: 'b', label: 'Revisar o contrato', done: false },
+    { id: 'c', label: 'Atualizar a tabela de preços', done: false },
+  ])
+  const [aberta, setAberta] = useState<boolean>(false)`,
+  ),
+  'speed-dial': wrap(
+    `import { SpeedDial } from './SpeedDial'`,
+    `      <div className="relative flex h-64 w-full max-w-sm items-end justify-end p-4">
+        <SpeedDial actions={acoes} onAction={(id) => console.log('ação', id)} />
+      </div>`,
+    `  const acoes = [{ id: 'doc', label: 'Novo documento' }, { id: 'folder', label: 'Nova pasta' }, { id: 'upload', label: 'Enviar arquivo' }]`,
   ),
   'slide-confirm': wrap(
     `import { useState } from 'react'

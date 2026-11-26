@@ -2,6 +2,7 @@ import {
   Archive01Icon,
   Book02Icon,
   BookOpen01Icon,
+  MagicWand01Icon,
   DashboardSquare01Icon,
   ComponentIcon,
   Globe02Icon,
@@ -42,6 +43,7 @@ export const navGroups: NavGroup[] = [
       { id: 'dashboard', label: 'Início', to: '/', icon: Home01Icon, shortcut: 'g d', description: 'O que é o THOTH, como usar e por onde começar' },
       { id: 'favorites', label: 'Favoritos', to: '/favorites', icon: StarIcon, shortcut: 'g f', description: 'Tudo o que você marcou com estrela' },
       { id: 'docs', label: 'Documentação', to: '/docs', icon: Book02Icon, shortcut: 'g o', description: 'A documentação do projeto, com busca' },
+      { id: 'prompts', label: 'Central de Prompts', to: '/prompts', icon: MagicWand01Icon, shortcut: 'g m', description: 'Modelos de prompt com variáveis e versões salvas' },
     ],
   },
   {

@@ -17,6 +17,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -77,6 +78,11 @@ const InspirationRoute = InspirationRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptsRoute = PromptsRouteImport.update({
+  id: '/prompts',
+  path: '/prompts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecoveryRoute = RecoveryRouteImport.update({
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/prompts': typeof PromptsRoute
   '/recovery': typeof RecoveryRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/prompts': typeof PromptsRoute
   '/recovery': typeof RecoveryRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/prompts': typeof PromptsRoute
   '/recovery': typeof RecoveryRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
@@ -290,6 +299,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
+    | '/prompts'
     | '/recovery'
     | '/robots.txt'
     | '/settings'
@@ -321,6 +331,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
+    | '/prompts'
     | '/recovery'
     | '/robots.txt'
     | '/settings'
@@ -352,6 +363,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
+    | '/prompts'
     | '/recovery'
     | '/robots.txt'
     | '/settings'
@@ -384,6 +396,7 @@ export interface RootRouteChildren {
   FavoritesRoute: typeof FavoritesRoute
   InspirationRoute: typeof InspirationRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PromptsRoute: typeof PromptsRoute
   RecoveryRoute: typeof RecoveryRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRoute
@@ -463,6 +476,13 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompts': {
+      id: '/prompts'
+      path: '/prompts'
+      fullPath: '/prompts'
+      preLoaderRoute: typeof PromptsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recovery': {
@@ -624,6 +644,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritesRoute: FavoritesRoute,
   InspirationRoute: InspirationRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  PromptsRoute: PromptsRoute,
   RecoveryRoute: RecoveryRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRoute,

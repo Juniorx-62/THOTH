@@ -80,7 +80,7 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 ## O que ainda falta (nesta ordem)
 1. Ler o QA completo em fatias (`docs/audits/qa3/`), corrigir defeitos reais e gerar o status "testada" (`scripts/evaluate-pieces.mjs`).
 2. Lacuna de catálogo: modelo de documentação; reforçar cabeçalho, barra lateral, calendário e lista de envios.
-3. Restantes do bencho: sound, drag-ball, folding-bill, asset-swap, action-node, todo-tower, liq-create.
+3. (feito) Peças do bencho: todas as lacunas do mapa têm peça própria.
 4. Avaliação individual de animações, telas e Kit; filtro por status/tecnologia e prévia na página Recuperados.
 5. Troca das fotos (bloqueada: preciso ver as imagens).
 6. Push e deploy, só com o QA limpo.
@@ -125,7 +125,7 @@ Revisão feita depois de você apontar que o checklist acima não tinha tudo. As
 | 30 | "Se eu compactar, perco contexto?" | ✅ | Respondido e feito o checkpoint. |
 | 31 | Checklist do que foi pedido × feito | ✅ | Este documento. |
 | 32 | **"O site não é estático, tem movimentações suaves"** | ✅/🟡 | Transição entre páginas, entrada de página, contadores, flutuação e elevação (medidos); respeitam "reduzir movimento". Não vi. |
-| 33 | **Referência bencho.dev: apresentação do preview e dos componentes, funcionalidades, modais de ajuste, componentes** | ✅/🟡 | Painel de ajustes ao vivo sobre a prévia, Bancada (`/bench`), botão "Adicionar à bancada", filtro por gesto nas animações, 15 peças originais novas. Sem copiar código do Pro. Falta: Sound, drag-ball, folding-bill, asset-swap, action-node, todo-tower, liq-create (peças muito específicas do bencho; ver `docs/referencias-bencho.md`). |
+| 33 | **Referência bencho.dev: apresentação do preview e dos componentes, funcionalidades, modais de ajuste, componentes** | ✅/🟡 | Painel de ajustes ao vivo sobre a prévia, Bancada (`/bench`), botão "Adicionar à bancada", filtro por gesto nas animações e 20 peças originais cobrindo as 21 lacunas do mapa dos 43 blocos públicos ("seek" coube na Barra de tempo). Sem copiar código do Pro; nomes e comportamentos são próprios, e **não comparei com o original**. "liq-create" eu interpretei como botão flutuante com ações (só o nome é público; o comportamento real não conheço). |
 | 34 | **Achar referência dos componentes do plano Pro** | ✅/🟡 | **Faltava no checklist.** 43 nomes públicos mapeados; o código é pago e não foi copiado. |
 
 ## O que isso muda no que falta

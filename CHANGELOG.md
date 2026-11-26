@@ -10,6 +10,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - Central de Prompts (`/prompts`, `g m`): 6 modelos com variáveis, prévia, copiar e versões salvas (todos "cadastrado").
 - "Passo a passo" gerado para cada componente; selo "Testada" nos 101 componentes; avaliação individual em `docs/audits/AVALIACAO-PECAS.md`.
 - 17 componentes novos: Deslizar para confirmar, Reações com emoji, Medidor de uso, Barra de tempo, Campo com rótulo flutuante, Passo a passo com reprodução, Campo de assinatura, Moldura de proporção, Lista de tarefas, Mensagem de voz, Puxar para atualizar, Barra de chamada, Botão de gerar, Fundo em malha de gradiente, Superfície suave (e as duas primeiras do dia).
+- Mais 7 componentes (do estudo do bencho): Controle de volume, Bola arrastável, Troca de origem e destino, Conta dobrável, Nó de ação, Pilha de tarefas, Botão de criar com ações. Total: 108, todos "testados" pelo critério automático (não é "validado" por pessoa).
 - Modelo de tela "Página de documentação".
 - Galeria de animações: filtro por gesto. Recuperados: filtro por status.
 - Movimento suave no site: transição entre páginas, entrada de página, contadores, flutuação e elevação (respeitam "reduzir movimento").
@@ -19,6 +20,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - `data-table` e `action-bar` renderizam sem o provedor de avisos do app; `pull-to-refresh` deixa a roda do mouse passar para a página.
 - Página inicial: o bloco Componentes não estoura mais a largura no celular (o número passou de 99).
 ### Infraestrutura
+- Teste de consistência do menu (`src/components/app/navigation.test.ts`): menu, trilha e rótulo de página precisam concordar (ADR 0019).
 - `npm run docs:index` (índice da documentação, conferido no `verify`); `scripts/qa-shards.mjs` (QA em fatias); `scripts/evaluate-pieces.mjs`.
 
 ## 2026-11-25

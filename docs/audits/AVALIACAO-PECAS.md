@@ -1,18 +1,20 @@
 # Avaliação individual dos componentes (2026-11-26)
 
-**Critério de "testada" (automático):** zero erros no inspetor de contratos, zero problemas no QA no navegador (375, 768 e 1280 px, nos dois temas: console, rolagem lateral, canvas liso, prévia que prende a roda) e a peça ter existido quando o QA começou (commit `9151a50`). **Não é "validada":** validar é uma pessoa olhar a peça. Avisos do inspetor não impedem, mas aparecem abaixo.
+**Critério de "testada" (automático):** zero erros no inspetor de contratos, zero problemas no QA no navegador (375, 768 e 1280 px, nos dois temas: console, rolagem lateral, canvas liso, prévia que prende a roda) e a peça ter existido quando o QA começou (commit `71c9418`). **Não é "validada":** validar é uma pessoa olhar a peça. Avisos do inspetor não impedem, mas aparecem abaixo.
 
-Resumo: 101 testadas · 0 com pendência · 0 não avaliadas (de 101).
+Resumo: 108 testadas · 0 com pendência · 0 não avaliadas (de 108).
 
-**Como o QA foi feito (para ninguém achar que foi uma passada só):** 505 verificações em 4 fatias paralelas (`docs/audits/qa3/components-*.txt`). Oito peças apareceram com problema: `pull-to-refresh` era defeito real (prendia a roda do mouse; corrigido); `signature-pad` tem canvas vazio de propósito até desenhar (entrou na lista de exceções do teste, como `scratch-reveal`); as outras seis (`context-menu`, `step-player`, `breadcrumbs-pagination`, `stepper`, `kanban`, `dropdown-menu`) eram 500 ou tempo esgotado causados pela carga das 4 fatias e passaram quando rodadas sozinhas (`docs/audits/qa3/components-reconferencia.txt`: 40 verificações, nenhum problema). O inspetor de contratos rodou nos 101, sem erros (`data-table` e `action-bar` foram tornados autocontidos; a Barra de tempo teve as faixas dos controles ajustadas).
+**Como o QA foi feito (para ninguém achar que foi uma passada só):** 505 verificações em 4 fatias paralelas (`docs/audits/qa3/components-*.txt`) para os 101 componentes da época. Oito peças apareceram com problema: `pull-to-refresh` era defeito real (prendia a roda do mouse; corrigido); `signature-pad` tem canvas vazio de propósito até desenhar (entrou na lista de exceções do teste, como `scratch-reveal`); as outras seis (`context-menu`, `step-player`, `breadcrumbs-pagination`, `stepper`, `kanban`, `dropdown-menu`) eram 500 ou tempo esgotado causados pela carga das 4 fatias e passaram quando rodadas sozinhas (`components-reconferencia.txt`: 40 verificações, nenhum problema). As 7 peças seguintes (volume, bola arrastável, troca de origem e destino, conta dobrável, nó de ação, pilha de tarefas, botão de criar) foram rodadas depois, sozinhas (`components-novas7.txt`: 35 verificações, nenhum problema); a bola arrastável teve um defeito achado e corrigido no caminho (a posição ao soltar lia um render antigo). O inspetor de contratos rodou nas 108, sem erros (`data-table` e `action-bar` foram tornados autocontidos; a Barra de tempo teve as faixas dos controles ajustadas).
 
 | Id | Nome | Status | Contratos | QA no navegador | Notas |
 |---|---|---|---|---|---|
 | `accordion` | Acordeão | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `action-bar` | Barra de ações em lote | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
+| `action-node` | Nó de ação | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `activity-heatmap` | Mapa de calor de atividade | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `alert` | Alerta | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `aspect-frame` | Moldura de proporção | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
+| `asset-swap` | Troca de origem e destino | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `avatar` | Avatar | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `banner-queue` | Faixas de aviso em fila | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `bar-chart` | Gráfico de barras | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
@@ -40,6 +42,7 @@ Resumo: 101 testadas · 0 com pendência · 0 não avaliadas (de 101).
 | `device-frame` | Moldura de dispositivo | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `dialog` | Diálogo | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `donut-chart` | Gráfico de rosca | Testada | 0 erro(s), 1 aviso(s) | 0 problema(s) | aviso: Escala de texto: valor arbitrário de tipografia: src/catalog/components/donut-chart/DonutChart.tsx:281 text-[length:clamp(0.625rem,5cqw,0.8125rem)] / src |
+| `drag-ball` | Bola arrastável | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `drawer` | Painel lateral | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `dropdown-menu` | Menu suspenso | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `dropzone` | Envio de arquivos | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
@@ -47,6 +50,7 @@ Resumo: 101 testadas · 0 com pendência · 0 não avaliadas (de 101).
 | `emoji-reactions` | Reações com emoji | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `empty-state` | Estado vazio | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `expandable-tabs` | Abas que se expandem | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
+| `folding-bill` | Conta dobrável | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `generate-button` | Botão de gerar | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `globe` | Globo interativo | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `guided-tour` | Tour guiado | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
@@ -89,6 +93,7 @@ Resumo: 101 testadas · 0 com pendência · 0 não avaliadas (de 101).
 | `slide-confirm` | Deslizar para confirmar | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `slider` | Controle deslizante | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `soft-surface` | Superfície suave | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
+| `speed-dial` | Botão de criar com ações | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `spinner` | Indicador de carregamento | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `split-button` | Botão com mais ações | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `stat-card` | Cartão de indicador | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
@@ -99,6 +104,7 @@ Resumo: 101 testadas · 0 com pendência · 0 não avaliadas (de 101).
 | `table-of-contents` | Índice da página | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `tabs` | Abas | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `tag-input` | Campo de etiquetas e pessoas | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
+| `task-stack` | Pilha de tarefas | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `text-field` | Campo de texto | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `time-field` | Campo de hora | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `time-scrubber` | Barra de tempo | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
@@ -108,4 +114,5 @@ Resumo: 101 testadas · 0 com pendência · 0 não avaliadas (de 101).
 | `tooltip` | Dica | Testada | 0 erro(s), 1 aviso(s) | 0 problema(s) | aviso: Como usar: importa ./Button, que não é arquivo da peça |
 | `tree-view` | Árvore de itens | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `voice-note` | Mensagem de voz | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
+| `volume-control` | Controle de volume | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |
 | `wheel-picker` | Seletor em roda | Testada | 0 erro(s), 0 aviso(s) | 0 problema(s) |  |

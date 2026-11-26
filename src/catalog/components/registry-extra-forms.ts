@@ -20,6 +20,10 @@ import { huddleBarDefinition } from './huddle-bar/definition'
 import { generateButtonDefinition } from './generate-button/definition'
 import { meshGradientDefinition } from './mesh-gradient/definition'
 import { softSurfaceDefinition } from './soft-surface/definition'
+import { volumeControlDefinition } from './volume-control/definition'
+import { dragBallDefinition } from './drag-ball/definition'
+import { assetSwapDefinition } from './asset-swap/definition'
+import { foldingBillDefinition } from './folding-bill/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
@@ -51,6 +55,10 @@ export const extraForms: ComponentDefinition<any>[] = [
   generateButtonDefinition,
   meshGradientDefinition,
   softSurfaceDefinition,
+  volumeControlDefinition,
+  dragBallDefinition,
+  assetSwapDefinition,
+  foldingBillDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
 ]
@@ -206,6 +214,41 @@ import { GenerateButton, type GenerateStatus } from './GenerateButton'`,
         </SoftSurface>
       </div>`,
     ``,
+  ),
+  'volume-control': wrap(
+    `import { useState } from 'react'
+import { VolumeControl } from './VolumeControl'`,
+    `      <div className="w-full max-w-sm">
+        <VolumeControl label="Volume do player" value={volume} onValueChange={setVolume} muted={mudo} onMutedChange={setMudo} />
+      </div>`,
+    `  const [volume, setVolume] = useState<number>(60)
+  const [mudo, setMudo] = useState<boolean>(false)`,
+  ),
+  'drag-ball': wrap(
+    `import { useState } from 'react'
+import { DragBall, type Corner } from './DragBall'`,
+    `      <div className="h-56 w-full max-w-sm">
+        <DragBall label="Assistente" corner={canto} onCornerChange={setCanto} />
+      </div>`,
+    `  const [canto, setCanto] = useState<Corner>('bottom-right')`,
+  ),
+  'asset-swap': wrap(
+    `import { useState } from 'react'
+import { AssetSwap } from './AssetSwap'`,
+    `      <div className="w-full max-w-sm">
+        <AssetSwap options={moedas} from={par.from} to={par.to} onChange={setPar} />
+      </div>`,
+    `  const moedas = [{ id: 'BRL', name: 'Real (BRL)' }, { id: 'USD', name: 'Dólar (USD)' }, { id: 'EUR', name: 'Euro (EUR)' }]
+  const [par, setPar] = useState<{ from: string; to: string }>({ from: 'BRL', to: 'USD' })`,
+  ),
+  'folding-bill': wrap(
+    `import { useState } from 'react'
+import { FoldingBill } from './FoldingBill'`,
+    `      <div className="w-full max-w-sm">
+        <FoldingBill title="Jantar de sexta" lines={itens} open={aberta} onOpenChange={setAberta} />
+      </div>`,
+    `  const itens = [{ label: 'Risoto de cogumelos', cents: 5800 }, { label: 'Salada da casa', cents: 2900 }, { label: 'Suco de laranja (2)', cents: 2400 }]
+  const [aberta, setAberta] = useState<boolean>(false)`,
   ),
   'slide-confirm': wrap(
     `import { useState } from 'react'

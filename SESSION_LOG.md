@@ -90,3 +90,7 @@
 - **Hooks:** SessionStart, PreCompact, PostCompact, Stop e SessionEnd implementados em `scripts/continuity-status.mjs`. Testados: com trabalho depois do checkpoint avisam "desatualizado"; com o checkpoint em dia confirmam.
 - **Pedido novo do usuário:** o site não pode ser estático, deve ter movimentos suaves (referência bencho.dev). Entra depois do QA.
 - QA completo rodando em segundo plano (resultado em `docs/audits/`).
+
+## 2026-11-25 (23)
+- **Pedido:** usar bencho.dev como referência para refazer apresentação de preview, ajustes em modal e componentes; achar referências dos componentes do plano Pro. Feito: levantamento público (vitrine, painel de bloco, Bench, Finds, 43 nomes de blocos) em `docs/referencias-bencho.md`. Sem copiar código; Pro é pago.
+- Aplicação no THOTH fica para depois do QA (não editar `src` durante a rodada).

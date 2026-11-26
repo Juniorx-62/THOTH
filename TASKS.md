@@ -52,3 +52,10 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [ ] O site não é estático: movimento suave em toda a interface (entrada de seções ao rolar, transição entre páginas, elevação em hover, contadores que sobem, peças do início com flutuação lenta). Respeitar "reduzir movimento". Implementar **depois** do QA, sem texturas (veto anterior do usuário). Referência: bencho.dev (manchete centralizada, faixa de provas sociais, botão em pílula).
 - [x] 60-30-10 medido (`docs/identity/DISTRIBUICAO-60-30-10.md`), estudo tipográfico (`TIPOGRAFIA.md`), diagnóstico (`docs/audits/DIAGNOSTICO.md`), inventário e cobertura (`docs/component-inventory/`)
 - [ ] Lacunas de catálogo: modelo de página de documentação, neumorfismo, mesh gradient; reforçar cabeçalho, barra lateral, calendário, lista de envios
+
+## Referência bencho.dev (pedido do usuário: refazer apresentação, ajustes e componentes)
+- [x] Levantamento público e mapa dos 43 blocos (`docs/referencias-bencho.md`, `scripts/bencho-map.mjs`)
+- [ ] Painel sobreposto com Preview | Código, ajustes agrupados ao vivo, Salvar e Copiar link (P1)
+- [ ] Filtro por gesto (Hover, Press, Drag, Slide, Swipe, Type, Select, Loading) na galeria (P1)
+- [ ] Peças originais para as lacunas: emoji-reactions, slide-confirm, signature, pull, step-player, time-scrubber, context-meter, label-input, aspect (P2)
+- [ ] Bancada (Bench): arranjar peças vivas com busca, arrastar, zoom e travar (P2)

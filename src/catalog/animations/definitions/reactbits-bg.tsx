@@ -3,6 +3,7 @@ import { fromFile } from '../source'
 import { FILL_SCENE, HeroScene } from './scenes'
 import { lazySource } from './code-defaults'
 import { Plasma } from '../interactive/Plasma'
+import { Silk } from '../interactive/Silk'
 import { Waves } from '../interactive/Waves'
 import { DarkVeil } from '../interactive/DarkVeil'
 import { LightRays } from '../interactive/LightRays'
@@ -11,6 +12,9 @@ import { PrismaticBurst } from '../interactive/PrismaticBurst'
 import { Galaxy } from '../interactive/Galaxy'
 import { Lightning } from '../interactive/Lightning'
 import { GridScan } from '../interactive/GridScan'
+import { Dither } from '../interactive/Dither'
+import { PixelSnow } from '../interactive/PixelSnow'
+import { Orb } from '../interactive/Orb'
 import { Threads } from '../interactive/Threads'
 import { Hyperspeed } from '../interactive/Hyperspeed'
 import { GradientBlinds } from '../interactive/GradientBlinds'
@@ -18,6 +22,8 @@ import { LaserFlow } from '../interactive/LaserFlow'
 import { Prism } from '../interactive/Prism'
 import { FaultyTerminal } from '../interactive/FaultyTerminal'
 import { AuroraShader } from '../interactive/AuroraShader'
+import { GridDistortion } from '../interactive/GridDistortion'
+import { ShapeBlur } from '../interactive/ShapeBlur'
 
 /*
  * WebGL backgrounds inspired by the free React Bits catalogue, "Backgrounds"
@@ -60,6 +66,39 @@ export const plasmaBg = defineAnimation({
     Frame: HeroScene,
   }),
   reference: { label: 'React Bits: Plasma', url: 'https://reactbits.dev/backgrounds/plasma' },
+})
+
+/* ------------------------------------------------------------ Seda */
+
+const silkSource = lazySource(() => import('../interactive/Silk.tsx?raw'))
+
+export const silkBg = defineAnimation({
+  id: 'silk',
+  name: 'Seda',
+  description:
+    'Dobras de tecido que ondulam devagar, como seda ao vento, feitas de ruído deformado. Textura elegante para fundos de cartões e capas, nas cores do tema.',
+  category: 'ambient',
+  tags: ['seda', 'tecido', 'dobras', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, scale: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    scale: { type: 'number', label: 'Escala das dobras', min: 0.4, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: silkSource,
+    Component: Silk,
+    props: (p) => ({ speed: Number(p.speed), scale: Number(p.scale) }),
+    paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
+  }),
+  reference: { label: 'React Bits: Silk', url: 'https://reactbits.dev/backgrounds/silk' },
 })
 
 /* ------------------------------------------------------------ Ondas de linhas */
@@ -330,6 +369,106 @@ export const gridScanBg = defineAnimation({
   reference: { label: 'React Bits: Grid Scan', url: 'https://reactbits.dev/backgrounds/grid-scan' },
 })
 
+/* ------------------------------------------------------------ Meio-tom pontilhado */
+
+const ditherSource = lazySource(() => import('../interactive/Dither.tsx?raw'))
+
+export const ditherBg = defineAnimation({
+  id: 'dither',
+  name: 'Meio-tom pontilhado',
+  description:
+    'Ondas de ruído desenhadas em pontos, no estilo dos jogos antigos de tela monocromática. O tamanho do ponto é ajustável. Visual retrô para fundos de destaque.',
+  category: 'ambient',
+  tags: ['dither', 'pontilhado', 'retrô', 'pixel', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, pixel: 4 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    pixel: { type: 'number', label: 'Tamanho do ponto', min: 2, max: 12, step: 1 },
+  },
+  ...fromFile({
+    source: ditherSource,
+    Component: Dither,
+    props: (p) => ({ speed: Number(p.speed), pixel: Number(p.pixel) }),
+    paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
+  }),
+  reference: { label: 'React Bits: Dither', url: 'https://reactbits.dev/backgrounds/dither' },
+})
+
+/* ------------------------------------------------------------ Neve de pixels */
+
+const pixelSnowSource = lazySource(() => import('../interactive/PixelSnow.tsx?raw'))
+
+export const pixelSnowBg = defineAnimation({
+  id: 'pixel-snow',
+  name: 'Neve de pixels',
+  description:
+    'Flocos quadrados que caem em três camadas, as de trás mais lentas, como neve num jogo de 8 bits. Funciona bem em páginas sazonais e fundos retrô.',
+  category: 'ambient',
+  tags: ['neve', 'pixels', 'chuva', 'retrô', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, density: 1, pixel: 4 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    density: { type: 'number', label: 'Quantidade', min: 0.2, max: 3, step: 0.1 },
+    pixel: { type: 'number', label: 'Tamanho do pixel', min: 2, max: 10, step: 1 },
+  },
+  ...fromFile({
+    source: pixelSnowSource,
+    Component: PixelSnow,
+    props: (p) => ({ speed: Number(p.speed), density: Number(p.density), pixel: Number(p.pixel) }),
+    paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
+  }),
+  reference: { label: 'React Bits: Pixel Snow', url: 'https://reactbits.dev/backgrounds/pixel-snow' },
+})
+
+/* ------------------------------------------------------------ Orbe */
+
+const orbSource = lazySource(() => import('../interactive/Orb.tsx?raw'))
+
+export const orbBg = defineAnimation({
+  id: 'orb',
+  name: 'Orbe',
+  description:
+    'Uma esfera de luz com a borda ondulando, como um planeta de gás, e um halo em volta. O mouse deforma de leve o contorno. Ótimo como símbolo de assistente ou de IA.',
+  category: 'ambient',
+  tags: ['orbe', 'esfera', 'brilho', 'assistente', 'shader'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, distort: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    distort: { type: 'number', label: 'Ondulação', min: 0, max: 3, step: 0.1 },
+  },
+  ...fromFile({
+    source: orbSource,
+    Component: Orb,
+    props: (p) => ({ speed: Number(p.speed), distort: Number(p.distort) }),
+    paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
+  }),
+  reference: { label: 'React Bits: Orb', url: 'https://reactbits.dev/backgrounds/orb' },
+})
+
 /* ------------------------------------------------------------ Fios luminosos */
 
 const threadsSource = lazySource(() => import('../interactive/Threads.tsx?raw'))
@@ -561,4 +700,71 @@ export const auroraShaderBg = defineAnimation({
   reference: { label: 'React Bits: Aurora', url: 'https://reactbits.dev/backgrounds/aurora' },
 })
 
-export const shaderBackgrounds = [plasmaBg, wavesBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, gridScanBg, threadsBg, hyperspeedBg, gradientBlindsBg, laserFlowBg, prismBg, faultyTerminalBg, auroraShaderBg]
+/* ------------------------------------------------------------ Grade que se deforma */
+
+const gridDistortionSource = lazySource(() => import('../interactive/GridDistortion.tsx?raw'))
+
+export const gridDistortionBg = defineAnimation({
+  id: 'grid-distortion',
+  name: 'Grade que se deforma',
+  description:
+    'Uma grade de linhas finas que se curva como uma lente em volta do mouse e ondula de leve sozinha. Um fundo técnico que reage ao toque sem pesar.',
+  category: 'ambient',
+  tags: ['grade', 'distorção', 'lente', 'mouse', 'shader', 'fundo'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, cells: 16, strength: 1 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    cells: { type: 'number', label: 'Células', min: 6, max: 36, step: 1 },
+    strength: { type: 'number', label: 'Força da lente', min: 0, max: 2.5, step: 0.1 },
+  },
+  ...fromFile({
+    source: gridDistortionSource,
+    Component: GridDistortion,
+    props: (p) => ({ speed: Number(p.speed), cells: Number(p.cells), strength: Number(p.strength) }),
+    paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
+  }),
+  reference: { label: 'React Bits: Grid Distortion', url: 'https://reactbits.dev/backgrounds/grid-distortion' },
+})
+
+/* ------------------------------------------------------------ Forma desfocada */
+
+const shapeBlurSource = lazySource(() => import('../interactive/ShapeBlur.tsx?raw'))
+
+export const shapeBlurBg = defineAnimation({
+  id: 'shape-blur',
+  name: 'Forma desfocada',
+  description:
+    'Uma forma macia que muda entre círculo e quadrado arredondado e segue o mouse, com a borda desfocada. Dá um ponto de foco vivo atrás de um título ou botão.',
+  category: 'ambient',
+  tags: ['forma', 'desfoque', 'quadrado', 'círculo', 'shader', 'mouse'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  gestures: ['hover'],
+  continuous: true,
+  defaults: { duration: 0, delay: 0, easing: 'linear', speed: 1, blur: 0.08 },
+  settings: [],
+  controls: {
+    speed: { type: 'number', label: 'Velocidade', min: 0, max: 3, step: 0.1 },
+    blur: { type: 'number', label: 'Desfoque', min: 0.01, max: 0.35, step: 0.01 },
+  },
+  ...fromFile({
+    source: shapeBlurSource,
+    Component: ShapeBlur,
+    props: (p) => ({ speed: Number(p.speed), blur: Number(p.blur) }),
+    paused: 'paused',
+    stage: () => ({ className: FILL_SCENE }),
+    Frame: HeroScene,
+  }),
+  reference: { label: 'React Bits: Shape Blur', url: 'https://reactbits.dev/backgrounds/shape-blur' },
+})
+
+export const shaderBackgrounds = [plasmaBg, silkBg, wavesBg, darkVeilBg, lightRaysBg, liquidChromeBg, prismaticBurstBg, galaxyBg, lightningBg, gridScanBg, ditherBg, pixelSnowBg, orbBg, threadsBg, hyperspeedBg, gradientBlindsBg, laserFlowBg, prismBg, faultyTerminalBg, auroraShaderBg, gridDistortionBg, shapeBlurBg]

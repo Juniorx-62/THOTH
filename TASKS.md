@@ -37,3 +37,6 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [x] Validação das 97 fotos de `public/fotos` e das do Kit (`check:photos`): sem erro; avisos de peso (6 fotos acima do limite; 8 JPEGs do Kit entre 400 e 900 KB) (P2)
 - [ ] Trocar fotos de pessoas e roupas: **bloqueado**, preciso ver as imagens (leitura de imagem bloqueada) e baixar de fonte licenciada com crédito; usar `docs/audits/fotos-folha-de-contato.html` (P2)
 - [ ] Converter os JPEGs pesados do Kit para WebP no navegador (P2)
+
+- [x] Animações: galeria devolvida a 165 cartões e 8 fundos restaurados (ADR 0018)
+- [ ] Reexecutar QA de componentes e animações com a árvore estável (P1)

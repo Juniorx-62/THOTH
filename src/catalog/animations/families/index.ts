@@ -18,7 +18,7 @@ export const FAMILIES: FamilyConfig[] = [
     category: 'ambient',
     tags: ['fundos', 'fundo animado', 'shader', 'destaque', 'hero', 'background', 'aurora', 'fumaça'],
     addedAt: '2026-11-24T21:00:00Z',
-    members: ['aurora-shader', 'light-rays', 'galaxy', 'waves', 'threads', 'prismatic-burst', 'laser-flow', 'dark-veil', 'plasma', 'particles', 'grid-scan', 'gradient-blinds', 'aurora', 'liquid-chrome', 'prism', 'faulty-terminal'],
+    members: ['aurora-shader', 'light-rays', 'galaxy', 'waves', 'threads', 'prismatic-burst', 'laser-flow', 'dark-veil', 'plasma', 'particles', 'grid-scan', 'gradient-blinds', 'aurora', 'liquid-chrome', 'prism', 'faulty-terminal', 'silk', 'dither', 'pixel-snow', 'orb', 'shape-blur', 'grid-distortion', 'retro-grid', 'flickering-grid'],
     reference: { label: 'React Bits: Backgrounds', url: 'https://reactbits.dev/backgrounds/aurora' },
   },
   {

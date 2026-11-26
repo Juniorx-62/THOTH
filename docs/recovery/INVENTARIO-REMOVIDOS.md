@@ -30,3 +30,6 @@ Situação do Git: o `main` tem 5 commits com exclusões em `src/catalog`; os ra
 | `origin/claude/reactbits-componentes-5b790d` | 0 | já contido no main; diferença de 250 arquivos é o main ter avançado |
 
 Próximo passo: abrir `recuperado/telas-replicas` e decidir se o commit `9029075` entra no main.
+
+## Atualização (25/11, noite): os 8 fundos de `f01ea1c` foram **restaurados** (ADR 0018)
+Silk, Dither, Pixel Snow, Orb, Shape Blur, Grid Distortion, Retro Grid e Flickering Grid voltaram ao catálogo (família de fundos e cartões próprios). As 154 animações individuais também voltaram a aparecer: as famílias deixaram de escondê-las. As cópias em `archive/recuperados/f01ea1c-*` ficam como registro.

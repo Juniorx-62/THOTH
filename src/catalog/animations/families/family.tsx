@@ -160,16 +160,19 @@ export function buildFamily(cfg: FamilyConfig, pool: AnimationDefinition[]): Ani
   })
 }
 
-/** Replaces each family's members by the family itself, at the place of the first member. */
+/**
+ * Adds each family as an extra piece; its members stay in the catalogue as pieces of their own
+ * (every effect keeps its card, preview, code and parameters). A member is claimed by one family only.
+ * Families come first, so the gallery opens on the groupings and goes on to every individual effect.
+ */
 export function applyFamilies(registry: AnimationDefinition[], configs: FamilyConfig[]): AnimationDefinition[] {
-  let out = registry
+  const claimed = new Set<string>()
+  const families: AnimationDefinition[] = []
   for (const cfg of configs) {
-    // The pool is what is left of the registry: a member already taken by an earlier family, or a family itself, is never a member again.
-    const family = buildFamily(cfg, out.filter((d) => !d.family))
-    const memberIds = new Set((family.family?.members ?? []).map((m) => m.id))
-    const at = out.findIndex((d) => memberIds.has(d.id))
-    out = out.filter((d) => !memberIds.has(d.id))
-    out.splice(Math.max(0, at), 0, family)
+    // The pool is what no earlier family has claimed; a family itself is never a member.
+    const family = buildFamily(cfg, registry.filter((d) => !d.family && !claimed.has(d.id)))
+    for (const m of family.family?.members ?? []) claimed.add(m.id)
+    families.push(family)
   }
-  return out
+  return [...families, ...registry]
 }

@@ -72,3 +72,6 @@
 
 ## 2026-11-25 (18)
 - **Decisão do usuário:** trocou a escolha: O · Limão e lavanda no lugar da L. Aplicada (ADR 0017). Medido: títulos 800, botão limão com texto carvão, destaque limão (escuro) e mostarda (claro), sem erro de console; contraste AA nos dois temas. Quadros republicados com a O.
+
+## 2026-11-25 (19)
+- **Reclamação do usuário:** tinha 150+ animações e ficou com 11. Causa: as consolidações em famílias (24/11) tiraram os membros do catálogo; 146 ainda existiam dentro das famílias e 8 foram removidos. Corrigido: cada efeito é peça própria de novo, famílias como extras, 8 fundos restaurados (ADR 0018). Galeria: 165 cartões, menu "165", sem erro de console. QA de componentes e animações precisa rodar de novo (árvore estável).

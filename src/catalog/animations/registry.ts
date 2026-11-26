@@ -14,7 +14,7 @@ import {
   wordReveal,
 } from './definitions/sequences'
 import { flipCard, flipWords, morphMenu, spotlight, textScramble, textShimmer, tilt } from './definitions/expressive'
-import { aurora, marquee } from './definitions/ambient'
+import { aurora, flickeringGrid, marquee, retroGrid } from './definitions/ambient'
 import { extraAnimations } from './registry-extra'
 import { depthAnimations } from './registry-3d'
 import { animations21st } from './registry-21st'
@@ -59,11 +59,13 @@ const baseRegistry: AnimationDefinition[] = [
   badgeBump,
   marquee,
   aurora,
+  retroGrid,
+  flickeringGrid,
   ...extraAnimations,
   ...depthAnimations,
   ...animations21st,
   ...reactBitsAnimations,
 ]
 
-/** The registry the app uses: every family replaces its members by one piece with the effect chosen inside it. */
+/** The registry the app uses: every effect is a piece of its own, and each family is an extra piece that groups them. */
 export const animationRegistry: AnimationDefinition[] = applyFamilies(baseRegistry, FAMILIES)

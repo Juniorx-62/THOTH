@@ -1,15 +1,19 @@
 import { defineAnimation } from '../../define'
 import { cssEasing } from '../runtime'
-import { fromCss } from '../source'
+import { fromCss, fromFile } from '../source'
+import { lazySource } from './code-defaults'
+import { FlickeringGrid } from '../interactive/FlickeringGrid'
 
 /*
  * Ambient motion — continuous, decorative backgrounds and strips (marquee,
- * aurora). The CSS ones render the very HTML and
+ * aurora, retro grid, flickering grid). The CSS ones render the very HTML and
  * CSS they export; the canvas one is a real component. Every demo pauses with
  * the lab, and the copied code stops under prefers-reduced-motion.
  */
 
 const ADDED = '2026-11-15T15:30:00Z'
+
+const flickeringSource = lazySource(() => import('../interactive/FlickeringGrid.tsx?raw'))
 
 /** ` 200ms` after the duration when there is a delay, nothing otherwise. */
 const delayCss = (ms: number) => (ms ? ` ${ms}ms` : '')
@@ -186,5 +190,110 @@ export const aurora = defineAnimation({
 @media (prefers-reduced-motion: reduce) {
   .aurora__blob { animation: none; }
 }`,
+  }),
+})
+
+/* ------------------------------------------------------------- Retro grid */
+
+export const retroGrid = defineAnimation({
+  id: 'retro-grid',
+  name: 'Grade retrô em perspectiva',
+  description: 'Um piso quadriculado, inclinado em perspectiva, vem na direção de quem olha e some no horizonte. Só CSS, com um único background-position em movimento.',
+  category: 'ambient',
+  tags: ['perspectiva', 'synthwave', 'fundo', 'css 3d'],
+  addedAt: ADDED,
+  engine: 'css',
+  trigger: 'timeline',
+  defaults: { duration: 1200, delay: 0, easing: 'linear', cell: 40 },
+  settings: ['duration'],
+  controls: {
+    cell: { type: 'number', label: 'Tamanho da célula', min: 16, max: 80, step: 4, unit: 'px' },
+  },
+  ...fromCss({
+    html: () => `<div class="retro">
+  <div class="retro__plane" aria-hidden="true"></div>
+  <span class="retro__fade" aria-hidden="true"></span>
+  <p class="retro__title">Para dentro da grade</p>
+</div>`,
+    css: (p) => `/* Grade retrô: um piso quadriculado em perspectiva. Cada volta anda uma célula,
+   em velocidade constante (linear), então o piso parece correr sem emendas. */
+.retro {
+  position: relative;
+  width: min(460px, 100%);
+  height: 224px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong, #363531);
+  border-radius: 20px;
+  background: var(--color-background, #0B0B0A);
+  perspective: 220px;
+}
+.retro__plane {
+  --retro-line: color-mix(in oklab, var(--color-primary, #3F63E6) 55%, transparent);
+  position: absolute;
+  inset: auto -50% -10%;
+  height: 160%;
+  transform-origin: bottom;
+  transform: rotateX(65deg);
+  background-image:
+    linear-gradient(to right, var(--retro-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--retro-line) 1px, transparent 1px);
+  background-size: ${p.cell}px ${p.cell}px;
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+  animation: retro-grid-scroll ${p.duration}ms linear${delayCss(p.delay)} infinite;
+}
+/* O horizonte se apaga na cor do fundo. */
+.retro__fade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50%;
+  background: linear-gradient(to bottom, var(--color-background, #0B0B0A), transparent);
+}
+.retro__title {
+  position: absolute;
+  inset: 40px 0 auto;
+  margin: 0;
+  text-align: center;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--color-fg, #EDEBE5);
+}
+
+@keyframes retro-grid-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 ${p.cell}px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro__plane { animation: none; }
+}`,
+  }),
+})
+
+/* -------------------------------------------------------- Flickering grid */
+
+export const flickeringGrid = defineAnimation({
+  id: 'flickering-grid',
+  name: 'Grade cintilante',
+  description: 'Um canvas de quadradinhos que mudam de opacidade ao acaso. Uma textura viva para o fundo de telas de entrada, desenhada na cor atual do texto.',
+  category: 'ambient',
+  tags: ['canvas', 'textura', 'login', 'fundo', 'ruído'],
+  addedAt: ADDED,
+  engine: 'motion',
+  trigger: 'timeline',
+  defaults: { duration: 0, delay: 0, easing: 'linear', square: 4, gap: 6, chance: 0.3 },
+  settings: [],
+  controls: {
+    square: { type: 'number', label: 'Quadrado', min: 2, max: 12, unit: 'px' },
+    gap: { type: 'number', label: 'Espaçamento', min: 2, max: 16, unit: 'px' },
+    chance: { type: 'number', label: 'Frequência da cintilação', min: 0.05, max: 1, step: 0.05 },
+  },
+  ...fromFile({
+    source: flickeringSource,
+    Component: FlickeringGrid,
+    props: (p) => ({ square: Number(p.square), gap: Number(p.gap), chance: Number(p.chance) }),
+    paused: 'paused',
   }),
 })

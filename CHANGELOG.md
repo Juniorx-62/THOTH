@@ -72,3 +72,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Alterações visuais (troca da identidade escolhida, 25/11)
 - Identidade O · Limão e lavanda aplicada ao site no lugar da L (ADR 0017): limão `#FFF21A` na ação, lavanda na seleção e no losango, carvão e osso, títulos Geist 800, cantos de 6 a 24 px; aviso em laranja e erro em vermelho-rosado. Botão principal com contorno interno fino. Logo, ícones, favicon e imagem de compartilhamento regenerados.
+
+### Correções (animações)
+- Galeria de Animações: de 11 para **165** cartões. Os 154 efeitos individuais voltaram a ser peças próprias; as 11 famílias ficam como cartões extras (ADR 0018).
+- Restaurados os 8 fundos removidos em 24/11 (Silk, Dither, Pixel Snow, Orb, Shape Blur, Grid Distortion, Retro Grid, Flickering Grid), com miniaturas.

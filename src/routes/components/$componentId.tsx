@@ -1,8 +1,8 @@
 import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, Cancel01Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
 import { catalog, componentsInCategory, getComponent, neighbours } from '~/catalog'
 import { findComponentMeta } from '~/catalog/catalog-index'
 import { findComponentCategory } from '~/catalog/categories'
@@ -15,7 +15,7 @@ import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
-import { ComponentStage, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
+import { ComponentStage, PropsPanel, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
 import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { useComponentProps } from '~/features/library/use-component-props'
 import { componentHead } from '~/features/seo/page-heads'
@@ -40,6 +40,8 @@ function ComponentDetail() {
   const { prev, next } = neighbours(catalog.components, def.id)
   const siblings = componentsInCategory(def.category)
   const categoryName = (id: string) => findComponentCategory(id)?.name
+  const [tuning, setTuning] = useState(false)
+  const hasControls = Object.values(def.controls).some(Boolean)
   const exp = useExportState({ kind: 'component', id: def.id }, { props: state.props, defaultTech: 'react' })
 
   useEffect(() => recordView('component', def.id), [def.id])
@@ -90,8 +92,49 @@ function ComponentDetail() {
       {/* Section heading for screen readers: the demo's own headings (h3) come right after it. */}
       <h2 className="sr-only">Demonstração e código</h2>
       <div className={cn('grid min-w-0 gap-x-6 gap-y-4', !wide && 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]')}>
-        <div className="order-1 min-w-0">
-          <ComponentStage def={def} props={state.props} revision={state.revision} />
+        <div className="relative order-1 min-w-0">
+          <ComponentStage
+            def={def}
+            props={state.props}
+            revision={state.revision}
+            extraTools={
+              hasControls ? (
+                <button
+                  type="button"
+                  aria-pressed={tuning}
+                  aria-controls="ajustes-ao-vivo"
+                  onClick={() => setTuning((v) => !v)}
+                  className={cn(
+                    'inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring',
+                    tuning ? 'border-primary/60 bg-primary/12 text-primary-emphasis' : 'border-border bg-surface text-fg-muted hover:text-fg',
+                  )}
+                >
+                  <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-3.5" aria-hidden />
+                  Ajustes{state.changedCount > 0 ? ` (${state.changedCount})` : ''}
+                </button>
+              ) : null
+            }
+          />
+          {tuning && (
+            <section
+              id="ajustes-ao-vivo"
+              aria-label={`Ajustes ao vivo de ${def.name}`}
+              onKeyDown={(e) => e.key === 'Escape' && setTuning(false)}
+              className="page-enter absolute top-12 right-2 z-20 flex max-h-[min(28rem,70%)] w-[min(20rem,calc(100%-1rem))] flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-lg"
+            >
+              <button
+                type="button"
+                onClick={() => setTuning(false)}
+                aria-label="Fechar ajustes"
+                className="absolute top-2.5 right-2 z-10 grid size-6 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
+              </button>
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <PropsPanel controls={def.controls} props={state.props} onChange={state.setProp} onReset={state.reset} changedCount={state.changedCount} />
+              </div>
+            </section>
+          )}
         </div>
         {/* On xl the panel is absolutely filled, so only the stage sets the row height. */}
         <div className={cn('relative order-3 min-w-0', !wide && 'xl:order-2')}>

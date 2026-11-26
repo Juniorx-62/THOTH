@@ -186,6 +186,12 @@
   "group": "Auditorias"
  },
  {
+  "path": "docs/audits/AVALIACAO-PECAS.md",
+  "title": "Avaliação individual dos componentes (2026-11-26)",
+  "summary": "Critério de \"testada\" (automático): zero erros no inspetor de contratos, zero problemas no QA no navegador (375, 768 e 1280 px, nos dois temas: console, rolagem lateral, canvas liso, prévia que prende a roda) e a peça te",
+  "group": "Auditorias"
+ },
+ {
   "path": "docs/audits/DIAGNOSTICO.md",
   "title": "Diagnóstico do THOTH (25/11/2026)",
   "summary": "Registro do diagnóstico entregue no início da sessão e do que mudou desde então. Fonte: leitura do repositório, npm run verify, build e abertura das telas no navegador.",

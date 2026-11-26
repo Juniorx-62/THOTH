@@ -18,6 +18,8 @@ import { voiceNoteDefinition } from './voice-note/definition'
 import { pullToRefreshDefinition } from './pull-to-refresh/definition'
 import { huddleBarDefinition } from './huddle-bar/definition'
 import { generateButtonDefinition } from './generate-button/definition'
+import { meshGradientDefinition } from './mesh-gradient/definition'
+import { softSurfaceDefinition } from './soft-surface/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
@@ -47,6 +49,8 @@ export const extraForms: ComponentDefinition<any>[] = [
   pullToRefreshDefinition,
   huddleBarDefinition,
   generateButtonDefinition,
+  meshGradientDefinition,
+  softSurfaceDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
 ]
@@ -183,6 +187,25 @@ import { GenerateButton, type GenerateStatus } from './GenerateButton'`,
     const t = setTimeout(() => setEstado('done'), 2500)
     return () => clearTimeout(t)
   }, [estado])`,
+  ),
+  'mesh-gradient': wrap(
+    `import { MeshGradient } from './MeshGradient'`,
+    `      <div className="w-full max-w-md">
+        <MeshGradient>
+          <p className="rounded-xl bg-surface/80 px-4 py-2 text-sm font-medium backdrop-blur">Seu produto, em foco</p>
+        </MeshGradient>
+      </div>`,
+    ``,
+  ),
+  'soft-surface': wrap(
+    `import { SoftSurface } from './SoftSurface'`,
+    `      <div className="w-full max-w-xs rounded-2xl bg-background p-6">
+        <SoftSurface>
+          <p className="text-sm font-semibold">Volume</p>
+          <p className="mt-1 text-sm">Superfície suave com contorno visível</p>
+        </SoftSurface>
+      </div>`,
+    ``,
   ),
   'slide-confirm': wrap(
     `import { useState } from 'react'

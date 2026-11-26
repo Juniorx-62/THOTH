@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Copy01Icon, Delete02Icon, Mail01Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'
 import { defineComponent, options, useSyncedState } from '../../define'
-import { useToast } from '../toast/Toast'
+import { ToastProvider, useToast } from '../toast/Toast'
 import { jsx, raw } from '~/lib/code/jsx'
 import { DataTable, type Column } from './DataTable'
 
@@ -166,7 +166,11 @@ export const dataTableDefinition = defineComponent<TableDemoProps>({
     { name: 'Vazia', props: { empty: true } },
   ],
   layout: 'fill',
-  Preview: (props) => <TableDemo {...props} />,
+  Preview: (props) => (
+    <ToastProvider>
+      <TableDemo {...props} />
+    </ToastProvider>
+  ),
   usage: (p) =>
     (p.actions ? `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\n` : '') +
     `import { DataTable, type Column } from './DataTable'\n\nconst columns: Column<Member>[] = [\n  { key: 'name', header: 'Membro', sortable: true, primary: true },\n  { key: 'role', header: 'Função', sortable: true },\n]\n\n` +

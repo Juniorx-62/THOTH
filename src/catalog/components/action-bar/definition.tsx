@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArchiveIcon, Delete02Icon, Download01Icon, TruckIcon } from '@hugeicons/core-free-icons'
 import { defineComponent, useSyncedState } from '../../define'
-import { useToast } from '../toast/Toast'
+import { ToastProvider, useToast } from '../toast/Toast'
 import { jsx, raw } from '~/lib/code/jsx'
 import { ActionBar } from './ActionBar'
 
@@ -184,7 +184,11 @@ export const actionBarDefinition = defineComponent<ActionBarDemoProps>({
     { name: 'Todos selecionados', props: { initial: 8 } },
   ],
   layout: 'fill',
-  Preview: (props) => <ActionBarDemo {...props} />,
+  Preview: (props) => (
+    <ToastProvider>
+      <ActionBarDemo {...props} />
+    </ToastProvider>
+  ),
   usage: (p) =>
     `import { HugeiconsIcon } from '@hugeicons/react'\nimport { ArchiveIcon, Delete02Icon } from '@hugeicons/core-free-icons'\nimport { ActionBar } from './ActionBar'\n\n` +
     jsx(

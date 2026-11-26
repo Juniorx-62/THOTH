@@ -50,8 +50,8 @@ export const timeScrubberDefinition = defineComponent<TimeScrubberDemoProps>({
   defaultProps: { label: 'Posição do áudio', start: 75, duration: 214, step: 5, showRemaining: false, disabled: false },
   controls: {
     label: { type: 'text', label: 'Nome para leitores de tela' },
-    start: { type: 'number', label: 'Posição inicial', min: 0, max: 600, step: 5, unit: 's' },
-    duration: { type: 'number', label: 'Duração', min: 30, max: 3600, step: 10, unit: 's' },
+    start: { type: 'number', label: 'Posição inicial', min: 0, max: 3600, step: 5, unit: 's' },
+    duration: { type: 'number', label: 'Duração', min: 30, max: 7200, step: 10, unit: 's' },
     step: { type: 'number', label: 'Passo do teclado', min: 1, max: 30, unit: 's' },
     showRemaining: { type: 'boolean', label: 'Mostrar o que falta' },
     disabled: { type: 'boolean', label: 'Desativado' },

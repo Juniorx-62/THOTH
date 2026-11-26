@@ -1,0 +1,6 @@
+825 verificações em 165 peça(s).
+2 problema(s):
+ - animations/grid-distortion · dark · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/grid-distortion
+ - animations/grid-distortion · dark · desktop: erro do teste: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at <anonymous>:3:28
+    at <anonymous>:5:15

@@ -1,0 +1,3 @@
+430 verificações em 86 peça(s).
+1 problema(s):
+ - components/radar-chart · light · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/components/radar-chart

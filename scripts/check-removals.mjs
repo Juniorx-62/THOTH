@@ -23,7 +23,7 @@ const walk = (dir, out = []) => {
 }
 const rel = (p) => p.slice(ROOT.length + 1).replaceAll(String.fromCharCode(92), '/')
 const current = new Set(walk(join(ROOT, 'src/catalog')).map(rel))
-const known = existsSync(SNAP) ? readFileSync(SNAP, 'utf8').split('\n').filter(Boolean) : []
+const known = existsSync(SNAP) ? readFileSync(SNAP, 'utf8').split(/\r?\n/).filter(Boolean) : []
 
 if (process.argv.includes('--write')) {
   writeFileSync(SNAP, [...new Set([...known, ...current])].sort().join('\n') + '\n')

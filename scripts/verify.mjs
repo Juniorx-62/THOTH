@@ -25,6 +25,7 @@ const steps = [
   ['Exclusões', [node, 'scripts/check-removals.mjs']],
   ['Contraste', [node, 'scripts/check-contrast.mjs']],
   ['Fotos', [node, 'scripts/check-photos.mjs']],
+  ['Índice da documentação', [node, 'scripts/docs-index.mjs', '--check']],
   ['Exemplos de uso', [node, 'scripts/check-snippets.mjs']],
 ]
 

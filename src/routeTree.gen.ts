@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BenchRouteImport } from './routes/bench'
 import { Route as CodeRouteImport } from './routes/code'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
@@ -56,6 +57,11 @@ const CodeRoute = CodeRouteImport.update({
 const DesignSystemRoute = DesignSystemRouteImport.update({
   id: '/design-system',
   path: '/design-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavoritesRoute = FavoritesRouteImport.update({
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
+  '/docs': typeof DocsRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
+  '/docs': typeof DocsRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
+  '/docs': typeof DocsRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/bench'
     | '/code'
     | '/design-system'
+    | '/docs'
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/bench'
     | '/code'
     | '/design-system'
+    | '/docs'
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/bench'
     | '/code'
     | '/design-system'
+    | '/docs'
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
@@ -368,6 +380,7 @@ export interface RootRouteChildren {
   BenchRoute: typeof BenchRoute
   CodeRoute: typeof CodeRoute
   DesignSystemRoute: typeof DesignSystemRoute
+  DocsRoute: typeof DocsRoute
   FavoritesRoute: typeof FavoritesRoute
   InspirationRoute: typeof InspirationRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
@@ -422,6 +435,13 @@ declare module '@tanstack/react-router' {
       path: '/design-system'
       fullPath: '/design-system'
       preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favorites': {
@@ -600,6 +620,7 @@ const rootRouteChildren: RootRouteChildren = {
   BenchRoute: BenchRoute,
   CodeRoute: CodeRoute,
   DesignSystemRoute: DesignSystemRoute,
+  DocsRoute: DocsRoute,
   FavoritesRoute: FavoritesRoute,
   InspirationRoute: InspirationRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,

@@ -1,0 +1,17 @@
+210 verificações em 42 peça(s).
+11 problema(s):
+ - animations/crosshair · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/bubble-menu · dark · tablet: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/bubble-menu
+ - animations/dots-wave · dark · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/dots-wave
+ - animations/dots-wave · dark · desktop: erro do teste: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at <anonymous>:3:28
+    at <anonymous>:5:15
+ - animations/depth-parallax · dark · tablet: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/depth-parallax · dark · desktop: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/orbit-images · light · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/orbit-images
+ - animations/sparkles-text · dark · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/sparkles-text
+ - animations/sparkles-text · dark · desktop: erro do teste: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at <anonymous>:3:28
+    at <anonymous>:5:15
+ - animations/prismatic-burst · dark · tablet: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/particles · light · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/particles

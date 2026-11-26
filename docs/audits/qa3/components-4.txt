@@ -1,0 +1,12 @@
+125 verificações em 25 peça(s).
+8 problema(s):
+ - components/signature-pad · dark · celular: o canvas está de uma cor só (shader com erro ou efeito parado)
+ - components/signature-pad · dark · tablet: o canvas está de uma cor só (shader com erro ou efeito parado)
+ - components/signature-pad · dark · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/components/signature-pad
+ - components/signature-pad · dark · desktop: erro do teste: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at <anonymous>:3:28
+    at <anonymous>:5:15
+ - components/signature-pad · light · celular: o canvas está de uma cor só (shader com erro ou efeito parado)
+ - components/signature-pad · light · desktop: o canvas está de uma cor só (shader com erro ou efeito parado)
+ - components/dropdown-menu · dark · tablet: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/components/dropdown-menu
+ - components/dropdown-menu · light · celular: erro do teste: Tempo esgotado ao avaliar a expressão

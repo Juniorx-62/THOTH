@@ -1,0 +1,18 @@
+205 verificações em 41 peça(s).
+12 problema(s):
+ - animations/cursor-effects · light · celular: o canvas está de uma cor só (shader com erro ou efeito parado)
+ - animations/sticky-cursor · dark · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/sticky-cursor
+ - animations/sticky-cursor · dark · desktop: erro do teste: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at <anonymous>:3:28
+    at <anonymous>:5:15
+ - animations/decay-card · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/text-shimmer · light · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/text-shimmer
+ - animations/progressive-blur · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/dome-gallery · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/dome-gallery · dark · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/dome-gallery
+ - animations/dome-gallery · dark · desktop: erro do teste: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at <anonymous>:3:28
+    at <anonymous>:5:15
+ - animations/retro-grid · dark · tablet: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/retro-grid
+ - animations/dark-veil · dark · tablet: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/galaxy · light · desktop: erro do teste: Tempo esgotado ao avaliar a expressão

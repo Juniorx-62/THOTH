@@ -1,0 +1,19 @@
+205 verificações em 41 peça(s).
+15 problema(s):
+ - animations/slide-in · dark · celular: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/slide-in
+ - animations/image-trail · light · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/image-trail
+ - animations/glass-icons · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/glass-icons · light · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/theme-reveal · dark · celular: console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client bran
+ - animations/theme-reveal · dark · tablet: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/animations/theme-reveal
+ - animations/velocity-marquee · dark · desktop: console: Failed to load resource: net::ERR_NETWORK_CHANGED http://localhost:3000/src/catalog/animations/interactive/PixelTrail.tsx?raw
+ - animations/velocity-marquee · dark · desktop: console: Failed to load resource: net::ERR_NETWORK_CHANGED http://localhost:3000/src/catalog/animations/interactive/Ribbons.tsx?raw
+ - animations/velocity-marquee · dark · desktop: console: Failed to load resource: net::ERR_NETWORK_CHANGED http://localhost:3000/src/catalog/animations/interactive/MetaBalls.tsx?raw
+ - animations/fan-cards · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/fan-cards · dark · tablet: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/silk · light · celular: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/grid-scan · dark · tablet: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/grid-scan · dark · desktop: erro do teste: Tempo esgotado ao avaliar a expressão
+ - animations/threads · dark · tablet: erro do teste: Tempo esgotado ao avaliar a expressão

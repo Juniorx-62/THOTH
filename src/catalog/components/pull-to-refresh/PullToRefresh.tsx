@@ -92,7 +92,7 @@ export function PullToRefresh({ onRefresh, children, threshold = 64, height = 28
           onPointerCancel={up}
           tabIndex={0}
           aria-label="Conteúdo que pode ser atualizado"
-          className="size-full overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          className="size-full overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           style={{ transform: `translateY(${shown}px)`, transition: start.current === null ? 'transform 200ms ease' : undefined, touchAction: pull > 0 ? 'none' : 'pan-y' }}
         >
           {children}

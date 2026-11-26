@@ -1,0 +1,3 @@
+125 verificações em 25 peça(s).
+1 problema(s):
+ - components/breadcrumbs-pagination · dark · desktop: a roda do mouse não rola a página sobre a prévia

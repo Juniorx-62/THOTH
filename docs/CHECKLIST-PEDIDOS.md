@@ -17,11 +17,11 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 | Etapa 2: identidade visual (marca, cores, tipografia, espaço, design system) | ✅/🟡 | Identidade O aplicada (ADR 0017), logo e ícones novos, contraste AA calculado. Estudo tipográfico (`TIPOGRAFIA.md`, análise sem renderização comparativa) e 60-30-10 medido (`DISTRIBUICAO-60-30-10.md`) escritos. |
 | Etapa 3: classificar funcionalidades (manter, melhorar, reformular, remover, adicionar) | 🟡 | Classificação preliminar só no chat; não documentada nem validada com uso. |
 | Etapa 4: laboratório (componentes, páginas, animações, design systems, efeitos) | 🟡 | Catálogo existe (86 componentes, 85 do Kit, 165 animações, 56 telas). Cobertura conferida (`docs/component-inventory/`): todos os termos de componentes têm peça; lacunas reais em modelo de documentação, neumorfismo e mesh gradient; fracos: cabeçalho, barra lateral, calendário e lista de envios. |
-| Etapa 5: Central de Prompts (categorias, variáveis, versões, níveis cadastrado/testado/validado) | ❌ | Só existe o botão "Copiar prompt". |
+| Etapa 5: Central de Prompts (categorias, variáveis, versões, níveis cadastrado/testado/validado) | 🟡 | `/prompts`: 6 modelos em 5 categorias, variáveis, prévia ao vivo, copiar, versões salvas no navegador (e no backup), com testes. **Todos os modelos estão "cadastrado"**: nenhum foi executado com um modelo de IA, então não digo "testado" nem "validado". |
 | 7.1: editor e personalização, favoritos, versões | 🟡 | Área de testes, editor de código e favoritos existem; versões não. |
 | Etapa 6: busca, filtros, coleções, histórico recente | 🟡 | Busca global, filtros e favoritos existem; coleções personalizadas e histórico não verificados. |
 | Etapa 7: benchmark externo | 🟡 | `docs/referencias-21st.md` e `referencias-reactbits.md` já existiam; usei os princípios da apresentação. **Não fiz pesquisa nova** de Linear, Vercel, Stripe, Raycast, Mobbin etc. |
-| Etapa 8: desempenho e responsividade | 🟡 | Sem rolagem lateral em 390 e 1440 px nas telas conferidas. **Não resolvi:** pacote do catálogo (1,9 MB), `public/` (76 MB), JPEGs do Kit. |
+| Etapa 8: desempenho e responsividade | 🟡 | Sem rolagem lateral em 390 e 1440 px nas telas conferidas. Peso medido em `docs/audits/PESO.md`: 47,5 MB de `public/kit` é um vídeo (carregado só os metadados); **não recodifiquei** (sem `ffmpeg` aqui). |
 | Etapa 9: validação (build, tipos, testes, navegador) | 🟡 | `verify` 8/8 e build ok. **QA completo de componentes e animações ainda não rodou limpo.** |
 | Etapa 10: documentação e governança | 🟡 | ADRs 0013 a 0018, guias, `docs/identity/`. Estrutura da seção 21 só em parte. |
 
@@ -30,13 +30,13 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 |---|---|---|
 | 16.1 histórico, ramos, reflog, stash | ✅ | 49 arquivos removidos arquivados em `archive/`; reflog e stashes vazios; 3 ramos remotos analisados. |
 | 16.2 inventário **integral** (todos os recursos) | ✅/🟡 | Removidos (`docs/recovery/`) e ativos (`docs/component-inventory/INVENTARIO-ATIVOS.md`, gerado). Faltam dependências e variantes por peça. |
-| 16.3 avaliação individual (A a G) | ❌ | Nenhuma peça foi avaliada individualmente. |
+| 16.3 avaliação individual (A a G) | 🟡 | Os 101 componentes passaram pelo inspetor de contratos (`docs/audits/AVALIACAO-PECAS.md`, gerado por `scripts/evaluate-pieces.mjs`). Animações, telas e Kit ainda não. |
 | 16.4 área própria com recuperados | 🟡 | Página Recuperados com busca e filtro por grupo. **Falta** filtro por status/tecnologia, prévia e código. |
-| 17 tutoriais completos por peça | ❌ | 3 guias gerais; a página de cada peça já traz descrição, variantes e acessibilidade. |
+| 17 tutoriais completos por peça | ✅/🟡 | Cada componente tem "Passo a passo" gerado dos próprios dados (arquivos, importação, uso com as props atuais, ajustes, variações e estados, acessibilidade), testado em 3 peças. Animações, telas e Kit não têm. |
 | 18 experimentação isolada e critérios testado/validado | 🟡 | Área de testes existente; critérios no guia "Como avaliar uma peça". **Nenhuma peça recebeu "testada".** |
 | 19 prevenção de exclusões | 🟡 | `check:removals` no `verify` (testado). **Faltam** órfãos e referências quebradas. |
 | 20 plugins, skills e ferramentas | 🟡 | Pesquisadas e documentadas (`docs/plugins-and-tools/`), **nenhuma instalada** (justificado). |
-| 21 central de documentação pesquisável no site | ❌ | Só os guias; sem página-índice pesquisável. |
+| 21 central de documentação pesquisável no site | ✅ | `/docs`: 98 documentos, busca sem acento, filtro por grupo, leitor, link direto; índice gerado e conferido no `verify`. |
 
 ## 4. Continuidade (seção 24)
 | Pedido | Estado | Evidência / o que falta |
@@ -78,12 +78,12 @@ Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa
 | "Não faça perguntas" | 🟡 | **Falhei em parte**: perguntei várias vezes ao fim das respostas, por incerteza real sobre direção visual. |
 
 ## O que ainda falta (nesta ordem)
-1. Ler o QA completo de componentes e animações (em andamento) e corrigir os defeitos reais.
-2. Movimento suave em todo o site (pedido novo: "não é um site estático"), sem textura de fundo.
-3. Status "testada" nas peças limpas e exibição do status na biblioteca.
-4. Lacunas do catálogo: modelo de documentação, neumorfismo, mesh gradient; reforçar cabeçalho, barra lateral, calendário e lista de envios.
-5. Central de Prompts, tutoriais por peça, página-índice de documentação pesquisável, avaliação individual das peças, redução de peso, troca das fotos (bloqueada).
-6. Só então: push e deploy.
+1. Ler o QA completo em fatias (`docs/audits/qa3/`), corrigir defeitos reais e gerar o status "testada" (`scripts/evaluate-pieces.mjs`).
+2. Lacuna de catálogo: modelo de documentação; reforçar cabeçalho, barra lateral, calendário e lista de envios.
+3. Restantes do bencho: sound, drag-ball, folding-bill, asset-swap, action-node, todo-tower, liq-create.
+4. Avaliação individual de animações, telas e Kit; filtro por status/tecnologia e prévia na página Recuperados.
+5. Troca das fotos (bloqueada: preciso ver as imagens).
+6. Push e deploy, só com o QA limpo.
 
 ---
 
@@ -124,8 +124,8 @@ Revisão feita depois de você apontar que o checklist acima não tinha tudo. As
 | 29 | Melhorar as telas, principalmente início e Sistema de design | 🟡 | Redesenhadas; medidas, não vistas; QA pendente. |
 | 30 | "Se eu compactar, perco contexto?" | ✅ | Respondido e feito o checkpoint. |
 | 31 | Checklist do que foi pedido × feito | ✅ | Este documento. |
-| 32 | **"O site não é estático, tem movimentações suaves"** | ❌ | **Faltava no checklist.** Planejado depois do QA. |
-| 33 | **Referência bencho.dev: apresentação do preview e dos componentes, funcionalidades, modais de ajuste, componentes** | 🟡 | **Faltava no checklist.** Levantamento feito (`docs/referencias-bencho.md`); aplicação no THOTH ainda não. |
+| 32 | **"O site não é estático, tem movimentações suaves"** | ✅/🟡 | Transição entre páginas, entrada de página, contadores, flutuação e elevação (medidos); respeitam "reduzir movimento". Não vi. |
+| 33 | **Referência bencho.dev: apresentação do preview e dos componentes, funcionalidades, modais de ajuste, componentes** | ✅/🟡 | Painel de ajustes ao vivo sobre a prévia, Bancada (`/bench`), botão "Adicionar à bancada", filtro por gesto nas animações, 15 peças originais novas. Sem copiar código do Pro. Falta: Sound, drag-ball, folding-bill, asset-swap, action-node, todo-tower, liq-create (peças muito específicas do bencho; ver `docs/referencias-bencho.md`). |
 | 34 | **Achar referência dos componentes do plano Pro** | ✅/🟡 | **Faltava no checklist.** 43 nomes públicos mapeados; o código é pago e não foi copiado. |
 
 ## O que isso muda no que falta

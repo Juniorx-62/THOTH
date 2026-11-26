@@ -2,7 +2,7 @@
 
 Atualizado: 2026-11-25.
 
-**Fase:** identidade escolhida e aplicada (L · Laranja vivo, ADR 0016); falta migrar peças com cor fixa e validar celular e telas restantes.
+**Fase:** identidade escolhida e aplicada (O · Limão e lavanda, ADR 0017); falta migrar peças com cor fixa e validar celular e telas restantes.
 **Objetivo em andamento:** validar a L no site (quadro de validação publicado) e migrar o catálogo com cor fixa.
 
 ## Feito (verificado)
@@ -21,4 +21,4 @@ Pacote `catalog` de 1,9 MB; `public/` com 76 MB; telas e tema claro mal verifica
 `npm run verify`: aprovado em 25/11 (antes de criar `archive/`; reexecutar). Navegador: só início e Componentes.
 
 ## Próximo passo exato
-Confirmar com o usuário o que ajustar na L (cores, títulos, bordas); depois migrar peças do catálogo com cor fixa (animações, seletor de cor, globo) e reexecutar o QA de componentes e animações com a árvore estável.
+Confirmar com o usuário o que ajustar na O (cores, títulos, bordas, botão limão no claro); depois migrar peças do catálogo com cor fixa (animações, seletor de cor, globo) e reexecutar o QA de componentes e animações com a árvore estável.

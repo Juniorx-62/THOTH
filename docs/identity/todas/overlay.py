@@ -94,7 +94,7 @@ for i in r2.P:
 
 # ── 4) lista e metadados ──
 LIST = [
-    ('l', 'L · Laranja vivo', 'Laranja-vermelho, branco e preto: em vigor no site (escolhida)', 'vigor'),
+    ('o', 'O · Limão e lavanda', 'Limão, carvão e lavanda elétrica: em vigor no site (escolhida)', 'vigor'),
     ('m', 'Escriba Malaquita', 'Lima, menta e verdes, títulos serifados (anterior)', 'camada'),
     ('g', 'G · Escriba', 'Pergaminho, tinta e cinábrio; títulos serifados e régua', 'camada'),
     ('a', 'A · Editorial', 'Grafite, marfim e violeta; títulos serifados', 'camada'),
@@ -108,7 +108,7 @@ LIST = [
     ('j', 'J · Ciano e rosa', 'Ciano gelado e rosa vivo (referência sua)', 'camada'),
     ('k', 'K · Magenta e preto', 'Preto puro e um magenta (referência sua)', 'camada'),
     ('n', 'N · Floresta e carmesim', 'Verde-floresta, carvão e carmesim; títulos serifados (referência sua)', 'camada'),
-    ('o', 'O · Limão e lavanda', 'Limão, carvão e lavanda elétrica; títulos pesados (referência sua)', 'camada'),
+    ('l', 'L · Laranja vivo', 'Laranja-vermelho, branco e preto (escolhida antes, anterior)', 'camada'),
     ('p', 'P · Mocha e âmbar', 'Mocha, âmbar queimado e champanhe; títulos serifados (referência sua)', 'camada'),
     ('t04', 'Violeta e ouro', 'ADR 0013, padrão anterior', 'adr'),
     ('t03', 'Grafite e índigo', 'ADR 0012', 'adr'),

@@ -1,7 +1,7 @@
 <title>Identidade do THOTH</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* L · Laranja vivo · tokens reais do site (brand/tokens/colors.css). Dark-first, como o site. */
+/* O · Limão e lavanda · tokens reais do site (brand/tokens/colors.css). Dark-first, como o site. */
 :root{{{TOK_DARK}}color-scheme:dark;
   --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -44,7 +44,7 @@ section.blk>header{display:grid;gap:8px;margin-bottom:22px;max-width:70ch}
 .shot figcaption{padding:8px 12px;border-top:1px solid var(--border);color:var(--fg-subtle)}
 .brand{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .tile{border:1px solid var(--border);border-radius:2px;padding:22px;display:grid;gap:14px;place-items:center;min-height:130px}
-.tile.d{background:#0A0A0A}.tile.l{background:#FFFAF7}
+.tile.d{background:#171717}.tile.l{background:#F7F6F0}
 .sizes{display:flex;align-items:flex-end;gap:18px}
 .sizes>div{width:var(--w)}
 .grp{margin-bottom:22px}.grp h4{margin:0 0 10px;color:var(--fg-subtle)}
@@ -99,7 +99,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td.ok{color:var(--prim
   </header>
 
   <div class="hero">
-    <span class="mono pill">L · Laranja vivo · identidade única do site · ADR 0016</span>
+    <span class="mono pill">O · Limão e lavanda · identidade única do site · ADR 0017</span>
     <h1 class="words" id="heroTitle">Identidade do THOTH para validar</h1>
     <p class="lead">Este quadro mostra a identidade que está no ar, com os tokens reais do site. Veja as telas, confira cada critério e marque o que você aprova. O que eu medi está separado do que só você pode julgar.</p>
   </div>
@@ -111,17 +111,17 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td.ok{color:var(--prim
   </section>
 
   <section class="blk">
-    <header><span class="mono sub">02 · Marca</span><h2>Lua e amostra</h2><p class="dim">Um crescente (a lua de Thoth, a medida do tempo) segurando um losango (a amostra do laboratório). No app o losango é laranja vivo nos dois temas.</p></header>
+    <header><span class="mono sub">02 · Marca</span><h2>Lua e amostra</h2><p class="dim">Um crescente (a lua de Thoth, a medida do tempo) segurando um losango (a amostra do laboratório). No app o losango é lavanda nos dois temas.</p></header>
     <div class="brand">
-      <div class="tile d"><div style="width:190px">{{LOGO_H_DARK}}</div><span class="mono" style="color:#9D9792">Sobre tinta</span></div>
-      <div class="tile l"><div style="width:190px">{{LOGO_H_LIGHT}}</div><span class="mono" style="color:#655C56">Sobre papel</span></div>
-      <div class="tile d"><div class="sizes"><div style="--w:64px">{{LOGO_S_DARK}}</div><div style="--w:32px">{{LOGO_S_DARK}}</div><div style="--w:16px">{{LOGO_S_DARK}}</div></div><span class="mono" style="color:#9D9792">64 · 32 · 16 px</span></div>
-      <div class="tile l"><div class="sizes"><div style="--w:64px">{{LOGO_S_LIGHT}}</div><div style="--w:32px">{{LOGO_S_LIGHT}}</div><div style="--w:16px">{{LOGO_S_LIGHT}}</div></div><span class="mono" style="color:#655C56">64 · 32 · 16 px</span></div>
+      <div class="tile d"><div style="width:190px">{{LOGO_H_DARK}}</div><span class="mono" style="color:#9A9A94">Sobre tinta</span></div>
+      <div class="tile l"><div style="width:190px">{{LOGO_H_LIGHT}}</div><span class="mono" style="color:#62625B">Sobre papel</span></div>
+      <div class="tile d"><div class="sizes"><div style="--w:64px">{{LOGO_S_DARK}}</div><div style="--w:32px">{{LOGO_S_DARK}}</div><div style="--w:16px">{{LOGO_S_DARK}}</div></div><span class="mono" style="color:#9A9A94">64 · 32 · 16 px</span></div>
+      <div class="tile l"><div class="sizes"><div style="--w:64px">{{LOGO_S_LIGHT}}</div><div style="--w:32px">{{LOGO_S_LIGHT}}</div><div style="--w:16px">{{LOGO_S_LIGHT}}</div></div><span class="mono" style="color:#62625B">64 · 32 · 16 px</span></div>
     </div>
   </section>
 
   <section class="blk">
-    <header><span class="mono sub">03 · Cor</span><h2>Laranja, preto e branco</h2><p class="dim">Laranja vivo para ação e foco; preto, branco e neutros quentes para todo o resto. Aviso em âmbar e erro em vermelho-rosado, afastados do laranja da marca para não se confundirem com ela. Todos os valores vêm do site.</p></header>
+    <header><span class="mono sub">03 · Cor</span><h2>Limão, carvão e lavanda</h2><p class="dim">Limão para ação e foco; lavanda elétrica para seleção e localização; carvão, osso e neutros para todo o resto. Aviso em laranja e erro em vermelho-rosado, afastados do limão e da lavanda. Todos os valores vêm do site.</p></header>
     <div class="on-dark">{{SW_DARK}}<div class="card scroll"><h3 style="margin-bottom:8px">Contraste (WCAG 2.2) · tema escuro</h3><table><thead><tr><th>Par</th><th>Razão</th><th>Mínimo</th><th>Resultado</th></tr></thead><tbody>{{CR_DARK}}</tbody></table></div></div>
     <div class="on-light">{{SW_LIGHT}}<div class="card scroll"><h3 style="margin-bottom:8px">Contraste (WCAG 2.2) · tema claro</h3><table><thead><tr><th>Par</th><th>Razão</th><th>Mínimo</th><th>Resultado</th></tr></thead><tbody>{{CR_LIGHT}}</tbody></table></div></div>
   </section>

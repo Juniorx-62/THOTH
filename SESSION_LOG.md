@@ -69,3 +69,6 @@
 
 ## 2026-11-25 (17)
 - **Decisão do usuário:** escolheu a L · Laranja vivo no artefato de identidades. Aplicada ao site (ADR 0016). Medido: títulos Geist 800, destaque laranja AA, botão laranja com texto preto, sem erro de console; contraste AA nos dois temas. Quadros de validação republicados com a L.
+
+## 2026-11-25 (18)
+- **Decisão do usuário:** trocou a escolha: O · Limão e lavanda no lugar da L. Aplicada (ADR 0017). Medido: títulos 800, botão limão com texto carvão, destaque limão (escuro) e mostarda (claro), sem erro de console; contraste AA nos dois temas. Quadros republicados com a O.

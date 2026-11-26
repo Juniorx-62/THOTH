@@ -1,6 +1,6 @@
 # 0016. Identidade do site: L · Laranja vivo
 
-Data: 2026-11-25. Status: aceita. Substitui a 0015.
+Data: 2026-11-25. Status: substituída pela 0017 (o usuário trocou a escolha). Substitui a 0015.
 
 ## Contexto
 O usuário comparou 20 identidades aplicadas no próprio site e escolheu a **L · Laranja vivo** (laranja-vermelho, branco e preto), derivada de uma das suas referências de paleta.

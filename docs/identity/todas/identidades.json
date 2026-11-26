@@ -1,30 +1,30 @@
 [
  {
-  "id": "l",
-  "name": "L · Laranja vivo",
-  "about": "Laranja-vermelho, branco e preto: em vigor no site (escolhida)",
+  "id": "o",
+  "name": "O · Limão e lavanda",
+  "about": "Limão, carvão e lavanda elétrica: em vigor no site (escolhida)",
   "kind": "vigor",
   "dark": {
    "sw": [
-    "#0a0a0a",
     "#171717",
-    "#ff422a",
-    "#ffffff"
+    "#212121",
+    "#FFF21A",
+    "#A668FF"
    ],
-   "btn": 6.1,
-   "txt": 19.8,
-   "link": 7.2
+   "btn": 15.3,
+   "txt": 16.5,
+   "link": 15.3
   },
   "light": {
    "sw": [
-    "#fffaf7",
-    "#ffffff",
-    "#ff422a",
-    "#0a0a0a"
+    "#F7F6F0",
+    "#FFFFFF",
+    "#FFF21A",
+    "#7036D6"
    ],
-   "btn": 6.1,
-   "txt": 19.1,
-   "link": 5.5
+   "btn": 15.3,
+   "txt": 16.6,
+   "link": 5.9
   }
  },
  {
@@ -392,31 +392,31 @@
   }
  },
  {
-  "id": "o",
-  "name": "O · Limão e lavanda",
-  "about": "Limão, carvão e lavanda elétrica; títulos pesados (referência sua)",
+  "id": "l",
+  "name": "L · Laranja vivo",
+  "about": "Laranja-vermelho, branco e preto (escolhida antes, anterior)",
   "kind": "camada",
   "dark": {
    "sw": [
+    "#0a0a0a",
     "#171717",
-    "#212121",
-    "#FFF21A",
-    "#A668FF"
+    "#ff422a",
+    "#ffffff"
    ],
-   "btn": 15.3,
-   "txt": 16.5,
-   "link": 15.3
+   "btn": 6.1,
+   "txt": 19.8,
+   "link": 7.2
   },
   "light": {
    "sw": [
-    "#F7F6F0",
-    "#FFFFFF",
-    "#FFF21A",
-    "#7036D6"
+    "#fffaf7",
+    "#ffffff",
+    "#ff422a",
+    "#0a0a0a"
    ],
-   "btn": 15.3,
-   "txt": 16.6,
-   "link": 5.9
+   "btn": 6.1,
+   "txt": 19.1,
+   "link": 5.5
   }
  },
  {

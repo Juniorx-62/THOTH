@@ -15,7 +15,7 @@ const base =
   '[&_svg]:pointer-events-none [&_svg]:shrink-0'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-primary-fg shadow-xs hover:bg-primary-hover',
+  primary: 'bg-primary text-primary-fg shadow-xs ring-1 ring-inset ring-black/15 hover:bg-primary-hover',
   secondary: 'border border-border bg-secondary text-secondary-fg shadow-highlight hover:bg-secondary-hover',
   outline: 'border border-border-strong text-fg hover:border-fg-subtle hover:bg-muted',
   ghost: 'text-fg-muted hover:bg-muted hover:text-fg',

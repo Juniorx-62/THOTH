@@ -47,3 +47,8 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 - [ ] Rodar `verify`, conferir no navegador e ajustar a composição do início em 1024 a 1920 px (P1)
 - [ ] Reexecutar QA de componentes e animações com a árvore parada (P1)
 - [ ] Decidir com o usuário: restaurar as 20 peças de 22/11; esconder as famílias da galeria (P2)
+
+## Movimento do site (pedido do usuário, 25/11 noite)
+- [ ] O site não é estático: movimento suave em toda a interface (entrada de seções ao rolar, transição entre páginas, elevação em hover, contadores que sobem, peças do início com flutuação lenta). Respeitar "reduzir movimento". Implementar **depois** do QA, sem texturas (veto anterior do usuário). Referência: bencho.dev (manchete centralizada, faixa de provas sociais, botão em pílula).
+- [x] 60-30-10 medido (`docs/identity/DISTRIBUICAO-60-30-10.md`), estudo tipográfico (`TIPOGRAFIA.md`), diagnóstico (`docs/audits/DIAGNOSTICO.md`), inventário e cobertura (`docs/component-inventory/`)
+- [ ] Lacunas de catálogo: modelo de página de documentação, neumorfismo, mesh gradient; reforçar cabeçalho, barra lateral, calendário, lista de envios

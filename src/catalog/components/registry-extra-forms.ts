@@ -7,6 +7,7 @@ import { buttonGroupDefinition, splitButtonDefinition } from './button-group/def
 import { editableDefinition } from './editable/definition'
 import { colorPickerDefinition } from './color-picker/definition'
 import { timeFieldDefinition } from './time-field/definition'
+import { slideConfirmDefinition } from './slide-confirm/definition'
 
 /**
  * New components (batch "forms"). Each one lives in its own folder,
@@ -23,6 +24,7 @@ export const extraForms: ComponentDefinition<any>[] = [
   checkboxGroupDefinition,
   buttonGroupDefinition,
   splitButtonDefinition,
+  slideConfirmDefinition,
 ]
 
 /** Same shape as sandbox-apps.ts: imports, JSX body and optional hooks inside App(). */
@@ -48,6 +50,14 @@ export const extraFormsSandbox: Record<string, string> = {
         <p className="text-sm opacity-70">Valores sem máscara: {[cpf, phone, cep].filter(Boolean).join(' · ') || '(vazio)'}</p>
       </div>`,
     `  const [cpf, setCpf] = useState('')\n  const [phone, setPhone] = useState('')\n  const [cep, setCep] = useState('')`,
+  ),
+  'slide-confirm': wrap(
+    `import { useState } from 'react'
+import { SlideConfirm } from './SlideConfirm'`,
+    `      <div className="w-full max-w-sm">
+        <SlideConfirm label="Deslize para pagar" doneLabel="Pagamento enviado" confirmed={pago} onConfirm={() => setPago(true)} />
+      </div>`,
+    `  const [pago, setPago] = useState<boolean>(false)`,
   ),
   rating: wrap(
     `import { useState } from 'react'\nimport { Rating } from './Rating'`,

@@ -97,3 +97,7 @@
 
 ## 2026-11-25 (24)
 - **Feedback:** o checklist estava incompleto. Refeito como linha do tempo de 34 pedidos em `docs/CHECKLIST-PEDIDOS.md`; faltavam o pedido de movimento suave, a referência bencho.dev e as referências do plano Pro. Se houver outros, o usuário deve apontar.
+
+## 2026-11-26 (25)
+- **Movimento suave** (transição entre páginas, entrada de página, contadores, flutuação, elevação) e **filtro por gesto** na galeria de animações (automática 86, passar o mouse 96, clicar 26, arrastar 8, rolar 8): feitos no worktree, integrados ao ramo principal (merge 0c8da68). `verify` passa nas 9 etapas.
+- **QA completo:** 1255 verificações; 3 falhas, todas 500 do servidor dev; as duas páginas respondem 200 depois. `launch.json` revertido.

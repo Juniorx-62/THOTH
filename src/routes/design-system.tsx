@@ -18,6 +18,7 @@ import {
   updateTokenSet,
   useTokenSets,
 } from '~/data/stores/token-sets'
+import { DesignOverview } from '~/features/design-system/DesignOverview'
 import { AppearanceEditor, ColorsEditor, SpacingEditor, TypographyEditor } from '~/features/design-system/editors'
 import { TokenPreview } from '~/features/design-system/TokenPreview'
 import { downloadFile } from '~/lib/utils'
@@ -171,6 +172,8 @@ function Studio() {
           </div>
         </div>
       </div>
+
+      <DesignOverview set={set} theme={editTheme} />
 
       <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
         <div className="min-w-0">

@@ -27,23 +27,35 @@ import { Reveal } from './Reveal'
 
 /* ------------------------------------------------------------ áreas */
 
-interface Area {
-  to: string
-  icon: IconSvgElement
-  title: string
-  text: string
-  count?: number | null
-  unit?: string
+const tileBase =
+  'group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+
+function TileHead({ icon, title, count, unit, big }: { icon: IconSvgElement; title: string; count?: number | null; unit?: string; big?: boolean }) {
+  return (
+    <span className="flex items-center justify-between gap-3">
+      <span className="flex items-center gap-2.5">
+        <span className="grid size-8 place-items-center rounded-md border border-border-strong text-fg-muted transition-colors group-hover:border-primary group-hover:text-primary-emphasis">
+          <HugeiconsIcon icon={icon} className="size-4" aria-hidden />
+        </span>
+        <span className={cn('font-display text-fg', big ? 'text-3xl' : 'text-2xl')}>{title}</span>
+      </span>
+      {count !== undefined &&
+        (count === null ? (
+          <Skeleton width={56} height={18} />
+        ) : (
+          <span className="font-mono text-xs text-fg-subtle tabular-nums">
+            {count} {unit}
+          </span>
+        ))}
+    </span>
+  )
 }
 
-/** Every area of the lab, in plain words, with real counts. */
+/** Every area of the lab: four featured blocks and a quiet row for the tools. */
 export function Areas() {
   const { data: refs, status } = useReferences()
-  const areas: Area[] = [
-    { to: '/components', icon: ComponentIcon, title: 'Componentes', text: 'Peças de interface em React, com o código-fonte e uma área para testar propriedades.', count: catalog.components.length, unit: 'componentes' },
-    { to: '/kit', icon: HtmlFile01Icon, title: 'Kit HTML', text: 'Componentes em HTML, CSS e JavaScript puro, para qualquer site, sem instalar nada.', count: catalog.kit.length, unit: 'componentes' },
-    { to: '/animations', icon: Motion02Icon, title: 'Animações', text: 'Efeitos de entrada, clique, carregamento e texto, com duração e curva ajustáveis.', count: catalog.animations.length, unit: 'animações' },
-    { to: '/layouts', icon: LayoutTemplateIcon, title: 'Modelos de tela', text: 'Telas completas e seções de site: painéis, login, pagamento, destaques, rodapés.', count: catalog.layouts.length, unit: 'telas' },
+  const theme = useResolvedTheme()
+  const tools: { to: string; icon: IconSvgElement; title: string; text: string; count?: number | null; unit?: string }[] = [
     { to: '/guides', icon: BookOpen01Icon, title: 'Guias', text: 'Como combinar componentes em situações reais, com exemplos ao vivo.', count: guides.length, unit: 'guias' },
     { to: '/code', icon: SourceCodeIcon, title: 'Editor de código', text: 'Escreva HTML, CSS, JavaScript ou React e veja o resultado na hora.' },
     { to: '/design-system', icon: PaintBoardIcon, title: 'Sistema de design', text: 'Mude cores, fontes e espaçamentos, confira o contraste e exporte.' },
@@ -51,43 +63,78 @@ export function Areas() {
   ]
   return (
     <section aria-labelledby="areas-title">
-      <div className="mb-6 flex max-w-2xl flex-col gap-2">
+      <div className="mb-8 flex max-w-2xl flex-col gap-3">
         <span className="inscription text-fg-subtle">O que tem aqui</span>
-        <h2 id="areas-title" className="text-xl font-semibold tracking-tight text-fg">
-          Tudo o que você precisa para montar uma interface
+        <h2 id="areas-title" className="font-display text-4xl text-balance text-fg sm:text-5xl">
+          Tudo para montar uma interface, do botão à tela inteira
         </h2>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {areas.map((a, i) => (
-          <Reveal key={a.to} delay={(i % 4) * 60}>
-            <Link
-              to={a.to}
-              className="group flex h-full flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-[var(--shadow-highlight)] transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              <span className="flex items-center justify-between">
-                <span className="grid size-9 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted transition-colors group-hover:text-fg">
-                  <HugeiconsIcon icon={a.icon} className="size-4" aria-hidden />
+
+      <div className="grid gap-3 lg:grid-cols-4">
+        <Reveal className="lg:col-span-2 lg:row-span-2">
+          <Link to="/components" className={cn(tileBase, 'h-full gap-6 p-6')}>
+            <TileHead icon={ComponentIcon} title="Componentes" count={catalog.components.length} unit="componentes" big />
+            <span className="max-w-md text-base text-fg-muted">Peças de interface em React, com o código-fonte e uma área para testar propriedades, variantes e estados.</span>
+            <span aria-hidden className="pointer-events-none mt-auto flex flex-col gap-4 rounded-xl border border-border bg-background-subtle p-5">
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-fg">Publicar</span>
+                <span className="inline-flex h-9 items-center rounded-md border border-border bg-secondary px-4 text-sm text-secondary-fg">Cancelar</span>
+                <span className="inline-flex h-9 items-center rounded-md border border-border-strong px-4 text-sm text-fg">Detalhes</span>
+              </span>
+              <span className="flex h-10 items-center rounded-md border border-border-strong bg-surface px-3 text-sm text-fg-subtle">Buscar peças…</span>
+              <span className="flex flex-wrap gap-2">
+                <span className="inline-flex h-6 items-center rounded-sm bg-primary/15 px-2 text-xs text-primary-emphasis">Testado</span>
+                <span className="inline-flex h-6 items-center rounded-sm bg-muted px-2 text-xs text-fg-muted">Cadastrado</span>
+                <span className="inline-flex h-6 items-center rounded-sm bg-accent/15 px-2 text-xs text-accent">Seleção</span>
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1 text-sm text-fg-muted group-hover:text-fg">
+              Abrir <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" aria-hidden />
+            </span>
+          </Link>
+        </Reveal>
+
+        <Reveal delay={60}>
+          <Link to="/kit" className={cn(tileBase, 'h-full gap-4 p-5')}>
+            <TileHead icon={HtmlFile01Icon} title="Kit HTML" count={catalog.kit.length} unit="peças" />
+            <img src={`/kit/thumbs/tpl-dashboard-${theme === 'light' ? 'light' : 'dark'}.webp`} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-lg border border-border object-cover" />
+            <span className="text-sm text-fg-muted">HTML, CSS e JavaScript puros, para qualquer site, sem instalar nada.</span>
+          </Link>
+        </Reveal>
+
+        <Reveal delay={120}>
+          <Link to="/animations" className={cn(tileBase, 'h-full gap-4 p-5')}>
+            <TileHead icon={Motion02Icon} title="Animações" count={catalog.animations.length} unit="efeitos" />
+            <img src={`/animations/thumbs/aurora-shader-${theme === 'light' ? 'light' : 'dark'}.webp`} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-lg border border-border object-cover" />
+            <span className="text-sm text-fg-muted">Entrada, clique, fundos e texto, com duração e curva ajustáveis.</span>
+          </Link>
+        </Reveal>
+
+        <Reveal delay={180} className="lg:col-span-2">
+          <Link to="/layouts" className={cn(tileBase, 'h-full gap-4 p-5')}>
+            <TileHead icon={LayoutTemplateIcon} title="Modelos de tela" count={catalog.layouts.length} unit="telas" />
+            <span className="max-w-lg text-sm text-fg-muted">Telas completas e seções de site, prontas para adaptar: painéis, login, pagamento, destaques e rodapés.</span>
+            <span aria-hidden className="mt-auto flex flex-wrap gap-2">
+              {['Painéis', 'Entrar e cadastrar', 'Pagamento', 'Destaques', 'Rodapés', 'Perfil'].map((t) => (
+                <span key={t} className="inline-flex h-7 items-center rounded-full border border-border-strong px-3 text-xs text-fg-muted">
+                  {t}
                 </span>
-                {a.count !== undefined &&
-                  (a.count === null ? (
-                    <Skeleton width={56} height={18} />
-                  ) : (
-                    <span className="font-mono text-xs text-fg-subtle tabular-nums">
-                      {a.count} {a.unit}
-                    </span>
-                  ))}
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-md font-medium text-fg">{a.title}</span>
-                <span className="text-sm text-fg-muted">{a.text}</span>
-              </span>
-              <span className="mt-auto inline-flex items-center gap-1 text-xs text-fg-subtle group-hover:text-fg">
-                Abrir <HugeiconsIcon icon={ArrowRight02Icon} className="size-3" aria-hidden />
-              </span>
-            </Link>
-          </Reveal>
-        ))}
+              ))}
+            </span>
+          </Link>
+        </Reveal>
       </div>
+
+      <ul className="m-0 mt-3 grid list-none overflow-hidden rounded-2xl border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 1 }}>
+        {tools.map((a) => (
+          <li key={a.to} className="bg-surface">
+            <Link to={a.to} className="group flex h-full flex-col gap-2 p-5 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
+              <TileHead icon={a.icon} title={a.title} count={a.count} unit={a.unit} />
+              <span className="text-sm text-fg-muted">{a.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

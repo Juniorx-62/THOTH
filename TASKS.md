@@ -40,3 +40,10 @@ Prioridade P0 a P3. Decisões ficam em `docs/DECISIONS/` (ADRs).
 
 - [x] Animações: galeria devolvida a 165 cartões e 8 fundos restaurados (ADR 0018)
 - [ ] Reexecutar QA de componentes e animações com a árvore estável (P1)
+
+## Telas (25/11, noite)
+- [x] Início: nova composição e áreas em blocos (a validar)
+- [x] Sistema de design: visão geral no topo (a validar)
+- [ ] Rodar `verify`, conferir no navegador e ajustar a composição do início em 1024 a 1920 px (P1)
+- [ ] Reexecutar QA de componentes e animações com a árvore parada (P1)
+- [ ] Decidir com o usuário: restaurar as 20 peças de 22/11; esconder as famílias da galeria (P2)

@@ -75,3 +75,9 @@
 
 ## 2026-11-25 (19)
 - **Reclamação do usuário:** tinha 150+ animações e ficou com 11. Causa: as consolidações em famílias (24/11) tiraram os membros do catálogo; 146 ainda existiam dentro das famílias e 8 foram removidos. Corrigido: cada efeito é peça própria de novo, famílias como extras, 8 fundos restaurados (ADR 0018). Galeria: 165 cartões, menu "165", sem erro de console. QA de componentes e animações precisa rodar de novo (árvore estável).
+
+## 2026-11-25 (20)
+- **Pedido:** melhorar as interfaces, principalmente o início ("não tem cara de site premium") e o Sistema de design.
+- **Feito (não commitado até este checkpoint):** novo `HomeHero` (manchete maior, números em fileira, composição de 3 cartões sobrepostos: código, perfil/publicação, tokens), `Areas` em blocos com miniaturas reais, `DesignOverview` no topo do Sistema de design (conjunto ativo, paleta, contraste AA calculado, tipografia, cantos e estados).
+- **Estado:** compila (`tsc`); `verify` ainda não rodado depois destas mudanças; sem validação visual (leitura de imagem bloqueada).
+- **Links dos artefatos publicados:** identidade (validação) https://claude.ai/artifact/X94rsbzCqK4iVvNS56XcyU · todas as identidades https://claude.ai/artifact/VJXtqMmvKGEELEwBcqLk15 · UI Lab https://claude.ai/artifact/BTpyyKoBVHCiomBPqczY26. Geradores: `docs/identity/quadro/`, `docs/identity/todas/`, `docs/identity/ui-lab/`.

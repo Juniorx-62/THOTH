@@ -115,3 +115,7 @@
 - **QA completo em 4 fatias** (componentes 505 verificações, animações 825). Falhas reais: `pull-to-refresh` prendia a roda (corrigido); `signature-pad` tem canvas vazio de propósito (exceção no teste). O resto era 500 e tempo esgotado causados pela carga (e por um segundo QA que ficou rodando em duplicata); reconferido isolado: componentes 40 verificações e animações 160, nenhum problema.
 - **Status "testada" nos 101 componentes** (critério automático, não é "validada"). `/docs`, `/prompts`, passo a passo por peça, Página de documentação (tela), filtro por status em Recuperados.
 - Não feito de propósito: peças muito específicas do bencho (sound, drag-ball, folding-bill, asset-swap, action-node, todo-tower, liq-create); recodificar o vídeo de 47 MB (sem ffmpeg); trocar fotos (não posso ver).
+
+## 2026-11-26 (29)
+- **Organização do site:** menu em quatro grupos por intenção (ADR 0019), página inicial lendo a mesma lista, trilhas e rótulos alinhados, teste de consistência (`navigation.test.ts`, com mutação conferida); inicial sem rolagem lateral no celular.
+- **7 peças restantes do bencho** (volume, bola arrastável, troca, conta dobrável, nó de ação, pilha de tarefas, botão de criar): QA no navegador limpo, inspetor sem erros, status "testada" (108 de 108). Defeito achado e corrigido: bola arrastável lia posição de um render antigo ao soltar.

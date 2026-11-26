@@ -21,6 +21,7 @@ Pacote `catalog` de 1,9 MB; `public/` com 76 MB; telas e tema claro mal verifica
 `npm run verify`: aprovado em 26/11 nas 9 etapas, depois do merge de `trabalho/telas-e-movimento` (commit 0c8da68). QA: 86 componentes e 165 animações, 1255 verificações, 3 falhas (500 do dev server; radar-chart e grid-distortion respondem 200 depois). Navegador: só início e Componentes.
 
 ## Próximo passo exato
-1. Push do ramo e, com o `verify` e o build passando, integrar na `main` (a Vercel publica a cada push na `main`).
-2. Depois: avaliação individual de animações, telas e Kit; peças específicas do bencho; recodificar o vídeo do Kit quando houver `ffmpeg`.
-Decisões tomadas (sem pergunta): as 20 peças de 22/11 continuam arquivadas (foram consolidadas por repetirem outras); as famílias de efeitos continuam como extras na galeria (ADR 0018).
+1. Avaliação individual de animações, telas e Kit (só os componentes foram avaliados: 108 testados pelo critério automático).
+2. Recodificar o vídeo de 47 MB do Kit quando houver `ffmpeg` (`docs/audits/PESO.md`); trocar as fotos de pessoas e roupas (preciso ver as imagens).
+3. Olhar do usuário nas telas (nada foi visto, só medido).
+Decisões tomadas (sem pergunta): as 20 peças de 22/11 continuam arquivadas; as famílias de efeitos seguem como extras (ADR 0018); menu em quatro grupos por intenção (ADR 0019).

@@ -11,6 +11,10 @@ import { contextMeterDefinition } from './context-meter/definition'
 import { timeScrubberDefinition } from './time-scrubber/definition'
 import { labelInputDefinition } from './label-input/definition'
 import { stepPlayerDefinition } from './step-player/definition'
+import { signaturePadDefinition } from './signature-pad/definition'
+import { aspectFrameDefinition } from './aspect-frame/definition'
+import { checklistDefinition } from './checklist/definition'
+import { voiceNoteDefinition } from './voice-note/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
 
@@ -33,6 +37,10 @@ export const extraForms: ComponentDefinition<any>[] = [
   timeScrubberDefinition,
   labelInputDefinition,
   stepPlayerDefinition,
+  signaturePadDefinition,
+  aspectFrameDefinition,
+  checklistDefinition,
+  voiceNoteDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
 ]
@@ -92,6 +100,50 @@ import { StepPlayer } from './StepPlayer'`,
       </div>`,
     `  const passos = [{ title: 'Conta', description: 'Crie o acesso.' }, { title: 'Equipe' }, { title: 'Publicar' }]
   const [passo, setPasso] = useState<number>(0)
+  const [tocando, setTocando] = useState<boolean>(false)`,
+  ),
+  'signature-pad': wrap(
+    `import { useState } from 'react'
+import { SignaturePad } from './SignaturePad'`,
+    `      <div className="w-full max-w-sm">
+        <SignaturePad onChange={setAssinatura} />
+        <p className="mt-2 text-xs">{assinatura ? 'Assinatura pronta.' : 'Nenhuma assinatura ainda.'}</p>
+      </div>`,
+    `  const [assinatura, setAssinatura] = useState<string | null>(null)`,
+  ),
+  'aspect-frame': wrap(
+    `import { AspectFrame } from './AspectFrame'`,
+    `      <div className="w-full max-w-sm">
+        <AspectFrame ratio="16:9" caption="16:9">
+          <div className="size-full bg-primary/20" />
+        </AspectFrame>
+      </div>`,
+    ``,
+  ),
+  'checklist': wrap(
+    `import { useState } from 'react'
+import { Checklist } from './Checklist'`,
+    `      <div className="w-full max-w-sm">
+        <Checklist
+          title="Primeiros passos"
+          items={itens}
+          onToggle={(id) => setItens((l) => l.map((i) => (i.id === id ? { ...i, done: !i.done } : i)))}
+        />
+      </div>`,
+    `  const [itens, setItens] = useState([
+    { id: 'a', label: 'Confirmar o e-mail', done: true },
+    { id: 'b', label: 'Adicionar a equipe', done: false },
+    { id: 'c', label: 'Publicar o site', done: false },
+  ])`,
+  ),
+  'voice-note': wrap(
+    `import { useState } from 'react'
+import { VoiceNote } from './VoiceNote'`,
+    `      <div className="w-full max-w-sm">
+        <VoiceNote label="mensagem de voz de Ana" waveform={onda} duration={24} position={posicao} playing={tocando} onPlayingChange={setTocando} onSeek={setPosicao} />
+      </div>`,
+    `  const onda = Array.from({ length: 40 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.sin(i * 0.9)))
+  const [posicao, setPosicao] = useState<number>(0)
   const [tocando, setTocando] = useState<boolean>(false)`,
   ),
   'slide-confirm': wrap(

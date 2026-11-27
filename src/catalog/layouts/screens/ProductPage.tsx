@@ -60,7 +60,7 @@ const colors: Array<{ id: ColorId; label: string; hex: string; photos: Photo[] }
     hex: '#f0d3bf',
     photos: [
       photo('areia-frente', 'Frente', 'Camiseta cor de areia estendida sobre fundo branco, vista de frente'),
-      photo('areia-no-corpo', 'No corpo', 'Homem vestindo a camiseta cor de areia, visto de lado'),
+      photo('areia-no-corpo', 'No corpo', 'Homem vestindo a camiseta cor de areia, de frente e de corpo inteiro'),
       photo('areia-barra', 'Barra arredondada', 'Close da barra arredondada da camiseta cor de areia'),
     ],
   },
@@ -70,8 +70,8 @@ const colors: Array<{ id: ColorId; label: string; hex: string; photos: Photo[] }
     hex: '#d3e0cf',
     photos: [
       photo('verde-dobrada', 'Dobrada', 'Camiseta verde-clara dobrada, com ramos de algodão ao lado'),
+      photo('verde-no-corpo', 'No corpo', 'Homem vestindo a camiseta verde-clara, de braços cruzados'),
       photo('verde-algodao', 'Algodão orgânico', 'Ramo de algodão sobre a camiseta verde-clara'),
-      photo('verde-tecido', 'Detalhe do tecido', 'Close do tecido verde-claro, macio e sem estampa'),
     ],
   },
   {
@@ -80,6 +80,7 @@ const colors: Array<{ id: ColorId; label: string; hex: string; photos: Photo[] }
     hex: '#9a8f8e',
     photos: [
       photo('cinza-frente', 'Frente', 'Camiseta cinza mescla estendida sobre fundo branco, vista de frente'),
+      photo('cinza-no-corpo', 'No corpo', 'Homem vestindo a camiseta cinza, com a mão na cabeça'),
       photo('cinza-costas', 'Costas', 'Camiseta cinza mescla estendida sobre fundo branco, vista de costas'),
       photo('cinza-tecido', 'Detalhe do tecido', 'Close do tecido cinza mescla'),
     ],

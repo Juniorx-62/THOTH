@@ -13,13 +13,13 @@ Quatro grupos, pela coisa que a pessoa está fazendo:
 | Geral | Onde estou? | Início, Favoritos |
 | Biblioteca | O que posso levar? | Componentes, Kit HTML, Animações, Modelos de tela |
 | Ferramentas | Onde eu trabalho? | Bancada, Área de testes, Editor de código, Estúdio de shaders, Central de Prompts |
-| Referência | O que eu consulto? | Sistema de design, Guias, Documentação, Inspirações, Recuperados |
+| Referência | O que eu consulto? | Sistema de design, Guias, Inspirações |
 
 - A fonte da verdade é `navGroups` em `src/components/app/navigation.ts`. A barra lateral, a paleta de comandos, o diálogo de atalhos e a busca já liam dali; agora a **página inicial também** (as linhas Ferramentas e Referência saem da mesma lista, com a mesma descrição).
 - O rótulo acima do título de cada página (`eyebrow`) e a trilha de navegação (`staticData.trail`) usam o nome do grupo. Mover um item de grupo exige mudar os três lugares: o menu, a trilha e o rótulo.
 - Os atalhos `g x` não mudam.
 
-**Atualização de 26/11:** a view **Modelos de site** foi removida do menu e do app (duplicava os Modelos de tela, que já trazem as seções de site). O código está em `archive/recuperados/99649b0-2026-11-26/`.
+**Atualizações de 26/11:** saíram do menu e do app as views **Modelos de site** (duplicava os Modelos de tela, que já trazem as seções de site; código em `archive/recuperados/99649b0-2026-11-26/`), **Documentação** e **Recuperados**. As duas últimas serviam só a quem mantém o projeto, que já tem o repositório: a documentação fica em `docs/` e a lista das peças arquivadas em `docs/recovery/`. Critério para toda página nova: precisa ter uma tarefa de quem usa o laboratório para montar interfaces.
 
 ## Alternativas
 - **Manter três grupos e só renomear:** continuaria misturando consulta com trabalho.

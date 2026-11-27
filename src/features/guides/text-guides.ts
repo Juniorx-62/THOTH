@@ -28,7 +28,7 @@ export const textGuides: Record<string, GuideSection[]> = {
         'Cadastrado: existe no catálogo e passa nas conferências automáticas (tipos, camadas, catálogo, exportação). Ninguém olhou o comportamento.',
         'Testado: foi executado no navegador, o comportamento esperado foi observado, os estados relevantes foram vistos, a responsividade foi analisada e os erros conhecidos foram anotados.',
         'Validado: além de testado, atende aos critérios de qualidade do projeto (contraste AA, teclado, movimento reduzido, celular, desempenho e exportação fora do THOTH).',
-        'Substituído ou descontinuado: saiu do catálogo e está em Ferramentas, Recuperados, só como referência histórica. Não use em projeto novo.',
+        'Substituído ou descontinuado: saiu do catálogo; não use em projeto novo.',
       ],
     },
     {
@@ -88,19 +88,6 @@ export const textGuides: Record<string, GuideSection[]> = {
     {
       title: 'Limitações a conhecer',
       items: ['Efeitos com WebGL ou canvas dependem de GPU e podem não rodar em navegadores sem aceleração.', 'Cada demo traz suas notas e parâmetros na própria página da animação.'],
-    },
-  ],
-  'memoria-e-continuidade': [
-    {
-      title: 'Nada some sem deixar rastro',
-      paragraphs: [
-        'Quando uma peça sai do catálogo, o código dela é guardado em archive/recuperados e aparece em Ferramentas, Recuperados, com o motivo e o comando para trazê-la de volta. O código arquivado fica fora do app e do pacote de produção.',
-      ],
-      items: [
-        'npm run verify tem um passo "Exclusões": um arquivo do catálogo que some sem cópia em archive/ reprova.',
-        'Depois de uma remoção intencional, arquive a peça, registre em docs/recovery/INVENTARIO-REMOVIDOS.md e rode node scripts/check-removals.mjs --write.',
-        'npm run recovery:index atualiza a lista exibida na página Recuperados.',
-      ],
     },
   ],
 }

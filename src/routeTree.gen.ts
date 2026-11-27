@@ -13,12 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BenchRouteImport } from './routes/bench'
 import { Route as CodeRouteImport } from './routes/code'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
-import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PromptsRouteImport } from './routes/prompts'
-import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -57,11 +55,6 @@ const DesignSystemRoute = DesignSystemRouteImport.update({
   path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FavoritesRoute = FavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
@@ -80,11 +73,6 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const PromptsRoute = PromptsRouteImport.update({
   id: '/prompts',
   path: '/prompts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecoveryRoute = RecoveryRouteImport.update({
-  id: '/recovery',
-  path: '/recovery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -178,12 +166,10 @@ export interface FileRoutesByFullPath {
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
-  '/docs': typeof DocsRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/prompts': typeof PromptsRoute
-  '/recovery': typeof RecoveryRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -207,12 +193,10 @@ export interface FileRoutesByTo {
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
-  '/docs': typeof DocsRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/prompts': typeof PromptsRoute
-  '/recovery': typeof RecoveryRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -237,12 +221,10 @@ export interface FileRoutesById {
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
   '/design-system': typeof DesignSystemRoute
-  '/docs': typeof DocsRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/prompts': typeof PromptsRoute
-  '/recovery': typeof RecoveryRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -268,12 +250,10 @@ export interface FileRouteTypes {
     | '/bench'
     | '/code'
     | '/design-system'
-    | '/docs'
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
     | '/prompts'
-    | '/recovery'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
@@ -297,12 +277,10 @@ export interface FileRouteTypes {
     | '/bench'
     | '/code'
     | '/design-system'
-    | '/docs'
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
     | '/prompts'
-    | '/recovery'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
@@ -326,12 +304,10 @@ export interface FileRouteTypes {
     | '/bench'
     | '/code'
     | '/design-system'
-    | '/docs'
     | '/favorites'
     | '/inspiration'
     | '/llms.txt'
     | '/prompts'
-    | '/recovery'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
@@ -356,12 +332,10 @@ export interface RootRouteChildren {
   BenchRoute: typeof BenchRoute
   CodeRoute: typeof CodeRoute
   DesignSystemRoute: typeof DesignSystemRoute
-  DocsRoute: typeof DocsRoute
   FavoritesRoute: typeof FavoritesRoute
   InspirationRoute: typeof InspirationRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PromptsRoute: typeof PromptsRoute
-  RecoveryRoute: typeof RecoveryRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -411,13 +385,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/favorites': {
       id: '/favorites'
       path: '/favorites'
@@ -444,13 +411,6 @@ declare module '@tanstack/react-router' {
       path: '/prompts'
       fullPath: '/prompts'
       preLoaderRoute: typeof PromptsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/recovery': {
-      id: '/recovery'
-      path: '/recovery'
-      fullPath: '/recovery'
-      preLoaderRoute: typeof RecoveryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -580,12 +540,10 @@ const rootRouteChildren: RootRouteChildren = {
   BenchRoute: BenchRoute,
   CodeRoute: CodeRoute,
   DesignSystemRoute: DesignSystemRoute,
-  DocsRoute: DocsRoute,
   FavoritesRoute: FavoritesRoute,
   InspirationRoute: InspirationRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PromptsRoute: PromptsRoute,
-  RecoveryRoute: RecoveryRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -1,6 +1,4 @@
 import {
-  Archive01Icon,
-  Book02Icon,
   BookOpen01Icon,
   MagicWand01Icon,
   DashboardSquare01Icon,
@@ -72,9 +70,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { id: 'design-system', label: 'Sistema de design', to: '/design-system', icon: PaintBoardIcon, shortcut: 'g s', description: 'Cores, fontes, espaçamentos, cantos e sombras' },
       { id: 'guides', label: 'Guias', to: '/guides', icon: BookOpen01Icon, shortcut: 'g u', description: 'Como combinar componentes, com exemplos ao vivo' },
-      { id: 'docs', label: 'Documentação', to: '/docs', icon: Book02Icon, shortcut: 'g o', description: 'A documentação do projeto, com busca' },
       { id: 'inspiration', label: 'Inspirações', to: '/inspiration', icon: Idea01Icon, shortcut: 'g i', description: 'Sites e referências que você salvou' },
-      { id: 'recovery', label: 'Recuperados', to: '/recovery', icon: Archive01Icon, shortcut: 'g r', description: 'Peças removidas do catálogo, guardadas como referência' },
     ],
   },
 ]

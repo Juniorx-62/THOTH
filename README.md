@@ -53,8 +53,6 @@ Cada peça tem prévia ao vivo, explica o uso e a acessibilidade e mostra o cód
 | Bancada | `/bench` | Mesa para juntar peças vivas lado a lado: arrastar, travar no lugar, ampliar e guardar no navegador |
 | Estúdio de shaders | `/studio` | Criação de degradês e shaders com prévia ao vivo e teste dentro de um site |
 | Central de Prompts | `/prompts` | Modelos de prompt com variáveis, prévia, cópia e versões salvas no navegador |
-| Documentação | `/docs` | A documentação do projeto com busca e leitor |
-| Recuperados | `/recovery` | Peças que saíram do catálogo, com o motivo e o comando para trazê-las de volta |
 | Editor de código | `/code` | CodeMirror com vários arquivos, console e execução isolada. HTML, CSS e JS rodam offline; React e TSX rodam pelo esm.sh |
 | Sistema de design | `/design-system` | Cores (com contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com exportação em CSS ou JSON |
 | Inspirações | `/inspiration` | Referências com link, imagem, categoria, etiquetas e notas, com busca, filtros e grade ou lista. Colar ou soltar um link ou uma imagem abre o formulário já preenchido |

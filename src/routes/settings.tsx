@@ -217,7 +217,7 @@ function SettingsPage() {
           <ThothLogo size={28} />
           <p className="text-sm text-fg-muted">
             Versão 0.1.0 · React 19 · TanStack Start · Tailwind CSS 4 · Motion. Os arquivos e as regras da marca ficam em <code className="font-mono text-xs">/brand</code>; a documentação do
-            projeto, em <code className="font-mono text-xs">README.md</code> e <code className="font-mono text-xs">/docs</code>.
+            projeto, em <code className="font-mono text-xs">README.md</code> e na pasta <code className="font-mono text-xs">docs</code> do repositório.
           </p>
         </div>
       </Section>

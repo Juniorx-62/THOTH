@@ -3,7 +3,7 @@
  * catalogue. Metadata only; the pages live in src/features/guides.
  */
 export interface Guide {
-  id: 'use-in-project' | 'feedback-hierarchy' | 'data-states' | 'avaliar-uma-peca' | 'animacoes-css-waapi-motion' | 'memoria-e-continuidade'
+  id: 'use-in-project' | 'feedback-hierarchy' | 'data-states' | 'avaliar-uma-peca' | 'animacoes-css-waapi-motion'
   title: string
   summary: string
   tags: string[]
@@ -52,13 +52,6 @@ export const guides: Guide[] = [
     summary: 'Quando usar cada tecnologia, o que cada parâmetro muda, o que é seguro animar, movimento reduzido e limitações.',
     tags: ['animações', 'CSS', 'Motion', 'desempenho', 'movimento reduzido'],
     addedAt: '2026-11-25T20:10:00Z',
-  },
-  {
-    id: 'memoria-e-continuidade',
-    title: 'Memória do laboratório: peças removidas',
-    summary: 'Como o THOTH guarda o que sai do catálogo e evita exclusões silenciosas.',
-    tags: ['recuperados', 'histórico', 'governança'],
-    addedAt: '2026-11-25T20:20:00Z',
   },
 ]
 

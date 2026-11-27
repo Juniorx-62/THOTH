@@ -43,8 +43,6 @@ Abra <http://localhost:3000>. Se a porta estiver ocupada (outra sessão, outro s
 | `npm run check:catalog` · `check:deps` · `check:brand` | Partes do `verify`, avulsas |
 | `npm run check:pages` · `check:exports` · `check:seo` | Verificações lentas ([TESTING.md](TESTING.md)) |
 | `npm run check:contrast` · `check:photos` · `check:snippets` · `check:removals` | Partes do `verify`, avulsas: contraste AA da marca, fotos de `public/fotos`, exemplos de uso contra os componentes reais e exclusões silenciosas no catálogo |
-| `npm run docs:index` | Regenera o índice da página Documentação (`src/features/docs/docs-index.json`) depois de criar, renomear ou mudar o título ou o primeiro parágrafo de um documento em `docs/`. O `verify` reprova se estiver desatualizado |
-| `npm run recovery:index` | Regenera a lista da página Recuperados a partir de `archive/recuperados` |
 | `npm run animations:thumbs [ids]` | Miniaturas das animações nos dois temas |
 | `npm run icons` | Gera os ícones em PNG e o `favicon.ico` a partir de `brand/geometry.ts` |
 | `node scripts/evaluate-pieces.mjs` | Junta o inspetor de contratos e o QA no navegador e grava o status de cada componente (`src/features/library/piece-status.json`) |

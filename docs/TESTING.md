@@ -51,4 +51,4 @@ Enquanto a validação nova não chega, o painel da peça mostra **Validação d
 ## O que nada aqui cobre
 
 - Leitor de tela real, Safari e Firefox, aparelhos físicos (a auditoria de elementos registra o que ficou para eles).
-- Regressão visual por comparação de imagens: as auditorias com capturas (`docs/audits/`, `docs/history/`) cumprem esse papel quando há uma rodada de revisão.
+- Regressão visual por comparação de imagens: não há. As verificações cobrem console, rolagem lateral, canvas liso e acessibilidade, não a aparência.

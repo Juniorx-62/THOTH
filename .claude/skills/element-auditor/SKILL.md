@@ -44,7 +44,7 @@ Pulou um passo (sem internet, navegador ocupado, porta indisponível)? Registre 
 
 ## Prioridades e veredito
 
-Mesma escala das auditorias em `docs/` (`docs/history/auditoria-geral-02.md`):
+Escala de prioridades:
 
 | Prioridade | Quando |
 | --- | --- |

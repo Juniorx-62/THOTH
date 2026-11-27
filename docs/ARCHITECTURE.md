@@ -217,9 +217,7 @@ Os componentes usam classes de token (`bg-surface`, `text-fg`, `h-control-md`, `
 
 ### Copiar prompt e a aba "Prompt para IA"
 
-Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Kit HTML, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`; os **modelos de site** usam `site-prompt.ts`.
-
-**Modelos de site: um botão só.** O prompt traz o site inteiro (objetivo, mapa de páginas, direção visual, requisitos, checklist) e detalha a **página aberta**, que o texto indica pelo nome ("Página tratada neste prompt"). Nos modelos de uma página só, página e site são a mesma coisa; num site com várias páginas, abra a página e copie de novo. Nos sites autorais o texto traz a especificação escrita à mão (cores, estrutura, textos, movimento) e as imagens usadas, lidas do código do site.
+Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Kit HTML, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`.
 
 `scripts/check-prompts.mjs` gera e confere o texto de todos os itens (seções obrigatórias, nenhum placeholder, nenhum caminho local); `--dump=pasta` grava os textos para leitura.
 

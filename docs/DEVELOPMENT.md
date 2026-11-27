@@ -42,6 +42,13 @@ Abra <http://localhost:3000>. Se a porta estiver ocupada (outra sessão, outro s
 | `npm run kit:thumbs [ids]` | Miniaturas do Kit HTML nos dois temas |
 | `npm run check:catalog` · `check:deps` · `check:brand` | Partes do `verify`, avulsas |
 | `npm run check:pages` · `check:exports` · `check:seo` | Verificações lentas ([TESTING.md](TESTING.md)) |
+| `npm run check:contrast` · `check:photos` · `check:snippets` · `check:removals` | Partes do `verify`, avulsas: contraste AA da marca, fotos de `public/fotos`, exemplos de uso contra os componentes reais e exclusões silenciosas no catálogo |
+| `npm run docs:index` | Regenera o índice da página Documentação (`src/features/docs/docs-index.json`) depois de criar, renomear ou mudar o título ou o primeiro parágrafo de um documento em `docs/`. O `verify` reprova se estiver desatualizado |
+| `npm run recovery:index` | Regenera a lista da página Recuperados a partir de `archive/recuperados` |
+| `npm run animations:thumbs [ids]` | Miniaturas das animações nos dois temas |
+| `npm run icons` | Gera os ícones em PNG e o `favicon.ico` a partir de `brand/geometry.ts` |
+| `node scripts/evaluate-pieces.mjs` | Junta o inspetor de contratos e o QA no navegador e grava o status de cada componente (`src/features/library/piece-status.json`) |
+| `node scripts/qa-shards.mjs <components ou animations> <fatias>` | QA no navegador em fatias paralelas (o `check:pieces` dividido em vários Chromes) |
 | `node scripts/migrate-icons.mjs [caminhos]` | Troca imports do `lucide-react` pelo Hugeicons (código trazido de fora) |
 
 `bun run <script>` também funciona para todos eles.
@@ -53,6 +60,8 @@ Abra <http://localhost:3000>. Se a porta estiver ocupada (outra sessão, outro s
 | `VITE_SITE_URL` | Endereço público usado no canonical, no sitemap e no Open Graph (padrão: `https://thoth-lab.vercel.app`) |
 | `PORT` | Porta do `npm run start` |
 | `CHROME_PATH` | Chrome ou Edge fora do lugar padrão |
+
+O arquivo [`.env.example`](../.env.example) lista essas variáveis. Nenhuma é obrigatória: sem arquivo `.env`, o projeto roda com os padrões acima.
 
 ## Publicação
 

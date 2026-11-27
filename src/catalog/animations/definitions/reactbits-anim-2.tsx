@@ -10,7 +10,7 @@ import { LogoLoop } from '../interactive/LogoLoop'
 
 /*
  * Second batch of effects inspired by the free React Bits catalogue
- * (see docs/referencias-reactbits.md). As before, none of its code was read
+ * (see docs/ORIGEM-DAS-PECAS.md). As before, none of its code was read
  * or used: each effect was rebuilt from what its demo does.
  */
 

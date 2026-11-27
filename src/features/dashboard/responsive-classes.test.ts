@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 
-// Regressão F10-01 e F10-02 (auditoria integral, Playwright): ver docs/audits/auditoria-integral/frentes/F10-F11-thoth-telas.md
+// Regressão: as classes de responsividade da página inicial seguem a largura do contêiner, não a da janela.
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8')
 
 describe('classes de responsividade e alvo de toque', () => {

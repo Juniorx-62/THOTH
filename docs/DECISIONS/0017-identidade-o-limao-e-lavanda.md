@@ -3,7 +3,7 @@
 Data: 2026-11-25. Status: aceita. Substitui a 0016.
 
 ## Contexto
-Depois de ver a L aplicada, o usuário voltou ao quadro das identidades e escolheu a **O · Limão e lavanda** (limão, carvão e lavanda elétrica), derivada de uma das suas referências.
+Depois de ver a L aplicada, a escolha mudou para a **O · Limão e lavanda** (limão, carvão e lavanda elétrica), derivada de uma das suas referências.
 
 ## Decisão
 Uma identidade, nos tokens do site (`brand/tokens/source.ts`):
@@ -17,7 +17,7 @@ Uma identidade, nos tokens do site (`brand/tokens/source.ts`):
 - Contraste AA conferido nos dois temas por `npm run check:contrast` (parte do `verify`).
 
 ## Alternativas
-As outras 19, em especial a L (escolhida e aplicada antes, nesta mesma sessão): registradas em `docs/identity/` e nos artefatos, fora do app.
+As outras 19, em especial a L (aplicada antes): não mantidas no repositório (o histórico do Git guarda a exploração).
 
 ## Riscos conhecidos
 - Limão como cor de ação sobre fundo claro é o ponto mais frágil: depende do contorno do botão e do texto escuro; links e seleção usam a mostarda e a lavanda.

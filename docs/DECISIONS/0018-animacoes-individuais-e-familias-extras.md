@@ -3,7 +3,7 @@
 Data: 2026-11-25. Status: aceita. Corrige o efeito das consolidações de 24/11 (ADR 0010 e commits `c983988`, `28821a0`, `f01ea1c`).
 
 ## Contexto
-Até 23/11 a galeria de Animações tinha **154** peças, cada uma com cartão, prévia, parâmetros e código. As consolidações de 24/11 colocaram os membros dentro de famílias e **tiraram os membros do catálogo** (154, depois 133, 71 e, por fim, 11 entradas). As animações continuavam existindo, mas só dentro de 11 cartões. O usuário apontou a perda: tinha mais de 150 e ficou com 11.
+Até 23/11 a galeria de Animações tinha **154** peças, cada uma com cartão, prévia, parâmetros e código. As consolidações de 24/11 colocaram os membros dentro de famílias e **tiraram os membros do catálogo** (154, depois 133, 71 e, por fim, 11 entradas). As animações continuavam existindo, mas só dentro de 11 cartões. A perda foi notada: eram mais de 150 e restaram 11.
 
 ## Decisão
 - Cada efeito volta a ser uma peça própria no catálogo (cartão, página, parâmetros, código, miniatura, URL).

@@ -5,17 +5,14 @@ Laboratório de front-end: biblioteca de componentes React, Kit HTML, animaçõe
 ## Arquitetura essencial
 React 19 + TanStack Start (SSR) + Tailwind 4 + Motion. Catálogo como código em `src/catalog`. Camadas aplicadas por `check:deps`: `data/` importa só `data/`, `lib/`, `brand/`; `catalog/` não importa `features/`, `components/`, `data/`, `routes/`. Detalhes em `docs/ARCHITECTURE.md` e `docs/DECISIONS/`.
 
-## Regras inegociáveis
-- Nada de comando destrutivo (reset, clean, checkout destrutivo) nem remoção de peça sem arquivar em `archive/` e registrar em `docs/recovery/INVENTARIO-REMOVIDOS.md`.
-- Sem commit/push sem autorização. Sem biblioteca nova sem necessidade. Nunca marcar algo como testado/validado sem evidência de execução.
+## Regras do projeto
+- Nada de comando destrutivo (reset, clean, checkout destrutivo). Para tirar uma peça do catálogo, arquive-a em `archive/` e registre em `docs/recovery/INVENTARIO-REMOVIDOS.md` (o `verify` confere).
+- Sem commit ou push sem autorização. Sem biblioteca nova sem necessidade.
+- Só chame algo de testado ou validado com evidência de execução.
 - Acessibilidade, responsividade e `prefers-reduced-motion` não se sacrificam por estética.
 
 ## Comandos
-`bun install` · `npm run dev` (porta 3000) · `npm run verify` (tipos, testes, camadas, marca, catálogo, exemplos) · `npm run build`.
-
-## Continuidade (leia nesta ordem para retomar)
-1. `git status` 2. `PROJECT_STATE.md` 3. `TASKS.md` 4. `docs/DECISIONS/` 5. último bloco de `SESSION_LOG.md`.
-Procedimento completo: `RECOVERY.md`. Pedido de retomada: "Retome o THOTH do último checkpoint". Atualize esses arquivos durante o trabalho, não só no fim.
+`bun install` · `npm run dev` (porta 3000) · `npm run verify` (tipos, testes, camadas, marca, catálogo, índice da documentação, exemplos de uso) · `npm run build`. A lista completa está em `docs/DEVELOPMENT.md`.
 
 ## Documentação
-`docs/` (arquitetura, convenções, textos, SEO, testes, ADRs), `docs/recovery/` (inventário de removidos), `docs/audits/` (auditorias). Mudanças: `CHANGELOG.md`.
+`docs/` (arquitetura, desenvolvimento, convenções, textos, SEO, testes, decisões, origem das peças) e `docs/recovery/` (inventário das peças removidas). Mudanças: `CHANGELOG.md`. As skills de `.claude/skills/` trazem os fluxos para criar e auditar peças.

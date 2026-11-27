@@ -27,7 +27,7 @@ import { ShapeBlur } from '../interactive/ShapeBlur'
 
 /*
  * WebGL backgrounds inspired by the free React Bits catalogue, "Backgrounds"
- * section (see docs/referencias-reactbits.md). Generated from scratch with
+ * section (see docs/ORIGEM-DAS-PECAS.md). Generated from scratch with
  * our own shaders; none of its code was read or used. Each file is a
  * self-contained component (no libraries): a canvas, a fragment shader and a
  * small frame loop.

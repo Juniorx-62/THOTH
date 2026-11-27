@@ -1,4 +1,0 @@
-130 verificações em 26 peça(s).
-2 problema(s):
- - components/context-menu · dark · desktop: a roda do mouse não rola a página sobre a prévia
- - components/step-player · dark · celular: erro do teste: Tempo esgotado ao avaliar a expressão

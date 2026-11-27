@@ -13,7 +13,7 @@ import { circularText, glitchText, gradientText, strokeText, focusWords, splitFl
 
 /**
  * Text effects inspired by the free React Bits catalogue and rebuilt from
- * scratch for THOTH (see docs/referencias-reactbits.md). Definitions live in
+ * scratch for THOTH (see docs/ORIGEM-DAS-PECAS.md). Definitions live in
  * ./definitions/reactbits-text*.tsx; the copyable components in ./interactive.
  */
 const batch2 = [starBorder, magnetLines, targetCursor, antigravity, logoLoop]

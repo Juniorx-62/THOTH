@@ -1,5 +1,0 @@
-125 verificações em 25 peça(s).
-3 problema(s):
- - components/stepper · light · desktop: console: Failed to load resource: the server responded with a status of 500 (Internal Server Error) http://localhost:3000/components/stepper
- - components/pull-to-refresh · dark · desktop: a roda do mouse não rola a página sobre a prévia
- - components/kanban · light · celular: erro do teste: Tempo esgotado ao avaliar a expressão

@@ -1,6 +1,6 @@
 # 0008 · Itens das auditorias que ficam como estão
 
-Decisões tomadas ao fechar as auditorias de novembro de 2026 ([ARCHITECTURE_REVIEW](../audits/ARCHITECTURE_REVIEW.md) e [ELEMENTS_AUDIT](../audits/ELEMENTS_AUDIT.md)).
+Decisões tomadas ao fechar duas auditorias internas de novembro de 2026 (de arquitetura e de elementos). Os relatórios não são mantidos no repositório; os códigos dos itens (C-05, S-16, Q3…) ficam só como identificação das decisões abaixo.
 
 | Item | Decisão | Por quê |
 | --- | --- | --- |

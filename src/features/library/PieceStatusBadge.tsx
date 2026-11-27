@@ -6,7 +6,7 @@ const statuses = data.pieces as Record<string, Status>
 
 const info: Record<Status, { label: string; tone: 'success' | 'warning' | 'outline'; text: string }> = {
   testada: { label: 'Testada', tone: 'success', text: 'Passou no inspetor de contratos e no QA automático no navegador (3 larguras, 2 temas). Não é o mesmo que validada por uma pessoa.' },
-  'com-pendencia': { label: 'Com pendência', tone: 'warning', text: 'O inspetor de contratos ou o QA no navegador apontou algo. Veja docs/audits/AVALIACAO-PECAS.md.' },
+  'com-pendencia': { label: 'Com pendência', tone: 'warning', text: 'O inspetor de contratos ou o QA no navegador apontou algo. Rode `node scripts/evaluate-pieces.mjs` para ver o motivo.' },
   'nao-avaliada': { label: 'Não avaliada', tone: 'outline', text: 'Entrou depois da última rodada do QA automático.' },
 }
 

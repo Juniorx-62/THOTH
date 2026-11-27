@@ -7,7 +7,7 @@ import { Ballpit } from '../interactive/Ballpit'
 
 /*
  * Canvas 2D backgrounds inspired by the free React Bits catalogue
- * (see docs/referencias-reactbits.md). Rebuilt from scratch; none of its
+ * (see docs/ORIGEM-DAS-PECAS.md). Rebuilt from scratch; none of its
  * code was read or used.
  */
 

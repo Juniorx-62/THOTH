@@ -14,7 +14,7 @@
  * zero problemas no QA (3 larguras x 2 temas: console, rolagem lateral, canvas liso, prévia que prende a roda),
  * e a peça coberta pelo QA. Avisos do inspetor não impedem, mas aparecem.
  *
- * Grava `src/features/library/piece-status.json` (usado na biblioteca) e `docs/audits/AVALIACAO-PECAS.md`.
+ * Grava `src/features/library/piece-status.json` (usado na biblioteca) e imprime, no terminal, as peças com pendência e as não avaliadas.
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -74,21 +74,9 @@ writeFileSync(
   JSON.stringify({ date, criterio: 'automático: inspetor de contratos sem erros e QA no navegador (3 larguras x 2 temas) sem problemas', pieces: Object.fromEntries(Object.entries(pieces).map(([id, p]) => [id, p.status])) }, null, 1) + '\n',
 )
 
-const label = { testada: 'Testada', 'com-pendencia': 'Com pendência', 'nao-avaliada': 'Não avaliada' }
-const rows = Object.entries(pieces)
-  .sort((a, b) => a[1].status.localeCompare(b[1].status) || a[0].localeCompare(b[0]))
-  .map(([id, p]) => `| \`${id}\` | ${p.name} | ${label[p.status]} | ${p.contratos ? `${p.contratos.erros} erro(s), ${p.contratos.avisos} aviso(s)` : '—'} | ${p.qa ? `${p.qa.problemas} problema(s)` : 'não coberta'} | ${p.notas.slice(0, 2).join('; ').replace(/\|/g, '/') || ''} |`)
-writeFileSync(
-  join(ROOT, 'docs/audits/AVALIACAO-PECAS.md'),
-  `# Avaliação individual dos componentes (${date})
-
-**Critério de "testada" (automático):** zero erros no inspetor de contratos, zero problemas no QA no navegador (375, 768 e 1280 px, nos dois temas: console, rolagem lateral, canvas liso, prévia que prende a roda) e a peça ter existido quando o QA começou (commit \`${ref}\`). **Não é "validada":** validar é uma pessoa olhar a peça. Avisos do inspetor não impedem, mas aparecem abaixo.
-
-Resumo: ${count('testada')} testadas · ${count('com-pendencia')} com pendência · ${count('nao-avaliada')} não avaliadas (de ${index.components.length}).
-
-| Id | Nome | Status | Contratos | QA no navegador | Notas |
-|---|---|---|---|---|---|
-${rows.join('\n')}
-`,
-)
+for (const [id, p] of Object.entries(pieces)) {
+  if (p.status === 'testada') continue
+  console.log(`${p.status === 'com-pendencia' ? 'COM PENDÊNCIA' : 'NÃO AVALIADA'} · ${id}`)
+  for (const n of p.notas.slice(0, 4)) console.log(`    ${n}`)
+}
 console.log(`testadas ${count('testada')} · com pendência ${count('com-pendencia')} · não avaliadas ${count('nao-avaliada')} (de ${index.components.length})`)

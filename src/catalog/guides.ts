@@ -55,9 +55,9 @@ export const guides: Guide[] = [
   },
   {
     id: 'memoria-e-continuidade',
-    title: 'Memória do laboratório: peças removidas e retomada',
-    summary: 'Como o THOTH guarda o que sai do catálogo, evita exclusões silenciosas e permite retomar o trabalho de qualquer ponto.',
-    tags: ['recuperados', 'histórico', 'governança', 'continuidade'],
+    title: 'Memória do laboratório: peças removidas',
+    summary: 'Como o THOTH guarda o que sai do catálogo e evita exclusões silenciosas.',
+    tags: ['recuperados', 'histórico', 'governança'],
     addedAt: '2026-11-25T20:20:00Z',
   },
 ]

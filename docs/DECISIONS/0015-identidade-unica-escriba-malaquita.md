@@ -3,7 +3,7 @@
 Data: 2026-11-25. Status: substituída pela 0016. Substitui as 0013 e 0014.
 
 ## Contexto
-O briefing pedia **uma** identidade geral para o site. Entreguei seletores, variantes e um painel de escolha, o que não era o pedido. As referências do usuário (paletas vivas em trios de alto contraste) e as críticas (azul demais, tom único, textura genérica, logo que não seja só uma letra) pedem uma identidade decidida e aplicada.
+O site precisa de **uma** identidade geral, decidida e aplicada, e não de seletores, variantes e um painel de escolha, que foi o que a primeira implementação ofereceu. As referências de paleta (cores vivas em trios de alto contraste) e as críticas ao estado anterior (azul demais, tom único, textura genérica, logo que fosse só uma letra) apontavam nessa direção.
 
 ## Decisão
 Uma identidade, nos tokens do site (`brand/tokens/source.ts`), sem seletor de paleta:
@@ -14,7 +14,7 @@ Uma identidade, nos tokens do site (`brand/tokens/source.ts`), sem seletor de pa
 - Contraste AA conferido nos dois temas por `npm run check:contrast` (parte do `verify`).
 
 ## Alternativas
-As variantes A a L, B01 a B10 e o painel de escolha: removidos do site. Ficam documentados em `docs/identity/` e no UI Lab (`docs/identity/ui-lab/`), fora do app.
+As variantes A a L, B01 a B10 e o painel de escolha: removidos do site. Não são mantidos no repositório (o histórico do Git guarda a exploração).
 
 ## Riscos conhecidos
 - Verde da marca perto do verde de "sucesso": o estado de sucesso sempre vem com texto e ícone, não só cor.

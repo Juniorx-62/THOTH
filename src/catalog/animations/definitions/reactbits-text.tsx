@@ -24,7 +24,7 @@ import { SplitFlap } from '../interactive/SplitFlap'
 
 /*
  * Text effects inspired by the free React Bits catalogue (reactbits.dev,
- * "Text Animations"; see docs/referencias-reactbits.md). Its licence (MIT +
+ * "Text Animations"; see docs/ORIGEM-DAS-PECAS.md). Its licence (MIT +
  * Commons Clause) forbids redistributing the components, even ported, so none
  * of its code was read or used: each effect was rebuilt from scratch from what
  * its public demo does, with THOTH's tokens, texts and accessibility rules.

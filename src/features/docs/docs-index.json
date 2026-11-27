@@ -6,12 +6,6 @@
   "group": "Estado do projeto"
  },
  {
-  "path": "RECOVERY.md",
-  "title": "Como retomar o THOTH",
-  "summary": "Pedido simples numa conversa nova: \"Retome o THOTH do último checkpoint.\"",
-  "group": "Estado do projeto"
- },
- {
   "path": "docs/ADDING_CONTENT.md",
   "title": "Adicionando conteúdo",
   "summary": "O catálogo é código versionado. Cada tipo de item tem um registry: adicionar algo é criar o arquivo e listá-lo. Depois, npm run catalog:index atualiza o índice leve, e a busca global, as contagens, a tela inicial, os fav",
@@ -21,12 +15,6 @@
   "path": "docs/ARCHITECTURE.md",
   "title": "Arquitetura",
   "summary": "",
-  "group": "Visão geral"
- },
- {
-  "path": "docs/CHECKLIST-PEDIDOS.md",
-  "title": "Checklist dos pedidos da sessão (25/11/2026)",
-  "summary": "Legenda: ✅ feito e validado · 🟡 feito em parte ou sem validação completa · ❌ não feito · ⛔ bloqueado ou vetado. \"Validado\" diz como conferi (medição, teste no navegador, cálculo). Onde digo \"não vi\", a leitura de imagem",
   "group": "Visão geral"
  },
  {
@@ -80,7 +68,7 @@
  {
   "path": "docs/DECISIONS/0008-itens-que-ficam-como-estao.md",
   "title": "0008 · Itens das auditorias que ficam como estão",
-  "summary": "Decisões tomadas ao fechar as auditorias de novembro de 2026 ([ARCHITECTUREREVIEW](../audits/ARCHITECTUREREVIEW.md) e [ELEMENTSAUDIT](../audits/ELEMENTSAUDIT.md)).",
+  "summary": "Decisões tomadas ao fechar duas auditorias internas de novembro de 2026 (de arquitetura e de elementos). Os relatórios não são mantidos no repositório; os códigos dos itens (C-05, S-16, Q3…) ficam só como identificação d",
   "group": "Decisões (ADRs)"
  },
  {
@@ -128,7 +116,7 @@
  {
   "path": "docs/DECISIONS/0016-identidade-l-laranja-vivo.md",
   "title": "0016. Identidade do site: L · Laranja vivo",
-  "summary": "Data: 2026-11-25. Status: substituída pela 0017 (o usuário trocou a escolha). Substitui a 0015.",
+  "summary": "Data: 2026-11-25. Status: substituída pela 0017 (a escolha foi trocada). Substitui a 0015.",
   "group": "Decisões (ADRs)"
  },
  {
@@ -162,9 +150,9 @@
   "group": "Visão geral"
  },
  {
-  "path": "docs/PLANO-DE-MELHORIAS.md",
-  "title": "Plano de melhorias: THOTH, Orthos UI e GLYPHOS (novembro de 2026)",
-  "summary": "Resultado de uma pesquisa de referências na web e do que foi decidido para cada projeto. Os números das fontes são autodeclarados (marketing ou blogs), não verificados.",
+  "path": "docs/ORIGEM-DAS-PECAS.md",
+  "title": "Origem das peças inspiradas em outras bibliotecas",
+  "summary": "Algumas peças do catálogo partiram de padrões vistos em bibliotecas públicas. Este documento registra de onde veio a ideia e sob quais condições. Ele existe por atribuição e licença, não como guia de uso dessas bibliotec",
   "group": "Visão geral"
  },
  {
@@ -186,417 +174,9 @@
   "group": "Visão geral"
  },
  {
-  "path": "docs/audits/ARCHITECTURE_REVIEW.md",
-  "title": "Revisão de arquitetura do THOTH",
-  "summary": "Este relatório descreve o commit 358eb34. As entregas de 17 e 18 de novembro executaram o plano da seção 9; o que segue é o estado de cada item.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/AVALIACAO-PECAS.md",
-  "title": "Avaliação individual dos componentes (2026-11-26)",
-  "summary": "Critério de \"testada\" (automático): zero erros no inspetor de contratos, zero problemas no QA no navegador (375, 768 e 1280 px, nos dois temas: console, rolagem lateral, canvas liso, prévia que prende a roda) e a peça te",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/DIAGNOSTICO.md",
-  "title": "Diagnóstico do THOTH (25/11/2026)",
-  "summary": "Registro do diagnóstico entregue no início da sessão e do que mudou desde então. Fonte: leitura do repositório, npm run verify, build e abertura das telas no navegador.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/ELEMENTS_AUDIT.md",
-  "title": "Auditoria dos elementos do THOTH",
-  "summary": "Data: 17/11/2026 · Base: main em 358eb34 (árvore de trabalho limpa no início) · Ambiente: build de produção do HEAD numa cópia isolada, Chrome 157 sem janela (playwright-core 1.66), axe-core 4.14.1 · Larguras: 1920, 1440",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/PESO.md",
-  "title": "Peso do projeto (medido em 26/11/2026)",
-  "summary": "canyon-estrelas-g.jpg (896 KB), casa-lago-g.jpg (719 KB) e baloes-g.jpg (718 KB) são os maiores. Converter para WebP (como o resto do projeto) economizaria cerca de 40% a 60%, mas exige trocar as referências dentro de sr",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/QA-COMPONENTES-2026-11-25.md",
-  "title": "QA no navegador: componentes (25/11/2026)",
-  "summary": "node scripts/check-pieces.mjs components --all: 430 verificações em 86 peças (celular, tablet e computador, tema escuro e claro). Saída bruta em [qa-componentes-2026-11-25.txt](qa-componentes-2026-11-25.txt). 61 problema",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/FILA-DAS-FRENTES.md",
-  "title": "Fila das frentes",
-  "summary": "Plano de delegação da auditoria integral (23/11/2026). No máximo 4 agentes por vez, por causa da memória do notebook. Cada brief segue o mesmo modelo das frentes já lançadas: ler [REGRAS-DAS-FRENTES.md](REGRAS-DAS-FRENTE",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/MELHORIAS-EM-PARALELO.md",
-  "title": "Melhorias em paralelo à auditoria (24/11/2026)",
-  "summary": "Ponto único de registro do trabalho da sessão de melhorias (pesquisa de referências e implementação), para a auditoria integral conferir. Nada aqui foi commitado. Plano completo e referências: [docs/PLANO-DE-MELHORIAS.md",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/PLANO-DE-EXECUCAO.md",
-  "title": "Plano de execução da auditoria integral",
-  "summary": "Substitui a fila de 22/11 ([FILA-DAS-FRENTES.md](FILA-DAS-FRENTES.md)). Escrito em 23/11, às 20:40, depois de três interrupções por limite de uso, um reinício do Windows e quatro agentes que caíram de uma vez no meio do ",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/PROGRESSO.md",
-  "title": "Diário da auditoria integral (THOTH, Orthos UI, GLYPHOS)",
-  "summary": "estado: emandamento execucaoatual: interativa ultimobatimento: 2026-11-23T08:50:00-03:00 retomadas: 1",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/REGRAS-DAS-FRENTES.md",
-  "title": "Regras das frentes da auditoria integral",
-  "summary": "Este arquivo orienta os agentes que executam as frentes da auditoria integral de 23/11/2026. A sessão principal (orquestrador) consolida tudo em [PROGRESSO.md](PROGRESSO.md) e [RELATORIO.md](RELATORIO.md).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/RELATORIO-RESUMO.md",
-  "title": "Auditoria integral: resumo em português simples",
-  "summary": "Feito entre 23 e 24/11/2026. Nada foi commitado. Detalhes técnicos: [RELATORIO.md](RELATORIO.md) e a pasta frentes/.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/RELATORIO.md",
-  "title": "Auditoria integral: THOTH, Orthos UI e GLYPHOS",
-  "summary": "Data: 2026-11-23 (execução autônoma noturna, 01:00 a 02:00, sem acompanhamento). Diário: [PROGRESSO.md](PROGRESSO.md).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/VARREDURA-PRODUCAO.md",
-  "title": "Varredura de produção (somente leitura) - 24/11/2026",
-  "summary": "Método: curl com -L (status, tamanho, tempo), no máximo 6 requisições em paralelo; Chrome headless próprio via CDP (porta 9500) em 1280 px e 375 px para uma amostra. Nada foi alterado nos repositórios.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F1-thoth-exportacao.md",
-  "title": "F1 · THOTH · exportações",
-  "summary": "Situação: concluída (23/11/2026). Sem commit. Evidências em [F1/](F1/).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F10-F11-glyphos-orthos-telas.md",
-  "title": "F10 e F11: telas do GLYPHOS e do Orthos UI com Playwright (lotes L3.5 a L3.8)",
-  "summary": "Data: 23/11/2026. Driver único, Sonnet. Sem commit, push, stash, reset ou checkout.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F10-F11-thoth-telas.md",
-  "title": "F10 e F11: telas do THOTH com Playwright (lotes L3.1 a L3.4)",
-  "summary": "Data: 23/11/2026. Driver único, Sonnet. Sem commit, push, stash, reset ou checkout.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F10-nao-validados-navegador.md",
-  "title": "F10: itens não validados que dependem de navegador (lote L3.10)",
-  "summary": "",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F11-ux-writing.md",
-  "title": "F11: UX Writing transversal (lote L3.9)",
-  "summary": "Escopo: títulos e descrições dos catálogos, mensagens de erro e sucesso, estados vazios, confirmações, avisos novos (F7-08, F7-10, F7-11 no GLYPHOS; F3 e F9 no THOTH) e docs/.md do Orthos UI e do GLYPHOS. Referência: doc",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F12-seguranca-dependencias.md",
-  "title": "F12 · Segurança e dependências (THOTH, Orthos UI, GLYPHOS)",
-  "summary": "Status: Parcial (L1.7 e L1.8 executados em 23/11/2026, só leitura; nenhum arquivo de código alterado).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F13-integracao.md",
-  "title": "F13: integração e consistência do ecossistema (lote L4.1)",
-  "summary": "Pendências: python build.py --check, builds e check:exports ficam com o orquestrador.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F14-desempenho.md",
-  "title": "F14: desempenho (lote L4.2)",
-  "summary": "Dev é pessimista como esperado (30 a 48 MB transferidos, módulos sem empacotar). SEO 63 em /playground/button e /library é noindex de propósito (ferramenta, não página indexável).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F2-thoth-catalogo-busca.md",
-  "title": "F2 · THOTH: catálogo, controles, Kit HTML no app, busca e atalhos",
-  "summary": "Frente da auditoria integral de 23/11/2026. Projeto: THOTH (C:\\Users\\4Selet\\www\\THOTH), app em http://localhost:3000 (vite dev já no ar). Sem commit.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F3-thoth-laboratorio-editor.md",
-  "title": "F3 · THOTH: Área de testes, inspetor, links compartilháveis e Editor de código",
-  "summary": "Frente da auditoria integral de 23/11/2026. Projeto: THOTH (C:\\Users\\4Selet\\www\\THOTH), app em http://localhost:3000 (vite dev). Sem commit.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F4-orthos-componentes-a.md",
-  "title": "F4 · Orthos UI · componentes, parte A",
-  "summary": "Frente da auditoria integral de 23/11/2026. Projeto: C:\\Users\\4Selet\\www\\orthos-ui (servido em http://localhost:8124). Sem commits. Situação: concluída (23/11, 09:30).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F5-orthos-componentes-b.md",
-  "title": "F5 · Orthos UI · componentes, parte B",
-  "summary": "Frente da auditoria integral de 23/11/2026. Projeto: C:\\Users\\4Selet\\www\\orthos-ui (servido em http://localhost:8124). Sem commits. Situação: concluída (23/11). Suíte tests/componentes.html: 290/290 (281 + 9 regressões n",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F6-glyphos-catalogo-busca.md",
-  "title": "F6 · GLYPHOS: catálogo, busca, integridade dos desenhos e expansão",
-  "summary": "Status: concluída (23/11/2026, 05:50 a 09:20, com duas interrupções: a queda do vite da 3110 às 06:45 e o reinício do Windows às 08:34).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F7-glyphos-playground-exportacao.md",
-  "title": "F7 · GLYPHOS: playground, exportações e biblioteca pessoal",
-  "summary": "Status: concluída (23/11/2026; interrompida pelo limite de uso às 09:55 e retomada por volta das 10:00).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F8-orthos-api-build-docs.md",
-  "title": "F8 · Orthos UI · API JavaScript, independência, build/dist, documentação e suíte",
-  "summary": "Frente da auditoria integral de 23/11/2026. Projeto: C:\\Users\\4Selet\\www\\orthos-ui (servido em http://localhost:8124). Sem commits. Situação: concluída (suíte final 301/301 em 56 s; python build.py --check: \"dist/ em dia",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/F9-thoth-design-inspiracoes-persistencia.md",
-  "title": "F9 · THOTH: sistema de design, inspirações e persistência local",
-  "summary": "Status: Parcial (L1.1 a L1.3 executados em 23/11/2026; ver \"Não validado\").",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/FIM-glyphos-orthos-pendencias.md",
-  "title": "Fim da auditoria: pendências do GLYPHOS e do Orthos UI (24/11)",
-  "summary": "Diário do agente. Regra: EM VOO antes de editar, FEITO só depois do verde. Sem commit.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/frentes/FIM-thoth-pendencias.md",
-  "title": "FIM - pendências do THOTH (diário)",
-  "summary": "F12-01 (corrigido). .gitignore: .env, .env. e !.env.example. Regressão: git check-ignore .env .env.local ignora os dois; .env.example segue rastreável. (GLYPHOS e Orthos UI ficam fora, são de outro agente.)",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/estudio-shaders.md",
-  "title": "Estúdio de shaders e degradês (/studio e /studio/ver)",
-  "summary": "Fonte: leitura das páginas públicas em 25/11/2026. O editor do reactbits.dev (Background Studio) exige JavaScript e a leitura automática só alcançou o texto de apresentação; ShaderGradient e Unicorn Studio só devolveram ",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/familias-interacao.md",
-  "title": "Famílias de interação: cursor, hover, clique e menu",
-  "summary": "Área: cursor-effects, hover-effects, click-effects, menu-effects. Branch claude/familias-interacao-904c8f.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/inspiracoes.md",
-  "title": "Inspirações: logos dos sites referenciados",
-  "summary": "",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/animation_entrance-exit_react.md",
-  "title": "Implementar animação: Efeitos de entrada e saída",
-  "summary": "Elementos que aparecem e que saem da tela: listas em sequência, mosaicos, subir, escalar, remover e dispensar. Escolha, ajuste a duração e a curva e copie o código.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/component_button_react.md",
-  "title": "Implementar componente: Botão",
-  "summary": "Dispara uma ação, como salvar, criar ou enviar. Tem seis estilos, cinco tamanhos, ícones, estado de carregamento que mantém a largura e um modo bloqueado que explica o que falta.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/kit_accordion_html.md",
-  "title": "Implementar componente: Acordeão (Accordion)",
-  "summary": "Perguntas frequentes com abertura suave de altura automática.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/layout_onboarding-checklist_react.md",
-  "title": "Implementar tela: Lista de primeiros passos",
-  "summary": "Cabeçalho de boas-vindas, progresso geral e uma lista de tarefas que destaca o próximo passo.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/site_cais-viagens_Início.md",
-  "title": "Replicar o site: Cais · agência de viagens",
-  "summary": "Site editorial de uma agência de viagens: fotos grandes, destinos com preço, método de trabalho, depoimentos e perguntas. Segmento: Viagens.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/site_clinica-saude_Início.md",
-  "title": "Replicar o site: Vila · clínica de saúde",
-  "summary": "Site de uma clínica: especialidades com preço, equipe com registro profissional, convênios e agendamento que valida e confirma. Segmento: Saúde.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia-exemplos/studio_mesh.md",
-  "title": "Implementar fundo animado",
-  "summary": "Um fundo de seção do tipo malha de degradês (vários radial-gradient sobrepostos, um por ponto de cor), com 4 cores, que ocupa a área toda atrás do conteúdo. O resultado esperado é o mesmo fundo, com as mesmas cores, o me",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/prompts-ia.md",
-  "title": "Relatório: Copiar prompt (botões e conteúdos de IA)",
-  "summary": "",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/qa-visual.md",
-  "title": "QA visual e de responsividade",
-  "summary": "",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/relatorios/sites.md",
-  "title": "Relatório: aba \"Modelos de site\" (/sites)",
-  "summary": "Sessão sites-replicas, 24 e 25/11/2026. Porta de desenvolvimento 3101.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/auditoria-integral/snapshots/20261123-2216.md",
-  "title": "20261123-2216",
-  "summary": "Gerado em 2026-11-23T22:16:44.3628265-03:00. Estado das árvores de trabalho, dos servidores e das frentes. O restante do contexto está em PLANO-DE-EXECUCAO.md (painel) e PROGRESSO.md.",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/audits/ux-componentes/RELATORIO.md",
-  "title": "Auditoria de interação e interface dos componentes do THOTH",
-  "summary": "Data: 24/11/2026. Escopo: src/catalog/components (88 pastas), com olhadas em src/styles, src/features/library e no Kit HTML (Orthos UI).",
-  "group": "Auditorias"
- },
- {
-  "path": "docs/component-inventory/INVENTARIO-ATIVOS.md",
-  "title": "Inventário dos recursos ativos",
-  "summary": "Gerado por node scripts/inventory.mjs a partir de src/catalog/catalog-index.json (2026-11-26). Totais: 86 componentes React, 165 animações (inclui as famílias), 56 modelos de tela, 6 exemplos. O Kit HTML (85 peças) tem i",
-  "group": "Inventário de componentes"
- },
- {
-  "path": "docs/history/README.md",
-  "title": "Histórico",
-  "summary": "Registros de auditorias e rodadas de melhoria, guardados como estavam quando foram escritos. Eles explicam por que algo mudou, mas não são regra atual: o que vale hoje está em [ARCHITECTURE](../ARCHITECTURE.md), [CONVENT",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/auditoria-geral-02.md",
-  "title": "THOTH — Segunda Auditoria Geral · Diagnóstico (Etapa 1)",
-  "summary": "Data: 14/11/2026 · Base auditada: commit 293e317 · Ambiente: servidor de desenvolvimento local (TanStack Start + Vite) e produção em https://thoth-lab.vercel.app, no navegador integrado (Chromium), com viewport emulado.",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/auditoria-resultados-02.md",
-  "title": "THOTH — Segunda Auditoria Geral · Resultados (Etapa 3)",
-  "summary": "O diagnóstico completo, com a causa de cada item, está em [auditoria-geral-02.md](./auditoria-geral-02.md).",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/auditoria-ux-03.md",
-  "title": "Auditoria de UX 03 — navegação, toque e controles de fechar",
-  "summary": "Percurso completo do site em desktop (1280–1440), tablet (768) e celular (375, com toque emulado), mais uma varredura automática de alvos de toque, nomes acessíveis e overflow em todas as rotas.",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/melhorias-04.md",
-  "title": "Melhorias 04: tela inicial, Kit HTML, português e novas peças",
-  "summary": "Registro da quarta rodada de melhorias.",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/melhorias-05.md",
-  "title": "Melhorias 05: fluidez, ícones, fotos reais, 3D e inspetor",
-  "summary": "Registro da quinta rodada de melhorias.",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/melhorias-06.md",
-  "title": "Melhorias 06: navegação entre peças e validação completa",
-  "summary": "Registro da sexta rodada: um percurso completo pelo THOTH como uma pessoa usaria (desktop 1440 × 900 e 1366 × 768, celular 390 × 844 com toque), seguido de varreduras automáticas no build de produção.",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/tipografia.md",
-  "title": "THOTH — Revisão dos tamanhos de fonte",
-  "summary": "Data: 16/11/2026 · Escopo: toda a interface (sidebar, barra do topo, página inicial, Componentes, Kit HTML, Animações, Modelos de tela, Guias, Área de testes, Editor de código, Sistema de design, Configurações, Favoritos",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/ui-polish-audit.md",
-  "title": "THOTH — Auditoria de polimento visual (Fase 1)",
-  "summary": "Data: 14/11/2026 · Escopo: todos os módulos, sidebar, header e componentes compartilhados · Resoluções: 1920×1080, 1440×900, 1366×768, 1024×768, 768×1024, 390×844 · Temas: escuro (padrão) e claro",
-  "group": "Histórico"
- },
- {
-  "path": "docs/history/ui-polish-results.md",
-  "title": "THOTH — Resultados do polimento visual (Fase 2)",
-  "summary": "Este documento complementa a [auditoria](./ui-polish-audit.md). Os screenshots estão em [docs/ui-polish/before/](./ui-polish/before/) e [docs/ui-polish/after/](./ui-polish/after/), com o mesmo número para a mesma tela.",
-  "group": "Histórico"
- },
- {
-  "path": "docs/identity/DISTRIBUICAO-60-30-10.md",
-  "title": "Distribuição de cor 60-30-10 (medida)",
-  "summary": "Identidade em vigor: O · Limão e lavanda (ADR 0017). Medido em 25/11/2026 por node scripts/measure-6030.mjs.",
-  "group": "Identidade visual"
- },
- {
-  "path": "docs/identity/IDENTIDADES.md",
-  "title": "Identidade do THOTH",
-  "summary": "Identidade em vigor: O · Limão e lavanda ([ADR 0017](../DECISIONS/0017-identidade-o-limao-e-lavanda.md), escolhida pelo usuário em 25/11, depois de ter escolhido a L). É a única do site: não há seletor de paleta.",
-  "group": "Identidade visual"
- },
- {
-  "path": "docs/identity/TIPOGRAFIA.md",
-  "title": "Estudo tipográfico",
-  "summary": "Escolha em vigor: Geist (interface e títulos) e Geist Mono (rótulos técnicos e código). Sem segunda família de exibição desde que a serifa saiu (ADR 0016, mantido na 0017).",
-  "group": "Identidade visual"
- },
- {
-  "path": "docs/identity/quadro/README.md",
-  "title": "Quadro de validação da identidade",
-  "summary": "Página única para validar a identidade em vigor (Escriba Malaquita, ADR 0015): telas reais, marca, cor com contraste calculado, tipografia, estrutura, componentes e checklist de aprovação.",
-  "group": "Identidade visual"
- },
- {
-  "path": "docs/identity/todas/README.md",
-  "title": "Todas as identidades aplicadas no site",
-  "summary": "Artefato para validar as 20 identidades montadas: cada uma aplicada sobre o site real (Início e Componentes, claro e escuro), com comparação com a em vigor, contraste e marcação de escolha.",
-  "group": "Identidade visual"
- },
- {
-  "path": "docs/identity/ui-lab/README.md",
-  "title": "UI Lab",
-  "summary": "Laboratório de componentes com seletor de 26 identidades visuais: as 10 direções do briefing (B01 a B10) e as 16 geradas no THOTH (T01 a T16: propostas iniciais, ADR 0012, ADR 0013 e variações A a L).",
-  "group": "Identidade visual"
- },
- {
-  "path": "docs/plugins-and-tools/FERRAMENTAS.md",
-  "title": "Ferramentas, skills e MCP avaliados (25/11/2026)",
-  "summary": "Resultado: nenhuma foi instalada. Motivos: rodam na configuração global do Claude Code (fora do repositório), o conteúdo foi visto só por agregadores (não li os arquivos nos repositórios oficiais) e, para o THOTH, ou dup",
-  "group": "Plugins e ferramentas"
- },
- {
   "path": "docs/recovery/INVENTARIO-REMOVIDOS.md",
   "title": "Inventário de peças removidas do catálogo",
   "summary": "Fonte: git log --all --diff-filter=D -- src/catalog em 25/11/2026 (167 commits, 4 ramos, reflog e stashes locais vazios). Cada arquivo foi extraído de archive/recuperados/ e nada foi inventado: só entra aqui o que o Git ",
   "group": "Recuperação"
- },
- {
-  "path": "docs/referencias-21st.md",
-  "title": "Referências do 21st.dev (novembro de 2026)",
-  "summary": "Registro da exploração do [21st.dev](https://21st.dev) como fonte de referências para o THOTH: o que foi visto, o que foi escolhido e por quê, o que entrou no catálogo e como foi conferido.",
-  "group": "Visão geral"
- },
- {
-  "path": "docs/referencias-bencho.md",
-  "title": "Referência: bencho.dev (levantamento público, 25/11/2026)",
-  "summary": "Bencho é uma biblioteca de blocos React (microinterações). Este documento registra só o que está visível publicamente e o que o THOTH pode aprender. Nada aqui é código copiado: o código dos blocos do plano Pro fica atrás",
-  "group": "Visão geral"
- },
- {
-  "path": "docs/referencias-reactbits.md",
-  "title": "Referências do React Bits (novembro de 2026)",
-  "summary": "Registro do uso do [React Bits](https://reactbits.dev) gratuito (de David Haz) como fonte de inspiração para o THOTH.",
-  "group": "Visão geral"
  }
 ]

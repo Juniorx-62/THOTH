@@ -12,8 +12,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'src/features/docs/docs-index.json')
-// Os documentos que mudam a cada commit (estado, tarefas, log) ficam fora: o índice listaria sempre algo velho.
-const ROOT_DOCS = ['CLAUDE.md', 'RECOVERY.md']
+const ROOT_DOCS = ['CLAUDE.md']
 
 const groupNames = {
   '': 'Visão geral',

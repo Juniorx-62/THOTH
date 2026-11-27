@@ -13,7 +13,7 @@ import { ElasticSlider } from '../interactive/ElasticSlider'
 
 /*
  * Second batch of interface effects inspired by the free React Bits
- * "Components" section (see docs/referencias-reactbits.md). Rebuilt from
+ * "Components" section (see docs/ORIGEM-DAS-PECAS.md). Rebuilt from
  * scratch; none of its code was read or used.
  */
 

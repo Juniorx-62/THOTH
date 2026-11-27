@@ -13,7 +13,7 @@ const imageTrailSource = lazySource(() => import('../interactive/ImageTrail.tsx?
 const pathMarqueeSource = lazySource(() => import('../interactive/PathMarquee.tsx?raw'))
 
 /*
- * Second round from the 21st.dev exploration (docs/referencias-21st.md): a
+ * Second round from the 21st.dev exploration (docs/ORIGEM-DAS-PECAS.md): a
  * screen that straightens up with the scroll, photos that trail the cursor
  * and a marquee that runs along a curve. Like the 3D batch, each demo
  * renders the self-contained component that the code panel shows, with the

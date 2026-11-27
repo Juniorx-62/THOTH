@@ -39,7 +39,7 @@ const engines = [
   { id: 'motion', name: 'Motion (React)', icon: ReactIcon, description: 'Feitas com Motion, a biblioteca de animação para React que o THOTH usa.' },
 ]
 
-/** Filter by what a person does to the example (the way Bencho groups its blocks: Hover, Press, Drag...). */
+/** Filter by what a person does to the example (Hover, Press, Drag...). */
 const gestureOptions = [
   { id: 'timeline', name: triggerInfo.timeline.label, icon: triggerInfo.timeline.icon, description: 'Tocam sozinhas, sem precisar de nenhuma interação.' },
   ...(['hover', 'press', 'drag', 'scroll'] as const).map((g) => ({ id: g, name: gestureInfo[g].label, icon: gestureInfo[g].icon, description: `${gestureInfo[g].hint}: respondem a este gesto.` })),

@@ -183,7 +183,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'components',
     tags: ['componentes', 'templates', 'comunidade'],
     description: 'Registro comunitário de componentes React, temas e templates de site inteiros, com prévia e prompt para copiar.',
-    notes: 'A referência dos Modelos de site: veja o que os templates têm em comum (direção de arte própria e conteúdo específico).',
+    notes: 'Veja o que os templates têm em comum: direção de arte própria e conteúdo específico.',
   },
   {
     id: 'seed-shadcn',
@@ -444,7 +444,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'icons',
     tags: ['ícones', 'svg', 'react'],
     description: 'Conjunto de ícones de traço, aberto e muito usado, com pacotes para React, Vue, Svelte e SVG puro.',
-    notes: 'Padrão em projetos com shadcn/ui. Compare o traço com o do GLYPHOS.',
+    notes: 'Padrão em projetos com shadcn/ui.',
   },
   {
     id: 'seed-phosphor',
@@ -858,7 +858,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'tools',
     tags: ['ia', 'interfaces', 'react'],
     description: 'Gera telas em React e Tailwind a partir de uma descrição, da Vercel.',
-    notes: 'Compare o prompt que ele aceita com o “Copiar prompt” dos Modelos de site.',
+    notes: 'Compare o prompt que ele aceita com o “Copiar prompt” das peças do THOTH.',
   },
   {
     id: 'seed-storybook',
@@ -1110,7 +1110,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'tools',
     tags: ['ia', 'código', 'navegador'],
     description: 'Cria e executa projetos de código no navegador a partir de uma descrição.',
-    notes: 'Bom para testar rapidamente um prompt de modelo de site do THOTH.',
+    notes: 'Bom para testar rapidamente um prompt copiado do THOTH.',
   },
   {
     id: 'seed-stitch',
@@ -1146,7 +1146,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'gallery',
     tags: ['página única', 'landing pages', 'templates'],
     description: 'Galeria de sites de uma página só, com sugestão de templates e recursos.',
-    notes: 'Referência direta para os modelos de site de uma página, como Cais, Basis e Volta.',
+    notes: 'Referência direta para sites de uma página.',
   },
   {
     id: 'seed-minimal-gallery',
@@ -1398,7 +1398,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'icons',
     tags: ['ícones', 'svg', 'gratuito'],
     description: 'Conjunto grande de ícones de traço, gratuito e de código aberto.',
-    notes: 'Bom para comparar estilos de traço com os do GLYPHOS.',
+    notes: 'Bom para comparar estilos de traço.',
   },
   {
     id: 'seed-streamline',
@@ -1425,7 +1425,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'typography',
     tags: ['fontes', 'foundry', 'testes grátis'],
     description: 'Fundição independente com fontes de forte personalidade, e versões de teste gratuitas.',
-    notes: 'Boa fonte de títulos expressivos para um modelo de site.',
+    notes: 'Boa fonte de títulos expressivos para um site.',
   },
   {
     id: 'seed-astro',

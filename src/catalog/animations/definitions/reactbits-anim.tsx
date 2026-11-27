@@ -20,7 +20,7 @@ import { PixelTransition } from '../interactive/PixelTransition'
 
 /*
  * Effects inspired by the free React Bits catalogue, "Animations" section
- * (see docs/referencias-reactbits.md). As with the text batch, none of its
+ * (see docs/ORIGEM-DAS-PECAS.md). As with the text batch, none of its
  * code was read or used: each effect was rebuilt from what its demo does.
  */
 

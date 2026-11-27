@@ -3,7 +3,7 @@ import { containerScroll, imageTrail, pathMarquee } from './definitions/from-21s
 
 /**
  * Effects researched on 21st.dev and rewritten for THOTH (see
- * docs/referencias-21st.md). Definitions live in ./definitions/from-21st.tsx;
+ * docs/ORIGEM-DAS-PECAS.md). Definitions live in ./definitions/from-21st.tsx;
  * the copyable components in ./interactive.
  */
 export const animations21st: AnimationDefinition[] = [containerScroll, imageTrail, pathMarquee]

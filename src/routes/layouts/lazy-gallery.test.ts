@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 
-// Regressão F14-03 (auditoria integral, Lighthouse): a galeria montava as 56 telas ao vivo de uma vez
-// (TBT de 4,0 s no celular, build de produção). Ver docs/audits/auditoria-integral/frentes/F14-desempenho.md
+// Regressão (medida com Lighthouse): a galeria montava as 56 telas ao vivo de uma vez
+// (TBT de 4,0 s no celular, build de produção). 
 const src = readFileSync(new URL('./index.tsx', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 
 describe('galeria de Modelos de tela', () => {

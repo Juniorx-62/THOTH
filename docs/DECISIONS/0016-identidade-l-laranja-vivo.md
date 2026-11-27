@@ -1,9 +1,9 @@
 # 0016. Identidade do site: L · Laranja vivo
 
-Data: 2026-11-25. Status: substituída pela 0017 (o usuário trocou a escolha). Substitui a 0015.
+Data: 2026-11-25. Status: substituída pela 0017 (a escolha foi trocada). Substitui a 0015.
 
 ## Contexto
-O usuário comparou 20 identidades aplicadas no próprio site e escolheu a **L · Laranja vivo** (laranja-vermelho, branco e preto), derivada de uma das suas referências de paleta.
+Foram comparadas 20 identidades aplicadas no próprio site e escolhida a **L · Laranja vivo** (laranja-vermelho, branco e preto), derivada de uma das suas referências de paleta.
 
 ## Decisão
 Uma identidade, nos tokens do site (`brand/tokens/source.ts`):
@@ -16,7 +16,7 @@ Uma identidade, nos tokens do site (`brand/tokens/source.ts`):
 - Contraste AA conferido nos dois temas por `npm run check:contrast` (parte do `verify`).
 
 ## Alternativas
-As outras 19 (Escriba Malaquita, A a K, N a P, ADR 0012 e 0013, propostas iniciais): registradas em `docs/identity/` e nos artefatos, fora do app.
+As outras 19 (Escriba Malaquita, A a K, N a P, ADR 0012 e 0013, propostas iniciais): não mantidas no repositório (o histórico do Git guarda a exploração).
 
 ## Riscos conhecidos
 - Laranja da marca perto de erro e aviso: mitigado separando os matizes e mantendo texto e ícone nos estados.

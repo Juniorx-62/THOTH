@@ -11,13 +11,3 @@ dist
 .env.*
 !.env.example
 .qa-visual/
-
-# UI Lab (saída da compilação; o HTML único fica em docs/identity/ui-lab/ui-lab.html)
-docs/identity/ui-lab/dist/
-
-# Quadro das identidades (gerados; regenere com os scripts em docs/identity/todas e docs/identity/quadro)
-docs/identity/todas/tmp/
-docs/identity/todas/img/
-docs/identity/todas/todas.html
-docs/identity/quadro/img/
-docs/identity/quadro/quadro.html

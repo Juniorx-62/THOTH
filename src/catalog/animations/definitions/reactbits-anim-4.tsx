@@ -10,7 +10,7 @@ import { Folder } from '../interactive/Folder'
 
 /*
  * Interface effects inspired by the free React Bits "Components" section
- * (see docs/referencias-reactbits.md). Rebuilt from scratch; none of its code
+ * (see docs/ORIGEM-DAS-PECAS.md). Rebuilt from scratch; none of its code
  * was read or used. They live in Animações because the effect is the point.
  */
 

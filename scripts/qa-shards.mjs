@@ -2,8 +2,8 @@
  * Roda o QA no navegador em fatias paralelas (cada uma com o próprio Chrome) e grava um arquivo por fatia.
  * Serve para o QA completo terminar em uma fração do tempo e para dar para acompanhar o andamento.
  *
- *   BASE=http://localhost:3000 node scripts/qa-shards.mjs components 4 docs/audits/qa3
- *   BASE=http://localhost:3000 node scripts/qa-shards.mjs animations 4 docs/audits/qa3
+ *   BASE=http://localhost:3000 node scripts/qa-shards.mjs components 4 .qa-visual/shards
+ *   BASE=http://localhost:3000 node scripts/qa-shards.mjs animations 4 .qa-visual/shards
  *
  * Grava <pasta>/<tipo>-<n>.txt (saída de check-pieces) e <pasta>/<tipo>-<n>.exit. Não edite src enquanto roda:
  * o servidor recarregaria as páginas no meio do teste.
@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const [kind, nStr, outDir = 'docs/audits/qa3'] = process.argv.slice(2)
+const [kind, nStr, outDir = '.qa-visual/shards'] = process.argv.slice(2)
 const n = Number(nStr)
 if (!['components', 'animations'].includes(kind) || !(n > 0)) {
   console.error('Uso: node scripts/qa-shards.mjs <components|animations> <fatias> [pasta]')

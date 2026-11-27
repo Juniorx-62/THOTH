@@ -102,16 +102,5 @@ export const textGuides: Record<string, GuideSection[]> = {
         'npm run recovery:index atualiza a lista exibida na página Recuperados.',
       ],
     },
-    {
-      title: 'Para retomar o trabalho depois de uma pausa',
-      paragraphs: ['O estado vive em arquivos do repositório, não na conversa. Peça: "Retome o THOTH do último checkpoint".'],
-      items: [
-        'CLAUDE.md: regras e comandos.',
-        'PROJECT_STATE.md: fase atual e próximo passo exato.',
-        'TASKS.md e SESSION_LOG.md: o que falta e o que foi feito.',
-        'RECOVERY.md: o passo a passo de retomada.',
-        'Um hook de início de sessão mostra esse resumo automaticamente.',
-      ],
-    },
   ],
 }

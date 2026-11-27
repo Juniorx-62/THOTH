@@ -50,6 +50,11 @@ Cada peça tem prévia ao vivo, explica o uso e a acessibilidade e mostra o cód
 | Animações | `/animations` | Entrada, saída, rolagem, microinterações, fundos e outras, com reproduzir, pausar, duração, atraso, curva de aceleração e código ao vivo |
 | Modelos de tela | `/layouts` | Telas completas (painéis, formulários, loja, agenda…) e seções de site com três variações cada (destaque, preços, rodapés…), responsivas por container queries, com a anatomia e os componentes que cada uma usa |
 | Guias | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
+| Bancada | `/bench` | Mesa para juntar peças vivas lado a lado: arrastar, travar no lugar, ampliar e guardar no navegador |
+| Estúdio de shaders | `/studio` | Criação de degradês e shaders com prévia ao vivo e teste dentro de um site |
+| Central de Prompts | `/prompts` | Modelos de prompt com variáveis, prévia, cópia e versões salvas no navegador |
+| Documentação | `/docs` | A documentação do projeto com busca e leitor |
+| Recuperados | `/recovery` | Peças que saíram do catálogo, com o motivo e o comando para trazê-las de volta |
 | Editor de código | `/code` | CodeMirror com vários arquivos, console e execução isolada. HTML, CSS e JS rodam offline; React e TSX rodam pelo esm.sh |
 | Sistema de design | `/design-system` | Cores (com contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com exportação em CSS ou JSON |
 | Inspirações | `/inspiration` | Referências com link, imagem, categoria, etiquetas e notas, com busca, filtros e grade ou lista. Colar ou soltar um link ou uma imagem abre o formulário já preenchido |
@@ -148,9 +153,12 @@ A lista completa, com o Kit HTML, a imagem de compartilhamento e as variáveis d
 ```
 THOTH/
 ├── brand/          identidade visual: geometria do logo, tokens (fonte e CSS gerado) e diretrizes
-├── docs/           arquitetura, desenvolvimento, testes, decisões, convenções, textos, SEO, auditorias e histórico
+├── docs/           arquitetura, desenvolvimento, testes, decisões, convenções, textos, SEO e origem das peças
+├── archive/        código das peças que saíram do catálogo (não entra no build; ver docs/recovery)
 ├── public/         ícones, manifest, fotos dos exemplos e o Kit HTML (orthos.css, orthos.js, mídia e miniaturas)
 ├── scripts/        geração da marca, importação do Kit HTML, miniaturas e verificações (verify, check:*)
+├── .github/        conferências em pull requests e validação automática das exportações
+├── .claude/        skills e configuração do Claude Code para este repositório (opcional)
 └── src/
     ├── routes/     páginas (rotas por arquivo) e as rotas de servidor de sitemap, robots e llms.txt
     ├── catalog/    componentes, Kit HTML, animações, modelos de tela, guias, exemplos e o índice leve
@@ -161,7 +169,7 @@ THOTH/
     └── styles/     app.css, catalog.css (vai junto no tema exportado) e code.css
 ```
 
-A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). O diagnóstico mais recente, com o plano de evolução, está em [docs/audits/ARCHITECTURE_REVIEW.md](docs/audits/ARCHITECTURE_REVIEW.md).
+A arquitetura completa está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Qualidade e testes
 
@@ -213,8 +221,7 @@ O repositório traz [skills do Claude Code](.claude/skills/) com os padrões do 
 | [Textos da interface](docs/TEXTOS.md) | Como escrever para quem não é da área |
 | [SEO](docs/SEO.md) | Metadados, sitemap, dados estruturados e conferência depois do deploy |
 | [Marca](brand/guidelines/brand-guidelines.md) | Identidade visual, uso do logo e linguagem visual |
-| [Revisão de arquitetura](docs/audits/ARCHITECTURE_REVIEW.md) · [Auditoria de elementos](docs/audits/ELEMENTS_AUDIT.md) | Os diagnósticos mais recentes, com evidências e o que foi corrigido |
-| [Histórico](docs/history/README.md) | Registros de auditorias e melhorias anteriores |
+| [Origem das peças](docs/ORIGEM-DAS-PECAS.md) | De onde veio a ideia das peças inspiradas em outras bibliotecas, e sob quais licenças |
 
 ## Limitações conhecidas
 

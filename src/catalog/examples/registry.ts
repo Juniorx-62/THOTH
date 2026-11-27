@@ -120,7 +120,7 @@ export function Meter({ label, value, tone = 'primary' }: MeterProps) {
   },
   {
     id: 'html-stylus-loader',
-    title: 'Indicador do estilete (só CSS)',
+    title: 'Indicador da marca (só CSS)',
     description: 'O indicador de carregamento da marca THOTH em HTML e CSS puros. Funciona totalmente offline, sem dependências.',
     mode: 'html',
     tags: ['css', 'svg', 'keyframes', 'offline'],
@@ -129,10 +129,10 @@ export function Meter({ label, value, tone = 'primary' }: MeterProps) {
         name: 'index.html',
         content: `<main class="stage">
   <svg viewBox="0 0 28 28" class="logo" role="img" aria-label="Carregando">
-    <path class="stylus" d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z" />
-    <path class="ring" fill-rule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z" />
+    <path class="sample" d="M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z" />
+    <path class="moon" d="M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z" />
   </svg>
-  <p>Escrevendo…</p>
+  <p>Carregando…</p>
 </main>
 `,
       },
@@ -146,11 +146,11 @@ export function Meter({ label, value, tone = 'primary' }: MeterProps) {
   gap: 16px;
 }
 .logo { width: 72px; height: 72px; }
-.ring { fill: var(--color-fg); }
-.stylus {
-  fill: var(--color-primary-emphasis);
-  transform-origin: 23.5px 14px;
-  animation: write 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+.moon { fill: var(--color-fg); }
+.sample {
+  fill: var(--color-accent);
+  transform-origin: 19.6px 8.4px;
+  animation: pulse-sample 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 p {
   font: 500 11px/1 var(--font-mono);
@@ -158,13 +158,12 @@ p {
   text-transform: uppercase;
   color: var(--color-fg-subtle);
 }
-@keyframes write {
-  0% { transform: scaleX(0); opacity: 0; }
-  35% { opacity: 1; }
-  60%, 100% { transform: scaleX(1); opacity: 1; }
+@keyframes pulse-sample {
+  0%, 100% { transform: scale(0.72); opacity: 0.45; }
+  50% { transform: scale(1); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stylus { animation: none; }
+  .sample { animation: none; }
 }
 `,
       },

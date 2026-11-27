@@ -60,7 +60,7 @@ export function RadioGroup({
               key={opt.value}
               htmlFor={id}
               className={cx(
-                'group relative flex items-start gap-2.5',
+                'group relative flex min-h-6 items-start gap-2.5',
                 opt.disabled || disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
                 cards &&
                   'rounded-lg border border-border bg-surface p-3 transition-colors duration-150 hover:border-border-strong has-[:checked]:border-primary has-[:checked]:bg-primary/6 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',

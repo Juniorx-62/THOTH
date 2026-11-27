@@ -6,8 +6,8 @@ import { useSceneChrome } from '../scene-mode'
  * units (cqw) so the scene reads the same in a gallery card and on the page.
  */
 
-const RING = 'M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z'
-const STYLUS = 'M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z'
+const MARK_BODY = 'M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z'
+const MARK_ACCENT = 'M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z'
 const T = (x: number) => `M${x} 0h17v3.2h-6.9V20h-3.2V3.2H${x}Z`
 const H = (x: number) => `M${x} 0h3.2v8.45h10V0h3.2v20h-3.2v-8.45h-10V20H${x}Z`
 const O = (cx: number) => `M${cx} -0.6a10.6 10.6 0 1 1 0 21.2a10.6 10.6 0 0 1 0-21.2Zm0 3.35a7.25 7.25 0 1 0 0 14.5a7.25 7.25 0 0 0 0-14.5Z`
@@ -16,8 +16,8 @@ const WORDMARK = [T(0), H(20.8), O(52.4), T(66.4), H(87.2)].join('')
 export function ThothSymbolMini({ size = 14 }: { size?: number }) {
   return (
     <svg viewBox="0 0 28 28" width={size} height={size} aria-hidden className="shrink-0">
-      <path d={STYLUS} className="fill-primary-emphasis" />
-      <path d={RING} fillRule="evenodd" className="fill-current" />
+      <path d={MARK_ACCENT} className="fill-accent" />
+      <path d={MARK_BODY} fillRule="evenodd" className="fill-current" />
     </svg>
   )
 }
@@ -27,8 +27,8 @@ export function ThothLockup() {
   return (
     <span className="inline-flex items-center gap-[1.4cqw] text-fg">
       <svg viewBox="0 0 28 28" aria-hidden className="size-[4.6cqw] shrink-0">
-        <path d={STYLUS} className="fill-primary-emphasis" />
-        <path d={RING} fillRule="evenodd" className="fill-current" />
+        <path d={MARK_ACCENT} className="fill-accent" />
+        <path d={MARK_BODY} fillRule="evenodd" className="fill-current" />
       </svg>
       <svg viewBox="0 -0.6 103.6 21.2" aria-hidden className="h-[2.6cqw] w-auto shrink-0">
         <path d={WORDMARK} fillRule="evenodd" className="fill-current" />

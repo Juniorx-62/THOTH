@@ -37,7 +37,7 @@ const LABELS: Record<string, string> = {
   numeric: 'Só números', alphanumeric: 'Letras e números', static: 'Parado', interactive: 'Interativo',
   // formas e marcadores
   dot: 'Ponto', dots: 'Pontos', circle: 'Círculo', square: 'Quadrado', ring: 'Anel', bars: 'Barras', chevron: 'Seta',
-  slash: 'Barra', plus: 'Mais', icon: 'Ícone', stylus: 'Estilete', pulse: 'Pulsar', shimmer: 'Brilho', numbered: 'Numerado',
+  slash: 'Barra', plus: 'Mais', icon: 'Ícone', stylus: 'Marca', pulse: 'Pulsar', shimmer: 'Brilho', numbered: 'Numerado',
   // estados
   online: 'Online', offline: 'Offline', away: 'Ausente', busy: 'Ocupado', new: 'Novo', current: 'Atual', failed: 'Falhou',
   broken: 'Quebrado', progress: 'Progresso', meter: 'Medidor', alert: 'Alerta', confirm: 'Confirmação', promise: 'Promessa',

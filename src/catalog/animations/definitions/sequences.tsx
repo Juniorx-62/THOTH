@@ -136,8 +136,8 @@ export const shimmer = defineAnimation({
 
 export const stylusLoader = defineAnimation({
   id: 'stylus-loader',
-  name: 'Indicador do estilete',
-  description: 'O indicador de carregamento da marca THOTH: o estilete é traçado sobre o disco lunar a partir da raiz e faz uma pausa antes de repetir.',
+  name: 'Indicador da marca',
+  description: 'O indicador de carregamento da marca THOTH: o losango (a amostra) pulsa dentro da curva do crescente, em ciclo contínuo.',
   category: 'loading',
   tags: ['marca', 'logo', 'svg', 'carregamento'],
   addedAt: ADDED,
@@ -145,33 +145,32 @@ export const stylusLoader = defineAnimation({
   trigger: 'timeline',
   defaults: { duration: 1400, delay: 0, easing: 'emphasized' },
   ...fromCss({
-    html: () => `<div class="stylus-loader" role="status" aria-label="Carregando">
+    html: () => `<div class="mark-loader" role="status" aria-label="Carregando">
   <svg viewBox="0 0 28 28" aria-hidden="true">
-    <path class="stylus" d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z"/>
-    <path class="disc" fill-rule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z"/>
+    <path class="mark-sample" d="M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z"/>
+    <path class="mark-moon" d="M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z"/>
   </svg>
 </div>`,
-    css: (p) => `@keyframes write {
-  0% { transform: scaleX(0); opacity: 0; }
-  35% { opacity: 1; }
-  60%, 100% { transform: scaleX(1); opacity: 1; }
+    css: (p) => `@keyframes pulse-sample {
+  0%, 100% { transform: scale(0.72); opacity: 0.45; }
+  50% { transform: scale(1); opacity: 1; }
 }
-.stylus-loader {
+.mark-loader {
   display: grid;
   place-items: center;
 }
-.stylus-loader svg {
+.mark-loader svg {
   width: 64px;
   height: 64px;
 }
-.stylus {
-  fill: var(--color-primary-emphasis, #fff21a);
-  transform-origin: 23.5px 14px; /* raiz do estilete, em unidades do símbolo */
-  animation: write ${p.duration}ms ${cssEasing(p.easing)}${cssDelay(p)} infinite both;
+.mark-sample {
+  fill: var(--color-accent, #a668ff);
+  transform-origin: 19.6px 8.4px; /* centro do losango, em unidades do símbolo */
+  animation: pulse-sample ${p.duration}ms ${cssEasing(p.easing)}${cssDelay(p)} infinite both;
 }
-.disc { fill: var(--color-fg, #f6f6f0); }
+.mark-moon { fill: var(--color-fg, #f6f6f0); }
 @media (prefers-reduced-motion: reduce) {
-  .stylus { animation: none; }
+  .mark-sample { animation: none; }
 }`,
   }),
 })

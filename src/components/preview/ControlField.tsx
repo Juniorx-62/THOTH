@@ -83,7 +83,7 @@ export function ControlField({ name, control, value, onChange }: ControlFieldPro
             step={control.step ?? 1}
             value={Number(value)}
             onChange={(e) => onChange(Number(e.target.value))}
-            className="h-1.5 min-w-0 flex-1 cursor-pointer accent-primary"
+            className="h-6 min-w-0 flex-1 cursor-pointer accent-primary"
           />
           <ScrubInput
             value={Number(value)}

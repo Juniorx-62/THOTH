@@ -83,8 +83,8 @@ function SampleCard() {
     <div className="flex w-full items-center gap-3 rounded-xl border border-border-strong bg-surface-elevated p-2.5 shadow-md">
       <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/14">
         <svg viewBox="0 0 28 28" className="size-5" aria-hidden>
-          <path d="M23.5 11.75V16.25H15C11.8 16.25 9.55 16.62 7.95 17.35C8.85 13.8 11.4 11.75 15 11.75Z" className="fill-primary-emphasis" />
-          <path fillRule="evenodd" d="M14 1.5a12.5 12.5 0 1 1 0 25a12.5 12.5 0 0 1 0-25Zm0 4.5a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z" className="fill-fg" />
+          <path d="M19.6 4L24 8.4L19.6 12.8L15.2 8.4Z" className="fill-accent" />
+          <path fillRule="evenodd" d="M11.92 1.67A12.5 12.5 0 1 0 26.33 16.08A10.2 10.2 0 0 1 11.92 1.67Z" className="fill-fg" />
         </svg>
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">

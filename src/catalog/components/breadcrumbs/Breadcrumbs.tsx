@@ -21,7 +21,7 @@ export interface BreadcrumbsProps {
 }
 
 const linkClass =
-  'inline-flex items-center gap-1.5 rounded-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-3.5'
+  'inline-flex min-h-6 min-w-6 items-center justify-center gap-1.5 rounded-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-3.5'
 
 export function Breadcrumbs({ items, separator = 'chevron', maxItems = 0, renderLink, className }: BreadcrumbsProps) {
   const [expanded, setExpanded] = useState(false)

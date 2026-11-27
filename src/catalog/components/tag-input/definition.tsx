@@ -267,7 +267,7 @@ export const toggleGroupDefinition = defineComponent<ToolbarDemoProps>({
             textAlign: (align ?? 'left') as 'left',
           }}
         >
-          O estilete escreve devagar sobre o disco lunar.
+          A lua mede o tempo; o losango marca a amostra.
         </p>
       </div>
     )

@@ -197,6 +197,18 @@ export function Bench() {
           variant="dashed"
           title="A bancada está vazia"
           description="Junte peças vivas no mesmo lugar para ver como ficam lado a lado. Use “Adicionar peça” aqui, ou “Adicionar à bancada” na página de qualquer componente."
+          actions={
+            <button
+              type="button"
+              onClick={() => {
+                for (const id of ['button', 'text-field', 'switch']) addToBench(id)
+                setNote('Três peças de exemplo foram para a bancada.')
+              }}
+              className="inline-flex h-10 items-center rounded-lg border border-border bg-surface px-4 text-sm font-medium text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:h-11"
+            >
+              Começar com três peças de exemplo
+            </button>
+          }
         />
       ) : (
         <div

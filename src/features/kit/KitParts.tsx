@@ -64,7 +64,7 @@ export function KitHowTo() {
         <KitDownloads />
       </div>
       <details className="group mt-3">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-medium text-primary-emphasis outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+        <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-medium text-primary-emphasis outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
           <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5 transition-transform duration-200 group-open:rotate-90" />
           <span className="group-open:hidden">Ver o passo a passo</span>
           <span className="hidden group-open:inline">Esconder o passo a passo</span>

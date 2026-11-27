@@ -19,7 +19,6 @@
   --animate-scale-in: scale-in var(--duration-base) var(--ease-emphasized) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-spin-slow: spin 1.2s linear infinite;
-  --animate-stylus: stylus 1.4s var(--ease-emphasized) infinite;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -36,12 +35,6 @@
   @keyframes shimmer {
     from { background-position: 150% 0; }
     to { background-position: -50% 0; }
-  }
-  /* The brand loader: the stylus writes across the lunar disc. */
-  @keyframes stylus {
-    0% { transform: scaleX(0); opacity: 0; }
-    35% { opacity: 1; }
-    60%, 100% { transform: scaleX(1); opacity: 1; }
   }
 }
 

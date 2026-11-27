@@ -13,6 +13,14 @@ export const Route = createFileRoute('/recovery')({
   component: RecoveryPage,
 })
 
+/** Support files have names that mean nothing alone ("index", "types"): show the folder too ("sources/index"). */
+const GENERIC = new Set(['index', 'types', 'sites', 'kit', 'capabilities', 'projects', 'screens'])
+function titleOf(p: { name: string; path: string }) {
+  const parts = p.path.replace(/\.[a-z]+$/i, '').split('/')
+  const folder = parts[parts.length - 2]
+  return GENERIC.has(p.name) && folder && folder !== p.name ? `${folder}/${p.name}` : p.name
+}
+
 const statuses: Array<RecoveryStatus | 'Todos'> = ['Todos', 'Substituído', 'Descontinuado', 'Não conferido']
 const groups = ['Todos', ...Array.from(new Set(archivedPieces.map((p) => p.group))).sort()]
 
@@ -79,7 +87,7 @@ function RecoveryPage() {
             return (
               <li key={p.id} className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-surface p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-fg">{p.name}</h2>
+                  <h2 className="text-sm font-semibold text-fg">{titleOf(p)}</h2>
                   {info && <Badge tone={statusTone[info.status]}>{info.status}</Badge>}
                 </div>
                 <p className="text-xs text-fg-muted">{p.group} · removida em {p.date.split('-').reverse().join('/')}</p>

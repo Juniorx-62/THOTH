@@ -31,8 +31,8 @@ export interface SpinnerProps {
 }
 
 /**
- * Indeterminate loader in four styles. "stylus" is THOTH's brand loader:
- * the stylus writes across the lunar disc.
+ * Indeterminate loader in four styles. "stylus" (the value is kept for compatibility) is
+ * THOTH's brand loader: the diamond of the mark pulses inside the crescent.
  */
 export function Spinner({ variant = 'ring', size = 'md', tone = 'primary', label = 'Carregando', delay = 0, className }: SpinnerProps) {
   const px = sizes[size]

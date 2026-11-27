@@ -61,6 +61,8 @@ export function Switch({
       onClick={() => onCheckedChange(!checked)}
       className={cx(
         'relative inline-flex shrink-0 items-center rounded-full bg-border-strong p-0.5 transition-colors duration-200 ease-standard',
+        // The tap target is larger than the drawing: an invisible 6px (12px on touch) margin around the track.
+        "after:absolute after:-inset-1.5 after:content-[''] pointer-coarse:after:-inset-3",
         'outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
         track[size],
         colors[color],

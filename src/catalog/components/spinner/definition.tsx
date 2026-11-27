@@ -20,7 +20,7 @@ interface SpinnerDemoProps {
 export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
   id: 'spinner',
   name: 'Indicador de carregamento',
-  description: 'Mostra que algo está carregando quando não dá para saber quanto falta. Vem em quatro estilos: anel, pontos, barras e o estilete, marca do THOTH.',
+  description: 'Mostra que algo está carregando quando não dá para saber quanto falta. Vem em quatro estilos: anel, pontos, barras e a marca do THOTH (o losango pulsando no crescente).',
   category: 'loaders',
   tags: ['carregando', 'aguarde', 'indeterminado', 'marca', 'spinner'],
   addedAt: '2026-11-14T10:50:00Z',
@@ -38,7 +38,7 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
     { name: 'Anel', props: { variant: 'ring' } },
     { name: 'Pontos', props: { variant: 'dots' } },
     { name: 'Barras', props: { variant: 'bars', tone: 'success' } },
-    { name: 'Estilete (marca)', props: { variant: 'stylus', size: 'lg' } },
+    { name: 'Marca', props: { variant: 'stylus', size: 'lg' } },
     { name: 'Com atraso (250 ms)', props: { delay: 250 } },
   ],
   Preview: ({ variant, size, tone, label, delay }) => <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} />,

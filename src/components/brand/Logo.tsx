@@ -3,13 +3,13 @@ import { cn } from '~/lib/utils'
 
 interface SymbolProps {
   size?: number
-  /** 'brand' = ink ring + Egyptian Blue stylus; 'mono' = currentColor only. */
+  /** 'brand' = crescent in the text colour + diamond in the accent colour; 'mono' = currentColor only. */
   tone?: 'brand' | 'mono'
   className?: string
   title?: string
 }
 
-/** The THOTH symbol — lunar disc and stylus. Generated from brand/geometry.ts. */
+/** The THOTH symbol: a crescent and a diamond ("Lua e amostra"). Paths come from brand/geometry.ts. */
 export function ThothSymbol({ size = 24, tone = 'brand', className, title }: SymbolProps) {
   return (
     <svg

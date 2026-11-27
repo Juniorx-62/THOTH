@@ -72,7 +72,7 @@ export function HomeHero({ onHowTo }: { onHowTo: () => void }) {
         <button
           type="button"
           onClick={onHowTo}
-          className="inline-flex w-fit items-center gap-1.5 text-sm text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex min-h-6 w-fit items-center gap-1.5 text-sm text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Como funciona <HugeiconsIcon icon={ArrowDown02Icon} className="size-4" aria-hidden />
         </button>

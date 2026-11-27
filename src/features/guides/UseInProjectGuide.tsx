@@ -102,7 +102,7 @@ export function UseInProjectGuide() {
         <SectionHeader id="g-shortcuts" title="Atalhos que ajudam" />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Tip icon={<HugeiconsIcon icon={SlidersHorizontalIcon} aria-hidden />} title="Área de testes" text="Ajuste as propriedades até ficar do seu jeito: o código muda junto e o link guarda a configuração." to="/playground" />
-          <Tip icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />} title="Copiar prompt" text="Em qualquer página de componente, animação, tela, Kit HTML ou modelo de site, copia um prompt completo (objetivo, visual, comportamento, acessibilidade e código) para colar numa IA. A aba Prompt para IA mostra o mesmo texto." to="/components" />
+          <Tip icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />} title="Copiar prompt" text="Em qualquer página de componente, animação, tela ou Kit HTML, copia um prompt completo (objetivo, visual, comportamento, acessibilidade e código) para colar numa IA. A aba Prompt para IA mostra o mesmo texto." to="/components" />
           <Tip icon={<HugeiconsIcon icon={SourceCodeIcon} aria-hidden />} title="Editor de código" text="Teste o componente fora do THOTH antes de levar, mexendo no código à vontade." to="/code" />
           <Tip icon={<HugeiconsIcon icon={PaintBoardIcon} aria-hidden />} title="Sistema de design" text="Mude cores e fontes, confira o contraste e exporte os tokens para o seu projeto." to="/design-system" />
         </div>

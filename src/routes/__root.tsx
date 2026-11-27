@@ -43,7 +43,7 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   // The full-window site preview (opened in a new tab) is the site alone: no sidebar, no header.
-  const bare = useLocation({ select: (l) => l.pathname.startsWith('/sites/ver/') || l.pathname === '/studio/ver' })
+  const bare = useLocation({ select: (l) => l.pathname === '/studio/ver' })
   if (bare) {
     return (
       <PreferencesProvider>

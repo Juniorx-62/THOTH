@@ -16,7 +16,7 @@ const args = process.argv.slice(2)
 const origin = args.find((a) => /^https?:/.test(a)) ?? 'http://localhost:3000'
 const only = args.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 const shots = args.find((a) => a.startsWith('--shots='))?.slice(8)
-/** Pages that no index links to (e.g. /sites/ver/<id>): --extra=/a,/b */
+/** Pages that no index links to: --extra=/a,/b */
 const extra = args.find((a) => a.startsWith('--extra='))?.slice(8).split(',')
 if (shots) mkdirSync(shots, { recursive: true })
 
@@ -30,8 +30,8 @@ const results = []
 try {
   // Route list comes from the app itself: the main pages plus every link on the catalogue indexes.
   const boot = await chrome.newPage()
-  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/sites', '/guides', '/playground/button', '/code', '/design-system', '/studio', '/inspiration', '/settings']
-  for (const index of ['/components', '/kit', '/animations', '/layouts', '/sites', '/guides']) {
+  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/guides', '/playground/button', '/code', '/design-system', '/studio', '/inspiration', '/settings']
+  for (const index of ['/components', '/kit', '/animations', '/layouts', '/guides']) {
     await boot.goto(origin + index, { waitMs: 1200 })
     const links = await boot.eval(`[...document.querySelectorAll('main a[href], a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('${index}/'))`)
     paths = paths.concat(links)
@@ -58,7 +58,7 @@ try {
               if (!p || p.right <= cw + 1) over.push(el.tagName.toLowerCase() + '.' + String(el.className).split(' ').slice(0, 3).join('.'));
             }
           }
-          return { sw: document.documentElement.scrollWidth, cw, over: over.slice(0, 4), title: document.title, notFound: /não encontrad|not found/i.test(document.body.innerText.slice(0, 400)) };
+          return { sw: document.documentElement.scrollWidth, cw, over: over.slice(0, 4), title: document.title, notFound: location.pathname !== '/layouts/not-found-pages' && /não encontrad|not found/i.test(document.body.innerText.slice(0, 400)) };
         })()`)
         .catch((e) => ({ error: String(e) }))
       const errors = page.errors().filter((e) => !/favicon/.test(e))

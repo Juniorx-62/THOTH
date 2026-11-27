@@ -6,7 +6,6 @@
  * Writing rules (docs/TEXTOS.md): Portuguese for non-specialists, no em dash,
  * titles up to ~60 characters and descriptions up to 160.
  */
-import { getSite, siteTemplates } from '~/catalog/sites'
 import { catalogIndex, findAnimationMeta, findComponentMeta, findLayoutMeta } from '~/catalog/catalog-index'
 import { getGuide, guides } from '~/catalog/guides'
 import { getKitItem, kitItems } from '~/catalog/kit'
@@ -21,7 +20,6 @@ export const SECTIONS = {
   kit: { name: 'Kit HTML', path: '/kit' },
   animations: { name: 'Animações', path: '/animations' },
   layouts: { name: 'Modelos de tela', path: '/layouts' },
-  sites: { name: 'Modelos de site', path: '/sites' },
   guides: { name: 'Guias', path: '/guides' },
   playground: { name: 'Área de testes', path: '/playground' },
 } satisfies Record<string, Crumb>
@@ -95,25 +93,6 @@ export const layoutsHead = () =>
     `${catalogIndex.layouts.length} telas em React, de painel administrativo, login e checkout a seções de site como destaque, preços e rodapé, com prévia ao vivo e código para copiar.`,
     catalogIndex.layouts.map((l) => ({ name: l.name, path: `/layouts/${l.id}` })),
   )
-
-export const sitesHead = () =>
-  sectionHead(
-    SECTIONS.sites,
-    'Modelos de site em React: SaaS, loja, blog e mais',
-    `${siteTemplates.length} sites inteiros montados com seções prontas, com mapa de páginas, direção visual e checklist para quem vai desenvolver.`,
-    siteTemplates.map((t) => ({ name: t.name, path: `/sites/${t.id}` })),
-  )
-
-export function siteHead(id: string | undefined) {
-  const def = id ? getSite(id) : undefined
-  if (!def) return pageHead({ title: withSite('Modelo de site'), description: SITE_DESCRIPTION, path: SECTIONS.sites.path })
-  return itemHead(
-    SECTIONS.sites,
-    { name: def.name, path: `/sites/${def.id}` },
-    fitTitle(`${def.name}: modelo de site em React`, `${def.name}: modelo de site`, `${def.name} · Modelos de site`, def.name),
-    `${def.description} Site completo com prévia ao vivo, mapa de páginas e checklist.`,
-  )
-}
 
 export const guidesHead = () =>
   sectionHead(

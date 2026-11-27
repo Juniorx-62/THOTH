@@ -200,6 +200,141 @@ export const archivedPieces: ArchivedPiece[] = [
     "bytes": 8733
   },
   {
+    "id": "99649b0:src/catalog/sites/authored/Assinatura.tsx",
+    "name": "Assinatura",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Assinatura.tsx",
+    "bytes": 6173
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Brisa.tsx",
+    "name": "Brisa",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Brisa.tsx",
+    "bytes": 10601
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Funil.tsx",
+    "name": "Funil",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Funil.tsx",
+    "bytes": 8225
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/kit.tsx",
+    "name": "kit",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/kit.tsx",
+    "bytes": 4383
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Mosaico.tsx",
+    "name": "Mosaico",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Mosaico.tsx",
+    "bytes": 9368
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Plano.tsx",
+    "name": "Plano",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Plano.tsx",
+    "bytes": 9653
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Planta.tsx",
+    "name": "Planta",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Planta.tsx",
+    "bytes": 7468
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Pluma.tsx",
+    "name": "Pluma",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Pluma.tsx",
+    "bytes": 11265
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Prancha.tsx",
+    "name": "Prancha",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Prancha.tsx",
+    "bytes": 7306
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Prensa.tsx",
+    "name": "Prensa",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Prensa.tsx",
+    "bytes": 9416
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Rolo.tsx",
+    "name": "Rolo",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Rolo.tsx",
+    "bytes": 10076
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Sorriso.tsx",
+    "name": "Sorriso",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Sorriso.tsx",
+    "bytes": 14685
+  },
+  {
+    "id": "99649b0:src/catalog/sites/authored/Zenite.tsx",
+    "name": "Zenite",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/authored/Zenite.tsx",
+    "bytes": 10250
+  },
+  {
+    "id": "99649b0:src/catalog/sites/index.ts",
+    "name": "index",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/index.ts",
+    "bytes": 97
+  },
+  {
+    "id": "99649b0:src/catalog/sites/sites.ts",
+    "name": "sites",
+    "group": "Modelos de site",
+    "commit": "99649b0",
+    "date": "2026-11-26",
+    "path": "src/catalog/sites/sites.ts",
+    "bytes": 22928
+  },
+  {
     "id": "c284b01:src/catalog/animations/interactive/Beams.tsx",
     "name": "Beams",
     "group": "Animações",

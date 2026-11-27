@@ -4,7 +4,7 @@ Fonte: `git log --all --diff-filter=D -- src/catalog` em 25/11/2026 (167 commits
 
 Situação do Git: o `main` tem 5 commits com exclusões em `src/catalog`; os ramos remotos `recuperado/stash-catalogo-23-11` e `recuperado/telas-replicas` guardam trabalho que **não está no main** (ver "Ramos" no fim).
 
-## Removidos e recuperados (49 arquivos)
+## Removidos e recuperados (64 arquivos)
 
 | Commit | Data | O que saiu | Qtd | Motivo (da mensagem do commit) | Situação | Decisão preliminar |
 |---|---|---|---|---|---|---|
@@ -13,6 +13,7 @@ Situação do Git: o `main` tem 5 commits com exclusões em `src/catalog`; os ra
 | `28821a0` | 24/11 | `definitions/backdrop-picker.tsx` | 1 | Substituído pelas famílias de efeitos | Substituído | F |
 | `5fec432` | 25/11 | 16 sites autorais (Alicerce, Basis, Cais, CasaAurora, CasaPao, ConfSul, Fluxo, Lume, MareViva, Margem, Nimbo, Pipe, Pulso, Trilha, Vila, Volta) | 16 | Trocados por 12 réplicas de templates reais | Substituído | E: avaliar direitos autorais das réplicas |
 | `43a6847` | 15/11 | `catalog/sources/*` (capabilities, index, projects, screens, types) | 5 | Reorganização | Não conferido | E |
+| `99649b0` | 26/11 | A view **Modelos de site** inteira: 12 sites autorais (Assinatura, Brisa, Funil, Mosaico, Plano, Planta, Pluma, Prancha, Prensa, Rolo, Sorriso, Zenite) e o código de apoio (`kit.tsx`, `index.ts`, `sites.ts`). Também saíram a rota `/sites`, o prompt de site e o botão "Aplicar no site" do Estúdio | 15 | Decisão do projeto: duplicava os Modelos de tela (que já trazem as seções de site) e o resultado não agradou depois de várias revisões | Descontinuado | E: referência histórica |
 
 ## Ainda não verificado
 

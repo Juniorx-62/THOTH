@@ -10,6 +10,7 @@ export const commitInfo: Record<string, CommitInfo> = {
   f01ea1c: { status: 'Substituído', reason: 'Fundo trocado pelas famílias de fundo (24/11).', decision: 'E · referência histórica' },
   '28821a0': { status: 'Substituído', reason: 'Seletor de fundos absorvido pelas famílias de efeitos.', decision: 'F · descontinuar' },
   '5fec432': { status: 'Substituído', reason: 'Modelo autoral trocado por réplica de template real (25/11).', decision: 'E · referência histórica' },
+  '99649b0': { status: 'Descontinuado', reason: 'A view Modelos de site foi removida: duplicava os Modelos de tela, que já trazem as seções de site.', decision: 'E · referência histórica' },
   '43a6847': { status: 'Não conferido', reason: 'Reorganização de 15/11; uso anterior não verificado.', decision: 'E · referência histórica' },
 }
 

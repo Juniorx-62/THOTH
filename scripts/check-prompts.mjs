@@ -1,6 +1,6 @@
 /**
  * Confere o texto REAL do "Copiar prompt" de cada item do THOTH (componentes,
- * Kit HTML, animações, telas, modelos de site e Estúdio): seções obrigatórias,
+ * Kit HTML, animações, telas e Estúdio): seções obrigatórias,
  * nenhum placeholder e nenhum caminho local. Roda o código pelo Vite (a geração
  * usa ?raw e import.meta.glob, que o Node puro não entende).
  *
@@ -22,7 +22,6 @@ const { createServer } = await import('vite')
 const vite = await createServer({ root: ROOT, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, resolve: { alias: { '~': join(ROOT, 'src'), '@brand': join(ROOT, 'brand') } } })
 
 const ITEM = ['## Objetivo', '## Contexto visual', '## Comportamento esperado', '## Propriedades', '## Responsividade', '## Acessibilidade', '## Dependências', '## Referência de implementação', '## Instruções de implementação', '## Critérios de aceite']
-const SITE = ['## Objetivo', '## Páginas', '## Direção visual e de texto', '## Requisitos técnicos', '## Dependências', '## Antes de terminar']
 const BAD = [/\bundefined\b/, /\[object /, /\bNaN\b/, /\bTODO\b/, /\{\{/, /<seu /i, /[A-Za-z]:\\\\?Users/, /\/Users\//, /\.claude[\\/]/, /worktrees/]
 
 const problems = []
@@ -47,10 +46,8 @@ try {
   const { catalog, getLayout } = await vite.ssrLoadModule('/src/catalog/index.ts')
   const { loadExport, exportMarkdown } = await vite.ssrLoadModule('/src/features/export/index.ts')
   const { kitItems } = await vite.ssrLoadModule('/src/catalog/kit/index.ts')
-  const { siteTemplates, pageSections } = await vite.ssrLoadModule('/src/catalog/sites/index.ts')
   const { lazySources } = await vite.ssrLoadModule('/src/catalog/animations/definitions/code-defaults.ts')
   await lazySources.loadAll()
-  const { sitePrompt } = await vite.ssrLoadModule('/src/features/layouts/site-prompt.ts')
 
   const refs = [
     ...catalog.components.map((c) => ({ kind: 'component', id: c.id })),
@@ -67,19 +64,6 @@ try {
         check(`${key}:${target}`, text, ITEM, [['sem bloco de código de referência', /```/.test(text)], [`não cita o destino ${target}`, text.includes(target === 'react' ? 'React (TSX)' : 'HTML, CSS e JavaScript puro')]])
       } catch (e) {
         problems.push(`${key}:${target}: erro ao gerar — ${e.message}`)
-      }
-    }
-  }
-  for (const site of siteTemplates) {
-    const key = `site:${site.id}`
-    if (!wanted(key)) continue
-    for (const page of site.pages) {
-      try {
-        const text = await sitePrompt(site, page, pageSections(site, page))
-        check(`${key}:${page}`, text, SITE, [['não indica a página', text.includes(`**${page}**`)], ['sem imagens citadas', site.Component ? text.includes('## Imagens usadas') || !/\/fotos\//.test(text) : true]])
-        if (text.length < 1500) problems.push(`${key}: curto`)
-      } catch (e) {
-        problems.push(`${key}: erro ao gerar — ${e.message}`)
       }
     }
   }

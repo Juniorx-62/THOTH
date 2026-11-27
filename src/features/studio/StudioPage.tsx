@@ -7,7 +7,6 @@ import { Suspense, lazy, useDeferredValue, useEffect, useMemo, useReducer, useRe
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Delete02Icon, FullScreenIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
 import { CodeBlock } from '~/catalog/components/code-block/CodeBlock'
-import { siteTemplates } from '~/catalog/sites'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { ControlField } from '~/components/preview/ControlField'
 import { Badge, Button, useToast } from '~/components/ui'
@@ -78,7 +77,6 @@ export function StudioPage() {
   const state = history.present
   const [name, setName] = useState('')
   const [format, setFormat] = useState<ExportFormat>('react')
-  const [siteId, setSiteId] = useState(siteTemplates[0]?.id ?? '')
   const stage = useRef<HTMLDivElement>(null)
   const importer = useRef<HTMLInputElement>(null)
   const { toast } = useToast()
@@ -111,7 +109,6 @@ export function StudioPage() {
   const ratio = worstContrast(state)
   const files = useMemo(() => buildFiles(state, activeFormat, { flow: flowSource, glsl: glslSource }), [state, activeFormat])
 
-  // The other pages (the model sites) read the current background from here.
   useEffect(() => publishCurrent(state), [state])
 
   // Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y undo and redo the studio, except while typing in a field or in the shader editor (which has its own).
@@ -166,7 +163,7 @@ export function StudioPage() {
       <PageHeader
         eyebrow="Ferramentas"
         title="Estúdio de shaders e degradês"
-        description="Crie o seu próprio degradê ou shader, veja atrás de um site de teste, aplique num modelo de site e copie o código pronto."
+        description="Crie o seu próprio degradê ou shader, veja atrás de um site de teste e copie o código pronto."
       />
 
       <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
@@ -247,19 +244,6 @@ export function StudioPage() {
             <Button variant="outline" leftIcon={<HugeiconsIcon icon={FullScreenIcon} aria-hidden />} onClick={fullscreen}>
               Tela cheia
             </Button>
-            <div className="flex items-center gap-1.5">
-              <label className="sr-only" htmlFor="studio-site">Modelo de site para aplicar o fundo</label>
-              <select id="studio-site" value={siteId} onChange={(e) => setSiteId(e.target.value)} className="h-9 max-w-44 rounded-lg border border-border bg-surface px-2 text-sm text-fg outline-none focus-visible:outline-2 focus-visible:outline-ring">
-                {siteTemplates.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-              <a href={`/sites/ver/${siteId}?fundo=estudio`} target="_blank" rel="noopener" className={chip}>
-                Aplicar no site
-              </a>
-            </div>
             <div className="ml-auto flex flex-wrap items-center gap-2">
               <CopyPrompt getText={() => studioPrompt(state, files, activeFormat)} target={glsl || shader || activeFormat === 'react' ? 'react' : 'html'} what="a especificação e o código deste fundo, no formato aberto" />
               <Button onClick={copy}>Copiar código</Button>

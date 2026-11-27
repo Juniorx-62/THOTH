@@ -6,7 +6,7 @@
  *   node scripts/qa-visual.mjs [origem=http://localhost:3000] [opções]
  *
  *   --only=/components,/kit   só essas rotas (prefixo)
- *   --extra=/sites/ver/x      páginas que nenhum índice linka
+ *   --extra=/studio/ver       páginas que nenhum índice linka
  *   --widths=375,768,1280     larguras (padrão: as três)
  *   --themes=dark,light       temas (padrão: os dois)
  *   --reduced                 liga prefers-reduced-motion
@@ -256,8 +256,8 @@ const chrome = await launch()
 const results = []
 try {
   const boot = await chrome.newPage()
-  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/sites', '/guides', '/playground', '/playground/button', '/code', '/design-system', '/studio', '/inspiration', '/settings']
-  for (const index of ['/components', '/kit', '/animations', '/layouts', '/sites', '/guides']) {
+  let paths = ['/', '/favorites', '/components', '/kit', '/animations', '/layouts', '/guides', '/playground', '/playground/button', '/code', '/design-system', '/studio', '/inspiration', '/settings']
+  for (const index of ['/components', '/kit', '/animations', '/layouts', '/guides']) {
     await boot.goto(origin + index, { waitMs: 800 })
     // a galeria monta aos poucos: rola até o fim para listar tudo
     await boot.eval(`(async () => { for (let i = 0; i < 40; i++) { window.scrollBy(0, 1500); await new Promise(r => setTimeout(r, 120)); } })()`)

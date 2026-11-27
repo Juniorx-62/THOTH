@@ -4,7 +4,6 @@
  * visitor's own data (favorites, settings, inspiration) and the Área de testes,
  * a tool view of pages already listed here, stay out: they carry `noindex`.
  */
-import { siteTemplates } from '~/catalog/sites'
 import { catalog } from '~/catalog'
 import { guides } from '~/catalog/guides'
 import { absoluteUrl } from '~/lib/site'
@@ -20,8 +19,6 @@ export function indexablePaths(): string[] {
     ...catalog.animations.map((a) => `/animations/${a.id}`),
     '/layouts',
     ...catalog.layouts.map((l) => `/layouts/${l.id}`),
-    '/sites',
-    ...siteTemplates.map((t) => `/sites/${t.id}`),
     '/guides',
     ...guides.map((g) => `/guides/${g.id}`),
     '/code',

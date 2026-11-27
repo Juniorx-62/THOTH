@@ -5,7 +5,6 @@ import {
   MagicWand01Icon,
   DashboardSquare01Icon,
   ComponentIcon,
-  Globe02Icon,
   Home01Icon,
   HtmlFile01Icon,
   Idea01Icon,
@@ -56,7 +55,6 @@ export const navGroups: NavGroup[] = [
       { id: 'kit', label: 'Kit HTML', to: '/kit', icon: HtmlFile01Icon, shortcut: 'g k', description: 'Componentes em HTML, CSS e JS puro, sem instalar nada' },
       { id: 'animations', label: 'Animações', to: '/animations', icon: Motion02Icon, shortcut: 'g a', description: 'Efeitos de movimento com controles ao vivo' },
       { id: 'layouts', label: 'Modelos de tela', to: '/layouts', icon: LayoutTemplateIcon, shortcut: 'g l', description: 'Telas completas de sistemas, painéis e lojas' },
-      { id: 'sites', label: 'Modelos de site', to: '/sites', icon: Globe02Icon, shortcut: 'g w', description: 'Sites inteiros prontos, com mapa de páginas e checklist' },
     ],
   },
   {

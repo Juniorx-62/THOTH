@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState, type ReactNode } from 'react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
-import { ArrowRight02Icon, ComponentIcon, Globe02Icon, HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Notification01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight02Icon, ComponentIcon, HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Notification01Icon } from '@hugeicons/core-free-icons'
 import { catalog, getAnimation } from '~/catalog'
 import { BarChart } from '~/catalog/components/bar-chart/BarChart'
 import { guides } from '~/catalog/guides'
@@ -100,17 +100,17 @@ export function Areas() {
           </Link>
         </Reveal>
 
-        <Reveal delay={180}>
-          <Link to="/layouts" className={cn(tileBase, 'h-full gap-3 p-5')}>
+        <Reveal delay={180} className="lg:col-span-2">
+          <Link to="/layouts" className={cn(tileBase, 'h-full gap-4 p-5')}>
             <TileHead icon={LayoutTemplateIcon} title="Modelos de tela" count={catalog.layouts.length} unit="telas" />
-            <span className="text-sm text-fg-muted">Telas completas e seções de site, prontas para adaptar: painéis, login, pagamento e rodapés.</span>
-          </Link>
-        </Reveal>
-
-        <Reveal delay={240}>
-          <Link to="/sites" className={cn(tileBase, 'h-full gap-3 p-5')}>
-            <TileHead icon={Globe02Icon} title="Modelos de site" />
-            <span className="text-sm text-fg-muted">Sites inteiros prontos, com mapa de páginas e checklist de publicação.</span>
+            <span className="max-w-lg text-sm text-fg-muted">Telas completas e seções de site, prontas para adaptar: painéis, login, pagamento, destaques e rodapés.</span>
+            <span aria-hidden className="mt-auto flex flex-wrap gap-2">
+              {['Painéis', 'Entrar e cadastrar', 'Pagamento', 'Destaques', 'Rodapés', 'Perfil'].map((t) => (
+                <span key={t} className="inline-flex h-7 items-center rounded-full border border-border-strong px-3 text-xs text-fg-muted">
+                  {t}
+                </span>
+              ))}
+            </span>
           </Link>
         </Reveal>
       </div>

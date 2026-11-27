@@ -49,8 +49,8 @@ const colors: Array<{ id: ColorId; label: string; hex: string; photos: Photo[] }
     label: 'Azul-anil',
     hex: '#1a2240',
     photos: [
-      photo('azul-anil-frente', 'Frente', 'Camiseta azul-anil estendida sobre fundo branco, vista de frente'),
-      photo('azul-anil-no-corpo', 'No corpo', 'Homem vestindo a camiseta azul-anil, de frente'),
+      photo('azul-anil-frente', 'Frente', 'Camiseta azul-anil pendurada num cabide de madeira, vista de frente'),
+      photo('azul-anil-no-corpo', 'No corpo', 'Mulher vestindo a camiseta azul-anil com bolso, de frente'),
       photo('azul-anil-manga', 'Detalhe da manga', 'Close da manga azul-anil com a barra costurada'),
     ],
   },

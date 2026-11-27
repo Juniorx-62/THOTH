@@ -44,9 +44,9 @@ Tamanhos: `pessoas/` 160 × 160 (avatares de até 80 px); `viagens/` 1600 × 900
 | produtos/mochila, produtos/mochila-p | [Mochila verde perto da parede](https://unsplash.com/photos/6hpJZcqWt4I) | Haupes |
 | produtos/oculos-de-sol, produtos/oculos-de-sol-p | [Óculos de sol de armação dourada](https://unsplash.com/photos/1-nx1QR5dTE) | charlesdeluvio |
 | produtos/relogio, produtos/relogio-p | [Relógio de pulseira de couro](https://unsplash.com/photos/xfNeB1stZ_0) | Jaelynn Castillo |
-| produtos/camiseta-azul-anil-frente (e `-p`) | [Camiseta azul-marinho em fundo branco](https://unsplash.com/photos/2wA3pDt4M_4) | Or Hakim |
-| produtos/camiseta-azul-anil-no-corpo (e `-p`) | [Homem de camiseta azul-marinho](https://unsplash.com/photos/IFuaupIXx98) | Or Hakim |
-| produtos/camiseta-azul-anil-manga (e `-p`) | [Manga da camiseta azul-marinho](https://unsplash.com/photos/LXMEeIqzpnI) | Or Hakim |
+| produtos/camiseta-azul-anil-frente (e `-p`) | [Camiseta azul-marinho em cabide de madeira](https://unsplash.com/photos/DFrHD6WIFLo) | Or Hakim |
+| produtos/camiseta-azul-anil-no-corpo (e `-p`) | [Mulher de camiseta azul-marinho com bolso](https://unsplash.com/photos/a5cJ6tTI8uQ) | Marek Mucha |
+| produtos/camiseta-azul-anil-manga (e `-p`) | [Detalhe da manga e da barra, recorte da mesma foto da frente](https://unsplash.com/photos/DFrHD6WIFLo) | Or Hakim |
 | produtos/camiseta-areia-frente, produtos/camiseta-areia-barra (e `-p`) | [Camiseta cor de areia em fundo branco](https://unsplash.com/photos/SGWunndRloY) | Or Hakim |
 | produtos/camiseta-areia-no-corpo (e `-p`) | [Homem de camiseta cor de areia, de corpo inteiro](https://unsplash.com/photos/HsBwSsiHMrI) | Or Hakim |
 | produtos/camiseta-cinza-no-corpo (e `-p`) | [Homem vestindo camisa cinza](https://unsplash.com/photos/sYhUhse5uT8) | Arrul lin |

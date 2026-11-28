@@ -32,7 +32,16 @@ try {
     await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 2, mobile: false })
     await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
     await page.goto(`${base}/animations`, { waitMs: 2500 })
-    await page.eval(`(() => { document.documentElement.dataset.theme = ${JSON.stringify(theme)}; document.documentElement.style.colorScheme = ${JSON.stringify(theme)} })()`)
+    // The app's own theme button, pressed until the page has hydrated and switched. Writing data-theme
+    // by hand was undone by the app on its next render, so every "light" thumbnail came out dark.
+    const label = theme === 'light' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'
+    await page.eval(`(async () => {
+      for (let i = 0; i < 40 && document.documentElement.dataset.theme !== ${JSON.stringify(theme)}; i++) {
+        document.querySelector('button[aria-label="${label}"]')?.click()
+        await new Promise((r) => setTimeout(r, 500))
+      }
+      await new Promise((r) => setTimeout(r, 600))
+    })()`)
     const ids = await page.eval(`[...document.querySelectorAll('article a[href^="/animations/"]')].map((a) => a.getAttribute('href').split('/').pop())`)
     for (const id of ids) {
       if (only.length && !only.includes(id)) continue

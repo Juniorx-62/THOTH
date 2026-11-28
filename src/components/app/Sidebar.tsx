@@ -203,7 +203,7 @@ export function SidebarContent({
                 <li key={item.id}>
                   <NavLink
                     item={item}
-                    active={isActive(pathname, item.to)}
+                    active={isActive(pathname, item.to) || !!item.also?.some((to) => isActive(pathname, to))}
                     count={counts[item.id]}
                     collapsed={collapsed}
                     onNavigate={onNavigate}

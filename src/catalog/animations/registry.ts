@@ -14,16 +14,15 @@ import {
   wordReveal,
 } from './definitions/sequences'
 import { flipCard, flipWords, morphMenu, spotlight, textScramble, textShimmer, tilt } from './definitions/expressive'
-import { aurora, flickeringGrid, marquee, retroGrid } from './definitions/ambient'
+import { flickeringGrid, marquee } from './definitions/ambient'
+import { longWait, sonar, symbolDraw } from './definitions/loading-states'
 import { extraAnimations } from './registry-extra'
 import { depthAnimations } from './registry-3d'
 import { animations21st } from './registry-21st'
 import { reactBitsAnimations } from './registry-reactbits'
-import { applyFamilies } from './families/family'
-import { FAMILIES } from './families'
 
 /** Every animation in the lab. Add new ones in ./definitions and list them here. */
-const baseRegistry: AnimationDefinition[] = [
+export const animationRegistry: AnimationDefinition[] = [
   fadeUp,
   scaleIn,
   slideIn,
@@ -43,6 +42,9 @@ const baseRegistry: AnimationDefinition[] = [
   dotsWave,
   shimmer,
   stylusLoader,
+  symbolDraw,
+  sonar,
+  longWait,
   slideFade,
   sharedLayout,
   wordReveal,
@@ -58,14 +60,9 @@ const baseRegistry: AnimationDefinition[] = [
   morphMenu,
   badgeBump,
   marquee,
-  aurora,
-  retroGrid,
   flickeringGrid,
   ...extraAnimations,
   ...depthAnimations,
   ...animations21st,
   ...reactBitsAnimations,
 ]
-
-/** The registry the app uses: every effect is a piece of its own, and each family is an extra piece that groups them. */
-export const animationRegistry: AnimationDefinition[] = applyFamilies(baseRegistry, FAMILIES)

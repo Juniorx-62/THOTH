@@ -65,9 +65,12 @@ export function Header() {
         <ThothSymbol size={20} />
       </Link>
 
-      {/* One line always; on a phone only Início › current page, truncated if long. */}
+      {/* One line always; on a phone the level above › current page (the way back), truncated if long; the
+          logo beside it already leads home, so the Início icon steps aside.
+          A group name that is not a link ("Biblioteca") and its separator are hidden there by CSS, so the
+          server render (which can't know the width) never shows it for a moment. */}
       <Breadcrumbs
-        className="min-w-0 flex-1 [&_ol]:flex-nowrap max-sm:[&_ol>li:not(:nth-child(-n+2)):not(:last-child)]:hidden"
+        className="min-w-0 flex-1 [&_ol]:flex-nowrap [&_ol>li:not(:last-child)]:shrink-0 max-sm:[&_ol>li:nth-child(-n+2):not(:last-child)]:hidden max-sm:[&_ol>li:not(:nth-child(-n+2)):not(:nth-last-child(-n+3))]:hidden max-sm:[&_ol>li:not([aria-hidden]):not(:has(a)):not(:last-child)]:hidden max-sm:[&_ol>li:not([aria-hidden]):not(:has(a)):not(:last-child)+li]:hidden"
         maxItems={3}
         items={[{ label: 'Início', href: '/', icon: <HugeiconsIcon icon={Home01Icon} aria-hidden /> }, ...crumbs.map((c) => ({ label: c.label, href: c.to }))]}
         renderLink={(crumb, className) => (

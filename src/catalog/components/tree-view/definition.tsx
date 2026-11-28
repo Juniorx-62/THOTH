@@ -118,7 +118,8 @@ function TreeDemo({ selectionMode, guides, meta, density }: TreeDemoProps) {
 
 export const treeViewDefinition = defineComponent<TreeDemoProps>({
   id: 'tree-view',
-  name: 'Árvore de itens',
+  name: 'Árvore',
+  term: 'Tree view',
   description:
     'Mostra pastas e arquivos em níveis, que abrem e fecham. Dá para escolher um item ou marcar vários com caixas de seleção, e a pasta mostra quando só parte do que ela tem está marcada.',
   category: 'data-display',

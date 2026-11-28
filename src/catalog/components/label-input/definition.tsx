@@ -23,7 +23,8 @@ function LabelInputDemo({ label, initial, hint, error, type, disabled }: LabelIn
 
 export const labelInputDefinition = defineComponent<LabelInputDemoProps>({
   id: 'label-input',
-  name: 'Campo com rótulo flutuante',
+  name: 'Rótulo flutuante',
+  term: 'Floating label',
   description: 'Campo de texto em que o rótulo começa dentro da caixa e sobe para a borda quando a pessoa clica ou digita. Tem texto de apoio e mensagem de erro ligados ao campo.',
   category: 'inputs',
   tags: ['rótulo flutuante', 'campo', 'input', 'floating label', 'formulário', 'texto'],

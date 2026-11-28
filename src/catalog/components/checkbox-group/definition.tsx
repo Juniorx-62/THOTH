@@ -77,6 +77,7 @@ function CheckboxGroupDemo({ content, selectAll, max, orientation, descriptions,
 export const checkboxGroupDefinition = defineComponent<CheckboxGroupDemoProps>({
   id: 'checkbox-group',
   name: 'Grupo de caixas de seleção',
+  term: 'Checkbox group',
   description:
     'Várias opções sob uma mesma pergunta, com “Selecionar todos” no estado parcial, limite de quantas marcar e uma descrição por opção. Fica em coluna ou em linha e mostra erro para o grupo todo.',
   category: 'checkboxes',

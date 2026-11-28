@@ -113,7 +113,7 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
               browse.clearQuery()
             }
           }}
-          placeholder={scope ? `Buscar em ${scope.name}…` : `Buscar ${many}…`}
+          placeholder={scope ? (scope.name.length > 14 ? 'Buscar nesta categoria…' : `Buscar em ${scope.name}…`) : `Buscar ${many}…`}
           aria-label={searchLabel}
           autoComplete="off"
           spellCheck={false}

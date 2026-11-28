@@ -33,7 +33,8 @@ const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', curren
 
 export const progressRingDefinition = defineComponent<RingDemoProps>({
   id: 'progress-ring',
-  name: 'Progresso circular',
+  name: 'Anel de progresso',
+  term: 'Progress ring',
   description: 'Mostra em um anel quanto de uma tarefa ou meta já foi cumprido, com a porcentagem no centro. Também tem um modo para quando não dá para saber quanto falta.',
   category: 'loaders',
   tags: ['progresso', 'anel', 'círculo', 'porcentagem', 'meta', 'envio', 'carregando', 'progress ring', 'circular progress'],

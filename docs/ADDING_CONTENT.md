@@ -47,7 +47,7 @@ export const badgeDefinition = defineComponent<DemoProps>({
 ```
 
    `files` lista o arquivo de entrada primeiro e **todos** os arquivos do catálogo que ele importa (`../dialog/Dialog`, `../_shared/focus`…): o Editor de código só recebe os listados, e `check:catalog` acusa o que faltar.
-4. Registre em `src/catalog/components/registry.ts`. Os arquivos de lote (`registry-extra-*.ts`) continuam valendo para as peças que já estão neles; não crie novos. A ordem dentro de cada categoria segue a ordem do registry.
+4. Registre em `src/catalog/components/registry.ts`. Os arquivos de lote (`registry-extra-*.ts`) continuam valendo para as peças que já estão neles; não crie novos. A ordem dentro de cada categoria não vem do registry: é a lista `order` da categoria em `src/catalog/categories.ts` (ADR 0024). Ponha o id da peça nova no lugar certo dessa lista; quem não está nela vai para o fim da categoria e o `check:catalog` avisa.
 5. Adicione um `App.tsx` executável em `sandbox-apps.ts` (ou no `…Sandbox` do lote). Ele abre no **editor de código** e é o exemplo da exportação React (e o que a validação compila): precisa passar no TypeScript estrito (`useState<Date | null>(null)`, não `useState(null)`) e caber em 375 px (`max-w-full` junto de larguras fixas). Sem ele, o exemplo é montado a partir de `usage`.
 6. Se o componente também for usado pelo app, reexporte-o em `src/components/ui/index.ts`.
 7. Se o Kit HTML tiver o mesmo padrão, ligue os dois em `src/features/export/counterparts.ts` (veja [Exportação](#exportação-react-html-e-markdown-para-ia)).
@@ -62,7 +62,7 @@ Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `sel
 
 ## Nova categoria
 
-Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/categories.ts`, com `id`, `name`, `description` e um ícone do Hugeicons (`icon: Search01Icon`, importado de `@hugeicons/core-free-icons`). Os filtros, a tela inicial e a busca já a incluem. Categorias de modelos de tela são os textos de `layoutCategories`.
+Adicione em `componentCategories` (ou `animationCategories`) em `src/catalog/categories.ts`, com `id`, `name`, `description`, um ícone do Hugeicons (`icon: Search01Icon`, importado de `@hugeicons/core-free-icons`) e `order`, a lista dos ids das peças na ordem em que aparecem. A posição na lista de categorias é a ordem em que elas aparecem, e a de "Todos" a segue. Os filtros, a tela inicial e a busca já a incluem. Evite categoria com uma peça só: o `check:catalog` avisa. Categorias de modelos de tela são as de `layoutCategories`, com o nome como `id` (é o texto que o modelo guarda em `category`). Ao juntar ou renomear uma categoria, mantenha o id que sobrar e troque os usos do que sumiu: um `?category=` antigo cai em "Todos".
 
 ## Nova animação
 

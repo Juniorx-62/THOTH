@@ -18,7 +18,7 @@ function StudioPreview() {
   return (
     <div className="h-dvh bg-black">
       <TestSite state={state} />
-      <Link to="/studio" className="fixed right-3 bottom-3 z-50 rounded-full border border-border-strong bg-surface/95 px-3 py-1.5 text-xs text-fg-muted shadow-lg outline-none backdrop-blur hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+      <Link to="/studio" className="fixed right-3 bottom-3 z-50 rounded-full border border-border-strong bg-surface/95 px-3 py-1.5 text-xs text-fg-muted shadow-lg backdrop-blur hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
         ← Estúdio
       </Link>
     </div>

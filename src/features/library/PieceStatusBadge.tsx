@@ -21,7 +21,8 @@ export function pieceStatus(id: string): Status | undefined {
 export function PieceStatusBadge({ id, compact = false }: { id: string; compact?: boolean }) {
   const s = statuses[id]
   if (!s) return null
-  if (compact && s === 'nao-avaliada') return null
+  // On a card only the exception speaks: "Testada" on almost every card said nothing.
+  if (compact && s !== 'com-pendencia') return null
   const i = info[s]
   return (
     <span title={`${i.text}${data.date ? ` (avaliação de ${data.date})` : ''}`} className="inline-flex">

@@ -216,6 +216,7 @@ function NavMenuDemo({ trigger, openDelay, descriptions, icons, featured, narrow
 export const navigationMenuDefinition = defineComponent<NavMenuDemoProps>({
   id: 'navigation-menu',
   name: 'Menu de navegação',
+  term: 'Navigation menu',
   description:
     'Barra de navegação de um site com painéis que abrem ao passar o mouse ou clicar: colunas de links com descrição e um cartão em destaque. No celular vira um botão de menu com seções em acordeão.',
   category: 'navigation',

@@ -48,7 +48,8 @@ function Keyed({ kind, fromLabel, toLabel, disabled }: AssetSwapDemoProps) {
 
 export const assetSwapDefinition = defineComponent<AssetSwapDemoProps>({
   id: 'asset-swap',
-  name: 'Troca de origem e destino',
+  name: 'Troca de ativos',
+  term: 'Asset swap',
   description: 'Dois campos "De" e "Para" com um botão no meio que inverte os dois, como em conversor de moedas ou escolha de trajeto. Nunca deixa o mesmo item dos dois lados.',
   category: 'selects',
   tags: ['trocar', 'inverter', 'moeda', 'origem', 'destino', 'swap', 'conversor', 'trajeto'],

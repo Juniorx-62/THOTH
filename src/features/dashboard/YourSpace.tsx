@@ -18,12 +18,10 @@ import {
 import { catalog, recentlyAdded } from '~/catalog'
 import { componentCategories, findComponentCategory } from '~/catalog/categories'
 import { SectionHeader } from '~/components/app/PageHeader'
-import { ThothSymbol } from '~/components/brand/Logo'
-import { Badge, EmptyState, Kbd, Skeleton } from '~/components/ui'
+import { Badge, EmptyState, Skeleton } from '~/components/ui'
 import { useFavorites } from '~/data/stores/favorites'
 import { useHistory } from '~/data/stores/history'
 import type { ItemKind } from '~/data/types'
-import { Reveal } from '~/features/dashboard/Reveal'
 import { useItemLookup } from '~/features/dashboard/use-item-lookup'
 import { useHydrated } from '~/lib/use-hydrated'
 import { formatDate, formatRelativeTime, hashString } from '~/lib/utils'
@@ -86,20 +84,16 @@ export function YourSpace() {
 
   return (
     <section aria-labelledby="space-title">
-      <div className="mb-6 flex max-w-2xl flex-col gap-2">
-        <span className="inscription text-fg-subtle">Seu espaço</span>
-        <h2 id="space-title" className="text-xl font-semibold tracking-tight text-fg">
-          Continue de onde parou
-        </h2>
-        <p className="text-base text-fg-muted">O que você abre e marca com estrela fica guardado neste navegador.</p>
-      </div>
+      <h2 id="space-title" className="mb-5 font-display text-2xl text-fg">
+        Continue de onde parou
+      </h2>
 
       <div className="flex flex-col gap-10">
         {/* Side by side only what has about the same height: the history beside the favourites and
             the newest components. Suggestions and categories take the whole width below, so no
             column runs on next to an empty one. */}
         <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <Reveal className="flex min-w-0 flex-col">
+          <div className="flex min-w-0 flex-col">
             <SectionHeader level={3} title="Vistos por último" />
             {loading ? (
               <div className="flex flex-col gap-2" role="status" aria-label="Carregando o histórico">
@@ -149,10 +143,10 @@ export function YourSpace() {
                 })}
               </ul>
             )}
-          </Reveal>
+          </div>
 
           <div className="flex min-w-0 flex-col gap-10">
-            <Reveal>
+            <div>
               <SectionHeader level={3}
                 title="Favoritos"
                 action={
@@ -184,9 +178,9 @@ export function YourSpace() {
                   ))}
                 </div>
               )}
-            </Reveal>
+            </div>
 
-            <Reveal>
+            <div>
               <SectionHeader level={3} title="Adicionados recentemente" />
               <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
                 {recentlyAdded(5).map((c) => (
@@ -203,11 +197,11 @@ export function YourSpace() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </div>
         </div>
 
-        <Reveal>
+        <div>
           <SectionHeader level={3} title="Sugestões para você" action={<span className="text-xs text-fg-subtle">Com base no que você abre</span>} />
           <div className="grid gap-3 sm:grid-cols-3">
             {suggestions.components.map(({ def, reason }) => (
@@ -231,9 +225,9 @@ export function YourSpace() {
             )}
             <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={LayoutTemplateIcon} label="Tela do dia" title={suggestions.layout.name} />
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal>
+        <div>
           <SectionHeader level={3} title="Categorias de componentes" />
           <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
             {componentCategories.map((c) => {
@@ -252,7 +246,7 @@ export function YourSpace() {
               )
             })}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -271,47 +265,5 @@ function Suggestion({ to, icon: Icon, label, title }: { to: string; icon: IconSv
       </span>
       <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4 text-fg-subtle" aria-hidden />
     </Link>
-  )
-}
-
-/* ------------------------------------------------------------ dicas */
-
-export function Tips() {
-  const tips = [
-    { keys: 'mod+k', text: 'Busca qualquer coisa: componentes, animações, telas e páginas.' },
-    { keys: '?', text: 'Mostra todos os atalhos de teclado.' },
-    { keys: 't', text: 'Troca entre o tema claro e o escuro.' },
-    { keys: 'f', text: 'Marca como favorito o item aberto.' },
-    { keys: 'k j', text: 'Vai para o item anterior ou o próximo da lista.' },
-    { keys: '[', text: 'Recolhe ou abre o menu lateral.' },
-  ]
-  return (
-    <Reveal>
-      <section aria-labelledby="tips-title" className="grid gap-6 rounded-xl border border-border bg-background-subtle p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div className="flex items-start gap-4">
-          <ThothSymbol size={40} />
-          <div className="flex flex-col gap-1.5">
-            <h2 id="tips-title" className="text-md font-medium text-fg">
-              Dicas para ir mais rápido
-            </h2>
-            <p className="text-sm text-fg-muted">
-              Tudo o que você salva fica neste navegador, sem conta e sem nuvem. Para não perder nada, faça uma cópia de segurança em{' '}
-              <Link to="/settings" className="text-primary-emphasis underline underline-offset-2">
-                Configurações
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-        <ul className="grid gap-2 pointer-coarse:hidden sm:grid-cols-2">
-          {tips.map((t) => (
-            <li key={t.keys} className="flex items-start gap-3 text-sm text-fg-muted">
-              <Kbd keys={t.keys} className="mt-0.5 shrink-0" />
-              <span>{t.text}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </Reveal>
   )
 }

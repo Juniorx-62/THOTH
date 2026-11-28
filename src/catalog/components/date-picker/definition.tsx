@@ -52,6 +52,7 @@ function DateDemo({ mode, display, weekStartsOn, locale, presets, noWeekends, fu
 export const datePickerDefinition = defineComponent<DateDemoProps>({
   id: 'date-picker',
   name: 'Seletor de data',
+  term: 'Date picker',
   description: 'Escolha de uma data ou de um período, num campo que abre um calendário ou num calendário fixo na página. Funciona todo pelo teclado, tem atalhos de período, limites de data e formato de acordo com o idioma.',
   category: 'date-pickers',
   tags: ['calendário', 'data', 'período', 'intervalo', 'atalhos', 'teclado', 'idioma', 'date picker'],

@@ -39,6 +39,7 @@ function SoftSurfaceDemo({ depth, rounded, padding, interactive }: SoftSurfaceDe
 export const softSurfaceDefinition = defineComponent<SoftSurfaceDemoProps>({
   id: 'soft-surface',
   name: 'Superfície suave',
+  term: 'Soft surface',
   description: 'Cartão em relevo ou afundado, com sombras claras e escuras (o estilo neumórfico), mas com contorno visível do tema para não perder contraste.',
   category: 'cards',
   tags: ['neumorfismo', 'neumorphism', 'relevo', 'sombra suave', 'soft ui', 'cartão', 'superfície'],

@@ -76,7 +76,7 @@ export function Button3D({
       onKeyDown={onKeyDown}
       onKeyUp={up}
       onBlur={up}
-      className={`group relative rounded-xl outline-none select-none touch-manipulation [perspective:600px] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring ${className}`}
+      className={`group relative rounded-xl select-none touch-manipulation [perspective:600px] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring ${className}`}
       style={{ '--tone': `var(--color-${tone})`, '--tone-fg': `var(--color-${tone}-fg)`, marginTop: depth * 1.5 } as CSSProperties}
     >
       {/* Shadow on the floor: wider and softer while the button is up. */}

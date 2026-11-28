@@ -48,7 +48,8 @@ const topics = ['sistema-de-design', 'acessibilidade', 'movimento', 'desempenho'
 
 export const tagInputDefinition = defineComponent<TagDemoProps>({
   id: 'tag-input',
-  name: 'Campo de etiquetas e pessoas',
+  name: 'Campo de etiquetas',
+  term: 'Tag input',
   description: 'Junta vários itens num campo, cada um numa etiqueta, com sugestões: digite para filtrar, use ↑/↓ e Enter para escolher, vírgula para criar uma etiqueta livre e Backspace para apagar a última. Pode ter um limite.',
   category: 'selects',
   tags: ['etiquetas', 'seleção múltipla', 'menções', 'responsáveis', 'chips', 'tags'],
@@ -167,7 +168,8 @@ function DropDemo({ accept, maxMb, multiple }: DropDemoProps) {
 
 export const dropzoneDefinition = defineComponent<DropDemoProps>({
   id: 'dropzone',
-  name: 'Envio de arquivos',
+  name: 'Área de envio',
+  term: 'Dropzone',
   description: 'Área para enviar arquivos clicando, pelo teclado ou arrastando. Confere o tipo e o tamanho e explica por que cada arquivo foi recusado.',
   category: 'inputs',
   tags: ['envio', 'arrastar e soltar', 'arquivos', 'anexos', 'upload', 'dropzone'],
@@ -204,9 +206,10 @@ interface ToolbarDemoProps {
 
 export const toggleGroupDefinition = defineComponent<ToolbarDemoProps>({
   id: 'toggle-group',
-  name: 'Alternador e barra de ferramentas',
+  name: 'Alternador',
+  term: 'Toggle group',
   description: 'Botões que ficam ligados ou desligados: um por vez (e dá para desmarcar) ou vários juntos, como caixas de seleção. Ficam numa barra de ferramentas em que o Tab entra uma vez e as setas andam entre os botões.',
-  category: 'buttons',
+  category: 'radio-groups',
   tags: ['barra de ferramentas', 'formatação', 'editor', 'alternar', 'toolbar', 'aria-pressed'],
   addedAt: ADDED,
   files: [{ name: 'ToggleGroup.tsx', path: 'components/toggle-group/ToggleGroup.tsx' }],

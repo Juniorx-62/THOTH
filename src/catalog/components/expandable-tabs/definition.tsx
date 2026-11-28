@@ -31,7 +31,8 @@ interface TabsDemoProps {
 
 export const expandableTabsDefinition = defineComponent<TabsDemoProps>({
   id: 'expandable-tabs',
-  name: 'Abas que se expandem',
+  name: 'Abas expansíveis',
+  term: 'Expandable tabs',
   description:
     'Uma barra de abas só com ícones, em que a aba escolhida se alarga e mostra o nome. Ocupa pouco espaço (cabe numa barra de ferramentas ou no topo de um cartão) sem deixar de dizer onde você está. Um clique fora da barra recolhe o nome; a aba continua escolhida.',
   category: 'tabs',

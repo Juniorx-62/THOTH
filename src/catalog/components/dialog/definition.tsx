@@ -20,6 +20,7 @@ interface DialogDemoProps {
 export const dialogDefinition = defineComponent<DialogDemoProps>({
   id: 'dialog',
   name: 'Diálogo',
+  term: 'Dialog',
   description:
     'Janela que abre por cima da página e prende o foco até ser fechada, para formulários curtos, confirmações e avisos. Tem animação de saída e, depois que o formulário foi editado, não fecha com um clique acidental fora dela.',
   category: 'modals',
@@ -232,9 +233,10 @@ function FiltersDemo({ side, modal, footer, title }: Omit<DrawerDemoProps, 'mode
 export const drawerDefinition = defineComponent<DrawerDemoProps>({
   id: 'drawer',
   name: 'Painel lateral',
+  term: 'Drawer',
   description:
     'Painel que desliza de uma borda da tela (esquerda, direita ou de baixo) para filtros, navegação ou detalhes de um item. Pode bloquear a página (modal) ou ficar ao lado de uma lista, com botões de anterior e próximo.',
-  category: 'drawers',
+  category: 'modals',
   tags: ['painel', 'gaveta', 'lateral', 'celular', 'navegação', 'filtros', 'lista e detalhe', 'drawer', 'sheet'],
   addedAt: '2026-11-14T10:32:00Z',
   files: [

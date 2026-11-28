@@ -158,7 +158,8 @@ function ActionBarDemo({ initial, total, labels, escape }: ActionBarDemoProps) {
 
 export const actionBarDefinition = defineComponent<ActionBarDemoProps>({
   id: 'action-bar',
-  name: 'Barra de ações em lote',
+  name: 'Barra de ações',
+  term: 'Action bar',
   description:
     'Barra flutuante que aparece quando você marca itens em uma lista, com quantos estão selecionados, as ações para todos eles de uma vez e um botão para limpar a seleção, que também sai com Esc.',
   category: 'tables',

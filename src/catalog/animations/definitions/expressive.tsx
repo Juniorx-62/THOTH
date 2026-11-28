@@ -51,6 +51,7 @@ const scrambleProps = (p: AnimationParams) => ({
 export const textScramble = defineAnimation({
   id: 'text-scramble',
   name: 'Texto embaralhado',
+  term: 'Text scramble',
   description: 'Os caracteres passam por símbolos aleatórios e se fixam da esquerda para a direita. Um efeito de decifrar para títulos e revelações.',
   category: 'text',
   tags: ['decifrar', 'glitch', 'título', 'revelar'],
@@ -91,9 +92,10 @@ const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 export const textShimmer = defineAnimation({
   id: 'text-shimmer',
-  name: 'Brilho no texto',
+  name: 'Texto com brilho',
+  term: 'Text shimmer',
   description: 'Uma faixa de luz passa sobre um texto apagado. Um aviso discreto de “trabalhando nisso” para respostas de IA, sincronização e tarefas longas.',
-  category: 'text',
+  category: 'text-style',
   tags: ['carregamento', 'ia', 'degradê', 'background-clip'],
   addedAt: ADDED,
   engine: 'css',
@@ -147,7 +149,8 @@ export const textShimmer = defineAnimation({
 
 export const flipWords = defineAnimation({
   id: 'flip-words',
-  name: 'Palavras que giram em 3D',
+  name: 'Palavras giratórias',
+  term: 'Flip words',
   description: 'Uma palavra da frase gira em 3D e passa por uma lista. Títulos de destaque que dizem várias coisas sem precisar de carrossel.',
   category: 'text',
   tags: ['destaque', 'título', 'girar', '3d', 'perspectiva'],
@@ -192,7 +195,8 @@ export const flipWords = defineAnimation({
 
 export const tilt = defineAnimation({
   id: 'tilt-3d',
-  name: 'Cartão inclinável em 3D',
+  name: 'Inclinação 3D',
+  term: 'Tilt card',
   description: 'O cartão se inclina na direção do cursor, com efeito de mola e um reflexo que acompanha o movimento; as camadas internas flutuam com translateZ. Só funciona com mouse: em telas de toque, o cartão fica reto.',
   category: 'depth',
   tags: ['3d', 'perspectiva', 'cartão', 'reflexo', 'paralaxe'],
@@ -216,7 +220,8 @@ export const tilt = defineAnimation({
 
 export const flipCard = defineAnimation({
   id: 'flip-card',
-  name: 'Cartão que vira',
+  name: 'Cartão giratório',
+  term: 'Flip card',
   description: 'O cartão vira ao clicar e mostra o verso. As duas faces são conteúdo real, e o botão informa o estado com aria-pressed.',
   category: 'depth',
   tags: ['3d', 'girar', 'cartão', 'revelar', 'alternar'],
@@ -240,7 +245,8 @@ export const flipCard = defineAnimation({
 
 export const spotlight = defineAnimation({
   id: 'spotlight',
-  name: 'Holofote que segue o cursor',
+  name: 'Holofote',
+  term: 'Spotlight',
   description: 'Um brilho suave segue o cursor dentro de cada cartão. Variáveis CSS são atualizadas no pointermove, sem renderizar o componente a cada quadro.',
   category: 'hover',
   tags: ['brilho', 'cursor', 'grade de cartões', 'variáveis css'],
@@ -278,9 +284,10 @@ function MenuState({ children }: { children: ReactNode }) {
 
 export const morphMenu = defineAnimation({
   id: 'morph-menu',
-  name: 'Ícone de menu que vira X',
+  name: 'Ícone de menu',
+  term: 'Hamburger menu icon',
   description: 'As três linhas do menu se dobram e formam um X, em vez de trocar de ícone. A mudança de estado fica visível e o rótulo acompanha.',
-  category: 'micro',
+  category: 'menus',
   tags: ['hambúrguer', 'ícone', 'transformação', 'alternar', 'aria-expanded'],
   addedAt: ADDED,
   engine: 'motion',

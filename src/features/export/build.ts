@@ -9,6 +9,7 @@ import { getKitItem, kitFullPage, kitStandalonePage, loadKitDetail, type KitDeta
 import { sourcePaths } from '~/catalog/sources'
 import type { AnimationDefinition, AnimationParams, ComponentDefinition, LayoutDefinition } from '~/catalog/types'
 import { KNOWN_VERSIONS } from '~/lib/code/dependencies'
+import { appFromUsage } from './app-from-usage'
 import { componentToKit, layoutToKit, layoutsForKit, reactForKit, type KitCounterpart } from './counterparts'
 import { assetUrls, collectModules, importSpecifiers, packagesOf, type ModuleFile } from './graph'
 import { htmlPage, reactProject } from './project'
@@ -91,24 +92,6 @@ function exampleEntries(example: string, known: Set<string>): string[] {
     if (hits.length === 1) out.push(hits[0])
   }
   return out
-}
-
-/** App.tsx from a usage snippet: the imports, then the JSX inside <main>. */
-function appFromUsage(usage: string) {
-  const lines = usage.split('\n')
-  const cut = lines.findIndex((l) => l.trim() && !/^\s*import\s/.test(l))
-  const imports = lines.slice(0, cut).filter((l) => l.trim()).join('\n')
-  const jsx = lines.slice(cut).join('\n').trim()
-  return `${imports}
-
-export default function App() {
-  return (
-    <main className="grid min-h-screen place-items-center p-8">
-${jsx.replace(/^/gm, '      ')}
-    </main>
-  )
-}
-`
 }
 
 /* ------------------------------------------------------------ components */

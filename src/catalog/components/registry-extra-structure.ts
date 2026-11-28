@@ -165,7 +165,7 @@ const items = Array.from({ length: 30 }, (_, i) => 'Notificação ' + (i + 1))
 export default function App() {
   return (
     <main className="grid min-h-screen place-items-center p-8">
-      <ScrollArea aria-label="Notificações" className="h-72 w-80 rounded-xl border">
+      <ScrollArea aria-label="Notificações" className="h-72 w-80 max-w-full rounded-xl border" jumpToEnd jumpLabel="Ir para as últimas notificações">
         <ul className="divide-y">
           {items.map((item) => (
             <li key={item} className="px-4 py-3 text-sm">{item}</li>

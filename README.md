@@ -46,14 +46,13 @@ Cada peça tem prévia ao vivo, explica o uso e a acessibilidade e mostra o cód
 | Início | `/` | Apresentação, como usar, uma vitrine ao vivo e o espaço de quem usa: vistos por último, favoritos e sugestões |
 | Componentes | `/components` | Componentes React por categoria, com variações, estados, propriedades, código-fonte e verificação de acessibilidade |
 | Kit HTML | `/kit` | Componentes e telas da biblioteca [Orthos UI](https://orthos-ui.vercel.app/) em HTML, CSS e JS puro, com demonstração isolada, opções, guia de uso e versão para React |
-| Área de testes | `/playground/:id` | Propriedades editáveis, largura da prévia ajustável e um inspetor no estilo do DevTools (medidas, cores, contraste, caixa e **Copiar CSS**). O link guarda a configuração |
+| Área de testes, aba Propriedades | `/playground/:id` | Propriedades editáveis, largura da prévia ajustável e um inspetor no estilo do DevTools (medidas, cores, contraste, caixa e **Copiar CSS**). O link guarda a configuração |
 | Animações | `/animations` | Entrada, saída, rolagem, microinterações, fundos e outras, com reproduzir, pausar, duração, atraso, curva de aceleração e código ao vivo |
 | Modelos de tela | `/layouts` | Telas completas (painéis, formulários, loja, agenda…) e seções de site com três variações cada (destaque, preços, rodapés…), responsivas por container queries, com a anatomia e os componentes que cada uma usa |
 | Guias | `/guides` | Como combinar componentes em situações reais, com exemplos ao vivo |
 | Bancada | `/bench` | Mesa para juntar peças vivas lado a lado: arrastar, travar no lugar, ampliar e guardar no navegador |
 | Estúdio de shaders | `/studio` | Criação de degradês e shaders com prévia ao vivo e teste dentro de um site |
-| Central de Prompts | `/prompts` | Modelos de prompt com variáveis, prévia, cópia e versões salvas no navegador |
-| Editor de código | `/code` | CodeMirror com vários arquivos, console e execução isolada. HTML, CSS e JS rodam offline; React e TSX rodam pelo esm.sh |
+| Área de testes, aba Editor de código | `/code` | Abre com o componente e as propriedades escolhidas na outra aba. CodeMirror com vários arquivos, console e execução isolada. HTML, CSS e JS rodam offline; React e TSX rodam pelo esm.sh |
 | Sistema de design | `/design-system` | Cores (com contraste WCAG), fontes, espaçamentos, cantos, sombras, bordas e opacidade, com exportação em CSS ou JSON |
 | Inspirações | `/inspiration` | Referências com link, imagem, categoria, etiquetas e notas, com busca, filtros e grade ou lista. Colar ou soltar um link ou uma imagem abre o formulário já preenchido |
 | Favoritos · Configurações | `/favorites` · `/settings` | Favoritos de todas as áreas; tema, movimento, código, cópia de segurança e volta ao padrão |

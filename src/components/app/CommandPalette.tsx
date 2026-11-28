@@ -193,7 +193,20 @@ export function CommandPalette() {
           {rows.length === 0 && (
             <div className="flex flex-col items-center gap-1 px-4 py-12 text-center">
               <p className="text-sm text-fg">Nada encontrado para “{query}”</p>
-              <p className="text-xs text-fg-subtle">Tente uma categoria (“tabelas”), parte de um nome (“botão”) ou o nome no código (“Button”).</p>
+              {/* Three tries that always find something: a category, a Portuguese name, an English one. */}
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                <span className="text-xs text-fg-subtle">Tente</span>
+                {['tabelas', 'botão', 'Tooltip'].map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setQuery(t)}
+                    className="rounded-full border border-border px-2 py-0.5 text-xs text-fg-muted hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
           {rows.map((row, i) => {

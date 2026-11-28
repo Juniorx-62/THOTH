@@ -84,7 +84,8 @@ function HeatmapDemo({ tone, weekStartsOn, selectable, unit }: HeatmapDemoProps)
 
 export const activityHeatmapDefinition = defineComponent<HeatmapDemoProps>({
   id: 'activity-heatmap',
-  name: 'Mapa de calor de atividade',
+  name: 'Mapa de calor',
+  term: 'Activity heatmap',
   description:
     'Um ano de atividade num quadro, um quadrado por dia: quanto mais escuro, mais movimento, como no gráfico de contribuições do GitHub. Passando o mouse ou o foco, um rótulo desliza até o dia; as setas percorrem os dias; a legenda destaca um nível. Na primeira vez que aparece, os quadrados surgem em onda.',
   category: 'charts',

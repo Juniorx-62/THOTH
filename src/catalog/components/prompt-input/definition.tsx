@@ -108,10 +108,11 @@ function PromptDemo({ placeholder, modelPicker, effort, maxAttachments, voice, a
 
 export const promptInputDefinition = defineComponent<PromptDemoProps>({
   id: 'prompt-input',
-  name: 'Campo de mensagem para IA',
+  name: 'Campo de prompt',
+  term: 'Prompt input',
   description:
     'Caixa para conversar com um assistente de IA. Parada, é uma pílula fina; ao clicar, abre com espaço para escrever, escolha do modelo, nível de esforço, imagens anexadas (que abrem em tamanho grande) e um botão redondo que envia, dita por voz ou para a resposta. Enter envia, Shift+Enter quebra a linha.',
-  category: 'inputs',
+  category: 'messaging',
   tags: ['IA', 'chat', 'prompt', 'assistente', 'mensagem', 'modelo', 'anexo', 'ditado', 'voz', 'textarea', 'ai input', 'chat input'],
   addedAt: '2026-11-17T12:10:00Z',
   files: [{ name: 'PromptInput.tsx', path: 'components/prompt-input/PromptInput.tsx' }],

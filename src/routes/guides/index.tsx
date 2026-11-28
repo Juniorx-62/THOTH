@@ -18,9 +18,8 @@ function GuidesPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Referência"
         title="Guias"
-        description="Explicações sobre como combinar vários componentes numa tela: quando usar cada um e por quê, com exemplos ao vivo montados com as peças da biblioteca."
+        description="Como combinar componentes numa tela, com exemplos ao vivo."
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {guides.map((g) => {

@@ -137,6 +137,7 @@ function TableDemo({ selectable, density, striped, empty, actions, layout, narro
 export const dataTableDefinition = defineComponent<TableDemoProps>({
   id: 'data-table',
   name: 'Tabela de dados',
+  term: 'Data table',
   description:
     'Tabela para listas de registros, como os membros de uma equipe, com ordenação por coluna, seleção de linhas e ações em cada linha. Remover oferece Desfazer em vez de pedir confirmação, e em espaços estreitos cada linha vira um cartão.',
   category: 'tables',

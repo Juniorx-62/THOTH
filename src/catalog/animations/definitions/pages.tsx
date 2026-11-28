@@ -205,40 +205,6 @@ export const menuPageScene = scene(
   true,
 )
 
-/** A portfolio page: avatar, bio and work, with a round menu button in the corner. */
-export const portfolioScene = scene('clara.design', ({ children }) => (
-  <div className="absolute inset-0 bg-background">
-    <div className="absolute top-6 left-8 flex w-56 flex-col gap-3">
-      <img src="/fotos/premium/retrato-clara.webp" alt="" className="size-14 rounded-full object-cover outline -outline-offset-1 outline-fg/10" />
-      <h3 className="text-2xl leading-tight font-semibold tracking-tight">Clara Moreira</h3>
-      <p className="text-[13px] text-fg-muted">Designer de produto em Recife. Interfaces, sistemas de design e identidade.</p>
-      <div className="flex gap-5 pt-1">
-        {[
-          ['42', 'projetos'],
-          ['9', 'anos'],
-          ['4,9', 'avaliação'],
-        ].map(([n, l]) => (
-          <div key={l} className="flex flex-col">
-            <span className="text-base font-semibold tabular-nums">{n}</span>
-            <span className="text-[11px] text-fg-subtle">{l}</span>
-          </div>
-        ))}
-      </div>
-      <Pill solid className="mt-1 w-fit">
-        Falar comigo
-      </Pill>
-    </div>
-    <div className="absolute inset-y-6 right-6 grid w-[48%] grid-cols-2 grid-rows-2 gap-2.5">
-      {['/fotos/premium/claraboia-oval.webp', '/fotos/premium/toquio-neon.webp', '/fotos/premium/relogio-escuro.webp', '/fotos/premium/aurora-montanhas.webp'].map((src) => (
-        <div key={src} className="overflow-hidden rounded-xl ring-1 ring-fg/10">
-          <Photo src={src} />
-        </div>
-      ))}
-    </div>
-    <div className="absolute inset-0">{children}</div>
-  </div>
-))
-
 /* ----------------------------------------------------------------- cards */
 
 /** A file manager: the folder is the open folder of the screen. */
@@ -285,26 +251,6 @@ export const filesScene = scene('arquivos.balcao.app', ({ children }) => (
   </div>
 ))
 
-/** The lid of a laptop on a desk, with stickers on it. */
-export const laptopScene = scene('', ({ children }) => (
-  <div className="absolute inset-0 bg-linear-to-b from-background-subtle to-background">
-    <div className="absolute top-1/2 left-1/2 h-[250px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-[22px] bg-linear-to-br from-[#d9dce3] via-[#c3c7d1] to-[#9da2b0] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10">
-      <span aria-hidden className="absolute inset-0 rounded-[22px] bg-linear-to-b from-white/50 to-transparent" />
-      <span aria-hidden className="absolute top-3 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-black/10" />
-      <div className="absolute top-8 left-9 grid size-[88px] rotate-[-9deg] place-items-center rounded-full bg-linear-to-br from-[#ffd36a] to-[#ff9d3c] text-[28px] shadow-md ring-2 ring-white">
-        <span aria-hidden>☕</span>
-      </div>
-      <div className="absolute right-12 bottom-9 grid h-[70px] w-[110px] rotate-[7deg] place-items-center rounded-xl bg-linear-to-br from-[#1f2430] to-[#0b0d12] text-[12px] font-semibold tracking-widest text-white shadow-md ring-2 ring-white">
-        BETA
-      </div>
-      <div className="absolute right-[88px] top-9 grid size-[58px] rotate-[14deg] place-items-center rounded-2xl bg-linear-to-br from-[#7de3b0] to-[#2fb27a] text-[24px] text-white shadow-md ring-2 ring-white">
-        <span aria-hidden>✦</span>
-      </div>
-      <div className="absolute inset-0 grid place-items-center">{children}</div>
-    </div>
-  </div>
-))
-
 /** A product page: photo on the left, details on the right. The effect is the details. */
 export const shopScene = scene('orbe.audio/aurora-pro', ({ children }) => (
   <div className="absolute inset-0 flex gap-6 bg-background p-6">
@@ -337,25 +283,6 @@ export const teamScene = scene('atelier-norte.com.br/equipe', ({ children }) => 
     <div className="min-h-0 flex-1">{children}</div>
   </div>
 ))
-
-/** A desktop: wallpaper, menu bar and a row of glass app icons. */
-export const desktopScene = scene(
-  '',
-  ({ children }) => (
-    <div className="absolute inset-0">
-      <Photo src="/fotos/premium/costa-turquesa.webp" />
-      <span aria-hidden className="absolute inset-0 bg-linear-to-b from-black/35 via-transparent to-black/45" />
-      <div className="absolute inset-x-0 top-0 flex h-6 items-center gap-4 bg-black/25 px-4 text-[11px] font-medium text-white/90">
-        <span>Balcão</span>
-        <span className="text-white/60">Arquivo</span>
-        <span className="text-white/60">Editar</span>
-        <span className="ml-auto text-white/70">qui 9:41</span>
-      </div>
-      <div className="absolute inset-x-0 bottom-6 flex justify-center">{children}</div>
-    </div>
-  ),
-  true,
-)
 
 /* -------------------------------------------------------------- controls */
 
@@ -457,48 +384,6 @@ export const phoneScene = scene('', ({ children }) => (
     </div>
   </div>
 ))
-
-/** A design editor: tools, a top bar and the canvas the reticle follows. */
-export const editorScene = scene(
-  'aurora.studio/editor',
-  ({ children }) => (
-    <div className="absolute inset-0 flex flex-col bg-background-subtle">
-      <div className="flex h-9 shrink-0 items-center gap-3 border-b border-border bg-background px-3 text-[11px] text-fg-muted">
-        <Mark name="Aurora" />
-        <span className="ml-3 text-fg">Cartaz · Festival de inverno</span>
-        <span className="ml-auto rounded-md bg-fg/8 px-2 py-0.5 font-mono">100%</span>
-      </div>
-      <div className="flex min-h-0 flex-1">
-        <div className="flex w-10 shrink-0 flex-col items-center gap-3 border-r border-border bg-background py-3">
-          {['▢', '○', 'T', '✎', '⌖'].map((g) => (
-            <span key={g} className="grid size-6 place-items-center rounded-md text-[13px] text-fg-muted first:bg-fg/10 first:text-fg">
-              {g}
-            </span>
-          ))}
-        </div>
-        <div className="relative min-w-0 flex-1 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 h-[250px] w-[190px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md shadow-2xl ring-1 ring-fg/15">
-            <Photo src="/fotos/premium/claraboia-oval.webp" />
-            <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
-            <span className="absolute bottom-4 left-4 text-xl leading-none font-semibold text-white">
-              Festival
-              <br />
-              de inverno
-            </span>
-          </div>
-          <div className="absolute inset-0">{children}</div>
-        </div>
-        <div className="hidden w-32 shrink-0 flex-col gap-2 border-l border-border bg-background p-3 sm:flex">
-          <Line w="w-12" />
-          <Line w="w-full" />
-          <Line w="w-20" />
-          <Line w="w-full" />
-        </div>
-      </div>
-    </div>
-  ),
-  true,
-)
 
 /* ----------------------------------------------------------------- lists */
 

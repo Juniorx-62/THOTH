@@ -17,3 +17,8 @@ Até 23/11 a galeria de Animações tinha **154** peças, cada uma com cartão, 
 
 ## Impacto
 `applyFamilies` (em `src/catalog/animations/families/family.tsx`) não remove mais os membros. Páginas e rotas dos 154 efeitos voltam a existir (mais URLs no sitemap). Pode haver sobreposição visual entre a família e seus membros na galeria (o mesmo efeito aparece no cartão da família e no próprio cartão).
+
+
+Atualização (27/11): a sobreposição prevista acima foi resolvida pela ADR 0020 (o cartão da família virou um mosaico parado), e 46 animações e 2 famílias saíram do catálogo. O total passou a 117.
+
+Atualização (28/11): as famílias saíram de vez pela ADR 0023. Cada efeito é uma peça própria e nenhum cartão apresenta vários efeitos. O total passou a 112. A parte desta ADR sobre os cartões extras de família não vale mais; o restante (efeitos individuais de volta, fundos restaurados) segue.

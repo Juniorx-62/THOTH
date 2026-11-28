@@ -27,8 +27,9 @@ function Keyed({ label, corner, size, inset, disabled }: DragBallDemoProps) {
 export const dragBallDefinition = defineComponent<DragBallDemoProps>({
   id: 'drag-ball',
   name: 'Bola arrastável',
+  term: 'Draggable ball',
   description: 'Botão flutuante que a pessoa arrasta e que se acomoda no canto mais próximo ao soltar. As setas do teclado levam a bola de um canto ao outro.',
-  category: 'navigation',
+  category: 'buttons',
   tags: ['bola', 'flutuante', 'arrastar', 'canto', 'assistente', 'drag', 'floating button'],
   addedAt: '2026-11-26T17:10:00Z',
   files: [{ name: 'DragBall.tsx', path: 'components/drag-ball/DragBall.tsx' }],

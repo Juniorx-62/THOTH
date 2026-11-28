@@ -2,6 +2,57 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-11-28
+### Ferramentas
+- **Área de testes** e **Editor de código** viraram uma tela só, com duas abas: **Propriedades** e **Editor de código** (ADR 0021). O menu tem uma entrada só (`g p`); o atalho `g e` saiu.
+  - A aba Editor de código abre com o componente e as propriedades escolhidas em Propriedades. Se o editor já tinha aquele componente com as mesmas propriedades, reabre o projeto com as edições.
+  - Trocar um projeto mudado à mão e não salvo mostra o aviso "O projeto anterior foi trocado", com **Voltar a ele**.
+  - A aba Propriedades, vinda do editor, volta ao componente e às propriedades de onde o projeto saiu.
+  - Os links antigos (`/playground/<id>` e `/code?...`) continuam valendo.
+
+### Novas peças (com a identidade do THOTH)
+- **Balão de conversa** (`chat-bubble`): mensagens agrupadas, hora que abre ao tocar, reações e ações.
+- **Seletor de tema** (`theme-picker`): miniaturas de painel pintadas com cada tema.
+- **Recorte de foto** (`photo-cropper`): moldura redonda ou quadrada, arrastar, zoom no ponteiro, pinça, giro e prévia em três tamanhos.
+- **Código QR** (`qr-code`): codificador próprio (sem biblioteca, conferido contra o `qrcode-generator`), pontos com cantos arredondados, o símbolo do THOTH no meio, luz que segue o mouse e o estado vencido.
+- **Mascote 3D** (`thoth-mascot`): o símbolo do THOTH como personagem em CSS 3D: segue o ponteiro, pula no clique e cochila.
+- **Símbolo desenhado** (`symbol-draw`), **Sonar** (`sonar`) e **Espera longa** (`long-wait`), na categoria Carregamento.
+- **Fila de avisos** ganhou a troca automática pelo tempo de leitura, e a **Área de rolagem** ganhou o botão para ir ao fim. Origem de cada peça em `docs/ORIGEM-DAS-PECAS.md`.
+### Nomes
+- Todas as 233 peças têm um nome curto em português e o termo usual em inglês (`term`), lado a lado no cartão e na página. As buscas acham pelos dois (ADR 0022).
+### Animações
+- **Acabaram as famílias** (ADR 0023). Os cartões "Família · N efeitos", o mosaico e a página com seletor de efeito saíram: as 9 famílias (passar o mouse, clique, menus, texto, 3D, rolagem, entrada e saída, carregamento e bordas) deixam de existir, e cada efeito é uma peça própria. O total passou de 121 para **112** animações.
+  - Os links antigos (`/animations/hover-effects` e os outros oito) abrem a lista da categoria, em vez de "não encontrada".
+  - O código foi arquivado em `archive/recuperados/remocao-2026-11-28/` e registrado no inventário.
+### Organização
+- **Categorias reorganizadas e ordem explícita** (ADR 0024). Componentes passam de 28 para 21 categorias (as de uma peça só foram juntadas; nova "Conversa e mensagens"), animações de 11 para 12 (nova "Menus e navegação", "Entrada e saída" juntas e "Texto" dividido em "entrada e troca" e "estilos e efeitos") e modelos de tela de 20 para 12.
+  - Cada categoria tem a lista `order` em `src/catalog/categories.ts`: "Todos", a navegação anterior/próxima, a Área de testes e o índice leve seguem a ordem das categorias e, dentro delas, essa lista.
+  - Um `?category=` de categoria que sumiu abre "Todos". O `check:catalog` confere as listas e avisa de categoria com uma peça só.
+### Experiência
+- A barra das rolagens internas não aparece mais; só a da página fica.
+- Página do componente: cabeçalho mais curto, "Testar" como ação principal, o nome no código num selo, as regras de teclado recolhidas e o passo a passo sem repetir a tabela e as regras.
+- Área de testes: introdução de uma linha e o painel com "Ajustes" e "Código gerado", para não confundir com a aba Editor de código.
+- Controle com muitas opções vira lista (o "Tamanho" do Botão cortava no celular). No celular, a prévia esconde a largura da tela e os contornos, e a trilha mostra o nível de cima.
+- Página inicial, Componentes, Animações e outras páginas com menos texto; a busca vazia sugere três buscas para clicar.
+
+## 2026-11-27
+### Ferramentas
+- **Bancada** virou uma tela de trabalho no estilo do Figma. Ela traz:
+  - canvas infinito com grade de pontos;
+  - vista que se move com Espaço, botão do meio, ferramenta Mão ou um dedo;
+  - zoom no ponteiro com Ctrl + roda, pinça e atalhos (Shift+1 ajusta tudo);
+  - barra de ferramentas flutuante, painel de camadas (renomear, travar, esconder, reordenar) e painel de propriedades (X, Y, largura, altura, alinhar, ordem, duplicar, excluir);
+  - seleção por clique, Shift e retângulo, alças que redimensionam as peças e guias de alinhamento;
+  - gavetas no celular.
+
+  As peças antigas continuam abrindo. Ainda não há desfazer (Ctrl+Z).
+- **Editor de código**: divisórias arrastáveis (mouse, toque e teclado; duplo clique volta ao padrão) e quatro disposições (editor à esquerda, à direita, empilhado, prévia em foco). O console e as dependências podem ficar embaixo, ao lado ou escondidos, e cada painel pode ser maximizado. A disposição fica guardada no navegador.
+- **Estúdio de shaders**: a prévia não cobre mais as abas de exportação nem o código ao rolar. Em telas largas, a coluna da direita fica presa e o código rola por dentro; abaixo de 1024 px, tudo corre numa coluna. Os deslizantes da posição das cores usam o estilo da marca, como os de "Movimento e textura".
+### Organização do site
+- Removida a view **Central de Prompts** (`/prompts`, `g m`) e a loja de versões salvas dela. As cópias de segurança antigas continuam abrindo: a parte dos prompts é ignorada.
+- Animações: saíram 46 efeitos e 2 famílias, **Fundos animados** e **Efeitos de cursor** (ADR 0020). O total foi de 165 para 117. O código foi arquivado em `archive/recuperados/remocao-2026-11-27/`, e a lista está em `docs/recovery/INVENTARIO-REMOVIDOS.md`.
+- Galeria de animações: o cartão de cada família mostra um mosaico com quatro dos seus efeitos e o selo "Família · N efeitos", em vez de repetir ao vivo o primeiro efeito, que já tem cartão próprio.
+
 ## 2026-11-26
 ### Novas funcionalidades
 - Bancada (`/bench`, `g b`): mesa de peças vivas com arrastar, setas, travar, zoom, busca para adicionar, persistência e backup; botão "Adicionar à bancada" em cada componente.

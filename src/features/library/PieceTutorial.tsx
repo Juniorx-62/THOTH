@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { ComponentDefinition, ControlSchema } from '~/catalog/types'
+import type { ComponentDefinition } from '~/catalog/types'
 import { SectionHeader } from '~/components/app/PageHeader'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -39,7 +39,6 @@ const code = (text: string) => (
  */
 export function PieceTutorial({ def, props }: { def: AnyDef; props: Record<string, unknown> }) {
   const { imports, body } = splitUsage(def.usage(props))
-  const controls = Object.entries(def.controls as ControlSchema<Record<string, unknown>>).filter(([, c]) => !!c)
   const entry = def.files[0]?.name
   let n = 0
   return (
@@ -68,18 +67,6 @@ export function PieceTutorial({ def, props }: { def: AnyDef; props: Record<strin
           <p className="text-sm text-fg-muted">Este é o código com as propriedades que estão na prévia agora; mude a prévia e ele muda junto.</p>
           {code(body)}
         </Step>
-        {controls.length > 0 && (
-          <Step n={++n} title="Ajuste as propriedades">
-            <p className="text-sm text-fg-muted">As que você pode mexer na prévia (botão Ajustes):</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {controls.map(([key, c]) => (
-                <li key={key} className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs text-fg-muted">
-                  <code className="font-mono text-fg">{key}</code> · {(c as { label: string }).label}
-                </li>
-              ))}
-            </ul>
-          </Step>
-        )}
         {(def.variants.length > 0 || def.states?.length) && (
           <Step n={++n} title="Escolha a variação ou o estado">
             <p className="text-sm text-fg-muted">
@@ -90,13 +77,17 @@ export function PieceTutorial({ def, props }: { def: AnyDef; props: Record<strin
         )}
         {def.a11y && def.a11y.length > 0 && (
           <Step n={++n} title="Confira a acessibilidade">
-            <ul className="flex flex-col gap-1.5">
-              {def.a11y.map((note) => (
-                <li key={note} className="text-sm text-fg-muted">
-                  {note}
-                </li>
-              ))}
-            </ul>
+            {/* The rules themselves are in "Teclado e leitores de tela", above: no second copy here. */}
+            <a
+              href="#teclado"
+              onClick={() => {
+                const rules = document.getElementById('teclado-regras')
+                if (rules instanceof HTMLDetailsElement) rules.open = true
+              }}
+              className="inline-flex min-h-6 w-fit items-center text-sm text-primary-emphasis hover:underline"
+            >
+              {def.a11y.length === 1 ? 'Ver a regra de teclado e leitor de tela' : `Ver as ${def.a11y.length} regras de teclado e leitor de tela`}
+            </a>
           </Step>
         )}
       </ol>

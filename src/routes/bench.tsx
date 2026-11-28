@@ -1,19 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Page, PageHeader } from '~/components/app/PageHeader'
 import { Bench } from '~/features/bench/Bench'
 import { privateHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/bench')({
-  head: () => privateHead('Bancada', '/bench', 'Uma mesa para juntar componentes vivos lado a lado, arrastar, travar no lugar e ampliar, guardada neste navegador.'),
+  head: () => privateHead('Bancada', '/bench', 'Uma mesa infinita para juntar componentes vivos lado a lado: arraste, redimensione, alinhe, organize em camadas e dê zoom. Fica guardada neste navegador.'),
   staticData: { crumb: 'Bancada', trail: [{ label: 'Ferramentas' }] },
-  component: BenchPage,
+  // The bench is a full-height workspace with its own slim header and title.
+  component: Bench,
 })
-
-function BenchPage() {
-  return (
-    <Page>
-      <PageHeader eyebrow="Ferramentas" title="Bancada" description="Junte componentes vivos no mesmo lugar para ver como ficam lado a lado. Arraste pelo título, trave no lugar e use o zoom. Fica guardada neste navegador." />
-      <Bench />
-    </Page>
-  )
-}

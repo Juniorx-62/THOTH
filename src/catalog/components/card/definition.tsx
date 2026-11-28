@@ -52,6 +52,7 @@ function Body({ content }: { content: CardDemoProps['content'] }) {
 export const cardDefinition = defineComponent<CardDemoProps>({
   id: 'card',
   name: 'Cartão',
+  term: 'Card',
   description: 'Caixa que agrupa informações de um mesmo assunto, como um projeto ou um indicador. Tem cinco estilos, cabeçalho com espaço para uma ação, rodapé e uma versão em duas camadas, com o título fora do conteúdo.',
   category: 'cards',
   tags: ['contêiner', 'superfície', 'painel', 'elevação', 'duas camadas', 'card'],

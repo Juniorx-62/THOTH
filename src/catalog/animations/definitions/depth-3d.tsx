@@ -53,6 +53,7 @@ const art = (id: string) => holoArt[id] ?? holoArt['canyon-estrelas']
 export const holoCard = defineAnimation({
   id: 'holo-card',
   name: 'Cartão holográfico',
+  term: 'Holographic card',
   description:
     'O cartão se inclina na direção do cursor, um brilho de arco-íris desliza sobre a foto e um reflexo acompanha a luz. No celular, arraste o dedo para os lados sobre o cartão. Com movimento reduzido, o cartão fica reto e só o brilho muda.',
   category: 'depth',
@@ -87,7 +88,8 @@ export const holoCard = defineAnimation({
 
 export const ringCarousel = defineAnimation({
   id: 'ring-carousel',
-  name: 'Carrossel em anel 3D',
+  name: 'Carrossel em anel',
+  term: 'Ring carousel',
   description:
     'As fotos formam um anel em perspectiva. Arraste para girar (ele continua com inércia e para numa foto), clique numa foto para trazê-la à frente ou use os botões e as setas do teclado. Só a foto da frente é lida pelos leitores de tela.',
   category: 'depth',
@@ -123,7 +125,8 @@ export const ringCarousel = defineAnimation({
 
 export const photoCube = defineAnimation({
   id: 'cube-3d',
-  name: 'Cubo 3D de fotos',
+  name: 'Cubo 3D',
+  term: '3D cube',
   description:
     'Um cubo com uma foto em cada face. Arraste em qualquer direção e ele para na face mais próxima; um clique ou Enter mostra a próxima face e as setas giram o cubo. A luz vem de cima, então cada face escurece quando se vira para longe dela.',
   category: 'depth',
@@ -156,7 +159,8 @@ export const photoCube = defineAnimation({
 
 export const depthParallax = defineAnimation({
   id: 'depth-parallax',
-  name: 'Paralaxe em camadas',
+  name: 'Paralaxe',
+  term: 'Parallax',
   description:
     'Uma cena em camadas acompanha o cursor: a foto ao fundo desliza para um lado, o título na frente para o outro e as etiquetas ficam no meio do caminho. É essa diferença que cria a profundidade. Com movimento reduzido, a cena fica parada.',
   category: 'depth',
@@ -182,7 +186,8 @@ export const depthParallax = defineAnimation({
 
 export const pageTurn = defineAnimation({
   id: 'page-turn',
-  name: 'Página que vira',
+  name: 'Virada de página',
+  term: 'Page turn',
   description:
     'Um livro de duas páginas. Arraste a página pela borda (ela acompanha o cursor e termina de virar se passar do meio), clique nela ou use as setas do teclado. Com o mouse perto da borda, a ponta da página levanta um pouco.',
   category: 'depth',
@@ -211,6 +216,7 @@ export const pageTurn = defineAnimation({
 export const tagSphere = defineAnimation({
   id: 'tag-sphere',
   name: 'Esfera de etiquetas',
+  term: 'Tag sphere',
   description:
     'Etiquetas espalhadas numa esfera que gira na direção do cursor: quanto mais longe do centro, mais rápido. Sobre uma etiqueta ela quase para, o que facilita o clique. Cada etiqueta liga e desliga, e o foco do teclado gira a esfera até a etiqueta ficar de frente.',
   category: 'depth',
@@ -236,7 +242,8 @@ export const tagSphere = defineAnimation({
 
 export const fanCards = defineAnimation({
   id: 'fan-cards',
-  name: 'Cartões em leque',
+  name: 'Leque de cartões',
+  term: 'Fan cards',
   description:
     'Uma pilha de fotos se abre em leque quando o cursor chega, e o cartão sob o mouse sobe na sua direção. Clique para escolher a capa do álbum, que volta para o topo da pilha. No toque, o primeiro toque abre o leque; pelo teclado, o foco abre e destaca cada cartão.',
   category: 'depth',
@@ -277,7 +284,8 @@ function CartFrame({ children }: { children: ReactNode }) {
 
 export const button3d = defineAnimation({
   id: 'button-3d',
-  name: 'Botão com profundidade',
+  name: 'Botão 3D',
+  term: '3D button',
   description:
     'Um botão com a lateral à mostra, como uma tecla. Ele sobe um pouco sob o mouse, afunda ao ser pressionado (inclinando para o ponto do clique) e volta com efeito de mola. Espaço e Enter também afundam o botão.',
   category: 'depth',

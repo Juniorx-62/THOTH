@@ -47,6 +47,7 @@ function ContextDemo({ destructive }: { destructive: boolean }) {
 export const contextMenuDefinition = defineComponent<{ destructive: boolean }>({
   id: 'context-menu',
   name: 'Menu de contexto',
+  term: 'Context menu',
   description: 'Menu que abre com o botão direito do mouse, no ponto do clique, ou pelo teclado com Shift+F10. Tem atalhos, itens desativados e destrutivos e nunca sai da tela.',
   category: 'dropdowns',
   tags: ['botão direito', 'menu', 'shift+f10', 'teclado', 'arquivos', 'context menu'],
@@ -74,6 +75,7 @@ export const contextMenuDefinition = defineComponent<{ destructive: boolean }>({
 export const hoverCardDefinition = defineComponent<{ side: 'bottom' | 'top' | 'right'; delay: number }>({
   id: 'hover-card',
   name: 'Cartão de prévia',
+  term: 'Hover card',
   description: 'Cartão com a prévia de uma pessoa ou de um registro, que abre ao passar o mouse sobre um link ou ao focá-lo pelo teclado. Continua aberto enquanto o ponteiro está em cima e não abre em telas de toque.',
   category: 'popovers',
   tags: ['prévia', 'perfil', 'menção', 'passar o mouse', 'hover', 'popover'],
@@ -183,8 +185,9 @@ function TourDemo() {
 export const tourDefinition = defineComponent<Record<string, never>>({
   id: 'guided-tour',
   name: 'Tour guiado',
+  term: 'Guided tour',
   description: 'Apresenta o produto passo a passo, destacando um elemento por vez com uma pequena janela ao lado. Tem Voltar e Próximo (ou as setas ←/→) e Pular, para sair a qualquer momento.',
-  category: 'popovers',
+  category: 'navigation',
   tags: ['primeiros passos', 'onboarding', 'passo a passo', 'destaque', 'tour'],
   addedAt: ADDED,
   files: [{ name: 'Tour.tsx', path: 'components/tour/Tour.tsx' }],
@@ -222,8 +225,9 @@ const activity: TimelineEvent[] = [
 export const timelineDefinition = defineComponent<{ kind: 'progress' | 'failed' | 'activity' }>({
   id: 'timeline',
   name: 'Linha do tempo',
+  term: 'Timeline',
   description: 'Sequência vertical com as etapas de um processo (um pedido, uma publicação, um cadastro) ou com as atividades recentes. Cada etapa diz sua situação em palavras, não só pela cor.',
-  category: 'navigation',
+  category: 'data-display',
   tags: ['atividade', 'feed', 'histórico', 'status', 'processo', 'etapas', 'timeline'],
   addedAt: ADDED,
   files: [{ name: 'Timeline.tsx', path: 'components/timeline/Timeline.tsx' }],
@@ -255,47 +259,102 @@ export const timelineDefinition = defineComponent<{ kind: 'progress' | 'failed' 
 
 /* ---------------------------------------------------------------------- */
 
-const initialBanners: SystemBanner[] = [
+const shortBanners: SystemBanner[] = [
   { id: 'card', tone: 'critical', message: 'Seu último pagamento não foi aprovado. Atualize o cartão para manter os projetos no ar.', short: 'Pagamento recusado', action: { label: 'Atualizar cartão', onClick: () => {} } },
   { id: 'maint', tone: 'maintenance', message: 'Manutenção programada no domingo, das 2h às 3h (horário de Brasília). As publicações ficam pausadas nesse período.', short: 'Manutenção domingo, às 2h', dismissible: true },
   { id: 'seats', tone: 'warning', message: 'Você está usando 9 das 10 vagas de usuário do seu plano.', action: { label: 'Adicionar vagas', onClick: () => {} }, dismissible: true },
   { id: 'new', tone: 'info', message: 'Novidade: exporte qualquer tabela para CSV pelo menu dela.', dismissible: true },
 ]
 
-function BannerDemo() {
-  const [banners, setBanners] = useState(initialBanners)
+const longBanners: SystemBanner[] = [
+  { id: 'card', tone: 'critical', message: 'Seu último pagamento não foi aprovado pelo banco. Atualize os dados do cartão até sexta-feira, 28/11, para manter todos os projetos publicados e evitar a suspensão da conta.', short: 'Pagamento recusado: atualize o cartão até 28/11', action: { label: 'Atualizar cartão', onClick: () => {} } },
+  { id: 'maint', tone: 'maintenance', message: 'Manutenção programada no domingo, das 2h às 3h (horário de Brasília). Durante esse período as publicações ficam pausadas, mas os sites que já estão no ar continuam funcionando normalmente para os seus visitantes.', short: 'Manutenção domingo, às 2h', dismissible: true },
+  { id: 'seats', tone: 'warning', message: 'Você está usando 9 das 10 vagas de usuário do seu plano. Para convidar mais pessoas da sua equipe, adicione vagas agora ou remova quem não usa mais o painel.', action: { label: 'Adicionar vagas', onClick: () => {} }, dismissible: true },
+  { id: 'new', tone: 'info', message: 'Novidade: agora você exporta qualquer tabela para CSV pelo menu dela, com os filtros e a ordem que estão na tela, e recebe o arquivo por e-mail se ele for muito grande.', dismissible: true },
+]
+
+interface BannerDemoProps {
+  amount: number
+  longText: boolean
+  autoRotate: boolean
+  showTimer: boolean
+  minSeconds: number
+}
+
+function BannerDemo({ amount, longText, autoRotate, showTimer, minSeconds }: BannerDemoProps) {
+  const [closed, setClosed] = useState<string[]>([])
+  const banners = (longText ? longBanners : shortBanners).slice(0, amount).filter((b) => !closed.includes(b.id))
   return (
     <div className="flex w-full max-w-3xl flex-col gap-3">
       <div className="overflow-hidden rounded-xl border border-border bg-background">
-        <BannerQueue banners={banners} onDismiss={(id) => setBanners((b) => b.filter((x) => x.id !== id))} />
+        <BannerQueue banners={banners} onDismiss={(id) => setClosed((c) => [...c, id])} autoRotate={autoRotate} showTimer={showTimer} minSeconds={minSeconds} />
         <div className="flex h-24 items-center justify-center text-sm text-fg-subtle">Conteúdo do aplicativo</div>
       </div>
-      <Button size="sm" variant="ghost" className="self-start" onClick={() => setBanners(initialBanners)}>
+      <Button size="sm" variant="ghost" className="self-start" onClick={() => setClosed([])}>
         Mostrar as faixas de novo
       </Button>
     </div>
   )
 }
 
-export const bannerQueueDefinition = defineComponent<Record<string, never>>({
+export const bannerQueueDefinition = defineComponent<BannerDemoProps>({
   id: 'banner-queue',
-  name: 'Faixas de aviso em fila',
-  description: 'Avisos da conta inteira numa única faixa no topo: o mais urgente aparece primeiro e os outros esperam atrás das setas “1 de 4”. Em telas estreitas o texto encurta, e os avisos críticos não podem ser fechados.',
+  name: 'Fila de avisos',
+  term: 'Banner queue',
+  description:
+    'Avisos da conta inteira numa única faixa no topo: o mais urgente aparece primeiro e os outros esperam atrás das setas “1 de 4”. No modo automático, os avisos se revezam sozinhos, cada um pelo tempo de ler o seu texto, e esperam quando você passa o mouse, foca, toca ou pausa. Em telas estreitas o texto encurta, e os avisos críticos não podem ser fechados.',
   category: 'alerts',
-  tags: ['faixa do sistema', 'aviso', 'anúncio', 'manutenção', 'cobrança', 'fila', 'banner'],
+  tags: ['faixa do sistema', 'aviso', 'anúncio', 'manutenção', 'cobrança', 'fila', 'banner', 'troca automática', 'alternar', 'revezar', 'tempo de leitura', 'rotativo'],
   addedAt: ADDED,
-  files: [{ name: 'BannerQueue.tsx', path: 'components/banner-queue/BannerQueue.tsx' }],
+  files: [
+    { name: 'BannerQueue.tsx', path: 'components/banner-queue/BannerQueue.tsx' },
+    { name: 'rotation.ts', path: 'components/banner-queue/rotation.ts' },
+  ],
   reference: { label: 'WAI-ARIA APG: alerta', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/alert/' },
-  defaultProps: {},
-  controls: {},
-  variants: [],
+  defaultProps: { amount: 4, longText: false, autoRotate: false, showTimer: true, minSeconds: 6 },
+  controls: {
+    autoRotate: { type: 'boolean', label: 'Troca automática', description: 'Os avisos se revezam sozinhos, no ritmo da leitura' },
+    showTimer: { type: 'boolean', label: 'Linha do tempo restante', description: 'Só vale na troca automática' },
+    minSeconds: { type: 'number', label: 'Tempo mínimo de cada aviso', min: 3, max: 15, unit: 's', description: 'Só vale na troca automática' },
+    amount: { type: 'number', label: 'Quantidade de avisos', min: 1, max: 4 },
+    longText: { type: 'boolean', label: 'Textos longos' },
+  },
+  variants: [
+    { name: 'Fila com setas', props: {} },
+    { name: 'Troca automática', props: { autoRotate: true } },
+    { name: 'Automática, ritmo rápido', props: { autoRotate: true, minSeconds: 3 } },
+    { name: 'Automática sem a linha do tempo', props: { autoRotate: true, showTimer: false } },
+  ],
+  states: [
+    { name: 'Um aviso só', props: { amount: 1, autoRotate: true } },
+    { name: 'Dois avisos', props: { amount: 2, autoRotate: true } },
+    { name: 'Textos longos', props: { longText: true, autoRotate: true } },
+    { name: 'Fila com setas e textos longos', props: { longText: true } },
+  ],
   layout: 'fill',
-  Preview: () => <BannerDemo />,
-  usage: () =>
-    `import { BannerQueue } from './BannerQueue'\n\n<BannerQueue\n  banners={[\n    { id: 'card', tone: 'critical', message: 'Seu último pagamento não foi aprovado.', action: { label: 'Atualizar cartão', onClick: openBilling } },\n    { id: 'maint', tone: 'maintenance', message: 'Manutenção no domingo, às 2h.', dismissible: true },\n  ]}\n  onDismiss={dismiss}\n/>`,
+  Preview: (p) => <BannerDemo key={`${p.amount}-${p.longText}`} {...p} />,
+  usage: (p) =>
+    `import { BannerQueue } from './BannerQueue'\n\n` +
+    jsx(
+      'BannerQueue',
+      {
+        banners: raw(
+          `[\n    { id: 'card', tone: 'critical', message: 'Seu último pagamento não foi aprovado.', action: { label: 'Atualizar cartão', onClick: openBilling } },\n    { id: 'maint', tone: 'maintenance', message: 'Manutenção no domingo, às 2h.', dismissible: true },\n  ]`,
+        ),
+        onDismiss: raw('dismiss'),
+        autoRotate: p.autoRotate,
+        showTimer: p.autoRotate ? p.showTimer : undefined,
+        minSeconds: p.autoRotate ? p.minSeconds : undefined,
+      },
+      { defaults: { showTimer: true, minSeconds: 6 }, multiline: true },
+    ),
   a11y: [
     'Mensagens críticas usam role="alert"; as outras, role="status", dentro de uma região com nome.',
     'Só uma faixa aparece por vez; as setas são botões com nome e a posição é lida como “2 de 4”.',
     'O tipo do aviso também é anunciado em palavras (“Crítico:”) antes da mensagem.',
+    'Na troca automática, o leitor de tela não é interrompido a cada troca: o anúncio só acontece quando a pessoa usa as setas.',
+    'A troca espera enquanto o mouse está sobre a faixa, o foco está dentro dela, depois de um toque (até tocar fora) e com a aba escondida. O botão de pausar vale para todos, inclusive no teclado.',
+    'Com movimento reduzido, nada troca sozinho: os avisos aparecem todos, um embaixo do outro. A linha do tempo restante é só um reforço visual e fica fora do leitor de tela.',
+    'Fora do THOTH, o movimento reduzido segue a preferência do sistema só dentro de um MotionConfig com reducedMotion="user".',
   ],
 })

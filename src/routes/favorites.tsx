@@ -60,9 +60,8 @@ function FavoritesPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Geral"
         title="Favoritos"
-        description="Tudo o que você marcou com a estrela, em um lugar só. Na página de qualquer item, a tecla F também marca e desmarca."
+        description="Tudo o que você marcou com a estrela. Na página de um item, a tecla F marca e desmarca."
       />
       <Tabs
         aria-label="Tipos de favorito"

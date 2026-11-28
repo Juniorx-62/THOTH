@@ -2,8 +2,6 @@ import type { ReactNode } from 'react'
 import { cn } from '~/lib/utils'
 
 interface PageHeaderProps {
-  /** Inscription label above the title. */
-  eyebrow?: string
   title: ReactNode
   description?: ReactNode
   actions?: ReactNode
@@ -11,12 +9,11 @@ interface PageHeaderProps {
   children?: ReactNode
 }
 
-export function PageHeader({ eyebrow, title, description, actions, className, children }: PageHeaderProps) {
+export function PageHeader({ title, description, actions, className, children }: PageHeaderProps) {
   return (
     <header className={cn('flex flex-col gap-4 pb-6', className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex min-w-0 max-w-2xl flex-col gap-1.5">
-          {eyebrow && <span className="inscription text-fg-subtle">{eyebrow}</span>}
           <h1 className="font-display text-3xl text-fg text-balance sm:text-4xl">{title}</h1>
           {description && <p className="text-base text-fg-muted text-balance">{description}</p>}
         </div>
@@ -37,8 +34,8 @@ export function Page({ children, className, wide }: { children: ReactNode; class
 }
 
 /**
- * Section title. Sections carry a single heading — the inscription label is
- * reserved for page eyebrows and technical metadata, so it keeps its weight.
+ * Section title. Sections carry a single heading; the inscription label is
+ * reserved for technical metadata, so it keeps its weight.
  */
 export function SectionHeader({ title, action, id, level = 2 }: { title: string; action?: ReactNode; id?: string; level?: 2 | 3 }) {
   // A section inside a larger one (the home page groups) is an h3, so the outline matches the sizes.

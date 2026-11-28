@@ -100,7 +100,7 @@ export function NewsStack({ items, onDismiss, peek = 2, label = 'Novidades', cla
               onPointerCancel={first ? () => ((start.current = null), setDrag(0)) : undefined}
               onKeyDown={first ? (e) => onKey(e, item) : undefined}
               className={cx(
-                'rounded-xl border border-border bg-surface p-3 text-sm shadow-sm outline-none transition-[transform,opacity] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none',
+                'rounded-xl border border-border bg-surface p-3 text-sm shadow-sm transition-[transform,opacity] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none',
                 first ? 'relative touch-pan-y cursor-grab active:cursor-grabbing' : 'absolute inset-x-0 top-0',
               )}
               style={{
@@ -118,11 +118,11 @@ export function NewsStack({ items, onDismiss, peek = 2, label = 'Novidades', cla
                   <p className="mt-0.5 text-fg-muted">{item.text}</p>
                   <div className="mt-2 flex items-center gap-3 text-xs">
                     {item.href && (
-                      <a href={item.href} className="font-medium text-primary-emphasis underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring">
+                      <a href={item.href} className="font-medium text-primary-emphasis underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">
                         Saiba mais
                       </a>
                     )}
-                    <button type="button" onClick={() => dismiss(item)} className="text-fg-subtle outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+                    <button type="button" onClick={() => dismiss(item)} className="text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
                       Dispensar
                     </button>
                     <span className="ml-auto text-fg-subtle" aria-live="polite">

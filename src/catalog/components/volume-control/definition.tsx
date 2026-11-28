@@ -28,6 +28,7 @@ function Keyed({ label, start, startMuted, step, disabled }: VolumeControlDemoPr
 export const volumeControlDefinition = defineComponent<VolumeControlDemoProps>({
   id: 'volume-control',
   name: 'Controle de volume',
+  term: 'Volume control',
   description: 'Botão de silenciar com barra de volume: o ícone mostra mudo, baixo ou alto, o silêncio guarda o nível anterior e a porcentagem aparece escrita.',
   category: 'media',
   tags: ['volume', 'som', 'mudo', 'áudio', 'player', 'controle deslizante', 'sound'],

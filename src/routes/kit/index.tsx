@@ -39,7 +39,6 @@ function KitPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Biblioteca"
         title="Kit HTML"
         description={`${kitItems.length} componentes em HTML, CSS e JavaScript puro: não precisam de React nem de instalação. Teste cada um aqui e leve o código para qualquer site, seja HTML estático, WordPress ou Laravel/Blade.`}
       />

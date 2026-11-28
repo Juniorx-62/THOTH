@@ -177,7 +177,8 @@ function TocDemo({ variant, nested, offset, title, compact }: TocDemoProps) {
 
 export const tableOfContentsDefinition = defineComponent<TocDemoProps>({
   id: 'table-of-contents',
-  name: 'Índice da página',
+  name: 'Sumário',
+  term: 'Table of contents',
   description:
     'Lista os títulos de um texto longo e destaca a seção que está sendo lida enquanto você rola. Um clique leva até o título com rolagem suave, e os subtítulos aparecem recuados.',
   category: 'navigation',

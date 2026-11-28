@@ -27,6 +27,7 @@ interface BarDemoProps {
 export const barChartDefinition = defineComponent<BarDemoProps>({
   id: 'bar-chart',
   name: 'Gráfico de barras',
+  term: 'Bar chart',
   description: 'Compara quantidades entre categorias com barras verticais ou horizontais. Mostra o valor ao passar o mouse, pode ter uma linha de meta e alterna entre gráfico e tabela.',
   category: 'charts',
   tags: ['gráfico', 'barras', 'colunas', 'svg', 'histograma', 'análise', 'sem dependências', 'meta', 'tabela'],
@@ -88,7 +89,8 @@ interface LineDemoProps {
 
 export const lineChartDefinition = defineComponent<LineDemoProps>({
   id: 'line-chart',
-  name: 'Gráfico de linha e área',
+  name: 'Gráfico de linha',
+  term: 'Line chart',
   description: 'Mostra a evolução de valores ao longo do tempo, com uma ou mais linhas e área preenchida opcional. Compara com o período anterior, mostra os valores ao passar o mouse e alterna entre gráfico e tabela.',
   category: 'charts',
   tags: ['gráfico', 'linha', 'svg', 'série temporal', 'tendência', 'área', 'comparação', 'tabela'],

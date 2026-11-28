@@ -10,6 +10,7 @@ interface ScratchDemoProps {
 export const scratchRevealDefinition = defineComponent<ScratchDemoProps>({
   id: 'scratch-reveal',
   name: 'Raspadinha',
+  term: 'Scratch card',
   description:
     'Conteúdo sob uma cobertura que se raspa com o mouse ou o dedo; quando quase tudo some, o resto cai sozinho. Para cupons e surpresas, com um botão que revela tudo para quem usa teclado.',
   category: 'cards',

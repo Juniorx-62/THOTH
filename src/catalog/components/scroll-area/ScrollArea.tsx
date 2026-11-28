@@ -8,6 +8,10 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
+import { useReducedMotionConfig } from 'motion/react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowDown01Icon } from '@hugeicons/core-free-icons'
+import { JUMP_THRESHOLD, badgeText, isAwayFromEnd, jumpName } from './jump'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -30,6 +34,23 @@ export interface ScrollAreaProps {
   className?: string
   /** Classes for the scrolling element. */
   viewportClassName?: string
+  /**
+   * Round "go to the end" button that shows when the view is far from the end
+   * (more than `jumpThreshold` px) and takes the person back. Vertical only.
+   */
+  jumpToEnd?: boolean
+  /** Accessible name of the jump button. */
+  jumpLabel?: string
+  /** How many items arrived while the person was away from the end: shown as a badge and spoken in the button name. */
+  newCount?: number
+  /** Describes the new items for screen readers ("3 mensagens novas"). */
+  jumpNewLabel?: (count: number) => string
+  /** Distance from the end, in px, beyond which the button shows. */
+  jumpThreshold?: number
+  /** Called when the view leaves or reaches the end (within `jumpThreshold`). Use it to count new items. */
+  onAtEndChange?: (atEnd: boolean) => void
+  /** Start at the end and stay there while the content grows, as long as the person was already at the end. */
+  followEnd?: boolean
 }
 
 interface Edges {
@@ -62,6 +83,13 @@ export function ScrollArea({
   'aria-label': ariaLabel,
   className,
   viewportClassName,
+  jumpToEnd = false,
+  jumpLabel = 'Ir para o fim',
+  newCount = 0,
+  jumpNewLabel,
+  jumpThreshold = JUMP_THRESHOLD,
+  onAtEndChange,
+  followEnd = false,
 }: ScrollAreaProps) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -75,6 +103,12 @@ export function ScrollArea({
   const dragging = useRef(false)
   const hideTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const frame = useRef(0)
+  const [away, setAway] = useState(false)
+  // Whether the view sat at the end before the content last changed (read by the resize observer).
+  const atEnd = useRef(true)
+  const follow = useRef(followEnd)
+  const atEndCallback = useRef(onAtEndChange)
+  const reduceMotion = useReducedMotionConfig()
 
   const allowY = orientation !== 'horizontal'
   const allowX = orientation !== 'vertical'
@@ -110,22 +144,45 @@ export function ScrollArea({
       right: x && Math.abs(scrollLeft) < scrollWidth - clientWidth - 1,
     }
     setEdge((prev) => (sameEdges(prev, next) ? prev : next))
-  }, [allowX, allowY])
+    const farFromEnd = y && isAwayFromEnd({ scrollHeight, scrollTop, clientHeight }, jumpThreshold)
+    atEnd.current = !farFromEnd
+    setAway(farFromEnd)
+  }, [allowX, allowY, jumpThreshold])
 
   const schedule = useCallback(() => {
     if (!frame.current) frame.current = requestAnimationFrame(update)
   }, [update])
 
   // The tracks mount once scrolling is possible: place the thumbs right after.
+  // Opens at the end when asked to follow it (before the first measurement below).
+  useIsoLayoutEffect(() => {
+    const v = viewportRef.current
+    if (followEnd && v) v.scrollTop = v.scrollHeight
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useIsoLayoutEffect(() => {
     update()
   })
 
   useEffect(() => {
+    follow.current = followEnd
+    atEndCallback.current = onAtEndChange
+  })
+
+  useEffect(() => {
+    atEndCallback.current?.(!away)
+  }, [away])
+
+  useEffect(() => {
     const v = viewportRef.current
     const c = contentRef.current
     if (!v || !c) return
-    const ro = new ResizeObserver(schedule)
+    const ro = new ResizeObserver(() => {
+      // Content grew while the person was at the end: keep the end in view.
+      if (follow.current && atEnd.current) v.scrollTop = v.scrollHeight
+      schedule()
+    })
     ro.observe(v)
     ro.observe(c)
     return () => {
@@ -195,6 +252,17 @@ export function ScrollArea({
     const page = (axis === 'y' ? v.clientHeight : v.clientWidth) * 0.9 * (before ? -1 : 1)
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     v.scrollBy({ [axis === 'y' ? 'top' : 'left']: page, behavior: smooth ? 'smooth' : 'auto' })
+  }
+
+  /* Jump to the end ------------------------------------------------------------- */
+  const jump = () => {
+    const v = viewportRef.current
+    if (!v) return
+    // The app's own setting (MotionConfig) and the system setting both turn the glide into a jump.
+    const reduce = reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    v.scrollTo({ top: v.scrollHeight, behavior: reduce ? 'auto' : 'smooth' })
+    // The button hides once the end is reached: keep the keyboard focus inside the area.
+    v.focus({ preventScroll: true })
   }
 
   /* Edges ----------------------------------------------------------------------- */
@@ -289,6 +357,31 @@ export function ScrollArea({
           {allowX && shade(edge.left, 'left')}
           {allowX && shade(edge.right, 'right')}
         </>
+      )}
+
+      {jumpToEnd && allowY && (
+        <button
+          type="button"
+          // Hidden, it leaves the reading order and the Tab order, but keeps its place for the fade.
+          inert={!away}
+          aria-label={jumpName(jumpLabel, newCount, jumpNewLabel)}
+          onClick={jump}
+          className={cx(
+            'absolute bottom-3 left-1/2 z-[3] grid size-control-lg -translate-x-1/2 place-items-center rounded-full border border-border-strong bg-surface-overlay text-fg shadow-lg',
+            'transition-[opacity,translate,visibility] duration-200 ease-emphasized outline-offset-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none pointer-coarse:size-11',
+            away ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
+          )}
+        >
+          <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" aria-hidden />
+          {newCount > 0 && (
+            <span
+              aria-hidden
+              className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-2xs font-semibold text-primary-fg tabular-nums ring-2 ring-surface-overlay"
+            >
+              {badgeText(newCount)}
+            </span>
+          )}
+        </button>
       )}
 
       {edge.y && (

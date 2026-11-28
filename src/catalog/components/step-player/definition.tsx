@@ -33,7 +33,8 @@ function StepPlayerKeyed({ start, autoplay, interval, showPlay }: StepPlayerDemo
 
 export const stepPlayerDefinition = defineComponent<StepPlayerDemoProps>({
   id: 'step-player',
-  name: 'Passo a passo com reprodução',
+  name: 'Reprodutor de etapas',
+  term: 'Step player',
   description: 'Sequência guiada que a pessoa percorre passo a passo ou deixa tocar sozinha, com barras de progresso clicáveis, botões de anterior e próximo e um resumo do passo atual.',
   category: 'navigation',
   tags: ['passos', 'tutorial', 'onboarding', 'reproduzir', 'stepper', 'player', 'guia'],

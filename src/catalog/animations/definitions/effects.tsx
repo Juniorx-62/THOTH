@@ -52,7 +52,8 @@ function twinkle(p: AnimationParams): Transition {
 
 export const borderBeam = defineAnimation({
   id: 'border-beam',
-  name: 'Luz que corre pela borda',
+  name: 'Feixe na borda',
+  term: 'Border beam',
   description: 'Um brilho percorre o contorno do cartão sem parar. Use em um único destaque por tela, como o plano recomendado.',
   category: 'ambient',
   tags: ['borda', 'brilho', 'destaque', 'cartão', 'border beam', 'offset-path'],
@@ -171,7 +172,8 @@ export const borderBeam = defineAnimation({
 
 export const dockMagnify = defineAnimation({
   id: 'dock-magnify',
-  name: 'Dock com ampliação',
+  name: 'Dock',
+  term: 'Dock',
   description: 'Os ícones crescem conforme o cursor se aproxima, como no dock do macOS, e os vizinhos acompanham. Pelo teclado também funciona: o ícone em foco cresce.',
   category: 'hover',
   tags: ['dock', 'ícones', 'barra de aplicativos', 'mola', 'magnification', 'useTransform'],
@@ -196,7 +198,8 @@ export const dockMagnify = defineAnimation({
 
 export const themeReveal = defineAnimation({
   id: 'theme-reveal',
-  name: 'Troca de tema com revelação circular',
+  name: 'Revelação de tema',
+  term: 'Theme reveal',
   description: 'O novo tema se espalha em círculo a partir do ponto clicado, com a View Transitions API do navegador. Sem suporte a ela, ou com movimento reduzido, o tema troca na hora.',
   category: 'click',
   tags: ['tema escuro', 'tema claro', 'círculo', 'clip-path', 'view transitions', 'dark mode'],
@@ -216,7 +219,8 @@ export const themeReveal = defineAnimation({
 
 export const progressiveBlur = defineAnimation({
   id: 'progressive-blur',
-  name: 'Desfoque progressivo na borda',
+  name: 'Desfoque progressivo',
+  term: 'Progressive blur',
   description: 'Os itens ficam cada vez mais desfocados perto da borda da lista, sinal de que há mais para rolar. Cada borda só aparece quando ainda há itens escondidos daquele lado.',
   category: 'scroll',
   tags: ['desfoque', 'rolagem', 'lista', 'máscara', 'backdrop-filter', 'progressive blur'],
@@ -255,9 +259,10 @@ export const progressiveBlur = defineAnimation({
 
 export const sparklesText = defineAnimation({
   id: 'sparkles-text',
-  name: 'Partículas brilhantes',
+  name: 'Brilhos',
+  term: 'Sparkles',
   description: 'Pequenas estrelas surgem e somem em volta de um título, cada vez num lugar diferente. Reserve para comemorações e lançamentos; com movimento reduzido, elas ficam paradas.',
-  category: 'ambient',
+  category: 'text-style',
   tags: ['brilho', 'estrelas', 'comemoração', 'título', 'sparkles'],
   addedAt: ADDED,
   engine: 'motion',
@@ -284,7 +289,8 @@ export const sparklesText = defineAnimation({
 
 export const confettiBurst = defineAnimation({
   id: 'confetti-burst',
-  name: 'Confete ao clicar',
+  name: 'Confete',
+  term: 'Confetti',
   description: 'Uma chuva de confete sai do botão, sobe e cai com gravidade. É feita só com elementos da página e a animação nativa do navegador, sem bibliotecas.',
   category: 'click',
   tags: ['confete', 'comemoração', 'sucesso', 'partículas', 'confetti', 'web animations'],
@@ -316,7 +322,8 @@ export const confettiBurst = defineAnimation({
 
 export const clickSpark = defineAnimation({
   id: 'click-spark',
-  name: 'Faísca ao clicar',
+  name: 'Faísca',
+  term: 'Click spark',
   description: 'Linhas finas saem do ponto exato do clique e se apagam rápido. Uma resposta leve que mostra onde a pessoa tocou, sem cobrir o conteúdo.',
   category: 'click',
   tags: ['faísca', 'clique', 'ponteiro', 'linhas', 'click spark'],

@@ -68,7 +68,8 @@ function ConfirmDemo({ kind, tone, typeToConfirm, async, fail }: ConfirmDemoProp
 
 export const confirmDefinition = defineComponent<ConfirmDemoProps>({
   id: 'confirm',
-  name: 'Confirmar e alertar',
+  name: 'Confirmação',
+  term: 'Confirm dialog',
   description: 'Janela que pede confirmação antes de uma ação importante, ou só avisa. Pode pedir que a pessoa digite um nome e mostra o erro se a ação falhar.',
   category: 'modals',
   tags: ['confirmação', 'destrutivo', 'excluir', 'promise', 'assíncrono', 'diálogo'],
@@ -191,9 +192,10 @@ function SaveBarDemo({ delay, showCount, fail }: SaveBarDemoProps) {
 
 export const saveBarDefinition = defineComponent<SaveBarDemoProps>({
   id: 'save-bar',
-  name: 'Barra de alterações não salvas',
+  name: 'Barra de salvar',
+  term: 'Save bar',
   description: 'Barra que só aparece enquanto o formulário tem alterações não salvas, com Salvar, Descartar e o atalho ⌘/Ctrl+S. Use em telas de configurações; o hook useDirty detecta o que mudou.',
-  category: 'forms',
+  category: 'inputs',
   tags: ['alterações', 'formulário', 'salvar', 'configurações', 'não salvo', 'hook', 'dirty'],
   addedAt: '2026-11-15T09:35:00Z',
   files: [

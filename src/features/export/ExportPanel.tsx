@@ -322,7 +322,6 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
             { id: 'html', label: 'HTML' },
           ]}
         />
-        <p className="basis-full text-xs text-fg-subtle">Este é o texto que o botão “Copiar prompt” da página copia: objetivo, visual, comportamento, propriedades, acessibilidade, dependências e código de referência, para colar numa IA.</p>
       </div>
       {text === null ? (
         <div className="p-3" role="status" aria-label="Gerando o Markdown">

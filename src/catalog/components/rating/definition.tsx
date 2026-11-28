@@ -46,9 +46,10 @@ function RatingDemo({ value, max, allowHalf, clearable, readOnly, disabled, size
 export const ratingDefinition = defineComponent<RatingDemoProps>({
   id: 'rating',
   name: 'Avaliação',
+  term: 'Rating',
   description:
     'Estrelas para dar uma nota, com meias estrelas, prévia ao passar o mouse e um texto para cada nota. Também mostra médias no modo somente leitura e pode apagar a nota ao clicar de novo nela.',
-  category: 'inputs',
+  category: 'date-pickers',
   tags: ['estrelas', 'nota', 'avaliação', 'opinião', 'meia estrela', 'rating', 'stars'],
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'Rating.tsx', path: 'components/rating/Rating.tsx' }],

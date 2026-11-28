@@ -4,12 +4,10 @@ import { lazySource } from './code-defaults'
 import { fromFile } from '../source'
 import { printValue } from '../print'
 import { ContainerScroll, type ContainerScrollProps } from '../interactive/ContainerScroll'
-import { ImageTrail, type TrailImage } from '../interactive/ImageTrail'
 import { PathMarquee } from '../interactive/PathMarquee'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const containerScrollSource = lazySource(() => import('../interactive/ContainerScroll.tsx?raw'))
-const imageTrailSource = lazySource(() => import('../interactive/ImageTrail.tsx?raw'))
 const pathMarqueeSource = lazySource(() => import('../interactive/PathMarquee.tsx?raw'))
 
 /*
@@ -174,7 +172,8 @@ function PreviewWindow({ children }: { children: ReactNode }) {
 
 export const containerScroll = defineAnimation({
   id: 'container-scroll',
-  name: 'Tela que se endireita ao rolar',
+  name: 'Tela em perspectiva',
+  term: 'Container scroll',
   description:
     'Uma tela inclinada para trás em 3D que se endireita conforme a página rola, enquanto o título acima dela sobe. A rolagem comanda cada quadro: voltar a rolar desfaz o efeito. Em espaços estreitos a tela começa menor e cresce. Com atraso, a tela alcança a rolagem com suavidade em vez de acompanhá-la na hora. Bom para apresentar um produto na abertura de uma página.',
   category: 'scroll',
@@ -217,72 +216,6 @@ export const containerScroll = defineAnimation({
   reference: { label: '21st.dev: Container Scroll Animation', url: 'https://21st.dev/@manuarora700/components/container-scroll-animation' },
 })
 
-/* ---------------------------------------------------------- Image trail */
-
-const TRAIL_PHOTOS: TrailImage[] = [
-  { src: '/fotos/produtos/relogio-p.webp' },
-  { src: '/fotos/produtos/camiseta-azul-anil-frente-p.webp' },
-  { src: '/fotos/produtos/oculos-de-sol-p.webp' },
-  { src: '/fotos/produtos/caneca-p.webp' },
-  { src: '/fotos/produtos/camiseta-verde-dobrada-p.webp' },
-  { src: '/fotos/produtos/mochila-p.webp' },
-  { src: '/fotos/produtos/camiseta-areia-frente-p.webp' },
-]
-
-/** The area the photos trail over, and the title on top of it. */
-const TRAIL_AREA = 'grid h-72 w-[min(560px,90vw)] max-w-full place-items-center rounded-2xl border border-border bg-surface'
-const TRAIL_TITLE = {
-  p: 'px-6 text-center select-none',
-  kicker: { text: 'Coleção 2027', className: 'block text-sm font-medium text-fg-muted' },
-  title: { text: 'Novidades', className: 'block bg-linear-to-r from-fg to-fg-subtle bg-clip-text text-3xl font-semibold tracking-tight text-transparent sm:text-4xl' },
-}
-
-export const imageTrail = defineAnimation({
-  id: 'image-trail',
-  name: 'Trilha de fotos no cursor',
-  description:
-    'Enquanto o mouse (ou o dedo) passa pela área, fotos vão surgindo no caminho, levemente giradas, crescem um pouco e somem em meio segundo. O texto por cima continua legível e clicável. Com movimento reduzido, nenhuma foto aparece.',
-  category: 'hover',
-  tags: ['cursor', 'fotos', 'trilha', 'galeria', 'portfólio', 'vitrine', 'hero'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'linear', interval: 100, size: 96, rotation: 15, newOnTop: true },
-  // Fixed pop timings; interval, size and turn are its own controls.
-  settings: [],
-  controls: {
-    interval: { type: 'number', label: 'Intervalo entre fotos', min: 40, max: 300, step: 10, unit: 'ms', description: 'Valores baixos deixam a trilha mais cheia.' },
-    size: { type: 'number', label: 'Tamanho das fotos', min: 48, max: 160, step: 4, unit: 'px' },
-    rotation: { type: 'number', label: 'Giro', min: 0, max: 45, unit: '°', description: 'Cada foto gira até esse ângulo, para um lado ou para o outro.' },
-    newOnTop: { type: 'boolean', label: 'Fotos novas por cima' },
-  },
-  ...fromFile({
-    source: imageTrailSource,
-    Component: ImageTrail,
-    props: (p) => ({ interval: Number(p.interval), size: Number(p.size), rotation: Number(p.rotation), newOnTop: Boolean(p.newOnTop) }),
-    stage: () => ({
-      images: TRAIL_PHOTOS,
-      className: TRAIL_AREA,
-      children: (
-        <p className={TRAIL_TITLE.p}>
-          <span className={TRAIL_TITLE.kicker.className}>{TRAIL_TITLE.kicker.text}</span>
-          <span className={TRAIL_TITLE.title.className}>{TRAIL_TITLE.title.text}</span>
-        </p>
-      ),
-    }),
-    example: () => `<ImageTrail
-  images={${printList(TRAIL_PHOTOS, '  ')}}
-  className="${TRAIL_AREA}"
->
-  <p className="${TRAIL_TITLE.p}">
-    <span className="${TRAIL_TITLE.kicker.className}">${TRAIL_TITLE.kicker.text}</span>
-    <span className="${TRAIL_TITLE.title.className}">${TRAIL_TITLE.title.text}</span>
-  </p>
-</ImageTrail>`,
-  }),
-  reference: { label: '21st.dev: Image Trail', url: 'https://21st.dev/@danielpetho/components/image-trail' },
-})
-
 /* ------------------------------------------------- Marquee along a path */
 
 /** The loop of the reference demo: a wave that ties a knot in the middle. */
@@ -311,7 +244,8 @@ const MARQUEE_ITEM = {
 
 export const pathMarquee = defineAnimation({
   id: 'path-marquee',
-  name: 'Letreiro que corre por uma curva',
+  name: 'Letreiro em curva',
+  term: 'Path marquee',
   description:
     'Fotos (ou qualquer item) correm sem parar ao longo de uma curva SVG e giram junto com ela, com as da frente por cima. Com o mouse sobre um item, o letreiro desacelera; arrastando, você empurra e ele desliza até voltar ao ritmo. O foco do teclado dentro dele pausa o movimento.',
   category: 'ambient',

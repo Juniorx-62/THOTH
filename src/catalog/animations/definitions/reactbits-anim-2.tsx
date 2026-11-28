@@ -1,11 +1,8 @@
 import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
-import { FILL_SCENE, HeroScene, heroScene } from './scenes'
 import { lazySource } from './code-defaults'
 import { FILL, FILL_BARE, ProductInfo, proofScene, shopScene } from './pages'
-import { MagnetLines } from '../interactive/MagnetLines'
 import { TargetCursor } from '../interactive/TargetCursor'
-import { Antigravity } from '../interactive/Antigravity'
 import { LogoLoop } from '../interactive/LogoLoop'
 
 /*
@@ -21,6 +18,7 @@ const ADDED = '2026-11-22T14:00:00Z'
 export const starBorder = defineAnimation({
   id: 'star-border',
   name: 'Borda estrelada',
+  term: 'Star border',
   description:
     'Dois pontos de luz correm pela borda de cima e de baixo de um botão ou cartão, como estrelas cadentes. Chama a atenção para a ação principal sem mexer no conteúdo.',
   category: 'ambient',
@@ -94,38 +92,6 @@ export const starBorder = defineAnimation({
   reference: { label: 'React Bits: Star Border', url: 'https://reactbits.dev/animations/star-border' },
 })
 
-/* ------------------------------------------------------------ Magnet lines */
-
-const magnetLinesSource = lazySource(() => import('../interactive/MagnetLines.tsx?raw'))
-
-export const magnetLines = defineAnimation({
-  id: 'magnet-lines',
-  name: 'Linhas magnéticas',
-  description:
-    'Uma grade de traços que giram na direção do mouse, como limalha perto de um ímã, e voltam ao ângulo de repouso quando ele sai. Decoração para fundos e páginas de apresentação.',
-  category: 'hover',
-  tags: ['ímã', 'linhas', 'grade', 'ângulo', 'mouse', 'magnet lines'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'standard', columns: 9, rows: 7, lineLength: 28, baseAngle: -10 },
-  settings: [],
-  controls: {
-    columns: { type: 'number', label: 'Colunas', min: 4, max: 14, step: 1 },
-    rows: { type: 'number', label: 'Linhas', min: 3, max: 10, step: 1 },
-    lineLength: { type: 'number', label: 'Comprimento do traço', min: 12, max: 40, step: 2, unit: 'px' },
-    baseAngle: { type: 'number', label: 'Ângulo de repouso', min: -90, max: 90, step: 5, unit: '°' },
-  },
-  ...fromFile({
-    source: magnetLinesSource,
-    Component: MagnetLines,
-    Frame: heroScene({ eyebrow: 'Atração', title: 'Tudo gira em torno do que importa', text: 'Cada linha aponta para o seu cursor.', primary: 'Começar agora', secondary: 'Ver exemplos' }),
-    stage: () => ({ className: FILL_SCENE }),
-    props: (p) => ({ columns: Number(p.columns), rows: Number(p.rows), lineLength: Number(p.lineLength), baseAngle: Number(p.baseAngle) }),
-  }),
-  reference: { label: 'React Bits: Magnet Lines', url: 'https://reactbits.dev/animations/magnet-lines' },
-})
-
 /* ------------------------------------------------------------ Target cursor */
 
 const targetCursorSource = lazySource(() => import('../interactive/TargetCursor.tsx?raw'))
@@ -133,6 +99,7 @@ const targetCursorSource = lazySource(() => import('../interactive/TargetCursor.
 export const targetCursor = defineAnimation({
   id: 'target-cursor',
   name: 'Cursor-alvo',
+  term: 'Target cursor',
   description:
     'Uma mira de quatro cantos segue o mouse e, sobre um botão, se encaixa em volta dele como uma trava de alvo. O cursor de verdade continua visível e os botões seguem acessíveis. Some no toque.',
   category: 'hover',
@@ -152,39 +119,6 @@ export const targetCursor = defineAnimation({
   reference: { label: 'React Bits: Target Cursor', url: 'https://reactbits.dev/animations/target-cursor' },
 })
 
-/* -------------------------------------------------------------- Antigravity */
-
-const antigravitySource = lazySource(() => import('../interactive/Antigravity.tsx?raw'))
-
-export const antigravity = defineAnimation({
-  id: 'antigravity',
-  name: 'Antigravidade',
-  description:
-    'Partículas flutuam sem peso e, quando o mouse chega perto, se juntam num anel em volta dele e depois se soltam. Desenhado num canvas com a cor de destaque. Decoração: parado com movimento reduzido.',
-  category: 'ambient',
-  tags: ['partículas', 'anel', 'flutuar', 'canvas', 'antigravity', 'mouse'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  continuous: true,
-  defaults: { duration: 0, delay: 0, easing: 'linear', count: 140, ring: 70 },
-  settings: [],
-  controls: {
-    count: { type: 'number', label: 'Partículas', min: 30, max: 300, step: 10 },
-    ring: { type: 'number', label: 'Raio do anel', min: 30, max: 140, step: 5, unit: 'px' },
-  },
-  ...fromFile({
-    source: antigravitySource,
-    Component: Antigravity,
-    props: (p) => ({ count: Number(p.count), ring: Number(p.ring) }),
-    stage: () => ({ className: FILL_SCENE }),
-    Frame: HeroScene,
-    paused: 'paused',
-  }),
-  reference: { label: 'React Bits: Antigravity', url: 'https://reactbits.dev/animations/antigravity' },
-})
-
 /* ---------------------------------------------------------------- Logo loop */
 
 const logoLoopSource = lazySource(() => import('../interactive/LogoLoop.tsx?raw'))
@@ -192,6 +126,7 @@ const logoLoopSource = lazySource(() => import('../interactive/LogoLoop.tsx?raw'
 export const logoLoop = defineAnimation({
   id: 'logo-loop',
   name: 'Carrossel de logos',
+  term: 'Logo loop',
   description:
     'Uma faixa de logos que desliza sem parar, com as pontas esmaecidas, e desacelera quando o mouse passa por cima. É a prova social clássica de páginas de apresentação.',
   category: 'ambient',

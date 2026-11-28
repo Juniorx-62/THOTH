@@ -35,8 +35,9 @@ function HuddleBarDemo({ title, count, speaking, startMuted }: HuddleBarDemoProp
 export const huddleBarDefinition = defineComponent<HuddleBarDemoProps>({
   id: 'huddle-bar',
   name: 'Barra de chamada',
+  term: 'Huddle bar',
   description: 'Barra compacta de uma chamada de voz: avatares sobrepostos com destaque para quem fala, botão de silenciar o microfone e botão de sair.',
-  category: 'navigation',
+  category: 'messaging',
   tags: ['chamada', 'voz', 'huddle', 'reunião', 'microfone', 'participantes', 'call'],
   addedAt: '2026-11-26T14:10:00Z',
   files: [{ name: 'HuddleBar.tsx', path: 'components/huddle-bar/HuddleBar.tsx' }],

@@ -8,7 +8,7 @@ import { animationsInCategory, catalog, getAnimation, neighbours } from '~/catal
 import { lazySources } from '~/catalog/animations/definitions/code-defaults'
 import { easings, getEasing, offeredSettings } from '~/catalog/animations/runtime'
 import { SceneModeContext } from '~/catalog/animations/scene-mode'
-import { findAnimationCategory } from '~/catalog/categories'
+import { findAnimationCategory, isTextAnimation } from '~/catalog/categories'
 import type { AnimationParams, Control } from '~/catalog/types'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page } from '~/components/app/PageHeader'
@@ -19,7 +19,6 @@ import { Badge, Button, Kbd, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { EasingCurve } from '~/features/animations/EasingCurve'
-import { FamilyPage } from '~/features/animations/FamilyPage'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
@@ -29,20 +28,13 @@ import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 
 const triggerHint = {
-  hover: 'Passe o mouse sobre o elemento da prévia para ver o efeito.',
+  hover: 'Passe o mouse (ou toque, no celular) sobre o elemento da prévia para ver o efeito.',
   press: 'Clique ou toque no elemento da prévia para ver o efeito.',
   drag: 'Arraste o elemento da prévia com o mouse ou o dedo (ou use as setas do teclado) para ver o efeito.',
   scroll: 'Role dentro da prévia para controlar o efeito.',
 }
 
-
-
-/** A family of effects (one piece, the effect chosen inside it) has its own page; every other animation uses the classic one. */
 export function AnimationPage({ id }: { id: string }) {
-  return getAnimation(id)?.family ? <FamilyPage id={id} /> : <ClassicAnimationPage id={id} />
-}
-
-function ClassicAnimationPage({ id }: { id: string }) {
   const def = getAnimation(id)!
   const reduced = useReducedMotionPreference()
   const appTheme = useResolvedTheme()
@@ -119,18 +111,27 @@ function ClassicAnimationPage({ id }: { id: string }) {
     <Page>
       <header className="flex flex-wrap items-start justify-between gap-4 pb-6">
         <div className="flex max-w-2xl flex-col gap-2">
-          <Link to="/animations" search={{ category: def.category }} className="inscription inline-flex min-h-6 w-fit items-center gap-1.5 text-fg-subtle hover:text-fg">
+          <Link to="/animations" search={{ category: def.category }} className="inline-flex min-h-6 w-fit items-center gap-1.5 text-sm text-fg-subtle hover:text-fg">
             {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
             {category?.name}
           </Link>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">{def.name}</h1>
+          {def.term && (
+            <p className="text-sm text-fg-subtle">
+              Em inglês:{' '}
+              <span lang="en" translate="no" className="text-fg-muted">
+                {def.term}
+              </span>
+            </p>
+          )}
           <p className="text-base text-fg-muted">{def.description}</p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             <Badge mono tone="primary">
               {def.engine === 'css' ? 'CSS puro (keyframes)' : 'Motion (React)'}
             </Badge>
-            {def.tags.map((t) => (
-              <Badge key={t} tone="outline">
+            {/* Search words: useful on a wide screen, noise above the preview on a phone. */}
+            {def.tags.slice(0, 6).map((t) => (
+              <Badge key={t} tone="outline" className="max-sm:hidden">
                 {t}
               </Badge>
             ))}
@@ -207,7 +208,7 @@ function ClassicAnimationPage({ id }: { id: string }) {
                 label={`Demonstração: ${def.name}`}
               >
                 <SceneModeContext.Provider value={sceneMode}>
-                  <div className={def.category === 'text' ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
+                  <div className={isTextAnimation(def.category) ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
                       <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} setParam={set} />
                     </div>
                 </SceneModeContext.Provider>

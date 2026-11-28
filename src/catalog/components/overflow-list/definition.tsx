@@ -14,7 +14,8 @@ const colors = ['bg-primary/20', 'bg-success/20', 'bg-warning/20', 'bg-info/20',
 
 export const overflowListDefinition = defineComponent<OverflowDemoProps>({
   id: 'overflow-list',
-  name: 'Lista com mais',
+  name: 'Lista compacta',
+  term: 'Overflow list',
   description:
     'Uma fileira que mostra quantos itens couberem e dobra o resto num botão “+N”: etiquetas, pessoas, filtros. A conta acompanha a largura do espaço. O “+N” abre a lista toda no lugar, e “Mostrar menos” dobra de volta.',
   category: 'badges',

@@ -22,6 +22,7 @@ const iconFor = (variant: ButtonVariant) => (variant === 'destructive' ? <Hugeic
 export const buttonDefinition = defineComponent<ButtonDemoProps>({
   id: 'button',
   name: 'Botão',
+  term: 'Button',
   description: 'Dispara uma ação, como salvar, criar ou enviar. Tem seis estilos, cinco tamanhos, ícones, estado de carregamento que mantém a largura e um modo bloqueado que explica o que falta.',
   category: 'buttons',
   tags: ['ação', 'cta', 'carregando', 'ícone', 'enviar', 'motivo do bloqueio', 'button'],
@@ -114,6 +115,7 @@ interface CopyDemoProps {
 export const copyButtonDefinition = defineComponent<CopyDemoProps>({
   id: 'copy-button',
   name: 'Botão de copiar',
+  term: 'Copy button',
   description: 'Copia um texto para a área de transferência e confirma com uma animação e um aviso para leitores de tela. Use ao lado de códigos, links e chaves que a pessoa vai colar em outro lugar.',
   category: 'buttons',
   tags: ['área de transferência', 'copiar', 'clipboard', 'confirmação', 'microinteração'],

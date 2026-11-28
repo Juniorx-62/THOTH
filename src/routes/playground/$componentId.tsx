@@ -7,6 +7,8 @@ import { catalogIndex, findComponentMeta } from '~/catalog/catalog-index'
 import { componentCategories } from '~/catalog/categories'
 import { Select, Tabs, Tooltip, useToast } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
+import { useSnippets } from '~/data/stores/snippets'
+import { sameProps, TestAreaModes } from '~/features/code-playground/TestAreaModes'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 // Direct imports (not the feature index): the route definition stays light and
 // the panel code loads with the page chunk.
@@ -74,6 +76,11 @@ function Playground() {
   // at 1024–1279px no longer squeezes the preview and code into ~420px.
   const root = useRef<HTMLDivElement>(null)
   const twoColumns = useElementWidth(root) >= 896
+  // The editor already holds this component with these props: its tab reopens that project, edits included.
+  const { data: snippets } = useSnippets()
+  const changed = changedProps(def, state.props)
+  const origin = snippets.draft?.origin
+  const resume = origin?.kind === 'component' && origin.id === def.id && sameProps(origin.props, changed)
 
   useEffect(() => recordView('component', def.id), [def.id])
 
@@ -128,6 +135,7 @@ function Playground() {
       {/* The tool bar names the component visually; screen readers still need a page title. */}
       <h1 className="sr-only">Área de testes: {def.name}</h1>
       <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
+        <TestAreaModes active="props" target={{ id: def.id, props: changed }} resume={resume} />
         <div className="min-w-0 flex-1 sm:w-64 sm:flex-none">
           <Select
             aria-label="Componente"
@@ -179,8 +187,7 @@ function Playground() {
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-6">
           <p className="text-sm text-fg-muted">
-            <strong className="font-medium text-fg">Área de testes:</strong> mude as propriedades e veja o resultado na hora, aqui na prévia. O código é atualizado junto, pronto para copiar. Com{' '}
-            <strong className="font-medium text-fg">Inspecionar</strong>, você mede e ajusta qualquer pedaço da prévia.
+            Mude as propriedades e veja na hora. <strong className="font-medium text-fg">Inspecionar</strong> mede e ajusta qualquer pedaço da prévia.
           </p>
           <ComponentStage
             def={def}
@@ -217,9 +224,9 @@ function Playground() {
               value={panel}
               onValueChange={(v) => setSide(v as 'props' | 'element' | 'code')}
               items={[
-                { id: 'props', label: 'Propriedades' },
+                { id: 'props', label: 'Ajustes' },
                 ...(elementTab ? [{ id: 'element', label: 'Elemento' }] : []),
-                ...(codeBelow ? [] : [{ id: 'code', label: 'Código', icon: <HugeiconsIcon icon={SourceCodeIcon} aria-hidden /> }]),
+                ...(codeBelow ? [] : [{ id: 'code', label: 'Código gerado', icon: <HugeiconsIcon icon={SourceCodeIcon} aria-hidden /> }]),
               ]}
             />
           </div>
@@ -228,6 +235,7 @@ function Playground() {
               <InspectorPanel controller={inspector} componentName={def.name} />
             ) : panel === 'props' ? (
               <PropsPanel
+                hideTitle
                 controls={def.controls}
                 props={state.props}
                 onChange={setProp}

@@ -106,6 +106,7 @@ interface CarouselDemoProps {
 export const carouselDefinition = defineComponent<CarouselDemoProps>({
   id: 'carousel',
   name: 'Carrossel',
+  term: 'Carousel',
   description: 'Mostra vários destaques no mesmo espaço, um ao lado do outro. Troca com as setas, os pontos, o teclado ou deslizando o dedo, e pode passar sozinho, com pausa ao passar o mouse.',
   category: 'data-display',
   tags: ['carrossel', 'slides', 'destaques', 'galeria', 'deslizar', 'reprodução automática', 'carousel', 'slider'],

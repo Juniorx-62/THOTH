@@ -25,8 +25,9 @@ function SignaturePadDemo({ label, height, allowTyped, disabled }: SignaturePadD
 export const signaturePadDefinition = defineComponent<SignaturePadDemoProps>({
   id: 'signature-pad',
   name: 'Campo de assinatura',
+  term: 'Signature pad',
   description: 'Área para assinar com o mouse, o dedo ou a caneta, com botão de limpar e a opção de digitar o nome no lugar. Entrega a imagem da assinatura em PNG.',
-  category: 'forms',
+  category: 'inputs',
   tags: ['assinatura', 'desenhar', 'canvas', 'contrato', 'signature', 'sign'],
   addedAt: '2026-11-26T13:00:00Z',
   files: [{ name: 'SignaturePad.tsx', path: 'components/signature-pad/SignaturePad.tsx' }],

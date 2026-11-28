@@ -2,13 +2,12 @@ import type { ReactNode } from 'react'
 import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
-import { FILL, ProPlan, activityScene, desktopScene, playerScene, pricingScene, storyScene } from './pages'
+import { FILL, ProPlan, activityScene, playerScene, pricingScene, storyScene } from './pages'
 import { GlassSurface } from '../interactive/GlassSurface'
 import { PixelCard } from '../interactive/PixelCard'
 import { AnimatedList } from '../interactive/AnimatedList'
 import { Masonry } from '../interactive/Masonry'
 import { ScrollStack } from '../interactive/ScrollStack'
-import { GlassIcons } from '../interactive/GlassIcons'
 import { ElasticSlider } from '../interactive/ElasticSlider'
 
 /*
@@ -34,6 +33,7 @@ const glassSurfaceSource = lazySource(() => import('../interactive/GlassSurface.
 export const glassSurface = defineAnimation({
   id: 'glass-surface',
   name: 'Superfície de vidro',
+  term: 'Glass surface',
   description:
     'Um painel de vidro fosco: o fundo atrás fica desfocado e mais vivo, a borda pega luz em cima e à esquerda e um brilho segue o mouse. Texto continua texto comum; dê um fundo sólido ao que precisa ser lido com certeza.',
   category: 'hover',
@@ -65,6 +65,7 @@ const pixelCardSource = lazySource(() => import('../interactive/PixelCard.tsx?ra
 export const pixelCard = defineAnimation({
   id: 'pixel-card',
   name: 'Cartão de pixels',
+  term: 'Pixel card',
   description:
     'Um cartão que se enche de pixels cintilantes, a partir do centro, quando o mouse ou o foco do teclado chega, e se esvazia ao sair. O cartão continua um bloco de conteúdo comum, focável.',
   category: 'hover',
@@ -90,6 +91,7 @@ const animatedListSource = lazySource(() => import('../interactive/AnimatedList.
 export const animatedList = defineAnimation({
   id: 'animated-list',
   name: 'Lista animada',
+  term: 'Animated list',
   description:
     'Uma lista com rolagem cujas linhas deslizam para dentro ao chegar na tela, uma logo depois da outra, com as pontas esmaecidas. É uma lista de seleção de verdade: setas, Home e End movem a escolha.',
   category: 'scroll',
@@ -115,7 +117,8 @@ const masonrySource = lazySource(() => import('../interactive/Masonry.tsx?raw'))
 
 export const masonry = defineAnimation({
   id: 'masonry',
-  name: 'Mosaico em colunas',
+  name: 'Mosaico',
+  term: 'Masonry',
   description:
     'Blocos de alturas diferentes encaixados em colunas, sem buracos, entrando um depois do outro e subindo ao passar o mouse. A divisão em colunas é CSS puro, sem medir nada.',
   category: 'entrance',
@@ -140,6 +143,7 @@ const scrollStackSource = lazySource(() => import('../interactive/ScrollStack.ts
 export const scrollStack = defineAnimation({
   id: 'scroll-stack',
   name: 'Pilha na rolagem',
+  term: 'Scroll stack',
   description:
     'Cartões que se empilham conforme você rola: cada um gruda perto do topo e os que ficam por baixo encolhem um pouco, como um baralho. O grude é CSS puro; só o encolher é escrito a cada quadro.',
   category: 'scroll',
@@ -161,34 +165,12 @@ export const scrollStack = defineAnimation({
   reference: { label: 'React Bits: Scroll Stack', url: 'https://reactbits.dev/components/scroll-stack' },
 })
 
-const glassIconsSource = lazySource(() => import('../interactive/GlassIcons.tsx?raw'))
-
-export const glassIcons = defineAnimation({
-  id: 'glass-icons',
-  name: 'Ícones de vidro',
-  description:
-    'Botões de ícone feitos de duas camadas: um bloco colorido inclinado atrás e um vidro fosco na frente. Ao passar o mouse ou focar, o bloco endireita e o nome sobe de baixo. Cada um é um botão com nome.',
-  category: 'hover',
-  tags: ['ícones', 'vidro', 'botões', 'inclinar', 'glass icons', 'rótulo'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'standard', tilt: 15 },
-  settings: [],
-  controls: {
-    tilt: { type: 'number', label: 'Inclinação do bloco', min: 0, max: 40, step: 1, unit: '°' },
-  },
-  ...fromFile({ source: glassIconsSource, Component: GlassIcons,
-    Frame: desktopScene,
-    props: (p) => ({ tilt: Number(p.tilt) }) }),
-  reference: { label: 'React Bits: Glass Icons', url: 'https://reactbits.dev/components/glass-icons' },
-})
-
 const elasticSliderSource = lazySource(() => import('../interactive/ElasticSlider.tsx?raw'))
 
 export const elasticSlider = defineAnimation({
   id: 'elastic-slider',
   name: 'Controle elástico',
+  term: 'Elastic slider',
   description:
     'Um controle deslizante cuja trilha estica como borracha quando você arrasta além das pontas e volta ao soltar. Para leitores de tela é um controle de verdade, com valor e teclado (setas, Home e End).',
   category: 'micro',
@@ -208,4 +190,4 @@ export const elasticSlider = defineAnimation({
   reference: { label: 'React Bits: Elastic Slider', url: 'https://reactbits.dev/components/elastic-slider' },
 })
 
-export const interfaceEffects2 = [glassSurface, pixelCard, animatedList, masonry, scrollStack, glassIcons, elasticSlider]
+export const interfaceEffects2 = [glassSurface, pixelCard, animatedList, masonry, scrollStack, elasticSlider]

@@ -11,16 +11,26 @@
 
 @source '../../brand';
 
-/* App-only base: branded selection and quiet, theme-aware scrollbars. */
+/* App-only base: branded selection, and a scrollbar only on the page itself. Inside it
+   (panels, lists, the editor, previews), scrolling still works by wheel, touch, keyboard
+   and drag, with no bar showing. A component that styles
+   its own bar with a utility (scrollbar-width in a layout demo, ScrollArea's drawn bar)
+   keeps it: utilities win over this base layer. */
 @layer base {
   ::selection {
     background: color-mix(in oklab, var(--color-primary) 38%, transparent);
     color: var(--color-fg);
   }
 
-  * {
+  html {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border-strong) transparent;
+  }
+  body * {
+    scrollbar-width: none;
+  }
+  body *::-webkit-scrollbar {
+    display: none;
   }
 }
 

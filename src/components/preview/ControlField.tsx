@@ -13,6 +13,12 @@ interface ControlFieldProps {
 }
 
 /** Renders one schema-driven control (Playground props, Animation Lab params). */
+/**
+ * A segmented control only while its options fit side by side in the narrowest panel (about 280 px):
+ * more than four options, or long labels, become a list ("Só ícone pequeno" used to be cut off on a phone).
+ */
+const crowded = (options: { label: string }[]) => options.length > 4 || options.reduce((n, o) => n + o.label.length, 0) > 30
+
 export function ControlField({ name, control, value, onChange }: ControlFieldProps) {
   const id = useId()
 
@@ -56,10 +62,10 @@ export function ControlField({ name, control, value, onChange }: ControlFieldPro
   return (
     <div className="flex flex-col gap-1.5">
       {label}
-      {control.type === 'select' && (
+      {(control.type === 'select' || (control.type === 'segmented' && crowded(control.options))) && (
         <Select id={id} size="sm" options={control.options} value={String(value)} onValueChange={onChange} aria-label={control.label} />
       )}
-      {control.type === 'segmented' && (
+      {control.type === 'segmented' && !crowded(control.options) && (
         <Tabs
           aria-label={control.label}
           variant="segmented"

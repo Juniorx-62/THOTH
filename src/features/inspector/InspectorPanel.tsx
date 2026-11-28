@@ -186,7 +186,7 @@ function ElementSections({ controller, el, compact }: { controller: InspectorCon
     <div className="flex flex-col">
       <PanelSection title="Caixa" icon={BorderFullIcon}>
         <BoxModel b={b} />
-        <p className="text-xs text-fg-subtle">Arraste um número para os lados para mudar o valor, ou clique nele e digite. Na prévia, arraste os pontos verdes.</p>
+        <p className="text-xs text-fg-subtle">Arraste os números para os lados ou digite. Na prévia, arraste os pontos verdes.</p>
       </PanelSection>
 
       <PanelSection title="Tamanho e posição" icon={RulerIcon} defaultOpen={!compact}>
@@ -511,7 +511,7 @@ function A11ySection({ el, compact }: { el: Inspectable; compact?: boolean }) {
           </div>
         ))}
       </dl>
-      <p className="text-xs text-fg-subtle">É o que um leitor de tela anuncia sobre este elemento. A verificação completa da prévia fica logo abaixo dela.</p>
+      <p className="text-xs text-fg-subtle">É o que um leitor de tela anuncia sobre este elemento.</p>
     </PanelSection>
   )
 }

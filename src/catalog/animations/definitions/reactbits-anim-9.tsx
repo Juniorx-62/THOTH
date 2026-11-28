@@ -20,6 +20,7 @@ const maskRevealSource = lazySource(() => import('../interactive/MaskReveal.tsx?
 export const maskReveal = defineAnimation({
   id: 'mask-reveal',
   name: 'Lente de revelação',
+  term: 'Mask reveal',
   description:
     'A mesma paisagem em dois momentos: o entardecer e, dentro de uma janela redonda que segue o mouse com um atraso suave e cresce quando ele chega, a noite com estrelas, no mesmo enquadramento. A janela é um clip-path escrito direto no DOM, sem estado do React.',
   category: 'hover',
@@ -41,6 +42,7 @@ const springSwitchSource = lazySource(() => import('../interactive/SpringSwitch.
 export const springSwitch = defineAnimation({
   id: 'spring-switch',
   name: 'Interruptor com mola',
+  term: 'Spring switch',
   description:
     'Ao apertar, a bolinha se achata sob o dedo; ao soltar, ela é lançada para o outro lado e assenta com um balanço. Só x e scaleX são animados. É um interruptor de verdade (role switch), que funciona com Espaço e Enter.',
   category: 'micro',
@@ -66,6 +68,7 @@ const dynamicIslandSource = lazySource(() => import('../interactive/DynamicIslan
 export const dynamicIsland = defineAnimation({
   id: 'dynamic-island',
   name: 'Ilha dinâmica',
+  term: 'Dynamic island',
   description:
     'Uma pílula que muda de forma para mostrar o que acontece: em espera, um cronômetro ou a música tocando, com a capa. A mudança é uma transição de layout com mola e o conteúdo troca por opacidade. O estado atual é anunciado.',
   category: 'click',

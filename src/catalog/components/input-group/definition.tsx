@@ -109,7 +109,8 @@ const code: Record<Preset, (p: InputGroupDemoProps) => string> = {
 
 export const inputGroupDefinition = defineComponent<InputGroupDemoProps>({
   id: 'input-group',
-  name: 'Campo com complementos',
+  name: 'Grupo de campo',
+  term: 'Input group',
   description:
     'Campo de texto com partes coladas antes e depois: textos fixos como “https://” e “R$”, ícones e botões, como copiar e buscar. Os textos fixos não entram no valor e são lidos junto com o campo.',
   category: 'inputs',

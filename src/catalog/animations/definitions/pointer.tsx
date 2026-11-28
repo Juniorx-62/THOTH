@@ -25,7 +25,8 @@ const ADDED = '2026-11-15T23:00:00Z'
 
 export const dotGrid = defineAnimation({
   id: 'dot-grid',
-  name: 'Grade de pontos que reage ao cursor',
+  name: 'Grade de pontos',
+  term: 'Dot grid',
   description:
     'Um canvas de pontos que se afastam do cursor e voltam com efeito de mola, acendendo na cor de destaque. Um clique ou toque espalha uma onda pela grade. O desenho só roda enquanto há movimento e pausa fora da tela ou com a aba escondida.',
   category: 'hover',
@@ -53,7 +54,8 @@ export const dotGrid = defineAnimation({
 
 export const stickyCursor = defineAnimation({
   id: 'sticky-cursor',
-  name: 'Destaque que segue o item',
+  name: 'Realce móvel',
+  term: 'Sticky cursor',
   description:
     'Numa barra de navegação, um destaque desliza com mola até o item sob o mouse e se estica para abraçá-lo. Quando o mouse sai, ele volta para a seção atual. O foco do teclado e o toque também movem o destaque.',
   category: 'hover',
@@ -80,10 +82,11 @@ export const stickyCursor = defineAnimation({
 
 export const reactiveLetters = defineAnimation({
   id: 'reactive-letters',
-  name: 'Letras que reagem ao cursor',
+  name: 'Letras reativas',
+  term: 'Reactive letters',
   description:
     'As letras perto do cursor ficam mais grossas e sobem um pouco, depois voltam ao lugar. Usa uma fonte variável (a Geist), que muda de peso sem trocar de arquivo. Leitores de tela recebem o texto normal.',
-  category: 'text',
+  category: 'text-style',
   tags: ['tipografia', 'fonte variável', 'letras', 'cursor', 'título', 'variable font'],
   addedAt: ADDED,
   engine: 'motion',
@@ -115,7 +118,8 @@ export const reactiveLetters = defineAnimation({
 
 export const magnifierLens = defineAnimation({
   id: 'magnifier-lens',
-  name: 'Lupa sobre a foto',
+  name: 'Lupa',
+  term: 'Magnifier',
   description:
     'Uma lente segue o cursor e mostra a foto ampliada no ponto exato. No celular, toque para abrir a lupa e arraste; outro toque fecha. Pelo teclado, foque a foto e mova a lupa com as setas.',
   category: 'hover',

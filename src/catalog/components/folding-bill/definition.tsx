@@ -38,8 +38,9 @@ function Keyed({ kind, title, startOpen }: FoldingBillDemoProps) {
 export const foldingBillDefinition = defineComponent<FoldingBillDemoProps>({
   id: 'folding-bill',
   name: 'Conta dobrável',
+  term: 'Folding bill',
   description: 'Resumo de uma conta com o total sempre à vista e os itens que se abrem sob demanda. O total é a soma dos itens, então nunca diverge deles.',
-  category: 'accordions',
+  category: 'tabs',
   tags: ['conta', 'recibo', 'resumo', 'total', 'itens', 'dobrável', 'pedido', 'bill'],
   addedAt: '2026-11-26T17:30:00Z',
   files: [{ name: 'FoldingBill.tsx', path: 'components/folding-bill/FoldingBill.tsx' }],

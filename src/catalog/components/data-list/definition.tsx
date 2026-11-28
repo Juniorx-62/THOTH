@@ -62,9 +62,10 @@ function DataListDemo({ data, orientation, columns, copyable, badges, dividers, 
 export const dataListDefinition = defineComponent<DataListDemoProps>({
   id: 'data-list',
   name: 'Lista de dados',
+  term: 'Data list',
   description:
     'Mostra pares de rótulo e valor, como os dados de um cliente ou de um pedido. O rótulo fica ao lado ou acima do valor, em uma a três colunas, com botão de copiar, selo de status e um traço quando o campo está vazio.',
-  category: 'data-display',
+  category: 'tables',
   tags: ['detalhes', 'rótulo e valor', 'ficha', 'copiar', 'status', 'descrição', 'description list', 'key value'],
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'DataList.tsx', path: 'components/data-list/DataList.tsx' }],

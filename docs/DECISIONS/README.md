@@ -23,3 +23,8 @@ Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e 
 | [0017](0017-identidade-o-limao-e-lavanda.md) | Identidade do site: O · Limão e lavanda |
 | [0018](0018-animacoes-individuais-e-familias-extras.md) | Animações individuais de volta; famílias como cartões extras |
 | [0019](0019-menu-por-intencao.md) | Menu organizado por intenção, com a página inicial lendo a mesma lista |
+| [0020](0020-familias-em-mosaico-e-corte-de-48-animacoes.md) | Cartão de família em mosaico; 46 animações e 2 famílias saem |
+| [0021](0021-area-de-testes-com-duas-abas.md) | Área de testes e Editor de código numa tela só, com duas abas |
+| [0022](0022-nome-em-portugues-e-termo-em-ingles.md) | Nome curto em português e termo em inglês em cada peça |
+| [0023](0023-sem-familias-de-animacoes.md) | Sem famílias: cada efeito é uma peça própria |
+| [0024](0024-organizacao-das-categorias.md) | Categorias reorganizadas e ordem explícita das peças (`order`) |

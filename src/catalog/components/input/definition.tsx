@@ -23,6 +23,7 @@ interface InputDemoProps {
 export const inputDefinition = defineComponent<InputDemoProps>({
   id: 'text-field',
   name: 'Campo de texto',
+  term: 'Text field',
   description: 'Campo para digitar texto, com rótulo, texto de ajuda, mensagem de erro, ícone, texto fixo antes ou depois e contador de caracteres. Já vem preparado para leitores de tela.',
   category: 'inputs',
   tags: ['formulário', 'validação', 'rótulo', 'contador', 'prefixo', 'sufixo', 'input', 'textarea'],
@@ -134,6 +135,7 @@ interface OtpDemoProps {
 export const otpDefinition = defineComponent<OtpDemoProps>({
   id: 'otp-input',
   name: 'Código de verificação',
+  term: 'OTP input',
   description: 'Campo para digitar um código de verificação, uma casa por caractere. Avança sozinho, volta com Backspace, aceita colar o código inteiro e mostra verificação, erro e sucesso.',
   category: 'inputs',
   tags: ['código', 'verificação', 'autenticação', 'colar', 'otp', '2fa'],

@@ -34,6 +34,7 @@ function WheelDemo({ mode, size, minuteStep, disabled }: WheelDemoProps) {
 export const wheelPickerDefinition = defineComponent<WheelDemoProps>({
   id: 'wheel-picker',
   name: 'Seletor em roda',
+  term: 'Wheel picker',
   description:
     'Data e hora em rodas que giram, como no celular: arraste (a roda segue o impulso do dedo), use a roda do mouse, toque numa linha ou use o teclado. As linhas se curvam em 3D e somem nas bordas. Os dias acompanham o mês e os anos bissextos.',
   category: 'date-pickers',

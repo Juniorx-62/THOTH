@@ -29,7 +29,7 @@ function GuideDetail() {
   const parts = (guide.components ?? []).map(getComponent).filter((c) => !!c)
   return (
     <Page>
-      <PageHeader eyebrow="Guia" title={guide.title} description={guide.summary}>
+      <PageHeader title={guide.title} description={guide.summary}>
         <div className="flex flex-wrap gap-1.5">
           {guide.tags.map((t) => (
             <Badge key={t} tone="outline">

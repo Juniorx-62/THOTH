@@ -22,9 +22,10 @@ const shortcuts = [
 
 export const kbdDefinition = defineComponent<KbdDemoProps>({
   id: 'kbd',
-  name: 'Teclas de atalho',
+  name: 'Tecla de atalho',
+  term: 'Keyboard key',
   description: 'Desenha teclas e combinações como Ctrl + K, com os símbolos do Mac (⌘, ⌥, ⇧) ou os nomes do Windows. Funciona sozinho, no meio de um texto ou numa lista de atalhos.',
-  category: 'badges',
+  category: 'data-display',
   tags: ['teclado', 'atalho', 'tecla', 'combinação', 'mac', 'windows', 'kbd', 'keyboard shortcut'],
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'Kbd.tsx', path: 'components/kbd/Kbd.tsx' }],

@@ -24,6 +24,7 @@ interface NumberDemoProps {
 export const numberFieldDefinition = defineComponent<NumberDemoProps>({
   id: 'number-field',
   name: 'Campo numérico',
+  term: 'Number field',
   description: 'Campo para números: digite à vontade, ajuste com as setas ↑/↓ (com Shift, de 10 em 10), vá aos limites com Home/End ou segure − e + para repetir. Ao confirmar, o valor é ajustado aos limites e formatado.',
   category: 'inputs',
   tags: ['quantidade', 'números', 'teclado', 'contador', 'spinbutton'],
@@ -85,8 +86,9 @@ interface SliderDemoProps {
 export const sliderDefinition = defineComponent<SliderDemoProps>({
   id: 'slider',
   name: 'Controle deslizante',
+  term: 'Slider',
   description: 'Escolha um valor arrastando o controle ao longo de uma faixa, com o número sempre à vista e marcas com nome. Usa o controle nativo do navegador, então teclado, toque e leitores de tela já funcionam.',
-  category: 'inputs',
+  category: 'date-pickers',
   tags: ['faixa', 'volume', 'limite', 'nativo', 'slider', 'range'],
   addedAt: ADDED,
   files: [{ name: 'Slider.tsx', path: 'components/slider/Slider.tsx' }],
@@ -153,6 +155,7 @@ interface PasswordDemoProps {
 export const passwordFieldDefinition = defineComponent<PasswordDemoProps>({
   id: 'password-field',
   name: 'Campo de senha',
+  term: 'Password field',
   description: 'Campo de senha com botão para mostrar ou ocultar, regras que vão sendo marcadas enquanto você digita e medidor de força. Usa o preenchimento automático certo para cadastro e para entrada.',
   category: 'inputs',
   tags: ['senha', 'segurança', 'validação', 'cadastro', 'password', 'autocomplete'],
@@ -214,7 +217,8 @@ interface MoneyDemoProps {
 
 export const moneyInputDefinition = defineComponent<MoneyDemoProps>({
   id: 'money-input',
-  name: 'Campo de dinheiro',
+  name: 'Campo de moeda',
+  term: 'Currency input',
   description: 'Campo grande para valores que funciona como uma máquina registradora: os dígitos entram pela direita, sem vírgula para errar. Guarda o valor em centavos e mostra limites e tarifas enquanto você digita.',
   category: 'inputs',
   tags: ['moeda', 'valor', 'saque', 'pagamento', 'centavos', 'reais'],
@@ -272,7 +276,8 @@ interface ChoiceDemoProps {
 
 export const choiceCardsDefinition = defineComponent<ChoiceDemoProps>({
   id: 'choice-cards',
-  name: 'Escolha em cartões',
+  name: 'Cartões de escolha',
+  term: 'Choice cards',
   description: 'Botões de opção em forma de cartão, para escolhas que precisam de contexto: ícone, descrição e selo. Opções desativadas explicam o motivo.',
   category: 'radio-groups',
   tags: ['opções', 'planos', 'cartões', 'seleção', 'primeiros passos', 'radio'],

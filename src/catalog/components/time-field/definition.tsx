@@ -39,6 +39,7 @@ function TimeDemo({ value, hourCycle, minuteStep, withSeconds, limits, required,
 export const timeFieldDefinition = defineComponent<TimeDemoProps>({
   id: 'time-field',
   name: 'Campo de hora',
+  term: 'Time field',
   description:
     'Campo de horário dividido em horas e minutos (e segundos, se quiser): cada parte muda com as setas ↑ e ↓ ou com os números digitados. Usa o relógio de 24 horas, aceita horário mínimo e máximo e pode andar de 15 em 15 minutos.',
   category: 'date-pickers',

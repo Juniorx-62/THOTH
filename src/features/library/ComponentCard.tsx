@@ -39,7 +39,7 @@ export const ComponentCard = memo(function ComponentCard({
     const card = def.card
     const mode = card?.layout ?? (def.layout === 'fill' ? 'fill' : 'center')
     return (
-      <LazyMount eager={eager} inert aria-hidden className="still-preview relative h-48 border-b border-border bg-construction">
+      <LazyMount eager={eager} inert aria-hidden className="still-preview relative h-40 border-b border-border bg-construction sm:h-48">
         <FitStage mode={mode} minScale={card?.minScale} className="absolute inset-0" innerClassName="pointer-events-none">
           <Preview {...def.defaultProps} {...card?.props} />
         </FitStage>
@@ -69,13 +69,14 @@ export const ComponentCard = memo(function ComponentCard({
               </Link>
             </h3>
           </div>
-          <code translate="no" className="-mt-0.5 truncate font-mono text-2xs text-fg-subtle">
-            {techName(def)}
-          </code>
+          {/* The usual English name ("Tooltip"); the code name stays on the component page. */}
+          <span lang="en" translate="no" className="-mt-0.5 truncate text-2xs text-fg-subtle">
+            {def.term ?? techName(def)}
+          </span>
           <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{def.description}</p>
           {/* The category name only when it adds something: "Abas" in the Abas category says it twice. */}
           <span className="mt-auto flex min-h-5.5 items-center gap-2 pt-1.5">
-            <span className="inscription text-fg-subtle">{category && category.name !== def.name ? category.name : null}</span>
+            <span className="text-xs text-fg-subtle">{category && category.name !== def.name ? category.name : null}</span>
             <PieceStatusBadge id={def.id} compact />
           </span>
         </div>

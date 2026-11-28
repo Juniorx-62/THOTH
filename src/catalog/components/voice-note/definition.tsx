@@ -40,8 +40,9 @@ function VoiceNoteDemo({ label, duration, bars, autoplay }: VoiceNoteDemoProps) 
 export const voiceNoteDefinition = defineComponent<VoiceNoteDemoProps>({
   id: 'voice-note',
   name: 'Mensagem de voz',
+  term: 'Voice note',
   description: 'Player de mensagem de voz com botão de tocar, onda sonora que se preenche e tempo restante. Clicar ou usar as setas na onda muda o ponto da reprodução.',
-  category: 'media',
+  category: 'messaging',
   tags: ['voz', 'áudio', 'mensagem', 'onda sonora', 'player', 'voice', 'waveform'],
   addedAt: '2026-11-26T13:30:00Z',
   files: [{ name: 'VoiceNote.tsx', path: 'components/voice-note/VoiceNote.tsx' }],

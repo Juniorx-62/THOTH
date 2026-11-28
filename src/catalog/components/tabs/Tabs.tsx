@@ -241,7 +241,7 @@ export function TabPanel({ idBase, tabId, active, children, className }: TabPane
       id={`${idBase}-panel-${tabId}`}
       aria-labelledby={`${idBase}-tab-${tabId}`}
       tabIndex={0}
-      className={cx('outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
+      className={cx('focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
     >
       {children}
     </div>

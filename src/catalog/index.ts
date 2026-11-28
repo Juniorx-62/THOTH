@@ -4,34 +4,23 @@
  * changing this file, not the pages.
  */
 import { animationRegistry } from './animations/registry'
-import { animationCategories, componentCategories } from './categories'
+import { animationCategories, componentCategories, layoutCategories } from './categories'
 import { componentRegistry } from './components/registry'
 import { exampleRegistry } from './examples/registry'
 import { kitItems } from './kit'
 import { layoutRegistry } from './layouts/registry'
+import { sortByCategories } from './order'
 
 /**
  * Registries grow in batches, so their raw order scatters a category across
- * the list. The catalogue is read in category order instead (stable inside a
- * category): the "Todos" grid, the previous/next links and the Área de testes
- * picker all show the same sequence. Categories without a fixed order keep the
- * order in which they first appear.
+ * the list. The catalogue is read in category order instead (ADR 0024): the
+ * order of the lists in categories.ts and, inside each category, its `order`
+ * (what is not named there follows in registry order). The "Todos" grid, the
+ * previous/next links and the Área de testes picker all show the same sequence.
  */
-function groupByCategory<T extends { category: string }>(items: readonly T[], order?: readonly string[]): T[] {
-  const rank = new Map((order ?? [...new Set(items.map((i) => i.category))]).map((id, i) => [id, i]))
-  const last = rank.size
-  return [...items].sort((a, b) => (rank.get(a.category) ?? last) - (rank.get(b.category) ?? last))
-}
-
-const components = groupByCategory(
-  componentRegistry,
-  componentCategories.map((c) => c.id),
-)
-const animations = groupByCategory(
-  animationRegistry,
-  animationCategories.map((c) => c.id),
-)
-const layouts = groupByCategory(layoutRegistry)
+const components = sortByCategories(componentRegistry, componentCategories)
+const animations = sortByCategories(animationRegistry, animationCategories)
+const layouts = sortByCategories(layoutRegistry, layoutCategories)
 
 export const catalog = {
   components,

@@ -28,6 +28,7 @@ const trend = (delta: number) => (Math.abs(delta) < 0.05 ? series.flat : delta >
 export const statCardDefinition = defineComponent<StatDemoProps>({
   id: 'stat-card',
   name: 'Cartão de indicador',
+  term: 'Stat card',
   description: 'Mostra um número importante (KPI), quanto ele mudou em relação a um período anterior e uma pequena linha de tendência. A cor diz se a mudança é boa ou ruim, não só se o número subiu ou caiu.',
   category: 'cards',
   tags: ['indicador', 'métrica', 'painel', 'variação', 'tendência', 'kpi', 'sparkline'],

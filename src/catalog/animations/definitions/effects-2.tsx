@@ -46,7 +46,8 @@ const ease = (p: AnimationParams) => {
 
 export const animatedBeam = defineAnimation({
   id: 'animated-beam',
-  name: 'Feixe animado entre etapas',
+  name: 'Feixe animado',
+  term: 'Animated beam',
   description: 'Um pulso de luz corre pelas linhas que ligam o aplicativo à API e ao banco de dados. Explica fluxos e integrações sem precisar de vídeo.',
   category: 'ambient',
   tags: ['fluxo', 'integração', 'diagrama', 'svg', 'degradê', 'animated beam'],
@@ -74,7 +75,8 @@ const markCount = (text: string) => markParts(text).filter((m) => m.mark).length
 
 export const highlighterDraw = defineAnimation({
   id: 'highlighter-draw',
-  name: 'Marca-texto desenhado',
+  name: 'Marca-texto',
+  term: 'Highlighter',
   description: 'Um traço de marca-texto é desenhado atrás das palavras importantes, uma depois da outra. Use em poucas palavras por tela para guiar a leitura.',
   category: 'text',
   tags: ['destaque', 'marca-texto', 'ênfase', 'tipografia', 'highlight'],
@@ -102,7 +104,8 @@ export const highlighterDraw = defineAnimation({
 
 export const scrollTextReveal = defineAnimation({
   id: 'scroll-text-reveal',
-  name: 'Texto revelado pela rolagem',
+  name: 'Revelação de texto',
+  term: 'Scroll text reveal',
   description: 'As palavras se acendem uma a uma conforme você rola, no ritmo da leitura. O efeito acompanha a rolagem da própria caixa do exemplo.',
   category: 'scroll',
   tags: ['rolagem', 'leitura', 'palavras', 'opacidade', 'scroll reveal', 'useScroll'],
@@ -137,6 +140,7 @@ export const scrollTextReveal = defineAnimation({
 export const cardStack = defineAnimation({
   id: 'card-stack',
   name: 'Pilha de cartões',
+  term: 'Card stack',
   description: 'Ao clicar, o cartão da frente desce e vai para o fim da pilha, e os outros avançam. Bom para dicas, depoimentos e tarefas vistas uma de cada vez.',
   category: 'click',
   tags: ['cartões', 'pilha', 'baralho', 'carrossel', 'card stack'],
@@ -163,6 +167,7 @@ export const cardStack = defineAnimation({
 export const statefulButton = defineAnimation({
   id: 'stateful-button',
   name: 'Botão com estados',
+  term: 'Stateful button',
   description: 'O botão mostra carregando e depois sucesso, e a largura se ajusta ao texto de cada etapa. A pessoa acompanha o resultado sem tirar os olhos do botão.',
   category: 'click',
   tags: ['botão', 'carregando', 'sucesso', 'resposta', 'loading button'],
@@ -188,6 +193,7 @@ export const statefulButton = defineAnimation({
 export const holdToConfirm = defineAnimation({
   id: 'hold-to-confirm',
   name: 'Segurar para confirmar',
+  term: 'Hold to confirm',
   description: 'Para ações destrutivas: o botão se enche enquanto está pressionado, e soltar antes cancela. Funciona com mouse, toque e teclado (segure Espaço ou Enter).',
   category: 'click',
   tags: ['confirmar', 'excluir', 'pressionar', 'ação destrutiva', 'hold to confirm'],
@@ -213,7 +219,8 @@ const formatRoll = (p: AnimationParams) => formatNumber(Number(p.value), p.forma
 
 export const numberRoll = defineAnimation({
   id: 'number-roll',
-  name: 'Número deslizante',
+  name: 'Número rolante',
+  term: 'Number roll',
   description: 'Cada algarismo gira como num contador mecânico até parar no valor, já no formato brasileiro. Os algarismos de largura fixa evitam que o número trema.',
   category: 'text',
   tags: ['contador', 'odômetro', 'indicador', 'dinheiro', 'odometer', 'tabular-nums'],

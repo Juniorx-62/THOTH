@@ -11,6 +11,7 @@ interface HoldDemoProps {
 export const holdButtonDefinition = defineComponent<HoldDemoProps>({
   id: 'hold-button',
   name: 'Botão de segurar',
+  term: 'Hold button',
   description:
     'Em vez de abrir uma janela de confirmação, o botão pede que você segure: um preenchimento corre por ele e, ao chegar ao fim, a ação acontece. Soltar antes cancela. Serve para excluir, enviar ou sair de algo difícil de desfazer.',
   category: 'buttons',

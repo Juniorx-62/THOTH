@@ -26,6 +26,7 @@ export function motionTransition(p: AnimationParams) {
 export const fadeUp = defineAnimation({
   id: 'fade-up',
   name: 'Aparecer subindo',
+  term: 'Fade up',
   description: 'A entrada mais usada: o elemento ganha opacidade enquanto sobe um pouco. Em interfaces, mantenha a distância pequena (de 4 a 12 px).',
   category: 'entrance',
   tags: ['revelar', 'aparecer', 'opacidade', 'deslocamento'],
@@ -44,7 +45,8 @@ export const fadeUp = defineAnimation({
 
 export const scaleIn = defineAnimation({
   id: 'scale-in',
-  name: 'Ampliar e focar',
+  name: 'Ampliar',
+  term: 'Scale in',
   description: 'Traz o conteúdo para o foco a partir de um estado um pouco menor e desfocado. Bom para balões, menus e avisos rápidos.',
   category: 'entrance',
   tags: ['balão', 'menu', 'desfoque', 'escala'],
@@ -62,7 +64,8 @@ export const scaleIn = defineAnimation({
 
 export const slideIn = defineAnimation({
   id: 'slide-in',
-  name: 'Deslizar pela borda',
+  name: 'Entrar deslizando',
+  term: 'Slide in',
   description: 'Entra pela borda escolhida. Use o lado de onde o conteúdo “vem” (por exemplo, um painel que entra pela direita).',
   category: 'entrance',
   tags: ['deslizar', 'direção', 'painel', 'painel lateral'],
@@ -92,6 +95,7 @@ const staggerRun = (p: AnimationParams) => p.delay + p.duration + Number(p.stagg
 export const staggerList = defineAnimation({
   id: 'stagger-list',
   name: 'Lista em cascata',
+  term: 'Stagger list',
   description: 'Os itens entram um depois do outro. O tempo total cresce com a lista; em listas longas, limite esse tempo a cerca de 300 ms.',
   category: 'entrance',
   tags: ['cascata', 'lista', 'sequência', 'itens'],
@@ -123,8 +127,9 @@ export const staggerList = defineAnimation({
 export const fadeOut = defineAnimation({
   id: 'fade-out',
   name: 'Desaparecer',
+  term: 'Fade out',
   description: 'A saída é mais rápida que a entrada (cerca de 60% a 70% do tempo) e usa uma curva que acelera, para o elemento ir embora ganhando velocidade.',
-  category: 'exit',
+  category: 'entrance',
   tags: ['dispensar', 'remover', 'AnimatePresence'],
   addedAt: ADDED,
   engine: 'motion',
@@ -146,9 +151,10 @@ const collapseRun = (p: AnimationParams) => p.delay + p.duration * 1.5
 
 export const collapse = defineAnimation({
   id: 'collapse-remove',
-  name: 'Sumir e fechar o espaço',
+  name: 'Recolher e remover',
+  term: 'Collapse and remove',
   description: 'Remoção em duas etapas: primeiro o conteúdo some, depois o espaço se fecha, e os itens vizinhos nunca dão saltos.',
-  category: 'exit',
+  category: 'entrance',
   tags: ['lista', 'excluir', 'altura', 'sequência'],
   addedAt: ADDED,
   engine: 'motion',
@@ -173,8 +179,9 @@ const swipeRun = (p: AnimationParams) => p.delay + 180 + p.duration
 export const swipeDismiss = defineAnimation({
   id: 'swipe-dismiss',
   name: 'Deslizar para dispensar',
+  term: 'Swipe to dismiss',
   description: 'Um pequeno recuo e depois um arremesso rápido. Esse impulso para trás faz a saída parecer intencional.',
-  category: 'exit',
+  category: 'entrance',
   tags: ['deslizar', 'aviso rápido', 'cartão', 'antecipação'],
   addedAt: ADDED,
   engine: 'motion',

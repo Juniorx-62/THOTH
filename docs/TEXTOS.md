@@ -20,7 +20,7 @@ Como escrever no THOTH. Vale para tudo o que aparece na tela: menus, títulos, b
 - Tudo o que é código: identificadores, nomes de propriedades e valores (`variant="primary"`), classes CSS, nomes de arquivos, ids e chaves de dados.
 - Nomes de teclas: Ctrl, Shift, Alt, Esc, Enter, Tab.
 
-Os componentes React têm nome em português na tela ("Botão") e conservam o nome técnico do código ("Button"), que aparece como texto secundário. Use `techName(def)` (em `src/catalog/define.ts`) para exibi-lo.
+Componentes e animações têm nome em português na tela ("Dica") e o termo usual em inglês ao lado ("Tooltip"); veja [Nomes das peças](#nomes-das-peças).
 
 ## Glossário da interface
 
@@ -73,75 +73,136 @@ Os componentes React têm nome em português na tela ("Botão") e conservam o no
 | Drawer / Sheet | Painel lateral |
 | Dropdown menu | Menu suspenso |
 
-## Nomes dos componentes React
+## Nomes das peças
 
-| Nome no código | Nome na tela |
-|---|---|
-| Accordion | Acordeão |
-| ActivityHeatmap | Mapa de calor de atividade |
-| Alert | Alerta |
-| Avatar | Avatar |
-| Badge (Status Badge) | Selo de status |
-| BannerQueue | Faixas de aviso em fila |
-| BarChart | Gráfico de barras |
-| Breadcrumbs & Pagination | Trilha e paginação |
-| Button | Botão |
-| CopyButton | Botão de copiar |
-| Card | Cartão |
-| Checkbox | Caixa de seleção |
-| ChoiceCards | Escolha em cartões |
-| Combobox | Busca com lista |
-| CommandPalette | Paleta de comandos |
-| CompareSlider | Comparação antes e depois |
-| Confirm & Alert | Confirmar e alertar |
-| ContextMenu | Menu de contexto |
-| DataTable | Tabela de dados |
-| DatePicker | Seletor de data |
-| Dialog | Diálogo |
-| Drawer | Painel lateral |
-| DropdownMenu | Menu suspenso |
-| Dropzone | Envio de arquivos |
-| EmptyState | Estado vazio |
-| ExpandableTabs | Abas que se expandem |
-| Globe | Globo interativo |
-| HoverCard | Cartão de prévia |
-| ImageAccordion | Galeria em sanfona |
-| Input (Text Field) | Campo de texto |
-| LineChart | Gráfico de linha e área |
-| MoneyInput | Campo de dinheiro |
-| NotificationCenter | Central de notificações |
-| NumberField | Campo numérico |
-| OtpInput | Código de verificação |
-| PasswordField | Campo de senha |
-| Popover | Balão |
-| Progress | Barra de progresso |
-| PromptInput | Campo de mensagem para IA |
-| RadioGroup | Botões de opção |
-| SaveBar | Barra de alterações não salvas |
-| Segmented | Controle segmentado |
-| Select | Lista de opções |
-| Skeleton | Esqueleto de carregamento |
-| Slider | Controle deslizante |
-| Spinner | Indicador de carregamento |
-| StatCard | Cartão de indicador |
-| Stepper | Etapas |
-| Switch | Interruptor |
-| Tabs | Abas |
-| TagInput | Campo de etiquetas e pessoas |
-| Timeline | Linha do tempo |
-| Toast | Aviso rápido |
-| ToggleGroup & Toolbar | Alternador e barra de ferramentas |
-| Tooltip | Dica |
-| Tour | Tour guiado |
-| WheelPicker | Seletor em roda |
+Cada componente e cada animação tem um **nome curto em português** (`name`), que é um substantivo e não uma descrição (“Dica”, e não “Texto que aparece ao passar o mouse”), e o **termo usual em inglês** (`term`: “Tooltip”). A tela mostra os dois, e a busca acha a peça por qualquer um. O que a peça faz vai na descrição. Quando não há nome consagrado em português, o nome traduz o termo de um jeito curto (“Ondulação” para *ripple*); termos que o mercado usa sem traduzir ficam iguais (“Dock”, “Kanban”). Os componentes também conservam o nome técnico do código (`techName(def)`, em `src/catalog/define.ts`), que aparece num selo na página.
+
+Os nomes das animações estão em `src/catalog/catalog-index.json`. Os dos componentes:
+
+| Nome na tela | Em inglês | Nome no código |
+|---|---|---|
+| Abas | Tabs | `Tabs` |
+| Abas expansíveis | Expandable tabs | `ExpandableTabs` |
+| Acordeão | Accordion | `Accordion` |
+| Alerta | Alert | `Alert` |
+| Alternador | Toggle group | `ToggleGroup` |
+| Anel de progresso | Progress ring | `ProgressRing` |
+| Antes e depois | Compare slider | `CompareSlider` |
+| Autocompletar | Combobox | `Combobox` |
+| Avaliação | Rating | `Rating` |
+| Avatar | Avatar | `Avatar` |
+| Aviso rápido | Toast | `Toast` |
+| Balão | Popover | `Popover` |
+| Balão de conversa | Chat bubble | `ChatBubble` |
+| Barra de ações | Action bar | `ActionBar` |
+| Barra de chamada | Huddle bar | `HuddleBar` |
+| Barra de progresso | Progress bar | `Progress` |
+| Barra de salvar | Save bar | `SaveBar` |
+| Barra de tempo | Time scrubber | `TimeScrubber` |
+| Bloco de código | Code block | `CodeBlock` |
+| Bola arrastável | Draggable ball | `DragBall` |
+| Botão | Button | `Button` |
+| Botão de copiar | Copy button | `CopyButton` |
+| Botão de gerar | Generate button | `GenerateButton` |
+| Botão de segurar | Hold button | `HoldButton` |
+| Botão dividido | Split button | `SplitButton` |
+| Botão flutuante | Speed dial | `SpeedDial` |
+| Botões de opção | Radio group | `RadioGroup` |
+| Caixa de seleção | Checkbox | `Checkbox` |
+| Campo com máscara | Masked input | `MaskInput` |
+| Campo de assinatura | Signature pad | `SignaturePad` |
+| Campo de etiquetas | Tag input | `TagInput` |
+| Campo de hora | Time field | `TimeField` |
+| Campo de moeda | Currency input | `MoneyInput` |
+| Campo de prompt | Prompt input | `PromptInput` |
+| Campo de senha | Password field | `PasswordField` |
+| Campo de texto | Text field | `Input` |
+| Campo numérico | Number field | `NumberField` |
+| Carrossel | Carousel | `Carousel` |
+| Cartão | Card | `Card` |
+| Cartão de indicador | Stat card | `StatCard` |
+| Cartão de prévia | Hover card | `HoverCard` |
+| Cartões de escolha | Choice cards | `ChoiceCards` |
+| Central de notificações | Notification center | `NotificationCenter` |
+| Confirmação | Confirm dialog | `Confirm` |
+| Conta dobrável | Folding bill | `FoldingBill` |
+| Controle de volume | Volume control | `VolumeControl` |
+| Controle deslizante | Slider | `Slider` |
+| Controle segmentado | Segmented control | `SegmentedControl` |
+| Código de verificação | OTP input | `OtpInput` |
+| Código QR | QR code | `QrCode` |
+| Deslizar para confirmar | Slide to confirm | `SlideConfirm` |
+| Dica | Tooltip | `Tooltip` |
+| Diálogo | Dialog | `Dialog` |
+| Esqueleto | Skeleton | `Skeleton` |
+| Estado vazio | Empty state | `EmptyState` |
+| Etapas | Stepper | `Stepper` |
+| Fila de avisos | Banner queue | `BannerQueue` |
+| Galeria sanfona | Image accordion | `ImageAccordion` |
+| Globo | Globe | `Globe` |
+| Gradiente em malha | Mesh gradient | `MeshGradient` |
+| Grupo de botões | Button group | `ButtonGroup` |
+| Grupo de caixas de seleção | Checkbox group | `CheckboxGroup` |
+| Grupo de campo | Input group | `InputGroup` |
+| Gráfico de barras | Bar chart | `BarChart` |
+| Gráfico de linha | Line chart | `LineChart` |
+| Gráfico de radar | Radar chart | `RadarChart` |
+| Gráfico de rosca | Donut chart | `DonutChart` |
+| Indicador de carregamento | Spinner | `Spinner` |
+| Interruptor | Switch | `Switch` |
+| Linha do tempo | Timeline | `Timeline` |
+| Lista compacta | Overflow list | `OverflowList` |
+| Lista de dados | Data list | `DataList` |
+| Lista de opções | Select | `Select` |
+| Lista de verificação | Checklist | `Checklist` |
+| Mapa de calor | Activity heatmap | `ActivityHeatmap` |
+| Medidor de uso | Context meter | `ContextMeter` |
+| Mensagem de voz | Voice note | `VoiceNote` |
+| Menu de contexto | Context menu | `ContextMenu` |
+| Menu de navegação | Navigation menu | `NavigationMenu` |
+| Menu lateral | Sidebar | `Sidebar` |
+| Menu suspenso | Dropdown menu | `DropdownMenu` |
+| Moldura de dispositivo | Device frame | `DeviceFrame` |
+| Moldura de proporção | Aspect ratio | `AspectFrame` |
+| Nó de ação | Action node | `ActionNode` |
+| Painel lateral | Drawer | `Drawer` |
+| Painéis redimensionáveis | Resizable panels | `Resizable` |
+| Paleta de comandos | Command palette | `CommandPalette` |
+| Pilha de novidades | News stack | `NewsStack` |
+| Pilha de tarefas | Task stack | `TaskStack` |
+| Puxar para atualizar | Pull to refresh | `PullToRefresh` |
+| Quadro Kanban | Kanban board | `Kanban` |
+| Raspadinha | Scratch card | `ScratchReveal` |
+| Reações | Emoji reactions | `EmojiReactions` |
+| Recorte de foto | Photo cropper | `PhotoCropper` |
+| Reprodutor de etapas | Step player | `StepPlayer` |
+| Rótulo flutuante | Floating label | `LabelInput` |
+| Seletor de cor | Color picker | `ColorPicker` |
+| Seletor de data | Date picker | `DatePicker` |
+| Seletor de tema | Theme picker | `ThemePicker` |
+| Seletor em roda | Wheel picker | `WheelPicker` |
+| Selo de status | Status badge | `StatusBadge` |
+| Sumário | Table of contents | `TableOfContents` |
+| Superfície suave | Soft surface | `SoftSurface` |
+| Tabela de dados | Data table | `DataTable` |
+| Tecla de atalho | Keyboard key | `Kbd` |
+| Texto editável | Inline edit | `Editable` |
+| Tour guiado | Guided tour | `Tour` |
+| Trilha e paginação | Breadcrumbs and pagination | `Breadcrumbs` |
+| Troca de ativos | Asset swap | `AssetSwap` |
+| Área de envio | Dropzone | `Dropzone` |
+| Área de rolagem | Scroll area | `ScrollArea` |
+| Árvore | Tree view | `TreeView` |
 
 ## Categorias
 
-**Componentes:** Botões · Campos · Datas · Padrões de formulário · Listas de opções · Caixas de seleção · Botões de opção · Interruptores · Selos e avatares · Alertas · Cartões · Janelas · Painéis laterais · Dicas · Balões · Avisos rápidos · Tabelas · Abas · Acordeões · Menus suspensos · Navegação · Carregamento · Esqueletos · Estados vazios · Gráficos · Exibição de dados · Mídia · Estrutura.
+**Componentes:** Botões · Campos e formulários · Listas de opções · Seletores de valor · Caixas de seleção · Opções e interruptores · Alertas e avisos · Janelas e painéis · Dicas e balões · Menus e comandos · Abas e acordeões · Navegação · Cartões · Tabelas e listas · Exibição de dados · Selos e avatares · Carregamento e estados vazios · Gráficos · Mídia · Conversa e mensagens · Estrutura e molduras.
 
-**Animações:** Entrada · Saída · Ao passar o mouse · Ao clicar · Carregamento · Troca de página · Texto · Rolagem · Microinterações · 3D e profundidade · Fundos e ambiente.
+**Animações:** Entrada e saída · Ao passar o mouse · Ao clicar · Menus e navegação · Microinterações · Carregamento · Troca de página · Rolagem · Texto: entrada e troca · Texto: estilos e efeitos · 3D e profundidade · Fundos e ambiente.
 
-**Modelos de tela:** Painéis · Configurações · Usuários · Formulários · Entrada e cadastro · Tabelas administrativas · Permissões · Primeiros passos · Perfil · Análises · Estrutura de aplicativo · Lista e detalhe · Loja · Estados da tela · Marketing · Produtividade · Conta e assinatura · Agendamento · Atendimento · Institucional.
+**Modelos de tela:** Estrutura de aplicativo · Painéis e análises · Entrada e cadastro · Conta e configurações · Usuários e permissões · Formulários e etapas · Produtividade e agenda · Loja · Páginas de apresentação · Cabeçalho, rodapé e captação · Institucional · Estados da tela.
+
+A ordem das categorias é a das listas acima, e as peças de cada uma seguem a lista `order` dela (ADR 0024).
 
 ## Conteúdo das demonstrações
 

@@ -83,9 +83,10 @@ function PaletteDemo({ withGroups, hotkey, placeholder }: PaletteDemoProps) {
 export const commandPaletteDefinition = defineComponent<PaletteDemoProps>({
   id: 'command-palette',
   name: 'Paleta de comandos',
+  term: 'Command palette',
   description:
     'Uma busca grande, no centro da tela, para ir a qualquer página ou executar uma ação sem tirar as mãos do teclado. Abre com Ctrl K (⌘K no Mac); os grupos saem do campo como bolhas que se separam, como gotas, e filtram os resultados. A busca ignora acentos e também encontra por sinônimos.',
-  category: 'navigation',
+  category: 'dropdowns',
   tags: ['paleta de comandos', 'busca', 'Ctrl K', 'atalhos', 'spotlight', 'combobox', 'cmdk', 'command palette'],
   addedAt: '2026-11-17T19:00:00Z',
   files: [

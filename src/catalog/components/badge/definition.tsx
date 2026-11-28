@@ -31,6 +31,7 @@ const badgeIcons: Partial<Record<BadgeTone, typeof CheckmarkCircle02Icon>> = {
 export const statusBadgeDefinition = defineComponent<BadgeDemoProps>({
   id: 'status-badge',
   name: 'Selo de status',
+  term: 'Status badge',
   description: 'Etiqueta curta que mostra a situação de um item, como “Publicado” ou “Falhou”. Use em listas, tabelas e cartões; tem seis cores, três estilos e um ponto ou ícone opcional.',
   category: 'badges',
   tags: ['status', 'etiqueta', 'selo', 'situação', 'ao vivo', 'badge'],
@@ -111,6 +112,7 @@ const photoFor = (name: string) => team.find((p) => p.src && p.name.split(' ')[0
 export const avatarDefinition = defineComponent<AvatarDemoProps>({
   id: 'avatar',
   name: 'Avatar',
+  term: 'Avatar',
   description: 'Foto ou iniciais que identificam uma pessoa, com indicador de presença opcional. Use em comentários, listas e equipes; vários avatares se sobrepõem num grupo com “+N”.',
   category: 'badges',
   tags: ['usuário', 'perfil', 'foto', 'iniciais', 'presença', 'grupo'],
@@ -189,6 +191,7 @@ interface AlertDemoProps {
 export const alertDefinition = defineComponent<AlertDemoProps>({
   id: 'alert',
   name: 'Alerta',
+  term: 'Alert',
   description: 'Mensagem presa a uma parte da página, em cinco cores, com ações, botão de fechar e uma versão compacta de uma linha. Use quando a pessoa precisa saber ou fazer algo naquela área.',
   category: 'alerts',
   tags: ['aviso', 'mensagem', 'faixa', 'destaque', 'callout', 'banner'],

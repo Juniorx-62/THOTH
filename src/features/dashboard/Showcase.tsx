@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import { ArrowRight02Icon, ComponentIcon, HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Notification01Icon } from '@hugeicons/core-free-icons'
 import { catalog, getAnimation } from '~/catalog'
@@ -8,26 +8,23 @@ import { guides } from '~/catalog/guides'
 import { getKitItem, loadKitDetail, type KitDetail } from '~/catalog/kit'
 import { navGroups } from '~/components/app/navigation'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
-import { Button, Skeleton, Switch, useToast } from '~/components/ui'
+import { Badge, Button, Input, Skeleton, Switch, useToast } from '~/components/ui'
 import { useReferences } from '~/data/stores/references'
 import { KitFrame } from '~/features/kit/KitFrame'
 import { useInView } from '~/lib/use-in-view'
 import { cn } from '~/lib/utils'
-import { Reveal } from './Reveal'
 
 /* ------------------------------------------------------------ áreas */
 
 const tileBase =
-  'lift group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+  'group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
 function TileHead({ icon, title, count, unit, big }: { icon: IconSvgElement; title: string; count?: number | null; unit?: string; big?: boolean }) {
   return (
     <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <span className="flex items-center gap-2.5">
-        <span className="grid size-8 place-items-center rounded-md border border-border-strong text-fg-muted transition-colors group-hover:border-primary group-hover:text-primary-emphasis">
-          <HugeiconsIcon icon={icon} className="size-4" aria-hidden />
-        </span>
-        <span className={cn('font-display text-fg', big ? 'text-3xl' : 'text-2xl')}>{title}</span>
+        <HugeiconsIcon icon={icon} className="size-5 text-fg-muted transition-colors group-hover:text-fg" aria-hidden />
+        <span className={cn('font-display text-fg', big ? 'text-3xl' : 'text-xl')}>{title}</span>
       </span>
       {count !== undefined &&
         (count === null ? (
@@ -44,7 +41,6 @@ function TileHead({ icon, title, count, unit, big }: { icon: IconSvgElement; tit
 /** Every area of the lab: four featured blocks and a quiet row for the tools. */
 export function Areas() {
   const { data: refs, status } = useReferences()
-  const theme = useResolvedTheme()
   // Ferramentas and Referência come from the same list as the menu, so the two never disagree.
   const counts: Record<string, { count: number | null; unit: string }> = {
     guides: { count: guides.length, unit: 'guias' },
@@ -53,54 +49,60 @@ export function Areas() {
   const rows = navGroups.filter((g) => g.label === 'Ferramentas' || g.label === 'Referência')
   return (
     <section aria-labelledby="areas-title">
-      <div className="mb-8 flex max-w-2xl flex-col gap-3">
-        <span className="inscription text-fg-subtle">O que tem aqui</span>
-        <h2 id="areas-title" className="font-display text-4xl text-balance text-fg sm:text-5xl">
-          Tudo para montar uma interface, do botão à tela inteira
-        </h2>
-      </div>
+      <h2 id="areas-title" className="mb-5 font-display text-2xl text-fg">
+        Biblioteca e ferramentas
+      </h2>
 
-      <div className="grid gap-3 lg:grid-cols-4 [&>*]:min-w-0">
-        <Reveal className="lg:col-span-2 lg:row-span-2">
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
+        <div className="md:col-span-2">
           <Link to="/components" className={cn(tileBase, 'h-full gap-6 p-6')}>
             <TileHead icon={ComponentIcon} title="Componentes" count={catalog.components.length} unit="componentes" big />
             <span className="max-w-md text-base text-fg-muted">Peças de interface em React, com o código-fonte e uma área para testar propriedades, variantes e estados.</span>
-            <span aria-hidden className="pointer-events-none mt-auto flex flex-col gap-4 rounded-xl border border-border bg-background-subtle p-5">
+            {/* The library's own Button, Input and Badge (not a drawing of them); inert inside the link tile. */}
+            <span aria-hidden inert className="pointer-events-none mt-auto flex flex-col gap-4 rounded-xl border border-border bg-background-subtle p-5">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-fg">Publicar</span>
-                <span className="inline-flex h-9 items-center rounded-md border border-border bg-secondary px-4 text-sm text-secondary-fg">Cancelar</span>
-                <span className="inline-flex h-9 items-center rounded-md border border-border-strong px-4 text-sm text-fg">Detalhes</span>
+                <Button>Publicar</Button>
+                <Button variant="secondary">Cancelar</Button>
+                <Button variant="outline">Detalhes</Button>
               </span>
-              <span className="flex h-10 items-center rounded-md border border-border-strong bg-surface px-3 text-sm text-fg-subtle">Buscar peças…</span>
+              <Input readOnly value="" placeholder="Buscar peças…" aria-label="Buscar peças" tabIndex={-1} />
               <span className="flex flex-wrap gap-2">
-                <span className="inline-flex h-6 items-center rounded-sm bg-primary/15 px-2 text-xs text-primary-emphasis">Testado</span>
-                <span className="inline-flex h-6 items-center rounded-sm bg-muted px-2 text-xs text-fg-muted">Cadastrado</span>
-                <span className="inline-flex h-6 items-center rounded-sm bg-accent/15 px-2 text-xs text-accent">Seleção</span>
+                <Badge tone="success">Testado</Badge>
+                <Badge>Cadastrado</Badge>
+                <Badge tone="primary">Seleção</Badge>
               </span>
             </span>
             <span className="inline-flex items-center gap-1 text-sm text-fg-muted group-hover:text-fg">
               Abrir <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" aria-hidden />
             </span>
           </Link>
-        </Reveal>
+        </div>
 
-        <Reveal delay={60}>
+        <div>
           <Link to="/kit" className={cn(tileBase, 'h-full gap-4 p-5')}>
             <TileHead icon={HtmlFile01Icon} title="Kit HTML" count={catalog.kit.length} unit="peças" />
-            <img src={`/kit/thumbs/tpl-dashboard-${theme === 'light' ? 'light' : 'dark'}.webp`} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-lg border border-border object-cover" />
+            {/* One component, not a whole screen. Both pictures are in the page and the theme on <html> picks
+                one, so the server render (which can't know the theme) never flashes the wrong one. */}
+            <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg border border-border">
+              <img src="/kit/thumbs/datepicker-dark.webp" alt="" loading="lazy" className="size-full object-cover [[data-theme=light]_&]:hidden" />
+              <img src="/kit/thumbs/datepicker-light.webp" alt="" loading="lazy" className="hidden size-full object-cover [[data-theme=light]_&]:block" />
+            </span>
             <span className="text-sm text-fg-muted">HTML, CSS e JavaScript puros, para qualquer site, sem instalar nada.</span>
           </Link>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120}>
+        <div>
           <Link to="/animations" className={cn(tileBase, 'h-full gap-4 p-5')}>
             <TileHead icon={Motion02Icon} title="Animações" count={catalog.animations.length} unit="efeitos" />
-            <img src={`/animations/thumbs/aurora-shader-${theme === 'light' ? 'light' : 'dark'}.webp`} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-lg border border-border object-cover" />
-            <span className="text-sm text-fg-muted">Entrada, clique, fundos e texto, com duração e curva ajustáveis.</span>
+            {/* Live, in the theme on screen: the THOTH mascot, which follows the pointer. */}
+            <span className="grid aspect-[16/10] w-full place-items-center overflow-hidden rounded-lg border border-border bg-construction">
+              <AnimationStage id="thoth-mascot" />
+            </span>
+            <span className="text-sm text-fg-muted">Entrada, clique, rolagem e texto, com duração e curva ajustáveis.</span>
           </Link>
-        </Reveal>
+        </div>
 
-        <Reveal delay={180} className="lg:col-span-2">
+        <div className="md:col-span-2 lg:col-span-4">
           <Link to="/layouts" className={cn(tileBase, 'h-full gap-4 p-5')}>
             <TileHead icon={LayoutTemplateIcon} title="Modelos de tela" count={catalog.layouts.length} unit="telas" />
             <span className="max-w-lg text-sm text-fg-muted">Telas completas e seções de site, prontas para adaptar: painéis, login, pagamento, destaques e rodapés.</span>
@@ -112,13 +114,17 @@ export function Areas() {
               ))}
             </span>
           </Link>
-        </Reveal>
+        </div>
       </div>
 
       {rows.map((g) => (
         <div key={g.label} className="mt-6">
-          <h3 className="inscription mb-2 text-fg-subtle">{g.label}</h3>
-          <ul className="m-0 grid list-none overflow-hidden rounded-2xl border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-5" style={{ gap: 1 }}>
+          <h3 className="mb-2 text-sm font-medium text-fg-muted">{g.label}</h3>
+          {/* As many columns as tiles (3 today): a 2- or 5-column grid left empty cells showing the border colour. */}
+          <ul
+            className="m-0 grid list-none overflow-hidden rounded-2xl border border-border bg-border p-0 md:grid-cols-(--tiles)"
+            style={{ gap: 1, '--tiles': `repeat(${g.items.length}, minmax(0, 1fr))` } as CSSProperties}
+          >
             {g.items.map((a) => {
               const c = counts[a.id]
               return (
@@ -143,30 +149,26 @@ export function Areas() {
 export function Showcase() {
   return (
     <section aria-labelledby="showcase-title">
-      <div className="mb-6 flex max-w-2xl flex-col gap-2">
-        <span className="inscription text-fg-subtle">Vitrine</span>
-        <h2 id="showcase-title" className="text-xl font-semibold tracking-tight text-fg">
-          Algumas peças da biblioteca, funcionando
-        </h2>
-        <p className="text-base text-fg-muted">As animações tocam quando aparecem na tela. Clique, ligue e desligue à vontade.</p>
-      </div>
+      <h2 id="showcase-title" className="mb-5 font-display text-2xl text-fg">
+        Peças funcionando
+      </h2>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Reveal>
+        <div>
           <Tile title="Palavras que viram em 3D" kind="Animação" to="/animations/flip-words">
             <AnimationStage id="flip-words" />
           </Tile>
-        </Reveal>
-        <Reveal delay={80}>
+        </div>
+        <div>
           <Tile title="Aviso rápido e interruptor" kind="Componentes" to="/components/toast">
             <ToastDemo />
           </Tile>
-        </Reveal>
-        <Reveal delay={160}>
+        </div>
+        <div>
           <Tile title="Contador de números" kind="Animação" to="/animations/number-counter">
             <AnimationStage id="number-counter" />
           </Tile>
-        </Reveal>
-        <Reveal>
+        </div>
+        <div>
           <Tile title="Gráfico de barras" kind="Componente" to="/components/bar-chart" className="xl:col-span-2">
             <div className="w-full px-1">
               <BarChart
@@ -186,12 +188,12 @@ export function Showcase() {
               />
             </div>
           </Tile>
-        </Reveal>
-        <Reveal delay={80}>
+        </div>
+        <div>
           <Tile title="Paleta de cores 3D" kind="Kit HTML" to="/kit/palette" flush>
             <KitStage id="palette" />
           </Tile>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -203,7 +205,7 @@ function Tile({ title, kind, to, children, className, flush }: { title: string; 
       <div className={cn('grid min-h-56 flex-1 place-items-center border-b border-border bg-construction', !flush && 'p-5')}>{children}</div>
       <div className="flex items-center gap-3 px-4 py-3">
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="inscription text-fg-subtle">{kind}</span>
+          <span className="text-xs text-fg-subtle">{kind}</span>
           <span className="truncate text-sm font-medium text-fg">{title}</span>
         </div>
         <Link to={to} className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
@@ -226,7 +228,8 @@ function AnimationStage({ id }: { id: string }) {
   if (!def) return null
   const Demo = def.Demo
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none scale-90">
+    // inert: the demo sits inside a link tile, so nothing in it may take focus or clicks.
+    <div ref={ref} aria-hidden inert className="pointer-events-none scale-90">
       <Demo params={def.defaults} playing={inView && !reduced} iteration={iteration} loop={!!def.continuous} />
     </div>
   )

@@ -19,6 +19,90 @@ ${body}
 `
 
 const baseApps: Record<string, string> = {
+  'chat-bubble': `import { useRef, useState } from 'react'
+import { Copy01Icon } from '@hugeicons/core-free-icons'
+import { BubbleAction, ChatBubble, ChatThread, groupPositions, type BubbleSide } from './ChatBubble'
+import { ScrollArea } from './ScrollArea'
+
+interface Mensagem {
+  id: number
+  side: BubbleSide
+  author: string
+  text: string
+  time: string
+}
+
+const inicio: Mensagem[] = [
+  { id: 1, side: 'start', author: 'Rafael Lima', text: 'Oi! Fiz um pedido na semana passada e ele ainda não chegou.', time: '09:41' },
+  { id: 2, side: 'start', author: 'Rafael Lima', text: 'O número é 48213.', time: '09:41' },
+  { id: 3, side: 'end', author: 'Você', text: 'Oi, Rafael! Já estou olhando o seu pedido.', time: '09:43' },
+  { id: 4, side: 'end', author: 'Você', text: 'Ele saiu para entrega hoje cedo.', time: '09:43' },
+  { id: 5, side: 'start', author: 'Rafael Lima', text: 'Que ótimo! Até que horas ele chega?', time: '09:44' },
+  { id: 6, side: 'end', author: 'Você', text: 'A previsão é até as 18h. Posso te avisar quando o entregador estiver perto.', time: '09:46' },
+  { id: 7, side: 'start', author: 'Rafael Lima', text: 'Pode sim, obrigado!', time: '09:47' },
+  { id: 8, side: 'start', author: 'Rafael Lima', text: 'Moro no segundo andar e o interfone está quebrado.', time: '09:47' },
+  { id: 9, side: 'end', author: 'Você', text: 'Anotado! Vou pedir para ele ligar antes de subir.', time: '09:49' },
+  { id: 10, side: 'start', author: 'Rafael Lima', text: 'Perfeito. Se eu não atender, pode deixar com o porteiro.', time: '09:50' },
+]
+
+const chegando = ['Oi de novo! O entregador acabou de ligar.', 'Ele já está subindo.', 'Recebi tudo certinho, muito obrigado!']
+
+export default function App() {
+  const [mensagens, setMensagens] = useState<Mensagem[]>(inicio)
+  const [novas, setNovas] = useState<number>(0)
+  const noFim = useRef<boolean>(true)
+  const posicoes = groupPositions(mensagens)
+
+  function receber() {
+    const texto = chegando[mensagens.length % chegando.length]
+    setMensagens((lista) => [...lista, { id: lista.length + 1, side: 'start', author: 'Rafael Lima', text: texto, time: '17:12' }])
+    if (!noFim.current) setNovas((n) => n + 1)
+  }
+
+  return (
+    <main className="grid min-h-screen place-items-center p-8">
+      <div className="flex w-full max-w-sm flex-col gap-3 rounded-xl border border-border bg-surface p-3">
+        <ScrollArea
+          aria-label="Mensagens da conversa"
+          className="h-80"
+          followEnd
+          jumpToEnd
+          jumpLabel="Ir para a mensagem mais nova"
+          newCount={novas}
+          jumpNewLabel={(n) => n + (n === 1 ? ' mensagem nova' : ' mensagens novas')}
+          onAtEndChange={(fim) => {
+            noFim.current = fim
+            if (fim) setNovas(0)
+          }}
+        >
+          <ChatThread label="Conversa com Rafael Lima" className="p-3">
+            {mensagens.map((m, i) => (
+              <ChatBubble
+                key={m.id}
+                side={m.side}
+                author={m.author}
+                position={posicoes[i]}
+                time={m.time}
+                reactions={m.id === 6 ? [{ emoji: '👍', name: 'Joinha' }] : undefined}
+                actions={m.id === 6 ? <BubbleAction label="Copiar" icon={Copy01Icon} onClick={() => console.log('copiado')} /> : undefined}
+              >
+                {m.text}
+              </ChatBubble>
+            ))}
+          </ChatThread>
+        </ScrollArea>
+        <button
+          type="button"
+          onClick={receber}
+          className="h-9 self-end rounded-md bg-primary px-3 text-sm font-medium text-primary-fg outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          Receber mensagem
+        </button>
+      </div>
+    </main>
+  )
+}
+`,
   button: wrap(
     `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Add01Icon, Delete02Icon } from '@hugeicons/core-free-icons'\nimport { Button } from './Button'`,
     `      <div className="flex flex-wrap items-center gap-2">
@@ -328,6 +412,19 @@ export default function App() {
       ]} />`,
     `  const [plan, setPlan] = useState('team')`,
   ),
+  'theme-picker': wrap(
+    `import { useState } from 'react'\nimport { ThemePicker } from './ThemePicker'`,
+    `      <div className="flex w-full max-w-2xl flex-col gap-3">
+        <ThemePicker label="Aparência do painel" value={tema} onValueChange={setTema} options={[
+          { value: 'dark', label: 'Escuro', theme: 'dark', description: 'Fundo carvão, limão na ação.' },
+          { value: 'light', label: 'Claro', theme: 'light', description: 'Fundo de papel.' },
+          { value: 'system', label: 'Do sistema', theme: 'system', description: 'Segue o aparelho.' },
+          { value: 'ocean', label: 'Oceano', description: 'Azul profundo com ciano.', colors: { background: '#0B1E2D', sidebar: '#0F2A3D', card: '#12344B', line: '#2F5F7D', text: '#E6F3FA', muted: '#7FA8C0', accent: '#3FB8E0', select: '#8EE0C8' } },
+        ]} />
+        <p className="text-sm opacity-70">Escolhido: {tema}</p>
+      </div>`,
+    `  const [tema, setTema] = useState('dark')`,
+  ),
   'tag-input': wrap(
     `import { useState } from 'react'\nimport { TagInput } from './TagInput'`,
     `      <div className="w-80 pb-40"><TagInput label="Assuntos" value={tags} onValueChange={setTags} options={['design', 'movimento', 'tokens', 'pesquisa'].map((t) => ({ value: t, label: t }))} /></div>`,
@@ -382,10 +479,23 @@ export default function App() {
   ),
   'banner-queue': wrap(
     `import { BannerQueue } from './BannerQueue'`,
-    `      <div className="w-full max-w-2xl"><BannerQueue banners={[
-        { id: 'a', tone: 'critical', message: 'O pagamento falhou. Atualize seu cartão.' },
-        { id: 'b', tone: 'info', message: 'Novidade: exportação em CSV.', dismissible: true },
-      ]} onDismiss={(id) => console.log('fechar', id)} /></div>`,
+    `      <div className="flex w-full max-w-2xl flex-col gap-6">
+        <div className="flex flex-col gap-2">
+          <p className="text-sm opacity-70">Fila com setas</p>
+          <BannerQueue banners={[
+            { id: 'a', tone: 'critical', message: 'O pagamento falhou. Atualize seu cartão.' },
+            { id: 'b', tone: 'info', message: 'Novidade: exportação em CSV.', dismissible: true },
+          ]} onDismiss={(id) => console.log('fechar', id)} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <p className="text-sm opacity-70">Troca automática: pare o mouse sobre a faixa para pausar</p>
+          <BannerQueue autoRotate minSeconds={4} banners={[
+            { id: 'c', tone: 'warning', message: 'Você está usando 9 das 10 vagas do seu plano.' },
+            { id: 'd', tone: 'maintenance', message: 'Manutenção no domingo, das 2h às 3h. As publicações ficam pausadas.' },
+            { id: 'e', tone: 'info', message: 'Novidade: exportação em CSV.' },
+          ]} />
+        </div>
+      </div>`,
   ),
 }
 

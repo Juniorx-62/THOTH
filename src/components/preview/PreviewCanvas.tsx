@@ -176,9 +176,9 @@ function ToolButton({
   )
 }
 
-function Group({ children, label }: { children: ReactNode; label: string }) {
+function Group({ children, label, className }: { children: ReactNode; label: string; className?: string }) {
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-0.5 rounded-lg border border-border bg-background-subtle p-0.5">
+    <div role="group" aria-label={label} className={cn('flex items-center gap-0.5 rounded-lg border border-border bg-background-subtle p-0.5', className)}>
       {children}
     </div>
   )
@@ -249,7 +249,8 @@ export function PreviewToolbar({
         </Group>
       )}
       {viewport && onViewportChange && (
-        <Group label="Largura da tela">
+        // On a phone the screen is already phone-sized: the width presets only take a row.
+        <Group label="Largura da tela" className="max-sm:hidden">
           <ToolButton label="Largura total" pressed={!customSize && viewport === 'full'} onClick={() => onViewportChange('full')}>
             <HugeiconsIcon icon={ComputerIcon} aria-hidden />
           </ToolButton>
@@ -282,7 +283,7 @@ export function PreviewToolbar({
         </Group>
       )}
       {onOutlineChange && (
-        <Group label="Contornos">
+        <Group label="Contornos" className="max-sm:hidden">
           <ToolButton label={outline ? 'Esconder os contornos' : 'Mostrar o contorno de cada elemento (confere espaçamentos)'} pressed={!!outline} onClick={() => onOutlineChange(!outline)}>
             <HugeiconsIcon icon={SquareDashedIcon} aria-hidden />
           </ToolButton>

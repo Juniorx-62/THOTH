@@ -40,9 +40,10 @@ function ColorDemo({ value, alpha, presets, copyable, disabled }: ColorDemoProps
 export const colorPickerDefinition = defineComponent<ColorDemoProps>({
   id: 'color-picker',
   name: 'Seletor de cor',
+  term: 'Color picker',
   description:
     'Escolha uma cor numa área de saturação e brilho, numa faixa de matiz e, se quiser, numa faixa de transparência. Também aceita o código hex, tem cores prontas e um botão para copiar o valor.',
-  category: 'inputs',
+  category: 'date-pickers',
   tags: ['cor', 'paleta', 'hex', 'transparência', 'matiz', 'marca', 'color picker', 'hsv'],
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'ColorPicker.tsx', path: 'components/color-picker/ColorPicker.tsx' }],

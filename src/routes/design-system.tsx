@@ -83,9 +83,8 @@ function Studio() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Referência"
         title="Sistema de design"
-        description="Tokens de design são os valores de cor, fonte, espaçamento e forma reutilizados em toda a interface. Mude qualquer um e veja os componentes reais se ajustarem na hora. Depois, exporte o resultado como variáveis CSS ou JSON."
+        description="Mude cores, fontes, espaços e cantos e veja os componentes se ajustarem na hora. Depois, exporte."
         actions={
           <>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />

@@ -24,6 +24,8 @@ import { extraForms } from './registry-extra-forms'
 import { extraStructure } from './registry-extra-structure'
 import { extraVisual } from './registry-extra-visual'
 import { extra21st } from './registry-extra-21st'
+import { themePickerDefinition } from './theme-picker/definition'
+import { chatBubbleDefinition } from './chat-bubble/definition'
 
 /**
  * Every component in the library, in catalogue order.
@@ -50,6 +52,7 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   radioDefinition,
   segmentedDefinition,
   choiceCardsDefinition,
+  themePickerDefinition,
   switchDefinition,
   saveBarDefinition,
   statusBadgeDefinition,
@@ -80,6 +83,7 @@ export const componentRegistry: ComponentDefinition<any>[] = [
   emptyStateDefinition,
   barChartDefinition,
   lineChartDefinition,
+  chatBubbleDefinition,
   ...extraForms,
   ...extraStructure,
   ...extraVisual,

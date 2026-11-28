@@ -41,6 +41,7 @@ function TimeScrubberDemo({ label, start, duration, step, showRemaining, disable
 export const timeScrubberDefinition = defineComponent<TimeScrubberDemoProps>({
   id: 'time-scrubber',
   name: 'Barra de tempo',
+  term: 'Time scrubber',
   description: 'Controle de posição para áudio, vídeo ou qualquer coisa que tenha duração: arrastar ou usar o teclado muda o ponto, com o tempo atual e o total ao lado.',
   category: 'media',
   tags: ['tempo', 'posição', 'áudio', 'vídeo', 'player', 'scrubber', 'seek', 'progresso'],

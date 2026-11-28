@@ -41,6 +41,7 @@ function GenerateButtonDemo({ idleLabel, generatingLabel, doneLabel, duration, s
 export const generateButtonDefinition = defineComponent<GenerateButtonDemoProps>({
   id: 'generate-button',
   name: 'Botão de gerar',
+  term: 'Generate button',
   description: 'Botão para trabalhos demorados, como gerar um texto ou uma imagem: passa por pronto, gerando e concluído, vira Cancelar enquanto trabalha e avisa quando termina.',
   category: 'buttons',
   tags: ['gerar', 'ia', 'carregando', 'cancelar', 'generate', 'loading', 'assistente'],

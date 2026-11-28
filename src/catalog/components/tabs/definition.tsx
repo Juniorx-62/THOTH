@@ -35,6 +35,7 @@ const panels: Record<string, string> = {
 export const tabsDefinition = defineComponent<TabsDemoProps>({
   id: 'tabs',
   name: 'Abas',
+  term: 'Tabs',
   description: 'Divide o conteúdo em abas, e só uma aparece por vez. Tem os estilos sublinhado, pílulas e segmentado, contadores e, quando as abas não cabem, uma fileira que se arrasta para os lados.',
   category: 'tabs',
   tags: ['navegação', 'alternador', 'teclado', 'rolagem', 'tabs'],
@@ -117,8 +118,9 @@ interface AccordionDemoProps {
 export const accordionDefinition = defineComponent<AccordionDemoProps>({
   id: 'accordion',
   name: 'Acordeão',
+  term: 'Accordion',
   description: 'Lista de seções que abrem e fecham, uma de cada vez ou várias juntas. A animação de altura respeita a preferência de movimento reduzido.',
-  category: 'accordions',
+  category: 'tabs',
   tags: ['perguntas frequentes', 'expandir', 'recolher', 'faq', 'accordion'],
   addedAt: '2026-11-14T10:44:00Z',
   files: [{ name: 'Accordion.tsx', path: 'components/accordion/Accordion.tsx' }],

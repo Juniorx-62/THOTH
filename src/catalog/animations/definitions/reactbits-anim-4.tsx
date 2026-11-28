@@ -20,7 +20,8 @@ const chromaGridSource = lazySource(() => import('../interactive/ChromaGrid.tsx?
 
 export const chromaGrid = defineAnimation({
   id: 'chroma-grid',
-  name: 'Grade que ganha cor',
+  name: 'Grade cromática',
+  term: 'Chroma grid',
   description:
     'Uma grade de cartões sem cor, que floresce num círculo em volta do mouse. Cada cartão tem o seu tom. Ótimo para equipes, portfólios e galerias. Sem mouse ou com movimento reduzido, tudo aparece colorido.',
   category: 'hover',
@@ -45,7 +46,8 @@ const magicBentoSource = lazySource(() => import('../interactive/MagicBento.tsx?
 
 export const magicBento = defineAnimation({
   id: 'magic-bento',
-  name: 'Blocos com brilho na borda',
+  name: 'Bento mágico',
+  term: 'Magic bento',
   description:
     'Blocos em grade onde a borda acende perto do mouse e um brilho suave clareia o bloco sob ele. Dá vida a painéis e páginas de recursos sem mexer no conteúdo. Os blocos continuam texto comum.',
   category: 'hover',
@@ -71,9 +73,10 @@ const gooeyNavSource = lazySource(() => import('../interactive/GooeyNav.tsx?raw'
 export const gooeyNav = defineAnimation({
   id: 'gooey-nav',
   name: 'Navegação gosmenta',
+  term: 'Gooey nav',
   description:
     'A marca do item ativo é uma gota que se estica e gruda ao deslizar para o item escolhido, desenhada por um filtro SVG só na gota. Os itens são botões de verdade, com aria-current no ativo.',
-  category: 'click',
+  category: 'menus',
   tags: ['navegação', 'gosma', 'gooey', 'menu', 'svg', 'abas'],
   addedAt: ADDED,
   engine: 'motion',
@@ -93,10 +96,11 @@ const flowingMenuSource = lazySource(() => import('../interactive/FlowingMenu.ts
 
 export const flowingMenu = defineAnimation({
   id: 'flowing-menu',
-  name: 'Menu que escorre',
+  name: 'Menu fluido',
+  term: 'Flowing menu',
   description:
     'Uma pilha de links grandes onde uma faixa colorida entra pela borda por onde o mouse chegou, com o nome repetido em letreiro, e sai pelo lado por onde ele saiu. O foco do teclado também aciona a faixa.',
-  category: 'hover',
+  category: 'menus',
   tags: ['menu', 'letreiro', 'links', 'faixa', 'flowing menu', 'mouse'],
   addedAt: ADDED,
   engine: 'motion',
@@ -114,7 +118,8 @@ const folderSource = lazySource(() => import('../interactive/Folder.tsx?raw'))
 
 export const folder = defineAnimation({
   id: 'folder',
-  name: 'Pasta que abre',
+  name: 'Pasta',
+  term: 'Folder',
   description:
     'Uma pasta de arquivo que inclina a frente e deixa as folhas subirem ao passar o mouse, receber o foco ou ser tocada, e fecha de novo. É um botão com aria-expanded. Boa para arquivos, contratos e coleções.',
   category: 'click',

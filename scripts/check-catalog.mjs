@@ -6,15 +6,16 @@
  *
  * Erros (código de saída 1):
  * - id repetido em componentes, Kit HTML, animações, telas ou exemplos;
- * - categoria que não existe em src/catalog/categories.ts, ou grupo do Kit HTML
+ * - categoria que não existe em src/catalog/categories.ts (componentes, animações e telas), ou grupo do Kit HTML
  *   que não existe em kitGroups (os perfis do Markdown são tipados por eles);
+ * - id da ordem de uma categoria (`order`) que não existe, que se repete ou que é de outra categoria;
  * - par React ↔ Kit HTML (src/features/export/counterparts.ts) com id que não existe;
  * - app de exemplo (sandbox-apps.ts e lotes) de um componente que não existe;
  * - arquivo de `files` que não existe, ou import relativo de um arquivo listado
  *   que ficou fora de `files` (o editor de código só recebe os arquivos listados);
  * - versão em KNOWN_VERSIONS (src/lib/code/dependencies.ts) diferente da instalada.
- * Avisos: componente, item do Kit ou tela sem resultado em
- * src/features/export/report.json (rode check:exports), e peça cujo código mudou
+ * Avisos: categoria com uma peça só ou vazia; peça fora da ordem da sua categoria; componente, item do Kit ou tela
+ * sem resultado em src/features/export/report.json (rode check:exports); e peça cujo código mudou
  * depois da validação guardada (a impressão digital não bate; o GitHub Actions
  * valida de novo depois do push).
  *
@@ -40,7 +41,7 @@ const vite = await createServer({
 
 try {
   const { catalog } = await vite.ssrLoadModule('/src/catalog/index.ts')
-  const { componentCategories, animationCategories } = await vite.ssrLoadModule('/src/catalog/categories.ts')
+  const { componentCategories, animationCategories, layoutCategories } = await vite.ssrLoadModule('/src/catalog/categories.ts')
   const { componentToKit, layoutToKit } = await vite.ssrLoadModule('/src/features/export/counterparts.ts')
   const { sandboxApps } = await vite.ssrLoadModule('/src/catalog/components/sandbox-apps.ts')
   const { hasSource, loadSource } = await vite.ssrLoadModule('/src/catalog/sources.ts')
@@ -53,8 +54,8 @@ try {
   // generated from the registries so it never becomes a second source of truth.
   const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]))
   const index = {
-    components: catalog.components.map((c) => ({ ...pick(c, ['id', 'name', 'description', 'category', 'tags', 'addedAt']), techName: techName(c) })),
-    animations: catalog.animations.map((a) => pick(a, ['id', 'name', 'description', 'category', 'tags', 'addedAt', 'engine'])),
+    components: catalog.components.map((c) => ({ ...pick(c, ['id', 'name', 'term', 'description', 'category', 'tags', 'addedAt']), techName: techName(c) })),
+    animations: catalog.animations.map((a) => pick(a, ['id', 'name', 'term', 'description', 'category', 'tags', 'addedAt', 'engine'])),
     layouts: catalog.layouts.map((l) => pick(l, ['id', 'name', 'description', 'category', 'tags', 'addedAt'])),
     examples: catalog.examples.map((e) => pick(e, ['id', 'title', 'description', 'mode', 'tags'])),
   }
@@ -97,6 +98,30 @@ try {
   for (const k of catalog.kit) if (!groups.has(k.group)) errors.push(`item do Kit ${k.id}: grupo "${k.group}" não existe em kitGroups (src/catalog/kit/index.ts)`)
   const animationCats = new Set(animationCategories.map((c) => c.id))
   for (const a of catalog.animations) if (!animationCats.has(a.category)) errors.push(`animação ${a.id}: categoria "${a.category}" não existe em animationCategories`)
+  const layoutCats = new Set(layoutCategories.map((c) => c.id))
+  for (const l of catalog.layouts) if (!layoutCats.has(l.category)) errors.push(`tela ${l.id}: categoria "${l.category}" não existe em layoutCategories`)
+
+  // The order of each category (ADR 0024): every id in `order` is a piece of that category, named once;
+  // and no category with a single piece (a filter with one result says nothing).
+  for (const [label, items, cats] of [['componente', catalog.components, componentCategories], ['animação', catalog.animations, animationCategories], ['tela', catalog.layouts, layoutCategories]]) {
+    const byId = new Map(items.map((i) => [i.id, i]))
+    for (const c of cats) {
+      const named = new Set()
+      for (const id of c.order ?? []) {
+        if (named.has(id)) errors.push(`${label}: "${id}" repetido na ordem da categoria "${c.id}"`)
+        named.add(id)
+        const item = byId.get(id)
+        if (!item) errors.push(`${label}: a ordem da categoria "${c.id}" cita "${id}", que não existe`)
+        else if (item.category !== c.id) errors.push(`${label}: a ordem da categoria "${c.id}" cita "${id}", que é da categoria "${item.category}"`)
+      }
+      const count = items.filter((i) => i.category === c.id).length
+      if (count === 0) warnings.push(`${label}: a categoria "${c.id}" está vazia`)
+      else if (count === 1) warnings.push(`${label}: a categoria "${c.id}" tem uma peça só`)
+      const unnamed = items.filter((i) => i.category === c.id && !named.has(i.id)).map((i) => i.id)
+      if (unnamed.length) warnings.push(`${label}: ${unnamed.join(', ')} está(ão) fora da ordem da categoria "${c.id}" e vai(ão) para o fim`)
+    }
+  }
+
 
   for (const [id, pair] of Object.entries(componentToKit)) {
     if (!components.has(id)) errors.push(`counterparts.ts: componente "${id}" não existe`)

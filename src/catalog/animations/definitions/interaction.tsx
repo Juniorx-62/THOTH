@@ -37,7 +37,8 @@ function Padded({ children }: { children: ReactNode }) {
 
 export const hoverLift = defineAnimation({
   id: 'hover-lift',
-  name: 'Elevar ao passar o mouse',
+  name: 'Elevação',
+  term: 'Hover lift',
   description: 'Levanta o cartão alguns pixels e aprofunda a sombra. Mostra que a superfície inteira é clicável.',
   category: 'hover',
   tags: ['cartão', 'elevação', 'whileHover'],
@@ -61,6 +62,7 @@ export const hoverLift = defineAnimation({
 export const magnetic = defineAnimation({
   id: 'magnetic-button',
   name: 'Botão magnético',
+  term: 'Magnetic button',
   description: 'O botão se inclina na direção do cursor, como se fosse puxado por uma mola. Use com moderação: em uma ação de destaque, não em todos os controles.',
   category: 'hover',
   tags: ['ponteiro', 'mola', 'cursor', 'useSpring'],
@@ -79,7 +81,8 @@ export const magnetic = defineAnimation({
 
 export const underline = defineAnimation({
   id: 'underline-grow',
-  name: 'Sublinhado que cresce',
+  name: 'Sublinhado animado',
+  term: 'Underline grow',
   description: 'Sublinhado de link feito só com CSS, desenhado com scaleX a partir do ponto escolhido. Também aparece com o foco do teclado.',
   category: 'hover',
   tags: ['link', 'css', 'navegação', 'foco'],
@@ -89,12 +92,18 @@ export const underline = defineAnimation({
   defaults: { duration: 280, delay: 0, easing: 'emphasized', origin: 'left' },
   controls: { origin: { type: 'segmented', label: 'Ponto de partida', options: [{ value: 'left', label: 'Esquerda' }, { value: 'center', label: 'Centro' }, { value: 'right', label: 'Direita' }] } },
   ...fromCss({
+    // A centred row of links that wraps evenly on a phone (it used to sit at the left of the stage).
     html: () =>
-      ['Componentes', 'Animações', 'Tokens'].map((l) => `<a class="link" href="#">${l}</a>`).join('\n'),
-    css: (p) => `.link {
+      `<nav class="links" aria-label="Seções">\n${['Componentes', 'Animações', 'Tokens'].map((l) => `  <a class="link" href="#">${l}</a>`).join('\n')}\n</nav>`,
+    css: (p) => `.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+}
+.link {
   position: relative;
   display: inline-block;
-  margin-inline: 16px;
   padding-bottom: 4px;
   color: inherit;
   font-weight: 500;
@@ -113,7 +122,12 @@ export const underline = defineAnimation({
   transition: transform ${p.duration}ms ${cssEasing(p.easing)}${p.delay ? ` ${p.delay}ms` : ''};
 }
 .link:hover::after,
-.link:focus-visible::after { transform: scaleX(1); }
+.link:focus-visible::after,
+.link:active::after { transform: scaleX(1); }
+/* On a touch screen there is no hover: a tap focuses the link, and the line stays drawn. */
+@media (hover: none) {
+  .link:focus::after { transform: scaleX(1); }
+}
 @media (prefers-reduced-motion: reduce) { .link::after { transition: none; } }`,
   }),
 })
@@ -122,7 +136,8 @@ export const underline = defineAnimation({
 
 export const pressScale = defineAnimation({
   id: 'press-scale',
-  name: 'Encolher ao pressionar',
+  name: 'Pressionar',
+  term: 'Press scale',
   description: 'Resposta tátil imediata ao pressionar. Entre 0,96 e 0,98 parece um botão físico; abaixo disso, parece de brinquedo.',
   category: 'click',
   tags: ['toque', 'botão', 'whileTap', 'resposta'],
@@ -144,7 +159,8 @@ export const pressScale = defineAnimation({
 
 export const ripple = defineAnimation({
   id: 'ripple',
-  name: 'Onda a partir do clique',
+  name: 'Ondulação',
+  term: 'Ripple',
   description: 'Um anel se expande a partir do ponto exato do clique e mostra à pessoa onde ela tocou.',
   category: 'click',
   tags: ['onda', 'material', 'ponteiro', 'resposta'],
@@ -163,6 +179,7 @@ export const ripple = defineAnimation({
 export const likeBurst = defineAnimation({
   id: 'like-burst',
   name: 'Explosão de curtida',
+  term: 'Like burst',
   description: 'O ícone salta, passa um pouco do tamanho final e solta partículas ao redor. Uma confirmação festiva para ações simples.',
   category: 'click',
   tags: ['favorito', 'partículas', 'comemoração', 'alternar'],
@@ -192,7 +209,8 @@ export const likeBurst = defineAnimation({
 
 export const checkDraw = defineAnimation({
   id: 'check-draw',
-  name: 'Marca de seleção desenhada',
+  name: 'Check animado',
+  term: 'Animated checkmark',
   description: 'A marca é desenhada com pathLength em vez de simplesmente aparecer: dá para ver a tarefa sendo concluída.',
   category: 'micro',
   tags: ['caixa de seleção', 'svg', 'pathLength', 'tarefa'],
@@ -210,6 +228,7 @@ export const checkDraw = defineAnimation({
 export const iconSwap = defineAnimation({
   id: 'icon-swap',
   name: 'Troca de ícone',
+  term: 'Icon swap',
   description: 'Troca um ícone pelo outro com desfoque e mudança de escala. É a confirmação que o THOTH usa em todo botão de copiar.',
   category: 'micro',
   tags: ['copiar', 'AnimatePresence', 'mudança de estado', 'ícone'],
@@ -226,7 +245,8 @@ export const iconSwap = defineAnimation({
 
 export const badgeBump = defineAnimation({
   id: 'badge-bump',
-  name: 'Salto do contador',
+  name: 'Salto do selo',
+  term: 'Badge bump',
   description: 'A cada mudança, o número ganha uma nova key e volta ao tamanho normal com efeito de mola. Chama a atenção sem empurrar o resto da tela.',
   category: 'micro',
   tags: ['notificação', 'contador', 'selo', 'key'],

@@ -33,8 +33,9 @@ function Keyed({ title, doneCount, startExpanded }: TaskStackDemoProps) {
 export const taskStackDefinition = defineComponent<TaskStackDemoProps>({
   id: 'task-stack',
   name: 'Pilha de tarefas',
+  term: 'Task stack',
   description: 'Tarefas em pilha de cartões: fechada, mostra a próxima com as outras aparecendo atrás; aberta, vira uma lista marcável. Sempre diz quantas faltam.',
-  category: 'accordions',
+  category: 'cards',
   tags: ['tarefas', 'pilha', 'cartões', 'lista', 'to-do', 'stack', 'pendências'],
   addedAt: '2026-11-26T18:10:00Z',
   files: [{ name: 'TaskStack.tsx', path: 'components/task-stack/TaskStack.tsx' }],

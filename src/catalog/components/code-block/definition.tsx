@@ -135,6 +135,7 @@ interface CodeDemoProps {
 export const codeBlockDefinition = defineComponent<CodeDemoProps>({
   id: 'code-block',
   name: 'Bloco de código',
+  term: 'Code block',
   description: 'Mostra código com cores, números de linha, abas de arquivos e um botão de copiar. Linhas longas quebram mantendo o recuo, então a página não rola para o lado no celular.',
   category: 'data-display',
   tags: ['código', 'trecho', 'copiar', 'abas', 'sintaxe', 'destaque', 'terminal', 'code block', 'syntax highlighting'],

@@ -13,7 +13,8 @@ interface MeshGradientDemoProps {
 
 export const meshGradientDefinition = defineComponent<MeshGradientDemoProps>({
   id: 'mesh-gradient',
-  name: 'Fundo em malha de gradiente',
+  name: 'Gradiente em malha',
+  term: 'Mesh gradient',
   description: 'Fundo com manchas de cor macias que se misturam, feito só com CSS e as cores do tema. As manchas derivam devagar e param quando a pessoa pede menos movimento.',
   category: 'media',
   tags: ['gradiente', 'malha', 'mesh', 'fundo', 'aurora', 'degradê', 'background'],

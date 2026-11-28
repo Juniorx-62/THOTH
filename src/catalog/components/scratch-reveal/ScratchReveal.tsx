@@ -172,7 +172,7 @@ export function ScratchReveal({ children, threshold = 0.55, brush = 36, hint = '
         <button
           type="button"
           onClick={revealed ? reset : finish}
-          className="rounded-md border border-border px-2.5 py-1 text-xs text-fg-muted outline-none transition-colors hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+          className="rounded-md border border-border px-2.5 py-1 text-xs text-fg-muted transition-colors hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
         >
           {revealed ? coverLabel : revealLabel}
         </button>

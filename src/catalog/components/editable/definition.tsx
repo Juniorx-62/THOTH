@@ -52,6 +52,7 @@ function EditableDemo({ multiline, size, validate, submitOnBlur, showActions, em
 export const editableDefinition = defineComponent<EditableDemoProps>({
   id: 'editable',
   name: 'Texto editável',
+  term: 'Inline edit',
   description:
     'Texto que vira campo no próprio lugar: clique ou pressione Enter para editar, Enter salva e Esc cancela. Tem versão de várias linhas, validação antes de salvar e um texto de exemplo quando está vazio.',
   category: 'inputs',

@@ -41,9 +41,10 @@ function EmojiReactionsDemo({ showCounts, allowAdd, size, disabled }: EmojiReact
 
 export const emojiReactionsDefinition = defineComponent<EmojiReactionsDemoProps>({
   id: 'emoji-reactions',
-  name: 'Reações com emoji',
+  name: 'Reações',
+  term: 'Emoji reactions',
   description: 'Fileira de reações com contador: cada pessoa reage ou desfaz a sua, e o botão de mais abre uma lista curta de emojis. Serve para comentários, avisos e publicações.',
-  category: 'inputs',
+  category: 'messaging',
   tags: ['reações', 'emoji', 'curtir', 'joinha', 'comentário', 'reactions', 'like'],
   addedAt: '2026-11-26T11:00:00Z',
   files: [{ name: 'EmojiReactions.tsx', path: 'components/emoji-reactions/EmojiReactions.tsx' }],

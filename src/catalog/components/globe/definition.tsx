@@ -34,7 +34,8 @@ const DENSITY = { low: 5000, medium: 9000, high: 15000 } as const
 
 export const globeDefinition = defineComponent<GlobeDemoProps>({
   id: 'globe',
-  name: 'Globo interativo',
+  name: 'Globo',
+  term: 'Globe',
   description:
     'Um globo de pontos que gira devagar: os continentes aparecem como pontos, os locais pulsam, e as conexões entre eles são arcos com uma luz que corre. Arraste para girar (ele continua um pouco depois que você solta) ou use as setas. Desenhado num canvas comum, sem WebGL e sem bibliotecas.',
   category: 'charts',

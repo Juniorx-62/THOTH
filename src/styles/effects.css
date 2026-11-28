@@ -6,62 +6,6 @@
  * (as animações só partem de "from").
  */
 
-/* Frase que entra palavra por palavra (cada <span> leva --i com a posição). Sem JavaScript. */
-@keyframes word-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5em);
-  }
-}
-.word-reveal > span {
-  display: inline-block;
-  animation: word-in 0.75s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
-  animation-delay: calc(var(--i, 0) * 65ms + 100ms);
-}
-
-/* Palavra de destaque da manchete do início, em laranja (a cor de ação da marca). */
-.hero-accent {
-  color: var(--color-primary-emphasis);
-}
-
-/* Termo que alterna (todos empilhados na mesma célula: a largura é a do maior, sem pulo de layout). */
-.rotator {
-  display: inline-grid;
-  vertical-align: baseline;
-}
-.rotator > span {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: translateY(0.6em);
-  transition:
-    opacity 0.5s var(--ease-emphasized, ease),
-    transform 0.5s var(--ease-emphasized, ease);
-}
-.rotator > span[data-on] {
-  opacity: 1;
-  transform: none;
-}
-
-/* Brilho que acompanha o cursor (Raycast/Linear): o JavaScript só atualiza --mx e --my. */
-.spotlight {
-  position: relative;
-  isolation: isolate;
-}
-.spotlight::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 62%);
-}
-.spotlight:hover::after {
-  opacity: 1;
-}
-
 /* Títulos de página e de seção: sans pesada e apertada. Só nos títulos do app: prévias de
    componentes e de sites mantêm as próprias fontes. */
 .font-display {
@@ -87,35 +31,6 @@ h1.font-display {
 }
 .page-enter {
   animation: page-in 0.45s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
-}
-
-/* Flutuação lenta das peças em destaque do início (usa a propriedade `translate`, que não briga com `rotate`). */
-@keyframes float-y {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -8px;
-  }
-}
-.float-slow {
-  animation: float-y 7s ease-in-out infinite alternate;
-}
-.float-slow-b {
-  animation: float-y 9s ease-in-out -3s infinite alternate;
-}
-
-/* Elevação suave ao passar o mouse (blocos e cartões). */
-.lift {
-  transition:
-    translate 0.25s var(--ease-emphasized, cubic-bezier(0.16, 1, 0.3, 1)),
-    border-color 0.2s,
-    background-color 0.2s;
-}
-@media (hover: hover) {
-  .lift:hover {
-    translate: 0 -3px;
-  }
 }
 
 /* Transição entre páginas: o fundo e o menu não mudam; o conteúdo troca com um fade curto. */

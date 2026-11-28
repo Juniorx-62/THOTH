@@ -201,7 +201,6 @@ export function InspirationBoard() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Referência"
         title="Inspirações"
         description={
           <>
@@ -226,7 +225,7 @@ export function InspirationBoard() {
           variant="dashed"
           icon={<HugeiconsIcon icon={Idea01Icon} aria-hidden />}
           title="Você ainda não salvou nenhuma referência"
-          description="Guarde sites, capturas de tela e padrões que você quer rever enquanto cria. Cole um link ou uma imagem nesta página, ou use o botão abaixo. Tudo fica salvo neste navegador."
+          description="Guarde sites, capturas e padrões para rever enquanto cria. Cole um link ou uma imagem aqui."
           actions={
             <Button leftIcon={<HugeiconsIcon icon={Add01Icon} aria-hidden />} onClick={() => openNew()}>
               Salvar a primeira referência

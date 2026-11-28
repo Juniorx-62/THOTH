@@ -6,8 +6,13 @@ export interface PlaygroundDraft {
   title: string
   mode: SnippetMode
   files: SnippetFile[]
-  /** The saved snippet or bundled example this draft started from. */
-  origin?: { kind: 'snippet' | 'example' | 'component'; id: string }
+  /**
+   * The saved snippet or bundled example this draft started from. For a component, `props` are the
+   * ones changed in Propriedades (Área de testes) when the editor was opened from there.
+   */
+  origin?: { kind: 'snippet' | 'example' | 'component'; id: string; props?: Record<string, unknown> }
+  /** Changed by hand since it was loaded or saved: replacing it offers a way back. */
+  edited?: boolean
 }
 
 interface SnippetsState {

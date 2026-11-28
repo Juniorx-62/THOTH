@@ -45,6 +45,8 @@ export interface ComponentVariant<P> {
 export interface ComponentDefinition<P extends Record<string, any> = Record<string, any>> {
   id: string
   name: string
+  /** The usual English name ("Tooltip", "Like burst"): shown next to the Portuguese name and found by the search. */
+  term: string
   description: string
   category: string
   tags: string[]
@@ -108,6 +110,8 @@ export type Gesture = 'hover' | 'press' | 'drag' | 'scroll'
 export interface AnimationDefinition {
   id: string
   name: string
+  /** The usual English name ("Tooltip", "Like burst"): shown next to the Portuguese name and found by the search. */
+  term: string
   description: string
   category: string
   tags: string[]
@@ -157,8 +161,6 @@ export interface AnimationDefinition {
   hasScene?: boolean
   /** CSS min-height of the preview stage, for a piece that needs more room than the default. */
   previewMinHeight?: string
-  /** Set on a family of effects: one piece whose page lets you choose the effect inside it (animations/families). */
-  family?: import('./animations/families/family').FamilyApi
   reference?: SourceReference
 }
 

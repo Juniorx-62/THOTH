@@ -1,6 +1,5 @@
 import {
   BookOpen01Icon,
-  MagicWand01Icon,
   DashboardSquare01Icon,
   ComponentIcon,
   Home01Icon,
@@ -12,7 +11,6 @@ import {
   PaintBrush02Icon,
   Settings01Icon,
   SlidersHorizontalIcon,
-  SourceCodeIcon,
   StarIcon,
 } from '@hugeicons/core-free-icons'
 import type { IconSvgElement } from '@hugeicons/react'
@@ -26,6 +24,8 @@ export interface NavItem {
   /** "g x" sequence shortcut. */
   shortcut: string
   description: string
+  /** Other pages that belong to this entry and light it in the menu. */
+  also?: string[]
 }
 
 export interface NavGroup {
@@ -59,10 +59,17 @@ export const navGroups: NavGroup[] = [
     label: 'Ferramentas',
     items: [
       { id: 'bench', label: 'Bancada', to: '/bench', icon: DashboardSquare01Icon, shortcut: 'g b', description: 'Uma mesa para juntar peças vivas lado a lado' },
-      { id: 'playground', label: 'Área de testes', to: '/playground', icon: SlidersHorizontalIcon, shortcut: 'g p', description: 'Mude as propriedades de um componente e veja na hora' },
-      { id: 'code', label: 'Editor de código', to: '/code', icon: SourceCodeIcon, shortcut: 'g e', description: 'Escreva e rode código com prévia ao vivo' },
+      // One screen, two modes: Propriedades (/playground) and Editor de código (/code).
+      {
+        id: 'playground',
+        label: 'Área de testes',
+        to: '/playground',
+        also: ['/code'],
+        icon: SlidersHorizontalIcon,
+        shortcut: 'g p',
+        description: 'Teste um componente pelas propriedades ou no editor de código, com prévia ao vivo',
+      },
       { id: 'studio', label: 'Estúdio de shaders', to: '/studio', icon: PaintBrush02Icon, shortcut: 'g t', description: 'Crie degradês e shaders e teste num site' },
-      { id: 'prompts', label: 'Central de Prompts', to: '/prompts', icon: MagicWand01Icon, shortcut: 'g m', description: 'Modelos de prompt com variáveis e versões salvas' },
     ],
   },
   {

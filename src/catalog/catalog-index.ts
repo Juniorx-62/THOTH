@@ -13,6 +13,7 @@ import index from './catalog-index.json'
 export interface ComponentMeta {
   id: string
   name: string
+  term?: string
   description: string
   category: string
   tags: string[]
@@ -24,6 +25,7 @@ export interface ComponentMeta {
 export interface AnimationMeta {
   id: string
   name: string
+  term?: string
   description: string
   category: string
   tags: string[]

@@ -54,7 +54,7 @@ const Panel = ({ title, children, aside }: { title: string; children: React.Reac
   </section>
 )
 
-const chip = 'inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm whitespace-nowrap text-fg outline-none hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40'
+const chip = 'inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm whitespace-nowrap text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40'
 
 const download = (name: string, text: string, type: string) => {
   const url = URL.createObjectURL(new Blob([text], { type }))
@@ -161,146 +161,149 @@ export function StudioPage() {
   return (
     <Page wide className="max-w-[1600px]">
       <PageHeader
-        eyebrow="Ferramentas"
         title="Estúdio de shaders e degradês"
         description="Crie o seu próprio degradê ou shader, veja atrás de um site de teste e copie o código pronto."
       />
 
-      <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
-        {/* The stage comes first and stays in view while you adjust, so what you change is what you see. */}
-        <div className="sticky top-(--layout-header) z-20 -mx-4 bg-background px-4 pb-2 sm:-mx-6 sm:px-6 lg:top-[calc(var(--layout-header)+0.5rem)] lg:col-start-2 lg:row-start-1 lg:mx-0 lg:p-0 lg:pb-2">
-          <div ref={stage} role="region" aria-label="Palco: o fundo atrás do site de teste" className="relative h-[clamp(200px,34dvh,420px)] overflow-hidden rounded-2xl border border-border bg-black fullscreen:h-screen fullscreen:rounded-none lg:h-[clamp(300px,46vh,560px)]">
+      <div className="grid gap-4 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
+        {/*
+          Right column: the stage first, then the tools and the code. On wide screens the whole column is
+          pinned and only what sits under the stage scrolls (inside its own area), so the stage can never
+          cover the format tabs or the code. On narrow screens everything flows in one column.
+        */}
+        <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-[calc(var(--layout-header)+0.5rem)] lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-var(--layout-header)-1rem)]">
+          <div ref={stage} role="region" aria-label="Palco: o fundo atrás do site de teste" className="relative h-[clamp(200px,34dvh,420px)] shrink-0 overflow-hidden rounded-2xl border border-border bg-black fullscreen:h-screen fullscreen:rounded-none lg:h-[clamp(240px,38dvh,480px)]">
             <TestSite state={previewState} onGlslError={setGlslLog} />
             {mesh && editPoints && <MeshHandles stops={state.stops} onMove={(i, x, y) => setStop(i, { x: Math.round(x), y: Math.round(y) }, `ponto${i}`)} />}
           </div>
-        </div>
 
-        <div className="flex min-w-0 flex-col gap-3 lg:col-start-2 lg:row-start-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Site de teste" className="inline-flex flex-wrap rounded-lg border border-border bg-surface p-0.5">
-              {SITES.map((s) => (
-                <button key={s.value} type="button" aria-pressed={state.site === s.value} onClick={() => set('site', s.value)} className={cn('rounded-md px-3 py-1.5 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring', state.site === s.value ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
-                  {s.label}
-                </button>
-              ))}
-            </div>
-            {state.site !== 'vazio' && (
-              <>
-                <div role="group" aria-label="Cor do texto" className="inline-flex rounded-lg border border-border bg-surface p-0.5">
-                  {TEXTS.map((s) => (
-                    <button key={s.value} type="button" aria-pressed={state.text === s.value} onClick={() => set('text', s.value)} className={cn('rounded-md px-3 py-1.5 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring', state.text === s.value ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-                <span title="Menor contraste entre o texto e qualquer uma das cores do fundo">
-                  <Badge tone={ratio >= 4.5 ? 'success' : ratio >= 3 ? 'warning' : 'error'}>
-                    Contraste {ratio.toFixed(1)}:1 · {verdict(ratio)}
-                  </Badge>
-                </span>
-              </>
-            )}
-            {mesh && (
-              <Button variant="outline" aria-pressed={editPoints} onClick={() => setEditPoints((v) => !v)}>
-                {editPoints ? 'Esconder pontos' : 'Editar pontos'}
-              </Button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Ações do estúdio">
-            <button type="button" className={chip} disabled={!canUndo(history)} onClick={() => dispatch({ type: 'undo' })} title="Desfazer (Ctrl+Z)">
-              Desfazer
-            </button>
-            <button type="button" className={chip} disabled={!canRedo(history)} onClick={() => dispatch({ type: 'redo' })} title="Refazer (Ctrl+Shift+Z)">
-              Refazer
-            </button>
-            <button type="button" className={chip} onClick={randomize} title="Sorteia uma paleta nova">
-              Paleta aleatória
-            </button>
-            <button type="button" className={chip} onClick={() => download('fundo-thoth.json', exportConfig(state), 'application/json')}>
-              Exportar JSON
-            </button>
-            <button type="button" className={chip} onClick={() => importer.current?.click()}>
-              Importar JSON
-            </button>
-            <input
-              ref={importer}
-              type="file"
-              accept="application/json,.json"
-              className="sr-only"
-              tabIndex={-1}
-              aria-label="Arquivo de configuração (JSON)"
-              onChange={(e) => {
-                void importFile(e.target.files?.[0])
-                e.target.value = ''
-              }}
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <a href={`/studio/ver?d=${encodeState(state)}`} target="_blank" rel="noopener" className={chip}>
-              Abrir em nova guia
-            </a>
-            <Button variant="outline" leftIcon={<HugeiconsIcon icon={FullScreenIcon} aria-hidden />} onClick={fullscreen}>
-              Tela cheia
-            </Button>
-            <div className="ml-auto flex flex-wrap items-center gap-2">
-              <CopyPrompt getText={() => studioPrompt(state, files, activeFormat)} target={glsl || shader || activeFormat === 'react' ? 'react' : 'html'} what="a especificação e o código deste fundo, no formato aberto" />
-              <Button onClick={copy}>Copiar código</Button>
-            </div>
-          </div>
-
-          {glsl && (
-            <Panel
-              title="Código do shader"
-              aside={
-                <select aria-label="Trocar pelo exemplo" value="" onChange={(e) => e.target.value && set('glsl', GLSL_EXAMPLES[Number(e.target.value) - 1]!.source)} className="h-8 rounded-md border border-border bg-surface px-2 text-xs text-fg outline-none focus-visible:outline-2 focus-visible:outline-ring">
-                  <option value="">Exemplos…</option>
-                  {GLSL_EXAMPLES.map((ex, i) => (
-                    <option key={ex.name} value={i + 1}>
-                      {ex.name}
-                    </option>
-                  ))}
-                </select>
-              }
-            >
-              <Suspense fallback={<textarea aria-label="Código do fragment shader (GLSL)" readOnly value={state.glsl} rows={12} className="w-full rounded-lg border border-border bg-surface p-3 font-mono text-xs text-fg" />}>
-                <GlslEditor value={state.glsl} onChange={(v) => set('glsl', v)} errorLines={errorLines} jump={jump} />
-              </Suspense>
-              {errors.length > 0 ? (
-                <ul role="alert" className="flex max-h-40 flex-col gap-1 overflow-auto rounded-lg border border-danger/40 bg-danger/10 p-2 font-mono text-xs text-fg">
-                  {errors.map((e, i) => (
-                    <li key={i}>
-                      {e.line > 0 ? (
-                        <button type="button" onClick={() => setJump((j) => ({ line: e.line, n: j.n + 1 }))} className="mr-2 rounded px-1.5 py-0.5 underline outline-none hover:bg-danger/20 focus-visible:outline-2 focus-visible:outline-ring">
-                          linha {e.line}
-                        </button>
-                      ) : null}
-                      {e.message}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-xs text-fg-subtle">Compilou sem erros. Uniformes: {GLSL_UNIFORMS.map((u) => u.name).join(', ')} (u_c0 a u_c3 são as cores, em ordem). Passe o mouse ou o dedo sobre o palco para mexer em u_mouse.</p>
+          <div className="flex min-w-0 flex-col gap-3 lg:-m-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:p-1 lg:[&>*]:shrink-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <div role="group" aria-label="Site de teste" className="inline-flex flex-wrap rounded-lg border border-border bg-surface p-0.5">
+                {SITES.map((s) => (
+                  <button key={s.value} type="button" aria-pressed={state.site === s.value} onClick={() => set('site', s.value)} className={cn('rounded-md px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-ring', state.site === s.value ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+              {state.site !== 'vazio' && (
+                <>
+                  <div role="group" aria-label="Cor do texto" className="inline-flex rounded-lg border border-border bg-surface p-0.5">
+                    {TEXTS.map((s) => (
+                      <button key={s.value} type="button" aria-pressed={state.text === s.value} onClick={() => set('text', s.value)} className={cn('rounded-md px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-ring', state.text === s.value ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                  <span title="Menor contraste entre o texto e qualquer uma das cores do fundo">
+                    <Badge tone={ratio >= 4.5 ? 'success' : ratio >= 3 ? 'warning' : 'error'}>
+                      Contraste {ratio.toFixed(1)}:1 · {verdict(ratio)}
+                    </Badge>
+                  </span>
+                </>
               )}
-            </Panel>
-          )}
+              {mesh && (
+                <Button variant="outline" aria-pressed={editPoints} onClick={() => setEditPoints((v) => !v)}>
+                  {editPoints ? 'Esconder pontos' : 'Editar pontos'}
+                </Button>
+              )}
+            </div>
 
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Formato do código">
-            {FORMATS.map((f) => {
-              const ok = formats.includes(f.id)
-              return (
-                <button key={f.id} type="button" role="tab" aria-selected={activeFormat === f.id} disabled={!ok} title={ok ? undefined : 'Este tipo de fundo não existe neste formato'} onClick={() => setFormat(f.id)} className={cn('h-8 rounded-md border px-3 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-35', activeFormat === f.id ? 'border-fg bg-fg text-background' : 'border-border text-fg-muted hover:text-fg')}>
-                  {f.label}
-                </button>
-              )
-            })}
-            {(shader || glsl) && <span className="text-xs text-fg-subtle">Shaders saem só como componente React (WebGL).</span>}
+            <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Ações do estúdio">
+              <button type="button" className={chip} disabled={!canUndo(history)} onClick={() => dispatch({ type: 'undo' })} title="Desfazer (Ctrl+Z)">
+                Desfazer
+              </button>
+              <button type="button" className={chip} disabled={!canRedo(history)} onClick={() => dispatch({ type: 'redo' })} title="Refazer (Ctrl+Shift+Z)">
+                Refazer
+              </button>
+              <button type="button" className={chip} onClick={randomize} title="Sorteia uma paleta nova">
+                Paleta aleatória
+              </button>
+              <button type="button" className={chip} onClick={() => download('fundo-thoth.json', exportConfig(state), 'application/json')}>
+                Exportar JSON
+              </button>
+              <button type="button" className={chip} onClick={() => importer.current?.click()}>
+                Importar JSON
+              </button>
+              <input
+                ref={importer}
+                type="file"
+                accept="application/json,.json"
+                className="sr-only"
+                tabIndex={-1}
+                aria-label="Arquivo de configuração (JSON)"
+                onChange={(e) => {
+                  void importFile(e.target.files?.[0])
+                  e.target.value = ''
+                }}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={`/studio/ver?d=${encodeState(state)}`} target="_blank" rel="noopener" className={chip}>
+                Abrir em nova guia
+              </a>
+              <Button variant="outline" leftIcon={<HugeiconsIcon icon={FullScreenIcon} aria-hidden />} onClick={fullscreen}>
+                Tela cheia
+              </Button>
+              <div className="ml-auto flex flex-wrap items-center gap-2">
+                <CopyPrompt getText={() => studioPrompt(state, files, activeFormat)} target={glsl || shader || activeFormat === 'react' ? 'react' : 'html'} what="a especificação e o código deste fundo, no formato aberto" />
+                <Button onClick={copy}>Copiar código</Button>
+              </div>
+            </div>
+
+            {glsl && (
+              <Panel
+                title="Código do shader"
+                aside={
+                  <select aria-label="Trocar pelo exemplo" value="" onChange={(e) => e.target.value && set('glsl', GLSL_EXAMPLES[Number(e.target.value) - 1]!.source)} className="h-8 rounded-md border border-border bg-surface px-2 text-xs text-fg focus-visible:outline-2 focus-visible:outline-ring">
+                    <option value="">Exemplos…</option>
+                    {GLSL_EXAMPLES.map((ex, i) => (
+                      <option key={ex.name} value={i + 1}>
+                        {ex.name}
+                      </option>
+                    ))}
+                  </select>
+                }
+              >
+                <Suspense fallback={<textarea aria-label="Código do fragment shader (GLSL)" readOnly value={state.glsl} rows={12} className="w-full rounded-lg border border-border bg-surface p-3 font-mono text-xs text-fg" />}>
+                  <GlslEditor value={state.glsl} onChange={(v) => set('glsl', v)} errorLines={errorLines} jump={jump} />
+                </Suspense>
+                {errors.length > 0 ? (
+                  <ul role="alert" className="flex max-h-40 flex-col gap-1 overflow-auto rounded-lg border border-danger/40 bg-danger/10 p-2 font-mono text-xs text-fg">
+                    {errors.map((e, i) => (
+                      <li key={i}>
+                        {e.line > 0 ? (
+                          <button type="button" onClick={() => setJump((j) => ({ line: e.line, n: j.n + 1 }))} className="mr-2 rounded px-1.5 py-0.5 underline hover:bg-danger/20 focus-visible:outline-2 focus-visible:outline-ring">
+                            linha {e.line}
+                          </button>
+                        ) : null}
+                        {e.message}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-fg-subtle">Compilou sem erros. Uniformes: {GLSL_UNIFORMS.map((u) => u.name).join(', ')} (u_c0 a u_c3 são as cores, em ordem). Passe o mouse ou o dedo sobre o palco para mexer em u_mouse.</p>
+                )}
+              </Panel>
+            )}
+
+            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Formato do código">
+              {FORMATS.map((f) => {
+                const ok = formats.includes(f.id)
+                return (
+                  <button key={f.id} type="button" role="tab" aria-selected={activeFormat === f.id} disabled={!ok} title={ok ? undefined : 'Este tipo de fundo não existe neste formato'} onClick={() => setFormat(f.id)} className={cn('h-8 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-35', activeFormat === f.id ? 'border-fg bg-fg text-background' : 'border-border text-fg-muted hover:text-fg')}>
+                    {f.label}
+                  </button>
+                )
+              })}
+              {(shader || glsl) && <span className="text-xs text-fg-subtle">Shaders saem só como componente React (WebGL).</span>}
+            </div>
+            <CodeBlock files={files} maxHeight={420} />
           </div>
-          <CodeBlock files={files} maxHeight={420} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
           <Panel title="Ponto de partida">
             <div className="flex flex-col gap-3">
               {GROUPS.map((g) => (
@@ -308,7 +311,7 @@ export function StudioPage() {
                   <span className="text-xs text-fg-subtle">{g}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {PRESETS.filter((p) => p.group === g).map((p) => (
-                      <button key={p.name} type="button" onClick={() => update((s) => ({ ...DEFAULT_STATE, site: s.site, ...p.state }))} className="rounded-full border border-border px-3 py-1 text-sm text-fg-muted outline-none hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+                      <button key={p.name} type="button" onClick={() => update((s) => ({ ...DEFAULT_STATE, site: s.site, ...p.state }))} className="rounded-full border border-border px-3 py-1 text-sm text-fg-muted hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
                         {p.name}
                       </button>
                     ))}
@@ -339,10 +342,10 @@ export function StudioPage() {
                     value={s.color}
                     maxLength={7}
                     onChange={(e) => /^#[0-9a-fA-F]{0,6}$/.test(e.target.value) && setStop(i, { color: e.target.value })}
-                    className="h-9 w-24 rounded-md border border-border bg-surface px-2 font-mono text-xs text-fg outline-none focus-visible:outline-2 focus-visible:outline-ring"
+                    className="h-9 w-24 rounded-md border border-border bg-surface px-2 font-mono text-xs text-fg focus-visible:outline-2 focus-visible:outline-ring"
                   />
-                  {(positioned || shader) && <input type="range" aria-label={`Posição da cor ${i + 1}`} min={0} max={100} value={s.at} onChange={(e) => setStop(i, { at: Number(e.target.value) }, `pos${i}`)} className="min-w-0 flex-1" />}
-                  <button type="button" aria-label={`Remover a cor ${i + 1}`} disabled={state.stops.length <= 2} onClick={() => removeStop(i)} className="ml-auto grid size-8 shrink-0 place-items-center rounded-md text-fg-subtle outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-30">
+                  {(positioned || shader) && <input type="range" aria-label={`Posição da cor ${i + 1}`} min={0} max={100} value={s.at} onChange={(e) => setStop(i, { at: Number(e.target.value) }, `pos${i}`)} className="h-6 min-w-0 flex-1 cursor-pointer accent-primary" />}
+                  <button type="button" aria-label={`Remover a cor ${i + 1}`} disabled={state.stops.length <= 2} onClick={() => removeStop(i)} className="ml-auto grid size-8 shrink-0 place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-30">
                     <HugeiconsIcon icon={Delete02Icon} className="size-4" aria-hidden />
                   </button>
                 </li>
@@ -381,7 +384,7 @@ export function StudioPage() {
                 toast({ title: 'Fundo salvo', description: 'Fica guardado só neste navegador.', variant: 'success' })
               }}
             >
-              <input aria-label="Nome do fundo" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nome do fundo" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 text-sm text-fg outline-none placeholder:text-fg-subtle focus-visible:outline-2 focus-visible:outline-ring" />
+              <input aria-label="Nome do fundo" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nome do fundo" className="h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle focus-visible:outline-2 focus-visible:outline-ring" />
               <Button type="submit" size="sm">
                 Salvar
               </Button>
@@ -390,10 +393,10 @@ export function StudioPage() {
               <ul className="flex flex-col gap-1.5">
                 {saved.map((b) => (
                   <li key={b.id} className="flex items-center gap-2">
-                    <button type="button" onClick={() => update(b.state)} className="min-w-0 flex-1 truncate rounded-md border border-border px-3 py-1.5 text-left text-sm text-fg outline-none hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring">
+                    <button type="button" onClick={() => update(b.state)} className="min-w-0 flex-1 truncate rounded-md border border-border px-3 py-1.5 text-left text-sm text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring">
                       {b.name}
                     </button>
-                    <button type="button" aria-label={`Apagar ${b.name}`} onClick={() => removeBackground(b.id)} className="grid size-8 place-items-center rounded-md text-fg-subtle outline-none hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+                    <button type="button" aria-label={`Apagar ${b.name}`} onClick={() => removeBackground(b.id)} className="grid size-8 place-items-center rounded-md text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
                       <HugeiconsIcon icon={Delete02Icon} className="size-4" aria-hidden />
                     </button>
                   </li>
@@ -435,7 +438,7 @@ function MeshHandles({ stops, onMove }: { stops: StudioState['stops']; onMove: (
             key={i}
             type="button"
             aria-label={`Ponto da cor ${i + 1}, em ${Math.round(x)}% e ${Math.round(y)}%. Arraste ou use as setas.`}
-            className="pointer-events-auto absolute size-8 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-2 border-white shadow-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
+            className="pointer-events-auto absolute size-8 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-2 border-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
             style={{ left: `${x}%`, top: `${y}%`, background: st.color }}
             onPointerDown={(e) => {
               dragging.current = i

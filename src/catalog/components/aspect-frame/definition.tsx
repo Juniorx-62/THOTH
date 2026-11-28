@@ -12,8 +12,9 @@ interface AspectFrameDemoProps {
 export const aspectFrameDefinition = defineComponent<AspectFrameDemoProps>({
   id: 'aspect-frame',
   name: 'Moldura de proporção',
+  term: 'Aspect ratio',
   description: 'Mantém imagem ou vídeo sempre na mesma proporção (1:1, 16:9, 9:16 e outras), qualquer que seja a largura, para a grade não pular enquanto a mídia carrega.',
-  category: 'media',
+  category: 'layout',
   tags: ['proporção', 'aspect ratio', 'imagem', 'moldura', 'vídeo', '16:9', 'quadrado'],
   addedAt: '2026-11-26T13:10:00Z',
   files: [{ name: 'AspectFrame.tsx', path: 'components/aspect-frame/AspectFrame.tsx' }],

@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-27T10:20:53.176Z",
+ "generatedAt": "2026-11-28T06:35:37.266Z",
  "environment": {
-  "node": "v24.22.3",
-  "chrome": "Chrome/157.0.8103.78",
+  "node": "v24.4.1",
+  "chrome": "Chrome/158.0.8127.38",
   "vite": "8.3.8",
   "typescript": "5.9.3",
   "tailwindcss": "4.3.5"
@@ -54,8 +54,8 @@
      }
     },
     "issues": [],
-    "hash": "07ab379796cfef",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0d0e5247c692e7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -132,8 +132,8 @@
      }
     },
     "issues": [],
-    "hash": "0dd5b00a3ce3b1",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "08d19dfa1c5a77",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:toggle-group": {
@@ -182,8 +182,8 @@
      }
     },
     "issues": [],
-    "hash": "0db999370fbd76",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0578a567ee97fb",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -260,8 +260,8 @@
      }
     },
     "issues": [],
-    "hash": "0fd8116db98c86",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1bc87a140096dc",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:split-button": {
@@ -310,8 +310,8 @@
      }
     },
     "issues": [],
-    "hash": "108ba9e76fbe2a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "146f2110b82d62",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:text-field": {
@@ -360,8 +360,8 @@
      }
     },
     "issues": [],
-    "hash": "156f8cfe62dfc1",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "16a6693b2ea5fa",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -438,8 +438,8 @@
      }
     },
     "issues": [],
-    "hash": "03fe8e940eb8c7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "07d0b2829f91c6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -516,8 +516,8 @@
      }
     },
     "issues": [],
-    "hash": "1d7f08197406cb",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "06f65bed82c1fd",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -594,8 +594,8 @@
      }
     },
     "issues": [],
-    "hash": "0b7aa5f8f3551f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "16caee1b328138",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -672,8 +672,8 @@
      }
     },
     "issues": [],
-    "hash": "05f2e91290dc4f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1338d59bf82c0d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -750,8 +750,8 @@
      }
     },
     "issues": [],
-    "hash": "1c3c9a6da057f9",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "11cd6392283bea",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -828,8 +828,8 @@
      }
     },
     "issues": [],
-    "hash": "1e2eea57147063",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "188dd984ded56d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -906,8 +906,8 @@
      }
     },
     "issues": [],
-    "hash": "02bfca8c18315b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05a0685adf180e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:input-group": {
@@ -956,8 +956,8 @@
      }
     },
     "issues": [],
-    "hash": "108973f4d11eae",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0764d9531a1d8f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:editable": {
@@ -1006,8 +1006,8 @@
      }
     },
     "issues": [],
-    "hash": "167478584f6572",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "15cac17593251e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:rating": {
@@ -1056,8 +1056,8 @@
      }
     },
     "issues": [],
-    "hash": "1aaf8385034e24",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0da6c44a7587e4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:color-picker": {
@@ -1106,8 +1106,8 @@
      }
     },
     "issues": [],
-    "hash": "0a813757ada5a1",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1a6b434c790dd0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:prompt-input": {
@@ -1156,8 +1156,8 @@
      }
     },
     "issues": [],
-    "hash": "17b4761a839b59",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0aa51bfa75af32",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:date-picker": {
@@ -1206,8 +1206,8 @@
      }
     },
     "issues": [],
-    "hash": "04a5c29fc7c966",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "09fd81c6dbece6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1284,8 +1284,8 @@
      }
     },
     "issues": [],
-    "hash": "09d3eccc8516ea",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "092dc0065f7adf",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:wheel-picker": {
@@ -1305,7 +1305,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "44 classes"
+      "detail": "43 classes"
      },
      "typecheck": {
       "ok": true,
@@ -1334,8 +1334,8 @@
      }
     },
     "issues": [],
-    "hash": "0cf36985da5009",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "13711652b2cbfb",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "component:save-bar": {
@@ -1384,8 +1384,8 @@
      }
     },
     "issues": [],
-    "hash": "13c0ca7d08d967",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05b0f6d4ec08f0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1462,8 +1462,8 @@
      }
     },
     "issues": [],
-    "hash": "0a4f590a66736e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1520f4b5e74a90",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1540,8 +1540,8 @@
      }
     },
     "issues": [],
-    "hash": "155cf89859c8e4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "08b832023f6a62",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1618,8 +1618,8 @@
      }
     },
     "issues": [],
-    "hash": "02532c0b5c7e08",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0652d28df88bd3",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1696,8 +1696,8 @@
      }
     },
     "issues": [],
-    "hash": "01a9d84b6c6640",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1a80c5deaefad2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1774,8 +1774,8 @@
      }
     },
     "issues": [],
-    "hash": "19ddd4050454ec",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "07279786bac12d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:radio-group": {
@@ -1824,8 +1824,8 @@
      }
     },
     "issues": [],
-    "hash": "1a0cd2c1176e26",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "14a59df1abfa79",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1902,8 +1902,8 @@
      }
     },
     "issues": [],
-    "hash": "11518a6038c8ea",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1485bbc9452d7e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -1980,8 +1980,8 @@
      }
     },
     "issues": [],
-    "hash": "0d8864fd9c26f9",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "03694257407123",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2058,8 +2058,8 @@
      }
     },
     "issues": [],
-    "hash": "19fdea43af446e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "190b1925f39e7a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2136,8 +2136,8 @@
      }
     },
     "issues": [],
-    "hash": "16fffd3125b5d5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "03af2568fc7e8b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2214,8 +2214,8 @@
      }
     },
     "issues": [],
-    "hash": "18dfd77f03cd12",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1a5e2ab325ab41",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2292,8 +2292,8 @@
      }
     },
     "issues": [],
-    "hash": "139a2d0364c760",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1e1338ef399674",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2370,8 +2370,8 @@
      }
     },
     "issues": [],
-    "hash": "1b11392e825763",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "124fa7734e834a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2411,15 +2411,15 @@
      },
      "files": {
       "ok": true,
-      "detail": "4 arquivos"
+      "detail": "5 arquivos"
      },
      "deps": {
       "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, react, react-dom"
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
      },
      "classes": {
       "ok": true,
-      "detail": "49 classes"
+      "detail": "70 classes"
      },
      "typecheck": {
       "ok": true,
@@ -2431,14 +2431,14 @@
      },
      "render": {
       "ok": true,
-      "detail": "18 elementos visíveis"
+      "detail": "83 elementos visíveis"
      },
      "a11y": {
       "ok": true
      },
      "interaction": {
       "ok": true,
-      "detail": "2 controles"
+      "detail": "6 controles"
      },
      "responsive": {
       "ok": true
@@ -2448,8 +2448,8 @@
      }
     },
     "issues": [],
-    "hash": "060f3594db43ae",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "04b77e9f81d337",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2526,8 +2526,8 @@
      }
     },
     "issues": [],
-    "hash": "040b9c1be0b97a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c9c2102039a4a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2604,8 +2604,8 @@
      }
     },
     "issues": [],
-    "hash": "0f4f6d85c6c0ab",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0fd11b31bea5e9",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2682,8 +2682,8 @@
      }
     },
     "issues": [],
-    "hash": "0f394e76ea9aa7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "14ef37d0f0d243",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2760,8 +2760,8 @@
      }
     },
     "issues": [],
-    "hash": "1fdacc316123af",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d0f68e4f4d0df",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2838,8 +2838,8 @@
      }
     },
     "issues": [],
-    "hash": "0d61264f5b499b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "02fff3b91840cd",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2916,8 +2916,8 @@
      }
     },
     "issues": [],
-    "hash": "067eae3a85c7d7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "10419d81ea3363",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -2994,8 +2994,8 @@
      }
     },
     "issues": [],
-    "hash": "02e2ee52e598a0",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0e07f9d99ff338",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3072,8 +3072,8 @@
      }
     },
     "issues": [],
-    "hash": "0dfbdfdb1c1534",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "125807e35e0b89",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3150,8 +3150,8 @@
      }
     },
     "issues": [],
-    "hash": "09d6dca7fa0b39",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "18cd2451657f38",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3228,8 +3228,8 @@
      }
     },
     "issues": [],
-    "hash": "0c0e2ebc021c65",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "181b30c7b0dfed",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:toast": {
@@ -3278,8 +3278,8 @@
      }
     },
     "issues": [],
-    "hash": "09b0c3759efeaf",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0896e9be9c9d08",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3356,8 +3356,8 @@
      }
     },
     "issues": [],
-    "hash": "0843755ebe43e4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "048b822a73f728",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3434,8 +3434,8 @@
      }
     },
     "issues": [],
-    "hash": "09676b461dc609",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "177b771ad4f4ef",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:tabs": {
@@ -3455,7 +3455,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "72 classes"
+      "detail": "71 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3484,8 +3484,8 @@
      }
     },
     "issues": [],
-    "hash": "07d6f8cd4a4316",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "14b2dc7e330e34",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    },
    "html": {
     "status": "pass",
@@ -3533,7 +3533,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "40 classes"
+      "detail": "39 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3562,8 +3562,8 @@
      }
     },
     "issues": [],
-    "hash": "1a59fa5566cd68",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c66dc151f98fa",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "component:accordion": {
@@ -3612,8 +3612,8 @@
      }
     },
     "issues": [],
-    "hash": "1637c245194be7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "007eb700ead68f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3690,8 +3690,8 @@
      }
     },
     "issues": [],
-    "hash": "03c0c1ecfc4d97",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0ca6fb0f23ac27",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3768,8 +3768,8 @@
      }
     },
     "issues": [],
-    "hash": "07f4e57f899c43",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "07253ffd601a9a",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    },
    "html": {
     "status": "pass",
@@ -3846,8 +3846,8 @@
      }
     },
     "issues": [],
-    "hash": "09aa608755b048",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "112ef01a47c2c3",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -3924,8 +3924,8 @@
      }
     },
     "issues": [],
-    "hash": "025688712bc208",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0829f4e00c2693",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4002,8 +4002,8 @@
      }
     },
     "issues": [],
-    "hash": "0c6c213b186ce7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0d2ea049a67862",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4080,8 +4080,8 @@
      }
     },
     "issues": [],
-    "hash": "0f1c47b33c224e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "13c2a4f7d4b89b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4158,8 +4158,8 @@
      }
     },
     "issues": [],
-    "hash": "08ceaf0e0b1702",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c01da27d3cb43",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:table-of-contents": {
@@ -4208,8 +4208,8 @@
      }
     },
     "issues": [],
-    "hash": "19abc1b0906579",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1cb5e76e7f64a3",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:command-palette": {
@@ -4258,8 +4258,8 @@
      }
     },
     "issues": [],
-    "hash": "19ba4d8bda2fa1",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1cbf9b8775c7be",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4336,8 +4336,8 @@
      }
     },
     "issues": [],
-    "hash": "0e964117f4d85a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a1ca0cd071041",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4414,8 +4414,8 @@
      }
     },
     "issues": [],
-    "hash": "1f817fd2125a73",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "109a56c393d89d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4475,7 +4475,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "26 elementos visíveis"
+      "detail": "25 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -4492,8 +4492,8 @@
      }
     },
     "issues": [],
-    "hash": "129441903e876e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1570bfc83c7e47",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4570,8 +4570,8 @@
      }
     },
     "issues": [],
-    "hash": "0453b9d717d7b4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "02a39f85ea4241",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4648,8 +4648,8 @@
      }
     },
     "issues": [],
-    "hash": "0607c10a14d284",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1410c0df18bd6f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4726,8 +4726,8 @@
      }
     },
     "issues": [],
-    "hash": "0ffa0d812f36f6",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "08f1dc1740ed3b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4804,8 +4804,8 @@
      }
     },
     "issues": [],
-    "hash": "081cf7b678d2dc",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "057ecaf30a540b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -4882,8 +4882,8 @@
      }
     },
     "issues": [],
-    "hash": "04ec894cea490b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "145bc9ad1826f7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:radar-chart": {
@@ -4915,7 +4915,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "84 elementos visíveis"
+      "detail": "85 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -4932,8 +4932,8 @@
      }
     },
     "issues": [],
-    "hash": "1b36d1da618133",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "180c849499a9f9",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:activity-heatmap": {
@@ -4982,8 +4982,8 @@
      }
     },
     "issues": [],
-    "hash": "091f61dc3eb9cc",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0653d4132f3be9",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:globe": {
@@ -5032,8 +5032,8 @@
      }
     },
     "issues": [],
-    "hash": "01d6d9cf5078b3",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "13b6b1050e436d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:tree-view": {
@@ -5082,8 +5082,8 @@
      }
     },
     "issues": [],
-    "hash": "119441d8d4dcd4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1e89f852c38bbc",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:data-list": {
@@ -5132,8 +5132,8 @@
      }
     },
     "issues": [],
-    "hash": "0e59bf6cf3a0c0",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "198e52621175ed",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:code-block": {
@@ -5182,8 +5182,8 @@
      }
     },
     "issues": [],
-    "hash": "0f38340d191c0a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0aecd690c468fc",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:kanban": {
@@ -5232,8 +5232,8 @@
      }
     },
     "issues": [],
-    "hash": "07f32c6a4e6131",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "18e2012af6b73d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:carousel": {
@@ -5282,8 +5282,8 @@
      }
     },
     "issues": [],
-    "hash": "0dc563d3980110",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0210f1045f275e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -5360,8 +5360,8 @@
      }
     },
     "issues": [],
-    "hash": "1ff4eecc9dd587",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1ec458ff986fb2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:image-accordion": {
@@ -5410,8 +5410,8 @@
      }
     },
     "issues": [],
-    "hash": "0a6cb48ad5a594",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c573dab9f4162",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:resizable": {
@@ -5460,8 +5460,8 @@
      }
     },
     "issues": [],
-    "hash": "00c6c3ac5686df",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "078ab21e198fd4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:scroll-area": {
@@ -5473,15 +5473,15 @@
      },
      "files": {
       "ok": true,
-      "detail": "4 arquivos"
+      "detail": "5 arquivos"
      },
      "deps": {
       "ok": true,
-      "detail": "react, react-dom"
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
      },
      "classes": {
       "ok": true,
-      "detail": "83 classes"
+      "detail": "114 classes"
      },
      "typecheck": {
       "ok": true,
@@ -5493,14 +5493,14 @@
      },
      "render": {
       "ok": true,
-      "detail": "39 elementos visíveis"
+      "detail": "42 elementos visíveis"
      },
      "a11y": {
       "ok": true
      },
      "interaction": {
       "ok": true,
-      "detail": "sem controles"
+      "detail": "1 controles"
      },
      "responsive": {
       "ok": true
@@ -5510,8 +5510,8 @@
      }
     },
     "issues": [],
-    "hash": "19a01dbb621293",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "15a0a11d552fa2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:device-frame": {
@@ -5560,8 +5560,8 @@
      }
     },
     "issues": [],
-    "hash": "0ec10fe3907b97",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0c60ee163cef22",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "kit:button": {
@@ -12155,8 +12155,8 @@
      }
     },
     "issues": [],
-    "hash": "052db8d444ff59",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "06f1a049fba620",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:master-detail": {
@@ -12205,8 +12205,8 @@
      }
     },
     "issues": [],
-    "hash": "16c7e9a7bf5a99",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "165ba0071f9728",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:dashboard-overview": {
@@ -12255,8 +12255,8 @@
      }
     },
     "issues": [],
-    "hash": "189de4c63319cf",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "063939a96eac4c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -12333,8 +12333,8 @@
      }
     },
     "issues": [],
-    "hash": "119ead876cbd69",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0f3d361a76397a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:user-management": {
@@ -12383,8 +12383,8 @@
      }
     },
     "issues": [],
-    "hash": "0022bf7a91322b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "00a2ee5002a689",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:multi-step-form": {
@@ -12433,8 +12433,8 @@
      }
     },
     "issues": [],
-    "hash": "08366bf7143f0f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "131f9b02c1a656",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:auth-split": {
@@ -12483,8 +12483,8 @@
      }
     },
     "issues": [],
-    "hash": "0740a41bff906d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1fe9a399ba6ef1",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass-deps",
@@ -12561,8 +12561,8 @@
      }
     },
     "issues": [],
-    "hash": "06fade2d187610",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d796c9933d90e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:permissions-matrix": {
@@ -12611,8 +12611,8 @@
      }
     },
     "issues": [],
-    "hash": "1e730791991340",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0ea59e624c9618",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:onboarding-checklist": {
@@ -12661,8 +12661,8 @@
      }
     },
     "issues": [],
-    "hash": "045394973e0eac",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "013f54ebd1c2bd",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:profile": {
@@ -12682,7 +12682,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "220 classes"
+      "detail": "219 classes"
      },
      "typecheck": {
       "ok": true,
@@ -12711,8 +12711,8 @@
      }
     },
     "issues": [],
-    "hash": "0f3e223b7997ba",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "04cfb358f88f1d",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:analytics-report": {
@@ -12732,7 +12732,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "194 classes"
+      "detail": "193 classes"
      },
      "typecheck": {
       "ok": true,
@@ -12761,8 +12761,8 @@
      }
     },
     "issues": [],
-    "hash": "143b6084633823",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "19d167d1fb84c0",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:checkout": {
@@ -12811,8 +12811,8 @@
      }
     },
     "issues": [],
-    "hash": "1e3e4af51e3d1a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "17945b32b4b981",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass-deps",
@@ -12889,8 +12889,8 @@
      }
     },
     "issues": [],
-    "hash": "025caebcf5ba38",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a6f15e37a316c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -12967,8 +12967,8 @@
      }
     },
     "issues": [],
-    "hash": "0c7d9ce61a3b72",
-    "validatedAt": "2026-11-27T10:20:53.176Z"
+    "hash": "000f084ba0990d",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:order-history": {
@@ -13017,8 +13017,8 @@
      }
     },
     "issues": [],
-    "hash": "0590a7745a65ec",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0b0ccce0a05fd5",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:error-pages": {
@@ -13067,8 +13067,8 @@
      }
     },
     "issues": [],
-    "hash": "036d055408bec8",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "16a6c7c67159e4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -13145,8 +13145,8 @@
      }
     },
     "issues": [],
-    "hash": "0a288566d4a6ac",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "04ad2bc85b09f9",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:bento-grid": {
@@ -13195,8 +13195,8 @@
      }
     },
     "issues": [],
-    "hash": "1798723e0e0951",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1129b127045c0d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:testimonials": {
@@ -13245,8 +13245,8 @@
      }
     },
     "issues": [],
-    "hash": "15dfebbc0b6278",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "13ca8ea1d53ba8",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:month-calendar": {
@@ -13266,7 +13266,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "257 classes"
+      "detail": "256 classes"
      },
      "typecheck": {
       "ok": true,
@@ -13295,8 +13295,8 @@
      }
     },
     "issues": [],
-    "hash": "072d1bdd00b687",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "01680815fe2c0e",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:task-board": {
@@ -13345,8 +13345,8 @@
      }
     },
     "issues": [],
-    "hash": "0b7073cd20e5f2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c0520bca2bb8a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:helpdesk-inbox": {
@@ -13395,8 +13395,8 @@
      }
     },
     "issues": [],
-    "hash": "1de4230cae91f5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1aa254e81a6cec",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:cancel-subscription": {
@@ -13445,8 +13445,8 @@
      }
     },
     "issues": [],
-    "hash": "1cc0d1bded221d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "08ebca3c7acc4b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:booking": {
@@ -13495,8 +13495,8 @@
      }
     },
     "issues": [],
-    "hash": "1fb47a0a33a631",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1e80a28a50779e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:auth-screens": {
@@ -13545,8 +13545,8 @@
      }
     },
     "issues": [],
-    "hash": "168e440b308a8d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "020f90fc249662",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:profile-cards": {
@@ -13595,8 +13595,8 @@
      }
     },
     "issues": [],
-    "hash": "0acae59eba6afb",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "12ef4e310da6d2",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:pricing-plans": {
@@ -13645,8 +13645,8 @@
      }
     },
     "issues": [],
-    "hash": "0f9b36fce9bee6",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "04b578d86611f7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:storefront-sections": {
@@ -13695,8 +13695,8 @@
      }
     },
     "issues": [],
-    "hash": "11b7d050f53df0",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0f732dc2eab98f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:not-found-pages": {
@@ -13745,8 +13745,8 @@
      }
     },
     "issues": [],
-    "hash": "17098785736832",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "152267e27aa86c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:hero-sections": {
@@ -13795,8 +13795,8 @@
      }
     },
     "issues": [],
-    "hash": "01b800b13b0169",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "177c600a827592",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:feature-sections": {
@@ -13828,7 +13828,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "121 elementos visíveis"
+      "detail": "120 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -13845,8 +13845,8 @@
      }
     },
     "issues": [],
-    "hash": "148256ec9adb94",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1cdf2bed54d6b9",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:bento-tiles": {
@@ -13895,8 +13895,8 @@
      }
     },
     "issues": [],
-    "hash": "024b4a9de1ab97",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1923e221815263",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:social-proof-sections": {
@@ -13945,8 +13945,8 @@
      }
     },
     "issues": [],
-    "hash": "08d6813e1616f1",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0be2eed8d5cb07",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:logo-sections": {
@@ -13995,8 +13995,8 @@
      }
     },
     "issues": [],
-    "hash": "00edfa9d95975e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1e64b6db84b6f5",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:stats-sections": {
@@ -14045,8 +14045,8 @@
      }
     },
     "issues": [],
-    "hash": "0dcde993f45f36",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a7b8d591a084d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:cta-sections": {
@@ -14095,8 +14095,8 @@
      }
     },
     "issues": [],
-    "hash": "0f6c2c19246f62",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "15f9308f2e2d23",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:navigation-bars": {
@@ -14145,8 +14145,8 @@
      }
     },
     "issues": [],
-    "hash": "1e9e235e80c2c2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "128069ec30bc2d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:footer-sections": {
@@ -14195,8 +14195,8 @@
      }
     },
     "issues": [],
-    "hash": "0be7b96e3fdcd3",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1de7e136af28d2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:announcement-banners": {
@@ -14245,8 +14245,8 @@
      }
     },
     "issues": [],
-    "hash": "0bd6c89e07c9eb",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "13b43915c5997d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:newsletter-signup": {
@@ -14295,8 +14295,8 @@
      }
     },
     "issues": [],
-    "hash": "0a3f34181c63b2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1e8bc939ebdc27",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:waitlist-signup": {
@@ -14345,8 +14345,8 @@
      }
     },
     "issues": [],
-    "hash": "1fe8f93b654ccc",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c001675f5c62b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:faq-sections": {
@@ -14395,8 +14395,8 @@
      }
     },
     "issues": [],
-    "hash": "15786ebcd3175b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0eb76f74c90fd2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:how-it-works-sections": {
@@ -14445,8 +14445,8 @@
      }
     },
     "issues": [],
-    "hash": "0a13b6a219b47c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "069e53b0c43954",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:comparison-sections": {
@@ -14495,8 +14495,8 @@
      }
     },
     "issues": [],
-    "hash": "0a327b31a04c14",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d360431f99233",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:integrations-directory": {
@@ -14545,8 +14545,8 @@
      }
     },
     "issues": [],
-    "hash": "1c650179245dc5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "07c1c539f348d6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:showcase-sections": {
@@ -14595,8 +14595,8 @@
      }
     },
     "issues": [],
-    "hash": "1c1caf691bd83e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1894bf8728ec0c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:photo-gallery": {
@@ -14645,8 +14645,8 @@
      }
     },
     "issues": [],
-    "hash": "0c102d2af15b4d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "07a8fc66c2c4a3",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:download-sections": {
@@ -14695,8 +14695,8 @@
      }
     },
     "issues": [],
-    "hash": "02e46b868055ac",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0322b677b197bc",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:about-sections": {
@@ -14745,8 +14745,8 @@
      }
     },
     "issues": [],
-    "hash": "18da6052be6a30",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "090fcc993dabcb",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:team-sections": {
@@ -14795,8 +14795,8 @@
      }
     },
     "issues": [],
-    "hash": "1dba6d4d37b460",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "127806f548588c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:careers-sections": {
@@ -14845,8 +14845,8 @@
      }
     },
     "issues": [],
-    "hash": "09523f69c6c27b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0077a8f7b50d00",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "layout:timeline-sections": {
@@ -14895,8 +14895,8 @@
      }
     },
     "issues": [],
-    "hash": "1ccd56b69aad5c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a2a328c16d31c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:contact-sections": {
@@ -14945,8 +14945,8 @@
      }
     },
     "issues": [],
-    "hash": "0a5ab6f99de99d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0c1471e808d09d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:blog-sections": {
@@ -14995,8 +14995,8 @@
      }
     },
     "issues": [],
-    "hash": "136c9ada571f77",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1b32759b1057f4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:changelog-sections": {
@@ -15045,8 +15045,8 @@
      }
     },
     "issues": [],
-    "hash": "1fad9934ad2810",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "14b57d25d2c83f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:scratch-reveal": {
@@ -15066,7 +15066,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "51 classes"
+      "detail": "50 classes"
      },
      "typecheck": {
       "ok": true,
@@ -15095,58 +15095,8 @@
      }
     },
     "issues": [],
-    "hash": "18f389c9404a52",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:backdrop-picker": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1919b6ba8ae56e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1ce33eaa136f53",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "component:hold-button": {
@@ -15195,8 +15145,8 @@
      }
     },
     "issues": [],
-    "hash": "048d57ca8fc4c7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1eb9e48da02821",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:overflow-list": {
@@ -15216,7 +15166,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "40 classes"
+      "detail": "39 classes"
      },
      "typecheck": {
       "ok": true,
@@ -15245,8 +15195,8 @@
      }
     },
     "issues": [],
-    "hash": "127cffb1180530",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1eee1e673e5be6",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "component:news-stack": {
@@ -15266,7 +15216,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "52 classes"
+      "detail": "51 classes"
      },
      "typecheck": {
       "ok": true,
@@ -15295,535 +15245,8 @@
      }
     },
     "issues": [],
-    "hash": "102a9bc2665280",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:cursor-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "22 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "046f9db9fc79c1",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:click-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "19 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "02cfeb20c7fcda",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:text-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "11 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1bc361620e9e26",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:entrance-exit": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "20 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "15ee76ba80bfde",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:hover-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "84 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "165819ad08ebd7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:menu-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "41 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "19233cae20c28a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:loading-transition": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "39 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "00fbb171a374ba",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:scroll-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "46 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1a5766c9ec4c1e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:depth-effects": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "46 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "1 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0a5c8a5388eb14",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:ambient-effects": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "8 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "18b676aaa73408",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "09a4f22a3643a4",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "1ac488af9a0995",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "component:generate-button": {
@@ -15872,8 +15295,8 @@
      }
     },
     "issues": [],
-    "hash": "09c66b3c59f3bf",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "12f74476a3fa6a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:label-input": {
@@ -15922,8 +15345,8 @@
      }
     },
     "issues": [],
-    "hash": "00fe8b58069944",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "11210f92b91767",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:slide-confirm": {
@@ -15972,8 +15395,8 @@
      }
     },
     "issues": [],
-    "hash": "12eb5a07ed6c59",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1141f87c82f5ef",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:emoji-reactions": {
@@ -16022,8 +15445,8 @@
      }
     },
     "issues": [],
-    "hash": "1c1b7fe496e41d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "144a2fc3872ab5",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:signature-pad": {
@@ -16072,8 +15495,8 @@
      }
     },
     "issues": [],
-    "hash": "1ea78760741fea",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "173beb7a7cb0c2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:checklist": {
@@ -16122,8 +15545,8 @@
      }
     },
     "issues": [],
-    "hash": "04412287c5719c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0799ce8c4b2316",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:soft-surface": {
@@ -16172,8 +15595,8 @@
      }
     },
     "issues": [],
-    "hash": "16808305970aa5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "065b8b2e4b5161",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:step-player": {
@@ -16222,8 +15645,8 @@
      }
     },
     "issues": [],
-    "hash": "07ad4ef23259c2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05d24f9ea11407",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:huddle-bar": {
@@ -16272,8 +15695,8 @@
      }
     },
     "issues": [],
-    "hash": "176b42a8fc60d9",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1434eb485b169d",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:context-meter": {
@@ -16322,8 +15745,8 @@
      }
     },
     "issues": [],
-    "hash": "10d9bea8a1d9db",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0b8a66abe5f5d4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:pull-to-refresh": {
@@ -16372,8 +15795,8 @@
      }
     },
     "issues": [],
-    "hash": "123a6c9b7232dd",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1503bacf9da803",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:time-scrubber": {
@@ -16422,8 +15845,8 @@
      }
     },
     "issues": [],
-    "hash": "1346905ee93726",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1423344b1ddb5b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:aspect-frame": {
@@ -16472,8 +15895,8 @@
      }
     },
     "issues": [],
-    "hash": "09e270ab5d5909",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0e00fc869cb010",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:voice-note": {
@@ -16522,8 +15945,8 @@
      }
     },
     "issues": [],
-    "hash": "0aae61d751e10a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "105e47cfe585bc",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:mesh-gradient": {
@@ -16572,8 +15995,8 @@
      }
     },
     "issues": [],
-    "hash": "168314346b4de4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "11f1a6a3728c4e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:fade-up": {
@@ -16670,8 +16093,8 @@
      }
     },
     "issues": [],
-    "hash": "1e53cd2ef200ac",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "184daae335d3a4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:slide-in": {
@@ -16719,8 +16142,8 @@
      }
     },
     "issues": [],
-    "hash": "19b21ff20c48e7",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "194fa4b57b37c4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:stagger-list": {
@@ -16769,8 +16192,8 @@
      }
     },
     "issues": [],
-    "hash": "1bf21fb97d4037",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05d48b8940f35a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:masonry": {
@@ -16819,8 +16242,8 @@
      }
     },
     "issues": [],
-    "hash": "134ee00796fce5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "188b2bd3cde75e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:fade-out": {
@@ -16852,7 +16275,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "10 elementos visíveis"
+      "detail": "1 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -16869,8 +16292,8 @@
      }
     },
     "issues": [],
-    "hash": "094b78d33daed5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "10f2f3a583a1eb",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:collapse-remove": {
@@ -16902,7 +16325,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "6 elementos visíveis"
+      "detail": "8 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -16919,8 +16342,8 @@
      }
     },
     "issues": [],
-    "hash": "19a9a8bfeb84cd",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "041e6967e557f1",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:swipe-dismiss": {
@@ -16969,8 +16392,8 @@
      }
     },
     "issues": [],
-    "hash": "0e8cbfe7b09809",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0f3f2d900936c0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:hover-lift": {
@@ -17018,8 +16441,8 @@
      }
     },
     "issues": [],
-    "hash": "157c5dd7062981",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "17731f8edc1905",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:magnetic-button": {
@@ -17068,8 +16491,8 @@
      }
     },
     "issues": [],
-    "hash": "16b8661cdd7f68",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0cdaf9a5868865",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:spotlight": {
@@ -17118,8 +16541,8 @@
      }
     },
     "issues": [],
-    "hash": "1349d20226d004",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "023539ac057d93",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:underline-grow": {
@@ -17150,7 +16573,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "4 elementos visíveis"
+      "detail": "5 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -17167,15 +16590,15 @@
      }
     },
     "issues": [],
-    "hash": "1d62fc91c36273",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "1a6297b6a0ac0f",
+    "validatedAt": "2026-11-28T06:17:47.777Z"
    },
    "html": {
     "status": "pass",
     "checks": {
      "render": {
       "ok": true,
-      "detail": "3 elementos visíveis"
+      "detail": "4 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -17195,8 +16618,8 @@
      }
     },
     "issues": [],
-    "hash": "1fab849ab9c109",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "06353b4a851df9",
+    "validatedAt": "2026-11-28T06:17:47.777Z"
    }
   },
   "animation:dock-magnify": {
@@ -17245,8 +16668,8 @@
      }
     },
     "issues": [],
-    "hash": "060072efabc84b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "032dceef0f2c44",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:dot-grid": {
@@ -17295,8 +16718,8 @@
      }
     },
     "issues": [],
-    "hash": "1e1bdc326f2026",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "01780f38b76f0a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:sticky-cursor": {
@@ -17345,8 +16768,8 @@
      }
     },
     "issues": [],
-    "hash": "0b7933f8684bf2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "157d3c3988df04",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:magnifier-lens": {
@@ -17395,108 +16818,8 @@
      }
     },
     "issues": [],
-    "hash": "109b5b393d1821",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:image-trail": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "38 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "16f3ca941acd74",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:magnet-lines": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "18 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "65 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "003b256742d86c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0ff8f587091c52",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:target-cursor": {
@@ -17545,8 +16868,8 @@
      }
     },
     "issues": [],
-    "hash": "106db85dda9f32",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "053682cc1c0a59",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:chroma-grid": {
@@ -17595,8 +16918,8 @@
      }
     },
     "issues": [],
-    "hash": "0e656fb933fbae",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "197aef613ab990",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:magic-bento": {
@@ -17645,8 +16968,8 @@
      }
     },
     "issues": [],
-    "hash": "031c1395713f20",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0b53bf987adc6b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:flowing-menu": {
@@ -17695,8 +17018,8 @@
      }
     },
     "issues": [],
-    "hash": "0fca2b14a37eb3",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1233ddb679f9ea",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:glass-surface": {
@@ -17745,8 +17068,8 @@
      }
     },
     "issues": [],
-    "hash": "000b88187de3a7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1bab16812fa1a6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:pixel-card": {
@@ -17795,258 +17118,8 @@
      }
     },
     "issues": [],
-    "hash": "01dd8c90b87a06",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:glass-icons": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "57 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "50 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "5 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "18d0b6fc5a2bc5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:grid-motion": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "43 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "259 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1fb2c15163759e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:decay-card": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "20 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "195a0f1b9e5e38",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:fluid-glass": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "25 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "079296343d2420",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:splash-cursor": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "189123b71933af",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "063454cc812bd8",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:mask-reveal": {
@@ -18095,8 +17168,8 @@
      }
     },
     "issues": [],
-    "hash": "0b4fc4e07f9084",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0165e467414d62",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:glare-hover": {
@@ -18144,8 +17217,8 @@
      }
     },
     "issues": [],
-    "hash": "0e70a3044b8f4e",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0efd061c36750b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -18172,8 +17245,8 @@
      }
     },
     "issues": [],
-    "hash": "08fc262b724eab",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "1c16d22721eae1",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:pixel-transition": {
@@ -18222,358 +17295,8 @@
      }
     },
     "issues": [],
-    "hash": "1e7e3ec5c932f8",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:blob-cursor": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "30 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "7 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "164504ade3cca3",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:crosshair": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "38 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0813fc72943da4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:pixel-trail": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "22 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "14ddd87cc0990c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:ribbons": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "22 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "17bca9c3529cfb",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:swarm-cursor": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "22 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0f35d17ce09207",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:sticker-peel": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "47 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "14 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1479d44ca5d73b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:ghost-cursor": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "22 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "198b947d395920",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "193327d6fa7327",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:press-scale": {
@@ -18621,8 +17344,8 @@
      }
     },
     "issues": [],
-    "hash": "160cae1d02842b",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0615aa07d3d0cf",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:ripple": {
@@ -18671,8 +17394,8 @@
      }
     },
     "issues": [],
-    "hash": "03a6d7f2970abe",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0735dd932a2460",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:like-burst": {
@@ -18721,8 +17444,8 @@
      }
     },
     "issues": [],
-    "hash": "0f623d6a2e9987",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0210526e59ebaa",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:theme-reveal": {
@@ -18771,8 +17494,8 @@
      }
     },
     "issues": [],
-    "hash": "0a27fd28794970",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "01a8aa2ce02120",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:confetti-burst": {
@@ -18821,8 +17544,8 @@
      }
     },
     "issues": [],
-    "hash": "00004e1f8da419",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "10d53685150af0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:click-spark": {
@@ -18871,8 +17594,8 @@
      }
     },
     "issues": [],
-    "hash": "1652637a963013",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "01fbf8e798e4b8",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:card-stack": {
@@ -18921,8 +17644,8 @@
      }
     },
     "issues": [],
-    "hash": "0a7178ca41b28e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1337f7ee84715f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:stateful-button": {
@@ -18971,8 +17694,8 @@
      }
     },
     "issues": [],
-    "hash": "1d179ac8d15d60",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a6c70f594730f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:hold-to-confirm": {
@@ -19021,8 +17744,8 @@
      }
     },
     "issues": [],
-    "hash": "1f050cae3d39dd",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1f72b7fc6c3eb8",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:gooey-nav": {
@@ -19071,8 +17794,8 @@
      }
     },
     "issues": [],
-    "hash": "1483edd030258a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "074e1cab70a05e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:folder": {
@@ -19121,8 +17844,8 @@
      }
     },
     "issues": [],
-    "hash": "0c97b3fe5172c0",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "16d6e418606ad4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:staggered-menu": {
@@ -19171,58 +17894,8 @@
      }
     },
     "issues": [],
-    "hash": "0d4fa7c4b58abe",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:bubble-menu": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "53 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "1 controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1e33aa74cb519f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0f2b87c3f3ee76",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:card-nav": {
@@ -19271,8 +17944,8 @@
      }
     },
     "issues": [],
-    "hash": "0ff5b83abae5c8",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0fcc0791e089a6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:dynamic-island": {
@@ -19321,8 +17994,8 @@
      }
     },
     "issues": [],
-    "hash": "19087a72bf1aa5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0e4f018efc3ddc",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:dots-wave": {
@@ -19447,8 +18120,8 @@
      }
     },
     "issues": [],
-    "hash": "11b0c4fc1c154a",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0a06b20ac0bf36",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -19475,8 +18148,8 @@
      }
     },
     "issues": [],
-    "hash": "0d13dd60f9e861",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "031e0f8dc1bf3b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:stylus-loader": {
@@ -19602,8 +18275,8 @@
      }
     },
     "issues": [],
-    "hash": "09a0fa8d23aca4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1fb1f8c0ed5c2e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:shared-element": {
@@ -19652,8 +18325,8 @@
      }
     },
     "issues": [],
-    "hash": "128494fb6b29ea",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "11d61380465047",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:word-reveal": {
@@ -19702,8 +18375,8 @@
      }
     },
     "issues": [],
-    "hash": "10e1ac2ae76665",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "12a01f5af90dc2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:typewriter": {
@@ -19752,8 +18425,8 @@
      }
     },
     "issues": [],
-    "hash": "1f39d6a5e4b6bb",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "14b7f6b58061aa",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:text-scramble": {
@@ -19802,8 +18475,8 @@
      }
     },
     "issues": [],
-    "hash": "05af5728f50f5d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0360f32b1f36b7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:text-shimmer": {
@@ -19851,8 +18524,8 @@
      }
     },
     "issues": [],
-    "hash": "00454d69badf8e",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0ec64eb514efaa",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -19879,8 +18552,8 @@
      }
     },
     "issues": [],
-    "hash": "1a0d3ec9415ba3",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "123b80949f8b01",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:flip-words": {
@@ -19929,8 +18602,8 @@
      }
     },
     "issues": [],
-    "hash": "031389a54b5899",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "028ead4ac18e3f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:number-counter": {
@@ -19979,8 +18652,8 @@
      }
     },
     "issues": [],
-    "hash": "1608ccbe88fa13",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "103dcfb2f4f506",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:highlighter-draw": {
@@ -20029,8 +18702,8 @@
      }
     },
     "issues": [],
-    "hash": "0c7b2766da9a82",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "188363332c2116",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:number-roll": {
@@ -20079,8 +18752,8 @@
      }
     },
     "issues": [],
-    "hash": "139fa150bd2efc",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "18cb6457f8e008",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:reactive-letters": {
@@ -20129,8 +18802,8 @@
      }
     },
     "issues": [],
-    "hash": "132e0ff0daa5a5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a9b3f7ce6708a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:circular-text": {
@@ -20179,8 +18852,8 @@
      }
     },
     "issues": [],
-    "hash": "0ae7da73f6ff60",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1ad11edf12249f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:glitch-text": {
@@ -20305,8 +18978,8 @@
      }
     },
     "issues": [],
-    "hash": "0fdeae1bc4a07d",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0f4665611df00a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -20333,8 +19006,8 @@
      }
     },
     "issues": [],
-    "hash": "1ed3b7ef5a777d",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "03552907f8d988",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:stroke-text": {
@@ -20382,8 +19055,8 @@
      }
     },
     "issues": [],
-    "hash": "1118c62a4c6898",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "00e6065fe6f652",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -20410,8 +19083,8 @@
      }
     },
     "issues": [],
-    "hash": "1d64a5a8c7a190",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "00c337a44a702e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:focus-words": {
@@ -20460,8 +19133,8 @@
      }
     },
     "issues": [],
-    "hash": "1377ba1977159b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0a08a2dd8ff9d6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:split-flap": {
@@ -20493,7 +19166,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "80 elementos visíveis"
+      "detail": "79 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -20510,8 +19183,8 @@
      }
     },
     "issues": [],
-    "hash": "085fae42391e9b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1fd3810848d8d1",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:depth-text": {
@@ -20560,8 +19233,8 @@
      }
     },
     "issues": [],
-    "hash": "0461ac8266752c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "069ac5139e7c1b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:echo-text": {
@@ -20610,8 +19283,8 @@
      }
     },
     "issues": [],
-    "hash": "051956a838be45",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "193aa4d83334b4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:fold-text": {
@@ -20660,8 +19333,8 @@
      }
     },
     "issues": [],
-    "hash": "0b974dca9cb64c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1abb240cd78af7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:fuzzy-text": {
@@ -20710,8 +19383,8 @@
      }
     },
     "issues": [],
-    "hash": "1470dafaae406f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "13ee7d9a7a49cb",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:letter-shuffle": {
@@ -20760,8 +19433,8 @@
      }
     },
     "issues": [],
-    "hash": "19aeebeb9735b6",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1a6b0f783e5528",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:particle-text": {
@@ -20810,8 +19483,8 @@
      }
     },
     "issues": [],
-    "hash": "193053a751fc67",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "16359946935df0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:curved-text": {
@@ -20860,8 +19533,8 @@
      }
     },
     "issues": [],
-    "hash": "082064c58e01ae",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "00ab2d30c0f566",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:text-trail": {
@@ -20910,58 +19583,8 @@
      }
     },
     "issues": [],
-    "hash": "13dd7e438527c7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:photo-heading": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "20 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "8 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "094294135954a6",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1588f64029c370",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:ascii-text": {
@@ -21010,8 +19633,8 @@
      }
     },
     "issues": [],
-    "hash": "10da3fac53b4a5",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "09d90dcb7a9a2b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:outline-letters": {
@@ -21060,8 +19683,8 @@
      }
     },
     "issues": [],
-    "hash": "0dd49821631ad8",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0cf8e70338363b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:warp-text": {
@@ -21110,8 +19733,8 @@
      }
     },
     "issues": [],
-    "hash": "141c8e512e5da9",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0c5f62d06a3379",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:falling-words": {
@@ -21160,8 +19783,8 @@
      }
     },
     "issues": [],
-    "hash": "00e3af434f9ddc",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d7f20e02a5699",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:scroll-reveal": {
@@ -21210,8 +19833,8 @@
      }
     },
     "issues": [],
-    "hash": "05ad4dc6ef7453",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "15ecd24b6cfae4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:scroll-progress": {
@@ -21260,8 +19883,8 @@
      }
     },
     "issues": [],
-    "hash": "13f2abc2cdb270",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0d84097205dbcf",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:progressive-blur": {
@@ -21310,8 +19933,8 @@
      }
     },
     "issues": [],
-    "hash": "14669f40283727",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "17ca884093a098",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:scroll-text-reveal": {
@@ -21360,8 +19983,8 @@
      }
     },
     "issues": [],
-    "hash": "0c70e145e878fa",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05322aef261125",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:container-scroll": {
@@ -21410,8 +20033,8 @@
      }
     },
     "issues": [],
-    "hash": "14e1d90c18834b",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "038ef031f7d3a6",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:animated-list": {
@@ -21460,8 +20083,8 @@
      }
     },
     "issues": [],
-    "hash": "13d312ac164d28",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1a10e7e6ca4303",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:scroll-stack": {
@@ -21510,8 +20133,8 @@
      }
     },
     "issues": [],
-    "hash": "19da1e22e35d47",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d5a05ec89af3f",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:infinite-scroll": {
@@ -21560,8 +20183,8 @@
      }
     },
     "issues": [],
-    "hash": "1209994d6beac4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "163f972b4e4af0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:velocity-marquee": {
@@ -21610,8 +20233,8 @@
      }
     },
     "issues": [],
-    "hash": "01311eb142f020",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "18d9fbe59db7ea",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:check-draw": {
@@ -21660,8 +20283,8 @@
      }
     },
     "issues": [],
-    "hash": "0152e3b307edf6",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "12fa00fed821ad",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:icon-swap": {
@@ -21710,8 +20333,8 @@
      }
     },
     "issues": [],
-    "hash": "1bdb4f85e53b6e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "00929755cee95e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:morph-menu": {
@@ -21760,8 +20383,8 @@
      }
     },
     "issues": [],
-    "hash": "0708a06014d309",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "19c9c5180bba91",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:badge-bump": {
@@ -21810,8 +20433,8 @@
      }
     },
     "issues": [],
-    "hash": "06abb9262929ae",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "12d3871fab59d2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:elastic-slider": {
@@ -21860,8 +20483,8 @@
      }
     },
     "issues": [],
-    "hash": "03b4aa20aefb6c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1f82497a609fd0",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:spring-switch": {
@@ -21910,8 +20533,8 @@
      }
     },
     "issues": [],
-    "hash": "07c66c58dbe827",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d7a31afb9a020",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:tilt-3d": {
@@ -21960,8 +20583,8 @@
      }
     },
     "issues": [],
-    "hash": "1623e78d5f555d",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0d3ef6118170e1",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:flip-card": {
@@ -22010,8 +20633,8 @@
      }
     },
     "issues": [],
-    "hash": "1742eb1f669483",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "096f3ddba0d9da",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:holo-card": {
@@ -22060,8 +20683,8 @@
      }
     },
     "issues": [],
-    "hash": "1738306f1ea4b2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "033eec27c95d5e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:ring-carousel": {
@@ -22110,8 +20733,8 @@
      }
     },
     "issues": [],
-    "hash": "096d4273530081",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "037cd48cffc09a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:cube-3d": {
@@ -22160,8 +20783,8 @@
      }
     },
     "issues": [],
-    "hash": "04a2a023acde58",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "18f2cd3ea5ad31",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:depth-parallax": {
@@ -22210,8 +20833,8 @@
      }
     },
     "issues": [],
-    "hash": "05ea976f94ff86",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "074e41098c72ca",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:page-turn": {
@@ -22260,8 +20883,8 @@
      }
     },
     "issues": [],
-    "hash": "1c85a91c385a08",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0004786514d7be",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:tag-sphere": {
@@ -22310,8 +20933,8 @@
      }
     },
     "issues": [],
-    "hash": "13b5786c916a77",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "068d5eba3029af",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:fan-cards": {
@@ -22360,8 +20983,8 @@
      }
     },
     "issues": [],
-    "hash": "1699395e4af0b7",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0405bb34a99c55",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:button-3d": {
@@ -22381,7 +21004,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "25 classes"
+      "detail": "24 classes"
      },
      "typecheck": {
       "ok": true,
@@ -22410,8 +21033,8 @@
      }
     },
     "issues": [],
-    "hash": "16c23c911de410",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1f625e63805d7e",
+    "validatedAt": "2026-11-28T06:35:37.266Z"
    }
   },
   "animation:dome-gallery": {
@@ -22460,8 +21083,8 @@
      }
     },
     "issues": [],
-    "hash": "1911415aa84330",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "09e59eebcbe975",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:flying-posters": {
@@ -22510,8 +21133,8 @@
      }
     },
     "issues": [],
-    "hash": "134acb70763590",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1e92ab559fc00a",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:cube-grid": {
@@ -22560,8 +21183,8 @@
      }
     },
     "issues": [],
-    "hash": "09ab8fc5a120f4",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0e9cb69a5f8903",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:orbit-images": {
@@ -22610,8 +21233,8 @@
      }
     },
     "issues": [],
-    "hash": "11fa0e9ce1529e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05ba97149d623c",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:marquee": {
@@ -22659,8 +21282,8 @@
      }
     },
     "issues": [],
-    "hash": "01a7429a8385cc",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "15c7780b224c7e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -22687,162 +21310,8 @@
      }
     },
     "issues": [],
-    "hash": "185680aea3c684",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
-   }
-  },
-  "animation:aurora": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "6 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "04c015818bb5fe",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1144c79f49a87e",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
-   }
-  },
-  "animation:retro-grid": {
-   "react": {
-    "status": "pass",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "2 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "react, react-dom"
-     },
-     "classes": {
-      "ok": null
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "5 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "00bf0d0130847b",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
-   },
-   "html": {
-    "status": "pass",
-    "checks": {
-     "render": {
-      "ok": true,
-      "detail": "4 elementos visíveis"
-     },
-     "isolation": {
-      "ok": true
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "184cff61ed1682",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "16de1e546069b5",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:flickering-grid": {
@@ -22891,8 +21360,8 @@
      }
     },
     "issues": [],
-    "hash": "0a681efb6da201",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "12e5e4ff9054c7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:border-beam": {
@@ -22940,8 +21409,8 @@
      }
     },
     "issues": [],
-    "hash": "0fa4e5519faf6a",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0979db6bd4bdbb",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    },
    "html": {
     "status": "pass",
@@ -22968,8 +21437,8 @@
      }
     },
     "issues": [],
-    "hash": "1b9b4d9bbaa72b",
-    "validatedAt": "2026-11-26T19:21:31.732Z"
+    "hash": "0731ec09f76ad4",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:sparkles-text": {
@@ -23018,8 +21487,8 @@
      }
     },
     "issues": [],
-    "hash": "1cbd7efd6603a2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0e926c8afdfb38",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:animated-beam": {
@@ -23068,8 +21537,8 @@
      }
     },
     "issues": [],
-    "hash": "16c9ed830fae14",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0bac3821c2f9f3",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:path-marquee": {
@@ -23118,8 +21587,8 @@
      }
     },
     "issues": [],
-    "hash": "10489a689e516e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0c643e550132c9",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "animation:star-border": {
@@ -23199,56 +21668,6 @@
     "validatedAt": "2026-11-26T19:21:31.732Z"
    }
   },
-  "animation:antigravity": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "18e4d82de93f3e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
   "animation:logo-loop": {
    "react": {
     "status": "pass-deps",
@@ -23295,1358 +21714,8 @@
      }
     },
     "issues": [],
-    "hash": "0a7b1b0f4d3790",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:plasma": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "04f62d0b02614a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:silk": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "13216a6341b515",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:waves": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "02529b28646cfe",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:dark-veil": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1d3d474dbbe432",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:light-rays": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0191bfdca97889",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:liquid-chrome": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "12fcef6bdb0ac9",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:prismatic-burst": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1e97c8b36d1c30",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:galaxy": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1dfcbb409b375e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:lightning": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1dfa4dfc6ba4a2",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:grid-scan": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0daf45f7e5ac1a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:dither": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "196bb607c560c9",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:pixel-snow": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1b9311a8f93d6c",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:orb": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1f0feb6269823a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:threads": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "002f846fbb9e39",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:hyperspeed": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "11a0a80f6f2848",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:gradient-blinds": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "07642f4969548f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:laser-flow": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0901299b88af68",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:prism": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "070d616c6555fb",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:faulty-terminal": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "15de78a525c3bd",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:aurora-shader": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "09ba7e7d467659",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:grid-distortion": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "158ac933c84eaa",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:shape-blur": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0766e784bef340",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:particles": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "055340ae6a0f5a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:ballpit": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "10 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "1e4a394068f534",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:film-grain": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "23 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "4 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "041bfa51111f37",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:electric-border": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "25 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "9 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0d2e0416cdf99f",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
-   }
-  },
-  "animation:meta-balls": {
-   "react": {
-    "status": "pass-deps",
-    "checks": {
-     "imports": {
-      "ok": true
-     },
-     "files": {
-      "ok": true,
-      "detail": "3 arquivos"
-     },
-     "deps": {
-      "ok": true,
-      "detail": "motion, react, react-dom"
-     },
-     "classes": {
-      "ok": true,
-      "detail": "9 classes"
-     },
-     "typecheck": {
-      "ok": true,
-      "detail": "TypeScript 5.9, strict"
-     },
-     "build": {
-      "ok": true,
-      "detail": "Vite 8"
-     },
-     "render": {
-      "ok": true,
-      "detail": "2 elementos visíveis"
-     },
-     "a11y": {
-      "ok": true
-     },
-     "interaction": {
-      "ok": true,
-      "detail": "sem controles"
-     },
-     "responsive": {
-      "ok": true
-     },
-     "console": {
-      "ok": true
-     }
-    },
-    "issues": [],
-    "hash": "0ac4af7b447e83",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "05d38ce33cfe64",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "layout:docs-page": {
@@ -24695,8 +21764,8 @@
      }
     },
     "issues": [],
-    "hash": "1ea19f75b9e732",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1721334ee33d9e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:speed-dial": {
@@ -24745,8 +21814,8 @@
      }
     },
     "issues": [],
-    "hash": "0f1dab7bbb998a",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0deddc7b0cda95",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:asset-swap": {
@@ -24795,8 +21864,8 @@
      }
     },
     "issues": [],
-    "hash": "13ca8f4375b912",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1c176eaacca2b8",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:folding-bill": {
@@ -24845,8 +21914,8 @@
      }
     },
     "issues": [],
-    "hash": "0181223cbfbb7e",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "171148208379e7",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:task-stack": {
@@ -24895,8 +21964,8 @@
      }
     },
     "issues": [],
-    "hash": "1f0f2192edf875",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "1d2b7a4ae69d11",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:drag-ball": {
@@ -24945,8 +22014,8 @@
      }
     },
     "issues": [],
-    "hash": "0f6a945e145440",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "04ee426c0fc184",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:action-node": {
@@ -24995,8 +22064,8 @@
      }
     },
     "issues": [],
-    "hash": "130c9ef6c884ef",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "16aa4e3766a414",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   },
   "component:volume-control": {
@@ -25045,8 +22114,462 @@
      }
     },
     "issues": [],
-    "hash": "1295accf489523",
-    "validatedAt": "2026-11-27T01:41:28.287Z"
+    "hash": "0adb332beb31ee",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "component:theme-picker": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "5 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "99 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "122 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "4 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "12f542a1b738d2",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "component:chat-bubble": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "9 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "209 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "72 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "6 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "00fd7f8f54bf2b",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "component:qr-code": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "7 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "147 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "34 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "174087d734d209",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "component:photo-cropper": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "10 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "262 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "8 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "111e42efb2cc19",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "animation:symbol-draw": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "9 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "14 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "105ad696eb4b65",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "animation:sonar": {
+   "react": {
+    "status": "pass",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "2 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "react, react-dom"
+     },
+     "classes": {
+      "ok": null
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "8 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "11125536070576",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   },
+   "html": {
+    "status": "pass",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "7 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1c85e3620e0554",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "animation:long-wait": {
+   "react": {
+    "status": "pass",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "2 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "react, react-dom"
+     },
+     "classes": {
+      "ok": null
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "25 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0d881631f66458",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   },
+   "html": {
+    "status": "pass",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "24 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0496bd756c91b8",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
+   }
+  },
+  "animation:thoth-mascot": {
+   "react": {
+    "status": "pass-deps",
+    "checks": {
+     "imports": {
+      "ok": true
+     },
+     "files": {
+      "ok": true,
+      "detail": "3 arquivos"
+     },
+     "deps": {
+      "ok": true,
+      "detail": "motion, react, react-dom"
+     },
+     "classes": {
+      "ok": true,
+      "detail": "14 classes"
+     },
+     "typecheck": {
+      "ok": true,
+      "detail": "TypeScript 5.9, strict"
+     },
+     "build": {
+      "ok": true,
+      "detail": "Vite 8"
+     },
+     "render": {
+      "ok": true,
+      "detail": "101 elementos visíveis"
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "04dc4f772adf4e",
+    "validatedAt": "2026-11-28T05:59:52.814Z"
    }
   }
  }

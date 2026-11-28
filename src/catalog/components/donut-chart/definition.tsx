@@ -57,6 +57,7 @@ interface DonutDemoProps {
 export const donutChartDefinition = defineComponent<DonutDemoProps>({
   id: 'donut-chart',
   name: 'Gráfico de rosca',
+  term: 'Donut chart',
   description: 'Mostra como um total se divide entre poucas partes, em rosca ou em pizza. Exibe o total no centro, destaca cada fatia com o valor e a porcentagem e alterna entre gráfico e tabela.',
   category: 'charts',
   tags: ['gráfico', 'rosca', 'pizza', 'proporção', 'porcentagem', 'legenda', 'svg', 'tabela', 'donut', 'pie chart'],

@@ -112,6 +112,7 @@ function GroupDemo({ content, orientation, variant, size, fullWidth, disabledIte
 export const buttonGroupDefinition = defineComponent<GroupDemoProps>({
   id: 'button-group',
   name: 'Grupo de botões',
+  term: 'Button group',
   description:
     'Ações relacionadas unidas num só bloco, lado a lado ou empilhadas, com texto, ícone ou os dois. Cada botão continua independente e o grupo tem um nome para leitores de tela.',
   category: 'buttons',
@@ -276,7 +277,8 @@ function SplitDemo({ content, variant, size, align, disabled }: SplitDemoProps) 
 
 export const splitButtonDefinition = defineComponent<SplitDemoProps>({
   id: 'split-button',
-  name: 'Botão com mais ações',
+  name: 'Botão dividido',
+  term: 'Split button',
   description:
     'Botão com duas partes: a ação principal e uma seta que abre um menu com ações parecidas, como agendar ou salvar como rascunho. O menu funciona todo pelo teclado e nunca fica cortado pela página.',
   category: 'buttons',

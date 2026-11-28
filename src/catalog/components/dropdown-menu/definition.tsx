@@ -19,6 +19,7 @@ interface MenuDemoProps {
 export const dropdownDefinition = defineComponent<MenuDemoProps>({
   id: 'dropdown-menu',
   name: 'Menu suspenso',
+  term: 'Dropdown menu',
   description: 'Botão que abre uma lista de ações, com ícones, atalhos, opções de marcar, submenus, títulos de grupo e ações destrutivas. Funciona todo pelo teclado, e digitar o começo de um nome leva direto ao item.',
   category: 'dropdowns',
   tags: ['menu', 'ações', 'mais opções', 'teclado', 'submenu', 'busca por digitação', 'dropdown'],
@@ -122,6 +123,7 @@ interface NavDemoProps {
 export const navigationDefinition = defineComponent<NavDemoProps>({
   id: 'breadcrumbs-pagination',
   name: 'Trilha e paginação',
+  term: 'Breadcrumbs and pagination',
   description: 'Mostra onde a pessoa está no site e permite avançar pelas páginas de uma lista. A trilha recolhe os itens do meio quando fica longa, e a paginação mostra números ou só anterior e próximo.',
   category: 'navigation',
   tags: ['trilha', 'breadcrumb', 'paginação', 'navegação', 'páginas', 'pagination'],

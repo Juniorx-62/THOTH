@@ -3,7 +3,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Css3Icon, PlayIcon, ReactIcon, RepeatIcon } from '@hugeicons/core-free-icons'
 import { catalog } from '~/catalog'
-import { animationCategories, findAnimationCategory } from '~/catalog/categories'
+import { animationCategories, findAnimationCategory, isTextAnimation } from '~/catalog/categories'
 import type { AnimationDefinition, Gesture } from '~/catalog/types'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
@@ -57,6 +57,8 @@ const config: BrowseConfig<AnimationDefinition> = {
   ],
   fields: (a) => [
     { value: a.name, weight: 4 },
+    // The usual English name: "Ripple", "Typewriter".
+    { value: a.term ?? '', weight: 4 },
     { value: a.tags, weight: 2.5 },
     { value: findAnimationCategory(a.category)?.name ?? '', weight: 2 },
     { value: [triggerInfo[a.trigger].label, ...(a.gestures ?? []).map((g) => triggerInfo[g].label)], weight: 1.5 },
@@ -75,9 +77,8 @@ function AnimationLab() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Biblioteca"
         title="Animações"
-        description="Cada exemplo toca sozinho quando aparece na tela e repete enquanto o mouse estiver em cima. Abra um deles para pausar, reiniciar e ajustar duração, atraso e curva, com o código mudando junto."
+        description="Efeitos que tocam ao aparecer na tela. Abra um para ajustar e copiar o código."
       />
       {reduced && (
         <p className="mb-5 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2 text-sm text-fg-muted">
@@ -194,7 +195,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
   // The same element while playback does not change: hiding the card (a filter) does not re-render the demo.
   const demo = useMemo(
     () => (
-      <div className={def.category === 'text' ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
+      <div className={isTextAnimation(def.category) ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
         <Demo params={def.defaults} playing={playing} iteration={run.iteration} loop={run.loop} parked={!playing} />
       </div>
     ),
@@ -221,7 +222,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
       <div
         inert={!live}
         aria-hidden
-        className={cn('still-preview relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
+        className={cn('still-preview relative flex h-40 items-center justify-center overflow-hidden border-b border-border bg-construction sm:h-48', live && 'z-10')}
       >
         <LazyMount
           eager={eager}
@@ -257,9 +258,17 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
               {def.name}
             </Link>
           </h3>
+          {def.term && (
+            <span lang="en" translate="no" className="-mt-0.5 truncate text-2xs text-fg-subtle">
+              {def.term}
+            </span>
+          )}
           <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{def.description}</p>
           <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2">
-            <span className="inscription mr-0.5 text-fg-subtle">{findAnimationCategory(def.category)?.name}</span>
+            {/* The category name only when it adds something: "Ao passar o mouse" twice said nothing. */}
+            {findAnimationCategory(def.category)?.name !== trig.label && (
+              <span className="mr-0.5 text-xs text-fg-subtle">{findAnimationCategory(def.category)?.name}</span>
+            )}
             <Badge mono>
               <HugeiconsIcon icon={trig.icon} aria-hidden /> {trig.label}
             </Badge>

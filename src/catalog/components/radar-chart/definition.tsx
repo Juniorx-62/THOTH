@@ -42,6 +42,7 @@ interface RadarDemoProps {
 export const radarChartDefinition = defineComponent<RadarDemoProps>({
   id: 'radar-chart',
   name: 'Gráfico de radar',
+  term: 'Radar chart',
   description: 'Compara uma ou duas séries em vários critérios ao mesmo tempo, como uma avaliação de competências. Mostra os valores de cada eixo ao passar o mouse ou com o teclado, e alterna entre gráfico e tabela.',
   category: 'charts',
   tags: ['gráfico', 'radar', 'teia', 'comparação', 'competências', 'avaliação', 'svg', 'tabela', 'spider chart'],

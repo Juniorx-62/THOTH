@@ -4,7 +4,6 @@ import { allStores, type PersistentStore } from './store'
 import { benchStore } from './stores/bench'
 import { favoritesStore } from './stores/favorites'
 import { historyStore } from './stores/history'
-import { promptVersionsStore } from './stores/prompt-versions'
 import { referencesStore } from './stores/references'
 import { clearThemeMirror, mirrorTheme, settingsStore } from './stores/settings'
 import { snippetsStore } from './stores/snippets'
@@ -25,7 +24,7 @@ export interface BackupFile {
   assets: Record<string, string>
 }
 
-const stores: PersistentStore<unknown>[] = [benchStore, favoritesStore, historyStore, promptVersionsStore, referencesStore, settingsStore, snippetsStore, tokenSetsStore] as PersistentStore<unknown>[]
+const stores: PersistentStore<unknown>[] = [benchStore, favoritesStore, historyStore, referencesStore, settingsStore, snippetsStore, tokenSetsStore] as PersistentStore<unknown>[]
 
 /** Erro com texto já escrito para a pessoa; qualquer outro erro vira texto fixo. */
 export class BackupError extends Error {}

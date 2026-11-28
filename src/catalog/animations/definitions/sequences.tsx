@@ -33,6 +33,7 @@ const cssDelay = (p: AnimationParams) => (p.delay ? ` ${p.delay}ms` : '')
 export const dotsWave = defineAnimation({
   id: 'dots-wave',
   name: 'Onda de pontos',
+  term: 'Dots wave',
   description: 'Cinco pontos sobem em sequência. Só keyframes de CSS: o atraso diferente de cada ponto cria a onda.',
   category: 'loading',
   tags: ['carregamento', 'css', 'keyframes', 'indeterminado'],
@@ -72,7 +73,8 @@ ${[1, 2, 3, 4].map((i) => `.dot:nth-child(${i + 1}) { animation-delay: ${p.delay
 
 export const shimmer = defineAnimation({
   id: 'skeleton-shimmer',
-  name: 'Brilho no esqueleto',
+  name: 'Brilho de esqueleto',
+  term: 'Skeleton shimmer',
   description: 'Uma faixa de luz passa sobre as formas provisórias. A curva linear mantém a passada uniforme; entre 1,4 e 1,8 s a sensação é tranquila.',
   category: 'loading',
   tags: ['esqueleto', 'espaço reservado', 'degradê', 'css'],
@@ -137,6 +139,7 @@ export const shimmer = defineAnimation({
 export const stylusLoader = defineAnimation({
   id: 'stylus-loader',
   name: 'Indicador da marca',
+  term: 'Brand loader',
   description: 'O indicador de carregamento da marca THOTH: o losango (a amostra) pulsa dentro da curva do crescente, em ciclo contínuo.',
   category: 'loading',
   tags: ['marca', 'logo', 'svg', 'carregamento'],
@@ -179,7 +182,8 @@ export const stylusLoader = defineAnimation({
 
 export const slideFade = defineAnimation({
   id: 'directional-page',
-  name: 'Troca de página com direção',
+  name: 'Transição direcional',
+  term: 'Directional transition',
   description: 'A nova tela entra pelo lado de onde foi escolhida, e a antiga sai pelo lado oposto. Dá noção de espaço em abas e etapas.',
   category: 'page',
   tags: ['rota', 'abas', 'assistente', 'AnimatePresence', 'custom'],
@@ -201,7 +205,8 @@ export const slideFade = defineAnimation({
 
 export const sharedLayout = defineAnimation({
   id: 'shared-element',
-  name: 'Cartão que se expande',
+  name: 'Elemento compartilhado',
+  term: 'Shared element',
   description: 'Um cartão se transforma na própria tela de detalhe com layoutId. O mesmo elemento leva a pessoa de um estado ao outro.',
   category: 'page',
   tags: ['layoutId', 'transformação', 'expandir', 'detalhe'],
@@ -225,7 +230,8 @@ const wordRun = (p: AnimationParams) =>
 
 export const wordReveal = defineAnimation({
   id: 'word-reveal',
-  name: 'Palavras que surgem',
+  name: 'Revelação de palavras',
+  term: 'Word reveal',
   description: 'As palavras sobem e saem do desfoque, uma de cada vez. O leitor de tela recebe a frase inteira de uma vez, numa cópia escondida.',
   category: 'text',
   tags: ['título', 'cascata', 'desfoque', 'tipografia'],
@@ -263,6 +269,7 @@ const typeRun = (p: AnimationParams) => p.delay + Number(p.speed) * String(p.tex
 export const typewriter = defineAnimation({
   id: 'typewriter',
   name: 'Máquina de escrever',
+  term: 'Typewriter',
   description: 'Os caracteres aparecem num ritmo fixo, com um cursor piscando. Funciona com temporizadores: o tempo é definido por caractere.',
   category: 'text',
   tags: ['terminal', 'digitação', 'cursor', 'monoespaçada'],
@@ -292,7 +299,8 @@ export const typewriter = defineAnimation({
 
 export const counter = defineAnimation({
   id: 'number-counter',
-  name: 'Contagem crescente',
+  name: 'Contador',
+  term: 'Number counter',
   description: 'Anima um número escrevendo direto no DOM, sem renderizar o componente de novo. Algarismos tabulares evitam que a largura fique tremendo.',
   category: 'text',
   tags: ['indicador', 'kpi', 'contador', 'tabular-nums'],
@@ -323,6 +331,7 @@ export const counter = defineAnimation({
 export const scrollReveal = defineAnimation({
   id: 'scroll-reveal',
   name: 'Revelar ao rolar',
+  term: 'Scroll reveal',
   description: 'Os itens se animam quando uma parte definida deles entra na área visível (useInView). Role a caixa para testar.',
   category: 'scroll',
   tags: ['in-view', 'intersection observer', 'revelar', 'página de apresentação'],
@@ -345,6 +354,7 @@ export const scrollReveal = defineAnimation({
 export const scrollProgress = defineAnimation({
   id: 'scroll-progress',
   name: 'Progresso da rolagem',
+  term: 'Scroll progress',
   description: 'Uma barra acompanha a posição da rolagem com useScroll. A suavização por mola, opcional, tira os trancos da roda do mouse.',
   category: 'scroll',
   tags: ['useScroll', 'leitura', 'progresso', 'ligado à rolagem'],

@@ -12,6 +12,8 @@ export interface SearchEntry {
   key: string
   kind: SearchKind
   title: string
+  /** English name of a component or animation ("Tooltip"): searched like the title. */
+  term?: string
   subtitle: string
   category?: string
   tags: string[]
@@ -48,6 +50,7 @@ function buildCatalogEntries(): SearchEntry[] {
       key: `component:${c.id}`,
       kind: 'component',
       title: c.name,
+      term: c.term,
       subtitle: cat?.name ?? c.category,
       category: cat?.name,
       // The code name (Button) finds the Portuguese entry (Botão).
@@ -72,6 +75,7 @@ function buildCatalogEntries(): SearchEntry[] {
       key: `animation:${a.id}`,
       kind: 'animation',
       title: a.name,
+      term: a.term,
       subtitle: cat?.name ?? a.category,
       category: cat?.name,
       tags: a.tags,
@@ -150,6 +154,7 @@ export function referenceEntries(refs: Reference[]): SearchEntry[] {
 
 const fields = (e: SearchEntry): SearchField[] => [
   { value: e.title, weight: 4 },
+  { value: e.term ?? '', weight: 4 },
   { value: e.tags, weight: 2.5 },
   { value: e.category ?? '', weight: 2 },
   { value: e.subtitle, weight: 1.5 },

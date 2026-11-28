@@ -20,6 +20,7 @@ interface SpinnerDemoProps {
 export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
   id: 'spinner',
   name: 'Indicador de carregamento',
+  term: 'Spinner',
   description: 'Mostra que algo está carregando quando não dá para saber quanto falta. Vem em quatro estilos: anel, pontos, barras e a marca do THOTH (o losango pulsando no crescente).',
   category: 'loaders',
   tags: ['carregando', 'aguarde', 'indeterminado', 'marca', 'spinner'],
@@ -63,6 +64,7 @@ interface ProgressDemoProps {
 export const progressDefinition = defineComponent<ProgressDemoProps>({
   id: 'progress',
   name: 'Barra de progresso',
+  term: 'Progress bar',
   description: 'Mostra quanto de uma tarefa já foi concluído ou, quando não dá para medir, que ela está em andamento. Inclui um medidor (Meter) para cotas e capacidade, como o espaço de armazenamento usado.',
   category: 'loaders',
   tags: ['envio', 'porcentagem', 'medidor', 'upload', 'progressbar'],
@@ -141,9 +143,10 @@ interface SkeletonDemoProps {
 
 export const skeletonDefinition = defineComponent<SkeletonDemoProps>({
   id: 'skeleton',
-  name: 'Esqueleto de carregamento',
+  name: 'Esqueleto',
+  term: 'Skeleton',
   description: 'Mostra o formato do conteúdo enquanto ele carrega, para a espera parecer menor. Pode ser gerado a partir do próprio conteúdo ou montado com peças simples e quatro modelos prontos.',
-  category: 'skeletons',
+  category: 'loaders',
   tags: ['carregando', 'espaço reservado', 'brilho', 'velocidade percebida', 'skeleton'],
   addedAt: '2026-11-14T10:54:00Z',
   files: [{ name: 'Skeleton.tsx', path: 'components/skeleton/Skeleton.tsx' }],
@@ -240,8 +243,9 @@ interface EmptyDemoProps {
 export const emptyStateDefinition = defineComponent<EmptyDemoProps>({
   id: 'empty-state',
   name: 'Estado vazio',
+  term: 'Empty state',
   description: 'Explica por que uma área está vazia e mostra o próximo passo. Serve para uma linha de tabela, um painel ou uma página inteira, com o disco concêntrico do THOTH.',
-  category: 'empty-states',
+  category: 'loaders',
   tags: ['sem resultados', 'primeiro uso', 'vazio', 'marca', 'empty state'],
   addedAt: '2026-11-14T10:56:00Z',
   files: [

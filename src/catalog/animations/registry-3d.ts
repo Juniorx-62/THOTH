@@ -1,5 +1,6 @@
 import type { AnimationDefinition } from '../types'
 import { button3d, depthParallax, fanCards, holoCard, pageTurn, photoCube, ringCarousel, tagSphere } from './definitions/depth-3d'
+import { thothMascot } from './definitions/mascot-3d'
 import { dotGrid, magnifierLens, reactiveLetters, stickyCursor } from './definitions/pointer'
 
 /**
@@ -15,6 +16,7 @@ export const depthAnimations: AnimationDefinition[] = [
   tagSphere,
   fanCards,
   button3d,
+  thothMascot,
   dotGrid,
   stickyCursor,
   reactiveLetters,

@@ -80,6 +80,7 @@ function Keyed({ firstStatus, withSwitch, autoRun }: ActionNodeDemoProps) {
 export const actionNodeDefinition = defineComponent<ActionNodeDemoProps>({
   id: 'action-node',
   name: 'Nó de ação',
+  term: 'Action node',
   description: 'Cartão de uma etapa de automação, com ícone, título, estado escrito (aguardando, em andamento, concluído, falhou), interruptor opcional e conectores para encadear etapas.',
   category: 'data-display',
   tags: ['nó', 'automação', 'fluxo', 'etapa', 'workflow', 'passo', 'node', 'status'],

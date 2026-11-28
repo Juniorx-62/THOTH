@@ -38,6 +38,7 @@ const visibility = [
 export const selectDefinition = defineComponent<SelectDemoProps>({
   id: 'select',
   name: 'Lista de opções',
+  term: 'Select',
   description: 'Lista para escolher uma opção, que se comporta como a do navegador: digite para pular até uma opção, use grupos, Home/End e opções desativadas. A lista abre para o lado da tela onde há espaço.',
   category: 'selects',
   tags: ['opções', 'formulário', 'teclado', 'grupos', 'select', 'dropdown'],
@@ -109,7 +110,8 @@ interface ComboDemoProps {
 
 export const comboboxDefinition = defineComponent<ComboDemoProps>({
   id: 'combobox',
-  name: 'Busca com lista',
+  name: 'Autocompletar',
+  term: 'Combobox',
   description: 'Lista de opções com busca: digite para filtrar, limpe com um botão e, se quiser, crie uma opção nova. Também permite escolher várias, com caixas de seleção, contagem e botão Limpar.',
   category: 'selects',
   tags: ['busca', 'filtro', 'autocompletar', 'criar', 'seleção múltipla', 'combobox', 'autocomplete'],

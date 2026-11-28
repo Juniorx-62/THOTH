@@ -21,7 +21,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Página de apresentação',
     description:
       'Página de um produto do começo ao fim: cabeçalho fixo com menu, destaque com prévia do produto, logos de clientes, recursos, passo a passo numerado, faixa de cadastro com validação, perguntas frequentes e rodapé.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['landing page', 'destaque', 'recursos', 'como funciona', 'chamada para ação', 'perguntas frequentes', 'rodapé'],
     addedAt: ADDED_BATCH_7,
     grid: 'Conteúdo de até 1152 px · destaque em 2 colunas (empilhado abaixo de 1024 px) · recursos em 3, 2 ou 1 coluna · menu abaixo de 768 px',
@@ -41,7 +41,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Grade bento',
     description:
       'Recursos de um produto em uma grade de blocos de tamanhos diferentes, cada um com um pequeno visual que funciona: gráfico com troca de período, código Pix para copiar, interruptor de segurança e aprovação de pagamento.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['bento', 'recursos', 'grade', 'mosaico', 'gráfico', 'marketing'],
     addedAt: ADDED_BATCH_7,
     grid: '6 colunas a partir de 1024 px (blocos de 4 × 2, 2 e 4 colunas) · 2 colunas de 672 a 1023 px · 1 coluna no celular',
@@ -60,7 +60,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Depoimentos',
     description:
       'Mural de depoimentos com nota geral, um caso de cliente em destaque com resultados e “ler mais”, filtro por tipo de negócio e cartões em colunas que mostram seis por vez.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['depoimentos', 'avaliações', 'prova social', 'estrelas', 'caso de cliente', 'colunas'],
     addedAt: ADDED_BATCH_7,
     grid: 'Até 1152 px · caso em destaque em 2 colunas (1,4fr / 1fr) · mural em 3, 2 ou 1 coluna',
@@ -79,7 +79,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Calendário do mês',
     description:
       'Visão do mês com eventos coloridos por agenda, o dia de hoje marcado e navegação pelas setas do teclado. A barra lateral filtra as agendas e mostra o dia escolhido; no celular, os dias viram pontos e uma lista de compromissos aparece embaixo. Tem formulário de novo evento.',
-    category: 'Produtividade',
+    category: 'Produtividade e agenda',
     tags: ['calendário', 'agenda', 'eventos', 'mês', 'teclado', 'filtros'],
     addedAt: ADDED_BATCH_7,
     grid: 'Barra lateral de 256 px a partir de 1024 px · grade de 7 colunas · eventos nas células a partir de 672 px, pontos abaixo disso',
@@ -98,7 +98,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Quadro de tarefas',
     description:
       'Quadro de projeto em colunas, sem arrastar: cada cartão tem etiqueta, prazo, itens feitos, comentários e responsável, e botões para ir à coluna anterior ou à próxima. Tem limite por coluna, busca, filtro de “só as minhas” e criação de tarefas.',
-    category: 'Produtividade',
+    category: 'Produtividade e agenda',
     tags: ['kanban', 'tarefas', 'projeto', 'colunas', 'limite de trabalho', 'rolagem horizontal'],
     addedAt: ADDED_BATCH_7,
     grid: '4 colunas a partir de 1024 px · abaixo disso, colunas de 288 px com rolagem horizontal e encaixe',
@@ -117,7 +117,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Caixa de entrada',
     description:
       'Atendimento em três painéis: pastas e etiquetas, lista de conversas com marcação de não lidas e a conversa aberta com notas internas, respostas prontas e uma caixa de resposta que envia de verdade. No tablet ficam dois painéis; no celular, um por vez, com botão de voltar.',
-    category: 'Atendimento',
+    category: 'Estrutura de aplicativo',
     tags: ['helpdesk', 'caixa de entrada', 'conversas', 'três painéis', 'notas internas', 'respostas prontas'],
     addedAt: ADDED_BATCH_7,
     grid: 'Pastas de 208 px · lista de 320 px · conversa fluida · 2 painéis de 672 a 1023 px · 1 painel abaixo disso',
@@ -175,7 +175,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Cancelar assinatura',
     description:
       'Fluxo de cancelamento em etapas: motivo, uma oferta que muda conforme o motivo (desconto, pausa, plano menor, suporte), a confirmação do que se perde e do que continua, e o estado final, de onde dá para reativar. Todas as etapas podem ser revisitadas.',
-    category: 'Conta e assinatura',
+    category: 'Conta e configurações',
     tags: ['assinatura', 'cancelamento', 'retenção', 'etapas', 'pesquisa de motivo', 'confirmação'],
     addedAt: ADDED_BATCH_7,
     grid: 'Até 1024 px · etapa fluida e resumo de 280 px a partir de 896 px (embaixo nas telas menores)',
@@ -194,7 +194,7 @@ export const extraLayouts: LayoutDefinition[] = [
     name: 'Agendamento',
     description:
       'Agendamento de horário em quatro etapas: serviço, profissional (ou qualquer um disponível), dia e horário com os ocupados bloqueados, e os dados de contato com validação. Um resumo acompanha cada escolha até a confirmação.',
-    category: 'Agendamento',
+    category: 'Produtividade e agenda',
     tags: ['agendamento', 'reserva', 'horários', 'etapas', 'salão', 'serviços'],
     addedAt: ADDED_BATCH_7,
     grid: 'Até 1152 px · etapa fluida e resumo de 300 px a partir de 896 px · horários em 6, 4 ou 3 colunas',

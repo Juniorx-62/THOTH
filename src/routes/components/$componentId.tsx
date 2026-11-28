@@ -2,7 +2,7 @@ import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, Cancel01Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
+import { ArrowRight01Icon, ArrowRight02Icon, Cancel01Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
 import { catalog, componentsInCategory, getComponent, neighbours } from '~/catalog'
 import { findComponentMeta } from '~/catalog/catalog-index'
 import { findComponentCategory } from '~/catalog/categories'
@@ -57,33 +57,44 @@ function ComponentDetail() {
             <Link
               to="/components"
               search={{ category: def.category }}
-              className="inscription inline-flex min-h-6 w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
+              className="inline-flex min-h-6 w-fit items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"
             >
               {category && <HugeiconsIcon icon={category.icon} className="size-3" aria-hidden />}
               {category?.name}
             </Link>
-            <h1 className="text-2xl font-semibold tracking-tight text-fg">{def.name}</h1>
-            <p className="text-sm text-fg-subtle">
-              Nome no código: <code className="font-mono text-fg-muted">{techName(def)}</code>
-            </p>
-            <p className="text-base text-fg-muted">{def.description}</p>
+            {/* The Portuguese name, then the usual English one: both find the piece in the search. */}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <h1 className="text-2xl font-semibold tracking-tight text-fg">{def.name}</h1>
+              {def.term && (
+                <span lang="en" translate="no" className="text-base text-fg-subtle">
+                  {def.term}
+                </span>
+              )}
+            </div>
+            <p className="text-base text-pretty text-fg-muted">{def.description}</p>
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
               <PieceStatusBadge id={def.id} />
-              {def.tags.map((t) => (
-                <Badge key={t} tone="outline">
+              <Tooltip content="Nome no código">
+                <span className="inline-flex">
+                  <Badge mono tone="outline">{`<${techName(def)} />`}</Badge>
+                </span>
+              </Tooltip>
+              {/* Search words: useful on a wide screen, noise above the preview on a phone. */}
+              {def.tags.slice(0, 6).map((t) => (
+                <Badge key={t} tone="outline" className="max-sm:hidden">
                   {t}
                 </Badge>
               ))}
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente" />
-            <AddToBenchButton id={def.id} name={def.name} />
-            <FavoriteButton kind="component" id={def.id} name={def.name} withLabel hotkey />
             <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
-              Abrir na Área de testes
+              Testar
             </Link>
+            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente" />
+            <AddToBenchButton id={def.id} name={def.name} />
+            <FavoriteButton kind="component" id={def.id} name={def.name} hotkey />
           </div>
         </div>
       </header>
@@ -169,9 +180,6 @@ function ComponentDetail() {
         <section aria-labelledby="props-h" className="min-w-0">
           <SectionHeader id="props-h" title="Propriedades" />
           <PropsTable def={def} />
-          <p className="mt-2 text-xs text-fg-subtle">
-            Estas são as propriedades que você pode mudar na prévia. A lista completa, com os tipos em TypeScript, está no código-fonte do componente.
-          </p>
         </section>
         <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-[calc(var(--layout-header)+1.5rem)] lg:self-start">
           <section>
@@ -179,16 +187,24 @@ function ComponentDetail() {
             <ReferenceLink def={def} />
           </section>
           {def.a11y && (
-            <section>
+            <section id="teclado" className="scroll-mt-24">
               <SectionHeader title="Teclado e leitores de tela" />
-              <ul className="flex flex-col gap-2">
-                {def.a11y.map((note) => (
-                  <li key={note} className="flex gap-2.5 text-sm text-fg-muted">
-                    <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-primary-emphasis" />
-                    {note}
-                  </li>
-                ))}
-              </ul>
+              {/* The rules are there when wanted; closed, they don't push the tutorial down. */}
+              <details id="teclado-regras" className="group">
+                <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-medium text-primary-emphasis outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                  <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5 transition-transform duration-200 group-open:rotate-90" />
+                  <span className="group-open:hidden">Ver as {def.a11y.length} regras</span>
+                  <span className="hidden group-open:inline">Esconder as regras</span>
+                </summary>
+                <ul className="mt-3 flex flex-col gap-2">
+                  {def.a11y.map((note) => (
+                    <li key={note} className="flex gap-2.5 text-sm text-fg-muted">
+                      <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-primary-emphasis" />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </section>
           )}
         </div>

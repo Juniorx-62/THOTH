@@ -66,8 +66,9 @@ function Trigger(p: ToastDemoProps) {
 export const toastDefinition = defineComponent<ToastDemoProps>({
   id: 'toast',
   name: 'Aviso rápido',
+  term: 'Toast',
   description: 'Mensagens curtas que aparecem num canto da tela e somem sozinhas. Podem ter uma ação (como Desfazer), acompanhar uma tarefa até ela dar certo ou errado e ser fechadas arrastando para o lado, sempre por cima de janelas abertas.',
-  category: 'toasts',
+  category: 'alerts',
   tags: ['notificação', 'aviso', 'desfazer', 'retorno', 'arrastar', 'toast', 'snackbar'],
   addedAt: '2026-11-14T10:38:00Z',
   files: [{ name: 'Toast.tsx', path: 'components/toast/Toast.tsx' }],

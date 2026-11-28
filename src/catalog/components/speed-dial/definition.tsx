@@ -30,7 +30,8 @@ function SpeedDialDemo({ label, direction, count, disabled }: SpeedDialDemoProps
 
 export const speedDialDefinition = defineComponent<SpeedDialDemoProps>({
   id: 'speed-dial',
-  name: 'Botão de criar com ações',
+  name: 'Botão flutuante',
+  term: 'Speed dial',
   description: 'Botão flutuante que abre uma lista curta de ações (novo documento, nova pasta, enviar arquivo). Esc fecha e devolve o foco ao botão.',
   category: 'buttons',
   tags: ['botão flutuante', 'fab', 'criar', 'ações', 'speed dial', 'adicionar', 'menu'],

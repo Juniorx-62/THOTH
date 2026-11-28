@@ -19,6 +19,8 @@
   --animate-scale-in: scale-in var(--duration-base) var(--ease-emphasized) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
   --animate-spin-slow: spin 1.2s linear infinite;
+  --animate-banner-timer: banner-timer 6s linear both;
+  --animate-qr-in: qr-in var(--duration-slower) var(--ease-emphasized) both;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -35,6 +37,16 @@
   @keyframes shimmer {
     from { background-position: 150% 0; }
     to { background-position: -50% 0; }
+  }
+  /* Time-left line of the rotating banner strip: the duration is set inline, per banner. */
+  @keyframes banner-timer {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  /* Entrance of the parts of a QR code: the delay is set inline, --qr-from is the starting scale. */
+  @keyframes qr-in {
+    from { opacity: 0; transform: scale(var(--qr-from, 0.94)); }
+    to { opacity: 1; transform: scale(1); }
   }
 }
 

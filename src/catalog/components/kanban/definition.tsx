@@ -64,6 +64,7 @@ interface KanbanDemoProps {
 export const kanbanDefinition = defineComponent<KanbanDemoProps>({
   id: 'kanban',
   name: 'Quadro Kanban',
+  term: 'Kanban board',
   description: 'Organiza tarefas em colunas, como A fazer, Em andamento e Concluído. Os cartões mudam de lugar arrastando com o mouse ou o dedo, ou pelo teclado, e cada coluna avisa quando passa do limite de tarefas.',
   category: 'data-display',
   tags: ['kanban', 'quadro', 'tarefas', 'arrastar e soltar', 'colunas', 'projeto', 'limite', 'drag and drop', 'board'],

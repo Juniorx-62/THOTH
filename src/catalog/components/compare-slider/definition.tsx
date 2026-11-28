@@ -160,7 +160,8 @@ interface CompareDemoProps {
 
 export const compareSliderDefinition = defineComponent<CompareDemoProps>({
   id: 'compare-slider',
-  name: 'Comparação antes e depois',
+  name: 'Antes e depois',
+  term: 'Compare slider',
   description:
     'Mostra duas versões da mesma imagem, uma sobre a outra, separadas por um divisor que você arrasta. O divisor segue o dedo ou o mouse com uma mola, dá para clicar em qualquer ponto, usar o teclado e voltar ao meio com dois cliques. Na primeira vez que aparece, ele passeia de um lado ao outro para mostrar que se move.',
   category: 'media',

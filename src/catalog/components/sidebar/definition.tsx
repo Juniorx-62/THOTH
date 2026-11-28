@@ -199,6 +199,7 @@ function SidebarDemo({ collapsed, badges, nested, groupLabels, narrow, menuOpen 
 export const sidebarDefinition = defineComponent<SidebarDemoProps>({
   id: 'sidebar',
   name: 'Menu lateral',
+  term: 'Sidebar',
   description:
     'Menu de um aplicativo, com grupos, ícones, contadores e subitens que abrem e fecham. Pode ficar só com os ícones, mostrando os nomes como dicas, e em telas estreitas vira uma gaveta com botão de fechar.',
   category: 'navigation',

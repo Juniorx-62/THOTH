@@ -167,7 +167,7 @@ export function ExpandableTabs({
         })}
       </div>
       {current?.panel !== undefined && (
-        <div key={current.id} id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${current.id}`} tabIndex={0} className="w-full rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring">
+        <div key={current.id} id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${current.id}`} tabIndex={0} className="w-full rounded-lg focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring">
           {current.panel}
         </div>
       )}

@@ -93,9 +93,8 @@ function SettingsPage() {
   return (
     <Page className="max-w-4xl">
       <PageHeader
-        eyebrow="Espaço de trabalho"
         title="Configurações"
-        description="Escolha o tema, o nível de movimento e o jeito de mostrar o código, e cuide dos dados guardados neste navegador. As mudanças são salvas na hora."
+        description="Tema, movimento, código e os dados guardados neste navegador."
       />
 
       <Section title="Aparência" description="O THOTH foi pensado para o tema escuro, mas o claro funciona em tudo.">

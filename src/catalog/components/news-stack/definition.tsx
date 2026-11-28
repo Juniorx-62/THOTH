@@ -29,6 +29,7 @@ function Demo({ peek, count }: NewsDemoProps) {
 export const newsStackDefinition = defineComponent<NewsDemoProps>({
   id: 'news-stack',
   name: 'Pilha de novidades',
+  term: 'News stack',
   description:
     'Pequenas novidades empilhadas no canto de um menu lateral: a primeira aparece inteira e as próximas espiam por trás. Dispense arrastando para o lado, pelo botão ou com Delete; a próxima assume o lugar.',
   category: 'cards',

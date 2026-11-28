@@ -27,31 +27,24 @@ type Profile = 'form' | 'overlay' | 'navigation' | 'data' | 'chart' | 'feedback'
 const COMPONENT_PROFILE: Record<ComponentCategoryId, Profile> = {
   buttons: 'action',
   inputs: 'form',
-  'date-pickers': 'form',
-  forms: 'form',
   selects: 'form',
+  'date-pickers': 'form',
   checkboxes: 'form',
   'radio-groups': 'form',
-  switches: 'form',
-  badges: 'display',
   alerts: 'feedback',
-  cards: 'display',
   modals: 'overlay',
-  drawers: 'overlay',
-  tooltips: 'overlay',
   popovers: 'overlay',
-  toasts: 'feedback',
-  tables: 'data',
-  tabs: 'navigation',
-  accordions: 'navigation',
   dropdowns: 'overlay',
+  tabs: 'navigation',
   navigation: 'navigation',
-  loaders: 'status',
-  skeletons: 'status',
-  'empty-states': 'status',
-  charts: 'chart',
+  cards: 'display',
+  tables: 'data',
   'data-display': 'data',
+  badges: 'display',
+  loaders: 'status',
+  charts: 'chart',
   media: 'media',
+  messaging: 'display',
   layout: 'display',
 }
 
@@ -107,6 +100,7 @@ export const MARKDOWN_FIELDS = {
   component: {
     id: 'lido',
     name: 'lido',
+    term: 'lido',
     description: 'lido',
     category: 'lido',
     tags: 'lido',
@@ -127,6 +121,7 @@ export const MARKDOWN_FIELDS = {
   animation: {
     id: 'lido',
     name: 'lido',
+    term: 'lido',
     description: 'lido',
     category: 'lido',
     tags: 'ignorado',
@@ -148,7 +143,6 @@ export const MARKDOWN_FIELDS = {
     // Only the demo's staging in the lab (a scene around the piece): never in the code.
     hasScene: 'ignorado',
     previewMinHeight: 'ignorado',
-    family: 'ignorado',
     reference: 'ignorado',
   } satisfies Coverage<AnimationDefinition>,
   layout: {
@@ -418,7 +412,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     const category = findComponentCategory(def.category)?.name ?? def.category
     // The look to reproduce is this component's own, even when the HTML reference is a Kit HTML equivalent.
     const code = (isAvailable(bundle.react) ? bundle.react : reference)?.files.map((f) => f.code).join('\n') ?? ''
-    title = `Implementar componente: ${def.name}`
+    title = `Implementar componente: ${def.name}${def.term ? ` (${def.term})` : ''}`
     objective = [
       def.description,
       '',
@@ -478,7 +472,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     const easing = getEasing(p.easing)
     const code = def.code(p)
     const props = [...new Set([...code.matchAll(/\b(opacity|scale|rotate|x|y|filter|clipPath|clip-path|transform|background-position|offset-distance|pathLength|width|height|skew\w*)\s*[:=]/g)].map((m) => m[1]))]
-    title = `Implementar animação: ${def.name}`
+    title = `Implementar animação: ${def.name}${def.term ? ` (${def.term})` : ''}`
     objective = [
       def.description,
       '',

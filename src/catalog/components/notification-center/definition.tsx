@@ -107,9 +107,10 @@ function NotificationDemo({ presentation, data, settings }: NotificationDemoProp
 export const notificationCenterDefinition = defineComponent<NotificationDemoProps>({
   id: 'notification-center',
   name: 'Central de notificações',
+  term: 'Notification center',
   description:
     'Reúne as notificações de um aplicativo: comentários, menções, convites com Aceitar e Recusar, arquivos compartilhados. Tem abas com contagem (todas, não lidas, menções), marcar tudo como lido e arquivar com Desfazer. Pode ficar num cartão ou abrir de um sino; no celular, o balão vira uma folha que sobe da borda.',
-  category: 'popovers',
+  category: 'alerts',
   tags: ['notificações', 'caixa de entrada', 'sino', 'avisos', 'menções', 'convite', 'não lidas', 'arquivar', 'inbox', 'notifications'],
   addedAt: '2026-11-17T12:20:00Z',
   files: [

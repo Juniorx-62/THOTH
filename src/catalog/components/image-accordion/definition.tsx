@@ -74,7 +74,8 @@ interface AccordionDemoProps {
 
 export const imageAccordionDefinition = defineComponent<AccordionDemoProps>({
   id: 'image-accordion',
-  name: 'Galeria em sanfona',
+  name: 'Galeria sanfona',
+  term: 'Image accordion',
   description:
     'Fotos lado a lado em faixas: a aberta ocupa quase toda a largura e mostra título e texto, as outras viram tiras com o nome na vertical. Abre ao passar o mouse, com o foco do teclado, com clique ou com as setas. Em espaços estreitos, as faixas ficam empilhadas e abrem para baixo.',
   category: 'media',

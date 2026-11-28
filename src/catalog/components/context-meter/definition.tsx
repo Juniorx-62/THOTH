@@ -14,6 +14,7 @@ interface ContextMeterDemoProps {
 export const contextMeterDefinition = defineComponent<ContextMeterDemoProps>({
   id: 'context-meter',
   name: 'Medidor de uso',
+  term: 'Context meter',
   description: 'Barra em segmentos que mostra quanto de um limite já foi usado (conversa, armazenamento, cota) e muda de cor perto do fim, sempre com o estado escrito.',
   category: 'data-display',
   tags: ['medidor', 'uso', 'cota', 'limite', 'contexto', 'meter', 'usage', 'tokens'],

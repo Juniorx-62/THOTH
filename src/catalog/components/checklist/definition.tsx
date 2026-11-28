@@ -41,7 +41,8 @@ function ChecklistKeyed({ title, doneCount, showProgress, doneLast, disabled }: 
 
 export const checklistDefinition = defineComponent<ChecklistDemoProps>({
   id: 'checklist',
-  name: 'Lista de tarefas com progresso',
+  name: 'Lista de verificação',
+  term: 'Checklist',
   description: 'Lista de itens marcáveis com barra e contagem de progresso. Serve para primeiros passos, tarefas e requisitos, e pode levar os itens concluídos para o fim.',
   category: 'checkboxes',
   tags: ['tarefas', 'lista', 'progresso', 'checklist', 'to-do', 'primeiros passos'],

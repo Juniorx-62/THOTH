@@ -32,8 +32,9 @@ function SlideConfirmDemo({ label, doneLabel, threshold, size, tone, disabled }:
 export const slideConfirmDefinition = defineComponent<SlideConfirmDemoProps>({
   id: 'slide-confirm',
   name: 'Deslizar para confirmar',
+  term: 'Slide to confirm',
   description: 'Barra com alça que a pessoa arrasta até o fim para confirmar uma ação que não pode acontecer por engano, como pagar, apagar ou enviar. Também funciona só com o teclado.',
-  category: 'inputs',
+  category: 'buttons',
   tags: ['deslizar', 'confirmar', 'arrastar', 'pagamento', 'segurança', 'slide to confirm', 'swipe'],
   addedAt: '2026-11-26T10:00:00Z',
   files: [{ name: 'SlideConfirm.tsx', path: 'components/slide-confirm/SlideConfirm.tsx' }],

@@ -52,7 +52,7 @@ const sections: LayoutDefinition[] = [
     name: 'Seções de destaque',
     description:
       'O primeiro bloco de um site em três variações: texto ao lado de uma janela do produto que alterna as telas sozinha, título com uma palavra que troca e um modelo que acompanha, e reserva sobre uma foto em tela cheia com busca de datas.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['hero', 'destaque', 'primeira dobra', 'janela do produto', 'palavra que troca', 'reserva', 'cadastro por e-mail'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · texto e janela em 2 colunas a partir de 1024 px · cartão de reserva de 400 px a partir de 896 px · empilhado no celular',
@@ -70,7 +70,7 @@ const sections: LayoutDefinition[] = [
     name: 'Seções de recursos',
     description:
       'Recursos de um produto em três variações: abas que avançam sozinhas com barra de tempo, lista em sanfona com uma prévia que acompanha o item aberto e uma grade de seis células com pequenas interfaces que funcionam.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['recursos', 'funcionalidades', 'abas automáticas', 'sanfona', 'prévia', 'grade'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · abas e painel em 2 colunas a partir de 896 px · lista e prévia em 2 colunas a partir de 768 px · grade de 3, 2 ou 1 coluna',
@@ -88,7 +88,7 @@ const sections: LayoutDefinition[] = [
     name: 'Blocos bento animados',
     description:
       'Três grades bento de blocos animados (produto de IA, operações e colaboração), em que cada bloco mostra um recurso em movimento: texto que se escreve, ponteiro que assenta, globo com conexões, cursores de várias pessoas e um cronômetro que funciona.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['bento', 'blocos animados', 'recursos', 'mosaico', 'ia', 'operações', 'colaboração'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · 6 colunas a partir de 1024 px (blocos de 2, 3 e 4 colunas) · 2 colunas de 672 a 1023 px · 1 coluna no celular',
@@ -107,7 +107,7 @@ const sections: LayoutDefinition[] = [
     name: 'Prova social',
     description:
       'Depoimentos e avaliações em três variações: histórias de clientes em abas com três resultados, um mural de depoimentos em colunas que rolam e avaliações de produto com nota, distribuição das estrelas e filtros.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['depoimentos', 'avaliações', 'prova social', 'casos de clientes', 'mural', 'filtros'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · história em 2 colunas a partir de 896 px · mural em 3, 2 ou 1 coluna · resumo das avaliações de 280 px a partir de 896 px',
@@ -125,7 +125,7 @@ const sections: LayoutDefinition[] = [
     name: 'Logos de clientes',
     description:
       'Logos de clientes em três variações: uma faixa cujos espaços trocam de cliente, uma grade de linhas finas que revela o resultado de cada cliente e selos de certificação com o detalhe da auditoria.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['logos', 'clientes', 'prova social', 'certificações', 'selos', 'grade'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · faixa de 5 espaços (3 no celular) · grade de 4, 3 ou 2 colunas · selos em linha que quebra',
@@ -143,7 +143,7 @@ const sections: LayoutDefinition[] = [
     name: 'Números em destaque',
     description:
       'Números de uma empresa em três variações: um contador ao vivo com dígitos que rolam sobre três indicadores com fonte, uma calculadora de receita com controles deslizantes e um gráfico de waffle com legenda que destaca cada parte.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['estatísticas', 'números', 'contador', 'calculadora', 'waffle', 'indicadores'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · indicadores em 3 colunas (1 no celular) · calculadora em 2 colunas a partir de 896 px · waffle de 10 × 10 ao lado da legenda a partir de 768 px',
@@ -161,7 +161,7 @@ const sections: LayoutDefinition[] = [
     name: 'Chamadas para ação',
     description:
       'O bloco que pede o próximo passo, em três variações: instalação para desenvolvedores com o comando de cada gerenciador de pacotes, um cartão de cadastro por e-mail e um painel dividido com faixas de etiquetas que andam.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['chamada para ação', 'cta', 'cadastro', 'instalação', 'terminal', 'etiquetas'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · painel dividido em 2 colunas a partir de 896 px · cartão de até 448 px',
@@ -179,7 +179,7 @@ const sections: LayoutDefinition[] = [
     name: 'Barras de navegação',
     description:
       'Navegação de site em três variações: menu amplo com painéis de links, ícones e um destaque, barra que vira uma pílula ao rolar e marca a seção lida, e uma doca de ícones que crescem perto do ponteiro.',
-    category: 'Marketing',
+    category: 'Cabeçalho, rodapé e captação',
     tags: ['navegação', 'menu', 'mega menu', 'barra fixa', 'seção atual', 'doca'],
     addedAt: ADDED_BATCH_8,
     grid: 'Barra de 56 px · painel do menu de até 768 px · pílula centralizada ao rolar · menu em tela cheia abaixo de 768 px',
@@ -197,7 +197,7 @@ const sections: LayoutDefinition[] = [
     name: 'Rodapés',
     description:
       'Rodapés em três variações: mapa do site com newsletter, situação dos sistemas e idioma, uma linha só com um sublinhado que desliza entre os links, e uma chamada em faixa larga com colunas e a marca em tamanho grande.',
-    category: 'Marketing',
+    category: 'Cabeçalho, rodapé e captação',
     tags: ['rodapé', 'mapa do site', 'newsletter', 'idioma', 'situação dos sistemas', 'links'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · marca e 4 colunas de links (2 no celular) · uma linha que quebra em duas no celular',
@@ -215,7 +215,7 @@ const sections: LayoutDefinition[] = [
     name: 'Avisos e faixas',
     description:
       'Avisos de site em três variações: faixa de anúncio que pode ser dispensada, com contagem regressiva, cartão de evento com a data em destaque, foto do local e inscrição, e o painel de cookies com preferências por categoria.',
-    category: 'Marketing',
+    category: 'Cabeçalho, rodapé e captação',
     tags: ['anúncio', 'faixa', 'evento', 'cookies', 'consentimento', 'LGPD'],
     addedAt: ADDED_BATCH_8,
     grid: 'Faixa de 40 px na largura toda · cartão de evento em 2 colunas a partir de 768 px · painel de cookies de até 448 px no canto',
@@ -233,7 +233,7 @@ const sections: LayoutDefinition[] = [
     name: 'Inscrição na newsletter',
     description:
       'Inscrição em newsletter em três variações: formulário ao lado das últimas edições (que abrem numa janela), uma faixa compacta com o número de leitores que rola ao assinar e uma carta que se endereça enquanto a pessoa digita.',
-    category: 'Marketing',
+    category: 'Cabeçalho, rodapé e captação',
     tags: ['newsletter', 'inscrição', 'e-mail', 'edições', 'formulário'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1024 px · formulário e edições em 2 colunas a partir de 768 px · faixa em uma linha a partir de 672 px · carta ao lado do formulário a partir de 896 px',
@@ -251,7 +251,7 @@ const sections: LayoutDefinition[] = [
     name: 'Lista de espera',
     description:
       'Lista de espera em três variações: fila ao vivo com a posição de quem entrou e convites que fazem subir, cadastro no centro com colunas de recursos rolando ao fundo e uma lista para criadores com área de atuação e depoimento.',
-    category: 'Marketing',
+    category: 'Cabeçalho, rodapé e captação',
     tags: ['lista de espera', 'pré-lançamento', 'fila', 'convites', 'cadastro'],
     addedAt: ADDED_BATCH_8,
     grid: 'Coluna centralizada de até 448 px · colunas ao fundo em 3, 2 ou 1 · formulário e depoimento em 2 colunas a partir de 768 px',
@@ -269,7 +269,7 @@ const sections: LayoutDefinition[] = [
     name: 'Perguntas frequentes',
     description:
       'Perguntas frequentes em três variações: busca com temas e contagem de respostas, duas colunas com o título fixo ao lado e um canal de contato, e as respostas em forma de conversa.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['perguntas frequentes', 'faq', 'busca', 'sanfona', 'conversa', 'ajuda'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1024 px · título fixo de 320 px a partir de 896 px · conversa em coluna de até 672 px',
@@ -287,7 +287,7 @@ const sections: LayoutDefinition[] = [
     name: 'Como funciona',
     description:
       'O passo a passo de um serviço em três variações: três passos ligados por um traço que se desenha, etapas com lista de tarefas e painel de detalhes, e uma trilha da primeira semana que mostra o que cada dia entrega.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['como funciona', 'passos', 'etapas', 'processo', 'primeira semana'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · passos em 3 colunas a partir de 768 px · etapas e painel em 2 colunas a partir de 896 px · trilha de 5 dias com rolagem no celular',
@@ -305,7 +305,7 @@ const sections: LayoutDefinition[] = [
     name: 'Comparações',
     description:
       'Comparações em três variações: nós contra as alternativas, com marcas de incluído e a opção de ver só as diferenças, a soma das ferramentas que a empresa paga hoje contra um plano só, e um antes e depois para arrastar.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['comparação', 'concorrentes', 'economia', 'antes e depois', 'tabela'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1024 px · tabela com rolagem própria no celular · soma e resultado em 2 colunas a partir de 768 px',
@@ -323,7 +323,7 @@ const sections: LayoutDefinition[] = [
     name: 'Integrações',
     description:
       'Integrações de um produto em três variações: diretório por categoria com busca e conexão em um clique, sincronização de campos entre sistemas com progresso e resultado, e a API com exemplos em três linguagens e uma requisição de teste.',
-    category: 'Marketing',
+    category: 'Páginas de apresentação',
     tags: ['integrações', 'diretório', 'api', 'sincronização', 'desenvolvedores'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · categorias em 3, 2 ou 1 coluna · tabela de campos com rolagem própria no celular · código e resposta em 2 colunas a partir de 1024 px',
@@ -341,7 +341,7 @@ const sections: LayoutDefinition[] = [
     name: 'Vitrine de projetos',
     description:
       'Portfólio em três variações: projetos com filtro por tipo e detalhes numa janela, índice de casos com uma prévia fixa que acompanha o item, e um carrossel de casos com setas e pontos.',
-    category: 'Marketing',
+    category: 'Institucional',
     tags: ['portfólio', 'projetos', 'casos', 'vitrine', 'carrossel', 'filtros'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · projetos em 3, 2 ou 1 coluna · índice e prévia em 2 colunas a partir de 896 px · carrossel de 3, 2 ou 1 cartão',
@@ -359,7 +359,7 @@ const sections: LayoutDefinition[] = [
     name: 'Galeria de fotos',
     description:
       'Galerias em três variações: grade que abre cada foto num visualizador com anterior, próxima e teclado, mosaico com filtros que se reorganiza com animação e uma faixa de filme de um ensaio com régua de progresso.',
-    category: 'Marketing',
+    category: 'Institucional',
     tags: ['galeria', 'fotos', 'visualizador', 'mosaico', 'filtros', 'faixa de filme'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1152 px · grade de 3, 2 ou 1 coluna · mosaico em 3, 2 ou 1 coluna · faixa com quadros de 80% da largura',
@@ -377,7 +377,7 @@ const sections: LayoutDefinition[] = [
     name: 'Download do aplicativo',
     description:
       'Download de aplicativo em três variações: instalador por sistema com versão, tamanho e código de verificação, aplicativo de celular com nota e link por SMS, e um pacote de materiais em que se escolhem os arquivos.',
-    category: 'Marketing',
+    category: 'Cabeçalho, rodapé e captação',
     tags: ['download', 'aplicativo', 'instalador', 'celular', 'materiais', 'sistema operacional'],
     addedAt: ADDED_BATCH_8,
     grid: 'Até 1024 px · instalador e requisitos em 2 colunas a partir de 768 px · celular ao lado do texto a partir de 768 px · lista de arquivos em coluna de até 672 px',
@@ -593,7 +593,7 @@ const sections: LayoutDefinition[] = [
     name: 'Cartões de perfil',
     description:
       'Perfis em três variações: cartão de criador com números, Seguir e abas de links, currículo com linha do tempo filtrada por habilidade e uma grade da equipe com a situação de cada pessoa.',
-    category: 'Perfil',
+    category: 'Conta e configurações',
     tags: ['perfil', 'cartão', 'criador', 'currículo', 'equipe', 'situação'],
     addedAt: ADDED_BATCH_8,
     grid: 'Cartão de até 448 px · currículo de até 768 px · grade de 4, 3 ou 2 colunas',

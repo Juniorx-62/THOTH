@@ -120,11 +120,11 @@ TanStack Start, com file routes em `src/routes` (`routeTree.gen.ts` é gerado au
 | `index.tsx` | `/` | Início: o que é o THOTH, como funciona, vitrine ao vivo e o espaço pessoal |
 | `components/index.tsx`, `components/$componentId.tsx` | `/components`, `/components/:id` | `?category=&q=` validados |
 | `kit/index.tsx`, `kit/$kitId.tsx` | `/kit`, `/kit/:id` | Kit HTML; `?group=&q=` |
-| `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | Área de testes; `?props=` guarda as propriedades alteradas e `?w=&h=` o tamanho da prévia, então o link reabre a mesma configuração. O inspetor fica em `src/features/inspector/` |
+| `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | Área de testes, aba Propriedades (as abas ficam em `features/code-playground/TestAreaModes.tsx`); `?props=` guarda as propriedades alteradas e `?w=&h=` o tamanho da prévia, então o link reabre a mesma configuração. O inspetor fica em `src/features/inspector/` |
 | `animations/index.tsx`, `animations/$animationId.tsx` | `/animations` | `?category=` |
 | `design-system.tsx` | `/design-system` | `?tab=colors\|typography\|spacing\|appearance` |
 | `layouts/index.tsx`, `layouts/$layoutId.tsx` | `/layouts` | |
-| `code.tsx` + `code.lazy.tsx` | `/code` | `?component=` / `?kit=` / `?example=` / `?new=1`; o editor fica no chunk lazy |
+| `code.tsx` + `code.lazy.tsx` | `/code` | Segunda aba da Área de testes (ADR 0021). `?component=` (com `?props=`) / `?kit=` / `?example=` / `?new=1`; o editor fica no chunk lazy |
 | `inspiration.tsx` | `/inspiration` | `?ref=` abre o drawer; `?new=1` abre o formulário |
 | `favorites.tsx`, `settings.tsx` | | |
 

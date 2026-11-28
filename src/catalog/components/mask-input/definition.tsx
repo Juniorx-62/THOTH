@@ -51,6 +51,7 @@ function MaskDemo({ mask, value, validate, showValues, required, disabled }: Mas
 export const maskInputDefinition = defineComponent<MaskDemoProps>({
   id: 'mask-input',
   name: 'Campo com máscara',
+  term: 'Masked input',
   description:
     'Campo que formata enquanto você digita: CPF, CNPJ, CEP, telefone, cartão, data e placa de carro. Entrega o valor só com os caracteres e o valor formatado, e pode conferir os dígitos do CPF e do CNPJ.',
   category: 'inputs',

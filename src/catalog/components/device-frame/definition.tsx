@@ -174,6 +174,7 @@ interface FrameDemoProps {
 export const deviceFrameDefinition = defineComponent<FrameDemoProps>({
   id: 'device-frame',
   name: 'Moldura de dispositivo',
+  term: 'Device frame',
   description: 'Coloca uma tela dentro de uma janela de navegador ou de um celular, para apresentar capturas de tela ou conteúdo ao vivo. O conteúdo é montado no tamanho real e reduzido para caber em qualquer largura.',
   category: 'layout',
   tags: ['moldura', 'navegador', 'celular', 'vitrine', 'captura de tela', 'apresentação', 'mockup', 'device frame'],

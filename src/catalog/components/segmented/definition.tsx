@@ -41,6 +41,7 @@ const sets = {
 export const segmentedDefinition = defineComponent<SegmentedDemoProps>({
   id: 'segmented-control',
   name: 'Controle segmentado',
+  term: 'Segmented control',
   description: 'Escolha uma entre poucas opções que valem na hora, como período, modo de visualização ou filtro com contagem. O destaque desliza até a opção escolhida.',
   category: 'radio-groups',
   tags: ['alternador', 'filtro', 'período', 'modo de visualização', 'teclado', 'radiogroup'],
@@ -124,6 +125,7 @@ const wizard = [
 export const stepperDefinition = defineComponent<StepperDemoProps>({
   id: 'stepper',
   name: 'Etapas',
+  term: 'Stepper',
   description: 'Mostra em que ponto a pessoa está num processo de várias etapas, na horizontal ou na vertical. Marca as etapas concluídas, a atual, as com erro e as opcionais.',
   category: 'navigation',
   tags: ['assistente', 'passo a passo', 'progresso', 'primeiros passos', 'finalizar compra', 'stepper', 'wizard'],

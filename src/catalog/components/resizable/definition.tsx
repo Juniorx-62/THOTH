@@ -200,6 +200,7 @@ function ResizableDemoPanels({ direction, count, handle, collapsible, showSizes,
 export const resizableDefinition = defineComponent<ResizableDemoProps>({
   id: 'resizable',
   name: 'Painéis redimensionáveis',
+  term: 'Resizable panels',
   description:
     'Dois ou três painéis lado a lado ou empilhados, com divisórias que você arrasta para mudar o tamanho. Cada painel tem tamanho mínimo e máximo, pode ser recolhido com dois cliques e as divisórias também respondem às setas do teclado.',
   category: 'layout',

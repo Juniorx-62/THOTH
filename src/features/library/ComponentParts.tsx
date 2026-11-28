@@ -170,6 +170,7 @@ export function PropsPanel({
   onReset,
   changedCount,
   className,
+  hideTitle = false,
 }: {
   controls: ControlSchema<Record<string, unknown>>
   props: Record<string, unknown>
@@ -177,12 +178,14 @@ export function PropsPanel({
   onReset: () => void
   changedCount: number
   className?: string
+  /** A tab above already names the panel (Área de testes): the heading stays for screen readers only. */
+  hideTitle?: boolean
 }) {
   return (
     <div className={cn('flex flex-col', className)}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-medium text-fg">Propriedades</h2>
+          <h2 className={cn('text-sm font-medium text-fg', hideTitle && 'sr-only')}>Propriedades</h2>
           {changedCount > 0 && <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterada' : 'alteradas'}</Badge>}
         </div>
         <Button variant="ghost" size="sm" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} onClick={onReset} disabled={changedCount === 0}>

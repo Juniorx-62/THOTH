@@ -9,7 +9,6 @@ import { FallingWords } from '../interactive/FallingWords'
 import { WarpText } from '../interactive/WarpText'
 import { AsciiText } from '../interactive/AsciiText'
 import { OutlineLetters } from '../interactive/OutlineLetters'
-import { PhotoHeading } from '../interactive/PhotoHeading'
 import { VelocityMarquee } from '../interactive/VelocityMarquee'
 import { CurvedText } from '../interactive/CurvedText'
 import { TextTrail } from '../interactive/TextTrail'
@@ -42,9 +41,10 @@ const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const glitchText = defineAnimation({
   id: 'glitch-text',
   name: 'Texto com falha',
+  term: 'Glitch text',
   description:
     'De tempos em tempos, faixas do texto saltam para os lados em duas cores, como um sinal de TV com interferência, e voltam ao lugar. Com o mouse em cima, as falhas ficam mais frequentes. Use num título só, nunca em texto corrido; com movimento reduzido, o texto fica parado.',
-  category: 'text',
+  category: 'text-style',
   tags: ['glitch', 'falha', 'interferência', 'título', 'clip-path', 'css'],
   addedAt: ADDED,
   engine: 'css',
@@ -139,10 +139,11 @@ const circularProps = (p: AnimationParams) => ({
 
 export const circularText = defineAnimation({
   id: 'circular-text',
-  name: 'Texto em círculo',
+  name: 'Texto circular',
+  term: 'Circular text',
   description:
     'Um texto em volta de um círculo que gira devagar, como um selo. Com o mouse em cima ele acelera, desacelera ou para; dá também para girar com a mão, e ele embala antes de voltar ao ritmo. Bom para selos de “role para baixo”, ofertas e assinaturas em páginas de apresentação.',
-  category: 'text',
+  category: 'text-style',
   tags: ['círculo', 'selo', 'girar', 'arrastar', 'badge', 'circular text'],
   addedAt: ADDED,
   engine: 'motion',
@@ -184,10 +185,11 @@ export const circularText = defineAnimation({
 
 export const gradientText = defineAnimation({
   id: 'gradient-text',
-  name: 'Texto com degradê em movimento',
+  name: 'Texto em degradê',
+  term: 'Gradient text',
   description:
     'As cores do tema correm devagar por dentro das letras, num degradê que vai e volta. Use num título ou numa palavra de destaque por tela; com movimento reduzido, o degradê fica parado.',
-  category: 'text',
+  category: 'text-style',
   tags: ['degradê', 'gradiente', 'título', 'destaque', 'background-clip', 'css', 'gradient text'],
   addedAt: ADDED,
   engine: 'css',
@@ -234,10 +236,11 @@ export const gradientText = defineAnimation({
 
 export const strokeText = defineAnimation({
   id: 'stroke-text',
-  name: 'Letras desenhadas a traço',
+  name: 'Texto em traço',
+  term: 'Stroke text',
   description:
     'O contorno das letras é desenhado como se fosse à caneta e, em seguida, a cor preenche o título. Bom para a abertura de uma página; com movimento reduzido, o título aparece pronto.',
-  category: 'text',
+  category: 'text-style',
   tags: ['contorno', 'traço', 'desenhar', 'svg', 'stroke-dashoffset', 'título', 'css'],
   addedAt: ADDED,
   engine: 'css',
@@ -289,7 +292,8 @@ const focusWordsSource = lazySource(() => import('../interactive/FocusWords.tsx?
 
 export const focusWords = defineAnimation({
   id: 'focus-words',
-  name: 'Foco que percorre as palavras',
+  name: 'Foco nas palavras',
+  term: 'Focus words',
   description:
     'As palavras ficam desfocadas e uma moldura de quatro cantos passa de uma para a outra, trazendo cada uma para o foco. Ela passa sozinha e, com o mouse em cima, o foco segue o mouse. Bom para um título que diz várias ideias em sequência.',
   category: 'text',
@@ -322,7 +326,8 @@ const splitFlapSource = lazySource(() => import('../interactive/SplitFlap.tsx?ra
 
 export const splitFlap = defineAnimation({
   id: 'split-flap',
-  name: 'Painel de letras que viram',
+  name: 'Painel de letras',
+  term: 'Split-flap display',
   description:
     'Um painel de estação com placas de duas metades: a de cima dobra para baixo e a de baixo cai com o caractere seguinte. Mostra a hora de Brasília ao vivo, com segundos, e só viram os dígitos que mudam. Desligando a hora, ele roda frases como um painel de embarque. O leitor de tela recebe a hora a cada minuto, não a cada segundo.',
   category: 'text',
@@ -359,10 +364,11 @@ const depthTextSource = lazySource(() => import('../interactive/DepthText.tsx?ra
 
 export const depthText = defineAnimation({
   id: 'depth-text',
-  name: 'Texto com profundidade',
+  name: 'Texto em profundidade',
+  term: 'Depth text',
   description:
     'A palavra ganha volume com cópias empilhadas em 3D atrás dela, e o bloco inteiro se inclina na direção do mouse, com efeito de mola. Bom para uma palavra de destaque numa abertura.',
-  category: 'text',
+  category: 'text-style',
   tags: ['3d', 'relevo', 'extrusão', 'perspectiva', 'título', 'mola'],
   addedAt: ADDED,
   engine: 'motion',
@@ -390,9 +396,10 @@ const echoTextSource = lazySource(() => import('../interactive/EchoText.tsx?raw'
 export const echoText = defineAnimation({
   id: 'echo-text',
   name: 'Texto com eco',
+  term: 'Echo text',
   description:
     'Cópias fantasmas seguem a palavra com atraso, cada uma um pouco mais apagada. Sem o mouse, os ecos desenham um oito devagar; com o mouse em cima, a palavra se inclina para ele e os ecos vão atrás.',
-  category: 'text',
+  category: 'text-style',
   tags: ['eco', 'rastro', 'cópias', 'cursor', 'título'],
   addedAt: ADDED,
   engine: 'motion',
@@ -422,7 +429,8 @@ const foldRun = (p: AnimationParams) => p.delay + p.duration + Number(p.stagger)
 
 export const foldText = defineAnimation({
   id: 'fold-text',
-  name: 'Texto que se desdobra',
+  name: 'Texto dobrável',
+  term: 'Fold text',
   description:
     'Cada letra se abre a partir da base, como papel dobrado que se desdobra, uma depois da outra, com uma sombra que some ao abrir. Bom para a entrada de um título.',
   category: 'text',
@@ -458,9 +466,10 @@ const fuzzyTextSource = lazySource(() => import('../interactive/FuzzyText.tsx?ra
 export const fuzzyText = defineAnimation({
   id: 'fuzzy-text',
   name: 'Texto trêmulo',
+  term: 'Fuzzy text',
   description:
     'O texto treme em faixas finas que escorregam para os lados, como um sinal fraco de TV, e treme mais com o mouse em cima. Desenhado num canvas, na cor do tema. Use num título só; com movimento reduzido, fica parado.',
-  category: 'text',
+  category: 'text-style',
   tags: ['canvas', 'tremer', 'sinal', 'ruído', 'glitch', 'título'],
   addedAt: ADDED,
   engine: 'motion',
@@ -491,7 +500,8 @@ const shuffleRun = (p: AnimationParams) => p.duration + Number(p.stagger) * Math
 
 export const letterShuffle = defineAnimation({
   id: 'letter-shuffle',
-  name: 'Letras em roleta',
+  name: 'Roleta de letras',
+  term: 'Letter shuffle',
   description:
     'Cada letra vira um pequeno rolo que passa por letras ao acaso e para na certa, como uma máquina de sorteio, uma depois da outra. Toca de novo com o mouse em cima. Bom para títulos curtos, sorteios e promoções.',
   category: 'text',
@@ -527,9 +537,10 @@ const particleTextSource = lazySource(() => import('../interactive/ParticleText.
 export const particleText = defineAnimation({
   id: 'particle-text',
   name: 'Texto de partículas',
+  term: 'Particle text',
   description:
     'O texto se forma com pontos que chegam de todos os lados e se encaixam com efeito de mola. O mouse afasta os pontos e um clique os espalha; eles sempre voltam ao lugar. Desenhado num canvas, nas cores do tema.',
-  category: 'text',
+  category: 'text-style',
   tags: ['partículas', 'canvas', 'pontos', 'cursor', 'mola', 'título'],
   addedAt: ADDED,
   engine: 'motion',
@@ -558,10 +569,11 @@ const curvedTextSource = lazySource(() => import('../interactive/CurvedText.tsx?
 
 export const curvedText = defineAnimation({
   id: 'curved-text',
-  name: 'Texto que corre por uma curva',
+  name: 'Texto em curva',
+  term: 'Curved text',
   description:
     'Uma frase corre sem parar ao longo de uma curva, com as letras dobrando junto com ela, e desacelera com o mouse em cima. Bom para faixas de anúncio e chamadas em páginas de apresentação. Para fotos ou cartões numa curva, use o Letreiro que corre por uma curva.',
-  category: 'text',
+  category: 'text-style',
   tags: ['letreiro', 'curva', 'textPath', 'svg', 'faixa', 'marquee', 'curved loop'],
   addedAt: ADDED,
   engine: 'motion',
@@ -606,10 +618,11 @@ const textTrailSource = lazySource(() => import('../interactive/TextTrail.tsx?ra
 
 export const textTrail = defineAnimation({
   id: 'text-trail',
-  name: 'Corrente de letras',
+  name: 'Rastro de letras',
+  term: 'Text trail',
   description:
     'Enquanto o mouse passa pela área, as letras de uma palavra seguem o cursor como uma corrente, ou cópias da palavra ficam carimbadas no caminho e somem. É decoração: some no toque e com movimento reduzido.',
-  category: 'text',
+  category: 'text-style',
   tags: ['cursor', 'rastro', 'trilha', 'letras', 'corrente', 'text cursor'],
   addedAt: ADDED,
   engine: 'motion',
@@ -642,7 +655,8 @@ const velocityMarqueeSource = lazySource(() => import('../interactive/VelocityMa
 
 export const velocityMarquee = defineAnimation({
   id: 'velocity-marquee',
-  name: 'Faixas que aceleram com a rolagem',
+  name: 'Letreiro com velocidade',
+  term: 'Velocity marquee',
   description:
     'Faixas de texto correm para os lados, cada uma num sentido, e aceleram enquanto você rola; rolando para cima, elas viram de sentido. O efeito acompanha a rolagem da própria caixa do exemplo. Com movimento reduzido, as faixas ficam paradas.',
   category: 'scroll',
@@ -665,52 +679,17 @@ export const velocityMarquee = defineAnimation({
   reference: { label: 'React Bits: Scroll Velocity', url: 'https://reactbits.dev/text-animations/scroll-velocity' },
 })
 
-/* ----------------------------------------------------------- Photo heading */
-
-const photoHeadingSource = lazySource(() => import('../interactive/PhotoHeading.tsx?raw'))
-const photoRun = (p: AnimationParams) => 800 + Number(p.stagger) * Math.max(0, String(p.text).split(/\s+/).length - 1)
-
-export const photoHeading = defineAnimation({
-  id: 'photo-heading',
-  name: 'Título com foto nas letras',
-  description:
-    'Uma foto aparece por dentro das letras do título; as palavras sobem uma de cada vez e a foto desliza sob elas com o mouse. O título continua sendo texto de verdade. Bom para destinos, coleções e capas.',
-  category: 'text',
-  tags: ['foto', 'background-clip', 'título', 'máscara', 'paralaxe', 'masked heading'],
-  addedAt: ADDED,
-  engine: 'motion',
-  trigger: 'timeline',
-  gestures: ['hover'],
-  defaults: { duration: 0, delay: 0, easing: 'emphasized', text: 'Rumo ao horizonte', parallax: 24, stagger: 90 },
-  settings: [],
-  cycle: photoRun,
-  controls: {
-    text: { type: 'text', label: 'Texto' },
-    parallax: { type: 'number', label: 'Deslize da foto', min: 0, max: 80, unit: 'px' },
-    stagger: { type: 'number', label: 'Intervalo por palavra', min: 0, max: 300, step: 10, unit: 'ms' },
-  },
-  ...withRepeat(
-    fromFile({
-      source: photoHeadingSource,
-      Component: PhotoHeading,
-      props: (p) => ({ text: String(p.text), parallax: Number(p.parallax), stagger: Number(p.stagger) / 1000 }),
-    }),
-    photoRun,
-    1500,
-  ),
-  reference: { label: 'React Bits: Masked Heading', url: 'https://reactbits.dev/text-animations/masked-heading' },
-})
-
 /* -------------------------------------------------------------- ASCII text */
 
 const asciiTextSource = lazySource(() => import('../interactive/AsciiText.tsx?raw'))
 
 export const asciiText = defineAnimation({
   id: 'ascii-text',
-  name: 'Texto em ASCII',
+  name: 'Texto ASCII',
+  term: 'ASCII text',
   description:
     'Uma palavra desenhada com caracteres, como arte ASCII, que ondula devagar; sob o mouse, os caracteres se embaralham e acendem na cor de destaque. Desenhado num canvas, nas cores do tema. Bom para páginas com ar técnico.',
-  category: 'text',
+  category: 'text-style',
   tags: ['ascii', 'canvas', 'caracteres', 'onda', 'terminal', 'título'],
   addedAt: ADDED,
   engine: 'motion',
@@ -739,10 +718,11 @@ const outlineLettersSource = lazySource(() => import('../interactive/OutlineLett
 
 export const outlineLetters = defineAnimation({
   id: 'outline-letters',
-  name: 'Letras que viram contorno',
+  name: 'Letras vazadas',
+  term: 'Outline letters',
   description:
     'Perto do mouse, as letras perdem o preenchimento e mostram o contorno tracejado, como numa ferramenta de design que revela os vetores por trás do texto. Bom para marcas e páginas de produto para designers.',
-  category: 'text',
+  category: 'text-style',
   tags: ['contorno', 'vetor', 'svg', 'máscara', 'cursor', 'tech text'],
   addedAt: ADDED,
   engine: 'motion',
@@ -768,10 +748,11 @@ const warpTextSource = lazySource(() => import('../interactive/WarpText.tsx?raw'
 
 export const warpText = defineAnimation({
   id: 'warp-text',
-  name: 'Texto que entorta sob o cursor',
+  name: 'Texto deformável',
+  term: 'Warp text',
   description:
     'O texto se curva como vidro sob o mouse: uma lente que segue o cursor amplia as letras, que também ondulam de leve quando paradas. Feito com WebGL puro, sem bibliotecas; sem WebGL ou com movimento reduzido, aparece o texto comum.',
-  category: 'text',
+  category: 'text-style',
   tags: ['webgl', 'shader', 'lente', 'vidro', 'distorção', 'cursor', 'warp'],
   addedAt: ADDED,
   engine: 'motion',
@@ -801,7 +782,8 @@ const fallingWordsSource = lazySource(() => import('../interactive/FallingWords.
 
 export const fallingWords = defineAnimation({
   id: 'falling-words',
-  name: 'Palavras que caem',
+  name: 'Palavras caindo',
+  term: 'Falling text',
   description:
     'Um clique derruba as palavras da frase, que caem, quicam e se empilham no fundo da caixa. Depois você pega uma palavra, arrasta e solta para jogá-la de um lado para o outro: ela guarda a velocidade da sua mão, gira, bate nas paredes e volta a cair na pilha. Outro clique as devolve ao lugar. Física feita à mão, sem bibliotecas. Bom para um momento divertido numa página, nunca para texto que a pessoa precisa ler.',
   category: 'text',

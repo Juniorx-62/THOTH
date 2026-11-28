@@ -182,7 +182,7 @@ export function WheelColumn({ options, value, onValueChange, label, size = 'md',
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : 0}
       onKeyDown={disabled ? undefined : onKeyDown}
-      className={`relative rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring ${className}`}
+      className={`relative rounded-lg focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring ${className}`}
       style={{ height: row * VISIBLE }}
     >
       {/* Rows fade out towards the edges, whatever the background behind the picker. */}

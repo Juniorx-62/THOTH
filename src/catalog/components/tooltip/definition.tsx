@@ -21,8 +21,9 @@ interface TooltipDemoProps {
 export const tooltipDefinition = defineComponent<TooltipDemoProps>({
   id: 'tooltip',
   name: 'Dica',
+  term: 'Tooltip',
   description: 'Texto curto que explica um controle quando o mouse passa por cima ou o teclado chega nele, com atalho opcional. Muda de lado se faltar espaço, fecha com Esc e, depois da primeira, as dicas vizinhas abrem na hora.',
-  category: 'tooltips',
+  category: 'popovers',
   tags: ['dica', 'rótulo', 'atalho', 'passar o mouse', 'barra de ferramentas', 'tooltip'],
   addedAt: '2026-11-14T10:34:00Z',
   files: [
@@ -86,6 +87,7 @@ interface PopoverDemoProps {
 export const popoverDefinition = defineComponent<PopoverDemoProps>({
   id: 'popover',
   name: 'Balão',
+  term: 'Popover',
   description: 'Painel flutuante, preso ao botão que o abre, para ajustes rápidos e pequenos formulários. Leva o foco para dentro, devolve ao fechar e, no celular, pode virar um painel que sobe da parte de baixo da tela.',
   category: 'popovers',
   tags: ['flutuante', 'painel', 'formulário', 'configurações', 'celular', 'popover', 'bottom sheet'],

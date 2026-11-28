@@ -34,6 +34,7 @@ function PullToRefreshDemo({ threshold, height, delay, showButton }: PullToRefre
 export const pullToRefreshDefinition = defineComponent<PullToRefreshDemoProps>({
   id: 'pull-to-refresh',
   name: 'Puxar para atualizar',
+  term: 'Pull to refresh',
   description: 'Área com rolagem que atualiza o conteúdo quando a pessoa puxa para baixo e solta, com um botão Atualizar que faz o mesmo para quem não usa gestos.',
   category: 'data-display',
   tags: ['puxar', 'atualizar', 'recarregar', 'gesto', 'pull to refresh', 'refresh', 'lista'],

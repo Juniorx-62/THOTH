@@ -28,7 +28,9 @@ const config: BrowseConfig<Def> = {
   facets: [{ param: 'category', label: 'Categoria', allLabel: 'Todos', select: 'single', options: componentCategories, of: (c) => c.category }],
   fields: (c) => [
     { value: c.name, weight: 4 },
-    // The name in the code, in English: "Tooltip", "DataTable".
+    // The usual English name: "Tooltip", "Speed dial".
+    { value: c.term ?? '', weight: 4 },
+    // The name in the code: "Tooltip", "DataTable".
     { value: techName(c), weight: 3 },
     { value: c.tags, weight: 2.5 },
     { value: componentCategories.find((x) => x.id === c.category)?.name ?? '', weight: 2 },
@@ -47,9 +49,8 @@ function LibraryPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Biblioteca"
         title="Componentes"
-        description="Peças prontas de interface, como botões, campos, tabelas e janelas, feitas em React (uma ferramenta muito usada para montar telas na web). Abra uma para ver a prévia ao vivo, testar as variações e copiar o código-fonte."
+        description="Botões, campos, tabelas e janelas em React. Abra uma peça para testar e copiar."
         actions={
           <Link to="/playground/$componentId" params={{ componentId: first }} className={buttonClasses('secondary', 'md')}>
             Abrir a Área de testes

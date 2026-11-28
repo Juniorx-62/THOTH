@@ -18,6 +18,7 @@ const perms = ['Ver', 'Editar', 'Publicar']
 export const checkboxDefinition = defineComponent<CheckboxDemoProps>({
   id: 'checkbox',
   name: 'Caixa de seleção',
+  term: 'Checkbox',
   description: 'Caixa de marcar com texto de apoio e um estado “parcial”, para quando só parte de um grupo está marcada. Use para opções independentes, que a pessoa pode marcar juntas.',
   category: 'checkboxes',
   tags: ['formulário', 'marcar', 'checkbox', 'parcial', 'selecionar tudo', 'indeterminado'],
@@ -99,6 +100,7 @@ const plans = [
 export const radioDefinition = defineComponent<RadioDemoProps>({
   id: 'radio-group',
   name: 'Botões de opção',
+  term: 'Radio group',
   description: 'Grupo de opções em que só uma pode ser escolhida, com uma variação em cartões para escolher planos. As setas do teclado mudam a escolha, como em qualquer formulário.',
   category: 'radio-groups',
   tags: ['formulário', 'escolha única', 'planos', 'cartões', 'radio', 'fieldset'],
@@ -150,8 +152,9 @@ interface SwitchDemoProps {
 export const switchDefinition = defineComponent<SwitchDemoProps>({
   id: 'switch',
   name: 'Interruptor',
+  term: 'Switch',
   description: 'Liga e desliga uma opção na hora, sem precisar salvar. Use em configurações; tem três tamanhos, cores por significado e o texto antes ou depois do controle.',
-  category: 'switches',
+  category: 'radio-groups',
   tags: ['ligar', 'desligar', 'alternar', 'configurações', 'toggle', 'switch'],
   addedAt: '2026-11-14T10:24:00Z',
   files: [{ name: 'Switch.tsx', path: 'components/switch/Switch.tsx' }],

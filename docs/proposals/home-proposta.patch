@@ -1,0 +1,295 @@
+--- a/src/features/dashboard/HomeHero.tsx
++++ b/src/features/dashboard/HomeHero.tsx
+@@ -1,11 +1,13 @@
+ import { Link } from '@tanstack/react-router'
+ import { useEffect, useRef, useState } from 'react'
+ import { HugeiconsIcon } from '@hugeicons/react'
+-import { Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
+-import { catalog } from '~/catalog'
++import { HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
++import { catalog, componentsInCategory } from '~/catalog'
++import { findComponentCategory } from '~/catalog/categories'
+ import { Avatar } from '~/catalog/components/avatar/Avatar'
+ import { useReducedMotionPreference } from '~/components/app/preferences'
+ import { useShell } from '~/components/app/shell-context'
++import { cn } from '~/lib/utils'
+ import { Badge, Button, buttonClasses, Kbd, Progress, Switch, useToast } from '~/components/ui'
+ 
+ /**
+@@ -14,12 +16,16 @@
+  */
+ export function HomeHero() {
+   const { setPaletteOpen } = useShell()
+-  const stats = [
+-    { to: '/components', value: catalog.components.length, label: 'componentes React' },
+-    { to: '/kit', value: catalog.kit.length, label: 'componentes HTML' },
+-    { to: '/animations', value: catalog.animations.length, label: 'animações' },
+-    { to: '/layouts', value: catalog.layouts.length, label: 'modelos de tela' },
+-  ] as const
++  // Atalhos para onde as pessoas mais vão: categorias de componentes, o HTML puro, animações e telas.
++  const shortcuts = [
++    ...(['buttons', 'inputs', 'modals', 'navigation', 'tables', 'charts'] as const).flatMap((id) => {
++      const c = findComponentCategory(id)
++      return c ? [{ key: id, label: c.name, icon: c.icon, count: componentsInCategory(id).length, to: '/components' as const, search: { category: id } }] : []
++    }),
++    { key: 'html', label: 'HTML puro', icon: HtmlFile01Icon, count: catalog.kit.length, to: '/components' as const, search: { tech: 'html' } },
++    { key: 'animations', label: 'Animações', icon: Motion02Icon, count: catalog.animations.length, to: '/animations' as const, search: {} },
++    { key: 'layouts', label: 'Modelos de tela', icon: LayoutTemplateIcon, count: catalog.layouts.length, to: '/layouts' as const, search: {} },
++  ]
+ 
+   return (
+     <section aria-labelledby="home-title" className="grid items-center gap-10 pt-4 pb-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12 lg:pt-10 lg:pb-16">
+@@ -42,16 +48,24 @@
+             <Kbd keys="mod+k" className="pointer-coarse:hidden" />
+           </button>
+         </div>
+-        <ul aria-label="O que há na biblioteca" className="m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 pt-2">
+-          {stats.map((s) => (
+-            <li key={s.to}>
+-              <Link to={s.to} className="group flex flex-col rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+-                <span className="font-display text-2xl leading-tight text-fg tabular-nums">{s.value}</span>
+-                <span className="text-xs text-fg-subtle group-hover:text-fg-muted">{s.label}</span>
+-              </Link>
+-            </li>
+-          ))}
+-        </ul>
++        <nav aria-label="Atalhos por categoria" className="flex flex-col gap-2 pt-2">
++          <span className="text-xs text-fg-subtle">Vá direto para</span>
++          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
++            {shortcuts.map((c) => (
++              <li key={c.key}>
++                <Link
++                  to={c.to}
++                  search={c.search as never}
++                  className="group inline-flex min-h-9 items-center gap-2 rounded-full border border-border-strong px-3.5 text-sm text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
++                >
++                  <HugeiconsIcon icon={c.icon} className="size-4" aria-hidden />
++                  {c.label}
++                  <span className="font-mono text-2xs text-fg-subtle tabular-nums">{c.count}</span>
++                </Link>
++              </li>
++            ))}
++          </ul>
++        </nav>
+       </div>
+       <Composition />
+     </section>
+@@ -103,6 +117,20 @@
+   return card
+ }
+ 
++/** Cores e cantos que a pessoa troca no cartão: o cartão inteiro, o brilho do cursor e os botões seguem. */
++const ACCENTS = [
++  { id: 'limao', label: 'Limão', color: '#FFF21A' },
++  { id: 'lavanda', label: 'Lavanda', color: '#B7A4FF' },
++  { id: 'laranja', label: 'Laranja', color: '#FF8A3D' },
++  { id: 'menta', label: 'Menta', color: '#4ADE9B' },
++] as const
++const SHAPES = [
++  { id: 'reto', label: 'Reto', scale: [2, 3, 4, 5, 6, 8] },
++  { id: 'padrao', label: 'Padrão', scale: null },
++  { id: 'redondo', label: 'Redondo', scale: [10, 14, 18, 22, 26, 30] },
++] as const
++const RADIUS_VARS = ['--radius-xs', '--radius-sm', '--radius-md', '--radius-lg', '--radius-xl', '--radius-2xl']
++
+ /** One working piece made with the library's own components: the switch, the progress and the toast are real. */
+ function Composition() {
+   const { toast } = useToast()
+@@ -112,6 +140,19 @@
+   const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
+   useEffect(() => () => clearInterval(timer.current), [])
+   const glowCard = useCursorGlow()
++  const [accentId, setAccentId] = useState<(typeof ACCENTS)[number]['id']>('limao')
++  const [shapeId, setShapeId] = useState<(typeof SHAPES)[number]['id']>('padrao')
++  const accent = ACCENTS.find((a) => a.id === accentId)!
++  const shape = SHAPES.find((x) => x.id === shapeId)!
++  // Só sobrescreve o que mudou: o padrão deixa o tema do site mandar.
++  const themed: Record<string, string> = {}
++  if (accentId !== 'limao') {
++    themed['--color-primary'] = accent.color
++    themed['--color-primary-hover'] = `color-mix(in oklab, ${accent.color} 82%, white)`
++    themed['--color-primary-emphasis'] = accent.color
++    themed['--color-primary-fg'] = '#171717'
++  }
++  if (shape.scale) shape.scale.forEach((px, i) => (themed[RADIUS_VARS[i]] = `${px}px`))
+ 
+   const publish = () => {
+     if (publishing) return
+@@ -133,7 +174,7 @@
+ 
+   return (
+     <figure aria-label="Exemplo ao vivo feito com componentes do THOTH" className="mx-auto w-full max-w-md min-w-0 lg:mr-0">
+-      <div ref={glowCard} className="relative isolate overflow-hidden rounded-2xl border border-border-strong bg-surface p-5 shadow-sm [--glow:0]">
++      <div ref={glowCard} style={themed} className="relative isolate overflow-hidden rounded-2xl border border-border-strong bg-surface p-5 shadow-sm [--glow:0]">
+         {/* Cursor Glow: brilho sob o mouse e anel de luz na borda, ambos decorativos. */}
+         <span
+           aria-hidden
+@@ -175,6 +216,34 @@
+           </div>
+         </div>
+       </div>
++      {/* Controles do próprio cartão: tudo o que o THOTH mostra pode ser ajustado assim nas páginas das peças. */}
++      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-fg-subtle">
++        <div role="radiogroup" aria-label="Cor do cartão" className="flex items-center gap-2">
++          <span>Cor</span>
++          {ACCENTS.map((a) => (
++            <label key={a.id} className="relative grid size-7 cursor-pointer place-items-center rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring pointer-coarse:size-10">
++              <input type="radio" name="home-accent" value={a.id} checked={a.id === accentId} onChange={() => setAccentId(a.id)} className="sr-only" />
++              <span aria-hidden className={cn('size-5 rounded-full ring-1 ring-fg/20 ring-inset transition-shadow', a.id === accentId && 'ring-2 ring-fg ring-offset-2 ring-offset-background')} style={{ backgroundColor: a.color }} />
++              <span className="sr-only">{a.label}</span>
++            </label>
++          ))}
++        </div>
++        <div role="radiogroup" aria-label="Cantos do cartão" className="flex items-center gap-1.5">
++          <span>Cantos</span>
++          {SHAPES.map((x) => (
++            <label
++              key={x.id}
++              className={cn(
++                'inline-flex h-7 cursor-pointer items-center rounded-md border px-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring pointer-coarse:h-10',
++                x.id === shapeId ? 'border-fg-subtle bg-muted text-fg' : 'border-border hover:text-fg',
++              )}
++            >
++              <input type="radio" name="home-shape" value={x.id} checked={x.id === shapeId} onChange={() => setShapeId(x.id)} className="sr-only" />
++              {x.label}
++            </label>
++          ))}
++        </div>
++      </div>
+     </figure>
+   )
+ }
+--- a/src/features/dashboard/Showcase.tsx
++++ b/src/features/dashboard/Showcase.tsx
+@@ -2,7 +2,7 @@
+ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+ import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+ import { ArrowRight02Icon, ComponentIcon, HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Notification01Icon } from '@hugeicons/core-free-icons'
+-import { catalog, getAnimation } from '~/catalog'
++import { catalog, getAnimation, getLayout } from '~/catalog'
+ import { BarChart } from '~/catalog/components/bar-chart/BarChart'
+ import { guides } from '~/catalog/guides'
+ import { getKitItem, loadKitDetail, type KitDetail } from '~/catalog/kit'
+@@ -10,7 +10,10 @@
+ import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
+ import { Badge, Button, Input, Skeleton, Switch, useToast } from '~/components/ui'
+ import { useReferences } from '~/data/stores/references'
++import { FitStage } from '~/components/preview/FitStage'
++import { LazyMount } from '~/components/preview/LazyMount'
+ import { KitFrame } from '~/features/kit/KitFrame'
++import { LayoutFrame } from '~/features/layouts/LayoutFrame'
+ import { useInView } from '~/lib/use-in-view'
+ import { cn } from '~/lib/utils'
+ 
+@@ -95,8 +98,11 @@
+           <Link to="/animations" className={cn(tileBase, 'h-full gap-4 p-5')}>
+             <TileHead icon={Motion02Icon} title="Animações" count={catalog.animations.length} unit="efeitos" />
+             {/* Live, in the theme on screen: the THOTH mascot, which follows the pointer. */}
+-            <span className="grid aspect-[16/10] w-full place-items-center overflow-hidden rounded-lg border border-border bg-construction">
+-              <AnimationStage id="thoth-mascot" />
++            {/* FitStage encolhe o mascote para caber inteiro (com as partículas) em qualquer largura do cartão. */}
++            <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-construction">
++              <FitStage mode="center" minScale={0.3} maxScale={1} className="absolute inset-0">
++                <AnimationStage id="thoth-mascot" />
++              </FitStage>
+             </span>
+             <span className="text-sm text-fg-muted">Entrada, clique, rolagem e texto, com duração e curva ajustáveis.</span>
+           </Link>
+@@ -194,6 +200,12 @@
+             <KitStage id="palette" />
+           </Tile>
+         </div>
++        {/* Uma tela inteira funcionando, não só peças soltas: o modelo de painel, ao vivo e sem foco. */}
++        <div className="md:col-span-2 xl:col-span-3">
++          <Tile title="Painel de visão geral" kind="Modelo de tela" to="/layouts/dashboard-overview" flush>
++            <LayoutStage id="dashboard-overview" />
++          </Tile>
++        </div>
+       </div>
+     </section>
+   )
+@@ -253,6 +265,20 @@
+   )
+ }
+ 
++/** Um modelo de tela montado ao vivo quando chega perto da tela; inerte, porque o cartão inteiro é um link. */
++function LayoutStage({ id }: { id: string }) {
++  const def = getLayout(id)
++  const theme = useResolvedTheme()
++  if (!def) return null
++  return (
++    <LazyMount className="aspect-[4/3] max-h-[440px] w-full self-stretch sm:aspect-[2/1]">
++      <div aria-hidden inert className="pointer-events-none size-full">
++        <LayoutFrame Component={def.Component} theme={theme} viewport="full" height={440} interactive={false} />
++      </div>
++    </LazyMount>
++  )
++}
++
+ /** A Orthos UI component, loaded only when it scrolls into view. */
+ function KitStage({ id }: { id: string }) {
+   const item = getKitItem(id)
+--- a/src/routes/index.tsx
++++ b/src/routes/index.tsx
+@@ -1,29 +1,32 @@
+-import { createFileRoute } from '@tanstack/react-router'
+-import { Page } from '~/components/app/PageHeader'
+-import { HomeHero } from '~/features/dashboard/HomeHero'
+-import { Areas, Showcase } from '~/features/dashboard/Showcase'
+-import { homeHead } from '~/features/seo/page-heads'
+-import { YourSpace } from '~/features/dashboard/YourSpace'
+-
+-export const Route = createFileRoute('/')({
+-  head: () => homeHead(),
+-  staticData: { crumb: 'Início' },
+-  component: Home,
+-})
+-
+-function Home() {
+-  // Hero, the areas, a few working pieces and what you saved. The three-step "how it works" and the
+-  // shortcut tips were removed: the hero says the same, and "?" opens the shortcuts.
+-  return (
+-    <Page>
+-      <HomeHero />
+-      <div className="flex flex-col gap-16 lg:gap-20">
+-        <Areas />
+-        <Showcase />
+-        <YourSpace />
+-      </div>
+-    </Page>
+-  )
+-}
+-
+-/* ------------------------------------------------------------ seu espaço */
++import { createFileRoute } from '@tanstack/react-router'
++import { Page } from '~/components/app/PageHeader'
++import { useHistory } from '~/data/stores/history'
++import { HomeHero } from '~/features/dashboard/HomeHero'
++import { Areas, Showcase } from '~/features/dashboard/Showcase'
++import { homeHead } from '~/features/seo/page-heads'
++import { YourSpace } from '~/features/dashboard/YourSpace'
++
++export const Route = createFileRoute('/')({
++  head: () => homeHead(),
++  staticData: { crumb: 'Início' },
++  component: Home,
++})
++
++function Home() {
++  // Hero, what you were doing (when there is a history), the areas, a few working pieces and what you saved.
++  // "Continue de onde parou" sobe para logo depois do topo só para quem já tem histórico; quem chega pela
++  // primeira vez vê as áreas primeiro e a seção, ainda vazia, no fim da página.
++  const { data, status } = useHistory()
++  const returning = status === 'ready' && data.entries.length > 0
++  return (
++    <Page>
++      <HomeHero />
++      <div className="flex flex-col gap-16 lg:gap-20">
++        {returning && <YourSpace />}
++        <Areas />
++        <Showcase />
++        {!returning && <YourSpace />}
++      </div>
++    </Page>
++  )
++}

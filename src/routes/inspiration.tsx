@@ -5,7 +5,7 @@ import { privateHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/inspiration')({
   validateSearch: (s: Record<string, unknown>) => ({
-    ...parseBrowseParams(s, ['category', 'tag']),
+    ...parseBrowseParams(s, ['category', 'source', 'tag']),
     /** The reference open in the side panel. */
     ref: typeof s.ref === 'string' ? s.ref : undefined,
     /** ?new=1 from the command palette: open the form. */

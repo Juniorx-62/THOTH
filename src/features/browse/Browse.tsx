@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react'
 import { defaultStringifySearch, useRouterState } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Cancel01Icon, FilterHorizontalIcon, Search01Icon, StarIcon } from '@hugeicons/core-free-icons'
+import { ArrowUp01Icon, Cancel01Icon, FilterHorizontalIcon, Search01Icon, StarIcon } from '@hugeicons/core-free-icons'
 import { useShell } from '~/components/app/shell-context'
 import { Button, Drawer, EmptyState, Input, Tooltip } from '~/components/ui'
 import { cn, pluralize } from '~/lib/utils'
@@ -94,6 +94,7 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
 
   return (
     <div className="grid grid-cols-1 gap-x-8 xl:grid-cols-[14rem_minmax(0,1fr)]">
+      <BackToTop />
       {/* Toolbar first in reading order: the search is what most people reach for. */}
       <div
         ref={toolbarRef}
@@ -597,6 +598,28 @@ function NoResults<T>({ browse, scope, searchTip, onCleared }: { browse: BrowseS
 /* ---------------------------------------------------------------- hooks */
 
 /** True while the sticky toolbar is pinned under the header (it gets a hairline then). */
+/** Botão fixo para voltar ao topo de listas longas (no celular, as galerias passam de 40 telas). */
+function BackToTop() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 1200)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  if (!show) return null
+  return (
+    <button
+      type="button"
+      aria-label="Voltar ao topo"
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+      className="fixed right-4 bottom-4 z-30 grid size-11 place-items-center rounded-full border border-border-strong bg-surface-elevated text-fg shadow-lg hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <HugeiconsIcon icon={ArrowUp01Icon} className="size-5" aria-hidden />
+    </button>
+  )
+}
+
 function useStuck(ref: RefObject<HTMLElement | null>) {
   const [stuck, setStuck] = useState(false)
   useEffect(() => {

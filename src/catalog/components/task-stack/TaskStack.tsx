@@ -56,7 +56,7 @@ export function TaskStack({ title, tasks, onToggle, expanded, onExpandedChange, 
             {next ? (
               <>
                 <input type="checkbox" checked={false} onChange={() => onToggle(next.id)} aria-label={`Concluir: ${next.label}`} className="size-4 shrink-0 accent-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" />
-                <span className="min-w-0 truncate text-sm text-fg">{next.label}</span>
+                <span title={next.label} className="min-w-0 line-clamp-2 text-sm text-fg [overflow-wrap:anywhere]">{next.label}</span>
               </>
             ) : (
               <span className="text-sm text-fg-muted">Nenhuma tarefa pendente.</span>

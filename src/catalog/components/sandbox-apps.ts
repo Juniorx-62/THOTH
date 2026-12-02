@@ -310,7 +310,7 @@ export default function App() {
           { name: 'Rafael Lima', src: '/fotos/pessoas/rafael.webp' },
           { name: 'Beatriz Santos', src: '/fotos/pessoas/beatriz.webp' },
           { name: 'Carlos Pereira', src: '/fotos/pessoas/carlos.webp' },
-          { name: 'Juliana Ribeiro', src: '/fotos/pessoas/juliana.webp' },
+          { name: 'Juliana Ribeiro', src: '/fotos/pessoas/eduarda.webp' },
           { name: 'Marcos Oliveira' },
         ]} max={4} label="6 colaboradores" />
       </div>`,

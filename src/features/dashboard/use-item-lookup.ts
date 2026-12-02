@@ -25,7 +25,7 @@ export function useItemLookup() {
         }
         case 'kit': {
           const k = getKitItem(id)
-          return k ? { kind, id, title: k.name, subtitle: `Kit HTML · ${findKitGroup(k.group)?.name ?? k.group}`, to: `/kit/${id}` } : null
+          return k ? { kind, id, title: k.name, subtitle: `Orthos UI · ${findKitGroup(k.group)?.name ?? k.group}`, to: `/kit/${id}` } : null
         }
         case 'animation': {
           const a = findAnimationMeta(id)

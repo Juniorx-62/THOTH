@@ -29,7 +29,7 @@ Componentes e animações têm nome em português na tela ("Dica") e o termo usu
 | Dashboard | Início |
 | Library | Biblioteca |
 | Components | Componentes |
-| HTML kit | Kit HTML |
+| HTML kit | Orthos UI |
 | Animation Lab | Animações |
 | Layouts / Layout Gallery | Modelos de tela |
 | Guides | Guias |

@@ -3,7 +3,7 @@
  * to copy, the ready-to-run project around them, the dependencies and the
  * honest portability of the result — or says why the format is unavailable.
  */
-import { getAnimation, getComponent, getLayout } from '~/catalog'
+import { getComponent, getLayout } from './lookup'
 import { sandboxApps } from '~/catalog/components/sandbox-apps'
 import { getKitItem, kitFullPage, kitStandalonePage, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
 import { sourcePaths } from '~/catalog/sources'
@@ -145,13 +145,13 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
   }
 }
 
-/** HTML for a React component: the Kit HTML piece with the same pattern, if there is one. */
+/** HTML for a React component: the Orthos UI piece with the same pattern, if there is one. */
 export async function componentHtml(def: AnyDef): Promise<ExportResult> {
   const pair = componentToKit[def.id]
   if (!pair) {
     return unavailable(
       'html',
-      'Não há versão em HTML, CSS e JavaScript puro deste componente, nem um equivalente no Kit HTML. Use “Prompt para IA” com destino HTML para pedir a implementação a uma IA, com este código como referência de comportamento.',
+      'Não há versão em HTML, CSS e JavaScript puro deste componente, nem um equivalente no Orthos UI. Use “Prompt para IA” com destino HTML para pedir a implementação a uma IA, com este código como referência de comportamento.',
     )
   }
   return kitAsCounterpart(pair, def.name)
@@ -165,8 +165,8 @@ async function kitAsCounterpart(pair: KitCounterpart, name: string): Promise<Exp
     relation: 'counterpart',
     counterpart: counterpartRef(item.id),
     equivalence: [
-      `Equivalente do Kit HTML: “${item.name}”. Implementa o mesmo padrão de interface de “${name}” em HTML, CSS e JavaScript puro, com o comportamento e a acessibilidade do padrão.`,
-      'Não é uma tradução linha a linha: o visual segue o Kit HTML (tokens --ac-*) e as opções têm outros nomes (veja a API na página do componente no Kit HTML).',
+      `Equivalente do Orthos UI: “${item.name}”. Implementa o mesmo padrão de interface de “${name}” em HTML, CSS e JavaScript puro, com o comportamento e a acessibilidade do padrão.`,
+      'Não é uma tradução linha a linha: o visual segue o Orthos UI (tokens --ac-*) e as opções têm outros nomes (veja a API na página do componente no Orthos UI).',
       ...(pair.note ? [pair.note] : []),
     ].join(' '),
   }
@@ -222,13 +222,13 @@ export async function layoutHtml(def: LayoutDefinition): Promise<ExportResult> {
   if (!pair) {
     return unavailable(
       'html',
-      'Esta tela só existe em React. O Kit HTML tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
+      'Esta tela só existe em React. O Orthos UI tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
     )
   }
   return kitAsCounterpart(pair, def.name)
 }
 
-/* --------------------------------------------------------------- Kit HTML */
+/* --------------------------------------------------------------- Orthos UI */
 
 /** Relative asset paths in kit code (assets/fotos/x.webp). */
 const kitAssetPaths = (code: string) => [...new Set([...code.matchAll(/["'(]((?:assets|brand)\/[\w./%-]+\.\w+)/g)].map((m) => m[1]))]
@@ -288,7 +288,7 @@ export async function kitHtml(item: KitItem, detail?: KitDetail): Promise<Export
   }
 }
 
-/** Kit HTML piece inside React: same HTML, CSS and JS, mounted by React and started with Orthos.init. */
+/** Orthos UI piece inside React: same HTML, CSS and JS, mounted by React and started with Orthos.init. */
 export async function kitReact(item: KitItem, detail?: KitDetail): Promise<ExportImplementation> {
   const d = detail ?? (await loadKitDetail(item.id))
   const name = `Kit${pascal(item.id)}`
@@ -310,7 +310,7 @@ ${
 `
     : ''
 }/**
- * ${item.name} (Kit HTML) dentro do React. O HTML abaixo é o da demonstração:
+ * ${item.name} (Orthos UI) dentro do React. O HTML abaixo é o da demonstração:
  * troque textos, dados e imagens pelos seus.${hasJs ? '\n * O comportamento vem de ' + item.id + '.js, iniciado por Orthos.init.' : ''}
  */
 const markup = \`
@@ -337,15 +337,15 @@ export default function App() {
   )
 }
 `
-  const natives = reactForKit(item.id).map((id) => getComponent(id)).filter(Boolean) as AnyDef[]
-  const screens = layoutsForKit(item.id).map((id) => getLayout(id)).filter(Boolean) as LayoutDefinition[]
+  const natives = (await Promise.all(reactForKit(item.id).map((id) => getComponent(id)))).filter(Boolean) as AnyDef[]
+  const screens = (await Promise.all(layoutsForKit(item.id).map((id) => getLayout(id)))).filter(Boolean) as LayoutDefinition[]
   const slug = `kit-react-${item.id}`
   return {
     format: 'react',
-    stack: 'React 19 · TypeScript · CSS e JS do Kit HTML',
+    stack: 'React 19 · TypeScript · CSS e JS do Orthos UI',
     relation: 'wrapper',
     equivalence: [
-      'Mesmo componente do Kit HTML: o React só monta o HTML e chama Orthos.init. Visual e comportamento são idênticos aos da versão HTML.',
+      'Mesmo componente do Orthos UI: o React só monta o HTML e chama Orthos.init. Visual e comportamento são idênticos aos da versão HTML.',
       'O conteúdo é editado no HTML (texto), não por propriedades.',
       ...(natives.length ? [`Para um componente React nativo, com propriedades, veja ${natives.map((c) => `“${c.name}”`).join(' e ')} nos Componentes.`] : []),
       ...(screens.length ? [`A tela em React mais parecida é “${screens[0].name}”, nos Modelos de tela.`] : []),
@@ -662,4 +662,3 @@ export async function animationHtml(def: AnimationDefinition, params: AnimationP
 
 /* ------------------------------------------------------------ public API */
 
-export { getAnimation, getComponent, getLayout }

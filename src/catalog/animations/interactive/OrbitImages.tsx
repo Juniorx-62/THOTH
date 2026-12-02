@@ -31,7 +31,7 @@ export function OrbitImages({
   images = [
     { src: '/fotos/pessoas/ana.webp', alt: 'Ana' },
     { src: '/fotos/pessoas/rafael.webp', alt: 'Rafael' },
-    { src: '/fotos/pessoas/juliana.webp', alt: 'Juliana' },
+    { src: '/fotos/pessoas/eduarda.webp', alt: 'Juliana' },
     { src: '/fotos/pessoas/bruno.webp', alt: 'Bruno' },
     { src: '/fotos/pessoas/camila.webp', alt: 'Camila' },
     { src: '/fotos/pessoas/diego.webp', alt: 'Diego' },

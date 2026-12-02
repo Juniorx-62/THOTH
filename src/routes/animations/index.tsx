@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Css3Icon, PlayIcon, ReactIcon, RepeatIcon } from '@hugeicons/core-free-icons'
-import { catalog } from '~/catalog'
+import { animations } from '~/catalog/animations-catalog'
 import { animationCategories, findAnimationCategory, isTextAnimation } from '~/catalog/categories'
 import type { AnimationDefinition, Gesture } from '~/catalog/types'
 import { Page, PageHeader } from '~/components/app/PageHeader'
@@ -46,7 +46,7 @@ const gestureOptions = [
 ]
 
 const config: BrowseConfig<AnimationDefinition> = {
-  items: catalog.animations,
+  items: animations,
   key: (a) => a.id,
   noun: { one: 'animação', many: 'animações', feminine: true },
   favorites: 'animation',
@@ -252,7 +252,6 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
             <Link
               to="/animations/$animationId"
               params={{ animationId: def.id }}
-              title={`${def.name}: ${def.description}`}
               className="outline-none after:absolute after:inset-0"
             >
               {def.name}

@@ -29,9 +29,9 @@ export function UseInProjectGuide() {
           <Choice
             icon={<HugeiconsIcon icon={HtmlFile01Icon} aria-hidden />}
             title="Site em HTML, WordPress, Laravel/Blade ou sem framework"
-            text="Use o Kit HTML. Funciona em qualquer página: dois arquivos da biblioteca e o HTML do componente, sem instalar nada."
+            text="Use o Orthos UI. Funciona em qualquer página: dois arquivos da biblioteca e o HTML do componente, sem instalar nada."
             to="/kit"
-            cta="Abrir o Kit HTML"
+            cta="Abrir o Orthos UI"
           />
           <Choice
             icon={<HugeiconsIcon icon={ComponentIcon} aria-hidden />}
@@ -44,7 +44,7 @@ export function UseInProjectGuide() {
       </section>
 
       <section aria-labelledby="g-kit">
-        <SectionHeader id="g-kit" title="Kit HTML em três passos" />
+        <SectionHeader id="g-kit" title="Orthos UI em três passos" />
         <ol className="flex flex-col gap-5">
           <Step n={1} title="Baixe os dois arquivos da biblioteca e coloque-os na pasta do site">
             <KitDownloads />
@@ -102,7 +102,7 @@ export function UseInProjectGuide() {
         <SectionHeader id="g-shortcuts" title="Atalhos que ajudam" />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Tip icon={<HugeiconsIcon icon={SlidersHorizontalIcon} aria-hidden />} title="Área de testes" text="Ajuste as propriedades até ficar do seu jeito: o código muda junto e o link guarda a configuração." to="/playground" />
-          <Tip icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />} title="Copiar prompt" text="Em qualquer página de componente, animação, tela ou Kit HTML, copia um prompt completo (objetivo, visual, comportamento, acessibilidade e código) para colar numa IA. A aba Prompt para IA mostra o mesmo texto." to="/components" />
+          <Tip icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />} title="Copiar prompt" text="Em qualquer página de componente, animação, tela ou Orthos UI, copia um prompt completo (objetivo, visual, comportamento, acessibilidade e código) para colar numa IA. A aba Prompt para IA mostra o mesmo texto." to="/components" />
           <Tip icon={<HugeiconsIcon icon={SourceCodeIcon} aria-hidden />} title="Editor de código" text="A segunda aba da Área de testes: o mesmo componente, agora no código, para mexer à vontade antes de levar." to="/code" />
           <Tip icon={<HugeiconsIcon icon={PaintBoardIcon} aria-hidden />} title="Sistema de design" text="Mude cores e fontes, confira o contraste e exporte os tokens para o seu projeto." to="/design-system" />
         </div>
@@ -120,17 +120,17 @@ export function UseInProjectGuide() {
             {
               id: 'icons',
               title: 'Os ícones não aparecem.',
-              content: 'Instale os pacotes @hugeicons/react e @hugeicons/core-free-icons (passo 2). No Kit HTML os ícones já vêm desenhados dentro do próprio HTML.',
+              content: 'Instale os pacotes @hugeicons/react e @hugeicons/core-free-icons (passo 2). No Orthos UI os ícones já vêm desenhados dentro do próprio HTML.',
             },
             {
               id: 'mix',
-              title: 'Posso usar o Kit HTML num projeto React?',
-              content: 'Pode, mas prefira os Componentes React: eles seguem o jeito do React de lidar com estado. O Kit HTML brilha em sites sem framework.',
+              title: 'Posso usar o Orthos UI num projeto React?',
+              content: 'Pode, mas prefira os Componentes React: eles seguem o jeito do React de lidar com estado. O Orthos UI brilha em sites sem framework.',
             },
             {
               id: 'many',
-              title: 'Quero vários componentes do Kit HTML na mesma página.',
-              content: 'Use os dois arquivos da biblioteca inteira (passo 1 do Kit HTML). Os recortes "CSS isolado" e "JS isolado" são para quem quer um único componente.',
+              title: 'Quero vários componentes do Orthos UI na mesma página.',
+              content: 'Use os dois arquivos da biblioteca inteira (passo 1 do Orthos UI). Os recortes "CSS isolado" e "JS isolado" são para quem quer um único componente.',
             },
             {
               id: 'data',

@@ -14,6 +14,7 @@ const loaders = import.meta.glob<string>(
   [
     './components/**/*.{ts,tsx}',
     './layouts/**/*.tsx',
+    './layouts/screens/*.ts',
     '!./components/**/definition*.tsx',
     '!./components/registry*.ts',
     '!./components/sandbox-apps.ts',

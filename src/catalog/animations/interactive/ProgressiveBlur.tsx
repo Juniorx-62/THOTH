@@ -17,7 +17,7 @@ export const defaultFeed: FeedItem[] = [
   { who: 'Marina Costa', photo: '/fotos/pessoas/marina.webp', what: 'entrou na equipe', when: '15 min', tone: 'chart-3' },
   { who: 'Bruno Alves', photo: '/fotos/pessoas/bruno.webp', what: 'enviou 3 arquivos', when: '32 min', tone: 'chart-1' },
   { who: 'Pedido 4821', what: 'saiu para entrega', when: '1 h', tone: 'chart-4' },
-  { who: 'Juliana Rocha', photo: '/fotos/pessoas/juliana.webp', what: 'marcou você numa tarefa', when: '2 h', tone: 'chart-2' },
+  { who: 'Juliana Rocha', photo: '/fotos/pessoas/eduarda.webp', what: 'marcou você numa tarefa', when: '2 h', tone: 'chart-2' },
   { who: 'Relatório', what: 'de outubro está pronto', when: '3 h', tone: 'chart-3' },
   { who: 'Carlos Mendes', photo: '/fotos/pessoas/carlos.webp', what: 'agendou uma reunião', when: 'ontem', tone: 'chart-1' },
   { who: 'Fatura', what: 'de novembro disponível', when: 'ontem', tone: 'chart-2' },

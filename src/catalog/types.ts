@@ -104,7 +104,7 @@ export interface AnimationDemoProps {
 
 export type AnimationSetting = 'duration' | 'delay' | 'easing'
 
-/** Something people do to a demo (an animation, a live Kit HTML card): pass the mouse over it, click, drag or scroll it. */
+/** Something people do to a demo (an animation, a live Orthos UI card): pass the mouse over it, click, drag or scroll it. */
 export type Gesture = 'hover' | 'press' | 'drag' | 'scroll'
 
 export interface AnimationDefinition {

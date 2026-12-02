@@ -114,7 +114,7 @@ export function PreviewCanvas({
             outline && 'preview-outline',
           )}
         >
-          <div className={cn('min-w-0', layout === 'fill' ? 'w-full' : 'w-full max-w-full', layout === 'center' && 'flex justify-center')}>
+          <div className={cn('min-w-0', layout === 'fill' ? 'w-full [&>*]:mx-auto' : 'w-full max-w-full', layout === 'center' && 'flex justify-center')}>
             {children}
           </div>
         </div>

@@ -1,13 +1,19 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { useEffect, useMemo, useState } from 'react'
-import { catalog, getLayout, neighbours } from '~/catalog'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { FullScreenIcon } from '@hugeicons/core-free-icons'
+import { getLayout, layouts } from '~/catalog/layouts-catalog'
+import { neighbours } from '~/catalog/neighbours'
 import { findLayoutMeta } from '~/catalog/catalog-index'
 import { useSources } from '~/catalog/sources'
 import { ItemPager, RelatedItems } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { useResolvedTheme } from '~/components/app/preferences'
 import { PreviewToolbar, type PreviewTheme, type PreviewViewport } from '~/components/preview/PreviewCanvas'
-import { Badge } from '~/components/ui'
+import { Badge, Select } from '~/components/ui'
+import { segmentTokenSets } from '~/data/models/segment-themes'
+import { BRAND_TOKEN_SET_ID, tokenSetToVars } from '~/data/models/token-set'
+import { allTokenSets, getTokenSet, useTokenSets } from '~/data/stores/token-sets'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { ExportDetails } from '~/features/export/ExportDetails'
@@ -51,12 +57,25 @@ function LayoutDetail() {
   const [picked, setPicked] = useState<{ id: string; viewport: PreviewViewport } | null>(null)
   const viewport = (picked?.id === def.id ? picked.viewport : undefined) ?? deviceViewport
   const setViewport = (v: PreviewViewport) => setPicked({ id: def.id, viewport: v })
+  const stage = useRef<HTMLDivElement>(null)
+  // Marca da prévia: o conjunto de tokens do Sistema de design (cor, fonte e cantos) aplicado só a esta tela.
+  const { data: tokenData } = useTokenSets()
+  const [brandId, setBrandId] = useState(BRAND_TOKEN_SET_ID)
+  const segmentSets = useMemo(() => segmentTokenSets(), [])
+  const brandSets = [...allTokenSets(tokenData), ...segmentSets]
+  const brand = segmentSets.find((x) => x.id === brandId) ?? getTokenSet(tokenData, brandId)
+  const fullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void stage.current?.requestFullscreen?.()
+  }
   // Loaded once for both the code panel and the list of library parts.
   const sources = useSources(def.files)
   const parts = useMemo(() => (sources ? componentsUsedBy(def.files, sources) : []), [def.files, sources])
-  const { index, prev, next } = neighbours(catalog.layouts, def.id)
+  const { index, prev, next } = neighbours(layouts, def.id)
   const exp = useExportState({ kind: 'layout', id: def.id }, { defaultTech: 'react' })
   useEffect(() => recordView('layout', def.id), [def.id])
+
+  const brandVars = brand.id === BRAND_TOKEN_SET_ID ? undefined : tokenSetToVars(brand, theme ?? appTheme)
 
   return (
     <Page wide className="max-w-[1600px]">
@@ -88,15 +107,32 @@ function LayoutDetail() {
         viewport={viewport ?? 'full'}
         onViewportChange={setViewport}
       >
+        {(
+          <Select
+            aria-label="Marca da prévia (do Sistema de design e por segmento)"
+            className="w-44"
+            value={brand.id}
+            onValueChange={setBrandId}
+            options={brandSets.map((b) => ({ value: b.id, label: b.id === BRAND_TOKEN_SET_ID ? 'Marca: THOTH' : segmentSets.some((x) => x.id === b.id) ? `Segmento: ${b.name}` : `Marca: ${b.name}` }))}
+          />
+        )}
+        <button
+          type="button"
+          onClick={fullscreen}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:h-11"
+        >
+          <HugeiconsIcon icon={FullScreenIcon} className="size-3.5" aria-hidden />
+          Tela cheia
+        </button>
         <span className="ml-auto font-mono text-xs text-fg-subtle">
           {viewport ? `${viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · ` : ''}dados de exemplo
         </span>
       </PreviewToolbar>
-      <div className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
+      <div ref={stage} className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
         {def.inline ? (
-          <LayoutOnPage Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} />
+          <LayoutOnPage Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} vars={brandVars} />
         ) : viewport ? (
-          <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} />
+          <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} vars={brandVars} />
         ) : (
           // Same box as LayoutFrame at 720 px of height: 375 wide on phones, 768 on tablets, 1280 above.
           <div aria-hidden className="aspect-[375/720] max-h-[720px] w-full sm:aspect-[768/720] lg:aspect-[1280/720]" />
@@ -138,7 +174,7 @@ function LayoutDetail() {
       <ItemPager
         label="Modelos de tela vizinhos"
         context={def.category}
-        position={`${index + 1} de ${catalog.layouts.length} modelos de tela`}
+        position={`${index + 1} de ${layouts.length} modelos de tela`}
         prev={prev && { href: `/layouts/${prev.id}`, name: prev.name, context: prev.category }}
         next={next && { href: `/layouts/${next.id}`, name: next.name, context: next.category }}
       />

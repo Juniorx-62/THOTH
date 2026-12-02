@@ -12,7 +12,7 @@ function board(scenario: Scenario, limits: boolean): KanbanColumn[] {
       id: 'todo',
       title: 'A fazer',
       cards: [
-        { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/juliana.webp', due: '2026-11-20' },
+        { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/eduarda.webp', due: '2026-11-20' },
         { id: 'fotos', title: 'Fotos novas do cardápio de Natal', tags: [{ label: 'Design', tone: 'info' }], assignee: 'Beatriz Santos', assigneePhoto: '/fotos/pessoas/beatriz.webp', due: '2026-11-25' },
         { id: 'cupom', title: 'Cupom de frete grátis para o Nordeste', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Carlos Pereira', assigneePhoto: '/fotos/pessoas/carlos.webp', due: '2026-11-18' },
       ],
@@ -38,7 +38,7 @@ function board(scenario: Scenario, limits: boolean): KanbanColumn[] {
           ? []
           : [
               { id: 'a11y', title: 'Testes de acessibilidade no checkout', tags: [{ label: 'Acessibilidade', tone: 'info' }], assignee: 'Marcos Oliveira', assigneePhoto: '/fotos/pessoas/marcos.webp', due: '2026-11-16' },
-              { id: 'email', title: 'E-mail de carrinho abandonado', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/juliana.webp', due: '2026-11-19' },
+              { id: 'email', title: 'E-mail de carrinho abandonado', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/eduarda.webp', due: '2026-11-19' },
             ],
     },
     {

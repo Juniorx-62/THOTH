@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import {
   ArrowDown01Icon,
@@ -23,6 +23,7 @@ import { Button } from '../../components/button/Button'
 import { Input } from '../../components/input/Input'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
 import { Timeline, type TimelineEvent } from '../../components/timeline/Timeline'
+import { useFlowOrders, type FlowOrder } from './_shop-flow'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const money = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -516,8 +517,30 @@ function OrderCard({
  * buy again, see the invoice, rate, ask for an exchange, cancel) and details
  * that open with the delivery timeline, items, payment and address.
  */
+/** Um pedido fechado no pagamento (`Checkout`) vira o primeiro da lista, aguardando o envio. */
+function fromFlow(o: FlowOrder): Order {
+  return {
+    id: o.id,
+    date: o.date,
+    status: 'awaiting',
+    headline: 'Pagamento aprovado · separando o pedido',
+    items: o.items.map((i) => ({ name: i.name, detail: i.detail, qty: i.qty, price: i.price, photo: i.thumb })),
+    shipping: 0,
+    payment: { icon: CreditCardIcon, text: o.payment },
+    address: ADDRESS,
+  }
+}
+
 export default function OrderHistoryLayout() {
   const [orders, setOrders] = useState(seed)
+  const flow = useFlowOrders()
+  const seen = useRef(0)
+  useEffect(() => {
+    if (flow.length <= seen.current) return
+    const fresh = flow.slice(0, flow.length - seen.current)
+    seen.current = flow.length
+    setOrders((list) => [...fresh.map(fromFlow), ...list])
+  }, [flow])
   const [group, setGroup] = useState<Group>('all')
   const [query, setQuery] = useState('')
   const [bag, setBag] = useState(0)

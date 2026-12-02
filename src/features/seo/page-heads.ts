@@ -17,7 +17,7 @@ const HOME: Crumb = { name: 'Início', path: '/' }
 /** The site sections, as named in the sidebar and in the breadcrumb. */
 export const SECTIONS = {
   components: { name: 'Componentes', path: '/components' },
-  kit: { name: 'Kit HTML', path: '/kit' },
+  kit: { name: 'Orthos UI', path: '/kit' },
   animations: { name: 'Animações', path: '/animations' },
   layouts: { name: 'Modelos de tela', path: '/layouts' },
   guides: { name: 'Guias', path: '/guides' },
@@ -65,15 +65,15 @@ export const homeHead = () =>
 export const componentsHead = () =>
   sectionHead(
     SECTIONS.components,
-    'Componentes React com Tailwind CSS',
-    `${catalogIndex.components.length} componentes de interface em React e Tailwind CSS, com prévia ao vivo, variações, propriedades editáveis e código pronto para copiar.`,
+    'Componentes React com Tailwind CSS e HTML puro (Orthos UI)',
+    `${catalogIndex.components.length} componentes de interface em React e Tailwind CSS e ${kitItems.length} em HTML, CSS e JavaScript puro (Orthos UI), com prévia ao vivo, variações e código pronto para copiar.`,
     catalogIndex.components.map((c) => ({ name: c.name, path: `/components/${c.id}` })),
   )
 
 export const kitHead = () =>
   sectionHead(
     SECTIONS.kit,
-    'Kit HTML: componentes em HTML, CSS e JavaScript',
+    'Orthos UI: componentes em HTML, CSS e JavaScript',
     `${kitItems.length} componentes em HTML, CSS e JavaScript puro, sem framework e sem instalar nada: copie a estrutura, os estilos e o comportamento de cada um.`,
     kitItems.map((k) => ({ name: k.name, path: `/kit/${k.id}` })),
   )
@@ -119,11 +119,11 @@ export function componentHead(id: string | undefined) {
 
 export function kitItemHead(id: string | undefined) {
   const item = id ? getKitItem(id) : undefined
-  if (!item) return pageHead({ title: withSite('Kit HTML'), description: SITE_DESCRIPTION, path: SECTIONS.kit.path })
+  if (!item) return pageHead({ title: withSite('Orthos UI'), description: SITE_DESCRIPTION, path: SECTIONS.kit.path })
   return itemHead(
     SECTIONS.kit,
     { name: item.name, path: `/kit/${item.id}` },
-    fitTitle(`${item.name} em HTML, CSS e JS · Kit HTML`, `${item.name} em HTML, CSS e JS`, `${item.name} · Kit HTML`, item.name),
+    fitTitle(`${item.name} em HTML, CSS e JS · Orthos UI`, `${item.name} em HTML, CSS e JS`, `${item.name} · Orthos UI`, item.name),
     `${item.name} em HTML, CSS e JavaScript puro. ${item.description}`,
   )
 }

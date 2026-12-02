@@ -66,7 +66,7 @@ const seed: Conversation[] = [
   {
     id: 'c1',
     customer: 'Juliana Costa',
-    photo: '/fotos/pessoas/juliana.webp',
+    photo: '/fotos/pessoas/eduarda.webp',
     contact: 'juliana.costa@exemplo.com.br',
     subject: 'Pedido #48213 chegou com a caixa amassada',
     channel: 'email',

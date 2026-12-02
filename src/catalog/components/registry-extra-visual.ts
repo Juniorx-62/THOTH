@@ -138,7 +138,7 @@ export const extraVisualSandbox: Record<string, string> = {
       </div>`,
     `  const [columns, setColumns] = useState<KanbanColumn[]>([
     { id: 'todo', title: 'A fazer', cards: [
-      { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/juliana.webp', due: '2026-11-20' },
+      { id: 'precos', title: 'Revisar os textos da página de preços', tags: [{ label: 'Conteúdo' }], assignee: 'Juliana Ribeiro', assigneePhoto: '/fotos/pessoas/eduarda.webp', due: '2026-11-20' },
       { id: 'cupom', title: 'Cupom de frete grátis', tags: [{ label: 'Marketing', tone: 'primary' }], assignee: 'Carlos Pereira', assigneePhoto: '/fotos/pessoas/carlos.webp' },
     ] },
     { id: 'doing', title: 'Em andamento', limit: 2, cards: [

@@ -50,7 +50,7 @@ const columns: Column<Member>[] = [
         )}
         <div className="flex min-w-0 flex-col">
           <span className="truncate font-medium">{r.name}</span>
-          <span className="truncate text-xs text-fg-subtle">{r.email}</span>
+          <span title={r.email} className="truncate text-xs text-fg-subtle">{r.email}</span>
         </div>
       </div>
     ),

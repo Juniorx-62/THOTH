@@ -9,7 +9,7 @@ const src = readFileSync(new URL('./index.tsx', import.meta.url), 'utf8').replac
 describe('galeria de Modelos de tela', () => {
   it('monta cada tela perto da viewport (LazyMount) e só as primeiras de imediato', () => {
     assert.ok(src.includes("import { LazyMount } from '~/components/preview/LazyMount'"))
-    assert.match(src, /<LazyMount eager=\{i < EAGER_CARDS\}/)
+    assert.match(src, /<LazyMount eager=\{i >= 0 && i < EAGER_CARDS\}/)
     assert.match(src, /const EAGER_CARDS = [1-9]\b/)
   })
   it('a caixa reserva o tamanho da moldura (sem salto de layout) e a moldura fica dentro do LazyMount', () => {

@@ -1,7 +1,7 @@
 /**
  * Export model: how a catalogue item leaves THOTH as code that works in another
  * project. Built on demand from the definitions that already exist (component
- * files, Kit HTML detail, animation code, layout screens); nothing here is
+ * files, Orthos UI detail, animation code, layout screens); nothing here is
  * typed by hand per item except the counterpart table (counterparts.ts).
  */
 
@@ -70,7 +70,7 @@ export interface ExportImplementation {
   stack: string
   /**
    * - native: this item's own code.
-   * - wrapper: the same code mounted by another technology (Kit HTML inside React).
+   * - wrapper: the same code mounted by another technology (Orthos UI inside React).
    * - counterpart: another catalogue item that implements the same pattern.
    */
   relation: 'native' | 'wrapper' | 'counterpart'

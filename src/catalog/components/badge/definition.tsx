@@ -102,7 +102,7 @@ const team = [
   { name: 'Lucas Oliveira', src: '/fotos/pessoas/lucas.webp' },
   { name: 'Mariana Alves', src: '/fotos/pessoas/mariana.webp' },
   { name: 'Pedro Santos' },
-  { name: 'Juliana Rocha', src: '/fotos/pessoas/juliana.webp' },
+  { name: 'Juliana Rocha', src: '/fotos/pessoas/eduarda.webp' },
   { name: 'Thiago Martins', src: '/fotos/pessoas/thiago.webp' },
 ]
 

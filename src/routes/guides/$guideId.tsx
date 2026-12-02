@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { getComponent, neighbours } from '~/catalog'
+import { getComponent } from '~/catalog/components-catalog'
+import { neighbours } from '~/catalog/neighbours'
 import { getGuide, guides } from '~/catalog/guides'
 import { ItemPager, RelatedItems } from '~/components/app/ItemPager'
 import { Page, PageHeader } from '~/components/app/PageHeader'

@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-ro
 import { useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File02Icon, Link02Icon, PanelBottomIcon, PanelRightIcon, SourceCodeIcon } from '@hugeicons/core-free-icons'
-import { getComponent } from '~/catalog'
+import { getComponent } from '~/catalog/components-catalog'
 import { catalogIndex, findComponentMeta } from '~/catalog/catalog-index'
 import { componentCategories } from '~/catalog/categories'
 import { Select, Tabs, Tooltip, useToast } from '~/components/ui'

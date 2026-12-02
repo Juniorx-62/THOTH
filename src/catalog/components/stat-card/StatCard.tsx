@@ -79,9 +79,9 @@ export function StatCard({ label, value, delta, series, icon, tone = 'primary', 
           <span className="h-4 w-36 animate-pulse rounded bg-muted" />
         </div>
       ) : (
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
           <div className="flex min-w-0 flex-col gap-1">
-            <p className="truncate text-2xl font-semibold tracking-tight text-fg tabular-nums">{value}</p>
+            <p className="text-2xl font-semibold tracking-tight text-fg tabular-nums [overflow-wrap:anywhere] max-[360px]:text-xl">{value}</p>
             {delta && <DeltaText delta={delta} locale={locale} />}
             {caption && <p className="text-xs text-fg-subtle">{caption}</p>}
           </div>

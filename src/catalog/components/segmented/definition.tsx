@@ -46,7 +46,10 @@ export const segmentedDefinition = defineComponent<SegmentedDemoProps>({
   category: 'radio-groups',
   tags: ['alternador', 'filtro', 'período', 'modo de visualização', 'teclado', 'radiogroup'],
   addedAt: '2026-11-15T09:15:00Z',
-  files: [{ name: 'SegmentedControl.tsx', path: 'components/segmented/SegmentedControl.tsx' }],
+  files: [
+    { name: 'SegmentedControl.tsx', path: 'components/segmented/SegmentedControl.tsx' },
+    { name: 'scroll-fade.ts', path: 'components/_shared/scroll-fade.ts' },
+  ],
   reference: { label: 'WAI-ARIA APG: grupo de botões de opção', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/radio/' },
   defaultProps: { content: 'period', size: 'md', fullWidth: false, iconOnly: false, disabledOption: false },
   controls: {

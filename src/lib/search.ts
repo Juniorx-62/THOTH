@@ -16,6 +16,39 @@ export function normalize(text: string): string {
     .trim()
 }
 
+/**
+ * Palavras que as pessoas digitam e que não aparecem no nome da peça.
+ * Cada entrada leva ao nome usado no catálogo. Chaves e valores sem acento.
+ */
+export const SYNONYMS: Record<string, string[]> = {
+  popup: ['dialog', 'modal', 'popover'],
+  'pop-up': ['dialog', 'modal'],
+  modal: ['dialog'],
+  navbar: ['navigation', 'menu', 'header'],
+  nav: ['navigation', 'menu'],
+  menubar: ['navigation', 'menu'],
+  footer: ['rodape'],
+  header: ['cabecalho', 'navigation'],
+  botao: ['button'],
+  comprar: ['button', 'checkout', 'carrinho'],
+  carrinho: ['checkout', 'sacola'],
+  input: ['campo'],
+  campo: ['input'],
+  dropdown: ['select', 'menu'],
+  toggle: ['switch'],
+  alerta: ['alert', 'toast'],
+  notificacao: ['toast', 'notification'],
+  tabela: ['table'],
+  grafico: ['chart'],
+  login: ['entrar', 'senha'],
+  carregando: ['loading', 'spinner', 'skeleton'],
+  loading: ['spinner', 'skeleton'],
+}
+
+function expand(token: string): string[] {
+  return [token, ...(SYNONYMS[token] ?? [])]
+}
+
 function scoreToken(token: string, haystack: string): number {
   if (!haystack) return 0
   if (haystack === token) return 10
@@ -26,7 +59,8 @@ function scoreToken(token: string, haystack: string): number {
   if (idx >= 0) return 3
   // loose subsequence (typo tolerance for short abbreviations: "dtbl" → "data table")
   // Only on short fields (names, tags) — on long descriptions it matches almost anything.
-  if (token.length >= 3 && haystack.length <= 32) {
+  // Exige a mesma letra inicial e 4+ letras: sem isso "senha" achava quase tudo.
+  if (token.length >= 4 && haystack.length <= 24 && haystack[0] === token[0]) {
     let j = 0
     for (let i = 0; i < haystack.length && j < token.length; i++) if (haystack[i] === token[j]) j++
     if (j === token.length) return 1
@@ -46,7 +80,11 @@ export function scoreMatch(query: string, fields: SearchField[]): number {
   for (const token of tokens) {
     let best = 0
     for (const f of prepared) {
-      for (const v of f.values) best = Math.max(best, scoreToken(token, v) * f.weight)
+      for (const v of f.values) {
+        best = Math.max(best, scoreToken(token, v) * f.weight)
+        // Sinônimos pesam menos que a palavra digitada.
+        for (const alt of expand(token).slice(1)) best = Math.max(best, scoreToken(alt, v) * f.weight * 0.8)
+      }
     }
     if (best === 0) return 0
     total += best

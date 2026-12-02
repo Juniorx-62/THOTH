@@ -91,7 +91,7 @@ const ha = (min: number) => new Date(agora - min * 60_000).toISOString()`,
         <NotificationCenter items={items} onItemsChange={setItems} />
       </div>`,
     `  const [items, setItems] = useState<AppNotification[]>([
-    { id: '1', kind: 'comment', actor: { name: 'Juliana Ribeiro', avatar: '/fotos/pessoas/juliana.webp' }, action: 'comentou em', target: 'Painel de vendas', content: 'Ficou ótimo!', createdAt: ha(30), read: false },
+    { id: '1', kind: 'comment', actor: { name: 'Juliana Ribeiro', avatar: '/fotos/pessoas/eduarda.webp' }, action: 'comentou em', target: 'Painel de vendas', content: 'Ficou ótimo!', createdAt: ha(30), read: false },
     { id: '2', kind: 'invite', actor: { name: 'Camila Rocha', avatar: '/fotos/pessoas/camila.webp' }, action: 'convidou você para', target: 'Redesenho do blog', createdAt: ha(90), read: false, invite: 'pending' },
     { id: '3', kind: 'mention', actor: { name: 'Lucas Martins' }, action: 'mencionou você em', target: 'Projeto Alfa', content: 'Pode revisar as telas?', createdAt: ha(60 * 24), read: true },
   ])`,

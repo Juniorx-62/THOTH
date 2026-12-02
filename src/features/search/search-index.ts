@@ -25,7 +25,7 @@ export interface SearchEntry {
 export const kindLabels: Record<SearchKind, string> = {
   page: 'Páginas',
   component: 'Componentes',
-  kit: 'Kit HTML',
+  kit: 'Orthos UI',
   animation: 'Animações',
   layout: 'Modelos de tela',
   example: 'Exemplos de código',
@@ -63,7 +63,7 @@ function buildCatalogEntries(): SearchEntry[] {
     key: `kit:${k.id}`,
     kind: 'kit',
     title: k.name,
-    subtitle: `Kit HTML · ${findKitGroup(k.group)?.name ?? k.group}`,
+    subtitle: `Orthos UI · ${findKitGroup(k.group)?.name ?? k.group}`,
     category: findKitGroup(k.group)?.name,
     tags: [...(k.aka ? k.aka.split(/,\s*/) : []), ...k.keywords.slice(0, 6)],
     description: k.description,

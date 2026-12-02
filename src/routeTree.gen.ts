@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BenchRouteImport } from './routes/bench'
 import { Route as CodeRouteImport } from './routes/code'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
@@ -49,6 +50,11 @@ const CodeRoute = CodeRouteImport.update({
   path: '/code',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/code.lazy').then((d) => d.Route))
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DesignSystemRoute = DesignSystemRouteImport.update({
   id: '/design-system',
   path: '/design-system',
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
+  '/compare': typeof CompareRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
+  '/compare': typeof CompareRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/bench': typeof BenchRoute
   '/code': typeof CodeRoute
+  '/compare': typeof CompareRoute
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bench'
     | '/code'
+    | '/compare'
     | '/design-system'
     | '/favorites'
     | '/inspiration'
@@ -266,6 +276,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bench'
     | '/code'
+    | '/compare'
     | '/design-system'
     | '/favorites'
     | '/inspiration'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/'
     | '/bench'
     | '/code'
+    | '/compare'
     | '/design-system'
     | '/favorites'
     | '/inspiration'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BenchRoute: typeof BenchRoute
   CodeRoute: typeof CodeRoute
+  CompareRoute: typeof CompareRoute
   DesignSystemRoute: typeof DesignSystemRoute
   FavoritesRoute: typeof FavoritesRoute
   InspirationRoute: typeof InspirationRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       path: '/code'
       fullPath: '/code'
       preLoaderRoute: typeof CodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design-system': {
@@ -519,6 +539,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BenchRoute: BenchRoute,
   CodeRoute: CodeRoute,
+  CompareRoute: CompareRoute,
   DesignSystemRoute: DesignSystemRoute,
   FavoritesRoute: FavoritesRoute,
   InspirationRoute: InspirationRoute,

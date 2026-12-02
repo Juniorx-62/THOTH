@@ -95,6 +95,8 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
   themeRef.current = theme
   const minHeight = min ?? (item.wide ? 560 : 420)
   const [height, setHeight] = useState(minHeight)
+  // O primeiro ajuste de altura não anima: animar deixava a barra de rolagem aparecer no carregamento.
+  const [settled, setSettled] = useState(false)
 
   // Built once per demo: theme changes are applied live, without reloading.
   const srcDoc = useMemo(
@@ -121,6 +123,7 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
         raf = requestAnimationFrame(() => {
           const h = Math.min(MAX_HEIGHT, Math.max(minHeight, Math.ceil(doc.body.getBoundingClientRect().height)))
           setHeight((old) => (Math.abs(old - h) > 2 ? h : old))
+          setTimeout(() => setSettled(true), 50)
         })
       })
       ro.observe(doc.body)
@@ -149,7 +152,8 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
       title={`Demonstração: ${item.name}`}
       srcDoc={srcDoc}
       style={{ height }}
-      className={cn('block w-full border-0 bg-transparent transition-[height] duration-200', className)}
+      className={cn('block w-full border-0 bg-transparent',
+        settled && 'transition-[height] duration-200', className)}
     />
   )
 }

@@ -102,7 +102,7 @@ async function fromComponent(id: string, props?: Record<string, unknown>): Promi
   }
 }
 
-/** A Kit HTML component as a self-contained HTML project: its HTML, its CSS and JS slices and the demo script. */
+/** A Orthos UI component as a self-contained HTML project: its HTML, its CSS and JS slices and the demo script. */
 async function fromKit(id: string): Promise<PlaygroundDraft | null> {
   const item = getKitItem(id)
   if (!item) return null
@@ -422,7 +422,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
           value={draft.title}
           onChange={(e) => setDraft({ ...draft, edited: true, title: e.target.value })}
           aria-label="Título do projeto"
-          className="h-8 min-w-0 flex-1 rounded-md bg-transparent px-2 text-sm font-medium text-fg focus-visible:outline-2 focus-visible:outline-ring hover:bg-muted/60 focus:bg-muted pointer-coarse:text-base sm:max-w-64"
+          title={draft.title}
+          className="h-8 min-w-40 flex-1 basis-40 text-ellipsis rounded-md bg-transparent px-2 text-sm font-medium text-fg focus-visible:outline-2 focus-visible:outline-ring hover:bg-muted/60 focus:bg-muted pointer-coarse:text-base sm:max-w-64"
         />
         <Badge mono tone={draft.mode === 'react' ? 'primary' : 'neutral'}>
           {draft.mode === 'react' ? 'React · TSX' : 'HTML · CSS · JS'}

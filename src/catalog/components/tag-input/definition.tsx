@@ -37,7 +37,7 @@ const people = [
   ['Diego Martins', '/fotos/pessoas/diego.webp'],
   ['Eduarda Alves', '/fotos/pessoas/eduarda.webp'],
   ['Felipe Costa', '/fotos/pessoas/felipe.webp'],
-  ['Gabriela Nunes', '/fotos/pessoas/gabriela.webp'],
+  ['Gabriela Nunes', '/fotos/pessoas/larissa.webp'],
 ].map(([name, photo]) => ({
   value: name.toLowerCase().replace(/\s+/g, '.'),
   label: name,
@@ -66,11 +66,11 @@ export const tagInputDefinition = defineComponent<TagDemoProps>({
     { name: 'Responsáveis', props: {} },
     { name: 'Etiquetas livres', props: { kind: 'tags', allowCustom: true, max: 0 } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: ({ kind, max, allowCustom }) => {
     const [v, setV] = useSyncedState<string[]>(kind === 'people' ? ['ana.souza'] : ['movimento'])
     return (
-      <div className="w-[min(380px,100%)] pt-6 pb-48">
+      <div className="w-[min(380px,100%)]">
         <TagInput
           label={kind === 'people' ? 'Responsáveis' : 'Assuntos'}
           value={v}

@@ -166,19 +166,26 @@ const OPEN = {
   contextmenu: '.ac-menubar__trigger',
 }
 
+/** Demos cuja área aberta passa de 400 px: página de captura mais alta para não cortar. */
+const TALL = new Set(['daterange', 'form', 'stepper', 'password', 'context-menu', 'command', 'menubar', 'tpl-checkout', 'tpl-pricing', 'datepicker', 'menu', 'popover', 'combobox', 'dialog', 'sheet', 'contextmenu'])
+/** Demos que mostram o mês atual: com a data fixa, a miniatura não muda a cada mês. */
+const FIXED_DATE = new Set(['datepicker', 'daterange'])
+const FIXED_DATE_JS = `(() => { const R = Date, T = new R(2026, 5, 15, 12).getTime(); const F = function (...a) { return a.length ? new R(...a) : new R(T) }; F.prototype = R.prototype; F.now = () => T; F.parse = R.parse; F.UTC = R.UTC; globalThis.Date = F })()`
+
 const chrome = await launch()
 let done = 0
 try {
   for (const item of items) {
     if (only.length && !only.includes(item.id)) continue
     const raw = JSON.parse(readFileSync(join(root, `src/catalog/kit/data/${item.id}.json`), 'utf8'))
-    const [w, h] = item.wide ? [960, 600] : [640, 400]
+    const [w, h] = TALL.has(item.id) ? [1400, 900] : item.wide ? [960, 600] : [640, 400]
     for (const theme of ['dark', 'light']) {
       const page = await chrome.newPage({ width: w, height: h })
       // Retina rendering: text, SVG and canvases are drawn with twice the pixels.
       await page.call('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: false })
       // Final frames, no intro animations: the thumbnail shows the component at rest.
       await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+      if (FIXED_DATE.has(item.id)) await page.call('Page.addScriptToEvaluateOnNewDocument', { source: FIXED_DATE_JS })
       const path = `/kit/__thumb/${item.id}-${theme}.html`
       pages.set(path, documentFor(item, raw, theme, h))
       await page.goto(origin + path, { waitMs: 2200 })

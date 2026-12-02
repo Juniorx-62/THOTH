@@ -19,7 +19,7 @@ export function llmsTxt() {
       catalog.components.map((c) => line(c.name, `/components/${c.id}`, c.description)),
     ],
     [
-      'Kit HTML',
+      'Orthos UI',
       `${catalog.kit.length} componentes e telas em HTML, CSS e JavaScript puro, sem framework. Cada página traz a demonstração, o código (estrutura, estilos e comportamento), as opções, quando usar e acessibilidade.`,
       catalog.kit.map((k) => line(k.name, `/kit/${k.id}`, k.description)),
     ],

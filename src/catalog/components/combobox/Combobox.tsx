@@ -122,7 +122,7 @@ export function Combobox({
             onValueChange(null)
             setQuery('')
           }}
-          className="absolute top-1/2 right-1.5 grid size-5 -translate-y-1/2 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
+          className="absolute top-1/2 right-1.5 grid size-6 pointer-coarse:size-9 -translate-y-1/2 place-items-center rounded text-fg-subtle hover:bg-muted hover:text-fg"
         >
           <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
         </button>

@@ -94,7 +94,7 @@ export function StepPlayer({ steps, index, onIndexChange, playing = false, onPla
         <button type="button" className={btn} disabled={index >= last} onClick={() => onIndexChange(index + 1)}>
           Próximo
         </button>
-        <span className="ml-auto text-xs tabular-nums text-fg-subtle">
+        <span className="ml-auto shrink-0 whitespace-nowrap text-xs tabular-nums text-fg-subtle">
           {index + 1} / {steps.length}
         </span>
       </div>

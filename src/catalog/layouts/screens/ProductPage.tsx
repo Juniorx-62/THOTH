@@ -20,6 +20,7 @@ import { Field, Input } from '../../components/input/Input'
 import { NumberField } from '../../components/number-field/NumberField'
 import { RadioGroup } from '../../components/radio-group/RadioGroup'
 import { TabPanel, Tabs } from '../../components/tabs/Tabs'
+import { shopFlow } from './_shop-flow'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 const money = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -101,6 +102,14 @@ const measures: Array<[Size, number, number, number]> = [
   ['G', 110, 75, 46],
   ['GG', 118, 78, 48],
 ]
+
+/** Sugestão simples de tamanho por altura e peso (dados de exemplo, não uma tabela real de loja). */
+function suggestSize(heightCm: number, weightKg: number): Size | null {
+  if (!(heightCm >= 140 && heightCm <= 215 && weightKg >= 35 && weightKg <= 160)) return null
+  const byWeight = weightKg < 58 ? 0 : weightKg < 68 ? 1 : weightKg < 80 ? 2 : weightKg < 92 ? 3 : 4
+  const taller = heightCm >= 185 ? 1 : heightCm < 155 ? -1 : 0
+  return sizes[Math.max(0, Math.min(sizes.length - 1, byWeight + taller))]
+}
 
 const reviews = [
   { id: 'r1', name: 'Carla Mendes', city: 'São Paulo, SP', date: '12/11/2026', rating: 5, title: 'Tecido encorpado e macio', text: 'Comprei a M e veste certinho. Depois de três lavagens não desbotou nem encolheu.', bought: 'M, Azul-anil', helpful: 12 },
@@ -219,7 +228,7 @@ export default function ProductPageLayout() {
   const [sizeNote, setSizeNote] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
   const [favorite, setFavorite] = useState(false)
-  const [cart, setCart] = useState<CartItem[]>([])
+  const [cart, setCart] = useState<CartItem[]>(() => shopFlow.getBag())
   const [cartOpen, setCartOpen] = useState(false)
   const [added, setAdded] = useState<string | null>(null)
   const [cep, setCep] = useState('')
@@ -231,10 +240,30 @@ export default function ProductPageLayout() {
   const [showAllReviews, setShowAllReviews] = useState(false)
   const [helpful, setHelpful] = useState<string[]>([])
   const sizeGroup = useRef<HTMLFieldSetElement>(null)
+  const buyButton = useRef<HTMLButtonElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const cartButton = useRef<HTMLButtonElement>(null)
+  const [zoom, setZoom] = useState(false)
+  const [zoomAt, setZoomAt] = useState({ x: 50, y: 50 })
+  const [fitHeight, setFitHeight] = useState('')
+  const [fitWeight, setFitWeight] = useState('')
+  const fit = suggestSize(Number(fitHeight), Number(fitWeight))
+  // Barra de compra fixa (só em tela estreita): aparece quando o botão principal sai da tela.
+  const [buyVisible, setBuyVisible] = useState(true)
+  useEffect(() => {
+    const el = buyButton.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setBuyVisible(e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const cepInput = useRef<HTMLInputElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => () => clearTimeout(timer.current), [])
+  // A sacola segue para o pagamento (`Checkout`) e o pedido pago para o histórico (`OrderHistory`).
+  useEffect(() => shopFlow.setBag(cart), [cart])
+  useEffect(() => setZoom(false), [view])
 
   const color = colors.find((c) => c.id === colorId)!
   const photos = color.photos
@@ -252,6 +281,7 @@ export default function ProductPageLayout() {
 
   const chooseColor = (id: ColorId) => {
     setColorId(id)
+    setZoom(false)
     const label = colors.find((c) => c.id === id)!.label
     if (size && stock[id][size] === 0) {
       setSizeNote(`O tamanho ${size} está esgotado na cor ${label}. Escolha outro tamanho.`)
@@ -277,12 +307,56 @@ export default function ProductPageLayout() {
     setAdded(`${item.qty} × ${item.name}${item.detail ? ` (${item.detail})` : ''} na sacola.`)
   }
 
+  /** A miniatura sai do botão, voa até o ícone da sacola e o ícone dá um salto. Sem movimento com movimento reduzido. */
+  const fly = (src: string) => {
+    const host = root.current
+    const from = buyButton.current
+    const to = cartButton.current
+    if (!host || !from || !to || !buyVisible || typeof host.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const h = host.getBoundingClientRect()
+    const a = from.getBoundingClientRect()
+    const b = to.getBoundingClientRect()
+    const img = document.createElement('img')
+    img.src = src
+    img.alt = ''
+    img.setAttribute('aria-hidden', 'true')
+    Object.assign(img.style, {
+      position: 'absolute',
+      left: `${a.left - h.left + a.width / 2 - 24}px`,
+      top: `${a.top - h.top + a.height / 2 - 24}px`,
+      width: '48px',
+      height: '48px',
+      borderRadius: '12px',
+      objectFit: 'cover',
+      zIndex: '40',
+      pointerEvents: 'none',
+      boxShadow: '0 6px 18px rgb(0 0 0 / .35)',
+    })
+    host.appendChild(img)
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2)
+    const dy = b.top + b.height / 2 - (a.top + a.height / 2)
+    const flight = img.animate(
+      [
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.3)`, opacity: 0.5 },
+      ],
+      { duration: 650, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' },
+    )
+    const done = () => img.remove()
+    flight.onfinish = done
+    flight.oncancel = done
+    // Rede de segurança: numa aba escondida a animação não termina sozinha.
+    window.setTimeout(done, 1000)
+    to.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 320, delay: 560 })
+  }
+
   const addToBag = () => {
     if (!size) {
       setSizeError(true)
       sizeGroup.current?.querySelector<HTMLInputElement>('input:not(:disabled)')?.focus()
       return
     }
+    fly(color.photos[0].thumb)
     addItem({ key: `camiseta-${colorId}-${size}`, name: 'Camiseta Essencial', detail: `${color.label}, ${size}`, qty, price: PRICE, thumb: color.photos[0].thumb })
   }
 
@@ -312,7 +386,7 @@ export default function ProductPageLayout() {
   const shownReviews = showAllReviews ? reviews : reviews.slice(0, 3)
 
   return (
-    <div className="@container min-h-full bg-background text-fg">
+    <div ref={root} className="@container relative min-h-full bg-background text-fg">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 @3xl:px-8">
           <span className="flex items-center gap-2 text-sm font-semibold">
@@ -321,6 +395,7 @@ export default function ProductPageLayout() {
           </span>
           <span className="hidden text-sm text-fg-subtle @3xl:inline">Roupas e acessórios</span>
           <Button
+            ref={cartButton}
             variant="ghost"
             size="sm"
             className="ml-auto"
@@ -401,7 +476,21 @@ export default function ProductPageLayout() {
           <div className="grid gap-8 @2xl:grid-cols-2 @5xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] @5xl:gap-12">
             {/* Gallery */}
             <section aria-label="Fotos do produto" className="flex flex-col gap-3 @2xl:sticky @2xl:top-18 @2xl:self-start">
-              <div className="relative">
+              <div className="relative isolate">
+                <span aria-hidden className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] opacity-25 blur-2xl transition-colors duration-500 motion-reduce:transition-none" style={{ backgroundColor: color.hex }} />
+                {/* Ver de perto: clique ou Enter amplia; o mouse (ou o dedo) escolhe a parte que fica em foco. */}
+                <button
+                  type="button"
+                  aria-pressed={zoom}
+                  aria-label={zoom ? 'Voltar ao tamanho normal' : 'Ampliar a foto'}
+                  onClick={() => setZoom((z) => !z)}
+                  onPointerMove={(e) => {
+                    if (!zoom) return
+                    const r = e.currentTarget.getBoundingClientRect()
+                    setZoomAt({ x: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)), y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) })
+                  }}
+                  className={cx('block w-full touch-pan-y overflow-hidden rounded-2xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', zoom ? 'cursor-zoom-out' : 'cursor-zoom-in')}
+                >
                 <img
                   key={current.src}
                   src={current.src}
@@ -410,8 +499,11 @@ export default function ProductPageLayout() {
                   height={1000}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-square w-full rounded-2xl border border-border bg-muted object-cover"
+                  className="aspect-square w-full animate-fade-in border-0 bg-muted object-cover transition-transform duration-200 ease-out motion-reduce:transition-none"
+                  style={{ transform: zoom ? 'scale(2)' : undefined, transformOrigin: `${zoomAt.x}% ${zoomAt.y}%` }}
+                  draggable={false}
                 />
+                </button>
                 <span aria-hidden className="absolute bottom-3 left-3 rounded-md bg-surface/90 px-2 py-1 text-xs text-fg-muted">
                   {shown + 1} de {photos.length} · {current.label}
                 </span>
@@ -569,11 +661,33 @@ export default function ProductPageLayout() {
                     </p>
                   ) : null}
                 </fieldset>
+
+                <details className="rounded-lg border border-border px-3 py-2 text-sm">
+                  <summary className="cursor-pointer text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">Não sabe o seu tamanho?</summary>
+                  <div className="mt-3 flex flex-col gap-3">
+                    <div className="flex flex-wrap gap-3">
+                      <Field label="Altura (cm)">
+                        {(f) => <Input {...f} inputMode="numeric" placeholder="170" value={fitHeight} onChange={(e) => setFitHeight(e.target.value.replace(/\D/g, '').slice(0, 3))} className="w-28" />}
+                      </Field>
+                      <Field label="Peso (kg)">
+                        {(f) => <Input {...f} inputMode="numeric" placeholder="68" value={fitWeight} onChange={(e) => setFitWeight(e.target.value.replace(/\D/g, '').slice(0, 3))} className="w-28" />}
+                      </Field>
+                    </div>
+                    <p aria-live="polite" className="text-xs text-fg-muted">
+                      {fit ? `Pela altura e pelo peso, o ${fit} deve servir. Confira a tabela de medidas.` : 'Informe altura (140 a 215 cm) e peso (35 a 160 kg) para ver uma sugestão.'}
+                    </p>
+                    {fit && (
+                      <Button size="sm" variant="secondary" className="self-start" onClick={() => chooseSize(fit)} disabled={stock[colorId][fit] === 0}>
+                        {stock[colorId][fit] === 0 ? `${fit} esgotado nesta cor` : `Escolher ${fit}`}
+                      </Button>
+                    )}
+                  </div>
+                </details>
               </div>
 
               <div className="flex flex-col gap-3 @md:flex-row @md:items-end">
                 <NumberField label="Quantidade" value={qty} onValueChange={setQty} min={1} max={maxQty} className="@md:w-32" />
-                <Button size="lg" leftIcon={<HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />} onClick={addToBag} className="@md:flex-1">
+                <Button ref={buyButton} size="lg" leftIcon={<HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />} onClick={addToBag} className="@md:flex-1">
                   Adicionar à sacola
                 </Button>
               </div>
@@ -812,6 +926,19 @@ export default function ProductPageLayout() {
           </ul>
         </section>
       </main>
+      {!buyVisible && (
+        <div className="sticky bottom-0 z-20 border-t border-border bg-background/95 px-4 py-3 backdrop-blur @3xl:hidden">
+          <div className="mx-auto flex max-w-6xl items-center gap-3">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <span className="text-base font-semibold tabular-nums">{money(PRICE)}</span>
+              <span className="truncate text-xs text-fg-subtle">{size ? `${color.label}, ${size}` : `${color.label} · escolha o tamanho`}</span>
+            </div>
+            <Button size="md" leftIcon={<HugeiconsIcon icon={ShoppingBag01Icon} aria-hidden />} onClick={addToBag}>
+              Adicionar
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

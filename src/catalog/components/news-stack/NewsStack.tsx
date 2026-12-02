@@ -116,13 +116,13 @@ export function NewsStack({ items, onDismiss, peek = 2, label = 'Novidades', cla
                   {item.tag && <p className="mb-0.5 text-2xs font-medium uppercase tracking-wider text-fg-subtle">{item.tag}</p>}
                   <h3 className="font-medium text-fg">{item.title}</h3>
                   <p className="mt-0.5 text-fg-muted">{item.text}</p>
-                  <div className="mt-2 flex items-center gap-3 text-xs">
+                  <div className="mt-2 flex items-center gap-3 text-xs pointer-coarse:gap-1">
                     {item.href && (
-                      <a href={item.href} className="font-medium text-primary-emphasis underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">
+                      <a href={item.href} className="font-medium text-primary-emphasis underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:inline-flex pointer-coarse:min-h-9 pointer-coarse:items-center pointer-coarse:px-2">
                         Saiba mais
                       </a>
                     )}
-                    <button type="button" onClick={() => dismiss(item)} className="text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+                    <button type="button" onClick={() => dismiss(item)} className="text-fg-subtle hover:text-fg focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-9 pointer-coarse:px-2">
                       Dispensar
                     </button>
                     <span className="ml-auto text-fg-subtle" aria-live="polite">

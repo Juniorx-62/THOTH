@@ -38,7 +38,7 @@ export function Breadcrumbs({ items, separator = 'chevron', maxItems = 0, render
     )
 
   return (
-    <nav aria-label="Trilha de navegação" className={className}>
+    <nav aria-label="Trilha de navegação" className={cx('max-w-full min-w-0', className)}>
       <ol className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm">
         {visible.map((crumb, i) => {
           const last = i === visible.length - 1

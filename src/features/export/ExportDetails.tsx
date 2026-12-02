@@ -172,7 +172,7 @@ export function ExportDetails({ state }: { state: ExportState }) {
             <div className="flex min-w-0 flex-col gap-6">
               <div className="flex flex-col gap-2">
                 <h3 className="inscription text-fg-subtle">Passo a passo</h3>
-                <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm text-fg-muted marker:text-fg-subtle">
+                <ol className="flex min-w-0 list-decimal flex-col gap-1.5 pl-5 text-sm [overflow-wrap:anywhere] text-fg-muted marker:text-fg-subtle">
                   {impl.steps.map((s) => (
                     <li key={s}>{s}</li>
                   ))}

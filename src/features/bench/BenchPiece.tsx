@@ -2,7 +2,7 @@ import { memo, useEffect, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Delete02Icon, LockIcon, SquareLock01Icon } from '@hugeicons/core-free-icons'
-import { getComponent } from '~/catalog'
+import { getComponent } from '~/catalog/components-catalog'
 import { cn } from '~/lib/utils'
 import { DEFAULT_W, type Piece } from './bench-model'
 

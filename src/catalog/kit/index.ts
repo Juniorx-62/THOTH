@@ -1,5 +1,5 @@
 /**
- * Kit HTML — componentes em HTML, CSS e JavaScript puro (biblioteca Orthos UI),
+ * Orthos UI — componentes em HTML, CSS e JavaScript puro,
  * importados por scripts/import-orthos.mjs. A lista leve fica no bundle; o
  * detalhe de cada componente (Markdown com HTML, CSS e JS recortados) é
  * carregado sob demanda.

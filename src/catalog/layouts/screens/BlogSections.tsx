@@ -20,7 +20,7 @@ const themeLabel: Record<ThemeId, string> = { financas: 'Finanças', vendas: 'Ve
 const themeIds: ThemeId[] = ['financas', 'vendas', 'gestao', 'impostos']
 
 const authors = {
-  juliana: { name: 'Juliana Castro', role: 'Consultora financeira', photo: '/fotos/pessoas/juliana.webp' },
+  juliana: { name: 'Juliana Castro', role: 'Consultora financeira', photo: '/fotos/pessoas/eduarda.webp' },
   rafael: { name: 'Rafael Lima', role: 'Consultor de vendas', photo: '/fotos/pessoas/rafael.webp' },
   ana: { name: 'Ana Souza', role: 'Contadora', photo: '/fotos/pessoas/ana.webp' },
   pedro: { name: 'Pedro Almeida', role: 'Consultor de gestão', photo: '/fotos/pessoas/pedro.webp' },

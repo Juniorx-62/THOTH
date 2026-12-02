@@ -25,7 +25,7 @@ interface Testimonial {
 const testimonials: Testimonial[] = [
   {
     name: 'Juliana Costa',
-    photo: '/fotos/pessoas/juliana.webp',
+    photo: '/fotos/pessoas/eduarda.webp',
     role: 'Dona',
     company: 'Padaria Trigo Bom',
     city: 'Belo Horizonte, MG',

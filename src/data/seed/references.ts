@@ -795,7 +795,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'ux',
     tags: ['padrões', 'interação', 'exemplos'],
     description: 'Catálogo de padrões de interface e quando usar cada um.',
-    notes: 'Compare com as notas “usar e evitar” do Kit HTML.',
+    notes: 'Compare com as notas “usar e evitar” do Orthos UI.',
   },
   {
     id: 'seed-collect-ui',

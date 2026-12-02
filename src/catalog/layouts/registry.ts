@@ -248,7 +248,10 @@ export const layoutRegistry: LayoutDefinition[] = [
       { name: 'Envio', detail: 'A validação só acontece ao enviar; cada erro fica embaixo do seu campo e o foco vai para o primeiro; o botão Pagar mostra o total e um estado de carregamento.' },
     ],
     Component: Checkout,
-    files: [{ name: 'Checkout.tsx', path: 'layouts/screens/Checkout.tsx' }],
+    files: [
+      { name: 'Checkout.tsx', path: 'layouts/screens/Checkout.tsx' },
+    { name: '_shop-flow.ts', path: 'layouts/screens/_shop-flow.ts' },
+    ],
   }),
   defineLayout({
     id: 'pricing',

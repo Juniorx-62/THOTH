@@ -84,7 +84,7 @@ const stories: Story[] = [
     sector: 'Varejo',
     city: 'Recife, PE',
     icon: GlassesIcon,
-    person: { name: 'Juliana Alves', role: 'Gerente administrativa', photo: '/fotos/pessoas/juliana.webp' },
+    person: { name: 'Juliana Alves', role: 'Gerente administrativa', photo: '/fotos/pessoas/eduarda.webp' },
     quote:
       'As vendas parceladas no cartão viraram previsão de caixa. Paramos de pegar empréstimo no começo do mês para pagar fornecedor.',
     results: [
@@ -212,7 +212,7 @@ const testimonials: Testimonial[] = [
   { name: 'Marcos Vieira', city: 'Belém, PA', photo: '/fotos/pessoas/marcos.webp', rating: 5, text: 'Tenho duas empresas e vejo as duas num painel só, sem misturar as contas de uma com a outra.' },
   { name: 'Larissa Mendes', city: 'Natal, RN', photo: '/fotos/pessoas/larissa.webp', rating: 5, text: 'As notas fiscais saem junto com a cobrança. É uma tarefa a menos no fim de cada dia.' },
   { name: 'Pedro Nogueira', city: 'Vitória, ES', photo: '/fotos/pessoas/pedro.webp', rating: 4, text: 'Levei uma semana para me acostumar com as categorias. Depois ficou natural, e não volto mais para a planilha.' },
-  { name: 'Gabriela Teixeira', city: 'Brasília, DF', photo: '/fotos/pessoas/gabriela.webp', rating: 5, text: 'O demonstrativo de resultados que o banco pediu para liberar o empréstimo saiu em um clique.' },
+  { name: 'Gabriela Teixeira', city: 'Brasília, DF', photo: '/fotos/pessoas/marina.webp', rating: 5, text: 'O demonstrativo de resultados que o banco pediu para liberar o empréstimo saiu em um clique.' },
   { name: 'Eduardo Farias', city: 'Recife, PE', photo: '/fotos/pessoas/eduardo.webp', rating: 5, text: 'Soube que a meta do mês estava batida antes do fechamento. O painel mostra as vendas na hora em que acontecem.' },
 ]
 

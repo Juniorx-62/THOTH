@@ -221,7 +221,7 @@ export function BannerAnnouncement() {
 const speakers = [
   { name: 'Ana Souza', src: '/fotos/pessoas/ana.webp' },
   { name: 'Rafael Lima', src: '/fotos/pessoas/rafael.webp' },
-  { name: 'Juliana Prado', src: '/fotos/pessoas/juliana.webp' },
+  { name: 'Juliana Prado', src: '/fotos/pessoas/eduarda.webp' },
   { name: 'Diego Alves', src: '/fotos/pessoas/diego.webp' },
 ]
 const SEATS = 120

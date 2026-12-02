@@ -5,7 +5,7 @@ import {
   ArrowRight02Icon,
   SourceCodeIcon,
 } from '@hugeicons/core-free-icons'
-import { neighbours } from '~/catalog'
+import { neighbours } from '~/catalog/neighbours'
 import { findKitGroup, getKitItem, kitItems, loadKitDetail } from '~/catalog/kit'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page } from '~/components/app/PageHeader'
@@ -29,7 +29,7 @@ export const Route = createFileRoute('/kit/$kitId')({
     return { id: item.id, crumb: item.name, docs }
   },
   head: ({ loaderData }) => kitItemHead(loaderData?.id),
-  staticData: { trail: [{ label: 'Kit HTML', to: '/kit' }] },
+  staticData: { trail: [{ label: 'Componentes', to: '/components' }] },
   component: KitDetailPage,
 })
 
@@ -53,12 +53,12 @@ function KitDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex max-w-2xl min-w-0 flex-col gap-2">
             <Link
-              to="/kit"
-              search={{ group: item.group }}
+              to="/components"
+              search={{ tech: 'html', group: item.group }}
               className="inscription inline-flex min-h-6 w-fit items-center gap-1.5 text-fg-subtle hover:text-fg"
             >
               {group && <HugeiconsIcon icon={group.icon} className="size-3" aria-hidden />}
-              Kit HTML · {group?.name ?? item.group}
+              Orthos UI · {group?.name ?? item.group}
             </Link>
             <h1 className="text-2xl font-semibold tracking-tight text-fg">{item.name}</h1>
             {item.aka && (
@@ -75,7 +75,7 @@ function KitDetailPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {/* Always present, so the buttons beside it don't move when the details arrive; a click before that waits for them. */}
-            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste item do Kit HTML" />
+            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste item do Orthos UI" />
             <FavoriteButton kind="kit" id={item.id} name={item.name} withLabel hotkey />
             <Link to="/code" search={{ kit: item.id }} className={buttonClasses('primary', 'md')}>
               <HugeiconsIcon icon={SourceCodeIcon} className="size-4" aria-hidden />
@@ -103,7 +103,7 @@ function KitDetailPage() {
           title={`Mais em ${groupName(item.group)}`}
           items={siblings.filter((k) => k.id !== item.id).map((k) => ({ href: `/kit/${k.id}`, name: k.name }))}
           action={
-            <Link to="/kit" search={{ group: item.group }} className={relatedActionClass}>
+            <Link to="/components" search={{ tech: 'html', group: item.group }} className={relatedActionClass}>
               Ver o grupo <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
             </Link>
           }
@@ -111,7 +111,7 @@ function KitDetailPage() {
       )}
 
       <ItemPager
-        label="Componentes vizinhos do Kit HTML"
+        label="Componentes vizinhos do Orthos UI"
         context={groupName(item.group)}
         position={`${siblings.findIndex((k) => k.id === item.id) + 1} de ${siblings.length} em ${groupName(item.group)}`}
         prev={prev && { href: `/kit/${prev.id}`, name: prev.name, context: groupName(prev.group) }}

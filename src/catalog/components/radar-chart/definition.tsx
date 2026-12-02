@@ -1,3 +1,4 @@
+import type { DataStatus } from '../_shared/data-state'
 import { defineComponent } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { RadarChart, type RadarSeries } from './RadarChart'
@@ -37,6 +38,7 @@ interface RadarDemoProps {
   showPoints: boolean
   showScale: boolean
   tableToggle: boolean
+  status: DataStatus
 }
 
 export const radarChartDefinition = defineComponent<RadarDemoProps>({
@@ -47,9 +49,12 @@ export const radarChartDefinition = defineComponent<RadarDemoProps>({
   category: 'charts',
   tags: ['gráfico', 'radar', 'teia', 'comparação', 'competências', 'avaliação', 'svg', 'tabela', 'spider chart'],
   addedAt: '2026-11-15T20:00:00Z',
-  files: [{ name: 'RadarChart.tsx', path: 'components/radar-chart/RadarChart.tsx' }],
+  files: [
+    { name: 'RadarChart.tsx', path: 'components/radar-chart/RadarChart.tsx' },
+    { name: 'data-state.tsx', path: 'components/_shared/data-state.tsx' },
+  ],
   reference: { label: 'W3C WAI: imagens complexas (gráficos)', url: 'https://www.w3.org/WAI/tutorials/images/complex/' },
-  defaultProps: { dataset: 'skills', series: 'two', axes: 6, grid: 'polygon', levels: 5, showPoints: true, showScale: true, tableToggle: true },
+  defaultProps: { dataset: 'skills', series: 'two', axes: 6, grid: 'polygon', levels: 5, showPoints: true, showScale: true, tableToggle: true, status: 'ready' },
   controls: {
     dataset: {
       type: 'segmented',
@@ -72,7 +77,8 @@ export const radarChartDefinition = defineComponent<RadarDemoProps>({
     levels: { type: 'number', label: 'Anéis da grade', min: 3, max: 6, step: 1 },
     showPoints: { type: 'boolean', label: 'Pontos nos vértices' },
     showScale: { type: 'boolean', label: 'Valores da escala' },
-    tableToggle: { type: 'boolean', label: 'Alternar gráfico e tabela' },
+    tableToggle: { type: 'boolean', label: 'Alternar gráfico e tabela' },    status: { type: 'segmented', label: 'Estado dos dados', options: [{ value: 'ready', label: 'Com dados' }, { value: 'loading', label: 'Carregando' }, { value: 'empty', label: 'Vazio' }, { value: 'error', label: 'Erro' }], description: 'Mostra no lugar do gráfico um aviso do mesmo tamanho' },
+
   },
   variants: [
     { name: 'Duas séries', props: { series: 'two' } },
@@ -81,7 +87,7 @@ export const radarChartDefinition = defineComponent<RadarDemoProps>({
     { name: 'Oito eixos', props: { dataset: 'phones', axes: 8, levels: 4 } },
   ],
   layout: 'fill',
-  Preview: ({ dataset, series, axes, grid, levels, showPoints, showScale, tableToggle }) => {
+  Preview: ({ dataset, series, axes, grid, levels, showPoints, showScale, tableToggle, status }) => {
     const set = datasets[dataset]
     const count = Math.min(8, Math.max(5, axes))
     return (
@@ -97,6 +103,7 @@ export const radarChartDefinition = defineComponent<RadarDemoProps>({
           showPoints={showPoints}
           showScale={showScale}
           tableToggle={tableToggle}
+          status={status}
         />
       </div>
     )

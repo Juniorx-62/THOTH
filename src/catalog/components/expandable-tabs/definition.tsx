@@ -52,7 +52,7 @@ export const expandableTabsDefinition = defineComponent<TabsDemoProps>({
     { name: 'Sem separador', props: { separators: false } },
     { name: 'Nome sempre visível', description: 'Não recolhe ao clicar fora', props: { collapse: false } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: ({ tone, collapse, separators }) => (
     <div className="mx-auto w-full max-w-xl">
       <ExpandableTabs label="Áreas da conta" tabs={tabs(separators)} tone={tone} collapseOnClickOutside={collapse} />

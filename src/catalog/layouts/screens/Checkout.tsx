@@ -3,10 +3,11 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowDown01Icon, CheckmarkCircle02Icon, CreditCardIcon, SquareLock01Icon, Tag01Icon } from '@hugeicons/core-free-icons'
 import { Button } from '../../components/button/Button'
 import { TextField } from '../../components/input/Input'
+import { shopFlow, useFlowBag } from './_shop-flow'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
-const items = [
+const planItems = [
   { name: 'Plano Studio', detail: 'Anual · 10 usuários', price: 1440 },
   { name: 'Armazenamento extra', detail: '500 GB', price: 120 },
 ]
@@ -46,6 +47,9 @@ export default function CheckoutLayout() {
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [paying, setPaying] = useState(false)
   const [paid, setPaid] = useState(false)
+  // Com itens na sacola (vindos da página de produto) o pagamento é deles; sem itens, o plano de exemplo.
+  const bag = useFlowBag()
+  const items = bag.length ? bag.map((i) => ({ name: i.name, detail: `${i.detail} · ${i.qty} ${i.qty === 1 ? 'unidade' : 'unidades'}`, price: i.price * i.qty })) : planItems
   const formRef = useRef<HTMLFormElement>(null)
 
   const subtotal = items.reduce((s, i) => s + i.price, 0)
@@ -81,9 +85,14 @@ export default function CheckoutLayout() {
       return
     }
     setPaying(true)
+    const paidBag = bag
+    const cardText = `Cartão ${brand ?? ''} final ${values.card.replace(/\D/g, '').slice(-4)}`.replace('  ', ' ')
     setTimeout(() => {
       setPaying(false)
       setPaid(true)
+      if (paidBag.length) {
+        shopFlow.placeOrder({ id: String(48300 + Math.floor(Math.random() * 600)), date: new Date().toLocaleDateString('pt-BR'), items: paidBag, payment: cardText })
+      }
     }, 1200)
   }
 

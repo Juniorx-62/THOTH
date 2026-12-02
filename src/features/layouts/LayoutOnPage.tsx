@@ -1,4 +1,4 @@
-import { useMemo, type ComponentType } from 'react'
+import { useMemo, type ComponentType, type CSSProperties } from 'react'
 import type { PreviewTheme, PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { cn } from '~/lib/utils'
 
@@ -19,12 +19,15 @@ export function LayoutOnPage({
   Component,
   viewport = 'full',
   theme,
+  vars,
   className,
 }: {
   Component: ComponentType
   viewport?: PreviewViewport
   /** Pin a theme for this screen only. Omit to follow the app. */
   theme?: PreviewTheme
+  /** Tokens de uma marca (cor, fonte, cantos) aplicados só a esta tela. */
+  vars?: CSSProperties
   className?: string
 }) {
   // Same element on every render: React skips the whole screen when only the frame updates.
@@ -33,6 +36,7 @@ export function LayoutOnPage({
     <div
       data-theme={theme}
       translate="no"
+      style={vars}
       className={cn(
         'mx-auto w-full overflow-clip rounded-lg bg-background font-sans text-fg shadow-lg ring-1 ring-border-strong ring-inset transition-[max-width] duration-300 ease-emphasized',
         maxWidth[viewport],

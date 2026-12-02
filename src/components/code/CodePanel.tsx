@@ -81,7 +81,7 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
           <CopyButton
             size="sm"
             value={file.code}
-            label={`Copiar ${file.name}`}
+            label={/^usage\./.test(file.name) ? 'Copiar só o exemplo de uso (sem o componente)' : `Copiar ${file.name}`}
             onCopied={(ok) => !ok && toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência. Selecione o código e copie manualmente.', variant: 'error' })}
           />
         </div>

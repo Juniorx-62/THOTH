@@ -13,7 +13,6 @@ export function indexablePaths(): string[] {
     '/',
     '/components',
     ...catalog.components.map((c) => `/components/${c.id}`),
-    '/kit',
     ...catalog.kit.map((k) => `/kit/${k.id}`),
     '/animations',
     ...catalog.animations.map((a) => `/animations/${a.id}`),

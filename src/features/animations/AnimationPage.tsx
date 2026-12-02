@@ -1,10 +1,13 @@
 /** An animation page: live demo, playback, settings, code and export. The route only resolves the id. */
-import { Link } from '@tanstack/react-router'
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { Link, notFound } from '@tanstack/react-router'
+import { use, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { MotionConfig } from 'motion/react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Alert02Icon, ArrowRight02Icon, HandIcon, PauseIcon, PlayIcon, RepeatIcon, UndoIcon } from '@hugeicons/core-free-icons'
-import { animationsInCategory, catalog, getAnimation, neighbours } from '~/catalog'
+import type { AnimationDefinition } from '~/catalog/types'
+import { catalogIndex } from '~/catalog/catalog-index'
+import { loadAnimation } from '~/catalog/lazy-pieces'
+import { neighbours } from '~/catalog/neighbours'
 import { lazySources } from '~/catalog/animations/definitions/code-defaults'
 import { easings, getEasing, offeredSettings } from '~/catalog/animations/runtime'
 import { SceneModeContext } from '~/catalog/animations/scene-mode'
@@ -16,6 +19,7 @@ import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/p
 import { ControlField } from '~/components/preview/ControlField'
 import { PreviewCanvas, PreviewToolbar, type PreviewTheme } from '~/components/preview/PreviewCanvas'
 import { Badge, Button, Kbd, Tooltip } from '~/components/ui'
+import { useMediaMatch } from '~/lib/use-media-query'
 import { recordView } from '~/data/stores/history'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { EasingCurve } from '~/features/animations/EasingCurve'
@@ -23,7 +27,7 @@ import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyPrompt } from '~/features/library/CopyPrompt'
+import { PieceMenu } from '~/features/library/PieceMenu'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 
@@ -34,13 +38,27 @@ const triggerHint = {
   scroll: 'Role dentro da prévia para controlar o efeito.',
 }
 
+/** Só o módulo desta animação é baixado (e não o catálogo inteiro): a página espera por ele aqui. */
 export function AnimationPage({ id }: { id: string }) {
-  const def = getAnimation(id)!
-  const reduced = useReducedMotionPreference()
+  const def = use(loadAnimation(id))
+  if (!def) throw notFound()
+  return <AnimationPageBody def={def} />
+}
+
+function AnimationPageBody({ def }: { def: AnimationDefinition }) {
+  const systemReduced = useReducedMotionPreference()
+  // Simula o movimento reduzido só nesta prévia, sem mexer no sistema nem nas Configurações.
+  const [simulateReduced, setSimulateReduced] = useState(false)
+  const reduced = systemReduced || simulateReduced
   const appTheme = useResolvedTheme()
   const motionPreference = useSetting('motion')
   const previewBackground = useSetting('previewBackground')
-  const sceneMode = useSetting('previewScene') ?? 'scene'
+  const savedScene = useSetting('previewScene') ?? 'scene'
+  // No celular a cena (uma página de computador num quadro de 260 px) fica ilegível: abre só o efeito,
+  // e a pessoa pode voltar à cena pelo botão da barra.
+  const phone = useMediaMatch('(max-width: 639px)')
+  const [pickedScene, setPickedScene] = useState<'scene' | 'effect' | null>(null)
+  const sceneMode = pickedScene ?? (phone ? 'effect' : savedScene)
   const [theme, setTheme] = useState<PreviewTheme | null>(null)
   const [params, setParams] = useState<AnimationParams>(def.defaults)
   const [playing, setPlaying] = useState(!reduced)
@@ -84,8 +102,9 @@ export function AnimationPage({ id }: { id: string }) {
   const exp = useExportState({ kind: 'animation', id: def.id }, { params: exportParams, defaultTech: def.engine === 'css' ? 'html' : 'react', fallbackFormats: ['react'] })
   const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
   const category = findAnimationCategory(def.category)
-  const siblings = animationsInCategory(def.category)
-  const { prev, next } = neighbours(catalog.animations, def.id)
+  // O índice leve tem a mesma ordem do catálogo: os vizinhos e os irmãos não precisam das peças.
+  const siblings = catalogIndex.animations.filter((a) => a.category === def.category)
+  const { prev, next } = neighbours(catalogIndex.animations, def.id)
   const Demo = def.Demo
   const easing = getEasing(params.easing)
 
@@ -138,8 +157,8 @@ export function AnimationPage({ id }: { id: string }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código desta animação, com os ajustes da tela" />
           <FavoriteButton kind="animation" id={def.id} name={def.name} withLabel hotkey />
+          <PieceMenu kind="animação" id={def.id} name={def.name} prompt={{ getText: () => exp.markdown(), target: exp.tech, what: 'a especificação e o código desta animação, com os ajustes da tela' }} />
         </div>
       </header>
 
@@ -147,7 +166,7 @@ export function AnimationPage({ id }: { id: string }) {
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2.5 text-sm">
           <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
           <p className="text-fg-muted">
-            {motionPreference === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema'} pede movimento reduzido, por isso esta demonstração não começa sozinha.
+            {systemReduced ? (motionPreference === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema') : 'A simulação desta prévia'} pede movimento reduzido, por isso esta demonstração não começa sozinha.
             {timeline ? ' Clique em Reproduzir quando quiser ver o efeito.' : ' Interaja com a prévia para ver o efeito.'}
           </p>
         </div>
@@ -163,9 +182,30 @@ export function AnimationPage({ id }: { id: string }) {
             background={previewBackground}
             onBackgroundChange={(b) => updateSettings({ previewBackground: b })}
             scene={def.hasScene ? sceneMode : undefined}
-            onSceneChange={(s) => updateSettings({ previewScene: s })}
+            onSceneChange={(s) => {
+              setPickedScene(s)
+              updateSettings({ previewScene: s })
+            }}
           >
               <div className="ml-auto flex items-center gap-1.5">
+                {!systemReduced && (
+                  <Tooltip content="Ver como esta animação fica para quem pede movimento reduzido (só nesta prévia)">
+                    <Button
+                      size="sm"
+                      variant={simulateReduced ? 'secondary' : 'ghost'}
+                      aria-pressed={simulateReduced}
+                      onClick={() => {
+                        const next = !simulateReduced
+                        setSimulateReduced(next)
+                        setOptedIn(false)
+                        setPlaying(!next)
+                        setIteration((i) => i + 1)
+                      }}
+                    >
+                      Movimento reduzido
+                    </Button>
+                  </Tooltip>
+                )}
                 {timeline ? (
                   <>
                     <Button
@@ -252,20 +292,22 @@ export function AnimationPage({ id }: { id: string }) {
           </div>
 
           <aside aria-label="Ajustes da animação" className="mt-3 flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)] @4xl:col-start-2 @4xl:row-start-2 @4xl:mt-0">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-4 py-2">
               <h2 className="text-sm font-medium text-fg">Ajustes</h2>
-              <Button
-                variant="ghost"
-                size="sm"
-                leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
-                disabled={!changed}
-                onClick={() => {
-                  setParams(def.defaults)
-                  setIteration((i) => i + 1)
-                }}
-              >
-                Voltar ao padrão
-              </Button>
+              {/* Só aparece quando algo foi alterado: um botão apagado o tempo todo era ruído. */}
+              {changed && (
+                <Button
+                  variant="link"
+                  size="sm"
+                  leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
+                  onClick={() => {
+                    setParams(def.defaults)
+                    setIteration((i) => i + 1)
+                  }}
+                >
+                  Voltar ao padrão
+                </Button>
+              )}
             </div>
             <div className="flex flex-col gap-4 p-4">
               {Object.entries(baseControls).map(([k, c]) => (

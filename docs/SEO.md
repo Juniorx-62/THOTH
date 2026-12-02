@@ -10,7 +10,7 @@ Convenções deste documento: **medido** é o que foi observado com ferramenta (
 
 ### O produto
 
-O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: componentes React (Tailwind CSS), componentes em HTML, CSS e JavaScript puro (Kit HTML), animações, modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
+O THOTH é um laboratório de design de interfaces com a interface toda em português do Brasil: componentes React (Tailwind CSS), componentes em HTML, CSS e JavaScript puro (Orthos UI), animações, modelos de tela, guias de padrões, um editor de código no navegador e um editor de tokens de design. Cada peça tem prévia ao vivo, código pronto para copiar e explicações de uso e acessibilidade. Não há cadastro: favoritos, histórico e projetos ficam no navegador de quem usa.
 
 **Público:** pessoas que desenvolvem e desenham interfaces e leem em português, de iniciantes (a interface explica os termos) a profissionais que querem copiar uma peça pronta e acessível.
 
@@ -22,7 +22,7 @@ O THOTH é um laboratório de design de interfaces com a interface toda em portu
 | --- | --- |
 | Stack | TanStack Start 1.169 (React 19, SSR com streaming), TanStack Router com rotas por arquivo, Vite 8, Tailwind CSS 4, Nitro |
 | Hospedagem | Vercel (função serverless para o HTML, CDN para arquivos estáticos), domínio `thoth-lab.vercel.app` |
-| Renderização | SSR em todas as rotas: título, H1, descrições e listas chegam no HTML do servidor. Exceções: o Editor de código (`/code`) só desenha no navegador; a documentação das 85 páginas do Kit HTML só carregava no navegador (corrigido, ver P1-7) |
+| Renderização | SSR em todas as rotas: título, H1, descrições e listas chegam no HTML do servidor. Exceções: o Editor de código (`/code`) só desenha no navegador; a documentação das 85 páginas do Orthos UI só carregava no navegador (corrigido, ver P1-7) |
 | Links internos | `<a href>` reais (barra lateral, cartões, trilha, Anterior/Próximo, itens relacionados): rastreáveis sem JavaScript |
 | Erros | Rotas inexistentes respondem **404 de verdade** (não há "soft 404") |
 | Hidratação | Sem erros de hidratação no console nas páginas testadas |
@@ -54,7 +54,7 @@ Medido no site publicado antes das mudanças (HTML servido, cabeçalhos HTTP e L
 | 4 | Nenhuma tag canonical; `/Components` (maiúsculas) responde 200, `?category=…` e `?group=…` geram variações, `/components/` redireciona com 307 | Conteúdo duplicado e sinais divididos entre URLs | P1 | Corrigido |
 | 5 | Títulos genéricos ("Botão · Componentes · THOTH") sem a tecnologia que as pessoas digitam (React, HTML, CSS, JS) | Pouca relevância para "botão react", "modal html css" etc. | P1 | Corrigido |
 | 6 | Sem Open Graph nem cartão do Twitter | Links colados no WhatsApp, LinkedIn e Slack sem imagem nem descrição | P1 | Corrigido |
-| 7 | Documentação das páginas do Kit HTML (quando usar, API, acessibilidade) só no navegador | Robôs que não executam JavaScript (a maioria dos de IA) não liam o conteúdo principal de 85 páginas | P1 | Corrigido |
+| 7 | Documentação das páginas do Orthos UI (quando usar, API, acessibilidade) só no navegador | Robôs que não executam JavaScript (a maioria dos de IA) não liam o conteúdo principal de 85 páginas | P1 | Corrigido |
 | 8 | Nenhum dado estruturado (JSON-LD) | Mecanismos de busca e de IA sem a identidade do site, a hierarquia e as listas | P1 | Corrigido |
 | 9 | Favoritos, Configurações, Inspirações e Área de testes indexáveis | Páginas vazias para robôs e 73 quase duplicatas dos componentes | P1 | Corrigido |
 | 10 | **CLS 0,747** em `/kit/video` e **0,579** em `/layouts` (bom: até 0,1) | Core Web Vitals reprovado; a página "pula" ao carregar | P1 | Corrigido |
@@ -77,7 +77,7 @@ Medido no site publicado antes das mudanças (HTML servido, cabeçalhos HTTP e L
 
 1. **Descoberta e duplicação.** Sem sitemap, sem robots.txt e sem canonical, o Google precisava descobrir 257 páginas sozinho, e várias URLs diferentes levavam ao mesmo conteúdo.
 2. **Todas as páginas diziam a mesma coisa.** A descrição era uma só para o site inteiro, e os títulos não tinham as palavras que as pessoas usam ("react", "html css js", "animação", "modelo de tela").
-3. **Conteúdo importante fora do HTML.** A parte mais rica das páginas do Kit HTML (quando usar, quando evitar, boas práticas, API e acessibilidade) só existia depois do JavaScript.
+3. **Conteúdo importante fora do HTML.** A parte mais rica das páginas do Orthos UI (quando usar, quando evitar, boas práticas, API e acessibilidade) só existia depois do JavaScript.
 4. **Core Web Vitals.** Duas páginas com CLS muito acima do limite e LCP acima de 2,5 s no celular em todas as páginas medidas.
 
 ---
@@ -129,7 +129,7 @@ Hipóteses construídas a partir do conteúdo real de cada página e da observa�
 
 **P1-1. Canonical absoluto em todas as páginas indexáveis.** Aponta para a URL limpa (sem parâmetros, minúsculas, sem barra final). Fica só nas páginas folha, porque o TanStack concatena os links de todas as rotas (um canonical na raiz geraria dois). *Arquivos:* `src/lib/seo.ts`. *Validação:* `check:seo` confere que existe exatamente um canonical igual à URL do sitemap.
 
-**P1-2. Títulos descritivos (até ~60 caracteres).** Ex.: "Botão (Button) em React · THOTH", "Player de vídeo em HTML, CSS e JS · Kit HTML · THOTH", "Fundo aurora: animação com código pronto · THOTH", "Checkout: modelo de tela em React · THOTH". Quando o nome é longo, a função `fitTitle` escolhe a forma mais rica que ainda cabe. Sem travessão, como manda o guia de textos. *Arquivo:* `src/features/seo/page-heads.ts`.
+**P1-2. Títulos descritivos (até ~60 caracteres).** Ex.: "Botão (Button) em React · THOTH", "Player de vídeo em HTML, CSS e JS · Orthos UI · THOTH", "Fundo aurora: animação com código pronto · THOTH", "Checkout: modelo de tela em React · THOTH". Quando o nome é longo, a função `fitTitle` escolhe a forma mais rica que ainda cabe. Sem travessão, como manda o guia de textos. *Arquivo:* `src/features/seo/page-heads.ts`.
 
 **P1-3. Open Graph e cartão do Twitter em todas as páginas,** com imagem de compartilhamento 1200 × 630 (JPEG, 96 KB) gerada por `scripts/og-image.mjs` (`public/og/thoth.jpg`). *Benefício:* links compartilhados com título, descrição e imagem.
 
@@ -144,7 +144,7 @@ Hipóteses construídas a partir do conteúdo real de cada página e da observa�
 
 **P1-6. Cache do HTML na CDN da Vercel.** Como o HTML é igual para todos (os dados pessoais ficam no navegador e o servidor não lê cookies), as respostas 200 de página recebem `Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800`: a CDN guarda a página por um dia e o navegador sempre revalida. Cada deploy começa com o cache vazio, então ninguém vê versão antiga. 404 e erros não entram no cache. O middleware de CSRF das funções de servidor foi mantido de forma explícita, porque declarar `src/start.ts` substitui a proteção padrão. *Arquivo:* `src/start.ts`. *Benefício:* primeiro byte vindo da borda mais próxima, sem partida a frio da função.
 
-**P1-7. Documentação do Kit HTML no HTML do servidor.** O loader da rota carrega a parte leve (quando usar, quando evitar, boas práticas, API, acessibilidade, referência: de 1 a 3 KB) e a página a desenha já no servidor. Demonstração e código continuam carregando no navegador. Se o carregamento falhar, a página volta ao comportamento anterior. *Arquivo:* `src/routes/kit/$kitId.tsx`. *Benefício:* conteúdo completo para o Google na primeira leitura e para robôs de IA que não executam JavaScript.
+**P1-7. Documentação do Orthos UI no HTML do servidor.** O loader da rota carrega a parte leve (quando usar, quando evitar, boas práticas, API, acessibilidade, referência: de 1 a 3 KB) e a página a desenha já no servidor. Demonstração e código continuam carregando no navegador. Se o carregamento falhar, a página volta ao comportamento anterior. *Arquivo:* `src/routes/kit/$kitId.tsx`. *Benefício:* conteúdo completo para o Google na primeira leitura e para robôs de IA que não executam JavaScript.
 
 **P1-8. CLS de `/kit/video` e das demonstrações do Kit.** Três causas, três correções:
 - o `<video>` não tinha tamanho até o `orthos.js` iniciar o player: a caixa da demo passou a vir com a classe `ac-video` e `aspect-ratio: 16/9` no próprio HTML;
@@ -278,12 +278,12 @@ Observação: a ferramenta de busca usada nesta auditoria não reflete exatament
 
 - **Cluster de guias** (informacional → leva aos componentes): "Como fazer um modal acessível", "Estados vazios que ajudam", "Formulários: validação e mensagens de erro", "Tabelas de dados no celular", "Quando usar aba, acordeão ou passo a passo". Cada guia liga às peças que usa (o padrão já existe nos guias atuais).
 - **Páginas de categoria com texto** (ex.: "Componentes de formulário em React"): as categorias já existem como filtro (`?category=`); transformar as principais em páginas próprias com um parágrafo de introdução e lista, sem duplicar a seção.
-- **Comparativos honestos** só se houver o que dizer (ex.: "Kit HTML ou componentes React: qual usar"), dentro dos guias.
+- **Comparativos honestos** só se houver o que dizer (ex.: "Orthos UI ou componentes React: qual usar"), dentro dos guias.
 - **Perguntas frequentes visíveis** na home (é grátis? preciso instalar algo? posso usar em projeto comercial?) **somente depois de definir a licença** do código; só então marcar como `FAQPage`.
 
 ### GEO (mecanismos de resposta com IA)
 
-O que já ajuda: conteúdo no HTML do servidor (inclusive o do Kit HTML), descrições factuais por página, seções com títulos claros ("Quando usar", "Quando evitar", "Teclado e leitores de tela"), identidade consistente e o `llms.txt`. Próximos passos: página "Sobre" com autoria, licença explícita, e menções em fontes que esses mecanismos citam (GitHub, comunidades em português). Não há como garantir citação por Google AI Overviews, ChatGPT Search, Perplexity ou Copilot.
+O que já ajuda: conteúdo no HTML do servidor (inclusive o do Orthos UI), descrições factuais por página, seções com títulos claros ("Quando usar", "Quando evitar", "Teclado e leitores de tela"), identidade consistente e o `llms.txt`. Próximos passos: página "Sobre" com autoria, licença explícita, e menções em fontes que esses mecanismos citam (GitHub, comunidades em português). Não há como garantir citação por Google AI Overviews, ChatGPT Search, Perplexity ou Copilot.
 
 ### SEO local
 

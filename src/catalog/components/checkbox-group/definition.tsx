@@ -115,7 +115,7 @@ export const checkboxGroupDefinition = defineComponent<CheckboxGroupDemoProps>({
     { name: 'Com erro', props: { error: true } },
     { name: 'Desativado', props: { disabled: true } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: (props) => <CheckboxGroupDemo key={`${props.content}-${props.error}`} {...props} />,
   usage: (p) =>
     `import { useState } from 'react'\nimport { CheckboxGroup } from './CheckboxGroup'\n\n` +

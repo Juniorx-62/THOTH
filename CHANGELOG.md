@@ -2,6 +2,54 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-01
+### Plano de ajustes (revisão aprofundada)
+- **Levar o código:** botão principal "Pegar o código" na página do componente, "Copiar arquivos" acima do código e o botão do `usage` agora diz que copia só o exemplo.
+- **Busca:** sinônimos ("popup", "navbar", "botão"...) e aproximação por letras salteadas mais restrita, com testes (`src/lib/search.test.ts`).
+- **Modelos de tela:** busca e filtro por categoria, como nas outras galerias. Botão "Voltar ao topo" nas galerias longas.
+- **Celular:** a lista "Usar em outro projeto" não faz mais a página rolar para o lado; ajustes em banner-queue, stat-card, step-player, device-frame, slider (alvo de toque), gráfico de barras (valores acima da meta) e Início (quadro do Kit sem rolagem ao carregar).
+- **Miniaturas:** Kit regenerado (cortes e data fixa), `split-flap` e `stroke-text` com quadro de repouso visível.
+- **Peso:** 5 fotos grandes recomprimidas (~1,1 MB a menos); a rota do Kit importa `neighbours` de um módulo leve.
+- **Reportar problema** em componentes e animações abre uma issue pré-preenchida no repositório (`VITE_REPO_URL` troca o destino).
+### Decisões do plano (D1 a D6)
+- **D1, licença:** `LICENSE` (MIT) na raiz, `license` no `package.json` e seção "Licença" do README. Cobre o código; fotos, vídeos e ícones seguem as licenças dos Créditos.
+- **D3 e D4, uma biblioteca só e o nome Orthos UI** (ADR 0025): `/components` mostra React e HTML puro juntos, com filtro de **Tecnologia**. "Kit HTML" virou **Orthos UI** em toda a interface e na documentação. `/kit` redireciona para `/components?tech=html`; as páginas `/kit/<id>` continuam. O atalho `g k` saiu.
+- **D5, inspirações:** novo filtro **Origem** em Inspirações separa a "Seleção do THOTH" (as 159 de exemplo) das "Minhas".
+- **D2 e D6:** mantidos como estavam: "Pegar o código" é a ação principal e não há coleta de dados, só o link "Reportar problema".
+### Segunda rodada do plano (celular, peso e confiança)
+- **Peso:** as páginas de componente, animação e Orthos UI deixaram de baixar o resto do catálogo (`components-catalog`, `animations-catalog`, `layouts-catalog`; a exportação carrega cada tipo sob demanda). Medido no build, sem compressão: `/components/button` 4,4 para 3,0 MB, `/animations/fade-up` 4,9 para 3,5 MB, `/kit/dialog` 4,4 para 3,0 MB.
+- **Suporte offline** (ADR 0026): `public/sw.js` guarda as páginas e os arquivos já abertos; o app instalado abre sem internet nas páginas visitadas.
+- **Animações no celular:** a página abre só o efeito (sem a cena de computador reduzida); o botão Cenário/Só o efeito volta à cena.
+- **Orthos UI, tela de entrada:** os campos e o "Esqueci a senha" não passam mais da moldura no celular (correção reaplicada por `import-orthos.mjs`).
+- **Texto cortado:** título da tarefa, nó de ação e avisos do menu lateral quebram em até 2 linhas; as demais reticências ganharam `title`. Alvos de toque maiores em Fila de notícias e na tira de abas; `Folder` sem fonte de 8 px.
+- **Componentes:** ordenar por "Mais recentes" ou nome, selo "novo" nas 8 últimas peças. **Modelos de tela:** botão "Tela cheia". **Página de produto:** barra de compra fixa no celular, "Não sabe o seu tamanho?" (altura e peso), brilho com a cor escolhida e troca de foto com transição.
+- **Início:** o cartão da Ana Souza (primeira peça da tela inicial) ganhou o **Cursor Glow**: brilho sob o mouse e anel de luz na borda, também na vizinhança (até 140 px ao redor). Desligado com movimento reduzido e em telas de toque.
+- **Proposta da tela inicial** (A a E, em `docs/proposals/`, com antes, depois e como desfazer): histórico no topo para quem já usa, atalhos por categoria no lugar dos números, painel como sexta peça, cor e cantos no cartão da Ana e mascote inteiro. Só vale se for aprovada.
+- **Mais melhorias:** foto do produto amplia com clique (o mouse ou o dedo escolhe a parte em foco); ao adicionar, a miniatura voa até a sacola e o ícone dá um salto (sem movimento reduzido); o botão "Movimento reduzido" na prévia da animação mostra como ela fica para quem pede menos movimento; o controle segmentado esmaece a borda por onde rola, com a mesma regra das abas (`_shared/scroll-fade.ts`).
+- Novo `scripts/scan-mobile.mjs` (varredura do celular, em `docs/DEVELOPMENT.md`).
+### Ajustes de organização e acabamento (revisão do uso)
+- **Cabeçalho das peças mais limpo:** à vista só "Pegar o código", "Testar", favoritar e um menu "Mais ações" (copiar prompt, adicionar à bancada, comparar, reportar problema), em componentes e animações (`PieceMenu`).
+- **Filtros de Componentes:** a Tecnologia vem primeiro; Categoria (React) ou Grupo (Orthos UI) só aparecem depois de escolher a tecnologia, e os links antigos (`?category=`, `?group=`) já abrem na tecnologia certa.
+- **Sem tooltip gigante:** os cartões das galerias não mostram mais o nome e a descrição inteira num balão ao passar o mouse.
+- **"Voltar ao padrão"** só aparece quando algo foi alterado, ao lado do título (propriedades e ajustes de animação).
+- **Estúdio de shaders:** ações em ícones (desfazer, refazer, pontos da malha com olho riscado, nova guia, tela cheia), "Sortear paleta", exportar e importar num menu, e "Ponto de partida" por grupos (abas) em vez de 23 botões juntos.
+- **Editor de código:** o olho passou a ser um botão à parte (riscado = editor escondido), fora do seletor de disposição; o título do projeto não corta mais o texto.
+- **Cartão do Orthos UI na tela inicial:** passou a mostrar o carrossel 3D de fotos (`ring3d`), que enche e centraliza o quadro (o calendário saía pequeno e deslocado). Os quadros de Orthos UI e Animações são mais altos (quadrados a partir de `lg`), para ocupar o espaço que sobrava no cartão e mostrar o mascote maior.
+- **Cartões de "Biblioteca e ferramentas":** o cartão inteiro leva à lista geral (Componentes, Orthos UI em HTML, Animações, Modelos de tela) e o link do canto inferior direito leva à peça da prévia (Botão, carrossel 3D, mascote, painel de visão geral); a prévia do Orthos UI agora roda ao vivo. O número de Componentes no menu passou a somar React e Orthos UI (197), como na lista.
+- **Tela inicial:** ordem Peças funcionando, Biblioteca e ferramentas e Continue de onde parou; atalhos só de componentes e HTML puro; no celular só as quatro primeiras peças.
+- **Centralização:** Fila de avisos, Seletor de data, Campo de etiquetas, Grupo de caixas, Central de notificações e Abas expansíveis ficam centralizados; miniaturas do Orthos UI (calendário etc.) regeneradas com a página mais alta; avatar "BL" da Barra de chamada com cor visível.
+- Novo `scripts/scan-center.mjs` (mede o descentramento das prévias).
+
+### Terceira rodada do plano (o que faltava)
+- **Catálogo por peça:** a página de um componente ou de uma animação baixa só o módulo dela (`lazy-pieces.ts`, com o mapa `piece-map.json` gerado por `npm run catalog:index` e conferido pelo `check:catalog`); vizinhos e irmãos vêm do índice leve. Medido no build, sem compressão: `/animations/fade-up` 3,5 para 2,8 MB, `/layouts/auth-split` 4,5 para 2,8 MB.
+- **Estados dos dados (M14):** Gráfico de barras, de linha, de rosca e de radar ganharam `status` (`ready`, `loading`, `empty`, `error`) e `onRetry`, com um aviso do mesmo tamanho do gráfico (`_shared/data-state.tsx`) e o controle "Estado dos dados" nas páginas.
+- **Marca na prévia dos modelos de tela (M20 e M8):** seletor com as marcas do Sistema de design e três segmentos de exemplo (Café, Viagens, Esporte), que trocam cor, cantos e fonte da tela.
+- **Loja ligada (M19):** a sacola da página de produto aparece no pagamento, e o pedido pago vai para o topo do histórico de pedidos (`_shop-flow.ts`, só na memória da página).
+- **Comparar (M10):** `/compare` põe até três componentes lado a lado, com o botão Comparar na página de cada um.
+- **Bancada como projeto (M11):** "Baixar projeto" na Bancada gera um projeto React só, com o código e o exemplo de cada peça (validado com `tsc` e `vite build`).
+- **Fotos de pessoas (M7):** Juliana e Gabriela deixaram de repetir o rosto da Ana nas demonstrações.
+- **Miniaturas:** `animation-thumbs.mjs` e `kit-thumbs.mjs` ajustados; `check:exports` voltou a rodar neste ambiente.
+
 ## 2026-11-28
 ### Ferramentas
 - **Área de testes** e **Editor de código** viraram uma tela só, com duas abas: **Propriedades** e **Editor de código** (ADR 0021). O menu tem uma entrada só (`g p`); o atalho `g e` saiu.

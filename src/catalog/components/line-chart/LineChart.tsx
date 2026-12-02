@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { motion } from 'motion/react'
+import { DataState, type DataStatus } from '../_shared/data-state'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -25,6 +26,10 @@ export interface LineChartProps {
   compare?: { name?: string; values: number[] }
   /** Add a Chart / Table switch; the table is the same data, readable and copyable. */
   tableToggle?: boolean
+  /** Estado dos dados: `loading`, `empty` e `error` trocam o gráfico por um aviso do mesmo tamanho. */
+  status?: DataStatus
+  /** No estado `error`, mostra o botão "Tentar de novo". */
+  onRetry?: () => void
   className?: string
 }
 
@@ -90,6 +95,8 @@ export function LineChart({
   formatValue = (v) => v.toLocaleString('pt-BR'),
   compare,
   tableToggle = false,
+  status = 'ready',
+  onRetry,
   className,
 }: LineChartProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -142,6 +149,8 @@ export function LineChart({
   }
 
   const labelStep = Math.ceil(labels.length / Math.max(1, Math.floor(w / 56)))
+
+  if (status !== 'ready') return <DataState status={status} height={height} label={title} onRetry={onRetry} className={className} />
 
   return (
     <figure ref={ref} className={cx('relative m-0 w-full', className)}>

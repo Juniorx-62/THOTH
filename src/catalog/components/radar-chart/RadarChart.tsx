@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { motion, useReducedMotionConfig } from 'motion/react'
+import { DataState, type DataStatus } from '../_shared/data-state'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -35,6 +36,10 @@ export interface RadarChartProps {
   /** Add a Chart / Table switch; the table is the same data, readable and copyable. */
   tableToggle?: boolean
   animate?: boolean
+  /** Estado dos dados: `loading`, `empty` e `error` trocam o gráfico por um aviso do mesmo tamanho. */
+  status?: DataStatus
+  /** No estado `error`, mostra o botão "Tentar de novo". */
+  onRetry?: () => void
   className?: string
 }
 
@@ -90,6 +95,8 @@ export function RadarChart({
   formatValue = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }),
   tableToggle = false,
   animate = true,
+  status = 'ready',
+  onRetry,
   className,
 }: RadarChartProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
@@ -153,6 +160,8 @@ export function RadarChart({
 
   const toggleSeries = (name: string) =>
     setHidden((list) => (list.includes(name) ? list.filter((x) => x !== name) : list.length < series.length - 1 ? [...list, name] : list))
+
+  if (status !== 'ready') return <DataState status={status} height={Math.min(size, 360)} label={title} onRetry={onRetry} className={className} />
 
   return (
     <figure className={cx('relative m-0 w-full', className)}>

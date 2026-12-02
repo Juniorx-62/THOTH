@@ -5,7 +5,7 @@ import { codeHead } from '~/features/seo/page-heads'
 export interface CodeSearch {
   component?: string
   example?: string
-  /** Componente do Kit HTML para abrir no editor. */
+  /** Componente do Orthos UI para abrir no editor. */
   kit?: string
   new?: number
   /** Props changed in Propriedades (Área de testes): the editor starts from that configuration. */

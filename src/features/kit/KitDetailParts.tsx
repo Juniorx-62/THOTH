@@ -1,4 +1,4 @@
-/** The Kit HTML piece page: live demo with its tools, and the documentation. The route only loads the piece. */
+/** The Orthos UI piece page: live demo with its tools, and the documentation. The route only loads the piece. */
 import { useEffect, useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
@@ -96,7 +96,7 @@ export function KitWorkbench({ item, detail, exp }: { item: KitItem; detail?: Ki
         state={exp}
         actions={
           detail && (
-            <Tooltip content="Baixar a documentação completa do Kit HTML (.md)">
+            <Tooltip content="Baixar a documentação completa do Orthos UI (.md)">
               <button
                 type="button"
                 aria-label="Baixar a documentação completa"

@@ -109,12 +109,13 @@ function BankApp() {
         <img src="/fotos/pessoas/rafael.webp" alt="" width={44} height={44} loading="lazy" decoding="async" className="size-11 rounded-full bg-muted object-cover" />
       </header>
       <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-primary via-chart-1 to-chart-3 p-5 text-white">
+        <span aria-hidden className="absolute inset-0 bg-black/55" />
         <span aria-hidden className="absolute -top-12 -right-10 size-40 rounded-full bg-white/10" />
-        <p className="flex items-center gap-2 text-sm text-white/80">
+        <p className="relative flex items-center gap-2 text-sm text-white/90">
           Saldo em conta <HugeiconsIcon icon={ViewIcon} className="size-4" aria-hidden />
         </p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">R$ 4.218,30</p>
-        <p className="mt-4 text-sm text-white/80">Rende 100% do CDI todos os dias</p>
+        <p className="relative mt-1 text-3xl font-semibold tracking-tight tabular-nums">R$ 4.218,30</p>
+        <p className="relative mt-4 text-sm text-white/90">Rende 100% do CDI todos os dias</p>
       </section>
       <div role="group" aria-label="Ações rápidas" className="grid grid-cols-4 gap-3 text-center text-xs">
         {[

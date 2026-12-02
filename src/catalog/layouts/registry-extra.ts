@@ -150,7 +150,10 @@ export const extraLayouts: LayoutDefinition[] = [
       { name: 'Relacionados e sacola', detail: 'Produtos que combinam, com Adicionar; a sacola do cabeçalho soma os itens e pode ser esvaziada.' },
     ],
     Component: ProductPage,
-    files: [{ name: 'ProductPage.tsx', path: 'layouts/screens/ProductPage.tsx' }],
+    files: [
+      { name: 'ProductPage.tsx', path: 'layouts/screens/ProductPage.tsx' },
+    { name: '_shop-flow.ts', path: 'layouts/screens/_shop-flow.ts' },
+    ],
   }),
   defineLayout({
     id: 'order-history',
@@ -168,7 +171,10 @@ export const extraLayouts: LayoutDefinition[] = [
       { name: 'Detalhes', detail: 'Linha do tempo da entrega com o código de rastreio, produtos com subtotal, frete e desconto, pagamento e endereço.' },
     ],
     Component: OrderHistory,
-    files: [{ name: 'OrderHistory.tsx', path: 'layouts/screens/OrderHistory.tsx' }],
+    files: [
+      { name: 'OrderHistory.tsx', path: 'layouts/screens/OrderHistory.tsx' },
+    { name: '_shop-flow.ts', path: 'layouts/screens/_shop-flow.ts' },
+    ],
   }),
   defineLayout({
     id: 'cancel-subscription',

@@ -40,7 +40,8 @@ function useCounts(): Record<string, number | undefined> {
   const { data: favs, status: favStatus } = useFavorites()
   const { data: refs, status: refStatus } = useReferences()
   return {
-    components: catalogIndex.components.length,
+    // A lista de Componentes junta React e Orthos UI (HTML): o número do menu é o da lista.
+    components: catalogIndex.components.length + kitItems.length,
     kit: kitItems.length,
     animations: catalogIndex.animations.length,
     layouts: catalogIndex.layouts.length,

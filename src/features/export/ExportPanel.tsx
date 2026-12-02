@@ -133,7 +133,7 @@ export function ExportPanel({
   const tab = view === 'markdown' ? 'markdown' : tech
 
   return (
-    <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
+    <div id="codigo" className={cn('flex min-w-0 scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
       <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/60 px-2 py-1.5">
         <Tabs
           aria-label="Formato do código"
@@ -245,14 +245,14 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
             <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : 'Mesmo componente, montado pelo React. '}</strong>
             {impl.relation === 'counterpart' && impl.counterpart ? (
               <>
-                Esta é a implementação do Kit HTML “{impl.counterpart.name}”: mesmo padrão e comportamento, com o visual do Kit HTML.{' '}
+                Esta é a implementação do Orthos UI “{impl.counterpart.name}”: mesmo padrão e comportamento, com o visual do Orthos UI.{' '}
                 <Link to={impl.counterpart.href} className="text-primary-emphasis hover:underline">
-                  Ver no Kit HTML
+                  Ver no Orthos UI
                 </Link>
               </>
             ) : (
               <>
-                O HTML, o CSS e o JS do Kit HTML, iniciados pelo React.
+                O HTML, o CSS e o JS do Orthos UI, iniciados pelo React.
                 {impl.counterpart && (
                   <>
                     {' '}
@@ -268,10 +268,9 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
           </span>
         </p>
       )}
-      <CodePanel key={`${state.tech}-${impl.slug}`} files={files} maxHeight={maxHeight} actions={actions} ariaLabel={`Arquivos em ${TECH_LABEL[impl.format]}`} className="min-h-0 flex-1 rounded-none border-0" />
-      <div className="flex flex-wrap items-center justify-end gap-1.5 border-t border-border px-2 py-1.5">
+      <div className="flex flex-wrap items-center justify-end gap-1.5 border-b border-border px-2 py-1.5">
         <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele">
-          <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
+          <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
             Copiar arquivos
           </Button>
         </Tooltip>
@@ -281,6 +280,7 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
           </Button>
         </Tooltip>
       </div>
+      <CodePanel key={`${state.tech}-${impl.slug}`} files={files} maxHeight={maxHeight} actions={actions} ariaLabel={`Arquivos em ${TECH_LABEL[impl.format]}`} className="min-h-0 flex-1 rounded-none border-0" />
     </>
   )
 }

@@ -1,4 +1,5 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useScrollFade } from '../_shared/scroll-fade'
 import { motion } from 'motion/react'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
@@ -46,6 +47,7 @@ export function SegmentedControl<V extends string = string>({
   className,
 }: SegmentedControlProps<V>) {
   const groupRef = useRef<HTMLDivElement>(null)
+  const fade = useScrollFade(groupRef, options.length)
   const layoutId = useId()
 
   const move = (from: number, step: number) => {
@@ -72,8 +74,9 @@ export function SegmentedControl<V extends string = string>({
       ref={groupRef}
       role="radiogroup"
       aria-label={label}
+      style={fade.style}
       className={cx(
-        'relative isolate inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-background-subtle p-0.5 [scrollbar-width:none]',
+        'relative isolate inline-flex max-w-full min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-background-subtle p-0.5 [scrollbar-width:none]',
         fullWidth && 'flex w-full',
         className,
       )}

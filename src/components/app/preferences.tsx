@@ -37,7 +37,7 @@ export function useReducedMotionPreference(): boolean {
 
 /**
  * Paints a theme on <html> and, in the same frame, on everything that can't
- * inherit it: same-origin frames that follow the app (Kit HTML demos, marked
+ * inherit it: same-origin frames that follow the app (Orthos UI demos, marked
  * `data-follow-theme`) and sandboxed previews (`data-theme-channel`, which get
  * a message).
  */
@@ -64,7 +64,7 @@ const onScreen = (el: Element) => {
 /**
  * Waits (briefly) for what changes asynchronously with the theme, so it is
  * part of the same picture: theme-specific images on screen (`data-theme-image`,
- * e.g. Kit HTML thumbnails) finish decoding and sandboxed previews confirm they
+ * e.g. Orthos UI thumbnails) finish decoding and sandboxed previews confirm they
  * repainted.
  */
 function settle(theme: Theme): Promise<void> {

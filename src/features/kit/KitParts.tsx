@@ -58,7 +58,7 @@ export function KitHowTo() {
             Como usar no seu projeto
           </h2>
           <p className="text-sm text-pretty text-fg-muted">
-            Baixe os dois arquivos da biblioteca (o Kit HTML se chama Orthos UI, por isso os arquivos são orthos.css e orthos.js), ligue-os na página e copie o HTML de cada componente. Não precisa instalar nada.
+            Baixe os dois arquivos da biblioteca (os arquivos se chamam orthos.css e orthos.js), ligue-os na página e copie o HTML de cada componente. Não precisa instalar nada.
           </p>
         </div>
         <KitDownloads />
@@ -133,7 +133,7 @@ const kitGestures = (item: KitItem): Gesture[] => (isAnimatedKitItem(item) ? (GE
  * picture to decode and both change in the same frame as the rest of the page.
  * Memoized: filtering the list never re-renders a card that stays.
  */
-export const KitCard = memo(function KitCard({ item, hidden }: { item: KitItem; hidden?: boolean }) {
+export const KitCard = memo(function KitCard({ item, hidden, tech }: { item: KitItem; hidden?: boolean; /** Rótulo de tecnologia ("HTML") para listas que misturam React e HTML. */ tech?: string }) {
   const theme = useResolvedTheme()
   const group = findKitGroup(item.group)
   const [broken, setBroken] = useState(false)
@@ -194,14 +194,14 @@ export const KitCard = memo(function KitCard({ item, hidden }: { item: KitItem; 
       <div className="flex flex-1 items-start gap-2 p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch">
           <h3 className="line-clamp-2 text-sm font-medium text-fg">
-            <Link to="/kit/$kitId" params={{ kitId: item.id }} title={`${item.name}: ${item.description}`} className="outline-none after:absolute after:inset-0">
+            <Link to="/kit/$kitId" params={{ kitId: item.id }} className="outline-none after:absolute after:inset-0">
               {item.name}
             </Link>
           </h3>
           {/* The line is kept even without an alias, so every card has the same height. */}
           <span className="min-h-4 truncate font-mono text-2xs text-fg-subtle">{item.aka}</span>
           <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{item.description}</p>
-          <span className="inscription mt-auto pt-1.5 text-fg-subtle">{group?.name ?? item.group}</span>
+          <span className="inscription mt-auto pt-1.5 text-fg-subtle">{[tech, group?.name ?? item.group].filter(Boolean).join(' · ')}</span>
         </div>
         <div className="relative z-10">
           <FavoriteButton kind="kit" id={item.id} name={item.name} />
@@ -232,7 +232,7 @@ const THUMB_CARD_W = 340
  *   closing the sidebar doesn't re-render the card.
  * - It ignores the pointer unless `interactive` (the card hands it the mouse).
  */
-function LivePoster({ item, theme, replay, interactive }: { item: KitItem; theme: 'dark' | 'light'; replay: number; interactive: boolean }) {
+export function LivePoster({ item, theme, replay, interactive }: { item: KitItem; theme: 'dark' | 'light'; replay: number; interactive: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const themeRef = useRef(theme)
   themeRef.current = theme

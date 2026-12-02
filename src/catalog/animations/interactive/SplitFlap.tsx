@@ -100,7 +100,12 @@ export function SplitFlap({
   // The first reading puts the digits in place without flipping; changes after it flip.
   const [live, setLive] = useState(false)
   useEffect(() => {
-    if (!clock || paused) return
+    if (!clock) return
+    // Parada (cartão em repouso, movimento reduzido): mostra a hora uma vez, sem relógio correndo.
+    if (paused) {
+      setNow(readClock(timeZone))
+      return
+    }
     let timer: ReturnType<typeof setTimeout> | undefined
     let visible = true
     const tick = () => {

@@ -29,7 +29,7 @@ const requests: Request[] = [
     id: 'R-1042',
     subject: 'Notas fiscais saem com o CNPJ errado',
     requester: 'Juliana Costa',
-    photo: '/fotos/pessoas/juliana.webp',
+    photo: '/fotos/pessoas/eduarda.webp',
     company: 'Contabilidade Ramos',
     status: 'open',
     age: '12 min',

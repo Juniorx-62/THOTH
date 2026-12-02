@@ -1,0 +1,902 @@
+{
+ "components": {
+  "accordion": [
+   "tabs/definition",
+   "accordionDefinition"
+  ],
+  "action-bar": [
+   "action-bar/definition",
+   "actionBarDefinition"
+  ],
+  "action-node": [
+   "action-node/definition",
+   "actionNodeDefinition"
+  ],
+  "activity-heatmap": [
+   "activity-heatmap/definition",
+   "activityHeatmapDefinition"
+  ],
+  "alert": [
+   "badge/definition",
+   "alertDefinition"
+  ],
+  "aspect-frame": [
+   "aspect-frame/definition",
+   "aspectFrameDefinition"
+  ],
+  "asset-swap": [
+   "asset-swap/definition",
+   "assetSwapDefinition"
+  ],
+  "avatar": [
+   "badge/definition",
+   "avatarDefinition"
+  ],
+  "banner-queue": [
+   "context-menu/definition",
+   "bannerQueueDefinition"
+  ],
+  "bar-chart": [
+   "bar-chart/definition",
+   "barChartDefinition"
+  ],
+  "breadcrumbs-pagination": [
+   "dropdown-menu/definition",
+   "navigationDefinition"
+  ],
+  "button": [
+   "button/definition",
+   "buttonDefinition"
+  ],
+  "button-group": [
+   "button-group/definition",
+   "buttonGroupDefinition"
+  ],
+  "card": [
+   "card/definition",
+   "cardDefinition"
+  ],
+  "carousel": [
+   "carousel/definition",
+   "carouselDefinition"
+  ],
+  "chat-bubble": [
+   "chat-bubble/definition",
+   "chatBubbleDefinition"
+  ],
+  "checkbox": [
+   "checkbox/definition",
+   "checkboxDefinition"
+  ],
+  "checkbox-group": [
+   "checkbox-group/definition",
+   "checkboxGroupDefinition"
+  ],
+  "checklist": [
+   "checklist/definition",
+   "checklistDefinition"
+  ],
+  "choice-cards": [
+   "number-field/definition",
+   "choiceCardsDefinition"
+  ],
+  "code-block": [
+   "code-block/definition",
+   "codeBlockDefinition"
+  ],
+  "color-picker": [
+   "color-picker/definition",
+   "colorPickerDefinition"
+  ],
+  "combobox": [
+   "select/definition",
+   "comboboxDefinition"
+  ],
+  "command-palette": [
+   "command-palette/definition",
+   "commandPaletteDefinition"
+  ],
+  "compare-slider": [
+   "compare-slider/definition",
+   "compareSliderDefinition"
+  ],
+  "confirm": [
+   "confirm/definition",
+   "confirmDefinition"
+  ],
+  "context-menu": [
+   "context-menu/definition",
+   "contextMenuDefinition"
+  ],
+  "context-meter": [
+   "context-meter/definition",
+   "contextMeterDefinition"
+  ],
+  "copy-button": [
+   "button/definition",
+   "copyButtonDefinition"
+  ],
+  "data-list": [
+   "data-list/definition",
+   "dataListDefinition"
+  ],
+  "data-table": [
+   "data-table/definition",
+   "dataTableDefinition"
+  ],
+  "date-picker": [
+   "date-picker/definition",
+   "datePickerDefinition"
+  ],
+  "device-frame": [
+   "device-frame/definition",
+   "deviceFrameDefinition"
+  ],
+  "dialog": [
+   "dialog/definition",
+   "dialogDefinition"
+  ],
+  "donut-chart": [
+   "donut-chart/definition",
+   "donutChartDefinition"
+  ],
+  "drag-ball": [
+   "drag-ball/definition",
+   "dragBallDefinition"
+  ],
+  "drawer": [
+   "dialog/definition",
+   "drawerDefinition"
+  ],
+  "dropdown-menu": [
+   "dropdown-menu/definition",
+   "dropdownDefinition"
+  ],
+  "dropzone": [
+   "tag-input/definition",
+   "dropzoneDefinition"
+  ],
+  "editable": [
+   "editable/definition",
+   "editableDefinition"
+  ],
+  "emoji-reactions": [
+   "emoji-reactions/definition",
+   "emojiReactionsDefinition"
+  ],
+  "empty-state": [
+   "spinner/definition",
+   "emptyStateDefinition"
+  ],
+  "expandable-tabs": [
+   "expandable-tabs/definition",
+   "expandableTabsDefinition"
+  ],
+  "folding-bill": [
+   "folding-bill/definition",
+   "foldingBillDefinition"
+  ],
+  "generate-button": [
+   "generate-button/definition",
+   "generateButtonDefinition"
+  ],
+  "globe": [
+   "globe/definition",
+   "globeDefinition"
+  ],
+  "guided-tour": [
+   "context-menu/definition",
+   "tourDefinition"
+  ],
+  "hold-button": [
+   "hold-button/definition",
+   "holdButtonDefinition"
+  ],
+  "hover-card": [
+   "context-menu/definition",
+   "hoverCardDefinition"
+  ],
+  "huddle-bar": [
+   "huddle-bar/definition",
+   "huddleBarDefinition"
+  ],
+  "image-accordion": [
+   "image-accordion/definition",
+   "imageAccordionDefinition"
+  ],
+  "input-group": [
+   "input-group/definition",
+   "inputGroupDefinition"
+  ],
+  "kanban": [
+   "kanban/definition",
+   "kanbanDefinition"
+  ],
+  "kbd": [
+   "kbd/definition",
+   "kbdDefinition"
+  ],
+  "label-input": [
+   "label-input/definition",
+   "labelInputDefinition"
+  ],
+  "line-chart": [
+   "bar-chart/definition",
+   "lineChartDefinition"
+  ],
+  "mask-input": [
+   "mask-input/definition",
+   "maskInputDefinition"
+  ],
+  "mesh-gradient": [
+   "mesh-gradient/definition",
+   "meshGradientDefinition"
+  ],
+  "money-input": [
+   "number-field/definition",
+   "moneyInputDefinition"
+  ],
+  "navigation-menu": [
+   "navigation-menu/definition",
+   "navigationMenuDefinition"
+  ],
+  "news-stack": [
+   "news-stack/definition",
+   "newsStackDefinition"
+  ],
+  "notification-center": [
+   "notification-center/definition",
+   "notificationCenterDefinition"
+  ],
+  "number-field": [
+   "number-field/definition",
+   "numberFieldDefinition"
+  ],
+  "otp-input": [
+   "input/definition",
+   "otpDefinition"
+  ],
+  "overflow-list": [
+   "overflow-list/definition",
+   "overflowListDefinition"
+  ],
+  "password-field": [
+   "number-field/definition",
+   "passwordFieldDefinition"
+  ],
+  "photo-cropper": [
+   "photo-cropper/definition",
+   "photoCropperDefinition"
+  ],
+  "popover": [
+   "tooltip/definition",
+   "popoverDefinition"
+  ],
+  "progress": [
+   "spinner/definition",
+   "progressDefinition"
+  ],
+  "progress-ring": [
+   "progress-ring/definition",
+   "progressRingDefinition"
+  ],
+  "prompt-input": [
+   "prompt-input/definition",
+   "promptInputDefinition"
+  ],
+  "pull-to-refresh": [
+   "pull-to-refresh/definition",
+   "pullToRefreshDefinition"
+  ],
+  "qr-code": [
+   "qr-code/definition",
+   "qrCodeDefinition"
+  ],
+  "radar-chart": [
+   "radar-chart/definition",
+   "radarChartDefinition"
+  ],
+  "radio-group": [
+   "checkbox/definition",
+   "radioDefinition"
+  ],
+  "rating": [
+   "rating/definition",
+   "ratingDefinition"
+  ],
+  "resizable": [
+   "resizable/definition",
+   "resizableDefinition"
+  ],
+  "save-bar": [
+   "confirm/definition",
+   "saveBarDefinition"
+  ],
+  "scratch-reveal": [
+   "scratch-reveal/definition",
+   "scratchRevealDefinition"
+  ],
+  "scroll-area": [
+   "scroll-area/definition",
+   "scrollAreaDefinition"
+  ],
+  "segmented-control": [
+   "segmented/definition",
+   "segmentedDefinition"
+  ],
+  "select": [
+   "select/definition",
+   "selectDefinition"
+  ],
+  "sidebar": [
+   "sidebar/definition",
+   "sidebarDefinition"
+  ],
+  "signature-pad": [
+   "signature-pad/definition",
+   "signaturePadDefinition"
+  ],
+  "skeleton": [
+   "spinner/definition",
+   "skeletonDefinition"
+  ],
+  "slide-confirm": [
+   "slide-confirm/definition",
+   "slideConfirmDefinition"
+  ],
+  "slider": [
+   "number-field/definition",
+   "sliderDefinition"
+  ],
+  "soft-surface": [
+   "soft-surface/definition",
+   "softSurfaceDefinition"
+  ],
+  "speed-dial": [
+   "speed-dial/definition",
+   "speedDialDefinition"
+  ],
+  "spinner": [
+   "spinner/definition",
+   "spinnerDefinition"
+  ],
+  "split-button": [
+   "button-group/definition",
+   "splitButtonDefinition"
+  ],
+  "stat-card": [
+   "stat-card/definition",
+   "statCardDefinition"
+  ],
+  "status-badge": [
+   "badge/definition",
+   "statusBadgeDefinition"
+  ],
+  "step-player": [
+   "step-player/definition",
+   "stepPlayerDefinition"
+  ],
+  "stepper": [
+   "segmented/definition",
+   "stepperDefinition"
+  ],
+  "switch": [
+   "checkbox/definition",
+   "switchDefinition"
+  ],
+  "table-of-contents": [
+   "table-of-contents/definition",
+   "tableOfContentsDefinition"
+  ],
+  "tabs": [
+   "tabs/definition",
+   "tabsDefinition"
+  ],
+  "tag-input": [
+   "tag-input/definition",
+   "tagInputDefinition"
+  ],
+  "task-stack": [
+   "task-stack/definition",
+   "taskStackDefinition"
+  ],
+  "text-field": [
+   "input/definition",
+   "inputDefinition"
+  ],
+  "theme-picker": [
+   "theme-picker/definition",
+   "themePickerDefinition"
+  ],
+  "time-field": [
+   "time-field/definition",
+   "timeFieldDefinition"
+  ],
+  "time-scrubber": [
+   "time-scrubber/definition",
+   "timeScrubberDefinition"
+  ],
+  "timeline": [
+   "context-menu/definition",
+   "timelineDefinition"
+  ],
+  "toast": [
+   "toast/definition",
+   "toastDefinition"
+  ],
+  "toggle-group": [
+   "tag-input/definition",
+   "toggleGroupDefinition"
+  ],
+  "tooltip": [
+   "tooltip/definition",
+   "tooltipDefinition"
+  ],
+  "tree-view": [
+   "tree-view/definition",
+   "treeViewDefinition"
+  ],
+  "voice-note": [
+   "voice-note/definition",
+   "voiceNoteDefinition"
+  ],
+  "volume-control": [
+   "volume-control/definition",
+   "volumeControlDefinition"
+  ],
+  "wheel-picker": [
+   "wheel-picker/definition",
+   "wheelPickerDefinition"
+  ]
+ },
+ "animations": {
+  "animated-beam": [
+   "effects-2",
+   "animatedBeam"
+  ],
+  "animated-list": [
+   "reactbits-anim-5",
+   "animatedList"
+  ],
+  "ascii-text": [
+   "reactbits-text",
+   "asciiText"
+  ],
+  "badge-bump": [
+   "interaction",
+   "badgeBump"
+  ],
+  "border-beam": [
+   "effects",
+   "borderBeam"
+  ],
+  "button-3d": [
+   "depth-3d",
+   "button3d"
+  ],
+  "card-nav": [
+   "reactbits-anim-6",
+   "cardNav"
+  ],
+  "card-stack": [
+   "effects-2",
+   "cardStack"
+  ],
+  "check-draw": [
+   "interaction",
+   "checkDraw"
+  ],
+  "chroma-grid": [
+   "reactbits-anim-4",
+   "chromaGrid"
+  ],
+  "circular-text": [
+   "reactbits-text",
+   "circularText"
+  ],
+  "click-spark": [
+   "effects",
+   "clickSpark"
+  ],
+  "collapse-remove": [
+   "entrance-exit",
+   "collapse"
+  ],
+  "confetti-burst": [
+   "effects",
+   "confettiBurst"
+  ],
+  "container-scroll": [
+   "from-21st",
+   "containerScroll"
+  ],
+  "cube-3d": [
+   "depth-3d",
+   "photoCube"
+  ],
+  "cube-grid": [
+   "reactbits-anim",
+   "cubeGrid"
+  ],
+  "curved-text": [
+   "reactbits-text",
+   "curvedText"
+  ],
+  "depth-parallax": [
+   "depth-3d",
+   "depthParallax"
+  ],
+  "depth-text": [
+   "reactbits-text",
+   "depthText"
+  ],
+  "directional-page": [
+   "sequences",
+   "slideFade"
+  ],
+  "dock-magnify": [
+   "effects",
+   "dockMagnify"
+  ],
+  "dome-gallery": [
+   "reactbits-anim-7",
+   "domeGallery"
+  ],
+  "dot-grid": [
+   "pointer",
+   "dotGrid"
+  ],
+  "dots-wave": [
+   "sequences",
+   "dotsWave"
+  ],
+  "dynamic-island": [
+   "reactbits-anim-9",
+   "dynamicIsland"
+  ],
+  "echo-text": [
+   "reactbits-text",
+   "echoText"
+  ],
+  "elastic-slider": [
+   "reactbits-anim-5",
+   "elasticSlider"
+  ],
+  "fade-out": [
+   "entrance-exit",
+   "fadeOut"
+  ],
+  "fade-up": [
+   "entrance-exit",
+   "fadeUp"
+  ],
+  "falling-words": [
+   "reactbits-text",
+   "fallingWords"
+  ],
+  "fan-cards": [
+   "depth-3d",
+   "fanCards"
+  ],
+  "flickering-grid": [
+   "ambient",
+   "flickeringGrid"
+  ],
+  "flip-card": [
+   "expressive",
+   "flipCard"
+  ],
+  "flip-words": [
+   "expressive",
+   "flipWords"
+  ],
+  "flowing-menu": [
+   "reactbits-anim-4",
+   "flowingMenu"
+  ],
+  "flying-posters": [
+   "reactbits-anim-8",
+   "flyingPosters"
+  ],
+  "focus-words": [
+   "reactbits-text",
+   "focusWords"
+  ],
+  "fold-text": [
+   "reactbits-text",
+   "foldText"
+  ],
+  "folder": [
+   "reactbits-anim-4",
+   "folder"
+  ],
+  "fuzzy-text": [
+   "reactbits-text",
+   "fuzzyText"
+  ],
+  "glare-hover": [
+   "reactbits-anim",
+   "glareHover"
+  ],
+  "glass-surface": [
+   "reactbits-anim-5",
+   "glassSurface"
+  ],
+  "glitch-text": [
+   "reactbits-text",
+   "glitchText"
+  ],
+  "gooey-nav": [
+   "reactbits-anim-4",
+   "gooeyNav"
+  ],
+  "gradient-text": [
+   "reactbits-text",
+   "gradientText"
+  ],
+  "highlighter-draw": [
+   "effects-2",
+   "highlighterDraw"
+  ],
+  "hold-to-confirm": [
+   "effects-2",
+   "holdToConfirm"
+  ],
+  "holo-card": [
+   "depth-3d",
+   "holoCard"
+  ],
+  "hover-lift": [
+   "interaction",
+   "hoverLift"
+  ],
+  "icon-swap": [
+   "interaction",
+   "iconSwap"
+  ],
+  "infinite-scroll": [
+   "reactbits-anim-6",
+   "infiniteScroll"
+  ],
+  "letter-shuffle": [
+   "reactbits-text",
+   "letterShuffle"
+  ],
+  "like-burst": [
+   "interaction",
+   "likeBurst"
+  ],
+  "logo-loop": [
+   "reactbits-anim-2",
+   "logoLoop"
+  ],
+  "long-wait": [
+   "loading-states",
+   "longWait"
+  ],
+  "magic-bento": [
+   "reactbits-anim-4",
+   "magicBento"
+  ],
+  "magnetic-button": [
+   "interaction",
+   "magnetic"
+  ],
+  "magnifier-lens": [
+   "pointer",
+   "magnifierLens"
+  ],
+  "marquee": [
+   "ambient",
+   "marquee"
+  ],
+  "mask-reveal": [
+   "reactbits-anim-9",
+   "maskReveal"
+  ],
+  "masonry": [
+   "reactbits-anim-5",
+   "masonry"
+  ],
+  "morph-menu": [
+   "expressive",
+   "morphMenu"
+  ],
+  "number-counter": [
+   "sequences",
+   "counter"
+  ],
+  "number-roll": [
+   "effects-2",
+   "numberRoll"
+  ],
+  "orbit-images": [
+   "reactbits-anim",
+   "orbitImages"
+  ],
+  "outline-letters": [
+   "reactbits-text",
+   "outlineLetters"
+  ],
+  "page-turn": [
+   "depth-3d",
+   "pageTurn"
+  ],
+  "particle-text": [
+   "reactbits-text",
+   "particleText"
+  ],
+  "path-marquee": [
+   "from-21st",
+   "pathMarquee"
+  ],
+  "pixel-card": [
+   "reactbits-anim-5",
+   "pixelCard"
+  ],
+  "pixel-transition": [
+   "reactbits-anim",
+   "pixelTransition"
+  ],
+  "press-scale": [
+   "interaction",
+   "pressScale"
+  ],
+  "progressive-blur": [
+   "effects",
+   "progressiveBlur"
+  ],
+  "reactive-letters": [
+   "pointer",
+   "reactiveLetters"
+  ],
+  "ring-carousel": [
+   "depth-3d",
+   "ringCarousel"
+  ],
+  "ripple": [
+   "interaction",
+   "ripple"
+  ],
+  "scale-in": [
+   "entrance-exit",
+   "scaleIn"
+  ],
+  "scroll-progress": [
+   "sequences",
+   "scrollProgress"
+  ],
+  "scroll-reveal": [
+   "sequences",
+   "scrollReveal"
+  ],
+  "scroll-stack": [
+   "reactbits-anim-5",
+   "scrollStack"
+  ],
+  "scroll-text-reveal": [
+   "effects-2",
+   "scrollTextReveal"
+  ],
+  "shared-element": [
+   "sequences",
+   "sharedLayout"
+  ],
+  "skeleton-shimmer": [
+   "sequences",
+   "shimmer"
+  ],
+  "slide-in": [
+   "entrance-exit",
+   "slideIn"
+  ],
+  "sonar": [
+   "loading-states",
+   "sonar"
+  ],
+  "sparkles-text": [
+   "effects",
+   "sparklesText"
+  ],
+  "split-flap": [
+   "reactbits-text",
+   "splitFlap"
+  ],
+  "spotlight": [
+   "expressive",
+   "spotlight"
+  ],
+  "spring-switch": [
+   "reactbits-anim-9",
+   "springSwitch"
+  ],
+  "stagger-list": [
+   "entrance-exit",
+   "staggerList"
+  ],
+  "staggered-menu": [
+   "reactbits-anim-6",
+   "staggeredMenu"
+  ],
+  "star-border": [
+   "reactbits-anim-2",
+   "starBorder"
+  ],
+  "stateful-button": [
+   "effects-2",
+   "statefulButton"
+  ],
+  "sticky-cursor": [
+   "pointer",
+   "stickyCursor"
+  ],
+  "stroke-text": [
+   "reactbits-text",
+   "strokeText"
+  ],
+  "stylus-loader": [
+   "sequences",
+   "stylusLoader"
+  ],
+  "swipe-dismiss": [
+   "entrance-exit",
+   "swipeDismiss"
+  ],
+  "symbol-draw": [
+   "loading-states",
+   "symbolDraw"
+  ],
+  "tag-sphere": [
+   "depth-3d",
+   "tagSphere"
+  ],
+  "target-cursor": [
+   "reactbits-anim-2",
+   "targetCursor"
+  ],
+  "text-scramble": [
+   "expressive",
+   "textScramble"
+  ],
+  "text-shimmer": [
+   "expressive",
+   "textShimmer"
+  ],
+  "text-trail": [
+   "reactbits-text",
+   "textTrail"
+  ],
+  "theme-reveal": [
+   "effects",
+   "themeReveal"
+  ],
+  "thoth-mascot": [
+   "mascot-3d",
+   "thothMascot"
+  ],
+  "tilt-3d": [
+   "expressive",
+   "tilt"
+  ],
+  "typewriter": [
+   "sequences",
+   "typewriter"
+  ],
+  "underline-grow": [
+   "interaction",
+   "underline"
+  ],
+  "velocity-marquee": [
+   "reactbits-text",
+   "velocityMarquee"
+  ],
+  "warp-text": [
+   "reactbits-text",
+   "warpText"
+  ],
+  "word-reveal": [
+   "sequences",
+   "wordReveal"
+  ]
+ }
+}

@@ -183,14 +183,17 @@ export function PropsPanel({
 }) {
   return (
     <div className={cn('flex flex-col', className)}>
-      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <div className="flex items-center gap-2">
-          <h2 className={cn('text-sm font-medium text-fg', hideTitle && 'sr-only')}>Propriedades</h2>
-          {changedCount > 0 && <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterada' : 'alteradas'}</Badge>}
-        </div>
-        <Button variant="ghost" size="sm" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} onClick={onReset} disabled={changedCount === 0}>
-          Voltar ao padrão
-        </Button>
+      <div className="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border py-2 pr-12 pl-4">
+        <h2 className={cn('text-sm font-medium text-fg', hideTitle && 'sr-only')}>Propriedades</h2>
+        {/* Só aparece quando há o que desfazer: um botão apagado o tempo todo era ruído. */}
+        {changedCount > 0 && (
+          <>
+            <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterada' : 'alteradas'}</Badge>
+            <Button variant="link" size="sm" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} onClick={onReset}>
+              Voltar ao padrão
+            </Button>
+          </>
+        )}
       </div>
       <div className="flex flex-col gap-4 p-4">
         {Object.entries(controls).map(([key, control]) =>

@@ -3,7 +3,6 @@ import {
   DashboardSquare01Icon,
   ComponentIcon,
   Home01Icon,
-  HtmlFile01Icon,
   Idea01Icon,
   LayoutTemplateIcon,
   Motion02Icon,
@@ -49,8 +48,7 @@ export const navGroups: NavGroup[] = [
   {
     label: 'Biblioteca',
     items: [
-      { id: 'components', label: 'Componentes', to: '/components', icon: ComponentIcon, shortcut: 'g c', description: 'Peças de interface em React, com o código-fonte' },
-      { id: 'kit', label: 'Kit HTML', to: '/kit', icon: HtmlFile01Icon, shortcut: 'g k', description: 'Componentes em HTML, CSS e JS puro, sem instalar nada' },
+      { id: 'components', label: 'Componentes', to: '/components', also: ['/kit'], icon: ComponentIcon, shortcut: 'g c', description: 'Peças de interface em React ou em HTML puro (Orthos UI), com o código' },
       { id: 'animations', label: 'Animações', to: '/animations', icon: Motion02Icon, shortcut: 'g a', description: 'Efeitos de movimento com controles ao vivo' },
       { id: 'layouts', label: 'Modelos de tela', to: '/layouts', icon: LayoutTemplateIcon, shortcut: 'g l', description: 'Telas completas de sistemas, painéis e lojas' },
     ],
@@ -77,7 +75,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { id: 'design-system', label: 'Sistema de design', to: '/design-system', icon: PaintBoardIcon, shortcut: 'g s', description: 'Cores, fontes, espaçamentos, cantos e sombras' },
       { id: 'guides', label: 'Guias', to: '/guides', icon: BookOpen01Icon, shortcut: 'g u', description: 'Como combinar componentes, com exemplos ao vivo' },
-      { id: 'inspiration', label: 'Inspirações', to: '/inspiration', icon: Idea01Icon, shortcut: 'g i', description: 'Sites e referências que você salvou' },
+      { id: 'inspiration', label: 'Inspirações', to: '/inspiration', icon: Idea01Icon, shortcut: 'g i', description: 'Suas referências salvas e a seleção do THOTH' },
     ],
   },
 ]

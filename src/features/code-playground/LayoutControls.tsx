@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { LayoutLeftIcon, LayoutRightIcon, LayoutTopIcon, MaximizeScreenIcon, MinimizeScreenIcon, PanelBottomIcon, RotateLeft01Icon, ViewIcon } from '@hugeicons/core-free-icons'
+import { LayoutLeftIcon, LayoutRightIcon, LayoutTopIcon, MaximizeScreenIcon, MinimizeScreenIcon, PanelBottomIcon, RotateLeft01Icon, ViewIcon, ViewOffIcon } from '@hugeicons/core-free-icons'
 import { Button, DropdownMenu, Tooltip, type MenuEntry } from '~/components/ui'
 import { cn } from '~/lib/utils'
 import type { Arrangement, ConsolePlacement } from './layout'
@@ -9,7 +9,6 @@ const OPTIONS: Array<{ id: Arrangement; label: string; hint: string; icon: React
   { id: 'editor-left', label: 'Editor à esquerda', hint: 'Editor à esquerda, prévia à direita', icon: <HugeiconsIcon icon={LayoutLeftIcon} aria-hidden /> },
   { id: 'editor-right', label: 'Editor à direita', hint: 'Editor à direita, prévia à esquerda', icon: <HugeiconsIcon icon={LayoutRightIcon} aria-hidden /> },
   { id: 'stacked', label: 'Empilhado', hint: 'Editor em cima, prévia embaixo', icon: <HugeiconsIcon icon={LayoutTopIcon} aria-hidden /> },
-  { id: 'preview-focus', label: 'Prévia em foco', hint: 'Recolhe o editor para a prévia ocupar a tela', icon: <HugeiconsIcon icon={ViewIcon} aria-hidden /> },
 ]
 
 interface LayoutControlsProps {
@@ -26,6 +25,10 @@ interface LayoutControlsProps {
 
 /** Toolbar controls to arrange the panels: the four arrangements, then a menu for the console and the reset. */
 export function LayoutControls({ wide, arrangement, consoleOpen, consolePlacement, onArrangement, onConsoleOpen, onConsolePlacement, onReset }: LayoutControlsProps) {
+  // O olho liga e desliga o foco na prévia; ao desligar, volta à última disposição escolhida.
+  const lastLayout = useRef<Arrangement>('editor-left')
+  if (arrangement !== 'preview-focus') lastLayout.current = arrangement
+  const focused = arrangement === 'preview-focus'
   const menu: MenuEntry[] = [
     { type: 'checkbox', label: 'Mostrar console e dependências', checked: consoleOpen, onCheckedChange: onConsoleOpen },
     ...(wide
@@ -43,7 +46,7 @@ export function LayoutControls({ wide, arrangement, consoleOpen, consolePlacemen
       {wide && (
         <div role="group" aria-label="Disposição dos painéis" className="inline-flex items-center gap-0.5 rounded-lg border border-border bg-background-subtle p-0.5">
           {OPTIONS.map((o) => {
-            const on = arrangement === o.id
+            const on = !focused && arrangement === o.id
             return (
               <Tooltip key={o.id} content={o.hint}>
                 <button
@@ -62,6 +65,20 @@ export function LayoutControls({ wide, arrangement, consoleOpen, consolePlacemen
             )
           })}
         </div>
+      )}
+      {wide && (
+        <Tooltip content={focused ? 'Mostrar o editor de volta' : 'Esconder o editor e deixar só a prévia'}>
+          <button
+            type="button"
+            aria-pressed={focused}
+            aria-label={focused ? 'Mostrar o editor' : 'Esconder o editor (prévia em foco)'}
+            onClick={() => onArrangement(focused ? lastLayout.current : 'preview-focus')}
+            className="inline-flex size-8 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:size-4"
+          >
+            {/* Sem fundo de "ligado": o ícone muda. Olho riscado = editor escondido. */}
+            <HugeiconsIcon icon={focused ? ViewOffIcon : ViewIcon} aria-hidden />
+          </button>
+        </Tooltip>
       )}
       <DropdownMenu items={menu} align="end">
         <Button variant="ghost" size="sm" leftIcon={<HugeiconsIcon icon={PanelBottomIcon} aria-hidden />}>

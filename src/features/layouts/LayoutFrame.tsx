@@ -1,4 +1,4 @@
-import { useMemo, useRef, type ComponentType } from 'react'
+import { useMemo, useRef, type ComponentType, type CSSProperties } from 'react'
 import { useIsoLayoutEffect } from '~/lib/use-iso-layout-effect'
 import type { PreviewTheme, PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { cn } from '~/lib/utils'
@@ -24,6 +24,7 @@ export function LayoutFrame({
   viewport = 'full',
   theme,
   height = 640,
+  vars,
   interactive = true,
   className,
 }: {
@@ -32,6 +33,8 @@ export function LayoutFrame({
   /** Pin a theme for this screen only. Omit to follow the app. */
   theme?: PreviewTheme
   height?: number
+  /** Tokens de uma marca (cor, fonte, cantos) aplicados só a esta tela. */
+  vars?: CSSProperties
   /** false: a still picture (galleries) — not focusable, no scrolling inside. */
   interactive?: boolean
   className?: string
@@ -69,7 +72,7 @@ export function LayoutFrame({
           'absolute top-0 left-1/2 rounded-lg bg-background font-sans text-fg shadow-lg ring-1 ring-border-strong ring-inset',
           interactive ? 'overflow-y-auto' : 'still-preview overflow-hidden',
         )}
-        style={{ width, height, transformOrigin: 'top center', visibility: 'hidden' }}
+        style={{ ...vars, width, height, transformOrigin: 'top center', visibility: 'hidden' }}
       >
         {screen}
       </div>

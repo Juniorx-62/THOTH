@@ -221,7 +221,7 @@ export function YourSpace() {
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {suggestions.kitPick && (
-              <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={HtmlFile01Icon} label="Do Kit HTML" title={suggestions.kitPick.name} />
+              <Suggestion to={`/kit/${suggestions.kitPick.id}`} icon={HtmlFile01Icon} label="Do Orthos UI" title={suggestions.kitPick.name} />
             )}
             <Suggestion to={`/layouts/${suggestions.layout.id}`} icon={LayoutTemplateIcon} label="Tela do dia" title={suggestions.layout.name} />
           </div>

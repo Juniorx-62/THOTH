@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { motion, useReducedMotionConfig } from 'motion/react'
+import { DataState, type DataStatus } from '../_shared/data-state'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -34,6 +35,10 @@ export interface DonutChartProps {
   /** Add a Chart / Table switch; the table is the same data, readable and copyable. */
   tableToggle?: boolean
   animate?: boolean
+  /** Estado dos dados: `loading`, `empty` e `error` trocam o gráfico por um aviso do mesmo tamanho. */
+  status?: DataStatus
+  /** No estado `error`, mostra o botão "Tentar de novo". */
+  onRetry?: () => void
   className?: string
 }
 
@@ -117,6 +122,8 @@ export function DonutChart({
   formatValue = (v) => v.toLocaleString('pt-BR'),
   tableToggle = false,
   animate = true,
+  status = 'ready',
+  onRetry,
   className,
 }: DonutChartProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
@@ -180,6 +187,8 @@ export function DonutChart({
     const shift = Math.cos(mid) > 0.3 ? '-100%' : Math.cos(mid) < -0.3 ? '0%' : '-50%'
     return { left: `${(x / size) * 100}%`, top: `${(y / size) * 100}%`, transform: `translate(${shift}, -50%)` }
   }
+
+  if (status !== 'ready') return <DataState status={status} height={size} label={title} onRetry={onRetry} className={className} />
 
   return (
     <figure className={cx('@container relative m-0 w-full', className)}>

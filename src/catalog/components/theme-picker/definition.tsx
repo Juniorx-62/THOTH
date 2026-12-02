@@ -51,7 +51,7 @@ function ThemePickerDemo({ value, set, layout, descriptions, hideLabel, disabled
   const options = withDescriptions(pick(set), descriptions)
   const name = options.find((o) => o.value === chosen)?.label
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-3">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
       <ThemePicker label="Aparência do painel" options={options} value={chosen} onValueChange={setChosen} layout={layout} hideLabel={hideLabel} disabled={disabled} />
       <p className="text-xs text-fg-subtle">{name ? `Escolhido: ${name}` : 'Nenhuma opção escolhida'}</p>
     </div>

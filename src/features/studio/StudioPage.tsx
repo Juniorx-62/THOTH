@@ -5,11 +5,11 @@
  */
 import { Suspense, lazy, useDeferredValue, useEffect, useMemo, useReducer, useRef, useState, type PointerEvent } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Delete02Icon, FullScreenIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
+import { Delete02Icon, Download01Icon, FullScreenIcon, LinkSquare02Icon, MoreHorizontalIcon, PlusSignIcon, RedoIcon, ShuffleIcon, UndoIcon, Upload01Icon, ViewIcon, ViewOffIcon } from '@hugeicons/core-free-icons'
 import { CodeBlock } from '~/catalog/components/code-block/CodeBlock'
 import { Page, PageHeader } from '~/components/app/PageHeader'
 import { ControlField } from '~/components/preview/ControlField'
-import { Badge, Button, useToast } from '~/components/ui'
+import { Badge, Button, DropdownMenu, Tooltip, useToast } from '~/components/ui'
 import { cn, copyText } from '~/lib/utils'
 import { publishCurrent } from './apply'
 import { COPY_NOTE, FORMATS, buildFiles, formatsFor, type ExportFormat } from './export'
@@ -54,7 +54,7 @@ const Panel = ({ title, children, aside }: { title: string; children: React.Reac
   </section>
 )
 
-const chip = 'inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm whitespace-nowrap text-fg hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40'
+const iconBtn = 'inline-flex size-9 items-center justify-center rounded-lg text-fg-muted hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 pointer-coarse:size-11 [&_svg]:size-4.5'
 
 const download = (name: string, text: string, type: string) => {
   const url = URL.createObjectURL(new Blob([text], { type }))
@@ -91,6 +91,7 @@ export function StudioPage() {
   const [glslLog, setGlslLog] = useState('')
   const [jump, setJump] = useState({ line: 0, n: 0 })
   const [editPoints, setEditPoints] = useState(true)
+  const [startGroup, setStartGroup] = useState<(typeof GROUPS)[number]>(GROUPS[0])
   // Typing in the shader editor recompiles it: the preview follows a beat later, so typing stays light.
   const previewState = useDeferredValue(state)
   const errors = useMemo(() => parseGlslErrors(glslLog), [glslLog])
@@ -202,29 +203,55 @@ export function StudioPage() {
                   </span>
                 </>
               )}
-              {mesh && (
-                <Button variant="outline" aria-pressed={editPoints} onClick={() => setEditPoints((v) => !v)}>
-                  {editPoints ? 'Esconder pontos' : 'Editar pontos'}
-                </Button>
-              )}
+              {/* O que muda a visão do palco: os pontos da malha, a guia nova e a tela cheia, só com ícone. */}
+              <div className="ml-auto flex items-center gap-0.5">
+                {mesh && (
+                  <Tooltip content={editPoints ? 'Esconder os pontos da malha' : 'Mostrar os pontos da malha para arrastar'}>
+                    <button type="button" aria-pressed={editPoints} aria-label={editPoints ? 'Esconder os pontos' : 'Mostrar os pontos'} onClick={() => setEditPoints((v) => !v)} className={iconBtn}>
+                      {/* Sem fundo de "ligado": o olho aparece riscado quando os pontos estão escondidos. */}
+                      <HugeiconsIcon icon={editPoints ? ViewIcon : ViewOffIcon} aria-hidden />
+                    </button>
+                  </Tooltip>
+                )}
+                <Tooltip content="Abrir o fundo numa guia nova">
+                  <a href={`/studio/ver?d=${encodeState(state)}`} target="_blank" rel="noopener" aria-label="Abrir em nova guia" className={iconBtn}>
+                    <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden />
+                  </a>
+                </Tooltip>
+                <Tooltip content="Tela cheia">
+                  <button type="button" aria-label="Tela cheia" onClick={fullscreen} className={iconBtn}>
+                    <HugeiconsIcon icon={FullScreenIcon} aria-hidden />
+                  </button>
+                </Tooltip>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Ações do estúdio">
-              <button type="button" className={chip} disabled={!canUndo(history)} onClick={() => dispatch({ type: 'undo' })} title="Desfazer (Ctrl+Z)">
-                Desfazer
-              </button>
-              <button type="button" className={chip} disabled={!canRedo(history)} onClick={() => dispatch({ type: 'redo' })} title="Refazer (Ctrl+Shift+Z)">
-                Refazer
-              </button>
-              <button type="button" className={chip} onClick={randomize} title="Sorteia uma paleta nova">
-                Paleta aleatória
-              </button>
-              <button type="button" className={chip} onClick={() => download('fundo-thoth.json', exportConfig(state), 'application/json')}>
-                Exportar JSON
-              </button>
-              <button type="button" className={chip} onClick={() => importer.current?.click()}>
-                Importar JSON
-              </button>
+              <div className="flex items-center gap-0.5">
+                <Tooltip content="Desfazer (Ctrl+Z)">
+                  <button type="button" aria-label="Desfazer" disabled={!canUndo(history)} onClick={() => dispatch({ type: 'undo' })} className={iconBtn}>
+                    <HugeiconsIcon icon={UndoIcon} aria-hidden />
+                  </button>
+                </Tooltip>
+                <Tooltip content="Refazer (Ctrl+Shift+Z)">
+                  <button type="button" aria-label="Refazer" disabled={!canRedo(history)} onClick={() => dispatch({ type: 'redo' })} className={iconBtn}>
+                    <HugeiconsIcon icon={RedoIcon} aria-hidden />
+                  </button>
+                </Tooltip>
+              </div>
+              <Button variant="outline" leftIcon={<HugeiconsIcon icon={ShuffleIcon} aria-hidden />} onClick={randomize} title="Sorteia uma paleta nova">
+                Sortear paleta
+              </Button>
+              <DropdownMenu
+                items={[
+                  { label: 'Exportar JSON', icon: <HugeiconsIcon icon={Download01Icon} aria-hidden />, onSelect: () => download('fundo-thoth.json', exportConfig(state), 'application/json') },
+                  { label: 'Importar JSON', icon: <HugeiconsIcon icon={Upload01Icon} aria-hidden />, onSelect: () => importer.current?.click() },
+                ]}
+              >
+                <Button variant="ghost" size="icon" aria-label="Mais: exportar ou importar a configuração">
+                  <HugeiconsIcon icon={MoreHorizontalIcon} aria-hidden />
+                </Button>
+              </DropdownMenu>
               <input
                 ref={importer}
                 type="file"
@@ -237,15 +264,6 @@ export function StudioPage() {
                   e.target.value = ''
                 }}
               />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <a href={`/studio/ver?d=${encodeState(state)}`} target="_blank" rel="noopener" className={chip}>
-                Abrir em nova guia
-              </a>
-              <Button variant="outline" leftIcon={<HugeiconsIcon icon={FullScreenIcon} aria-hidden />} onClick={fullscreen}>
-                Tela cheia
-              </Button>
               <div className="ml-auto flex flex-wrap items-center gap-2">
                 <CopyPrompt getText={() => studioPrompt(state, files, activeFormat)} target={glsl || shader || activeFormat === 'react' ? 'react' : 'html'} what="a especificação e o código deste fundo, no formato aberto" />
                 <Button onClick={copy}>Copiar código</Button>
@@ -306,18 +324,21 @@ export function StudioPage() {
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
           <Panel title="Ponto de partida">
             <div className="flex flex-col gap-3">
-              {GROUPS.map((g) => (
-                <div key={g} className="flex flex-col gap-1.5">
-                  <span className="text-xs text-fg-subtle">{g}</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {PRESETS.filter((p) => p.group === g).map((p) => (
-                      <button key={p.name} type="button" onClick={() => update((s) => ({ ...DEFAULT_STATE, site: s.site, ...p.state }))} className="rounded-full border border-border px-3 py-1 text-sm text-fg-muted hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
-                        {p.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
+              {/* Um grupo de cada vez: eram mais de vinte botões de uma vez. */}
+              <div role="tablist" aria-label="Tipo de ponto de partida" className="inline-flex w-fit flex-wrap rounded-lg border border-border bg-surface p-0.5">
+                {GROUPS.map((g) => (
+                  <button key={g} type="button" role="tab" aria-selected={startGroup === g} onClick={() => setStartGroup(g)} className={cn('rounded-md px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-ring', startGroup === g ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
+                    {g}
+                  </button>
+                ))}
+              </div>
+              <div role="tabpanel" className="flex flex-wrap gap-1.5">
+                {PRESETS.filter((p) => p.group === startGroup).map((p) => (
+                  <button key={p.name} type="button" onClick={() => update((s) => ({ ...DEFAULT_STATE, site: s.site, ...p.state }))} className="rounded-full border border-border px-3 py-1 text-sm text-fg-muted hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
+                    {p.name}
+                  </button>
+                ))}
+              </div>
             </div>
           </Panel>
 

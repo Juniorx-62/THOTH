@@ -29,7 +29,7 @@ export const Route = createFileRoute('/favorites')({
 const kinds: Array<{ id: ItemKind | 'all'; label: string; empty: string; icon?: IconSvgElement }> = [
   { id: 'all', label: 'Todos', empty: 'itens' },
   { id: 'component', label: 'Componentes', empty: 'componentes', icon: ComponentIcon },
-  { id: 'kit', label: 'Kit HTML', empty: 'itens do Kit HTML', icon: HtmlFile01Icon },
+  { id: 'kit', label: 'Orthos UI', empty: 'itens do Orthos UI', icon: HtmlFile01Icon },
   { id: 'animation', label: 'Animações', empty: 'animações', icon: Motion02Icon },
   { id: 'layout', label: 'Modelos de tela', empty: 'modelos de tela', icon: LayoutTemplateIcon },
   { id: 'reference', label: 'Inspirações', empty: 'inspirações', icon: Idea01Icon },

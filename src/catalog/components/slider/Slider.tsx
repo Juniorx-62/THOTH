@@ -46,7 +46,7 @@ export function Slider({ label, value, onValueChange, min = 0, max = 100, step =
         onChange={(e) => onValueChange(Number(e.target.value))}
         style={{ '--pct': `${pct}%` } as CSSProperties}
         className={cx(
-          'h-5 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed',
+          'h-5 w-full cursor-pointer appearance-none bg-transparent pointer-coarse:h-9 disabled:cursor-not-allowed',
           'focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-4 [&:focus-visible::-webkit-slider-thumb]:ring-ring/40 [&:focus-visible::-moz-range-thumb]:ring-4 [&:focus-visible::-moz-range-thumb]:ring-ring/40',
           '[&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-primary)_var(--pct),var(--color-muted)_var(--pct))]',
           '[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-muted [&::-moz-range-progress]:h-1.5 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-primary',

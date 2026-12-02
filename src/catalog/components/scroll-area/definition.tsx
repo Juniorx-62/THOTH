@@ -78,7 +78,7 @@ const notifications = [
   { who: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', what: 'comentou em Proposta comercial', when: 'há 5 min' },
   { who: 'Beatriz Santos', photo: '/fotos/pessoas/beatriz.webp', what: 'aprovou o orçamento de novembro', when: 'há 12 min' },
   { who: 'Carlos Pereira', photo: '/fotos/pessoas/carlos.webp', what: 'enviou o arquivo contrato-final.pdf', when: 'há 30 min' },
-  { who: 'Juliana Ribeiro', photo: '/fotos/pessoas/juliana.webp', what: 'marcou você em Lançamento da coleção', when: 'há 1 h' },
+  { who: 'Juliana Ribeiro', photo: '/fotos/pessoas/eduarda.webp', what: 'marcou você em Lançamento da coleção', when: 'há 1 h' },
   { who: 'Marcos Oliveira', photo: '/fotos/pessoas/marcos.webp', what: 'pediu acesso à pasta Financeiro', when: 'há 2 h' },
   { who: 'Ana Souza', photo: '/fotos/pessoas/ana.webp', what: 'concluiu a tarefa Revisar textos do site', when: 'há 3 h' },
   { who: 'Fernanda Costa', photo: '/fotos/pessoas/fernanda.webp', what: 'marcou uma reunião para 18/11', when: 'há 4 h' },

@@ -1,3 +1,4 @@
+import type { DataStatus } from '../_shared/data-state'
 import { defineComponent } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { DonutChart, type DonutDatum } from './DonutChart'
@@ -52,6 +53,7 @@ interface DonutDemoProps {
   showPercent: boolean
   gap: boolean
   tableToggle: boolean
+  status: DataStatus
 }
 
 export const donutChartDefinition = defineComponent<DonutDemoProps>({
@@ -62,9 +64,12 @@ export const donutChartDefinition = defineComponent<DonutDemoProps>({
   category: 'charts',
   tags: ['gráfico', 'rosca', 'pizza', 'proporção', 'porcentagem', 'legenda', 'svg', 'tabela', 'donut', 'pie chart'],
   addedAt: '2026-11-15T20:00:00Z',
-  files: [{ name: 'DonutChart.tsx', path: 'components/donut-chart/DonutChart.tsx' }],
+  files: [
+    { name: 'DonutChart.tsx', path: 'components/donut-chart/DonutChart.tsx' },
+    { name: 'data-state.tsx', path: 'components/_shared/data-state.tsx' },
+  ],
   reference: { label: 'W3C WAI: imagens complexas (gráficos)', url: 'https://www.w3.org/WAI/tutorials/images/complex/' },
-  defaultProps: { dataset: 'payments', variant: 'donut', thickness: 34, size: 240, legend: 'right', showPercent: true, gap: true, tableToggle: true },
+  defaultProps: { dataset: 'payments', variant: 'donut', thickness: 34, size: 240, legend: 'right', showPercent: true, gap: true, tableToggle: true, status: 'ready' },
   controls: {
     dataset: {
       type: 'segmented',
@@ -96,7 +101,8 @@ export const donutChartDefinition = defineComponent<DonutDemoProps>({
     },
     showPercent: { type: 'boolean', label: 'Porcentagens na legenda' },
     gap: { type: 'boolean', label: 'Espaço entre as fatias' },
-    tableToggle: { type: 'boolean', label: 'Alternar gráfico e tabela' },
+    tableToggle: { type: 'boolean', label: 'Alternar gráfico e tabela' },    status: { type: 'segmented', label: 'Estado dos dados', options: [{ value: 'ready', label: 'Com dados' }, { value: 'loading', label: 'Carregando' }, { value: 'empty', label: 'Vazio' }, { value: 'error', label: 'Erro' }], description: 'Mostra no lugar do gráfico um aviso do mesmo tamanho' },
+
   },
   variants: [
     { name: 'Rosca com total', props: { variant: 'donut', dataset: 'payments' } },
@@ -106,7 +112,7 @@ export const donutChartDefinition = defineComponent<DonutDemoProps>({
     { name: 'Sem legenda', props: { legend: 'none', size: 220 } },
   ],
   layout: 'fill',
-  Preview: ({ dataset, variant, thickness, size, legend, showPercent, gap, tableToggle }) => {
+  Preview: ({ dataset, variant, thickness, size, legend, showPercent, gap, tableToggle, status }) => {
     const set = datasets[dataset]
     return (
       <div className="mx-auto w-full max-w-2xl">
@@ -123,6 +129,7 @@ export const donutChartDefinition = defineComponent<DonutDemoProps>({
           showPercent={showPercent}
           gap={gap ? 2 : 0}
           tableToggle={tableToggle}
+          status={status}
         />
       </div>
     )

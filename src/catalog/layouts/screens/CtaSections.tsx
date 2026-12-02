@@ -158,7 +158,7 @@ export function CtaTerminal() {
 /* ---------------------------------------------------------------------- */
 
 const readers = [
-  { name: 'Juliana Ribeiro', src: '/fotos/pessoas/juliana.webp' },
+  { name: 'Juliana Ribeiro', src: '/fotos/pessoas/eduarda.webp' },
   { name: 'Diego Almeida', src: '/fotos/pessoas/diego.webp' },
   { name: 'Fernanda Costa', src: '/fotos/pessoas/fernanda.webp' },
   { name: 'Marcos Oliveira', src: '/fotos/pessoas/marcos.webp' },

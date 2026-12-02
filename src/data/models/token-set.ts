@@ -59,6 +59,9 @@ export const sansFonts: FontOption[] = [
   { id: 'serif', label: 'Serifada transicional', stack: "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif" },
 ]
 
+/** A fonte serifada das marcas de exemplo por segmento. */
+export const serifFont = sansFonts.find((f) => f.id === 'serif')!
+
 export const monoFonts: FontOption[] = [
   { id: 'geist-mono', label: 'Geist Mono', stack: fonts.mono },
   { id: 'system-mono', label: 'Monoespaçada do sistema', stack: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace" },

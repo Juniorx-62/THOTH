@@ -43,6 +43,8 @@ export const tabsDefinition = defineComponent<TabsDemoProps>({
   files: [{ name: 'Tabs.tsx', path: 'components/tabs/Tabs.tsx' }],
   reference: { label: 'WAI-ARIA APG: abas (ativação automática)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/' },
   defaultProps: { variant: 'underline', size: 'md', icons: true, badges: true, fullWidth: false, many: false },
+  // No cartão da lista as quatro abas com ícone e contador não cabem: sem eles a fileira aparece inteira.
+  card: { props: { icons: false, badges: false } },
   controls: {
     variant: { type: 'segmented', label: 'Estilo', options: options('underline', 'pills', 'segmented') },
     size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md') },

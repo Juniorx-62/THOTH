@@ -89,7 +89,7 @@ export const datePickerDefinition = defineComponent<DateDemoProps>({
     { name: 'Agendamento (dias úteis, só futuro)', props: { mode: 'single', display: 'inline', noWeekends: true, futureOnly: true, weekStartsOn: 'monday' } },
     { name: 'Em inglês (EUA)', props: { locale: 'en-US', weekStartsOn: 'sunday' } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: (props) => <DateDemo key={`${props.mode}-${props.display}`} {...props} />,
   usage: (p) =>
     (p.display === 'inline' ? `import { Calendar } from './Calendar'\n\n` : `import { DatePicker } from './DatePicker'\n\n`) +

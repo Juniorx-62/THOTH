@@ -17,8 +17,8 @@ export const guides: Guide[] = [
     id: 'use-in-project',
     title: 'Como levar uma peça para o seu projeto',
     summary:
-      'O passo a passo para usar um componente no seu site, seja em HTML puro (Kit HTML) ou em React: o que copiar, o que instalar e como trazer as cores.',
-    tags: ['primeiros passos', 'copiar código', 'Kit HTML', 'React', 'tokens'],
+      'O passo a passo para usar um componente no seu site, seja em HTML puro (Orthos UI) ou em React: o que copiar, o que instalar e como trazer as cores.',
+    tags: ['primeiros passos', 'copiar código', 'Orthos UI', 'React', 'tokens'],
     addedAt: '2026-11-15T21:00:00Z',
   },
   {

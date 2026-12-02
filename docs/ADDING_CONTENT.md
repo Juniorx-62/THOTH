@@ -50,7 +50,7 @@ export const badgeDefinition = defineComponent<DemoProps>({
 4. Registre em `src/catalog/components/registry.ts`. Os arquivos de lote (`registry-extra-*.ts`) continuam valendo para as peças que já estão neles; não crie novos. A ordem dentro de cada categoria não vem do registry: é a lista `order` da categoria em `src/catalog/categories.ts` (ADR 0024). Ponha o id da peça nova no lugar certo dessa lista; quem não está nela vai para o fim da categoria e o `check:catalog` avisa.
 5. Adicione um `App.tsx` executável em `sandbox-apps.ts` (ou no `…Sandbox` do lote). Ele abre no **editor de código** e é o exemplo da exportação React (e o que a validação compila): precisa passar no TypeScript estrito (`useState<Date | null>(null)`, não `useState(null)`) e caber em 375 px (`max-w-full` junto de larguras fixas). Sem ele, o exemplo é montado a partir de `usage`.
 6. Se o componente também for usado pelo app, reexporte-o em `src/components/ui/index.ts`.
-7. Se o Kit HTML tiver o mesmo padrão, ligue os dois em `src/features/export/counterparts.ts` (veja [Exportação](#exportação-react-html-e-markdown-para-ia)).
+7. Se o Orthos UI tiver o mesmo padrão, ligue os dois em `src/features/export/counterparts.ts` (veja [Exportação](#exportação-react-html-e-markdown-para-ia)).
 8. Rode `npm run catalog:index` e `npm run verify`.
 
 Tipos de controle: `text`, `number` (`min`/`max`/`step`/`unit`), `boolean`, `select`, `segmented` e `color` (opções de token mostradas como amostras).
@@ -110,7 +110,7 @@ Na lista de animações, o cartão inteiro é um link para a página da animaç�
   - `cssAnimation` grava `animation-play-state` no próprio elemento, e esse estilo vence classes: uma pausa por classe só vale com `!` no fim (`group-hover:[animation-play-state:paused]!`).
   - Cópias repetidas de conteúdo (letreiros) ficam fora do leitor de tela com `aria-hidden` e fora do Tab com `tabIndex={-1}` nos elementos focáveis, nunca com `inert`: `inert` também faz a cópia ignorar o mouse e o clique.
 - **Confira no navegador:** em `/animations?category=<categoria>`, pare o mouse sobre o cartão e use o gesto na demo. Ela precisa responder como na página dela, sem abrir a página. O inspetor da skill `thoth-standards` (`node .claude/skills/thoth-standards/scripts/inspect-element.mjs animation:<id>`) avisa em "Gestos no cartão" quando uma demo automática parece reagir ao ponteiro e não declara `gestures`.
-- **No Kit HTML** a regra é a mesma, com a lista `GESTURES` (seção [Kit HTML](#kit-html-componentes-em-html-css-e-js-puro)). Nos Componentes, não: o cartão mostra a peça parada e o lugar de testar é a página dela e a Área de testes.
+- **No Orthos UI** a regra é a mesma, com a lista `GESTURES` (seção [Orthos UI](#kit-html-componentes-em-html-css-e-js-puro)). Nos Componentes, não: o cartão mostra a peça parada e o lugar de testar é a página dela e a Área de testes.
 
 ## Novo modelo de tela
 
@@ -127,9 +127,9 @@ Adicione um objeto em `src/catalog/examples/registry.ts`:
 
 No modo React, `App.tsx` precisa ter `export default`. Imports sem caminho (`motion/react`) são resolvidos no esm.sh.
 
-## Kit HTML (componentes em HTML, CSS e JS puro)
+## Orthos UI (componentes em HTML, CSS e JS puro)
 
-O Kit HTML vem da biblioteca Orthos UI e é importado, não escrito à mão: peças novas e correções são feitas no projeto Orthos UI, com as regras de lá (skill `html-kit-creator`). Para trazer uma versão nova:
+O Orthos UI vem da biblioteca Orthos UI e é importado, não escrito à mão: peças novas e correções são feitas no projeto Orthos UI, com as regras de lá (skill `html-kit-creator`). Para trazer uma versão nova:
 
 ```bash
 npm run kit:import -- C:/caminho/para/orthos-ui
@@ -149,7 +149,7 @@ npm run kit:thumbs
 
 A exportação é montada a partir do que o item já tem, então um item novo já sai em React (ou HTML, no Kit) sem passo extra. O que você pode acrescentar:
 
-- **Implementação HTML de um componente React:** quando um item do Kit HTML implementa o mesmo padrão, ligue os dois em `componentToKit` (ou `layoutToKit`, para telas) em `src/features/export/counterparts.ts`. Só ligue quando o item do kit cobre o comportamento principal; escreva em `note` o que muda além do visual. A página mostra o código como **equivalente, não idêntico**.
+- **Implementação HTML de um componente React:** quando um item do Orthos UI implementa o mesmo padrão, ligue os dois em `componentToKit` (ou `layoutToKit`, para telas) em `src/features/export/counterparts.ts`. Só ligue quando o item do kit cobre o comportamento principal; escreva em `note` o que muda além do visual. A página mostra o código como **equivalente, não idêntico**.
 - **Implementação HTML de uma animação em CSS:** o campo `html` da definição (acima).
 - **Dependências:** os pacotes vêm dos imports. A versão sai de `KNOWN_VERSIONS` (`src/lib/code/dependencies.ts`, também usada pelo editor) e a explicação de `PACKAGE_REASON` (`src/features/export/build.ts`): um pacote novo precisa entrar nos dois.
 - **Markdown para IA:** cada categoria cai num perfil (formulário, sobreposição, gráfico…) em `src/features/export/markdown.ts` (`COMPONENT_PROFILE`, `KIT_GROUP_PROFILE`, `KIT_ID_PROFILE`). Categoria nova: diga qual perfil ela usa.

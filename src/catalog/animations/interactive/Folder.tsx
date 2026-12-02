@@ -79,7 +79,7 @@ export function Folder({
         >
           <span className="flex items-center justify-between gap-2">
             <span className="truncate text-[11px] font-semibold">{s.title}</span>
-            <span className="rounded-sm bg-red-500/90 px-1 text-[8px] font-bold text-white">{s.kind}</span>
+            <span className="rounded-sm bg-red-500/90 px-1 text-[10px] font-bold text-white">{s.kind}</span>
           </span>
           <span className="h-px bg-neutral-200" />
           {s.lines.map((w, k) => (

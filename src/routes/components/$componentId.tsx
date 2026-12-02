@@ -1,23 +1,24 @@
 import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight01Icon, ArrowRight02Icon, Cancel01Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
-import { catalog, componentsInCategory, getComponent, neighbours } from '~/catalog'
-import { findComponentMeta } from '~/catalog/catalog-index'
+import type { ComponentDefinition } from '~/catalog/types'
+import { loadComponent } from '~/catalog/lazy-pieces'
+import { neighbours } from '~/catalog/neighbours'
+import { catalogIndex, findComponentMeta } from '~/catalog/catalog-index'
 import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { Badge, buttonClasses, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
-import { AddToBenchButton } from '~/features/bench/AddToBenchButton'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
+import { PieceMenu } from '~/features/library/PieceMenu'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { ComponentStage, PropsPanel, PropsTable, ReferenceLink, VariantStrip } from '~/features/library/ComponentParts'
-import { CopyPrompt } from '~/features/library/CopyPrompt'
 import { PieceStatusBadge } from '~/features/library/PieceStatusBadge'
 import { PieceTutorial } from '~/features/library/PieceTutorial'
 import { useComponentProps } from '~/features/library/use-component-props'
@@ -34,14 +35,22 @@ export const Route = createFileRoute('/components/$componentId')({
   component: ComponentDetail,
 })
 
+/** Só o módulo desta peça é baixado (e não o catálogo inteiro): a página espera por ele aqui. */
 function ComponentDetail() {
   const { id } = Route.useLoaderData()
-  const def = getComponent(id)!
+  const def = use(loadComponent(id))
+  if (!def) throw notFound()
+  return <ComponentDetailBody def={def} />
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
   const state = useComponentProps(def)
   const wide = def.layout === 'fill'
   const category = findComponentCategory(def.category)
-  const { prev, next } = neighbours(catalog.components, def.id)
-  const siblings = componentsInCategory(def.category)
+  // O índice leve tem a mesma ordem do catálogo: os vizinhos e os irmãos não precisam das peças.
+  const { prev, next } = neighbours(catalogIndex.components, def.id)
+  const siblings = catalogIndex.components.filter((c) => c.category === def.category)
   const categoryName = (id: string) => findComponentCategory(id)?.name
   const [tuning, setTuning] = useState(false)
   const hasControls = Object.values(def.controls).some(Boolean)
@@ -88,13 +97,16 @@ function ComponentDetail() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('primary', 'md')}>
+            <a href="#codigo" className={buttonClasses('primary', 'md')}>
+              <HugeiconsIcon icon={CommandLineIcon} className="size-4" aria-hidden />
+              Pegar o código
+            </a>
+            <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('secondary', 'md')}>
               <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
               Testar
             </Link>
-            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente" />
-            <AddToBenchButton id={def.id} name={def.name} />
             <FavoriteButton kind="component" id={def.id} name={def.name} hotkey />
+            <PieceMenu kind="componente" id={def.id} name={def.name} prompt={{ getText: () => exp.markdown(), target: exp.tech, what: 'a especificação e o código deste componente' }} bench compare />
           </div>
         </div>
       </header>

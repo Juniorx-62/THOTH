@@ -2,6 +2,7 @@ import { defineComponent, options, toneOptions } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { BarChart, type ChartTone } from './BarChart'
 import { LineChart } from '../line-chart/LineChart'
+import type { DataStatus } from '../_shared/data-state'
 
 /** Sample dataset — clearly a demo series, not user metrics. */
 const builds = [
@@ -22,6 +23,7 @@ interface BarDemoProps {
   height: number
   goal: number
   tableToggle: boolean
+  status: DataStatus
 }
 
 export const barChartDefinition = defineComponent<BarDemoProps>({
@@ -32,9 +34,12 @@ export const barChartDefinition = defineComponent<BarDemoProps>({
   category: 'charts',
   tags: ['gráfico', 'barras', 'colunas', 'svg', 'histograma', 'análise', 'sem dependências', 'meta', 'tabela'],
   addedAt: '2026-11-14T10:58:00Z',
-  files: [{ name: 'BarChart.tsx', path: 'components/bar-chart/BarChart.tsx' }],
+  files: [
+    { name: 'BarChart.tsx', path: 'components/bar-chart/BarChart.tsx' },
+    { name: 'data-state.tsx', path: 'components/_shared/data-state.tsx' },
+  ],
   reference: { label: 'W3C WAI: imagens complexas (gráficos)', url: 'https://www.w3.org/WAI/tutorials/images/complex/' },
-  defaultProps: { orientation: 'vertical', tone: 'chart-1', showGrid: true, showValues: false, height: 240, goal: 0, tableToggle: true },
+  defaultProps: { orientation: 'vertical', tone: 'chart-1', showGrid: true, showValues: false, height: 240, goal: 0, tableToggle: true, status: 'ready' },
   controls: {
     orientation: { type: 'segmented', label: 'Orientação', options: options('vertical', 'horizontal') },
     tone: { type: 'color', label: 'Cor da série', options: toneOptions('chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5') },
@@ -43,6 +48,7 @@ export const barChartDefinition = defineComponent<BarDemoProps>({
     height: { type: 'number', label: 'Altura', min: 160, max: 400, step: 20, unit: 'px' },
     goal: { type: 'number', label: 'Meta', min: 0, max: 100, step: 5, description: '0 esconde a linha de meta' },
     tableToggle: { type: 'boolean', label: 'Alternar gráfico e tabela' },
+    status: { type: 'segmented', label: 'Estado dos dados', options: [{ value: 'ready', label: 'Com dados' }, { value: 'loading', label: 'Carregando' }, { value: 'empty', label: 'Vazio' }, { value: 'error', label: 'Erro' }], description: 'Mostra no lugar do gráfico um aviso do mesmo tamanho' },
   },
   variants: [
     { name: 'Colunas', props: { orientation: 'vertical' } },
@@ -50,7 +56,7 @@ export const barChartDefinition = defineComponent<BarDemoProps>({
     { name: 'Com meta', props: { goal: 50, showValues: true } },
   ],
   layout: 'fill',
-  Preview: ({ orientation, tone, showGrid, showValues, height, goal, tableToggle }) => (
+  Preview: ({ orientation, tone, showGrid, showValues, height, goal, tableToggle, status }) => (
     <BarChart
       key={`${orientation}-${tone}`}
       title="Dados de exemplo: pedidos por dia da semana"
@@ -63,6 +69,7 @@ export const barChartDefinition = defineComponent<BarDemoProps>({
       goal={goal > 0 ? goal : undefined}
       goalLabel="Meta diária"
       tableToggle={tableToggle}
+      status={status}
     />
   ),
   usage: (p) =>
@@ -85,6 +92,7 @@ interface LineDemoProps {
   series: 'one' | 'two'
   compare: boolean
   tableToggle: boolean
+  status: DataStatus
 }
 
 export const lineChartDefinition = defineComponent<LineDemoProps>({
@@ -95,9 +103,12 @@ export const lineChartDefinition = defineComponent<LineDemoProps>({
   category: 'charts',
   tags: ['gráfico', 'linha', 'svg', 'série temporal', 'tendência', 'área', 'comparação', 'tabela'],
   addedAt: '2026-11-14T11:00:00Z',
-  files: [{ name: 'LineChart.tsx', path: 'components/line-chart/LineChart.tsx' }],
+  files: [
+    { name: 'LineChart.tsx', path: 'components/line-chart/LineChart.tsx' },
+    { name: 'data-state.tsx', path: 'components/_shared/data-state.tsx' },
+  ],
   reference: { label: 'Fritsch e Carlson: interpolação cúbica monótona por partes', url: 'https://doi.org/10.1137/0717021' },
-  defaultProps: { area: true, smooth: true, showPoints: false, series: 'two', compare: false, tableToggle: true },
+  defaultProps: { area: true, smooth: true, showPoints: false, series: 'two', compare: false, tableToggle: true, status: 'ready' },
   controls: {
     series: { type: 'segmented', label: 'Séries', options: [{ value: 'one', label: 'Uma' }, { value: 'two', label: 'Duas' }] },
     area: { type: 'boolean', label: 'Preencher área' },
@@ -105,6 +116,7 @@ export const lineChartDefinition = defineComponent<LineDemoProps>({
     showPoints: { type: 'boolean', label: 'Pontos' },
     compare: { type: 'boolean', label: 'Período anterior', description: 'Linha tracejada; a dica mostra a variação' },
     tableToggle: { type: 'boolean', label: 'Alternar gráfico e tabela' },
+    status: { type: 'segmented', label: 'Estado dos dados', options: [{ value: 'ready', label: 'Com dados' }, { value: 'loading', label: 'Carregando' }, { value: 'empty', label: 'Vazio' }, { value: 'error', label: 'Erro' }], description: 'Mostra no lugar do gráfico um aviso do mesmo tamanho' },
   },
   variants: [
     { name: 'Área com duas séries', props: { series: 'two', area: true } },
@@ -112,7 +124,7 @@ export const lineChartDefinition = defineComponent<LineDemoProps>({
     { name: 'Linhas retas', props: { series: 'one', area: false, smooth: false, showPoints: true } },
   ],
   layout: 'fill',
-  Preview: ({ area, smooth, showPoints, series, compare, tableToggle }) => (
+  Preview: ({ area, smooth, showPoints, series, compare, tableToggle, status }) => (
     <LineChart
       key={`${series}-${smooth}`}
       title="Dados de exemplo: visitas por mês"
@@ -121,6 +133,7 @@ export const lineChartDefinition = defineComponent<LineDemoProps>({
       smooth={smooth}
       showPoints={showPoints}
       tableToggle={tableToggle}
+      status={status}
       compare={compare ? { name: 'Site no ano passado', values: [280, 330, 360, 400, 450, 470, 520, 540, 560, 600, 650, 700] } : undefined}
       series={[
         { name: 'Site', tone: 'chart-1', values: [320, 410, 380, 520, 610, 580, 690, 720, 680, 810, 870, 940] },

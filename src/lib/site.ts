@@ -25,3 +25,9 @@ export const SITE_IMAGE = {
 export function absoluteUrl(path: string) {
   return SITE_URL + (path.startsWith('/') ? path : `/${path}`)
 }
+
+/**
+ * Repositório que recebe os avisos de problema ("Reportar problema" em cada peça).
+ * VITE_REPO_URL troca o destino; sem coleta de dados: o link só abre uma issue pré-preenchida.
+ */
+export const REPO_URL = ((import.meta.env.VITE_REPO_URL as string | undefined)?.trim() || 'https://github.com/Juniorx-62/THOTH').replace(/\/+$/, '')

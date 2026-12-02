@@ -346,7 +346,7 @@ export function TreeView({
             <span aria-hidden className="grid size-4 shrink-0 place-items-center [&>svg]:size-4">
               {node.icon ?? defaultIcon(node, open)}
             </span>
-            <span className={cx('min-w-0 flex-1 truncate', (isSelected || open) && 'text-fg')}>{node.label}</span>
+            <span title={node.label} className={cx('min-w-0 flex-1 truncate', (isSelected || open) && 'text-fg')}>{node.label}</span>
             {node.meta !== undefined && <span className="shrink-0 font-mono text-2xs text-fg-subtle tabular-nums">{node.meta}</span>}
           </div>
           {parent && (

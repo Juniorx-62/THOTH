@@ -12,18 +12,16 @@ export const Route = createFileRoute('/')({
 })
 
 function Home() {
-  // Hero, the areas, a few working pieces and what you saved. The three-step "how it works" and the
-  // shortcut tips were removed: the hero says the same, and "?" opens the shortcuts.
+  // O topo, as peças funcionando (a prova de que tudo roda), as áreas da biblioteca e, por fim, o que a pessoa
+  // fez por aqui ("Continue de onde parou"). A ordem é a mesma para quem chega pela primeira vez e para quem volta.
   return (
     <Page>
       <HomeHero />
       <div className="flex flex-col gap-16 lg:gap-20">
-        <Areas />
         <Showcase />
+        <Areas />
         <YourSpace />
       </div>
     </Page>
   )
 }
-
-/* ------------------------------------------------------------ seu espaço */

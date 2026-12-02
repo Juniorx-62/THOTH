@@ -71,6 +71,41 @@ try {
     if (current !== indexText) errors.push('src/catalog/catalog-index.json está desatualizado em relação aos registries: rode npm run catalog:index')
   }
 
+  // Mapa de carregamento por peça (src/catalog/piece-map.json): qual arquivo e qual export guardam cada
+  // componente e cada animação, para a página de uma peça baixar só ela (src/catalog/lazy-pieces.ts).
+  // Peças definidas dentro dos registries ficam de fora: caem no carregamento completo.
+  const { readdirSync } = await import('node:fs')
+  const pieceMap = { components: {}, animations: {} }
+  const scan = async (dir, suffix, kind, isPiece) => {
+    const base = join(ROOT, 'src/catalog', dir)
+    const files = readdirSync(base, { recursive: true, withFileTypes: true })
+      .filter((f) => f.isFile() && f.name.endsWith(suffix))
+      .map((f) => join(f.parentPath ?? f.path, f.name).split('\\').join('/'))
+      .sort()
+    for (const abs of files) {
+      const rel = abs.slice(abs.indexOf('/src/catalog/') + '/src/catalog/'.length)
+      const mod = await vite.ssrLoadModule('/src/catalog/' + rel)
+      for (const [name, value] of Object.entries(mod)) {
+        if (value && typeof value === 'object' && typeof value.id === 'string' && isPiece(value)) {
+          const key = rel.slice(dir.length + 1).replace(/\.tsx?$/, '')
+          pieceMap[kind][value.id] = [key, name]
+        }
+      }
+    }
+  }
+  await scan('components', 'definition.tsx', 'components', (v) => 'Preview' in v)
+  await scan('animations/definitions', '.tsx', 'animations', (v) => 'Demo' in v)
+  const sortObj = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)))
+  const pieceMapText = `${JSON.stringify({ components: sortObj(pieceMap.components), animations: sortObj(pieceMap.animations) }, null, 1)}\n`
+  const pieceMapPath = join(ROOT, 'src/catalog/piece-map.json')
+  if (process.argv.includes('--write')) {
+    writeFileSync(pieceMapPath, pieceMapText)
+    console.log('Mapa de peças gravado em src/catalog/piece-map.json.')
+  } else {
+    const current = existsSync(pieceMapPath) ? readFileSync(pieceMapPath, 'utf8').split('\r\n').join('\n') : ''
+    if (current !== pieceMapText) errors.push('src/catalog/piece-map.json está desatualizado: rode npm run catalog:index')
+  }
+
   const lists = {
     componente: catalog.components,
     'item do Kit HTML': catalog.kit,

@@ -26,12 +26,15 @@ export const ComponentCard = memo(function ComponentCard({
   eager = false,
   hidden,
   className,
+  tech,
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   def: ComponentDefinition<any>
   eager?: boolean
   hidden?: boolean
   className?: string
+  /** Rótulo de tecnologia ("React") para listas que misturam React e HTML. */
+  tech?: string
 }) {
   const category = findComponentCategory(def.category)
   const stage = useMemo(() => {
@@ -62,7 +65,6 @@ export const ComponentCard = memo(function ComponentCard({
               <Link
                 to="/components/$componentId"
                 params={{ componentId: def.id }}
-                title={`${def.name}: ${def.description}`}
                 className="outline-none after:absolute after:inset-0"
               >
                 {def.name}
@@ -76,7 +78,7 @@ export const ComponentCard = memo(function ComponentCard({
           <p className="line-clamp-2 min-h-10 text-sm text-fg-muted">{def.description}</p>
           {/* The category name only when it adds something: "Abas" in the Abas category says it twice. */}
           <span className="mt-auto flex min-h-5.5 items-center gap-2 pt-1.5">
-            <span className="text-xs text-fg-subtle">{category && category.name !== def.name ? category.name : null}</span>
+            <span className="text-xs text-fg-subtle">{[tech, category && category.name !== def.name ? category.name : null].filter(Boolean).join(' · ') || null}</span>
             <PieceStatusBadge id={def.id} compact />
           </span>
         </div>

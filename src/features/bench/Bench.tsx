@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactElement } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Add01Icon, Cursor01Icon, Delete02Icon, HandGrabIcon, Layers01Icon, SlidersHorizontalIcon, ZoomInIcon, ZoomOutIcon } from '@hugeicons/core-free-icons'
-import { catalog, getComponent } from '~/catalog'
+import { Add01Icon, Cursor01Icon, Delete02Icon, HandGrabIcon, Layers01Icon, SlidersHorizontalIcon, ZipIcon, ZoomInIcon, ZoomOutIcon } from '@hugeicons/core-free-icons'
+import { components, getComponent } from '~/catalog/components-catalog'
 import { findComponentCategory } from '~/catalog/categories'
 import { DropdownMenu, EmptyState, Tooltip } from '~/components/ui'
 import { benchStore, clearBench, MAX_ITEMS, toggleBenchLock, useBench } from '~/data/stores/bench'
@@ -112,7 +112,7 @@ function Picker({ onPick, onClose }: { onPick: (id: string) => void; onClose: ()
   const [q, setQ] = useState('')
   const list = useMemo(() => {
     const term = q.trim().toLowerCase()
-    return catalog.components.filter((c) => !term || c.name.toLowerCase().includes(term) || c.id.includes(term) || c.tags.some((t) => t.toLowerCase().includes(term))).slice(0, 40)
+    return components.filter((c) => !term || c.name.toLowerCase().includes(term) || c.id.includes(term) || c.tags.some((t) => t.toLowerCase().includes(term))).slice(0, 40)
   }, [q])
   return (
     <div
@@ -180,6 +180,7 @@ export function Bench() {
   const [adding, setAdding] = useState(false)
   const [note, setNote] = useState('')
   const [confirmClear, setConfirmClear] = useState(false)
+  const [exporting, setExporting] = useState(false)
   const [layersOpen, setLayersOpen] = useState(true)
   const [propsOpen, setPropsOpen] = useState(true)
   const [sheet, setSheet] = useState<Sheet>(null)
@@ -749,6 +750,25 @@ export function Bench() {
           <button type="button" className={headBtn} aria-pressed={propsShown} aria-label="Propriedades" title="Propriedades" onClick={toggleProps}>
             <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
             <span className="max-sm:hidden">Propriedades</span>
+          </button>
+          <button
+            type="button"
+            className={headBtn}
+            disabled={items.length === 0 || exporting}
+            aria-label="Baixar as peças da bancada como um projeto"
+            title="Baixa um projeto React só, com o código e o exemplo de cada peça da bancada"
+            onClick={() => {
+              setExporting(true)
+              announce('Montando o projeto…')
+              void import('~/features/export/bench-project')
+                .then((m) => m.downloadBenchProject(items.map((i) => i.id)))
+                .then((p) => announce(p.skipped.length ? `Projeto baixado. Ficaram de fora: ${p.skipped.join('; ')}.` : 'Projeto baixado.'))
+                .catch(() => announce('Não foi possível montar o projeto. Tente de novo.'))
+                .finally(() => setExporting(false))
+            }}
+          >
+            <HugeiconsIcon icon={ZipIcon} className="size-4" aria-hidden />
+            <span className="max-sm:hidden">{exporting ? 'Montando…' : 'Baixar projeto'}</span>
           </button>
           <button
             type="button"

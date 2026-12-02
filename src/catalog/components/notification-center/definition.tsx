@@ -13,7 +13,7 @@ const sample: AppNotification[] = [
   {
     id: 'comentario',
     kind: 'comment',
-    actor: { name: 'Juliana Ribeiro', avatar: '/fotos/pessoas/juliana.webp' },
+    actor: { name: 'Juliana Ribeiro', avatar: '/fotos/pessoas/eduarda.webp' },
     action: 'comentou em',
     target: 'Painel de vendas 2.0',
     content: 'Gostei muito dessa abordagem. Acho que é a melhor saída para a sincronização dos documentos.',
@@ -152,7 +152,7 @@ export const notificationCenterDefinition = defineComponent<NotificationDemoProp
     { name: 'Tudo lido', props: { presentation: 'card', data: 'read' } },
     { name: 'Vazio', props: { presentation: 'card', data: 'empty' } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: (p) => <NotificationDemo key={`${p.presentation}-${p.data}`} {...p} />,
   usage: (p) =>
     `import { useState } from 'react'\nimport { ${p.presentation === 'bell' ? 'NotificationBell' : 'NotificationCenter'}, type AppNotification } from './NotificationCenter'\n\n` +

@@ -55,8 +55,8 @@ export function ActionNode({ title, description, status, selected = false, onSel
             )}
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-sm font-medium text-fg">{title}</span>
-            {description && <span className="block truncate text-xs text-fg-muted">{description}</span>}
+            <span title={title} className="block line-clamp-2 text-sm font-medium text-fg [overflow-wrap:anywhere]">{title}</span>
+            {description && <span title={description} className="block line-clamp-2 text-xs text-fg-muted [overflow-wrap:anywhere]">{description}</span>}
             <span id={`${id}-s`} className={cx('mt-0.5 flex items-center gap-1.5 text-xs font-medium', s.text)}>
               <span aria-hidden className={cx('size-1.5 rounded-full', s.dot)} />
               {off ? 'Desligado' : s.label}

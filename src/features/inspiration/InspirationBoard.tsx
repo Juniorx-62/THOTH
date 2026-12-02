@@ -63,6 +63,13 @@ export function InspirationBoard() {
     for (const r of items) for (const t of r.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR')).map(([t]) => ({ id: t, name: t }))
   }, [items])
+  const sources = useMemo(
+    () => [
+      { id: 'thoth', name: 'Seleção do THOTH', description: 'Referências de exemplo que já vêm com o THOTH. Dá para removê-las em Configurações.' },
+      { id: 'mine', name: 'Minhas', description: 'As referências que você salvou.' },
+    ],
+    [],
+  )
   const config = useMemo<BrowseConfig<Reference>>(
     () => ({
       items,
@@ -72,6 +79,8 @@ export function InspirationBoard() {
       sorts,
       facets: [
         { param: 'category', label: 'Categoria', allLabel: 'Todas', select: 'single', options: categories, of: (r) => r.category },
+        // As de exemplo (seeded) são uma seleção do THOTH; as da pessoa são as que ela salvou.
+        { param: 'source', label: 'Origem', allLabel: 'Todas', select: 'single', options: sources, of: (r) => (r.seeded ? 'thoth' : 'mine') },
         { param: 'tag', label: 'Etiquetas', select: 'multiple', limit: 12, options: tags, of: (r) => r.tags },
       ],
       fields: (r) => [
@@ -82,7 +91,7 @@ export function InspirationBoard() {
         { value: `${r.description} ${r.notes}`, weight: 1 },
       ],
     }),
-    [items, categories, tags],
+    [items, categories, tags, sources],
   )
   const browse = useBrowse(config, search, (patch, { replace }) =>
     navigate({ search: (s) => ({ ...s, ...(patch as Partial<typeof s>) }), replace, resetScroll: false }),

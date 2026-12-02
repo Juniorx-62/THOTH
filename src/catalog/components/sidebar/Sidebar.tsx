@@ -335,7 +335,7 @@ export function Sidebar({
             {...tipProps(item.label)}
           >
             {icon(item.icon, false)}
-            <span className={cx('min-w-0 flex-1 truncate', rail && 'sr-only')}>{item.label}</span>
+            <span title={item.label} className={cx('min-w-0 flex-1 truncate', rail && 'sr-only')}>{item.label}</span>
             {badge(item, rail)}
             {!rail && (
               <HugeiconsIcon icon={ArrowRight01Icon}

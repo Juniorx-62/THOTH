@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'motion/react'
+import { DataState, type DataStatus } from '../_shared/data-state'
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(' ')
 
@@ -26,6 +27,10 @@ export interface BarChartProps {
   goalLabel?: string
   /** Add a Chart / Table switch; the table is the same data, readable and copyable. */
   tableToggle?: boolean
+  /** Estado dos dados: `loading`, `empty` e `error` trocam o gráfico por um aviso do mesmo tamanho. */
+  status?: DataStatus
+  /** No estado `error`, mostra o botão "Tentar de novo". */
+  onRetry?: () => void
   className?: string
 }
 
@@ -68,6 +73,8 @@ export function BarChart({
   goal,
   goalLabel = 'Meta',
   tableToggle = false,
+  status = 'ready',
+  onRetry,
   className,
 }: BarChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>()
@@ -84,6 +91,8 @@ export function BarChart({
   const h = Math.max(0, height - pad.top - pad.bottom)
   const band = (vertical ? w : h) / Math.max(1, data.length)
   const barSize = Math.max(2, band * 0.62)
+
+  if (status !== 'ready') return <DataState status={status} height={height} label={title} onRetry={onRetry} className={className} />
 
   return (
     <figure ref={ref} className={cx('relative m-0 w-full', className)} aria-labelledby={titleId}>
@@ -173,17 +182,6 @@ export function BarChart({
                   >
                     {d.label}
                   </text>
-                  {(showValues || hover === i) && (
-                    <text
-                      x={vertical ? offset + barSize / 2 : size + 6}
-                      y={vertical ? h - size - 6 : offset + barSize / 2}
-                      textAnchor={vertical ? 'middle' : 'start'}
-                      dominantBaseline={vertical ? 'auto' : 'middle'}
-                      className="fill-fg font-mono text-3xs font-medium"
-                    >
-                      {formatValue(d.value)}
-                    </text>
-                  )}
                 </g>
               )
             })}
@@ -196,6 +194,24 @@ export function BarChart({
                   <line y1={0} y2={h} x1={pos} x2={pos} className="pointer-events-none stroke-fg" strokeWidth={1.5} strokeDasharray="5 4" />
                 )
               })()}
+            {(showValues || hover !== null) &&
+              data.map((d, i) => {
+                if (!showValues && hover !== i) return null
+                const size = (d.value / max) * (vertical ? h : w)
+                const offset = i * band + (band - barSize) / 2
+                return (
+                  <text
+                    key={`v-${i}`}
+                    x={vertical ? offset + barSize / 2 : size + 6}
+                    y={vertical ? h - size - 6 : offset + barSize / 2}
+                    textAnchor={vertical ? 'middle' : 'start'}
+                    dominantBaseline={vertical ? 'auto' : 'middle'}
+                    className="pointer-events-none fill-fg font-mono text-3xs font-medium [paint-order:stroke] stroke-background stroke-[3px]"
+                  >
+                    {formatValue(d.value)}
+                  </text>
+                )
+              })}
           </g>
         </svg>
       )}

@@ -7,7 +7,7 @@
  * screen…) that adds what that kind needs to be right.
  */
 import brandColors from '@brand/tokens/colors.css?raw'
-import { getAnimation, getComponent, getLayout } from '~/catalog'
+import { getAnimation, getComponent, getLayout } from './lookup'
 import { findAnimationCategory, findComponentCategory, type ComponentCategoryId } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { findKitGroup, getKitItem, loadKitDetail, type KitDetail, type KitGroupId, type KitItem } from '~/catalog/kit'
@@ -319,7 +319,7 @@ function tokenTable(code: string) {
   ]
 }
 
-/** --ac-* tokens of the Kit HTML CSS (light values; dark ones follow the theme). */
+/** --ac-* tokens of the Orthos UI CSS (light values; dark ones follow the theme). */
 function kitTokenTable(css: string, used: string) {
   const names = [...new Set([...used.matchAll(/var\(--(ac-[\w-]+)\)/g)].map((m) => m[1]))].filter((n) => /color|bg|surface|border|text|primary|accent|success|warning|danger|r$|r-|radius|shadow/.test(n))
   const rows = names
@@ -406,11 +406,11 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   let profile: Profile = 'display'
 
   if (kind === 'component') {
-    const def = getComponent(id)!
+    const def = (await getComponent(id))!
     // check:catalog guarantees every component's category exists in componentCategories.
     profile = COMPONENT_PROFILE[def.category as ComponentCategoryId] ?? 'display'
     const category = findComponentCategory(def.category)?.name ?? def.category
-    // The look to reproduce is this component's own, even when the HTML reference is a Kit HTML equivalent.
+    // The look to reproduce is this component's own, even when the HTML reference is a Orthos UI equivalent.
     const code = (isAvailable(bundle.react) ? bundle.react : reference)?.files.map((f) => f.code).join('\n') ?? ''
     title = `Implementar componente: ${def.name}${def.term ? ` (${def.term})` : ''}`
     objective = [
@@ -447,7 +447,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     objective = [
       item.description,
       '',
-      `Tipo: ${PROFILE_NAME[profile]}, do Kit HTML do THOTH (biblioteca Orthos UI, grupo “${findKitGroup(item.group)?.name ?? item.group}”). O resultado esperado é o mesmo componente, com o mesmo comportamento e acessibilidade.`,
+      `Tipo: ${PROFILE_NAME[profile]}, do Orthos UI do THOTH (grupo “${findKitGroup(item.group)?.name ?? item.group}”). O resultado esperado é o mesmo componente, com o mesmo comportamento e acessibilidade.`,
     ]
     visual = [
       'Tema claro por padrão, com escuro pelo sistema ou por data-theme="dark"; cantos de 8 a 18 px, bordas finas, sombras suaves e fonte Geist/Inter (ou a do sistema).',
@@ -466,7 +466,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   }
 
   if (kind === 'animation') {
-    const def = getAnimation(id)!
+    const def = (await getAnimation(id))!
     profile = 'motion'
     const p = params ?? def.defaults
     const easing = getEasing(p.easing)
@@ -501,7 +501,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   }
 
   if (kind === 'layout') {
-    const def = getLayout(id)!
+    const def = (await getLayout(id))!
     profile = 'screen'
     const code = (isAvailable(bundle.react) ? bundle.react : reference)?.files.map((f) => f.code).join('\n') ?? ''
     title = `Implementar tela: ${def.name}`

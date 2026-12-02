@@ -28,3 +28,5 @@ Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e 
 | [0022](0022-nome-em-portugues-e-termo-em-ingles.md) | Nome curto em português e termo em inglês em cada peça |
 | [0023](0023-sem-familias-de-animacoes.md) | Sem famílias: cada efeito é uma peça própria |
 | [0024](0024-organizacao-das-categorias.md) | Categorias reorganizadas e ordem explícita das peças (`order`) |
+| [0025](0025-biblioteca-unica-com-filtro-de-tecnologia.md) | Uma biblioteca só (React e HTML) com filtro de tecnologia, e o nome Orthos UI |
+| [0026](0026-suporte-offline-com-service-worker.md) | Suporte offline com um service worker simples |

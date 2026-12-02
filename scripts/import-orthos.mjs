@@ -170,7 +170,22 @@ const dataDir = join(root, 'src/catalog/kit/data')
 rmSync(dataDir, { recursive: true, force: true })
 mkdirSync(dataDir, { recursive: true })
 mkdirSync(pub, { recursive: true })
+const THOTH_CSS_PATCH = `/* THOTH: correção à parte da cópia do Orthos UI (reaplicada por scripts/import-orthos.mjs).
+   A coluna da tela de entrada era "auto": os campos, com largura própria, alargavam a caixa além da moldura no celular. */
+.ac-auth__form { grid-template-columns: minmax(0, 1fr); }
+.ac-auth__box { min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+.ac-auth [data-tpl-step]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+.ac-auth .ac-field, .ac-auth__row, .ac-auth .ac-otp { min-width: 0; }
+.ac-auth__box .ac-input { min-width: 0; max-width: 100%; }
+`
 copyFileSync(join(src, 'src/orthos.css'), join(pub, 'orthos.css'))
+// Correções do THOTH sobre a cópia fiel (a biblioteca original não é alterada).
+writeFileSync(
+  join(pub, 'orthos.css'),
+  readFileSync(join(pub, 'orthos.css'), 'utf8').trimEnd() +
+    `
+${THOTH_CSS_PATCH}`,
+)
 copyFileSync(join(src, 'src/orthos.js'), join(pub, 'orthos.js'))
 
 // Fotos, logos e créditos que as demos usam (o vídeo fica de fora: veja o cabeçalho).

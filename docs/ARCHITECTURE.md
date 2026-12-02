@@ -20,7 +20,7 @@
 
 Há duas fontes de dados, e elas não se misturam:
 
-1. **Catálogo** (`src/catalog`): conteúdo que é *código*. São componentes, Kit HTML, animações, modelos de tela e exemplos, versionados no repositório e organizados em *registries* tipados. Nada fica espalhado pelas páginas: as páginas que mostram prévias acessam o catálogo por `src/catalog/index.ts` (`getComponent`, `componentsInCategory`, `recentlyAdded` …); as que só precisam de nomes, descrições e contagens leem o [índice leve](#índice-leve-do-catálogo).
+1. **Catálogo** (`src/catalog`): conteúdo que é *código*. São componentes, Orthos UI, animações, modelos de tela e exemplos, versionados no repositório e organizados em *registries* tipados. Nada fica espalhado pelas páginas: as páginas que mostram prévias acessam o catálogo por `src/catalog/index.ts` (`getComponent`, `componentsInCategory`, `recentlyAdded` …); as que só precisam de nomes, descrições e contagens leem o [índice leve](#índice-leve-do-catálogo).
 2. **Dados do usuário** (`src/data`): favoritos, histórico, referências, imagens, snippets, token sets e preferências. Ficam persistidos localmente.
 
 ## Regras de dependência
@@ -119,7 +119,7 @@ TanStack Start, com file routes em `src/routes` (`routeTree.gen.ts` é gerado au
 | `__root.tsx` | — | Documento HTML, `<head>`, script de tema sem flash, `AppShell` |
 | `index.tsx` | `/` | Início: o que é o THOTH, como funciona, vitrine ao vivo e o espaço pessoal |
 | `components/index.tsx`, `components/$componentId.tsx` | `/components`, `/components/:id` | `?category=&q=` validados |
-| `kit/index.tsx`, `kit/$kitId.tsx` | `/kit`, `/kit/:id` | Kit HTML; `?group=&q=` |
+| `kit/index.tsx`, `kit/$kitId.tsx` | `/kit`, `/kit/:id` | Orthos UI; `?group=&q=` |
 | `playground/index.tsx`, `playground/$componentId.tsx` | `/playground` → redirect | Área de testes, aba Propriedades (as abas ficam em `features/code-playground/TestAreaModes.tsx`); `?props=` guarda as propriedades alteradas e `?w=&h=` o tamanho da prévia, então o link reabre a mesma configuração. O inspetor fica em `src/features/inspector/` |
 | `animations/index.tsx`, `animations/$animationId.tsx` | `/animations` | `?category=` |
 | `design-system.tsx` | `/design-system` | `?tab=colors\|typography\|spacing\|appearance` |
@@ -152,7 +152,7 @@ Os componentes do catálogo (`src/catalog/components/*/*.tsx`) são **o próprio
 
 `src/catalog/catalog-index.json` guarda nome, descrição, categoria, etiquetas e data de cada componente, animação, tela e exemplo, sem prévias nem código. Ele é **gerado** a partir dos registries (`npm run catalog:index`), e `npm run check:catalog` falha quando fica desatualizado. O menu lateral, a busca global, os `head` e os `loader` das rotas, os favoritos e o histórico leem esse índice (`src/catalog/catalog-index.ts`). Assim, páginas que não mostram prévias (Configurações, Inspirações, Favoritos, Sistema de design) baixam cerca de 68 KB em vez do catálogo inteiro (cerca de 1,3 MB).
 
-## Kit HTML
+## Orthos UI
 
 Componentes em HTML, CSS e JavaScript puro (biblioteca Orthos UI), trazidos por `scripts/import-orthos.mjs`:
 
@@ -172,7 +172,7 @@ A Área de testes e a página de cada componente têm um inspetor no estilo do D
 
 ## Exportação: React, HTML e Markdown para IA
 
-Cada componente, item do Kit HTML, animação e modelo de tela pode sair do THOTH em **React** ou em **HTML**, ou virar uma **especificação em Markdown** para uma IA implementar no projeto de destino. Tudo é montado sob demanda a partir do que o catálogo já tem; não há uma segunda cópia do código.
+Cada componente, item do Orthos UI, animação e modelo de tela pode sair do THOTH em **React** ou em **HTML**, ou virar uma **especificação em Markdown** para uma IA implementar no projeto de destino. Tudo é montado sob demanda a partir do que o catálogo já tem; não há uma segunda cópia do código.
 
 ```
 src/features/export/
@@ -182,7 +182,7 @@ src/features/export/
   graph.ts         segue os imports relativos dos arquivos do catálogo (fecho transitivo)
   theme.ts         thoth-theme.css: tokens + src/styles/catalog.css, para Tailwind 4
   project.ts       o projeto pronto em volta (Vite + React + TS, ou página HTML)
-  counterparts.ts  a única tabela feita à mão: componente React ↔ item do Kit HTML
+  counterparts.ts  a única tabela feita à mão: componente React ↔ item do Orthos UI
   markdown.ts      especificação para IA, com perfis por tipo de recurso
   check.ts         "Validar agora": roda a exportação no sandbox, como projeto limpo
   report.json      resultado de scripts/check-exports.mjs (gerado)
@@ -193,10 +193,10 @@ src/features/export/
 
 | Recurso | React | HTML |
 | --- | --- | --- |
-| Componente | Os arquivos reais com as pastas (`src/components/combobox/Combobox.tsx`, `src/components/_shared/floating.ts`), `thoth-theme.css`, "Como usar" com as propriedades atuais e o `App.tsx` de exemplo | O equivalente do Kit HTML, quando existe (`counterparts.ts`), marcado como **equivalente, não idêntico**; senão, indisponível com o motivo |
-| Item do Kit HTML | Invólucro: o mesmo HTML, CSS e JS montados pelo React e iniciados por `Orthos.init` | Nativo: HTML, CSS e JS isolados, página pronta e arquivo único |
+| Componente | Os arquivos reais com as pastas (`src/components/combobox/Combobox.tsx`, `src/components/_shared/floating.ts`), `thoth-theme.css`, "Como usar" com as propriedades atuais e o `App.tsx` de exemplo | O equivalente do Orthos UI, quando existe (`counterparts.ts`), marcado como **equivalente, não idêntico**; senão, indisponível com o motivo |
+| Item do Orthos UI | Invólucro: o mesmo HTML, CSS e JS montados pelo React e iniciados por `Orthos.init` | Nativo: HTML, CSS e JS isolados, página pronta e arquivo único |
 | Animação | Módulo completo; elemento `<motion.x>` vira componente com `children`; CSS com exemplo em JSX. Trechos que dependem do componente onde entram ficam indisponíveis (o trecho continua visível) | Só as animações em CSS (com a marcação de `html` na definição); as de Motion para React ficam indisponíveis |
-| Modelo de tela | A tela e todos os componentes que ela importa, o tema e o exemplo | A tela pronta do Kit HTML equivalente (painel, entrada, pagamento, preços, erro); senão, indisponível |
+| Modelo de tela | A tela e todos os componentes que ela importa, o tema e o exemplo | A tela pronta do Orthos UI equivalente (painel, entrada, pagamento, preços, erro); senão, indisponível |
 
 O `.zip` traz o projeto pronto para rodar (`package.json` com só as dependências declaradas, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/main.tsx`, `src/index.css` e as fotos de exemplo, baixadas do próprio THOTH). É o mesmo projeto que a validação compila.
 
@@ -206,7 +206,7 @@ Calculada pelo montador, nunca escrita à mão:
 
 | Classe | Quando |
 | --- | --- |
-| Portátil | Não precisa de nada além dos arquivos (Kit HTML, animações em CSS) |
+| Portátil | Não precisa de nada além dos arquivos (Orthos UI, animações em CSS) |
 | Portátil com dependências | Precisa dos pacotes npm e dos arquivos declarados (componentes React: Tailwind 4 + `thoth-theme.css`) |
 | Adaptável | Funciona, mas usa fotos de exemplo ou precisa de marcação/valores do projeto |
 | Não portátil | Algum import não tem arquivo (o grafo não achou); hoje nenhum recurso cai aqui |
@@ -217,7 +217,7 @@ Os componentes usam classes de token (`bg-surface`, `text-fg`, `h-control-md`, `
 
 ### Copiar prompt e a aba "Prompt para IA"
 
-Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Kit HTML, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`.
+Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Orthos UI, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`.
 
 `scripts/check-prompts.mjs` gera e confere o texto de todos os itens (seções obrigatórias, nenhum placeholder, nenhum caminho local); `--dump=pasta` grava os textos para leitura.
 

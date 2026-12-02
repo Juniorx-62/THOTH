@@ -5,7 +5,7 @@ import { cn } from '~/lib/utils'
 
 /**
  * How the lists name a gesture: the label of a badge and the hint in the
- * corner of a live preview. Shared by the animation and Kit HTML cards, so a
+ * corner of a live preview. Shared by the animation and Orthos UI cards, so a
  * demo that answers the mouse says it the same way in both.
  */
 export const gestureInfo: Record<Gesture, { icon: IconSvgElement; label: string; hint: string }> = {

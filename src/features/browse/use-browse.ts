@@ -5,7 +5,7 @@ import type { ItemKind } from '~/data/types'
 import { scoreMatch, type SearchField } from '~/lib/search'
 
 /*
- * One way to filter every list of THOTH (Componentes, Kit HTML, Animações,
+ * One way to filter every list of THOTH (Componentes, Orthos UI, Animações,
  * Inspirações): search, facets, favourites and an optional order, all kept in
  * the URL, so a filtered list can be shared, reloaded and reached again with
  * Voltar. Each page only describes its items; the behaviour is the same.
@@ -62,8 +62,11 @@ export interface BrowseConfig<T> {
   fields: (item: T) => SearchField[]
   /** What the list holds, for the texts around it. */
   noun: BrowseNoun
-  /** Favourites of this kind can be shown alone. */
-  favorites?: ItemKind
+  /**
+   * Favourites of this kind can be shown alone. Um mapa (tipo → prefixo) serve às listas que misturam
+   * tipos: o `key` do item leva o prefixo, para ids iguais de tipos diferentes não se confundirem.
+   */
+  favorites?: ItemKind | Partial<Record<ItemKind, string>>
   /** Orders offered for the list; the first is the default. While searching, the best matches come first. */
   sorts?: readonly BrowseSort<T>[]
 }
@@ -229,7 +232,11 @@ export function useBrowse<T>(config: BrowseConfig<T>, params: BrowseParams, setP
 
   const favs = useFavorites()
   const favIds = useMemo(
-    () => (favorites ? new Set(favs.data.items.filter((f) => f.kind === favorites).map((f) => f.id)) : null),
+    () => {
+      if (!favorites) return null
+      if (typeof favorites === 'string') return new Set(favs.data.items.filter((f) => f.kind === favorites).map((f) => f.id))
+      return new Set(favs.data.items.flatMap((f) => (favorites[f.kind] !== undefined ? [`${favorites[f.kind]}${f.id}`] : [])))
+    },
     [favs.data, favorites],
   )
   const favOnly = !!favorites && params.fav === 1

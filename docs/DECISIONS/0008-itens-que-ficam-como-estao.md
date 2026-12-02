@@ -10,3 +10,7 @@ Decisões tomadas ao fechar duas auditorias internas de novembro de 2026 (de arq
 | C3 · definições agrupadas nos primeiros lotes | Ficam até a próxima alteração da peça | Mover 27 definições não muda comportamento. Componentes novos têm o próprio `definition.tsx`, e não se criam mais arquivos de lote |
 | Q4 · arquivos grandes (`CodePlayground.tsx`, `overlay-engine.ts`) | Divididos na próxima alteração | Separar sem mudar comportamento pede testes de interface que hoje não existem; o risco não compensa sem uma mudança real ali |
 | S-24 · página inicial 2 a 6 px mais larga no celular | Aberto: depende de aparelho | No Chrome não há rolagem lateral; precisa de um iPhone para confirmar |
+
+## 2026-12-01
+- **Cartões de Menu de navegação, Menu lateral, Visão geral e peças parecidas na galeria de componentes** saem cortados com esmaecimento de borda: são telas de aplicativo inteiras, e encolhê-las até caber (abaixo de 0,4) deixa o texto ilegível. O corte com esmaecimento é o tratamento padrão do `FitStage` para peças grandes.
+

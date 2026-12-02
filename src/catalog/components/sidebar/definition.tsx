@@ -180,8 +180,8 @@ function SidebarDemo({ collapsed, badges, nested, groupLabels, narrow, menuOpen 
                   ['Beatriz Santos', 'aprovou o orçamento de novembro', 'há 1 h'],
                   ['Carlos Pereira', 'comentou em Página de preços', 'ontem'],
                 ].map(([who, what, when]) => (
-                  <li key={who} className="flex items-center gap-3 px-3 py-2.5 text-sm">
-                    <span className="min-w-0 flex-1 truncate text-fg-muted">
+                  <li key={who} className="flex items-start gap-3 px-3 py-2.5 text-sm">
+                    <span className="min-w-0 flex-1 text-fg-muted">
                       <span className="font-medium text-fg">{who}</span> {what}
                     </span>
                     <span className="shrink-0 text-xs text-fg-subtle">{when}</span>

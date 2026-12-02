@@ -97,7 +97,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
           {value.map((v) => {
             const o = byValue.get(v)
             return (
-              <li key={v} className="flex h-6 items-center gap-1 rounded-md bg-muted pr-0.5 pl-1.5 text-xs text-fg">
+              <li key={v} className="flex h-6 pointer-coarse:h-9 items-center gap-1 rounded-md bg-muted pr-0.5 pl-1.5 text-xs text-fg">
                 {o?.media && <span aria-hidden className="-ml-1 flex [&>*]:size-4">{o.media}</span>}
                 {o?.label ?? v}
                 <button
@@ -107,7 +107,7 @@ export function TagInput({ label, value, onValueChange, options = [], allowCusto
                     remove(v)
                   }}
                   aria-label={`Remover ${o?.label ?? v}`}
-                  className="grid size-4 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg"
+                  className="grid size-6 pointer-coarse:size-9 place-items-center rounded text-fg-subtle hover:bg-border-strong hover:text-fg"
                 >
                   <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
                 </button>

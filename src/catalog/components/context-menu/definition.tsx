@@ -331,7 +331,7 @@ export const bannerQueueDefinition = defineComponent<BannerDemoProps>({
     { name: 'Textos longos', props: { longText: true, autoRotate: true } },
     { name: 'Fila com setas e textos longos', props: { longText: true } },
   ],
-  layout: 'fill',
+  layout: 'center',
   Preview: (p) => <BannerDemo key={`${p.amount}-${p.longText}`} {...p} />,
   usage: (p) =>
     `import { BannerQueue } from './BannerQueue'\n\n` +

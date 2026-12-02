@@ -29,7 +29,7 @@ const initials = (name: string) =>
     .map((p) => p[0]!.toUpperCase())
     .join('')
 
-const tones = ['bg-primary/20 text-primary-emphasis', 'bg-secondary/20 text-fg', 'bg-accent/25 text-fg', 'bg-muted text-fg']
+const tones = ['bg-primary/20 text-primary-emphasis', 'bg-chart-3/25 text-fg', 'bg-accent/25 text-fg', 'bg-muted text-fg']
 
 /**
  * Compact bar for a voice call: stacked avatars (a ring marks who is speaking), a mute
@@ -60,7 +60,7 @@ export function HuddleBar({ title, participants, muted, onMutedChange, onLeave, 
         {extra > 0 && <span className="relative grid size-9 place-items-center rounded-full border-2 border-surface bg-muted text-xs font-semibold text-fg-muted">+{extra}</span>}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-fg">{title}</p>
+        <p title={title} className="truncate text-sm font-medium text-fg">{title}</p>
         <p className="truncate text-xs text-fg-subtle" aria-live="polite">
           {talking.length ? `${talking.join(', ')} ${talking.length === 1 ? 'está falando' : 'estão falando'}` : `${participants.length} ${participants.length === 1 ? 'pessoa' : 'pessoas'} na chamada`}
         </p>

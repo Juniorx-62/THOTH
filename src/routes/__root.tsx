@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { HeadContent, Outlet, ScriptOnce, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { colors } from '@brand/tokens/source'
 import { AppShell } from '~/components/app/AppShell'
 import { PreferencesProvider, themeBootScript } from '~/components/app/preferences'
@@ -42,6 +42,10 @@ export const Route = createRootRoute({
 })
 
 function RootLayout() {
+  // Suporte offline (ADR 0026): só em produção, para o servidor de desenvolvimento não ser interceptado.
+  useEffect(() => {
+    if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js').catch(() => {})
+  }, [])
   // The full-window site preview (opened in a new tab) is the site alone: no sidebar, no header.
   const bare = useLocation({ select: (l) => l.pathname === '/studio/ver' })
   if (bare) {

@@ -40,7 +40,7 @@ export interface BannerQueueProps {
 const priority: Record<BannerTone, number> = { critical: 0, warning: 1, maintenance: 2, info: 3 }
 
 const tones: Record<BannerTone, { bar: string; icon: ReactNode; label: string }> = {
-  critical: { bar: 'bg-error text-white', icon: <HugeiconsIcon icon={AlertCircleIcon} aria-hidden />, label: 'Crítico' },
+  critical: { bar: 'bg-[color-mix(in_oklab,var(--color-error)_72%,black)] text-white', icon: <HugeiconsIcon icon={AlertCircleIcon} aria-hidden />, label: 'Crítico' },
   warning: { bar: 'bg-warning text-black', icon: <HugeiconsIcon icon={Alert02Icon} aria-hidden />, label: 'Atenção' },
   maintenance: { bar: 'bg-fg text-background', icon: <HugeiconsIcon icon={Wrench01Icon} aria-hidden />, label: 'Manutenção' },
   info: { bar: 'bg-primary text-primary-fg', icon: <HugeiconsIcon icon={InformationCircleIcon} aria-hidden />, label: 'Aviso' },
@@ -157,13 +157,13 @@ export function BannerQueue({ banners, onDismiss, autoRotate = false, showTimer 
         role={o.role}
         aria-hidden={o.ghost || undefined}
         inert={o.ghost || undefined}
-        className={cx('relative flex min-h-10 items-center gap-2 px-3 text-sm', t.bar, o.ghost && 'invisible', o.turn && 'animate-fade-in', rotating && 'col-start-1 row-start-1')}
+        className={cx('relative flex min-h-10 items-center gap-2 px-3 text-sm @max-sm:flex-wrap', t.bar, o.ghost && 'invisible', o.turn && 'animate-fade-in', rotating && 'col-start-1 row-start-1')}
       >
         <span aria-hidden className="inline-flex [&_svg]:size-4">
           {t.icon}
         </span>
         <span className="sr-only">{t.label}: </span>
-        <span className="min-w-0 flex-1 py-2">
+        <span className="min-w-0 flex-1 py-2 @max-sm:basis-[calc(100%-2rem)]">
           {b.short ? (
             <>
               <span className="@max-lg:hidden">{b.message}</span>

@@ -268,14 +268,16 @@ export const strokeText = defineAnimation({
   font-weight: 700;
   letter-spacing: -0.03em;
   fill: var(--color-fg, #F6F6F0);
-  fill-opacity: 0;
+  /* Estado de repouso = título pronto; o começo do desenho vem do @keyframes (assim a miniatura parada não fica vazia). */
+  fill-opacity: 1;
   stroke: var(--color-primary-emphasis, #6F8CF0);
   stroke-width: ${p.width}px;
   stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
+  stroke-dashoffset: 0;
   animation: stroke-draw ${p.duration}ms ${cssEasing(p.easing)} ${p.delay}ms both;
 }
 @keyframes stroke-draw {
+  from { stroke-dashoffset: 1200; fill-opacity: 0; }
   70% { stroke-dashoffset: 0; fill-opacity: 0; }
   100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }

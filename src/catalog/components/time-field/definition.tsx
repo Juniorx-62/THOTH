@@ -15,7 +15,7 @@ interface TimeDemoProps {
 function TimeDemo({ value, hourCycle, minuteStep, withSeconds, limits, required, disabled }: TimeDemoProps) {
   const [time, setTime] = useSyncedState<string | null>(value || null)
   return (
-    <div className="flex w-[min(300px,100%)] flex-col gap-3">
+    <div className="flex w-fit min-w-[min(260px,100%)] max-w-full flex-col gap-3">
       <TimeField
         label="Horário de chegada"
         value={time}

@@ -47,7 +47,7 @@ const groups = ['Cabelo', 'Unhas', 'Rosto'] as const
 const pros = [
   { id: 'carla', name: 'Carla Mendes', photo: '/fotos/pessoas/carla.webp', role: 'Cabeleireira', rating: '4,9', reviews: 212, does: ['corte-fem', 'escova', 'coloracao'] },
   { id: 'rafael', name: 'Rafael Lima', photo: '/fotos/pessoas/rafael.webp', role: 'Barbeiro e cabeleireiro', rating: '4,8', reviews: 154, does: ['corte-masc', 'corte-fem', 'escova'] },
-  { id: 'juliana', name: 'Juliana Costa', photo: '/fotos/pessoas/juliana.webp', role: 'Manicure e designer de sobrancelhas', rating: '5,0', reviews: 98, does: ['manicure', 'pedicure', 'sobrancelha'] },
+  { id: 'juliana', name: 'Juliana Costa', photo: '/fotos/pessoas/eduarda.webp', role: 'Manicure e designer de sobrancelhas', rating: '5,0', reviews: 98, does: ['manicure', 'pedicure', 'sobrancelha'] },
   { id: 'beatriz', name: 'Beatriz Santos', photo: '/fotos/pessoas/beatriz.webp', role: 'Colorista', rating: '4,9', reviews: 76, does: ['coloracao', 'escova'] },
 ]
 const ANY = 'any'

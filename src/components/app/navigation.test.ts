@@ -44,7 +44,7 @@ test('a trilha de cada página diz o grupo em que o menu a colocou', () => {
       }
     }
   }
-  assert.ok(checked >= 10, `só ${checked} páginas conferidas: o teste não está achando as rotas`)
+  assert.ok(checked >= 9, `só ${checked} páginas conferidas: o teste não está achando as rotas`)
 })
 
 test('o menu tem os quatro grupos por intenção e as Configurações ficam à parte', () => {

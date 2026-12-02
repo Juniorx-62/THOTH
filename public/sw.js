@@ -23,15 +23,17 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
   // O desenvolvimento e o próprio service worker ficam de fora.
+  // Vídeo e áudio chegam em pedaços (Range/206), que o cache não aceita: deixa o navegador cuidar disso.
+  if (req.headers.has('range')) return
   if (url.pathname === '/sw.js' || url.pathname.startsWith('/@') || url.pathname.startsWith('/src/') || url.pathname.startsWith('/node_modules/')) return
 
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res.status === 200) {
             const copy = res.clone()
-            caches.open(VERSION).then((c) => c.put(req, copy))
+            caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {})
           }
           return res
         })
@@ -45,10 +47,10 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(req)
       const network = fetch(req)
         .then((res) => {
-          if (res.ok) cache.put(req, res.clone())
+          if (res.status === 200) cache.put(req, res.clone()).catch(() => {})
           return res
         })
-        .catch(() => cached)
+        .catch(() => cached || Response.error())
       return cached || network
     }),
   )

@@ -155,7 +155,7 @@ export function ActionBar({
       'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-150',
       'focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40',
       '[&_svg]:size-4 [&_svg]:shrink-0',
-      danger ? 'text-error hover:bg-error/12' : 'text-fg hover:bg-muted',
+      danger ? 'text-[color-mix(in_oklab,var(--color-error)_82%,var(--color-fg))] hover:bg-error/12' : 'text-fg hover:bg-muted',
     )
 
   return (

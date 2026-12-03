@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode, createContext, useContext, type ComponentProps } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { PauseIcon, PlayIcon } from '@hugeicons/core-free-icons'
 import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotionConfig, useTransform, type MotionValue } from 'motion/react'
@@ -435,4 +435,12 @@ export function ProgressLine({ progress, className }: { progress: MotionValue<nu
       <motion.span className="block h-full origin-left bg-primary" style={{ scaleX: progress }} />
     </span>
   )
+}
+
+/** Nível do título principal da tela: `h1` no seu projeto; a prévia do laboratório, que já tem o próprio `h1`, pede `h2`. */
+export const ScreenTitleLevel = createContext<'h1' | 'h2'>('h1')
+
+export function ScreenTitle(props: ComponentProps<'h1'>) {
+  const Tag = useContext(ScreenTitleLevel)
+  return <Tag {...props} />
 }

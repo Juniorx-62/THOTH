@@ -21,7 +21,7 @@ import { TextField } from '../../components/input/Input'
 import { OtpInput } from '../../components/otp-input/OtpInput'
 import { PasswordField, defaultRules } from '../../components/password-field/PasswordField'
 import { RadioGroup } from '../../components/radio-group/RadioGroup'
-import { BrandMark, Marquee, PauseButton, SectionVariants, cx } from '../sections'
+import { BrandMark, Marquee, PauseButton, SectionVariants, cx, ScreenTitle } from '../sections'
 
 /* Dados de exemplo (fictícios): a conta, a senha e o código da demonstração. */
 const BRAND = 'Pauta'
@@ -242,9 +242,9 @@ export function AuthPassword() {
             : ''
 
   const title = (text: ReactNode) => (
-    <h1 ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
+    <ScreenTitle ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
       {text}
-    </h1>
+    </ScreenTitle>
   )
 
   return (
@@ -548,9 +548,9 @@ export function AuthSignup() {
             <div className="flex flex-col gap-5">
               <IconTile icon={MailOpen01Icon} />
               <div className="flex flex-col gap-1.5">
-                <h1 ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
+                <ScreenTitle ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
                   Confirme o seu e-mail
-                </h1>
+                </ScreenTitle>
                 <p className="text-sm text-fg-muted">
                   Enviamos um link para <strong className="font-medium break-all text-fg">{email.trim()}</strong>. Abra o e-mail e toque em Confirmar e-mail para ativar a
                   conta.
@@ -581,9 +581,9 @@ export function AuthSignup() {
           ) : (
             <>
               <div className="flex flex-col gap-1.5">
-                <h1 ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
+                <ScreenTitle ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
                   Crie a sua conta
-                </h1>
+                </ScreenTitle>
                 <p className="text-sm text-fg-muted">14 dias grátis, sem cartão de crédito. Leva menos de um minuto.</p>
               </div>
               <form noValidate onSubmit={submit} className="flex flex-col gap-4">
@@ -757,9 +757,9 @@ export function AuthCode() {
           <div className="flex flex-col gap-5">
             <IconTile icon={CheckmarkCircle02Icon} tone="success" />
             <div className="flex flex-col gap-1.5">
-              <h1 ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
+              <ScreenTitle ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
                 Código confirmado
-              </h1>
+              </ScreenTitle>
               <p className="text-sm text-fg-muted">Pronto, você entrou na {BRAND}. Este aparelho fica confirmado por 30 dias e não vai pedir o código de novo.</p>
             </div>
             <Button variant="secondary" leftIcon={<HugeiconsIcon icon={Logout01Icon} aria-hidden />} onClick={restart}>
@@ -771,9 +771,9 @@ export function AuthCode() {
             <div className="flex flex-col gap-3">
               <IconTile icon={channel === 'email' ? Mail01Icon : SmsCodeIcon} />
               <div className="flex flex-col gap-1.5">
-                <h1 ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
+                <ScreenTitle ref={heading.ref} id={`${base}-title`} tabIndex={-1} className={titleClass}>
                   Digite o código de verificação
-                </h1>
+                </ScreenTitle>
                 <p className="text-sm text-fg-muted">
                   Enviamos um código de 6 dígitos para <strong className="font-medium text-fg">{destination(channel)}</strong>. Ele vale por 10 minutos.
                 </p>

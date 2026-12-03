@@ -1,4 +1,4 @@
-import { useMemo, useRef, type ComponentType, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, type ComponentType, type CSSProperties } from 'react'
 import { useIsoLayoutEffect } from '~/lib/use-iso-layout-effect'
 import type { PreviewTheme, PreviewViewport } from '~/components/preview/PreviewCanvas'
 import { cn } from '~/lib/utils'
@@ -57,6 +57,17 @@ export function LayoutFrame({
     ro.observe(box)
     return () => ro.disconnect()
   }, [width])
+
+  // A página já tem o seu título principal: para o leitor de tela, o `h1` da tela de exemplo é nível 2.
+  useEffect(() => {
+    const screen = frame.current
+    if (!screen) return
+    const demote = () => screen.querySelectorAll('h1:not([aria-level])').forEach((h) => h.setAttribute('aria-level', '2'))
+    demote()
+    const mo = new MutationObserver(demote)
+    mo.observe(screen, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [])
 
   // Same element on every render: React skips the whole screen when only the frame updates.
   const screen = useMemo(() => <Component />, [Component])

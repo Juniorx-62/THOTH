@@ -376,6 +376,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
   if (!draft || !file) {
     return (
       <div className="flex flex-1 items-center justify-center p-10">
+        {/* O projeto só abre no navegador: o título da página já vem no HTML do servidor. */}
+        <h1 className="sr-only">Área de testes: editor de código</h1>
         <Spinner variant="stylus" size="lg" label="Carregando o editor" />
       </div>
     )

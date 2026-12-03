@@ -16,7 +16,7 @@ import { useAnimationFrame, useInView, useReducedMotionConfig } from 'motion/rea
 import { Button } from '../../components/button/Button'
 import { EmptyState } from '../../components/empty-state/EmptyState'
 import { Field, Input, Textarea } from '../../components/input/Input'
-import { BrandMark, PauseButton, SectionVariants, cx } from '../sections'
+import { BrandMark, PauseButton, SectionVariants, cx, ScreenTitle } from '../sections'
 
 /* Dados de exemplo (fictícios): o site da Nota Leve e o endereço que não existe. */
 const BRAND = 'Nota Leve'
@@ -176,9 +176,9 @@ export function NotFoundSearch() {
         </div>
         <div className="flex flex-col items-center gap-3">
           <span className="inscription text-fg-subtle">Erro 404 · página não encontrada</span>
-          <h1 id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
+          <ScreenTitle id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
             Esta página saiu do radar
-          </h1>
+          </ScreenTitle>
           <p className="max-w-lg text-base text-fg-muted">
             O endereço <code className="rounded-sm bg-muted px-1 text-sm break-all text-fg">{BROKEN}</code> não existe ou mudou de lugar. Busque no site ou escolha um caminho abaixo.
           </p>
@@ -412,9 +412,9 @@ export function NotFoundTerminal() {
         <div className="flex flex-col gap-3">
           <BrandMark name={BRAND} />
           <span className="inscription text-fg-subtle">Erro 404</span>
-          <h1 id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
+          <ScreenTitle id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
             Este caminho não leva a lugar nenhum
-          </h1>
+          </ScreenTitle>
           <p className="text-base text-fg-muted">
             O endereço <code className="rounded-sm bg-muted px-1 text-sm break-all text-fg">{BROKEN}</code> não existe. Use o terminal para voltar ao site ou toque num dos
             atalhos.
@@ -632,9 +632,9 @@ export function NotFoundCards() {
               404
             </text>
           </svg>
-          <h1 id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
+          <ScreenTitle id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
             Esta página não existe mais
-          </h1>
+          </ScreenTitle>
           <p className="max-w-xl text-base text-fg-muted">
             O link <code className="rounded-sm bg-muted px-1 text-sm break-all text-fg">{BROKEN}</code> pode ter mudado ou estar com um erro de digitação. Escolha para onde ir:
           </p>

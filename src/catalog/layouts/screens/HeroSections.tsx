@@ -21,7 +21,7 @@ import { Field, Input } from '../../components/input/Input'
 import { NumberField } from '../../components/number-field/NumberField'
 import { Rating } from '../../components/rating/Rating'
 import { SegmentedControl } from '../../components/segmented/SegmentedControl'
-import { BrandMark, PauseButton, ProgressLine, SectionVariants, brl, cx, useAutoplay } from '../sections'
+import { BrandMark, PauseButton, ProgressLine, SectionVariants, brl, cx, useAutoplay, ScreenTitle } from '../sections'
 
 /* Dados de exemplo (fictícios). O "hoje" da demo é fixo: 21/11/2026, nunca new Date() na renderização. */
 const TODAY = new Date(2026, 10, 21)
@@ -212,9 +212,9 @@ export function HeroProductWindow() {
               <span className="rounded-full bg-primary/14 px-2 py-0.5 text-2xs font-medium text-primary-emphasis">Novo</span>
               Relatórios de horas por cliente
             </span>
-            <h1 id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
+            <ScreenTitle id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
               Os projetos da sua agência num lugar só, do briefing à fatura
-            </h1>
+            </ScreenTitle>
             <p className="max-w-lg text-base text-fg-muted">
               Prazos, horas e custos de cada cliente sempre à vista. A equipe sabe o que fazer hoje, e você sabe quanto cada projeto rende.
             </p>
@@ -386,7 +386,7 @@ export function HeroFlipWord() {
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-construction opacity-60 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 pt-12 pb-14 text-center @3xl:pt-16">
         <BrandMark name="Quintal" />
-        <h1 id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
+        <ScreenTitle id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
           <span className="sr-only">Um site pronto para o seu negócio</span>
           <span aria-hidden>
             Um site pronto para a sua{' '}
@@ -405,7 +405,7 @@ export function HeroFlipWord() {
               </AnimatePresence>
             </span>
           </span>
-        </h1>
+        </ScreenTitle>
         <p className="max-w-xl text-base text-fg-muted">Escolha um modelo, troque as fotos e os textos e publique hoje, com domínio próprio e sem escrever código.</p>
 
         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -596,9 +596,9 @@ export function HeroBooking() {
 
       <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-4 pt-6 pb-12 @3xl:px-8 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
         <div className="flex flex-col items-start gap-4">
-          <h1 id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
+          <ScreenTitle id={`${base}-title`} className="text-3xl font-semibold tracking-tight text-balance @5xl:text-4xl">
             Fins de semana longe da cidade, a poucas horas de casa
-          </h1>
+          </ScreenTitle>
           <p className="max-w-md text-base text-fg-muted">Chalés, casas e bangalôs escolhidos um a um, com café da manhã e cancelamento grátis até 7 dias antes.</p>
           <SegmentedControl<StayId>
             label="Tipo de hospedagem"

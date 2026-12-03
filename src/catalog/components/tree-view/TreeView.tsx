@@ -347,7 +347,7 @@ export function TreeView({
               {node.icon ?? defaultIcon(node, open)}
             </span>
             <span title={node.label} className={cx('min-w-0 flex-1 truncate', (isSelected || open) && 'text-fg')}>{node.label}</span>
-            {node.meta !== undefined && <span className="shrink-0 font-mono text-2xs text-fg-subtle tabular-nums">{node.meta}</span>}
+            {node.meta !== undefined && <span className="shrink-0 font-mono text-2xs text-fg-muted tabular-nums">{node.meta}</span>}
           </div>
           {parent && (
             <AnimatePresence initial={false}>

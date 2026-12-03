@@ -1,5 +1,6 @@
 import { useMemo, type ComponentType, type CSSProperties } from 'react'
 import type { PreviewTheme, PreviewViewport } from '~/components/preview/PreviewCanvas'
+import { ScreenTitleLevel } from '~/catalog/layouts/sections'
 import { cn } from '~/lib/utils'
 
 const maxWidth: Record<PreviewViewport, string> = { full: 'max-w-[1280px]', tablet: 'max-w-[768px]', mobile: 'max-w-[375px]' }
@@ -43,7 +44,7 @@ export function LayoutOnPage({
         className,
       )}
     >
-      {screen}
+      <ScreenTitleLevel value="h2">{screen}</ScreenTitleLevel>
     </div>
   )
 }

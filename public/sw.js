@@ -37,7 +37,13 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(async () => (await caches.match(req)) || (await caches.match('/')) || new Response('Sem conexão e esta página ainda não foi aberta neste aparelho.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } })),
+        .catch(async () => {
+          const seen = await caches.match(req)
+          if (seen) return seen
+          // Página nunca vista: leva ao início. Entregar o HTML do início em outro endereço quebra a hidratação.
+          if (url.pathname !== '/' && (await caches.match('/'))) return Response.redirect('/', 302)
+          return new Response('Sem conexão e esta página ainda não foi aberta neste aparelho.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } })
+        }),
     )
     return
   }

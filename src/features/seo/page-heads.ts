@@ -65,7 +65,7 @@ export const homeHead = () =>
 export const componentsHead = () =>
   sectionHead(
     SECTIONS.components,
-    'Componentes React com Tailwind CSS e HTML puro (Orthos UI)',
+    'Componentes React com Tailwind CSS e HTML puro',
     `${catalogIndex.components.length} componentes de interface em React e Tailwind CSS e ${kitItems.length} em HTML, CSS e JavaScript puro (Orthos UI), com prévia ao vivo, variações e código pronto para copiar.`,
     catalogIndex.components.map((c) => ({ name: c.name, path: `/components/${c.id}` })),
   )
@@ -188,12 +188,15 @@ export const codeHead = () =>
     jsonLd: [webAppLd({ name: `Editor de código do ${SITE_NAME}`, description: CODE_DESCRIPTION, path: '/code' })],
   })
 
+const DESIGN_SYSTEM_DESCRIPTION =
+  'Mude os tokens de cor, fonte, espaçamento e forma e veja os componentes reais se ajustarem na hora. Depois, exporte tudo como variáveis CSS ou JSON.'
+
 export const designSystemHead = () =>
   pageHead({
     title: withSite('Sistema de design: cores, tipografia e tokens'),
-    description:
-      'Mude os tokens de cor, fonte, espaçamento e forma e veja os componentes reais se ajustarem na hora. Depois, exporte tudo como variáveis CSS ou JSON.',
+    description: DESIGN_SYSTEM_DESCRIPTION,
     path: '/design-system',
+    jsonLd: [webAppLd({ name: `Sistema de design do ${SITE_NAME}`, description: DESIGN_SYSTEM_DESCRIPTION, path: '/design-system' })],
   })
 
 /** Pages built from the visitor's own data: useful to them, empty for search engines. */

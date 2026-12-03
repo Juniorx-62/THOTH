@@ -87,11 +87,11 @@ export function AnimatedList({
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-sm font-medium text-fg">{d.name}</span>
-              <span className="truncate text-xs text-fg-subtle">
+              <span className="truncate text-xs text-fg-muted">
                 {d.by} · {d.when}
               </span>
             </span>
-            <span className="shrink-0 font-mono text-2xs text-fg-subtle">{d.size}</span>
+            <span className="shrink-0 font-mono text-2xs text-fg-muted">{d.size}</span>
           </motion.li>
         ))}
       </ul>

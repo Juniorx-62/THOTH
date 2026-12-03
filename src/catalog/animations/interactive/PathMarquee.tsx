@@ -52,8 +52,8 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, summary, iframe, [c
  */
 export function PathMarquee({
   children,
-  path,
-  viewBox,
+  path = 'M0 50C25 10 75 90 100 50',
+  viewBox = '0 0 100 100',
   speed = 8,
   direction = 'normal',
   repeat = 3,

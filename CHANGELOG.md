@@ -2,6 +2,12 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-03
+### Auditoria completa antes do deploy
+- **Erros:** `/animations/path-marquee` não quebra mais sem os parâmetros do palco (curva padrão). Sem rede, uma página nunca aberta leva ao início em vez de causar erro de hidratação.
+- **SEO:** os 7 avisos do `check:seo` resolvidos (título dos Componentes, dados estruturados no Sistema de design e no Estúdio, `h1` do editor no servidor, um só título principal nas prévias de tela; o código copiado continua com `h1`).
+- **Contraste:** selo de aviso, árvore de arquivos, lista animada e botão de excluir da barra de ações.
+
 ## 2026-12-01
 ### Plano de ajustes (revisão aprofundada)
 - **Levar o código:** botão principal "Pegar o código" na página do componente, "Copiar arquivos" acima do código e o botão do `usage` agora diz que copia só o exemplo.

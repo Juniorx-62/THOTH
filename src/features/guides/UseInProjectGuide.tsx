@@ -45,7 +45,7 @@ export function UseInProjectGuide() {
           <Choice
             icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />}
             title="Ainda não tenho projeto, ou monto com uma IA"
-            text="Baixe o .zip de um componente: ele já é um projeto pronto para rodar. Ou copie o prompt da peça e cole na IA que você usa."
+            text="Baixe o .zip de um componente: ele já é um projeto pronto para rodar. Ou use “Copiar para IA” na página da peça e cole na IA que você usa."
             hash="g-start"
             cta="Ver como começar"
           />

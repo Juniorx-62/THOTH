@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-06 23:27 (-03:00), sessão interativa antes da execução agendada das 02:00
+ultimo_batimento: 2026-12-07 02:08 (-03:00), execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -25,9 +25,12 @@ O usuário pediu trabalho autônomo durante a noite: terminar as pendências, de
 - [ ] Etapa 7: estático nas telas restantes e nos componentes permitidos.
 - [ ] Etapa 8: skills de criação e filtro da galeria.
 
+## Execução agendada das 02:00 de 07/12
+Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra conversa) e o preview_start foi recusado; a conferência no navegador usa esse servidor, que recarrega com as mudanças.
+
 ## Pendências para a execução das 02:00 (numeração do laudo de experiência)
-- [ ] 1. Barra de ações igual em todas as páginas de peça ("Pegar o código", "Copiar para IA", "Testar", "…").
-- [ ] 2. Prompt curto como padrão, com o completo opcional e o tamanho indicado.
+- [x] 1. Barra de ações igual em todas as páginas de peça. `2b60b51` (`PieceActions`). Verificado no navegador: botões em /components/button, /kit/dialog, /animations/fade-up (Testar foca o painel Ajustes) e /layouts/auth-screens; menu "…" abre; console sem erros.
+- [x] 2. Prompt curto como padrão. `2b60b51`. Resumo sem código com o tamanho do completo (auth-screens 122 mil → 3,7 mil). Verificado: `check-prompts` nos 1470 prompts (completo e resumo), cópia real no navegador com a área de transferência simulada e a aba Resumo/Completo.
 - [ ] 3. Restante: "Comece aqui" na página inicial.
 - [ ] 4. Passo a passo único e coerente no componente (caminhos iguais aos de "Como usar", instalar @hugeicons/react).
 - [ ] 5. Dica nos selos e preferência para recolher as explicações.

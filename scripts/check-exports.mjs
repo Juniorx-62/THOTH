@@ -363,6 +363,25 @@ const chrome = projects.size ? await launch() : null
 const chromeVersion = chrome ? (await chrome.send('Browser.getVersion')).product : previous.environment?.chrome
 // The browser asks every new origin for /favicon.ico on its own: not the export's fault.
 const errorsOf = (page) => page.errors().filter((e) => !/favicon\.ico/.test(e))
+// Transform-like properties: what "moving" means for the reduced-motion check (a fade alone is allowed).
+const REDUCED_MOTION_PROBE = `(async () => {
+  const MOVING = /^(transform|translate|scale|rotate|offset-?distance|offsetDistance|left|top|right|bottom|background-position|backgroundPosition)$/i;
+  const describe = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(' ').filter(Boolean).slice(0, 2).join('.') : '');
+  const out = new Set();
+  for (const a of document.getAnimations()) {
+    if (a.playState !== 'running' || !a.effect || typeof a.effect.getKeyframes !== 'function') continue;
+    const props = a.effect.getKeyframes().flatMap((k) => Object.keys(k));
+    if (props.some((p) => MOVING.test(p))) out.add('animação ' + (a.animationName || a.transitionProperty || 'WAAPI') + ' em ' + describe(a.effect.target ?? document.body));
+  }
+  const root = document.getElementById('root') || document.body;
+  const els = [root, ...root.querySelectorAll('*')].slice(0, 600);
+  const sample = () => els.map((el) => { const s = getComputedStyle(el); return s.transform + '|' + s.translate + '|' + s.scale + '|' + s.rotate; });
+  const first = sample();
+  await new Promise((r) => setTimeout(r, 400));
+  const second = sample();
+  els.forEach((el, i) => { if (first[i] !== second[i]) out.add('transform mudando em ' + describe(el)); });
+  return [...out];
+})()`
 let done = 0
 const queue = [...reactImpls, ...htmlImpls]
 const JOBS = Number(opt('jobs') ?? 4)
@@ -425,7 +444,22 @@ try {
       if (overflow) fail(slug, 'responsive', `A página fica com ${overflow} px de largura em 375 px (rola de lado).`, 'Use max-w-full / larguras relativas no componente ou no exemplo.')
       else pass(slug, 'responsive')
 
-      const consoleErrors = [...new Set([...loadErrors, ...mobileErrors])]
+      // Decisão 0027, etapa 2: with prefers-reduced-motion on, an animation export must not keep anything
+      // moving. 500 ms after the load, no running transform animation (WAAPI, CSS) and no element whose
+      // transform still changes between two samples (Motion and requestAnimationFrame write the style).
+      let motionErrors = []
+      if (slug.startsWith('animation')) {
+        await page.resize(1280, 800, false)
+        await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+        await page.goto(urlFor(impl), { waitMs: 500 })
+        const moving = await page.eval(REDUCED_MOTION_PROBE)
+        motionErrors = errorsOf(page)
+        await page.call('Emulation.setEmulatedMedia', { features: [] })
+        if (moving.length) fail(slug, 'reducedMotion', `Ainda se move com movimento reduzido: ${moving.slice(0, 3).join(' | ')}`, 'Com prefers-reduced-motion: reduce, não toque sozinha (ou troque por um fade curto) e pare o que é contínuo.')
+        else pass(slug, 'reducedMotion')
+      }
+
+      const consoleErrors = [...new Set([...loadErrors, ...mobileErrors, ...motionErrors])]
       if (consoleErrors.length) fail(slug, 'console', consoleErrors.slice(0, 2).map((e) => e.slice(0, 240)).join(' | '), 'Abra a página exportada com o console aberto e corrija o erro.')
       else pass(slug, 'console')
       break
@@ -460,13 +494,19 @@ for (const e of allExports) {
   const r = results.get(e.impl.slug) ?? { checks: {}, issues: [] }
   const failed = Object.values(r.checks).some((c) => c.ok === false)
   const status = failed ? 'fail' : e.impl.portability === 'portable' ? 'pass' : 'pass-deps'
-  nextResults[e.key] = { ...(nextResults[e.key] ?? {}), [e.format]: { status, checks: r.checks, issues: r.issues, ...(e.hash ? { hash: e.hash } : {}), validatedAt } }
+  nextResults[e.key] = { ...(nextResults[e.key] ?? {}), [e.format]: { status, relation: e.impl.relation, checks: r.checks, issues: r.issues, ...(e.hash ? { hash: e.hash } : {}), validatedAt } }
   written.push(e)
   const k = `${e.kind}.${e.format}.${status}`
   tally[k] = (tally[k] ?? 0) + 1
 }
 // Formats with no export lose any old result, and so do pieces that left the catalogue.
 for (const e of exportsList) if (!e.impl && nextResults[e.key]) delete nextResults[e.key][e.format]
+// The relation (decisão 0027) belongs to the code, not to the run: every kept result that still describes
+// the code (same fingerprint) carries the current one, so export:coverage can tell complete HTML from static.
+for (const e of allExports) {
+  const kept = e.impl && nextResults[e.key]?.[e.format]
+  if (kept && kept.hash === e.hash) kept.relation = e.impl.relation
+}
 const known = new Set(allExports.map((e) => e.key))
 for (const key of Object.keys(nextResults)) if (!known.has(key) || !Object.keys(nextResults[key]).length) delete nextResults[key]
 

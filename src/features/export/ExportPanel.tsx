@@ -18,7 +18,7 @@ import { cn, copyText, downloadFile } from '~/lib/utils'
 import { useSetting } from '~/data/stores/settings'
 import { useHotkeys } from '~/lib/hotkeys'
 import { STATUS_LABEL } from './report'
-import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability } from './types'
+import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, RELATION_HELP, RELATION_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability, type Relation } from './types'
 import type { ExportState } from './use-export'
 
 const TECH_LABEL: Record<ExportFormat, string> = { react: 'React', html: 'HTML' }
@@ -78,6 +78,17 @@ export function PortabilityBadge({ value }: { value: Portability }) {
     <Tooltip content={PORTABILITY_HELP[value]}>
       <span tabIndex={0} className="rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">
         <Badge tone={PORTABILITY_TONE[value]}>{PORTABILITY_LABEL[value]}</Badge>
+      </span>
+    </Tooltip>
+  )
+}
+
+/** How the code relates to the piece (decisão 0027), shown when it is not the piece's own native code. */
+export function RelationBadge({ value }: { value: Relation }) {
+  return (
+    <Tooltip content={RELATION_HELP[value]}>
+      <span tabIndex={0} className="rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">
+        <Badge tone={value === 'static' ? 'warning' : 'outline'}>{RELATION_LABEL[value]}</Badge>
       </span>
     </Tooltip>
   )
@@ -173,6 +184,7 @@ export function ExportPanel({
       {view === 'code' && isAvailable(impl) && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border px-3 py-1.5">
           <span className="mr-auto min-w-0 truncate font-mono text-2xs text-fg-subtle">{impl.stack}</span>
+          {impl.relation !== 'native' && <RelationBadge value={impl.relation} />}
           <PortabilityBadge value={impl.portability} />
           <ValidationBadge state={state} href={detailsHref} />
           {explain && <p className="w-full text-2xs text-pretty text-fg-subtle">{badgeExplanation(impl.portability, state)}</p>}
@@ -263,8 +275,10 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
         <p className="flex items-start gap-2 border-b border-border px-3 py-2 text-xs text-fg-muted">
           <HugeiconsIcon icon={InformationCircleIcon} className="mt-px size-3.5 shrink-0 text-fg-subtle" aria-hidden />
           <span>
-            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : 'Mesmo componente, montado pelo React. '}</strong>
-            {impl.relation === 'counterpart' && impl.counterpart ? (
+            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : impl.relation === 'generated' ? 'Gerado. ' : impl.relation === 'static' ? 'Só estrutura e visual. ' : 'Mesmo componente, montado pelo React. '}</strong>
+            {impl.relation === 'generated' || impl.relation === 'static' ? (
+              <>{impl.equivalence ?? RELATION_HELP[impl.relation]}</>
+            ) : impl.relation === 'counterpart' && impl.counterpart ? (
               <>
                 Esta é a implementação do Orthos UI “{impl.counterpart.name}”: mesmo padrão e comportamento, com o visual do Orthos UI.{' '}
                 <Link to={impl.counterpart.href} className="text-primary-emphasis hover:underline">

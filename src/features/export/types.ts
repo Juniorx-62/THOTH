@@ -57,6 +57,33 @@ export interface ExportDependency {
   optional?: boolean
 }
 
+/**
+ * How the code of one format relates to the piece (decisão 0027), said honestly in the panel and the report:
+ * - native: written for this technology, including THOTH's hand ports.
+ * - generated: derived from the same declarative source as the other format, equal by construction.
+ * - wrapper: the same code mounted by another technology (Orthos UI inside React).
+ * - counterpart: another catalogue item that implements the same pattern (the Orthos UI equivalent).
+ * - static: structure and look in the initial state, without behaviour.
+ * Coverage counts "complete HTML" (native, generated, counterpart) apart from "static HTML".
+ */
+export type Relation = 'native' | 'generated' | 'wrapper' | 'counterpart' | 'static'
+
+export const RELATION_LABEL: Record<Relation, string> = {
+  native: 'Nativo',
+  generated: 'Gerado',
+  wrapper: 'Invólucro',
+  counterpart: 'Equivalente',
+  static: 'Estático',
+}
+
+export const RELATION_HELP: Record<Relation, string> = {
+  native: 'Escrito para esta tecnologia.',
+  generated: 'Gerado da mesma fonte que a outra versão: o movimento e os tempos são iguais por construção.',
+  wrapper: 'O mesmo código do Orthos UI, montado pelo React.',
+  counterpart: 'Outra peça com o mesmo padrão e comportamento, com o visual dela: equivalente, não idêntica.',
+  static: 'Só a estrutura e o visual no estado inicial: o comportamento (cliques, abrir e fechar, animações) não vem junto.',
+}
+
 export interface Counterpart {
   kind: ResourceKind
   id: string
@@ -68,12 +95,8 @@ export interface ExportImplementation {
   format: ExportFormat
   /** Stack shown next to the selector, e.g. "React 19 · TSX · Tailwind CSS 4". */
   stack: string
-  /**
-   * - native: this item's own code.
-   * - wrapper: the same code mounted by another technology (Orthos UI inside React).
-   * - counterpart: another catalogue item that implements the same pattern.
-   */
-  relation: 'native' | 'wrapper' | 'counterpart'
+  /** How this code relates to the piece (decisão 0027): see `Relation`. */
+  relation: Relation
   counterpart?: Counterpart
   /** What is the same and what differs. Always set for wrapper and counterpart. */
   equivalence?: string

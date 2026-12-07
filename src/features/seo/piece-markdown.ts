@@ -22,7 +22,8 @@ async function markdownOf(kind: ResourceKind, id: string, size: 'short' | 'full'
   return exportMarkdown(await loadExport({ kind, id }), { target: TARGET[kind], size })
 }
 
-const markdownHeaders = () => crawlerFileHeaders('text/markdown; charset=utf-8')
+// The .md copy repeats the piece page: readable by tools and LLMs, kept out of search results.
+const markdownHeaders = () => ({ ...crawlerFileHeaders('text/markdown; charset=utf-8'), 'x-robots-tag': 'noindex' })
 
 /** GET /<kind path>/<id>.md: the full specification of one piece, or 404. */
 export async function pieceMarkdownResponse(kind: ResourceKind, id: string) {

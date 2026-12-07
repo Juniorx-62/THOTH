@@ -14,7 +14,7 @@ import { crawlerFileHeaders } from './sitemap'
 const SCHEMA_ITEM = 'https://ui.shadcn.com/schema/registry-item.json'
 const SCHEMA_REGISTRY = 'https://ui.shadcn.com/schema/registry.json'
 
-const json = (body: unknown, status = 200) => new Response(`${JSON.stringify(body, null, 2)}\n`, { status, headers: { ...crawlerFileHeaders('application/json; charset=utf-8'), 'access-control-allow-origin': '*' } })
+const json = (body: unknown, status = 200) => new Response(`${JSON.stringify(body, null, 2)}\n`, { status, headers: { ...crawlerFileHeaders('application/json; charset=utf-8'), 'access-control-allow-origin': '*', 'x-robots-tag': 'noindex' } })
 
 export async function registryItemResponse(id: string) {
   const def = catalog.components.find((c) => c.id === id)

@@ -4,6 +4,7 @@ import { lazySource } from './code-defaults'
 import { FILL, agencyScene, dashScene, studioScene } from './pages'
 import { StaggeredMenu } from '../interactive/StaggeredMenu'
 import { CardNav } from '../interactive/CardNav'
+import { cardNavPort } from '../vanilla/card-nav'
 import { InfiniteScroll } from '../interactive/InfiniteScroll'
 
 /*
@@ -68,7 +69,8 @@ export const cardNav = defineAnimation({
   ...fromFile({ source: cardNavSource, Component: CardNav,
     Frame: agencyScene,
     stage: () => ({ className: 'h-[268px]! w-[min(580px,100%)]! border-0! bg-transparent!' }),
-    props: (p) => ({ stagger: Number(p.stagger) }) }),
+    props: (p) => ({ stagger: Number(p.stagger) }),
+    vanilla: cardNavPort }),
   reference: { label: 'React Bits: Card Nav', url: 'https://reactbits.dev/components/card-nav' },
 })
 

@@ -708,7 +708,12 @@ ${specToCss(spec, cls, { hoverShadow })}
  */
 async function animationHtmlFromPort(def: AnimationDefinition, params: AnimationParams): Promise<ExportImplementation> {
   const [{ cssTiming }, { toTransition }] = await Promise.all([import('./spec-html'), import('~/catalog/animations/runtime')])
-  const port = def.vanilla!(params, cssTiming(toTransition(params) as Record<string, unknown>))
+  const raw = def.vanilla!(params, cssTiming(toTransition(params) as Record<string, unknown>))
+  // Photos of the example (/fotos/…) go in the .zip next to the page, with relative paths, so the page also
+  // works opened straight from the folder (file://), as in the CSS-only export below.
+  const relative = (s: string) => s.replace(/(["'(])\/(fotos|kit\/assets)\//g, '$1$2/')
+  const assets: ExportAsset[] = [...new Set([raw.html, raw.css, raw.js].flatMap((s) => assetUrls(s)))].map((url) => ({ path: url.slice(1), url }))
+  const port = { html: relative(raw.html), css: relative(raw.css), js: relative(raw.js) }
   const page = [
     '<!doctype html>',
     '<html lang="pt-BR">',
@@ -736,13 +741,14 @@ async function animationHtmlFromPort(def: AnimationDefinition, params: Animation
       { path: `${def.id}.js`, label: 'JavaScript', role: 'script', code: port.js },
       { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
     ],
-    assets: [],
-    dependencies: [],
+    assets,
+    dependencies: assetDep(assets),
     steps: [
       `Copie ${def.id}.css para a sua folha de estilos e ${def.id}.js para o projeto.`,
       `Carregue o script com defer: <script src="${def.id}.js" defer></script>.`,
       'Use a marcação da página de exemplo (o script acha os elementos pelos atributos data-).',
       'Mude os ajustes no objeto options, no topo do .js.',
+      ...(assets.length ? ['As fotos do exemplo vêm no .zip, ao lado da página (pasta fotos/): troque pelas suas.'] : []),
     ],
     portability: 'portable',
     notes: ['Respeita prefers-reduced-motion: com a preferência ligada, nada se move sozinho.'],

@@ -3,9 +3,11 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Add01Icon, Cursor01Icon, Delete02Icon, HandGrabIcon, Layers01Icon, SlidersHorizontalIcon, ZipIcon, ZoomInIcon, ZoomOutIcon } from '@hugeicons/core-free-icons'
 import { components, getComponent } from '~/catalog/components-catalog'
 import { findComponentCategory } from '~/catalog/categories'
+import { techName } from '~/catalog/define'
 import { DropdownMenu, EmptyState, Tooltip } from '~/components/ui'
 import { benchStore, clearBench, MAX_ITEMS, toggleBenchLock, useBench } from '~/data/stores/bench'
 import { formatShortcut, isMac } from '~/lib/hotkeys'
+import { searchItems } from '~/lib/search'
 import { useMediaQuery } from '~/lib/use-media-query'
 import { cn, isTypingTarget } from '~/lib/utils'
 import { addPieces, duplicatePieces, orderPieces, patchPieces, removePieces, reorderPiece, resetPieceSize } from './bench-actions'
@@ -107,13 +109,30 @@ function ToolButton({ label, shortcut, pressed, expanded, disabled, onClick, chi
   )
 }
 
-/** Search box that lists catalog components and puts the chosen one on the bench. */
+/**
+ * Search box that lists catalog components and puts the chosen one on the bench. A combobox:
+ * the arrows move the highlighted option, Enter adds it, Esc closes. It searches like the rest
+ * of the app (Portuguese name, English name, code name, tags, synonyms).
+ */
 function Picker({ onPick, onClose }: { onPick: (id: string) => void; onClose: () => void }) {
   const [q, setQ] = useState('')
-  const list = useMemo(() => {
-    const term = q.trim().toLowerCase()
-    return components.filter((c) => !term || c.name.toLowerCase().includes(term) || c.id.includes(term) || c.tags.some((t) => t.toLowerCase().includes(term))).slice(0, 40)
-  }, [q])
+  const [active, setActive] = useState(0)
+  const listRef = useRef<HTMLUListElement>(null)
+  const list = useMemo(
+    () =>
+      searchItems(components, q, (c) => [
+        { value: c.name, weight: 4 },
+        { value: [c.term ?? '', techName(c), c.id], weight: 4 },
+        { value: c.tags, weight: 2.5 },
+        { value: findComponentCategory(c.category)?.name ?? '', weight: 2 },
+      ]).slice(0, 40),
+    [q],
+  )
+  useEffect(() => setActive(0), [q])
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [active])
+  const optionId = (i: number) => `bench-pick-${i}`
   return (
     <div
       role="dialog"
@@ -129,26 +148,44 @@ function Picker({ onPick, onClose }: { onPick: (id: string) => void; onClose: ()
       <input
         autoFocus
         type="search"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="bench-pick-list"
+        aria-autocomplete="list"
+        aria-activedescendant={list.length ? optionId(active) : undefined}
         value={q}
         onChange={(e) => setQ(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault()
+            const step = e.key === 'ArrowDown' ? 1 : -1
+            setActive((i) => (list.length ? (i + step + list.length) % list.length : 0))
+          } else if (e.key === 'Enter' && list[active]) {
+            e.preventDefault()
+            onPick(list[active].id)
+          }
+        }}
         aria-label="Buscar componente"
-        placeholder="Buscar componente…"
+        placeholder="Buscar componente, em português ou inglês…"
         className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-fg outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
       />
-      <ul className="max-h-72 overflow-y-auto">
-        {list.map((c) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              onClick={() => onPick(c.id)}
-              className="flex w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm text-fg hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
-            >
-              <span className="truncate">{c.name}</span>
-              <span className="shrink-0 text-xs text-fg-subtle">{findComponentCategory(c.category)?.name}</span>
-            </button>
+      <ul ref={listRef} id="bench-pick-list" role="listbox" aria-label="Componentes" className="max-h-72 overflow-y-auto">
+        {list.map((c, i) => (
+          <li
+            key={c.id}
+            id={optionId(i)}
+            data-index={i}
+            role="option"
+            aria-selected={i === active}
+            onClick={() => onPick(c.id)}
+            onPointerMove={() => setActive(i)}
+            className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm text-fg aria-selected:bg-muted pointer-coarse:min-h-11"
+          >
+            <span className="truncate">{c.name}</span>
+            <span className="shrink-0 text-xs text-fg-subtle">{findComponentCategory(c.category)?.name}</span>
           </li>
         ))}
-        {list.length === 0 && <li className="px-2.5 py-3 text-sm text-fg-muted">Nenhum componente com esse nome.</li>}
+        {list.length === 0 && <li className="px-2.5 py-3 text-sm text-fg-muted">Nenhum componente com esse nome. Tente o nome em inglês, como “Tooltip”.</li>}
       </ul>
     </div>
   )
@@ -307,7 +344,8 @@ export function Bench() {
 
   useEffect(() => {
     if (!confirmClear) return
-    const t = setTimeout(() => setConfirmClear(false), 4000)
+    // Long enough to read and reach the button again; leaving it (blur) also cancels.
+    const t = setTimeout(() => setConfirmClear(false), 8000)
     return () => clearTimeout(t)
   }, [confirmClear])
 
@@ -367,7 +405,7 @@ export function Bench() {
     const { w, h } = sizeRef.current
     const c = toWorld(viewRef.current, w / 2, h / 2)
     const ids = addPieces([id], { x: c.x - DEFAULT_W / 2, y: c.y - FALLBACK_H / 2 })
-    announce(ids ? `${getComponent(id)?.name ?? id} adicionado à bancada.` : `A bancada aceita até ${MAX_ITEMS} peças.`)
+    announce(ids ? `Peça adicionada: ${getComponent(id)?.name ?? id}.` : `A bancada aceita até ${MAX_ITEMS} peças.`)
     if (ids) setSelection(ids)
     setAdding(false)
     focusViewport()
@@ -905,7 +943,7 @@ export function Bench() {
                 <EmptyState
                   variant="dashed"
                   title="A bancada está vazia"
-                  description="Junte peças vivas para ver como ficam lado a lado."
+                  description="Junte peças vivas para ver como ficam lado a lado. Use o botão + na barra de baixo ou “Adicionar à bancada” no menu … de qualquer componente."
                   actions={
                     <button
                       type="button"

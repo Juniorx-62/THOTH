@@ -8,6 +8,8 @@ import { Accordion, CopyButton } from '~/components/ui'
 import { KitDownloads, KitInstallSnippet } from '~/features/kit/KitParts'
 
 const install = 'npm install @hugeicons/react @hugeicons/core-free-icons motion'
+const startCommands = `npm install
+npm run dev`
 const theme = `@import "tailwindcss";
 @import "./thoth-theme.css";
 
@@ -25,7 +27,7 @@ export function UseInProjectGuide() {
     <div className="flex flex-col gap-12">
       <section aria-labelledby="g-which">
         <SectionHeader id="g-which" title="Primeiro: que tipo de projeto é o seu?" />
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           <Choice
             icon={<HugeiconsIcon icon={HtmlFile01Icon} aria-hidden />}
             title="Site em HTML, WordPress, Laravel/Blade ou sem framework"
@@ -40,7 +42,40 @@ export function UseInProjectGuide() {
             to="/components"
             cta="Abrir os Componentes"
           />
+          <Choice
+            icon={<HugeiconsIcon icon={SparklesIcon} aria-hidden />}
+            title="Ainda não tenho projeto, ou monto com uma IA"
+            text="Baixe o .zip de um componente: ele já é um projeto pronto para rodar. Ou copie o prompt da peça e cole na IA que você usa."
+            hash="g-start"
+            cta="Ver como começar"
+          />
         </div>
+      </section>
+
+      <section aria-labelledby="g-start" id="g-start" className="scroll-mt-24">
+        <SectionHeader id="g-start" title="Começar do zero ou com uma IA" />
+        <ol className="flex flex-col gap-5">
+          <Step n={1} title="Sem projeto: baixe o .zip e rode">
+            <p className="text-sm text-fg-muted">
+              Na página de um componente React, abra <em>Pegar o código</em> e use <em>Baixar .zip</em>. Ele traz um projeto completo, já com o componente, o tema e um exemplo. Instale o{' '}
+              <a href="https://nodejs.org/pt" target="_blank" rel="noreferrer" className="text-primary-emphasis underline underline-offset-2">
+                Node.js
+              </a>{' '}
+              uma vez, descompacte o arquivo e rode dois comandos na pasta dele. O endereço que aparecer no terminal abre o projeto no navegador.
+            </p>
+            <Snippet code={startCommands} file="terminal" language="text" />
+          </Step>
+          <Step n={2} title="Com uma IA (v0, Lovable, Bolt, Cursor, ChatGPT, Claude…): copie o prompt">
+            <p className="text-sm text-fg-muted">
+              Em qualquer peça, <em>Copiar prompt</em> leva o objetivo, o visual, o comportamento, a acessibilidade e o código, prontos para colar. Peça à IA para adaptar textos e cores ao seu projeto e diga em que ferramenta ele roda (React, HTML, WordPress).
+            </p>
+          </Step>
+          <Step n={3} title="Quer um site em HTML, sem instalar nada?">
+            <p className="text-sm text-fg-muted">
+              No Orthos UI, a aba <em>Arquivo único</em> de cada componente é uma página que funciona sozinha: salve como <code className="font-mono text-xs text-fg">.html</code> e abra no navegador.
+            </p>
+          </Step>
+        </ol>
       </section>
 
       <section aria-labelledby="g-kit">
@@ -144,10 +179,11 @@ export function UseInProjectGuide() {
   )
 }
 
-function Choice({ icon, title, text, to, cta }: { icon: ReactNode; title: string; text: string; to: string; cta: string }) {
+function Choice({ icon, title, text, to, hash, cta }: { icon: ReactNode; title: string; text: string; to?: string; hash?: string; cta: string }) {
   return (
     <Link
-      to={to}
+      to={to ?? '.'}
+      hash={hash}
       className="group flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring"
     >
       <span className="grid size-9 place-items-center rounded-lg border border-border bg-background-subtle text-fg-muted [&_svg]:size-4">{icon}</span>

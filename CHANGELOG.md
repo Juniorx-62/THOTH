@@ -3,6 +3,10 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-06
+### Experiência de uso (laudo de 06/12)
+- **Primeira vez:** a seção "Usar em outro projeto" de toda peça leva ao guia "Como levar uma peça para o seu projeto", que ganhou a opção "Ainda não tenho projeto, ou monto com uma IA" (o .zip como projeto pronto, o prompt para v0, Lovable, Cursor e afins, e o Arquivo único do Orthos UI).
+- **Bancada:** seletor pelo teclado (setas e Enter) com a mesma busca do app, confirmação de "Limpar" de 8 s, aviso "Peça adicionada: X." e estado vazio que ensina a adicionar.
+- **Textos:** "variantes" virou "variações" na página inicial, no guia de textos e em Comparar.
 ### Busca mais tolerante
 - A busca ignora palavras vazias e adjetivos de gosto ("de", "um", "quero", "bonito", "moderno") e aceita peças que casam com pelo menos metade das palavras, com nota proporcional: "botão bonito", "botao azul" e "card de preço" não voltam mais vazias. Sinônimos novos (formulário, cadastro, card, preço, tela, sidebar, dashboard); "login" não acha mais as animações de entrada e "senha" não acha "desenhado".
 ### Imagem de compartilhamento por peça

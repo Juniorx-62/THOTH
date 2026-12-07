@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   Alert02Icon,
@@ -150,6 +151,14 @@ export function ExportDetails({ state }: { state: ExportState }) {
         <p className="rounded-lg border border-border bg-background-subtle px-3 py-2.5 text-sm text-fg-muted">{impl?.reason}</p>
       ) : (
         <div className="flex flex-col gap-6">
+          {/* The beginner's way in: whoever lands here without a project, or building with an AI, finds the path. */}
+          <p className="text-sm text-fg-muted">
+            Primeira vez levando uma peça para um projeto?{' '}
+            <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} className="text-primary-emphasis underline underline-offset-2">
+              Veja o passo a passo
+            </Link>{' '}
+            para site em HTML, projeto em React ou para começar do zero, com o .zip pronto para rodar ou com uma IA.
+          </p>
           {impl.equivalence && <p className="rounded-lg border border-border bg-background-subtle px-3 py-2.5 text-sm text-fg-muted">{impl.equivalence}</p>}
 
           <div className="flex flex-col gap-2">

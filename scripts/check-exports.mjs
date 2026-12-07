@@ -406,7 +406,7 @@ try {
       else fail(slug, 'render', 'Nada visível na página.', 'Confira se o exemplo monta o componente e se o CSS chega.')
 
       if (impl.format === 'html') {
-        const iso = await page.eval(`(() => ({ react: typeof window.React !== 'undefined' || !!document.querySelector('script[src*="react"]'), external: performance.getEntriesByType('resource').map((e) => e.name).filter((u) => !u.startsWith(location.origin)) }))()`)
+        const iso = await page.eval(`(() => ({ react: typeof window.React !== 'undefined' || [...document.scripts].some((s) => /^react(-dom)?([.@-]|$)/.test((s.getAttribute('src') || '').split('/').pop())), external: performance.getEntriesByType('resource').map((e) => e.name).filter((u) => !u.startsWith(location.origin)) }))()`)
         if (iso.react || iso.external.length) fail(slug, 'isolation', `${iso.react ? 'Usa React. ' : ''}${iso.external.length ? `Busca recursos fora do projeto: ${iso.external.slice(0, 3).join(', ')}` : ''}`)
         else pass(slug, 'isolation')
       }

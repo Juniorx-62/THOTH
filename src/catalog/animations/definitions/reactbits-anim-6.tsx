@@ -4,7 +4,10 @@ import { lazySource } from './code-defaults'
 import { FILL, agencyScene, dashScene, studioScene } from './pages'
 import { StaggeredMenu } from '../interactive/StaggeredMenu'
 import { CardNav } from '../interactive/CardNav'
+import { cardNavPort } from '../vanilla/card-nav'
 import { InfiniteScroll } from '../interactive/InfiniteScroll'
+import { staggeredMenuPort } from '../vanilla/staggered-menu'
+import { infiniteScrollPort } from '../vanilla/infinite-scroll'
 
 /*
  * Third batch of interface effects inspired by the free React Bits
@@ -40,7 +43,7 @@ export const staggeredMenu = defineAnimation({
       ],
     },
   },
-  ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu,
+  ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu, vanilla: staggeredMenuPort,
     Frame: studioScene,
     stage: () => ({ className: FILL }),
     props: (p) => ({ stagger: Number(p.stagger), side: p.side === 'left' ? ('left' as const) : ('right' as const) }) }),
@@ -68,7 +71,8 @@ export const cardNav = defineAnimation({
   ...fromFile({ source: cardNavSource, Component: CardNav,
     Frame: agencyScene,
     stage: () => ({ className: 'h-[268px]! w-[min(580px,100%)]! border-0! bg-transparent!' }),
-    props: (p) => ({ stagger: Number(p.stagger) }) }),
+    props: (p) => ({ stagger: Number(p.stagger) }),
+    vanilla: cardNavPort }),
   reference: { label: 'React Bits: Card Nav', url: 'https://reactbits.dev/components/card-nav' },
 })
 
@@ -104,6 +108,7 @@ export const infiniteScroll = defineAnimation({
   ...fromFile({
     source: infiniteScrollSource,
     Component: InfiniteScroll,
+    vanilla: infiniteScrollPort,
     Frame: dashScene,
     stage: () => ({ className: 'w-full!' }),
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'down' ? ('down' as const) : ('up' as const), slowOnHover: Boolean(p.slowOnHover) }),

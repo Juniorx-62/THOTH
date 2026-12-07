@@ -57,6 +57,8 @@ export interface Settings {
   exportTech: 'react' | 'html' | null
   /** How Inspirações lists the references: cards with covers, or compact rows. */
   inspirationView: 'grid' | 'list'
+  /** Short explanations under badges and first-time hints on piece pages; whoever already knows them turns them off. */
+  explanations: boolean
 }
 
 export type SnippetMode = 'html' | 'react'

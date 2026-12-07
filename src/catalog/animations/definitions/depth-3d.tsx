@@ -7,11 +7,16 @@ import { fromFile } from '../source'
 import { Button3D, type Button3DProps } from '../interactive/Button3D'
 import { DepthParallax } from '../interactive/DepthParallax'
 import { FanCards } from '../interactive/FanCards'
+import { button3dPort } from '../vanilla/button-3d'
+import { fanCardsPort } from '../vanilla/fan-cards'
 import { HoloCard } from '../interactive/HoloCard'
 import { PageTurn } from '../interactive/PageTurn'
 import { PhotoCube } from '../interactive/PhotoCube'
 import { RingCarousel } from '../interactive/RingCarousel'
 import { TagSphere } from '../interactive/TagSphere'
+import { holoCardPort } from '../vanilla/holo-card'
+import { depthParallaxPort } from '../vanilla/depth-parallax'
+import { pageTurnPort } from '../vanilla/page-turn'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const buttonSource = lazySource(() => import('../interactive/Button3D.tsx?raw'))
@@ -71,6 +76,7 @@ export const holoCard = defineAnimation({
   ...fromFile({
     source: holoSource,
     Component: HoloCard,
+    vanilla: holoCardPort,
     props: (p) => ({
       image: holoImage(String(p.photo)),
       alt: art(String(p.photo)).alt,
@@ -178,6 +184,7 @@ export const depthParallax = defineAnimation({
     Component: DepthParallax,
     props: (p) => ({ depth: Number(p.depth), tilt: Number(p.tilt) }),
     stage: () => ({ className: '@3xl:w-[440px]' }),
+    vanilla: depthParallaxPort,
   }),
   reference: { label: 'Motion: useSpring', url: 'https://motion.dev/docs/react-use-spring' },
 })
@@ -207,6 +214,7 @@ export const pageTurn = defineAnimation({
     Component: PageTurn,
     props: (p) => ({ perspective: Number(p.perspective), shadow: Number(p.shadow), transition: transitionOf(p) }),
     stage: () => ({ className: '@3xl:w-[400px]' }),
+    vanilla: pageTurnPort,
   }),
   reference: { label: 'MDN: perspective', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/perspective' },
 })
@@ -263,6 +271,7 @@ export const fanCards = defineAnimation({
     source: fanSource,
     Component: FanCards,
     props: (p) => ({ spread: Number(p.spread), lift: Number(p.lift), twist: Number(p.twist), transition: transitionOf(p) }),
+    vanilla: fanCardsPort,
   }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })
@@ -311,6 +320,7 @@ export const button3d = defineAnimation({
       transition: transitionOf(p),
     }),
     Frame: CartFrame,
+    vanilla: button3dPort,
   }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })

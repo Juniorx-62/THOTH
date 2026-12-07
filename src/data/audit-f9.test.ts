@@ -43,6 +43,9 @@ test('configurações com valores inválidos voltam ao padrão, campo a campo', 
   assert.equal(out?.codeWrap, defaultSettings.codeWrap)
   assert.equal(out?.inspirationView, defaultSettings.inspirationView)
   assert.equal(out?.sidebarCollapsed, true)
+  // Saved before the setting existed: explanations stay on (the default for whoever is starting).
+  assert.equal(out?.explanations, true)
+  assert.equal(settingsStore.accept({ explanations: false }, 2)?.explanations, false)
   assert.equal(settingsStore.accept([], 2), undefined)
 })
 

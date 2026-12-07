@@ -10,6 +10,12 @@ import { Dock } from '../interactive/Dock'
 import { ProgressiveBlur } from '../interactive/ProgressiveBlur'
 import { SparklesText } from '../interactive/SparklesText'
 import { ThemeReveal } from '../interactive/ThemeReveal'
+import { clickSparkPort } from '../vanilla/click-spark'
+import { confettiBurstPort } from '../vanilla/confetti-burst'
+import { dockMagnifyPort } from '../vanilla/dock-magnify'
+import { progressiveBlurPort } from '../vanilla/progressive-blur'
+import { sparklesTextPort } from '../vanilla/sparkles-text'
+import { themeRevealPort } from '../vanilla/theme-reveal'
 
 /*
  * Effects: border beam, dock, circular theme reveal, progressive blur,
@@ -189,6 +195,7 @@ export const dockMagnify = defineAnimation({
   ...fromFile({
     source: dockSource,
     Component: Dock,
+    vanilla: dockMagnifyPort,
     props: (p) => ({ base: Number(p.base), max: Number(p.max), range: Number(p.range) }),
   }),
   reference: { label: 'Motion: useTransform', url: 'https://motion.dev/docs/react-use-transform' },
@@ -210,6 +217,7 @@ export const themeReveal = defineAnimation({
   ...fromFile({
     source: themeRevealSource,
     Component: ThemeReveal,
+    vanilla: themeRevealPort,
     props: (p) => ({ duration: p.duration, delay: p.delay, easing: cssEasing(p.easing) }),
   }),
   reference: { label: 'MDN: View Transitions API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API' },
@@ -243,6 +251,7 @@ export const progressiveBlur = defineAnimation({
   ...fromFile({
     source: progressiveBlurSource,
     Component: ProgressiveBlur,
+    vanilla: progressiveBlurPort,
     props: (p) => ({
       strength: Number(p.strength),
       height: Number(p.height),
@@ -278,6 +287,7 @@ export const sparklesText = defineAnimation({
   ...fromFile({
     source: sparklesSource,
     Component: SparklesText,
+    vanilla: sparklesTextPort,
     props: (p) => ({ count: Number(p.count), size: Number(p.size), color: String(p.color), transition: twinkle(p), delay: p.delay }),
     paused: 'paused',
     Frame: ({ children }) => <div className="grid place-items-center px-6 py-10">{children}</div>,
@@ -306,6 +316,7 @@ export const confettiBurst = defineAnimation({
   ...fromFile({
     source: confettiSource,
     Component: ConfettiButton,
+    vanilla: confettiBurstPort,
     props: (p) => ({
       count: Number(p.count),
       spread: Number(p.spread),
@@ -340,6 +351,7 @@ export const clickSpark = defineAnimation({
   ...fromFile({
     source: clickSparkSource,
     Component: ClickSpark,
+    vanilla: clickSparkPort,
     props: (p) => ({
       count: Number(p.count),
       radius: Number(p.radius),

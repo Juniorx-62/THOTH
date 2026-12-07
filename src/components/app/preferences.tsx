@@ -126,7 +126,9 @@ export function setThemePreference(preference: ThemePreference) {
     commit()
     await settle(next)
   })
-  transition.finished.finally(release)
+  // A navigation right after the switch skips this transition: expected, not an error.
+  transition.ready.catch(() => {})
+  transition.finished.then(release, release)
 }
 
 /** Light ⇄ dark from whatever is showing now. */

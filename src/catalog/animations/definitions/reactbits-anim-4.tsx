@@ -7,6 +7,11 @@ import { MagicBento } from '../interactive/MagicBento'
 import { GooeyNav } from '../interactive/GooeyNav'
 import { FlowingMenu } from '../interactive/FlowingMenu'
 import { Folder } from '../interactive/Folder'
+import { folderPort } from '../vanilla/folder'
+import { chromaGridPort } from '../vanilla/chroma-grid'
+import { gooeyNavPort } from '../vanilla/gooey-nav'
+import { magicBentoPort } from '../vanilla/magic-bento'
+import { flowingMenuPort } from '../vanilla/flowing-menu'
 
 /*
  * Interface effects inspired by the free React Bits "Components" section
@@ -35,7 +40,7 @@ export const chromaGrid = defineAnimation({
     radius: { type: 'number', label: 'Raio da cor', min: 80, max: 300, step: 10, unit: 'px' },
     count: { type: 'number', label: 'Cartões', min: 2, max: 6, step: 1 },
   },
-  ...fromFile({ source: chromaGridSource, Component: ChromaGrid,
+  ...fromFile({ source: chromaGridSource, Component: ChromaGrid, vanilla: chromaGridPort,
     Frame: teamScene,
     stage: () => ({ className: FILL, count: 3 }),
     props: (p) => ({ radius: Number(p.radius), count: Number(p.count) }) }),
@@ -61,7 +66,7 @@ export const magicBento = defineAnimation({
     glow: { type: 'number', label: 'Raio do brilho', min: 80, max: 400, step: 10, unit: 'px' },
     strength: { type: 'number', label: 'Intensidade da borda', min: 0.2, max: 1, step: 0.05 },
   },
-  ...fromFile({ source: magicBentoSource, Component: MagicBento,
+  ...fromFile({ source: magicBentoSource, Component: MagicBento, vanilla: magicBentoPort,
     Frame: featuresScene,
     stage: () => ({ className: FILL }),
     props: (p) => ({ glow: Number(p.glow), strength: Number(p.strength) }) }),
@@ -86,7 +91,7 @@ export const gooeyNav = defineAnimation({
   controls: {
     goo: { type: 'number', label: 'Quanto gruda', min: 4, max: 24, step: 1 },
   },
-  ...fromFile({ source: gooeyNavSource, Component: GooeyNav,
+  ...fromFile({ source: gooeyNavSource, Component: GooeyNav, vanilla: gooeyNavPort,
     Frame: saasScene,
     props: (p) => ({ goo: Number(p.goo) }) }),
   reference: { label: 'React Bits: Gooey Nav', url: 'https://reactbits.dev/components/gooey-nav' },
@@ -107,7 +112,7 @@ export const flowingMenu = defineAnimation({
   trigger: 'hover',
   defaults: { duration: 0, delay: 0, easing: 'spring' },
   settings: [],
-  ...fromFile({ source: flowingMenuSource, Component: FlowingMenu,
+  ...fromFile({ source: flowingMenuSource, Component: FlowingMenu, vanilla: flowingMenuPort,
     Frame: menuPageScene,
     stage: () => ({ className: FILL }),
     props: () => ({}) }),
@@ -136,7 +141,8 @@ export const folder = defineAnimation({
   },
   ...fromFile({ source: folderSource, Component: Folder,
     Frame: filesScene,
-    props: (p) => ({ sheets: Number(p.sheets), open: Number(p.open) }) }),
+    props: (p) => ({ sheets: Number(p.sheets), open: Number(p.open) }),
+    vanilla: folderPort }),
   reference: { label: 'React Bits: Folder', url: 'https://reactbits.dev/components/folder' },
 })
 

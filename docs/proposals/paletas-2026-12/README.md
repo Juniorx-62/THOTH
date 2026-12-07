@@ -1,6 +1,6 @@
 # Revisão das paletas alternáveis (dezembro de 2026)
 
-Decisão registrada no [ADR 0027](../../DECISIONS/0027-paletas-alternaveis-revisadas.md). Branch `claude/revisao-paletas-248e77`.
+Decisão registrada no [ADR 0028](../../DECISIONS/0028-paletas-alternaveis-revisadas.md). Branch `claude/revisao-paletas-248e77`, com `trabalho/identidade-e-recuperacao` mesclado (o ADR era 0027 e virou 0028, porque o 0027 já é "Toda peça em React e HTML"). As evidências abaixo são do estado depois do merge.
 
 ## 1. Onde há troca de paleta
 
@@ -81,7 +81,7 @@ Pior contraste do texto (que o Estúdio escolhe sozinho) contra as cores do degr
 
 ## 4. Evidências
 
-### `npm run verify` (07/12/2026, depois das mudanças)
+### `npm run verify` (07/12/2026, depois do merge)
 ```
 ✓ Tipos (tsc --noEmit)
 ✓ Testes
@@ -98,10 +98,10 @@ Tudo certo para o push.
 Os testes de contraste novos (`segment-themes.test.ts`, `schemes.test.ts`, `studio/model.test.ts`): 16 de 16 passando.
 
 ### Exportação das peças alteradas
-`node scripts/check-exports.mjs --only=component:color-picker,component:theme-picker --no-write`: as duas passam (`component.react.pass-deps 2`). O `report.json` não foi regravado; a validação oficial roda no GitHub Actions depois do push na main.
+`node scripts/check-exports.mjs --only=component:color-picker,component:theme-picker --no-write`, depois do merge: as duas passam (`component.react.pass-deps 2`). O `report.json` não foi regravado; a validação oficial roda no GitHub Actions depois do push na main.
 
 ### No navegador
-Servidor de desenvolvimento na porta 3217, Chrome sem janela (`scripts/lib/chrome.mjs`), 1280 px. Para cada marca e tema, o roteiro escolheu "Segmento: …" na prévia de `/layouts/landing-page` e leu as variáveis aplicadas. As 12 combinações bateram com os valores esperados e o console ficou sem erros:
+Servidor de desenvolvimento na porta 3217, Chrome sem janela (`scripts/lib/chrome.mjs`), 1280 px. Para cada marca e tema, o roteiro escolheu "Segmento: …" na prévia de `/layouts/landing-page` e de `/layouts/record-detail` (tela nova do branch mesclado) e leu as variáveis aplicadas. As 24 combinações (2 telas × 6 marcas × 2 temas) bateram com os valores esperados e o console ficou sem erros. Na primeira rodada, a primeira combinação falhou porque o servidor ainda estava frio; na segunda rodada, as 24 passaram.
 
 | Marca | Escuro (`--color-primary`, fundo) | Claro (`--color-primary`, fundo) |
 | --- | --- | --- |
@@ -113,10 +113,11 @@ Servidor de desenvolvimento na porta 3217, Chrome sem janela (`scripts/lib/chrom
 | Produto digital | `#A9ABF5`, `#131218` | `#4440A8`, `#F7F6F3` |
 
 Capturas nesta pasta:
-- Marcas: `segmento-<marca>-dark.png` e `segmento-<marca>-light.png` (cafe, viagens, esporte, atelie, bem-estar, produto-digital).
-- Seletor de tema: `theme-picker-dark.png`, `theme-picker-light.png`.
-- Seletor de cor: `color-picker-dark.png`, `color-picker-light.png`.
+- Marcas na página de apresentação: `segmento-<marca>-dark.png` e `segmento-<marca>-light.png` (cafe, viagens, esporte, atelie, bem-estar, produto-digital).
+- Marcas no detalhe de registro: `record-detail-segmento-<marca>-dark.png` e `-light.png`.
+- Seletor de tema: `theme-picker-dark.png`, `theme-picker-light.png`. Seletor de cor: `color-picker-dark.png`, `color-picker-light.png`.
+- Peças novas do branch mesclado, nos dois temas: `filter-bar-*.png`, `phone-field-*.png`. Elas não têm paleta própria e seguem os tokens.
 - Estúdio: `estudio-padrao.png`, `estudio-duna.png`, `estudio-opala.png`, `estudio-floresta.png`, `estudio-plasma.png`.
 
 ### Imagens de compartilhamento
-Este branch não tem `og:pieces`. A única imagem é a do site (`npm run og`, `public/og/thoth.jpg`), feita com miniaturas do Orthos UI, e nenhuma paleta revisada aparece nela. Nada a regerar.
+`THOTH_URL=http://localhost:3217 npm run og:pieces -- color-picker theme-picker`: as duas foram regeradas (`public/og/components/color-picker.jpg` e `theme-picker.jpg`). Na primeira tentativa, a prévia do color-picker não montou a tempo e ele foi refeito sozinho. A lista `src/features/seo/og-images.json` não mudou. A imagem geral do site (`public/og/thoth.jpg`) não mostra nenhuma paleta revisada.

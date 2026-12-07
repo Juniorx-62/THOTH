@@ -12,6 +12,7 @@ const general = [
 
 const contextual = [
   { keys: 'f', label: 'Marcar ou desmarcar como favorito (na página de um item)' },
+  { keys: 'c', label: 'Copiar os arquivos do painel de código (na página de um item)' },
   { keys: 'j', label: 'Ir para o próximo item (na página de um item ou numa referência aberta)' },
   { keys: 'k', label: 'Voltar para o item anterior (na página de um item ou numa referência aberta)' },
   { keys: 'r', label: 'Reiniciar a animação (Animações)' },

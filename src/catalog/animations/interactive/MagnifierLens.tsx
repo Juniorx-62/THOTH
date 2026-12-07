@@ -42,7 +42,8 @@ export function MagnifierLens({
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const shown = useSpring(0, { stiffness: 380, damping: 30 })
-  const scale = useSpring(0.6, { stiffness: 380, damping: 26 })
+  // Reduced motion: the lens starts at full size and never grows (only its opacity changes).
+  const scale = useSpring(reduce ? 1 : 0.6, { stiffness: 380, damping: 26 })
 
   /** Put the lens at `spot` (fractions of the photo). Writes styles only: no React render. */
   const place = (fx: number, fy: number) => {
@@ -66,7 +67,8 @@ export function MagnifierLens({
 
   useEffect(() => {
     shown.set(open ? 1 : 0)
-    scale.set(open || reduce ? 1 : 0.6)
+    if (reduce) scale.jump(1)
+    else scale.set(open ? 1 : 0.6)
   }, [open, reduce, shown, scale])
   // New zoom or size: redraw the lens where it is.
   useEffect(() => place(spot.current.x, spot.current.y))

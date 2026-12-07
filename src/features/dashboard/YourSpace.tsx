@@ -15,7 +15,9 @@ import {
   SparklesIcon,
   StarIcon,
 } from '@hugeicons/core-free-icons'
-import { catalog, recentlyAdded } from '~/catalog'
+import { catalogIndex } from '~/catalog/catalog-index'
+import { components, recentlyAdded } from '~/catalog/components-catalog'
+import { kitItems } from '~/catalog/kit'
 import { componentCategories, findComponentCategory } from '~/catalog/categories'
 import { SectionHeader } from '~/components/app/PageHeader'
 import { Badge, EmptyState, Skeleton } from '~/components/ui'
@@ -61,15 +63,15 @@ export function YourSpace() {
     const weight = new Map<string, number>()
     for (const e of history.entries) {
       if (e.kind !== 'component') continue
-      const c = catalog.components.find((x) => x.id === e.id)
+      const c = components.find((x) => x.id === e.id)
       if (c) weight.set(c.category, (weight.get(c.category) ?? 0) + e.count)
     }
     const seed = hashString(today)
-    const ranked = catalog.components
+    const ranked = components
       .filter((c) => !viewed.has(c.id))
       .sort((a, b) => (weight.get(b.category) ?? 0) - (weight.get(a.category) ?? 0) || (hashString(a.id) ^ seed) - (hashString(b.id) ^ seed))
-    const kitPick = catalog.kit[seed % catalog.kit.length]
-    const layout = catalog.layouts[seed % catalog.layouts.length]
+    const kitPick = kitItems[seed % kitItems.length]
+    const layout = catalogIndex.layouts[seed % catalogIndex.layouts.length]
     return {
       components: ranked.slice(0, 3).map((c) => ({
         def: c,
@@ -231,7 +233,7 @@ export function YourSpace() {
           <SectionHeader level={3} title="Categorias de componentes" />
           <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
             {componentCategories.map((c) => {
-              const count = catalog.components.filter((x) => x.category === c.id).length
+              const count = components.filter((x) => x.category === c.id).length
               return (
                 <Link
                   key={c.id}

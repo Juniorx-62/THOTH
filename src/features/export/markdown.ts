@@ -142,6 +142,10 @@ export const MARKDOWN_FIELDS = {
     example: 'ignorado',
     // Only the demo's staging in the lab (a scene around the piece): never in the code.
     hasScene: 'ignorado',
+    // The same values the code prints (keyframes, transition): the Markdown already has them.
+    spec: 'ignorado',
+    // A port to plain JavaScript: the HTML export ships it; the Markdown points to the reference code.
+    vanilla: 'ignorado',
     previewMinHeight: 'ignorado',
     reference: 'ignorado',
   } satisfies Coverage<AnimationDefinition>,
@@ -387,9 +391,18 @@ export interface MarkdownOptions {
   target: ExportFormat
   props?: Record<string, unknown>
   params?: AnimationParams
+  /**
+   * 'full' (padrão): a especificação inteira, com o código de referência. 'short': objetivo, estrutura,
+   * comportamento, propriedades, dependência principal e a lista de arquivos, sem código; diz o tamanho
+   * do completo. É o que o botão "Copiar para IA" copia, porque o completo de uma tela passa de 100 mil caracteres.
+   */
+  size?: 'short' | 'full'
 }
 
-export async function exportMarkdown(bundle: ExportBundle, { target, props, params }: MarkdownOptions): Promise<string> {
+/** Tamanho legível de um texto ("2 mil caracteres", "136 mil caracteres"). */
+export const promptSize = (text: string) => (text.length < 1000 ? `${text.length} caracteres` : `${Math.round(text.length / 1000)} mil caracteres`)
+
+export async function exportMarkdown(bundle: ExportBundle, { target, props, params, size = 'full' }: MarkdownOptions): Promise<string> {
   const impl = bundle[target]
   const other = bundle[target === 'react' ? 'html' : 'react']
   const targetImpl = isAvailable(impl) ? impl : undefined
@@ -403,6 +416,8 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   let behaviour: string[] = []
   let properties: string[] = []
   let a11y: string[] = []
+  /** O que o prompt curto leva de "Contexto visual": a estrutura, sem a tabela de cores. */
+  let structure: string[] = []
   let profile: Profile = 'display'
 
   if (kind === 'component') {
@@ -424,6 +439,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
       'Tema escuro por padrão, com variante clara; cantos arredondados de 6 a 14 px, bordas finas (1 px) e sombras suaves; tipografia Geist (ou a fonte do sistema), texto base de 14 px e controles de 28, 32 ou 40 px de altura.',
       ...(tokenTable(code).length ? ['', 'Cores usadas (tokens do THOTH; no seu projeto, use os equivalentes):', '', ...tokenTable(code)] : []),
     ]
+    structure = visual.slice(0, 1)
     behaviour = [
       ...list(def.variants.map((v) => `Variação “${v.name}”${v.description ? `: ${v.description}` : ''} (${JSON.stringify(v.props)})`)),
       ...(def.states?.length ? list(def.states.map((s) => `Estado “${s.name}” (${JSON.stringify(s.props)})`)) : []),
@@ -514,6 +530,7 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
       ...def.structure.map((r, i) => `${i + 1}. **${r.name}**: ${r.detail}`),
       ...(tokenTable(code).length ? ['', 'Cores usadas (tokens do THOTH):', '', ...tokenTable(code)] : []),
     ]
+    structure = [`Grade: ${def.grid}.`, '', ...def.structure.map((r, i) => `${i + 1}. **${r.name}**: ${r.detail}`)]
     behaviour = ['Os componentes da tela (botões, campos, abas, tabelas…) seguem o comportamento padrão de cada um; o código de referência traz todos.']
     properties = ['A tela não recebe propriedades: os dados são constantes no próprio arquivo. Transforme-os em props ou ligue-os à sua fonte de dados.']
     a11y = []
@@ -524,9 +541,13 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   const targetNote = targetImpl
     ? targetImpl.relation === 'native'
       ? `Há uma implementação pronta nesta tecnologia (abaixo). Portabilidade: ${PORTABILITY_LABEL[targetImpl.portability]}.`
-      : targetImpl.relation === 'wrapper'
-        ? `Há uma implementação pronta, que monta o componente HTML dentro do React. ${targetImpl.equivalence ?? ''}`
-        : `Há um equivalente pronto nesta tecnologia. ${targetImpl.equivalence ?? ''}`
+      : targetImpl.relation === 'generated'
+        ? `Há uma implementação pronta nesta tecnologia (abaixo), gerada da mesma fonte que a outra versão: movimento e tempos iguais por construção. Portabilidade: ${PORTABILITY_LABEL[targetImpl.portability]}.`
+        : targetImpl.relation === 'static'
+          ? `Há só a estrutura e o visual no estado inicial nesta tecnologia (abaixo): o comportamento não vem junto e precisa ser escrito. ${targetImpl.equivalence ?? ''}`
+          : targetImpl.relation === 'wrapper'
+            ? `Há uma implementação pronta, que monta o componente HTML dentro do React. ${targetImpl.equivalence ?? ''}`
+            : `Há um equivalente pronto nesta tecnologia. ${targetImpl.equivalence ?? ''}`
     : `Não há implementação pronta nesta tecnologia no THOTH. ${reason} ${reference ? `O código de referência abaixo está em ${TARGET[reference.format]}: use-o como referência de comportamento e reescreva em ${TARGET[target]}.` : ''}`
 
   const out = [
@@ -606,5 +627,45 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
     ]),
     '',
   ]
-  return out.join('\n').replace(/\n{3,}/g, '\n\n')
+  const full = out.join('\n').replace(/\n{3,}/g, '\n\n')
+  if (size === 'full') return full
+
+  const files = reference ? referenceFiles(reference) : []
+  const usageAt = properties.indexOf('Exemplo de uso:')
+  const short = [
+    `# ${title}`,
+    '',
+    `> Resumo gerado pelo THOTH em ${today}. Tecnologia de destino: ${TARGET[target]}. O prompt completo, com o código de referência, tem ${promptSize(full)}; use-o quando a IA precisar do código.`,
+    '',
+    '## Objetivo',
+    '',
+    ...objective,
+    '',
+    ...(structure.length ? ['## Estrutura', '', ...structure, ''] : []),
+    '## Comportamento esperado',
+    '',
+    ...behaviour,
+    ...(behaviour.length ? [''] : []),
+    ...list(PROFILE_BEHAVIOUR[profile].slice(0, 2)),
+    '',
+    '## Propriedades',
+    '',
+    // The usage example of a component is code: the short prompt keeps only the table.
+    ...(usageAt > 0 ? properties.slice(0, usageAt) : properties),
+    '',
+    '## Dependências',
+    '',
+    ...dependencySection(reference),
+    '',
+    ...(reference && files.length
+      ? [`## Arquivos da implementação ${reference === targetImpl ? 'pronta' : `de referência (${TARGET[reference.format]})`}`, '', ...list(files.map((f) => `\`${f.path}\``)), '']
+      : []),
+    '## Instruções',
+    '',
+    '- Implemente no projeto atual, com a arquitetura, os tokens, os ícones e as convenções que ele já tem.',
+    '- Reproduza o comportamento, os estados e a acessibilidade descritos; tudo que funciona com o mouse funciona pelo teclado.',
+    '- Valide em 375 px e 1280 px, no tema claro e no escuro, com movimento reduzido e sem erros no console.',
+    '',
+  ]
+  return short.join('\n').replace(/\n{3,}/g, '\n\n')
 }

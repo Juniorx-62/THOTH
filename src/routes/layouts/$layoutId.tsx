@@ -19,8 +19,8 @@ import { updateSettings, useSetting } from '~/data/stores/settings'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
-import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyPrompt } from '~/features/library/CopyPrompt'
+import { PieceActions } from '~/features/library/PieceActions'
+import { RelatedIdeas } from '~/features/ideas/RelatedIdeas'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
 import { componentsUsedBy } from '~/features/layouts/parts-used'
@@ -58,15 +58,36 @@ function LayoutDetail() {
   const viewport = (picked?.id === def.id ? picked.viewport : undefined) ?? deviceViewport
   const setViewport = (v: PreviewViewport) => setPicked({ id: def.id, viewport: v })
   const stage = useRef<HTMLDivElement>(null)
+  // In full screen the screen fills the whole display (no frame, padding or fixed 720 px height).
+  const [isFull, setIsFull] = useState(false)
+  useEffect(() => {
+    const sync = () => setIsFull(document.fullscreenElement !== null && document.fullscreenElement === stage.current)
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
   // Marca da prévia: o conjunto de tokens do Sistema de design (cor, fonte e cantos) aplicado só a esta tela.
   const { data: tokenData } = useTokenSets()
   const [brandId, setBrandId] = useState(BRAND_TOKEN_SET_ID)
   const segmentSets = useMemo(() => segmentTokenSets(), [])
   const brandSets = [...allTokenSets(tokenData), ...segmentSets]
   const brand = segmentSets.find((x) => x.id === brandId) ?? getTokenSet(tokenData, brandId)
+  // Safari on the iPhone has no Fullscreen API for elements, and the browser may also refuse it: then the
+  // preview is brought into view and focused instead, so the button still does something useful.
   const fullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void stage.current?.requestFullscreen?.()
+    const el = stage.current
+    if (!el) return
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {})
+      return
+    }
+    const showInPage = () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      // Focus first: focusing during a smooth scroll stops it halfway.
+      el.focus({ preventScroll: true })
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
+    if (typeof el.requestFullscreen !== 'function' || document.fullscreenEnabled === false) showInPage()
+    else el.requestFullscreen().catch(showInPage)
   }
   // Loaded once for both the code panel and the list of library parts.
   const sources = useSources(def.files)
@@ -92,10 +113,15 @@ function LayoutDetail() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código desta tela" />
-          <FavoriteButton kind="layout" id={def.id} name={def.name} withLabel hotkey />
-        </div>
+        <PieceActions
+          kind="modelo de tela"
+          favoriteKind="layout"
+          id={def.id}
+          name={def.name}
+          exp={exp}
+          what="esta tela"
+          test={{ onClick: fullscreen, hint: 'Abre a tela em tela cheia para clicar, digitar e navegar como num produto de verdade.' }}
+        />
       </header>
 
       <PreviewToolbar
@@ -128,9 +154,22 @@ function LayoutDetail() {
           {viewport ? `${viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · ` : ''}dados de exemplo
         </span>
       </PreviewToolbar>
-      <div ref={stage} className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
-        {def.inline ? (
-          <LayoutOnPage Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} vars={brandVars} />
+      <div ref={stage} tabIndex={-1} aria-label={`Prévia: ${def.name}`} role="region" className={cn(
+          'scroll-mt-4 focus-visible:outline-2 focus-visible:outline-ring',
+          isFull ? 'h-dvh w-dvw overflow-y-auto' : 'rounded-xl border border-border p-2 sm:p-6',
+          bgClass[previewBackground],
+        )}
+      >
+        {isFull && !def.inline ? (
+          <LayoutFrame fill Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} vars={brandVars} />
+        ) : def.inline ? (
+          <LayoutOnPage
+            Component={def.Component}
+            theme={theme ?? appTheme}
+            viewport={viewport ?? 'full'}
+            vars={brandVars}
+            className={isFull ? (viewport === 'full' || !viewport ? 'max-w-none min-h-dvh rounded-none ring-0 shadow-none' : 'min-h-dvh') : undefined}
+          />
         ) : viewport ? (
           <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} vars={brandVars} />
         ) : (
@@ -165,6 +204,8 @@ function LayoutDetail() {
       <div className="mt-10">
         <ExportDetails state={exp} />
       </div>
+
+      <RelatedIdeas kind="layout" id={def.id} />
 
       <RelatedItems
         title="Peças da biblioteca usadas nesta tela"

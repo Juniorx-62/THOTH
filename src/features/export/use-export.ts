@@ -20,8 +20,8 @@ export interface ExportState {
   validation?: FormatValidation
   /** Whether that validation still describes the code (its fingerprint against the current one). */
   freshness: Freshness
-  /** The Markdown for an AI assistant, for `target` (defaults to `tech`). */
-  markdown: (target?: ExportFormat) => Promise<string>
+  /** The Markdown for an AI assistant, for `target` (defaults to `tech`); `size` 'short' leaves the code out. */
+  markdown: (target?: ExportFormat, size?: 'short' | 'full') => Promise<string>
   props?: Record<string, unknown>
   params?: AnimationParams
   retry: () => void
@@ -120,17 +120,17 @@ export function useExportState(
   const bundleRef = useRef(bundle)
   bundleRef.current = bundle
   const markdown = useCallback(
-    async (target?: ExportFormat) => {
+    async (target?: ExportFormat, size: 'short' | 'full' = 'full') => {
       const m = await load()
       // Some animations download their source after the page opens: a prompt copied before that
       // would say "ainda está carregando", so wait for them and build again.
       if (item.kind === 'animation') {
         const { lazySources } = await import('~/catalog/animations/definitions/code-defaults')
         await lazySources.loadAll()
-        return m.exportMarkdown(await m.loadExport(item, { props, params }), { target: target ?? tech, props, params })
+        return m.exportMarkdown(await m.loadExport(item, { props, params }), { target: target ?? tech, props, params, size })
       }
       const b = bundleRef.current ?? (await m.loadExport(item, { props, params }))
-      return m.exportMarkdown(b, { target: target ?? tech, props, params })
+      return m.exportMarkdown(b, { target: target ?? tech, props, params, size })
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [key, tech],

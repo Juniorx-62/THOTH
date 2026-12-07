@@ -183,6 +183,7 @@ src/features/export/
   theme.ts         thoth-theme.css: tokens + src/styles/catalog.css, para Tailwind 4
   project.ts       o projeto pronto em volta (Vite + React + TS, ou página HTML)
   counterparts.ts  a única tabela feita à mão: componente React ↔ item do Orthos UI
+  spec-html.ts     animações fromSpec → CSS (quadros-chave, :hover, :active, mola em linear())
   markdown.ts      especificação para IA, com perfis por tipo de recurso
   check.ts         "Validar agora": roda a exportação no sandbox, como projeto limpo
   report.json      resultado de scripts/check-exports.mjs (gerado)
@@ -195,10 +196,26 @@ src/features/export/
 | --- | --- | --- |
 | Componente | Os arquivos reais com as pastas (`src/components/combobox/Combobox.tsx`, `src/components/_shared/floating.ts`), `thoth-theme.css`, "Como usar" com as propriedades atuais e o `App.tsx` de exemplo | O equivalente do Orthos UI, quando existe (`counterparts.ts`), marcado como **equivalente, não idêntico**; senão, indisponível com o motivo |
 | Item do Orthos UI | Invólucro: o mesmo HTML, CSS e JS montados pelo React e iniciados por `Orthos.init` | Nativo: HTML, CSS e JS isolados, página pronta e arquivo único |
-| Animação | Módulo completo; elemento `<motion.x>` vira componente com `children`; CSS com exemplo em JSX. Trechos que dependem do componente onde entram ficam indisponíveis (o trecho continua visível) | Só as animações em CSS (com a marcação de `html` na definição); as de Motion para React ficam indisponíveis |
+| Animação | Módulo completo; elemento `<motion.x>` vira componente com `children`; CSS com exemplo em JSX. Trechos que dependem do componente onde entram ficam indisponíveis (o trecho continua visível) | As animações em CSS (com a marcação de `html` na definição) e as `fromSpec`, cujo CSS é **gerado** dos mesmos valores (`spec-html.ts`); as demais de Motion para React ficam indisponíveis até ganharem porte (decisão 0027) |
 | Modelo de tela | A tela e todos os componentes que ela importa, o tema e o exemplo | A tela pronta do Orthos UI equivalente (painel, entrada, pagamento, preços, erro); senão, indisponível |
 
 O `.zip` traz o projeto pronto para rodar (`package.json` com só as dependências declaradas, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/main.tsx`, `src/index.css` e as fotos de exemplo, baixadas do próprio THOTH). É o mesmo projeto que a validação compila.
+
+### Relação com a peça (decisão 0027)
+
+Cada formato diz como o código se relaciona com a peça (`relation` em `types.ts`), no selo do painel de código, no aviso acima dos arquivos e no `report.json`:
+
+| Relação | Selo | Quando |
+| --- | --- | --- |
+| `native` | (nenhum) | Escrito para a tecnologia, inclusive os portes à mão do THOTH |
+| `generated` | Gerado | Derivado da mesma fonte declarativa que o outro formato (`fromSpec` → CSS) |
+| `wrapper` | Invólucro | O Orthos UI montado pelo React |
+| `counterpart` | Equivalente | A peça do Orthos UI com o mesmo padrão (`counterparts.ts`) |
+| `static` | Estático | Estrutura e visual no estado inicial, sem comportamento |
+
+`npm run export:coverage` conta "HTML completo" (native, generated, counterpart) separado de "HTML estático". O `check-exports` grava a relação em cada resultado e a atualiza nos resultados mantidos de uma execução parcial.
+
+Nas animações, o `check-exports` também confere o **movimento reduzido**: com `prefers-reduced-motion: reduce`, 500 ms depois de abrir, nenhuma animação de transform rodando (Web Animations, CSS) e nenhum elemento com o transform mudando entre duas amostras (Motion e requestAnimationFrame escrevem o estilo).
 
 ### Portabilidade
 
@@ -215,11 +232,17 @@ Calculada pelo montador, nunca escrita à mão:
 
 Os componentes usam classes de token (`bg-surface`, `text-fg`, `h-control-md`, `inscription`, `animate-scale-in`) que um Tailwind 4 padrão não gera. `theme.ts` monta um arquivo a partir de `brand/tokens/*.css` e de `src/styles/catalog.css` (variantes, animações, utilitários e base da página que os componentes usam; o `app.css` importa o mesmo arquivo, então os dois nunca divergem). Os `--color-*: initial` do app ficam de fora: o tema **acrescenta** as cores do THOTH sem apagar as do projeto. Os nomes que os dois têm (`text-sm`, `rounded-lg`, `shadow-md`, `font-sans`) passam a valer como no THOTH, e o painel avisa.
 
-### Copiar prompt e a aba "Prompt para IA"
+### Barra de ações, "Copiar para IA" e a aba "Prompt para IA"
 
-Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Orthos UI, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`.
+Toda página de peça (componente React, Orthos UI, animação e modelo de tela) tem a **mesma barra de ações**, `src/features/library/PieceActions.tsx`, com os mesmos nomes e na mesma ordem: **Pegar o código** (vai ao painel de código, `#codigo`), **Copiar para IA**, **Testar** (Área de testes nos componentes, editor no Orthos UI, painel Ajustes nas animações, tela cheia nos modelos de tela), favoritar e o menu **…** (prompt completo, bancada e comparar nos componentes, reportar problema).
 
-`scripts/check-prompts.mjs` gera e confere o texto de todos os itens (seções obrigatórias, nenhum placeholder, nenhum caminho local); `--dump=pasta` grava os textos para leitura.
+O prompt tem dois tamanhos, gerados por `exportMarkdown(bundle, { size })`:
+- **Resumo** (`size: 'short'`, o que "Copiar para IA" copia): objetivo, estrutura, comportamento, propriedades, dependências e a lista de arquivos, sem código, dizendo o tamanho do completo. Fica entre 2 e 4 mil caracteres.
+- **Completo** (`size: 'full'`, o padrão da função): a especificação inteira com o código de referência. O de uma tela passa de 100 mil caracteres; fica no menu "…" e na aba.
+
+A aba **Prompt para IA** do painel de código mostra os dois (Resumo e "Completo, com o código"), com o tamanho, e copia o que estiver aberto. O destino (React ou HTML) segue a aba React/HTML escolhida. Fora das páginas de peça, a Área de testes usa `CopyPrompt.tsx` com o resumo e o **Estúdio** usa `studio-prompt.ts`.
+
+`scripts/check-prompts.mjs` gera e confere o texto de todos os itens nos dois tamanhos (seções obrigatórias, nenhum placeholder, nenhum caminho local; o resumo sem código e com até 12 mil caracteres); `--dump=pasta` grava os textos para leitura.
 
 ### Conteúdo do prompt
 

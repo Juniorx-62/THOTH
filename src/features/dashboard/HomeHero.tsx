@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { HtmlFile01Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
-import { catalog, componentsInCategory } from '~/catalog'
+import { ArrowRight02Icon, HtmlFile01Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
+import { componentsInCategory } from '~/catalog/components-catalog'
+import { kitItems } from '~/catalog/kit'
 import { findComponentCategory } from '~/catalog/categories'
 import { Avatar } from '~/catalog/components/avatar/Avatar'
 import { useReducedMotionPreference } from '~/components/app/preferences'
@@ -22,7 +23,7 @@ export function HomeHero() {
       const c = findComponentCategory(id)
       return c ? [{ key: id, label: c.name, icon: c.icon, count: componentsInCategory(id).length, to: '/components' as const, search: { category: id } }] : []
     }),
-    { key: 'html', label: 'HTML puro', icon: HtmlFile01Icon, count: catalog.kit.length, to: '/components' as const, search: { tech: 'html' } },
+    { key: 'html', label: 'HTML puro', icon: HtmlFile01Icon, count: kitItems.length, to: '/components' as const, search: { tech: 'html' } },
   ]
 
   return (
@@ -46,6 +47,32 @@ export function HomeHero() {
             <Kbd keys="mod+k" className="pointer-coarse:hidden" />
           </button>
         </div>
+        {/* Para quem nunca levou uma peça para um projeto (ou monta com uma IA): o caminho de primeira vez do guia. */}
+        <p className="-mt-2 text-sm text-fg-muted">
+          Primeira vez?{' '}
+          <Link
+            to="/guides/$guideId"
+            params={{ guideId: 'use-in-project' }}
+            hash="g-start"
+            className="inline-flex min-h-6 items-center gap-1 font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
+          >
+            Comece aqui
+            <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+          </Link>
+          <span className="text-fg-subtle"> Do zero, com uma IA ou num projeto que já existe.</span>
+        </p>
+        {/* For whoever has to change a screen and has no reference: the ways to solve it, with the pieces. */}
+        <p className="-mt-4 text-sm text-fg-muted">
+          Sem ideia de como mudar uma tela?{' '}
+          <Link
+            to="/ideias"
+            className="inline-flex min-h-6 items-center gap-1 font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
+          >
+            Ideias para…
+            <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+          </Link>
+          <span className="text-fg-subtle"> Tabela, formulário, avisos, painel e mais.</span>
+        </p>
         <nav aria-label="Atalhos por categoria" className="flex flex-col gap-2 pt-2">
           <span className="text-xs text-fg-subtle">Vá direto para</span>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">

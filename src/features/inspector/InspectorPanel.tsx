@@ -68,6 +68,30 @@ const SHADOWS = [
 const px = (v: string) => parseFloat(v) || 0
 
 /**
+ * Esc anywhere on the page, as on the preview: the first drops the selection, the next turns the inspector off.
+ * It belongs to the page that owns the controller (not to the panel), so it keeps working when the "Elemento"
+ * panel is not on screen, for instance with the "Ajustes" tab open. The preview handles its own Esc (and
+ * prevents it); a field being typed in keeps Esc to cancel its value.
+ */
+export function useInspectorEscape(controller: InspectorController) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
+      const snap = controller.getSnapshot()
+      if (!snap.enabled) return
+      const t = e.target
+      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      // Dialogs and menus on top close first.
+      if (document.querySelector('[role="dialog"][aria-modal="true"], [role="menu"]')) return
+      if (snap.selected) controller.select(null)
+      else controller.setEnabled(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [controller])
+}
+
+/**
  * The "Elemento" panel: shows and edits the selected element of the preview,
  * DevTools-style, plus the list of changes with Copiar CSS and Desfazer.
  */

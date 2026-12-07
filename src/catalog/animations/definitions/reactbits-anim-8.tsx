@@ -2,6 +2,7 @@ import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
 import { FlyingPosters } from '../interactive/FlyingPosters'
+import { flyingPostersPort } from '../vanilla/flying-posters'
 
 /*
  * Last batch of effects inspired by the free React Bits catalogue
@@ -32,7 +33,7 @@ export const flyingPosters = defineAnimation({
     speed: { type: 'number', label: 'Velocidade', min: 0.2, max: 3, step: 0.1 },
     count: { type: 'number', label: 'Cartazes', min: 3, max: 10, step: 1 },
   },
-  ...fromFile({ source: flyingPostersSource, Component: FlyingPosters, props: (p) => ({ speed: Number(p.speed), count: Number(p.count) }), paused: 'paused' }),
+  ...fromFile({ source: flyingPostersSource, Component: FlyingPosters, vanilla: flyingPostersPort, props: (p) => ({ speed: Number(p.speed), count: Number(p.count) }), paused: 'paused' }),
   reference: { label: 'React Bits: Flying Posters', url: 'https://reactbits.dev/components/flying-posters' },
 })
 

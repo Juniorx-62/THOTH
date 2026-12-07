@@ -4,8 +4,7 @@
  * changing this file, not the pages.
  */
 import { animations, animationsInCategory, getAnimation } from './animations-catalog'
-import { components, componentsInCategory, getComponent } from './components-catalog'
-import { componentRegistry } from './components/registry'
+import { components, componentsInCategory, getComponent, recentlyAdded } from './components-catalog'
 import { exampleRegistry } from './examples/registry'
 import { kitItems } from './kit'
 import { getLayout, layouts, layoutsInCategory } from './layouts-catalog'
@@ -25,13 +24,10 @@ export const catalog = {
   examples: exampleRegistry,
 }
 
+export { recentlyAdded }
 export { getAnimation, getComponent, getLayout, animationsInCategory, componentsInCategory, layoutsInCategory }
 export const getExample = (id: string) => exampleRegistry.find((e) => e.id === id)
 
 
 export { neighbours } from './neighbours'
 
-/** Newest first, by the date each entry joined the library. */
-export function recentlyAdded(limit = 6) {
-  return [...componentRegistry].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, limit)
-}

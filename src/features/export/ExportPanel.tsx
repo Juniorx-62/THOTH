@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
@@ -15,8 +15,10 @@ import {
 import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
 import { Badge, Button, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
 import { cn, copyText, downloadFile } from '~/lib/utils'
+import { useSetting } from '~/data/stores/settings'
+import { useHotkeys } from '~/lib/hotkeys'
 import { STATUS_LABEL } from './report'
-import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability } from './types'
+import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, RELATION_HELP, RELATION_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability, type Relation } from './types'
 import type { ExportState } from './use-export'
 
 const TECH_LABEL: Record<ExportFormat, string> = { react: 'React', html: 'HTML' }
@@ -81,6 +83,30 @@ export function PortabilityBadge({ value }: { value: Portability }) {
   )
 }
 
+/** How the code relates to the piece (decisão 0027), shown when it is not the piece's own native code. */
+export function RelationBadge({ value }: { value: Relation }) {
+  return (
+    <Tooltip content={RELATION_HELP[value]}>
+      <span tabIndex={0} className="rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring">
+        <Badge tone={value === 'static' ? 'warning' : 'outline'}>{RELATION_LABEL[value]}</Badge>
+      </span>
+    </Tooltip>
+  )
+}
+
+/** The two badges in words, for whoever doesn't know them yet (Configurações › "Mostrar as explicações"). */
+function badgeExplanation(portability: Portability, state: ExportState) {
+  const v = state.validation
+  const validation = !v
+    ? 'Ainda não passou pelo teste automático fora do THOTH.'
+    : state.freshness === 'stale'
+      ? 'O código mudou depois do último teste automático fora do THOTH; o resultado anterior pode não valer mais.'
+      : v.status === 'fail'
+        ? 'O teste automático fora do THOTH achou problemas: veja em “Usar em outro projeto”.'
+        : 'Testado fora do THOTH, num projeto limpo, só com estes arquivos.'
+  return `${PORTABILITY_LABEL[portability]}: ${PORTABILITY_HELP[portability].charAt(0).toLowerCase()}${PORTABILITY_HELP[portability].slice(1)} ${validation}`
+}
+
 export function ValidationBadge({ state, href = '#usar-fora' }: { state: ExportState; href?: string }) {
   const v = state.validation
   const when = v?.validatedAt ?? state.report?.generatedAt
@@ -131,6 +157,7 @@ export function ExportPanel({
   const { bundle, error, tech, view } = state
   const impl = bundle?.[tech]
   const tab = view === 'markdown' ? 'markdown' : tech
+  const explain = useSetting('explanations')
 
   return (
     <div id="codigo" className={cn('flex min-w-0 scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
@@ -157,8 +184,10 @@ export function ExportPanel({
       {view === 'code' && isAvailable(impl) && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border px-3 py-1.5">
           <span className="mr-auto min-w-0 truncate font-mono text-2xs text-fg-subtle">{impl.stack}</span>
+          {impl.relation !== 'native' && <RelationBadge value={impl.relation} />}
           <PortabilityBadge value={impl.portability} />
           <ValidationBadge state={state} href={detailsHref} />
+          {explain && <p className="w-full text-2xs text-pretty text-fg-subtle">{badgeExplanation(impl.portability, state)}</p>}
         </div>
       )}
 
@@ -226,6 +255,10 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
       () => toast({ title: 'Arquivos copiados', description: 'Cada arquivo vem com o caminho dele no projeto.', variant: 'success' }),
       () => toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' }),
     )
+  // "c" copies every file, like the button: the quick way for whoever already knows the piece.
+  // A hidden copy of the panel (the Área de testes keeps one per layout) stays quiet.
+  const bar = useRef<HTMLDivElement>(null)
+  useHotkeys({ c: () => bar.current?.offsetParent && void copyAll() })
   const zip = async () => {
     setZipping(true)
     try {
@@ -242,8 +275,10 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
         <p className="flex items-start gap-2 border-b border-border px-3 py-2 text-xs text-fg-muted">
           <HugeiconsIcon icon={InformationCircleIcon} className="mt-px size-3.5 shrink-0 text-fg-subtle" aria-hidden />
           <span>
-            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : 'Mesmo componente, montado pelo React. '}</strong>
-            {impl.relation === 'counterpart' && impl.counterpart ? (
+            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : impl.relation === 'generated' ? 'Gerado. ' : impl.relation === 'static' ? 'Só estrutura e visual. ' : 'Mesmo componente, montado pelo React. '}</strong>
+            {impl.relation === 'generated' || impl.relation === 'static' ? (
+              <>{impl.equivalence ?? RELATION_HELP[impl.relation]}</>
+            ) : impl.relation === 'counterpart' && impl.counterpart ? (
               <>
                 Esta é a implementação do Orthos UI “{impl.counterpart.name}”: mesmo padrão e comportamento, com o visual do Orthos UI.{' '}
                 <Link to={impl.counterpart.href} className="text-primary-emphasis hover:underline">
@@ -268,8 +303,8 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
           </span>
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-end gap-1.5 border-b border-border px-2 py-1.5">
-        <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele">
+      <div ref={bar} className="flex flex-wrap items-center justify-end gap-1.5 border-b border-border px-2 py-1.5">
+        <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele" shortcut="C">
           <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
             Copiar arquivos
           </Button>
@@ -288,19 +323,21 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
 function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: string }) {
   const { toast } = useToast()
   const [text, setText] = useState<string | null>(null)
+  // The summary is what "Copiar para IA" copies; the full one carries the reference code (a screen passes 100 thousand characters).
+  const [size, setSize] = useState<'short' | 'full'>('short')
   const { tech, markdown } = state
   useEffect(() => {
     let alive = true
     setText(null)
-    markdown(tech).then(
+    markdown(tech, size).then(
       (t) => alive && setText(t),
       () => alive && setText('Não foi possível gerar o Markdown. Tente de novo.'),
     )
     return () => {
       alive = false
     }
-  }, [markdown, tech])
-  const name = `implementar-${state.item.id}-${tech}.md`
+  }, [markdown, tech, size])
+  const name = `implementar-${state.item.id}-${tech}${size === 'short' ? '-resumo' : ''}.md`
   const copy = () =>
     text &&
     copyText(text).then(
@@ -322,6 +359,17 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
             { id: 'html', label: 'HTML' },
           ]}
         />
+        <Tabs
+          aria-label="Tamanho do prompt"
+          variant="segmented"
+          size="sm"
+          value={size}
+          onValueChange={(v) => setSize(v as 'short' | 'full')}
+          items={[
+            { id: 'short', label: 'Resumo' },
+            { id: 'full', label: 'Completo, com o código' },
+          ]}
+        />
       </div>
       {text === null ? (
         <div className="p-3" role="status" aria-label="Gerando o Markdown">
@@ -331,7 +379,7 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
         <CodePanel key={name} files={[{ name, label: 'Prompt', code: text }]} maxHeight={maxHeight} ariaLabel="Prompt para IA (Markdown)" className="min-h-0 flex-1 rounded-none border-0" />
       )}
       <div className="flex flex-wrap items-center gap-1.5 border-t border-border px-2 py-1.5">
-        <span className="mr-auto pl-1 text-2xs text-fg-subtle">{text ? `${Math.round(text.length / 1000)} mil caracteres` : ''}</span>
+        <span className="mr-auto pl-1 text-2xs text-fg-subtle">{text ? (text.length < 1000 ? `${text.length} caracteres` : `${Math.round(text.length / 1000)} mil caracteres`) : ''}</span>
         <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => text && downloadFile(name, text, 'text/markdown')} disabled={!text}>
           Baixar .md
         </Button>

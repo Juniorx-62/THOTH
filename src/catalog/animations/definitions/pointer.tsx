@@ -5,6 +5,10 @@ import { DotGrid } from '../interactive/DotGrid'
 import { MagnifierLens } from '../interactive/MagnifierLens'
 import { ReactiveLetters } from '../interactive/ReactiveLetters'
 import { StickyCursor } from '../interactive/StickyCursor'
+import { magnifierLensPort } from '../vanilla/magnifier-lens'
+import { dotGridPort } from '../vanilla/dot-grid'
+import { stickyCursorPort } from '../vanilla/sticky-cursor'
+import { reactiveLettersPort } from '../vanilla/reactive-letters'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const dotGridSource = lazySource(() => import('../interactive/DotGrid.tsx?raw'))
@@ -46,6 +50,7 @@ export const dotGrid = defineAnimation({
     Component: DotGrid,
     props: (p) => ({ gap: Number(p.gap), radius: Number(p.radius), strength: Number(p.strength), color: String(p.color) }),
     stage: () => ({ className: '@3xl:h-72 @3xl:w-[560px]' }),
+    vanilla: dotGridPort,
   }),
   reference: { label: 'MDN: Canvas API', url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/Canvas_API' },
 })
@@ -74,6 +79,7 @@ export const stickyCursor = defineAnimation({
     source: stickySource,
     Component: StickyCursor,
     props: (p) => ({ size: Number(p.size), padding: Number(p.padding), magnet: Number(p.magnet), stiffness: Number(p.stiffness) }),
+    vanilla: stickyCursorPort,
   }),
   reference: { label: 'MDN: clip-path', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/clip-path' },
 })
@@ -110,6 +116,7 @@ export const reactiveLetters = defineAnimation({
     source: lettersSource,
     Component: ReactiveLetters,
     props: (p) => ({ text: String(p.text), radius: Number(p.radius), lift: Number(p.lift), weight: Boolean(p.weight), effect: p.effect === 'grow' ? ('grow' as const) : ('lift' as const) }),
+    vanilla: reactiveLettersPort,
   }),
   reference: { label: 'MDN: fontes variáveis', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_fonts/Variable_fonts_guide' },
 })
@@ -136,6 +143,7 @@ export const magnifierLens = defineAnimation({
   ...fromFile({
     source: magnifierSource,
     Component: MagnifierLens,
+    vanilla: magnifierLensPort,
     props: (p) => ({ zoom: Number(p.zoom), size: Number(p.size), shape: p.shape === 'square' ? ('square' as const) : ('circle' as const) }),
     stage: () => ({ className: '@3xl:w-[420px]' }),
   }),

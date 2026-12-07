@@ -1,10 +1,12 @@
 import {
   BookOpen01Icon,
+  BulbIcon,
   DashboardSquare01Icon,
   ComponentIcon,
   Home01Icon,
   Idea01Icon,
   LayoutTemplateIcon,
+  News01Icon,
   Motion02Icon,
   PaintBoardIcon,
   PaintBrush02Icon,
@@ -74,8 +76,10 @@ export const navGroups: NavGroup[] = [
     label: 'Referência',
     items: [
       { id: 'design-system', label: 'Sistema de design', to: '/design-system', icon: PaintBoardIcon, shortcut: 'g s', description: 'Cores, fontes, espaçamentos, cantos e sombras' },
+      { id: 'ideas', label: 'Ideias para…', to: '/ideias', icon: BulbIcon, shortcut: 'g e', description: 'Jeitos de resolver uma tela ou um componente, e quando usar cada um' },
       { id: 'guides', label: 'Guias', to: '/guides', icon: BookOpen01Icon, shortcut: 'g u', description: 'Como combinar componentes, com exemplos ao vivo' },
       { id: 'inspiration', label: 'Inspirações', to: '/inspiration', icon: Idea01Icon, shortcut: 'g i', description: 'Suas referências salvas e a seleção do THOTH' },
+      { id: 'news', label: 'Novidades', to: '/novidades', icon: News01Icon, shortcut: 'g n', description: 'As peças na ordem em que chegaram, também em RSS' },
     ],
   },
 ]

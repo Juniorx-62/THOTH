@@ -22,11 +22,14 @@ const { createServer } = await import('vite')
 const vite = await createServer({ root: ROOT, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, resolve: { alias: { '~': join(ROOT, 'src'), '@brand': join(ROOT, 'brand') } } })
 
 const ITEM = ['## Objetivo', '## Contexto visual', '## Comportamento esperado', '## Propriedades', '## Responsividade', '## Acessibilidade', '## Dependências', '## Referência de implementação', '## Instruções de implementação', '## Critérios de aceite']
+const SHORT = ['## Objetivo', '## Comportamento esperado', '## Propriedades', '## Dependências', '## Instruções']
+// O resumo precisa caber numa conversa com folga; o completo de uma tela passa de 100 mil caracteres.
+const SHORT_MAX = 12000
 const BAD = [/\bundefined\b/, /\[object /, /\bNaN\b/, /\bTODO\b/, /\{\{/, /<seu /i, /[A-Za-z]:\\\\?Users/, /\/Users\//, /\.claude[\\/]/, /worktrees/]
 
 const problems = []
 let n = 0
-const check = (key, text, headings, extra = []) => {
+const check = (key, text, headings, extra = [], min = 1500) => {
   n++
   const miss = headings.filter((h) => !text.includes(h))
   if (miss.length) problems.push(`${key}: faltam seções ${miss.join(', ')}`)
@@ -37,7 +40,7 @@ const check = (key, text, headings, extra = []) => {
     if (m) problems.push(`${key}: contém "${m[0]}"`)
   }
   for (const [label, ok] of extra) if (!ok) problems.push(`${key}: ${label}`)
-  if (text.length < 1500) problems.push(`${key}: texto curto demais (${text.length} caracteres)`)
+  if (text.length < min) problems.push(`${key}: texto curto demais (${text.length} caracteres)`)
   if (dump) writeFileSync(join(dump, `${key.replace(/[:/]/g, '_')}.md`), text, 'utf8')
 }
 const wanted = (key) => !only || only.includes(key)
@@ -62,6 +65,9 @@ try {
       try {
         const text = await exportMarkdown(await loadExport(ref), { target })
         check(`${key}:${target}`, text, ITEM, [['sem bloco de código de referência', /```/.test(text)], [`não cita o destino ${target}`, text.includes(target === 'react' ? 'React (TSX)' : 'HTML, CSS e JavaScript puro')]])
+        // O resumo do botão "Copiar para IA": sem código, bem menor que o completo e dizendo o tamanho dele.
+        const short = await exportMarkdown(await loadExport(ref), { target, size: 'short' })
+        check(`${key}:${target}:resumo`, short, SHORT, [['resumo com bloco de código', !/```/.test(short)], [`resumo com ${short.length} caracteres (máximo ${SHORT_MAX})`, short.length <= SHORT_MAX], ['resumo não diz o tamanho do completo', /O prompt completo, com o código de referência, tem \d+( mil)? caracteres/.test(short)]], 400)
       } catch (e) {
         problems.push(`${key}:${target}: erro ao gerar — ${e.message}`)
       }

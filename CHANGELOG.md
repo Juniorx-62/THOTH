@@ -3,13 +3,53 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-07
-### Paletas alternáveis revisadas (ADR 0027)
+### Paletas alternáveis revisadas (ADR 0028)
 Relatório com antes e depois, referências e capturas: `docs/proposals/paletas-2026-12/README.md`.
 - **Marcas da prévia (modelos de tela):** Café e Viagens ajustados (o texto do botão do Café claro estava em 4,34:1; Viagens trocou o ciano e o fundo azul-gelo por verde-mar suave sobre areia). Esporte perdeu o verde elétrico e ficou com grafite e um só acento laranja-sinal. Novas: Ateliê, Bem-estar e Produto digital. Todas definem texto, destaque e foco próprios e passam em AA nos dois temas, incluindo a borda de campo (antes abaixo de 3:1 nas três).
 - **Seletor de tema:** saem Oceano e Floresta; entram Grafite, Sálvia e Névoa; Areia fica com o texto discreto em AA (era 3,28:1). Os esquemas moram em `theme-picker/schemes.ts`.
 - **Seletor de cor:** saem Ciano, Verde, Laranja, Vermelho e Roxo; entram Índigo, Ardósia, Sálvia, Ocre e Terracota.
 - **Estúdio de shaders:** o degradê padrão vira índigo e argila (era azul, roxo e rosa); saem Neon e Prisma, entram Duna e Opala; Floresta e Plasma com cores menos saturadas. As novas passam em AA com o texto que o Estúdio escolhe.
 - **Testes:** `segment-themes.test.ts`, `schemes.test.ts` e um caso novo em `studio/model.test.ts` conferem o contraste.
+### React e HTML em toda peça (decisão 0027, etapas 1 a 4)
+- **Relação dita com honestidade:** cada formato diz se é nativo, gerado, invólucro, equivalente ou estático, com selo e aviso no painel de código e o campo `relation` no `report.json` (o `export:coverage` separa HTML completo de estático).
+- **Movimento reduzido conferido:** o `check-exports` abre cada animação exportada com `prefers-reduced-motion: reduce` e reprova se algo ainda se move 500 ms depois. Achou e corrigiu a Lupa (magnifier-lens), cuja lente crescia ao abrir a página.
+- **HTML gerado:** Aparecer subindo, Ampliar, Entrar deslizando, Elevação e Pressionar ganharam HTML com CSS gerado dos mesmos valores da versão em React (`spec-html.ts`); a mola vira uma curva `linear()` calculada pelo Motion na exportação.
+- **Portes à mão:** Lista em cascata, Botão magnético e Progresso da rolagem ganharam versão em HTML, CSS e JavaScript puro (`src/catalog/animations/vanilla/`), com os ajustes da página no objeto `options` do .js. Animações com HTML: 14 → 22.
+- **Portes em lote (etapa 5, lote 1):** mais 25 animações em HTML, CSS e JavaScript puro: Desaparecer, Recolher e remover, Deslizar para dispensar, Selo que pula, Marca desenhada, Troca de ícone, Curtida, Ondulação, Contador, Revelar ao rolar, Máquina de escrever, Palavras reveladas, Texto circular, Texto em eco, Palavras que caem, Foco nas palavras, Texto dobrado, Letras embaralhadas, Letras contornadas, Faixa pela velocidade, Cartão que vira, Palavras que trocam, Holofote, Texto embaralhado e Inclinação 3D. Escritas por dois subagentes em paralelo e conferidas pelo `check-exports` (as 25 aprovadas, inclusive movimento reduzido). Animações com HTML: 22 → 47.
+### Ideias para… (falta de referência)
+- **Nova seção /ideias:** para quem precisa mudar uma tela ou um componente sem referência. Dez tópicos (tabela ou lista, formulário longo, vazio/carregando/erro, configurações, detalhe de item, escolher entre opções, avisar, ação destrutiva, painel e navegação), cada um com a pergunta, o critério de escolha, de 5 a 8 peças do catálogo com "use quando" e "evite quando", o que toda versão precisa ter e os erros comuns. Proposta de um subagente a partir do catálogo e de referências públicas; os ids são conferidos por teste (`src/catalog/ideas.test.ts`).
+- **Atalhos:** no menu (Referência, `g e`), no topo da página inicial ("Sem ideia de como mudar uma tela?") e no fim das páginas de componente, animação e modelo de tela citados ("Outros jeitos de resolver").
+
+### Novidades e acessibilidade na prévia
+- **/novidades:** as peças na ordem em que chegaram, agrupadas por dia, com feed RSS (`/novidades.xml`, 60 mais recentes), no menu em Referência (atalho `g n`) e no sitemap.
+- **Visão e foco na prévia:** o botão "Visão" da prévia dos componentes simula protanopia, deuteranopia, tritanopia, ausência de cores e visão borrada, e numera a ordem do Tab sobre a prévia.
+
+### Markdown para IA
+- **Cada peça em Markdown:** o endereço da página terminado em `.md` (`/components/button.md`, `/kit/dialog.md`, `/animations/fade-up.md`, `/layouts/auth-screens.md`) entrega a especificação completa, com o código; o menu "…" das peças ganhou "Abrir como Markdown".
+- **Registry do shadcn:** `/r/<id>.json` descreve cada componente React no formato do CLI do shadcn (`npx shadcn@latest add <site>/r/button.json` copia os arquivos para `components/thoth/` e instala os pacotes); `/r/registry.json` lista todos. O menu "…" dos componentes ganhou "Copiar comando do shadcn".
+- **`/llms-full.txt`:** o resumo de todas as 366 peças num arquivo só, citado no `/llms.txt`.
+
+### Experiência de uso (laudo de 06/12, noite)
+- **Mesma barra de ações em toda peça** (componente React, Orthos UI, animação e modelo de tela): "Pegar o código", "Copiar para IA", "Testar", favoritar e "…", com os mesmos nomes e na mesma ordem (`PieceActions`). As animações ganharam "Pegar o código" e "Copiar para IA" à vista; "Testar" leva à Área de testes (componentes), ao editor (Orthos UI, antes "Editar no editor"), ao painel Ajustes (animações) e à tela cheia (modelos de tela). Orthos UI e modelos de tela ganharam "Reportar problema" no "…".
+- **Prompt para IA curto por padrão:** "Copiar para IA" copia um resumo (objetivo, estrutura, comportamento, propriedades, dependências e a lista de arquivos, sem código) que diz o tamanho do completo. O de "Telas de entrada" caiu de 122 mil para 4 mil caracteres. O completo, com o código, fica no "…" e na aba "Prompt para IA", que mostra os dois com o tamanho.
+- **Um passo a passo só no componente:** "Passo a passo" passou a seguir a exportação: instalar (com os pacotes que o exemplo da prévia usa, como `@hugeicons/react` quando há ícone), importar o tema, copiar mantendo as pastas e importar pelos mesmos caminhos de "Como usar" (`./components/button/Button`, não mais `./Button`). "Usar em outro projeto" aponta para ele em vez de repetir uma segunda lista.
+- **Selos explicados:** abaixo de "Portátil com dependências" e da validação, uma frase diz o que cada selo quer dizer ("Validação desatualizada": o código mudou depois do último teste). Em Configurações, "Mostrar as explicações para quem está começando" recolhe essas frases e o link de primeira vez.
+- **Inspecionar na Área de testes (telas estreitas):** o painel "Elemento" começa recolhido e só abre quando se escolhe um elemento, para não cobrir a prévia; Esc solta a seleção e, de novo, fecha o inspetor, em qualquer lugar da página.
+- **Arquivos do código no celular:** num painel estreito, as abas de arquivo viram uma lista ("1/4 · Como usar"), que mostra quantos arquivos há; antes, só o primeiro aparecia. Atalho **C** copia os arquivos do painel de código (na lista de atalhos e na dica do botão).
+- **Console limpo ao navegar rápido:** clicar em várias páginas seguidas não acumula mais "Uncaught (in promise) AbortError: Transition was skipped". A transição pulada é esperada; o roteador deixava a promessa `ready` sem tratamento (`src/lib/view-transitions.ts`), e a troca de tema também.
+- **Comparar em dados:** abaixo das prévias, a tabela "Lado a lado, em dados" põe as peças em colunas: categoria, nome no código, propriedades, variações, estados, arquivos, pacotes além do React, equivalente em HTML puro (Orthos UI), regras de teclado e leitores de tela e o resultado da validação fora do THOTH. No celular, a tabela rola dentro da própria caixa.
+- **"Comece aqui" na página inicial:** abaixo dos botões do topo, "Primeira vez? Comece aqui" leva ao caminho de primeira vez do guia "Como levar uma peça para o seu projeto" (do zero, com uma IA ou num projeto que já existe).
+
+## 2026-12-06
+### Experiência de uso (laudo de 06/12)
+- **Primeira vez:** a seção "Usar em outro projeto" de toda peça leva ao guia "Como levar uma peça para o seu projeto", que ganhou a opção "Ainda não tenho projeto, ou monto com uma IA" (o .zip como projeto pronto, o prompt para v0, Lovable, Cursor e afins, e o Arquivo único do Orthos UI).
+- **Bancada:** seletor pelo teclado (setas e Enter) com a mesma busca do app, confirmação de "Limpar" de 8 s, aviso "Peça adicionada: X." e estado vazio que ensina a adicionar.
+- **Textos:** "variantes" virou "variações" na página inicial, no guia de textos e em Comparar.
+### Busca mais tolerante
+- A busca ignora palavras vazias e adjetivos de gosto ("de", "um", "quero", "bonito", "moderno") e aceita peças que casam com pelo menos metade das palavras, com nota proporcional: "botão bonito", "botao azul" e "card de preço" não voltam mais vazias. Sinônimos novos (formulário, cadastro, card, preço, tela, sidebar, dashboard); "login" não acha mais as animações de entrada e "senha" não acha "desenhado".
+### Imagem de compartilhamento por peça
+- Cada componente, item do Orthos UI, animação e modelo de tela tem a própria imagem de compartilhamento (1200 × 630), com a prévia, o nome em português e em inglês, o tipo e o endereço. Links colados no WhatsApp, LinkedIn, Slack ou X mostram a peça em vez da imagem geral do site. Gerada por `npm run og:pieces`; peça sem imagem continua com a do site.
+- **Peso:** a página inicial não baixa mais o catálogo de modelos de tela; o modelo da vitrine carrega quando o cartão se aproxima da tela.
 
 ## 2026-12-03
 ### Auditoria completa antes do deploy

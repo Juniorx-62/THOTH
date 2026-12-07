@@ -11,10 +11,10 @@ import { findComponentCategory } from '~/catalog/categories'
 import { techName } from '~/catalog/define'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page, SectionHeader } from '~/components/app/PageHeader'
-import { Badge, buttonClasses, Tooltip } from '~/components/ui'
+import { Badge, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
-import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { PieceMenu } from '~/features/library/PieceMenu'
+import { PieceActions } from '~/features/library/PieceActions'
+import { RelatedIdeas } from '~/features/ideas/RelatedIdeas'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
@@ -96,18 +96,17 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
               ))}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <a href="#codigo" className={buttonClasses('primary', 'md')}>
-              <HugeiconsIcon icon={CommandLineIcon} className="size-4" aria-hidden />
-              Pegar o código
-            </a>
-            <Link to="/playground/$componentId" params={{ componentId: def.id }} className={buttonClasses('secondary', 'md')}>
-              <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
-              Testar
-            </Link>
-            <FavoriteButton kind="component" id={def.id} name={def.name} hotkey />
-            <PieceMenu kind="componente" id={def.id} name={def.name} prompt={{ getText: () => exp.markdown(), target: exp.tech, what: 'a especificação e o código deste componente' }} bench compare />
-          </div>
+          <PieceActions
+            kind="componente"
+            favoriteKind="component"
+            id={def.id}
+            name={def.name}
+            exp={exp}
+            what="este componente"
+            test={{ to: '/playground/$componentId', params: { componentId: def.id }, hint: 'Abre a Área de testes: mude as propriedades e veja o código acompanhar.' }}
+            bench
+            compare
+          />
         </div>
       </header>
 
@@ -223,13 +222,15 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
       </div>
 
       <div className="mt-12">
-        <PieceTutorial def={def} props={state.props} />
+        <PieceTutorial def={def} props={state.props} exp={exp} />
       </div>
 
       {/* The longest part of the page takes the whole width and lays itself out in columns. */}
       <div className="mt-12">
-        <ExportDetails state={exp} />
+        <ExportDetails state={exp} stepsHref="#passo-a-passo" />
       </div>
+
+      <RelatedIdeas kind="component" id={def.id} />
 
       {siblings.length > 1 && category && (
         <RelatedItems

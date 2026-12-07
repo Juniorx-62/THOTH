@@ -13,6 +13,7 @@ import { appFromUsage } from './app-from-usage'
 import { componentToKit, layoutToKit, layoutsForKit, reactForKit, type KitCounterpart } from './counterparts'
 import { assetUrls, collectModules, importSpecifiers, packagesOf, type ModuleFile } from './graph'
 import { htmlPage, reactProject } from './project'
+import { loadStaticSnapshot, staticHtml, staticSourceHash } from './static'
 import { THEME_FILE, themeCss, tokenBlock } from './theme'
 import type { Counterpart, ExportAsset, ExportDependency, ExportFile, ExportImplementation, ExportResult, Portability, Unavailable } from './types'
 
@@ -109,7 +110,9 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
   const extra = exampleEntries(example, new Set(graph0.files.map((f) => baseName(f.path))))
   const graph = extra.length ? await collectModules([...entries, ...extra]) : graph0
   const index = basenameIndex(graph.files)
-  const packages = [...new Set([...graph.packages.map((p) => p.name), ...packagesOf(example).map((p) => p.name)])].filter((p) => p !== 'react' && p !== 'react-dom')
+  // The usage snippet follows the props chosen on the page (an icon brings @hugeicons/react): its packages count too.
+  const usage = def.usage(props)
+  const packages = [...new Set([...graph.packages.map((p) => p.name), ...packagesOf(example).map((p) => p.name), ...packagesOf(usage).map((p) => p.name)])].filter((p) => p !== 'react' && p !== 'react-dom')
   const assets = publicAssets([...new Set([...graph.assets, ...assetUrls(example)])])
   const slug = `component-${def.id}`
   const portability: Portability = graph.missing.length ? 'not-portable' : assets.length ? 'adaptable' : 'portable-deps'
@@ -118,7 +121,7 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
     stack: 'React 19 · TypeScript · Tailwind CSS 4',
     relation: 'native',
     files: [
-      { path: 'src/usage.tsx', label: 'Como usar', role: 'example', code: rewriteFlatImports(def.usage(props), index), zip: false },
+      { path: 'src/usage.tsx', label: 'Como usar', role: 'example', code: rewriteFlatImports(usage, index), zip: false },
       ...graph.files.map((f): ExportFile => ({ path: `src/${f.path}`, role: 'source', code: f.source })),
       { path: `src/${THEME_FILE}`, role: 'style', code: themeCss() },
       { path: 'src/App.tsx', label: 'Exemplo (App.tsx)', role: 'example', code: rewriteFlatImports(example, index) },
@@ -131,7 +134,7 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
       ...(packages.length ? [`Instale os pacotes: npm install ${packages.join(' ')}`] : []),
       'Tenha o Tailwind CSS 4 no projeto e, no CSS de entrada, importe o tema depois dele: @import "tailwindcss"; @import "./thoth-theme.css";',
       `Copie os arquivos mantendo as pastas (${graph.files.map((f) => f.path).join(', ')}): os imports entre eles são relativos.`,
-      'Use como em “Como usar” ou no exemplo App.tsx. O .zip traz o projeto pronto: npm install e npm run dev.',
+      'Importe pelo caminho a partir de src/ e use como em “Como usar” ou no exemplo App.tsx. O .zip traz o projeto pronto: npm install e npm run dev.',
       ...(assets.length ? ['As fotos do exemplo vêm no .zip (pasta public/): troque pelas suas.'] : []),
     ],
     portability,
@@ -219,13 +222,14 @@ export default function App() {
 
 export async function layoutHtml(def: LayoutDefinition): Promise<ExportResult> {
   const pair = layoutToKit[def.id]
-  if (!pair) {
-    return unavailable(
-      'html',
-      'Esta tela só existe em React. O Orthos UI tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
-    )
-  }
-  return kitAsCounterpart(pair, def.name)
+  if (pair) return kitAsCounterpart(pair, def.name)
+  // Sem equivalente no Orthos UI: o HTML estático capturado por scripts/export-static.mjs (decisão 0027, etapa 6).
+  const snap = await loadStaticSnapshot('layout', def.id)
+  if (snap) return staticHtml(snap, await staticSourceHash(def.files.map((f) => f.path)).catch(() => undefined))
+  return unavailable(
+    'html',
+    'Esta tela só existe em React. O Orthos UI tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
+  )
 }
 
 /* --------------------------------------------------------------- Orthos UI */
@@ -607,9 +611,158 @@ export default function App() {
   }
 }
 
+/**
+ * HTML of a fromSpec animation (decisão 0027, etapa 3): CSS generated from the same Motion values as the
+ * React export (spec-html.ts), a sample element and, for an entrance, a "Repetir" button.
+ */
+async function animationHtmlFromSpec(def: AnimationDefinition, params: AnimationParams): Promise<ExportImplementation> {
+  const spec = def.spec!(params)
+  const { specToCss } = await import('./spec-html')
+  const cls = def.id
+  const tag = spec.tag ?? 'div'
+  const hoverShadow = /hover:shadow/.test(spec.className ?? '')
+  const sample =
+    tag === 'button'
+      ? `.${cls} {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #FFF21A;
+  color: #171717;
+  font: 500 14px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}`
+      : `.${cls} {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  background: #FFF21A;
+}`
+  const css = `/* ${def.name}: gerado dos mesmos valores da versão em React (THOTH). */
+
+/* Aparência do exemplo: troque pela do seu elemento. */
+${sample}
+
+/* A animação. */
+${specToCss(spec, cls, { hoverShadow })}
+`
+  const focusable = !!spec.whileHover && tag !== 'button'
+  const element =
+    tag === 'button'
+      ? `<button type="button" class="${cls}">${spec.whileTap ? 'Pressione e segure' : 'Salvar'}</button>`
+      : `<${tag} class="${cls}"${focusable ? ' tabindex="0" aria-label="Cartão de exemplo"' : ''}></${tag}>`
+  const replay = !!spec.keyframes
+  const page = [
+    '<!doctype html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${def.name}</title>`,
+    `  <link rel="stylesheet" href="${def.id}.css">`,
+    '  <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 24px; padding: 32px; font-family: system-ui, sans-serif; background: #0a0a0a; color: #fafafa; } .frame { overflow: hidden; padding: 16px; } .replay { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background: transparent; color: inherit; cursor: pointer; }</style>',
+    '</head>',
+    '<body>',
+    `  <div class="frame">${element}</div>`,
+    ...(replay
+      ? [
+          '  <button type="button" class="replay">Repetir</button>',
+          '  <script>',
+          "    // Recomeça a entrada: tira a animação, força o navegador a notar e devolve.",
+          `    document.querySelector('.replay').addEventListener('click', () => {`,
+          `      const el = document.querySelector('.${cls}')`,
+          "      el.style.animation = 'none'",
+          '      void el.offsetWidth',
+          "      el.style.animation = ''",
+          '    })',
+          '  </script>',
+        ]
+      : []),
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+  return {
+    format: 'html',
+    stack: 'HTML · CSS puro',
+    relation: 'generated',
+    equivalence: 'Gerado dos mesmos valores da versão em React: movimento, tempos e curva iguais. A mola vira uma curva linear() calculada pelo Motion na exportação, então o arquivo não leva biblioteca.',
+    files: [
+      { path: `${def.id}.css`, label: 'CSS', role: 'style', code: css },
+      { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
+    ],
+    assets: [],
+    dependencies: [],
+    steps: [
+      `Copie ${def.id}.css para a sua folha de estilos (a primeira regra é só a aparência do exemplo).`,
+      `Ponha a classe ${cls} no elemento${spec.keyframes ? ' que deve entrar' : spec.whileTap ? ' que responde ao toque' : ' que responde ao mouse e ao foco do teclado'}.`,
+      'Com movimento reduzido no sistema, o elemento aparece pronto, sem se mover.',
+    ],
+    portability: 'portable',
+    notes: ['A curva linear() funciona nos navegadores atuais (Chrome 113, Firefox 112, Safari 17.2); nos mais antigos, o navegador usa a curva padrão.'],
+    slug: `animation-html-${def.id}`,
+  }
+}
+
+/**
+ * HTML of an animation with a hand port (decisão 0027, etapa 4; animations/vanilla/): the port's markup,
+ * CSS and plain JavaScript, with the page's settings as its options and the curve already computed.
+ */
+async function animationHtmlFromPort(def: AnimationDefinition, params: AnimationParams): Promise<ExportImplementation> {
+  const [{ cssTiming }, { toTransition }] = await Promise.all([import('./spec-html'), import('~/catalog/animations/runtime')])
+  const raw = def.vanilla!(params, cssTiming(toTransition(params) as Record<string, unknown>))
+  // Photos of the example (/fotos/…) go in the .zip next to the page, with relative paths, so the page also
+  // works opened straight from the folder (file://), as in the CSS-only export below.
+  const relative = (s: string) => s.replace(/(["'(])\/(fotos|kit\/assets)\//g, '$1$2/')
+  const assets: ExportAsset[] = [...new Set([raw.html, raw.css, raw.js].flatMap((s) => assetUrls(s)))].map((url) => ({ path: url.slice(1), url }))
+  const port = { html: relative(raw.html), css: relative(raw.css), js: relative(raw.js) }
+  const page = [
+    '<!doctype html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${def.name}</title>`,
+    `  <link rel="stylesheet" href="${def.id}.css">`,
+    '  <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 24px; padding: 32px; font-family: system-ui, sans-serif; background: #0a0a0a; color: #fafafa; } .replay { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background: transparent; color: inherit; cursor: pointer; }</style>',
+    `  <script src="${def.id}.js" defer></script>`,
+    '</head>',
+    '<body>',
+    port.html.replace(/^/gm, '  '),
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+  return {
+    format: 'html',
+    stack: 'HTML · CSS · JavaScript puro',
+    relation: 'native',
+    equivalence: 'Porte à mão da versão em React para JavaScript puro, sem biblioteca: os mesmos ajustes da página entram como opções no topo do arquivo .js.',
+    files: [
+      { path: `${def.id}.css`, label: 'CSS', role: 'style', code: `${port.css}\n` },
+      { path: `${def.id}.js`, label: 'JavaScript', role: 'script', code: port.js },
+      { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
+    ],
+    assets,
+    dependencies: assetDep(assets),
+    steps: [
+      `Copie ${def.id}.css para a sua folha de estilos e ${def.id}.js para o projeto.`,
+      `Carregue o script com defer: <script src="${def.id}.js" defer></script>.`,
+      'Use a marcação da página de exemplo (o script acha os elementos pelos atributos data-).',
+      'Mude os ajustes no objeto options, no topo do .js.',
+      ...(assets.length ? ['As fotos do exemplo vêm no .zip, ao lado da página (pasta fotos/): troque pelas suas.'] : []),
+    ],
+    portability: 'portable',
+    notes: ['Respeita prefers-reduced-motion: com a preferência ligada, nada se move sozinho.'],
+    slug: `animation-html-${def.id}`,
+  }
+}
+
 export async function animationHtml(def: AnimationDefinition, params: AnimationParams = def.defaults): Promise<ExportResult> {
   const code = def.code(params)
   const kind = animationCodeKind(code)
+  if (def.vanilla) return animationHtmlFromPort(def, params)
+  if (kind === 'element' && def.spec) return animationHtmlFromSpec(def, params)
   if (kind !== 'css') {
     return unavailable(
       'html',

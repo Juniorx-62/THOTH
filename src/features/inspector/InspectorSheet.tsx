@@ -15,11 +15,13 @@ import { useInspectorState } from './use-inspector'
 /**
  * On narrow screens the "Elemento" panel is a bottom sheet that does not block
  * the page: the preview stays visible and tappable above it. A spacer with the
- * sheet's height keeps the end of the page reachable.
+ * sheet's height keeps the end of the page reachable. It opens when an element
+ * is picked and closes with Esc (useInspectorEscape, in InspectorPanel).
  */
 export function InspectorSheet({ controller, componentName }: { controller: InspectorController; componentName?: string }) {
   const state = useInspectorState(controller)
-  const [expanded, setExpanded] = useState(true)
+  // Closed until something is picked: the header alone ("Toque num elemento da prévia") leaves the preview free.
+  const [expanded, setExpanded] = useState(false)
   const [height, setHeight] = useState(0)
   const sheet = useRef<HTMLDivElement>(null)
   const el = state.selected && state.selected.isConnected ? state.selected : null

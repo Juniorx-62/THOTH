@@ -17,7 +17,7 @@ const normalize = (text: string) => text.replace(/\r\n?/g, '\n')
 const byFirst = (a: string[], b: string[]) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)
 
 /** cyrb53 (bryc, public domain): a fast 53-bit string hash with good spread. */
-function cyrb53(text: string) {
+export function cyrb53(text: string) {
   let h1 = 0xdeadbeef
   let h2 = 0x41c6ce57
   for (let i = 0; i < text.length; i++) {

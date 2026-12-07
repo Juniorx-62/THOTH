@@ -9,6 +9,12 @@ import { AnimatedList } from '../interactive/AnimatedList'
 import { Masonry } from '../interactive/Masonry'
 import { ScrollStack } from '../interactive/ScrollStack'
 import { ElasticSlider } from '../interactive/ElasticSlider'
+import { animatedListPort } from '../vanilla/animated-list'
+import { elasticSliderPort } from '../vanilla/elastic-slider'
+import { glassSurfacePort } from '../vanilla/glass-surface'
+import { masonryPort } from '../vanilla/masonry'
+import { pixelCardPort } from '../vanilla/pixel-card'
+import { scrollStackPort } from '../vanilla/scroll-stack'
 
 /*
  * Second batch of interface effects inspired by the free React Bits
@@ -51,6 +57,7 @@ export const glassSurface = defineAnimation({
     source: glassSurfaceSource,
     Component: GlassSurface,
     props: (p) => ({ blur: Number(p.blur), shine: Number(p.shine) }),
+    vanilla: glassSurfacePort,
     Frame: GlassBackdrop,
     example: () => `<div className="relative grid min-h-60 w-full max-w-md place-items-center overflow-hidden rounded-2xl bg-surface p-6">
   <img src="/fotos/viagens/fernando-de-noronha.webp" alt="" className="absolute inset-0 size-full object-cover" />
@@ -82,7 +89,8 @@ export const pixelCard = defineAnimation({
   ...fromFile({ source: pixelCardSource, Component: PixelCard,
     Frame: pricingScene,
     stage: () => ({ className: `${FILL} aspect-auto! p-0!`, children: <ProPlan /> }),
-    props: (p) => ({ gap: Number(p.gap), speed: Number(p.speed) }) }),
+    props: (p) => ({ gap: Number(p.gap), speed: Number(p.speed) }),
+    vanilla: pixelCardPort }),
   reference: { label: 'React Bits: Pixel Card', url: 'https://reactbits.dev/components/pixel-card' },
 })
 
@@ -109,7 +117,8 @@ export const animatedList = defineAnimation({
   ...fromFile({ source: animatedListSource, Component: AnimatedList,
     Frame: activityScene,
     stage: () => ({ className: 'w-full! h-full!', height: 262 }),
-    props: (p) => ({ count: Number(p.count), stagger: Number(p.stagger), height: Number(p.height) }) }),
+    props: (p) => ({ count: Number(p.count), stagger: Number(p.stagger), height: Number(p.height) }),
+    vanilla: animatedListPort }),
   reference: { label: 'React Bits: Animated List', url: 'https://reactbits.dev/components/animated-list' },
 })
 
@@ -134,7 +143,7 @@ export const masonry = defineAnimation({
     gap: { type: 'number', label: 'Espaço entre blocos', min: 4, max: 24, step: 2, unit: 'px' },
     stagger: { type: 'number', label: 'Intervalo entre blocos', min: 0, max: 0.3, step: 0.01, unit: 's' },
   },
-  ...fromFile({ source: masonrySource, Component: Masonry, props: (p) => ({ columns: Number(p.columns), gap: Number(p.gap), stagger: Number(p.stagger) }) }),
+  ...fromFile({ source: masonrySource, Component: Masonry, props: (p) => ({ columns: Number(p.columns), gap: Number(p.gap), stagger: Number(p.stagger) }), vanilla: masonryPort }),
   reference: { label: 'React Bits: Masonry', url: 'https://reactbits.dev/components/masonry' },
 })
 
@@ -161,7 +170,8 @@ export const scrollStack = defineAnimation({
   ...fromFile({ source: scrollStackSource, Component: ScrollStack,
     Frame: storyScene,
     stage: () => ({ className: 'w-full!', height: 300 }),
-    props: (p) => ({ count: Number(p.count), shrink: Number(p.shrink), height: Number(p.height) }) }),
+    props: (p) => ({ count: Number(p.count), shrink: Number(p.shrink), height: Number(p.height) }),
+    vanilla: scrollStackPort }),
   reference: { label: 'React Bits: Scroll Stack', url: 'https://reactbits.dev/components/scroll-stack' },
 })
 
@@ -186,7 +196,8 @@ export const elasticSlider = defineAnimation({
   ...fromFile({ source: elasticSliderSource, Component: ElasticSlider,
     Frame: playerScene,
     stage: () => ({ className: 'w-full! shadow-none! bg-white/6! border-white/10!' }),
-    props: (p) => ({ stretch: Number(p.stretch) }) }),
+    props: (p) => ({ stretch: Number(p.stretch) }),
+    vanilla: elasticSliderPort }),
   reference: { label: 'React Bits: Elastic Slider', url: 'https://reactbits.dev/components/elastic-slider' },
 })
 

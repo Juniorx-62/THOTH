@@ -16,9 +16,26 @@ Cada linha diz o que conferir, como obter a evidência e quando passa. Itens mar
 | Movimento reduzido | página com `prefers-reduced-motion: reduce` e `dataset.motion === 'reduce'`; leitura do código exportado | na página: nada essencial depende de animação, nada toca sozinho, movimento em JS respeita. No código exportado: a peça respeita a preferência fora do THOTH (lembre que `useReducedMotionConfig()` sem `MotionConfig` devolve `false`; veja `.claude/skills/thoth-standards/references/accessibility.md`) |
 | Teclado **(obrigatória** para peças interativas**)** | sequência de teclas e `document.activeElement` / `aria-*` a cada passo | ordem lógica, foco visível, padrão WAI-ARIA, Esc fecha e devolve o foco |
 | Textos | leitura da definição e da interface | português do Brasil, sem travessão, regras de `docs/TEXTOS.md`, dados de exemplo plausíveis |
-| Exportação **(obrigatória)** | `node scripts/check-exports.mjs --only=<tipo>:<id> --no-write` (com `--no-write` o script imprime só o resumo por formato; em falha, compare os problemas com os do "Validar agora" da página) | status Aprovado ou Aprovado com dependências em cada formato disponível; igual ou melhor que o `report.json` guardado |
+| Exportação **(obrigatória)** | `node scripts/check-exports.mjs --only=<tipo>:<id> --formats=react,html --no-write` (com `--no-write` o script imprime só o resumo por formato; em falha, compare os problemas com os do "Validar agora" da página) | status Aprovado ou Aprovado com dependências em cada formato disponível; igual ou melhor que o `report.json` guardado |
+| Relação de cada formato **(obrigatória)** | selo no painel de código (Nativo, Gerado, Invólucro, Equivalente, Estático) e campo `relation` de cada formato em `src/features/export/report.json`, contra o código que o `loadExport` monta (tabela abaixo) | a relação descreve o que o código é; peça sem HTML tem o motivo na página (e, nas animações da exceção, na definição) |
 | Dependências | inspetor e lista de dependências da exportação | só pacotes permitidos; pacote novo com `KNOWN_VERSIONS`, `PACKAGE_REASON`, `package.json` e README |
 | Regressões **(obrigatória** quando a peça mudou**)** | consumidores inspecionados e abertos no navegador; comparação com a versão publicada | nenhum consumidor quebrou; diferenças em relação à versão publicada são intencionais |
+
+## Relação de cada formato (decisão 0027)
+
+Tipo `Relation` em `src/features/export/types.ts`; decisão em `docs/DECISIONS/0027-toda-peca-em-react-e-html.md`. Confira a relação de cada formato disponível e a falta de cada indisponível:
+
+| Relação | Honesta quando | Desonesta (P1) |
+| --- | --- | --- |
+| `native` (Nativo) | código escrito para a tecnologia: o componente React, o HTML do Kit, o CSS de `fromCss`, o porte de `animations/vanilla/` | porte que não acompanha os ajustes da página ou que só reproduz parte do efeito sem dizer (P2 se a diferença estiver dita no comentário do porte) |
+| `generated` (Gerado) | derivado da mesma fonte declarativa (`fromSpec` → CSS em `spec-html.ts`), igual por construção | código escrito à mão marcado como gerado |
+| `wrapper` (Invólucro) | o mesmo código do Orthos UI montado pelo React (`kitReact`) | qualquer outra coisa |
+| `counterpart` (Equivalente) | par em `counterparts.ts` cujo item do Kit cobre o comportamento principal, com `note` sobre o que muda além do visual e dos nomes de opção | par parcial (o Kit não faz o que a peça faz); diferença de comportamento sem `note` é P2 |
+| `static` (Estático) | estrutura e visual no estado inicial, sem comportamento, gerado no build (`scripts/export-static.mjs`) e com a lista de comportamentos a ligar; componente só se for peça de apresentação | estático apresentado como "HTML" sem a palavra "estático"; estático de componente em que o comportamento é a peça; estático cujo hash da fonte não bate com a peça atual sem o aviso de desatualizado |
+
+- **Sem HTML** (indisponível): aceitável numa peça antiga ainda na fila da decisão; numa peça nova, só com o motivo dito. Nas animações, a única exceção é 3D ou WebGL pesado (`thoth-mascot`), com o comentário `// Sem porte HTML: …` na definição.
+- **Prova**: leia o código do formato (painel ou `check-exports`) e compare com o que a relação promete; para `counterpart`, use a demo do Kit em `/kit/<id>` e faça nela o fluxo principal da peça. O texto do painel não é prova.
+- **Medida de contexto**: `npm run export:coverage` separa "HTML completo" (native, generated, counterpart) de "HTML estático". Ela lê o `report.json` guardado: serve para situar a peça, não como evidência atual.
 
 ## Componente React (`component:<id>`)
 
@@ -64,7 +81,8 @@ Cada linha diz o que conferir, como obter a evidência e quando passa. Itens mar
 | Cartão da lista | `/animations?category=<categoria>` | toca ao aparecer, repete com o mouse em cima, para fora da tela; ritmo coerente com `cycle`/`continuous` |
 | Gesto no cartão **(obrigatória quando a demo reage ao ponteiro)** | pare o mouse sobre o cartão e use o gesto na demo (passar o mouse, clicar, arrastar, rolar); inspetor, linha "Gestos no cartão" | a demo responde como na página dela, sem abrir a página, e a dica do canto nomeia o gesto; uma demo `timeline` que reage ao ponteiro declara `gestures` (senão fica inerte sob o link do cartão) |
 | Propósito | descrição, categoria e a própria demo | o movimento tem função (retorno, orientação, continuidade); sem enfeite gratuito; duração adequada ao uso |
-| Exportação | painel e `check-exports --no-write` | formatos esperados para o tipo de código (módulo, elemento, CSS); trecho só quando inevitável |
+| Exportação **(obrigatória)** | painel e `check-exports --only=animation:<id> --formats=react,html --no-write` | React e HTML aprovados, inclusive `reducedMotion` (nada de `transform` rodando 500 ms depois de carregar com a preferência ligada) e `isolation` no HTML; a fonte segue a ordem `fromCss` > `fromSpec` > `fromTimeline` (se existir) > `fromFile` com porte em `vanilla/`; HTML indisponível só na exceção de 3D ou WebGL pesado, com o motivo; trecho só quando inevitável |
+| Porte acompanha | com porte: mude cada ajuste da página e leia o objeto `options` no topo do `.js` exportado; abra a página exportada e use o gesto | cada ajuste chega ao porte e o comportamento (gesto, teclado, textos) é o da versão React |
 
 ## Modelo de tela (`layout:<id>`)
 
@@ -75,7 +93,7 @@ Cada linha diz o que conferir, como obter a evidência e quando passa. Itens mar
 | Acessibilidade **(obrigatória)** | `auditElement` no servidor de desenvolvimento (receita em `verification.md`) sobre a moldura da tela; marcos e títulos | sem erros; um título principal; marcos coerentes |
 | Peças usadas | seção "Peças da biblioteca usadas nesta tela" | lista o que a tela importa; nenhum componente copiado para dentro da tela |
 | Dados | leitura do arquivo | dados de exemplo plausíveis, sem `new Date()`/`Math.random()` na renderização |
-| Exportação React **(obrigatória)** | `check-exports --only=layout:<id> --no-write` | aprovado; arquivos dos componentes incluídos |
+| Exportação **(obrigatória)** | `check-exports --only=layout:<id> --formats=react,html --no-write` | React aprovado, com os arquivos dos componentes incluídos; HTML equivalente (`layoutToKit`) ou estático, aprovado, ou indisponível com o motivo |
 
 ## Como medir que um controle mudou a prévia
 

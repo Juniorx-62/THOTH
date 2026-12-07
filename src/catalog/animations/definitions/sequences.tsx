@@ -3,14 +3,21 @@ import { fromCss, fromFile, withRepeat } from '../source'
 import { cssEasing, toTransition } from '../runtime'
 import { lazySource } from './code-defaults'
 import { motionTransition } from './entrance-exit'
+import { scrollProgressPort } from '../vanilla/scroll-progress'
 import { DirectionalPages } from '../interactive/DirectionalPages'
 import { ExpandingCards } from '../interactive/ExpandingCards'
 import { WordReveal } from '../interactive/WordReveal'
+import { wordRevealPort } from '../vanilla/word-reveal'
 import { Typewriter } from '../interactive/Typewriter'
+import { typewriterPort } from '../vanilla/typewriter'
 import { NumberCounter } from '../interactive/NumberCounter'
+import { numberCounterPort } from '../vanilla/number-counter'
 import { ScrollReveal } from '../interactive/ScrollReveal'
+import { scrollRevealPort } from '../vanilla/scroll-reveal'
 import { ScrollProgress } from '../interactive/ScrollProgress'
 import type { AnimationParams } from '../../types'
+import { directionalPagePort } from '../vanilla/directional-page'
+import { sharedElementPort } from '../vanilla/shared-element'
 
 const ADDED = '2026-11-14T13:00:00Z'
 
@@ -199,6 +206,7 @@ export const slideFade = defineAnimation({
   ...fromFile({
     source: directionalPagesSource,
     Component: DirectionalPages,
+    vanilla: directionalPagePort,
     props: (p) => ({ distance: Number(p.distance), transition: pressTransition(p) }),
   }),
 })
@@ -219,6 +227,7 @@ export const sharedLayout = defineAnimation({
   ...fromFile({
     source: expandingCardsSource,
     Component: ExpandingCards,
+    vanilla: sharedElementPort,
     props: (p) => ({ transition: pressTransition(p) }),
   }),
 })
@@ -258,6 +267,7 @@ export const wordReveal = defineAnimation({
       Component: WordReveal,
       props: (p) => ({ text: String(p.text), split: p.split === 'letters' ? ('letters' as const) : ('words' as const), interval: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
+      vanilla: wordRevealPort,
     }),
     wordRun,
     1200,
@@ -291,6 +301,7 @@ export const typewriter = defineAnimation({
       Component: Typewriter,
       props: (p) => ({ text: String(p.text), more: String(p.more).split(',').map((s) => s.trim()).filter(Boolean), speed: Number(p.speed), delay: p.delay, hold: Number(p.hold) }),
       paused: 'paused',
+      vanilla: typewriterPort,
     }),
     typeRun,
     1400,
@@ -320,6 +331,7 @@ export const counter = defineAnimation({
       Component: NumberCounter,
       props: (p) => ({ from: Number(p.from), to: Number(p.to), prefix: String(p.prefix), suffix: String(p.suffix), delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
+      vanilla: numberCounterPort,
     }),
     (p) => p.delay + p.duration,
     1200,
@@ -348,6 +360,7 @@ export const scrollReveal = defineAnimation({
     source: scrollRevealSource,
     Component: ScrollReveal,
     props: (p) => ({ distance: Number(p.distance), amount: Number(p.amount), delay: p.delay / 1000, transition: motionTransition(p) }),
+    vanilla: scrollRevealPort,
   }),
 })
 
@@ -368,5 +381,6 @@ export const scrollProgress = defineAnimation({
     source: scrollProgressSource,
     Component: ScrollProgress,
     props: (p) => ({ smooth: Boolean(p.smooth) }),
+    vanilla: scrollProgressPort,
   }),
 })

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import type { AnimationDemoProps, AnimationParams, AnimationSource } from '../types'
+import type { AnimationDemoProps, AnimationParams, AnimationSource, ElementSpecData, VanillaPort } from '../types'
 import { withDefaults, type LazySource } from './definitions/code-defaults'
 import { printTransition, printValue } from './print'
 import { loopOptions, useTimeline } from './runtime'
@@ -29,7 +29,7 @@ const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean)
 
 type MotionValues = Record<string, number | string | Array<number | string>>
 
-export interface ElementSpec {
+export interface ElementSpec extends ElementSpecData {
   /** The animated element: <motion.div> unless said otherwise. */
   tag?: 'div' | 'button' | 'span' | 'a' | 'li'
   /** Timeline: from the first value to the last (initial → animate in the code). */
@@ -107,7 +107,7 @@ export function fromSpec(spec: (p: AnimationParams) => ElementSpec, stage?: (p: 
       element
     )
   }
-  return { Demo: SpecDemo, code: (p) => printSpec(spec(p)) } as AnimationSource
+  return { Demo: SpecDemo, code: (p) => printSpec(spec(p)), spec } as AnimationSource
 }
 
 /* -------------------------------------------------------------------- css */
@@ -194,9 +194,11 @@ export interface FileSource<P> {
   loop?: keyof P & string
   /** How the React export renders it, when it has required props. */
   example?: (p: AnimationParams) => string
+  /** Hand port to plain HTML, CSS and JS (animations/vanilla/), for the HTML export. */
+  vanilla?: VanillaPort
 }
 
-export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, example }: FileSource<P>): AnimationSource {
+export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, example, vanilla }: FileSource<P>): AnimationSource {
   function FileDemo({ params, playing, iteration, loop: repeat }: AnimationDemoProps) {
     const lab = { ...(paused ? { [paused]: !playing } : {}), ...(loop ? { [loop]: repeat } : {}) }
     // "Só o efeito": no scene and none of the staging props that fit the piece to it.
@@ -209,6 +211,7 @@ export function fromFile<P>({ source, Component, props, stage, Frame, paused, lo
     code: (p) => withDefaults(source, props(p) as Record<string, unknown>),
     ...(example ? { example } : {}),
     ...(Frame ? { hasScene: true } : {}),
+    ...(vanilla ? { vanilla } : {}),
   } as AnimationSource
 }
 

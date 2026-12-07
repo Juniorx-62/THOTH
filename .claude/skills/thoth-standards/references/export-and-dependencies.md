@@ -4,14 +4,36 @@ Base: `docs/ARCHITECTURE.md`, seção "Exportação". Código: `src/features/exp
 
 ## Modelo
 
-`loadExport({ kind, id }, { props, params })` devolve `{ react, html }`. Cada lado é `ExportImplementation` (arquivos, mídia, dependências, passos, portabilidade, notas) ou `Unavailable` (com o motivo, mostrado na página). "Markdown para IA" não é um formato: é a especificação de qualquer um dos dois, gerada por `exportMarkdown` (`markdown.ts`).
+`loadExport({ kind, id }, { props, params })` devolve `{ react, html }`. Cada lado é `ExportImplementation` (arquivos, mídia, dependências, passos, portabilidade, notas e a `relation`, abaixo) ou `Unavailable` (com o motivo, mostrado na página). "Markdown para IA" não é um formato: é a especificação de qualquer um dos dois, gerada por `exportMarkdown` (`markdown.ts`).
 
 | Peça | React | HTML |
 | --- | --- | --- |
-| Componente | `componentReact`: arquivos reais seguindo os imports (`graph.ts`), `thoth-theme.css`, "Como usar" com as propriedades atuais e `App.tsx` (o de `sandboxApps[id]`; sem ele, montado de `usage(defaultProps)`) | `componentToKit[id]` em `counterparts.ts`, marcado como **equivalente, não idêntico**; sem par, indisponível |
-| Item do Kit | `kitReact`: invólucro que monta o HTML e chama `Orthos.init` | `kitHtml`: HTML, CSS e JS recortados, página pronta, arquivo único |
-| Animação | depende do tipo do `code(params)` (abaixo) | só se o código for CSS |
-| Tela | `layoutReact`: a tela e todos os arquivos que ela importa | `layoutToKit[id]` (`tpl-dashboard`, `tpl-login`, `tpl-checkout`, `tpl-pricing`, `result`) |
+| Componente | `componentReact` (`native`): arquivos reais seguindo os imports (`graph.ts`), `thoth-theme.css`, "Como usar" com as propriedades atuais e `App.tsx` (o de `sandboxApps[id]`; sem ele, montado de `usage(defaultProps)`) | `componentToKit[id]` em `counterparts.ts` (`counterpart`: **equivalente, não idêntico**); sem par, indisponível por enquanto (a decisão 0027 prevê HTML nativo escrito no THOTH ou estático com motivo) |
+| Item do Kit | `kitReact` (`wrapper`): invólucro que monta o HTML e chama `Orthos.init` | `kitHtml` (`native`): HTML, CSS e JS recortados, página pronta, arquivo único |
+| Animação | depende do tipo do `code(params)` (abaixo) | porte de `animations/vanilla/` (`native`), CSS gerado do `fromSpec` (`generated`) ou o CSS de `fromCss` (`native`); senão, indisponível |
+| Tela | `layoutReact` (`native`): a tela e todos os arquivos que ela importa | `layoutToKit[id]` (`counterpart`: `tpl-dashboard`, `tpl-login`, `tpl-checkout`, `tpl-pricing`, `result`); a decisão 0027 prevê estático (`static`) para as demais |
+
+### Relação de cada formato (`Relation` em `types.ts`, decisão 0027)
+
+Cada formato disponível diz como o código se relaciona com a peça. O painel mostra o selo (`RELATION_LABEL`, com a explicação de `RELATION_HELP`) e o `report.json` guarda o campo `relation`.
+
+| Relação | Selo | O que é |
+| --- | --- | --- |
+| `native` | Nativo | escrito para a tecnologia, inclusive os portes à mão do THOTH |
+| `generated` | Gerado | derivado da mesma fonte declarativa do outro formato (hoje, `fromSpec` → CSS em `spec-html.ts`, a mola como `linear()`), igual por construção |
+| `wrapper` | Invólucro | o Orthos UI montado pelo React |
+| `counterpart` | Equivalente | a peça equivalente do Orthos UI, com o visual dela; `equivalence` e a `note` do par dizem o que muda |
+| `static` | Estático | estrutura e visual no estado inicial, sem comportamento; gerado no build por `scripts/export-static.mjs` (etapa 6 da decisão, em andamento) e gravado em `src/features/export/static/<tipo>-<id>.json` com o hash da fonte e os comportamentos a ligar |
+
+**Regras de honestidade:**
+
+- Nunca chame de "HTML" o que é estático sem dizer "estático", na interface, num texto, numa entrega ou num laudo; nem de idêntico o que é equivalente.
+- A relação descreve o código, não a intenção: porte à mão é `native` mesmo que imite o React; só é `generated` o que sai da mesma fonte por construção.
+- Peça nova sem HTML diz o motivo (o `reason` do `Unavailable` e, nas animações da exceção de 3D ou WebGL pesado, um comentário `// Sem porte HTML: …` na definição).
+
+**Ordem para peças novas** (as skills de criação aplicam): animação `fromCss` > `fromSpec` > `fromTimeline` (se existir) > `fromFile` com porte em `vanilla/`; componente: equivalente, senão HTML nativo no THOTH, ou estático com motivo só para peça de apresentação (política na tabela à mão `static-policy.ts`, quando existir); tela: equivalente, senão estático.
+
+**Medida:** `npm run export:coverage` (`scripts/export-coverage.mjs`) conta, por tipo, React, "HTML completo" (native, generated, counterpart), "HTML estático" e "Sem HTML"; `-- --faltando` lista as peças sem HTML. Lê o `report.json` guardado, então só muda depois que a validação o grava; não é portão (não termina com erro).
 
 ### Tipos de código de animação (`animationCodeKind` em `build.ts`)
 
@@ -21,6 +43,8 @@ Base: `docs/ARCHITECTURE.md`, seção "Exportação". Código: `src/features/exp
 | `element` | um único `<motion.x … />` cujas expressões só usam literais | vira componente com `children` |
 | `css` | parece CSS e não tem `=>`, `function`, `const` nem `import` | React (CSS + exemplo em JSX) e HTML; a marcação vem de `html(params)` ou do comentário `<!-- … -->` no fim do código |
 | `snippet` | qualquer outra coisa | **indisponível** nos dois formatos ("Trecho, não um componente pronto") |
+
+O HTML da animação é decidido antes do tipo de código (`animationHtml` em `build.ts`): com `vanilla` (o porte, um `VanillaPort` de `src/catalog/types.ts` que recebe os parâmetros e o tempo já calculado e devolve `{ html, css, js }`), sai o porte (`native`, página de exemplo com as opções no topo do `.js`); com `element` e `spec`, o CSS gerado (`generated`); com `css`, a página do próprio CSS (`native`); o resto fica indisponível.
 
 ## Portabilidade (calculada, nunca escrita à mão)
 
@@ -42,7 +66,7 @@ As fotos são detectadas em caminhos literais (`'/fotos/viagens/gramado.webp'`),
 
 ## Equivalentes do Kit HTML (`counterparts.ts`)
 
-A única tabela feita à mão. Ligue um componente (`componentToKit`) ou uma tela (`layoutToKit`) a um item do Kit só quando o item cobre o comportamento principal; escreva em `note` o que muda além do visual e dos nomes de opção. Par parcial fica de fora. As funções `reactForKit` e `layoutsForKit` fazem o caminho inverso automaticamente.
+A única tabela feita à mão (a decisão 0027 acrescenta `static-policy.ts`, quando a etapa 7 chegar). Ligue um componente (`componentToKit`) ou uma tela (`layoutToKit`) a um item do Kit só quando o item cobre o comportamento principal; escreva em `note` o que muda além do visual e dos nomes de opção. Par parcial fica de fora. As funções `reactForKit` e `layoutsForKit` fazem o caminho inverso automaticamente.
 
 ## Markdown para IA
 
@@ -66,7 +90,7 @@ Prefira sempre implementar com o que já existe: o projeto não tem bibliotecas 
 
 | Onde | Como | Observações |
 | --- | --- | --- |
-| Script | `node scripts/check-exports.mjs --only=component:<id>` (também `kit:`, `animation:`, `layout:`; vários separados por vírgula; `--formats=react,html`) | projeto limpo por exportação: arquivos, imports, dependências, classes, `tsc --noEmit` estrito, `vite build`, Chrome (render, console, cliques, a11y, 375 px). Localmente, use `--no-write` (só confere); `--stale` valida só as peças cujo código mudou desde a última validação. Primeira execução instala pacotes numa pasta temporária (precisa de internet). |
+| Script | `node scripts/check-exports.mjs --only=component:<id>` (também `kit:`, `animation:`, `layout:`; vários separados por vírgula; `--formats=react,html`) | projeto limpo por exportação: arquivos, imports, dependências, classes, `tsc --noEmit` estrito, `vite build`, Chrome (render, console, cliques, a11y, 375 px; nas animações, `reducedMotion`: com a preferência ligada, nenhuma animação de `transform` rodando 500 ms depois de carregar; no HTML, `isolation`: sem React e sem recurso externo). Localmente, use `--no-write` (só confere); `--stale` valida só as peças cujo código mudou desde a última validação. Primeira execução instala pacotes numa pasta temporária (precisa de internet). |
 | Página | botão "Validar agora" no painel de código | roda a exportação no sandbox do editor (sucrase, sem checar tipos); não grava nada |
 | GitHub Actions | `.github/workflows/exports.yml`, depois de cada push na `main` | `npm run verify` e `check-exports --stale`; grava o `report.json` num commit "chore(export): valida as peças alteradas" quando algo mudou |
 
@@ -74,7 +98,8 @@ Status: **Aprovado** (portátil e sem falhas), **Aprovado com dependências** (s
 
 ## Limitações conhecidas (não prometa o contrário)
 
-- HTML de componente React só existe pelo equivalente do Kit; para os demais, o caminho é o Markdown para IA.
-- Animação em Motion só sai em React; trecho que usa estado de fora não vira componente.
+- HTML de componente React hoje só existe pelo equivalente do Kit; HTML nativo no THOTH e estático estão previstos na decisão 0027 (etapas 6 e 7), não prometa antes de existirem. Para os demais, o caminho é o Markdown para IA.
+- Animação em Motion sai em HTML só pelo porte (`vanilla/`) ou pelo CSS gerado do `fromSpec`; sem um dos dois, só React. Trecho que usa estado de fora não vira componente.
+- Estático não é HTML completo: não leva comportamento.
 - Componentes React exportados precisam de Tailwind CSS 4 e do `thoth-theme.css`.
 - Rodar React no editor e em "Validar agora" precisa de internet (esm.sh e jsDelivr).

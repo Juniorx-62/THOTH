@@ -5,21 +5,35 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { circularTextPort } from '../vanilla/circular-text'
 import { FallingWords } from '../interactive/FallingWords'
+import { fallingWordsPort } from '../vanilla/falling-words'
 import { WarpText } from '../interactive/WarpText'
 import { AsciiText } from '../interactive/AsciiText'
 import { OutlineLetters } from '../interactive/OutlineLetters'
+import { outlineLettersPort } from '../vanilla/outline-letters'
 import { VelocityMarquee } from '../interactive/VelocityMarquee'
+import { velocityMarqueePort } from '../vanilla/velocity-marquee'
+import { splitFlapPort } from '../vanilla/split-flap'
 import { CurvedText } from '../interactive/CurvedText'
+import { curvedTextPort } from '../vanilla/curved-text'
 import { TextTrail } from '../interactive/TextTrail'
 import { LetterShuffle } from '../interactive/LetterShuffle'
+import { letterShufflePort } from '../vanilla/letter-shuffle'
 import { ParticleText } from '../interactive/ParticleText'
 import { FoldText } from '../interactive/FoldText'
+import { foldTextPort } from '../vanilla/fold-text'
 import { FuzzyText } from '../interactive/FuzzyText'
 import { DepthText } from '../interactive/DepthText'
 import { EchoText } from '../interactive/EchoText'
+import { echoTextPort } from '../vanilla/echo-text'
 import { FocusWords } from '../interactive/FocusWords'
+import { focusWordsPort } from '../vanilla/focus-words'
 import { SplitFlap } from '../interactive/SplitFlap'
+import { depthTextPort } from '../vanilla/depth-text'
+import { fuzzyTextPort } from '../vanilla/fuzzy-text'
+import { textTrailPort } from '../vanilla/text-trail'
+import { warpTextPort } from '../vanilla/warp-text'
 
 /*
  * Text effects inspired by the free React Bits catalogue (reactbits.dev,
@@ -177,7 +191,7 @@ export const circularText = defineAnimation({
     },
     draggable: { type: 'boolean', label: 'Girar com a mão' },
   },
-  ...fromFile({ source: circularTextSource, Component: CircularText, props: circularProps, paused: 'paused' }),
+  ...fromFile({ source: circularTextSource, Component: CircularText, props: circularProps, paused: 'paused', vanilla: circularTextPort }),
   reference: { label: 'React Bits: Circular Text', url: 'https://reactbits.dev/text-animations/circular-text' },
 })
 
@@ -318,6 +332,7 @@ export const focusWords = defineAnimation({
     Component: FocusWords,
     props: (p) => ({ text: String(p.text), interval: Number(p.interval), blur: Number(p.blur), manual: Boolean(p.manual) }),
     paused: 'paused',
+    vanilla: focusWordsPort,
   }),
   reference: { label: 'React Bits: True Focus', url: 'https://reactbits.dev/text-animations/true-focus' },
 })
@@ -356,6 +371,7 @@ export const splitFlap = defineAnimation({
       speed: Number(p.speed),
     }),
     paused: 'paused',
+    vanilla: splitFlapPort,
   }),
   reference: { label: 'React Bits: Split Flap Text', url: 'https://reactbits.dev/text-animations/split-flap-text' },
 })
@@ -386,6 +402,7 @@ export const depthText = defineAnimation({
   ...fromFile({
     source: depthTextSource,
     Component: DepthText,
+    vanilla: depthTextPort,
     props: (p) => ({ text: String(p.text), layers: Number(p.layers), depth: Number(p.depth), tilt: Number(p.tilt) }),
   }),
   reference: { label: 'React Bits: Depth Text', url: 'https://reactbits.dev/text-animations/depth-text' },
@@ -420,6 +437,7 @@ export const echoText = defineAnimation({
     Component: EchoText,
     props: (p) => ({ text: String(p.text), echoes: Number(p.echoes), offset: Number(p.offset) }),
     paused: 'paused',
+    vanilla: echoTextPort,
   }),
   reference: { label: 'React Bits: Echo Text', url: 'https://reactbits.dev/text-animations/echo-text' },
 })
@@ -454,6 +472,7 @@ export const foldText = defineAnimation({
       source: foldTextSource,
       Component: FoldText,
       props: (p) => ({ text: String(p.text), angle: Number(p.angle), stagger: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
+      vanilla: foldTextPort,
     }),
     foldRun,
     1000,
@@ -489,6 +508,7 @@ export const fuzzyText = defineAnimation({
   ...fromFile({
     source: fuzzyTextSource,
     Component: FuzzyText,
+    vanilla: fuzzyTextPort,
     props: (p) => ({ text: String(p.text), base: Number(p.base), hover: Number(p.hover), range: Number(p.range) }),
     paused: 'paused',
   }),
@@ -525,6 +545,7 @@ export const letterShuffle = defineAnimation({
       source: letterShuffleSource,
       Component: LetterShuffle,
       props: (p) => ({ text: String(p.text), spins: Number(p.spins), duration: p.duration / 1000, stagger: Number(p.stagger) / 1000 }),
+      vanilla: letterShufflePort,
     }),
     shuffleRun,
     1200,
@@ -610,6 +631,7 @@ export const curvedText = defineAnimation({
       hoverSpeed: Number(p.hoverSpeed),
     }),
     paused: 'paused',
+    vanilla: curvedTextPort,
   }),
   reference: { label: 'React Bits: Curved Loop e Text Loop', url: 'https://reactbits.dev/text-animations/curved-loop' },
 })
@@ -646,6 +668,7 @@ export const textTrail = defineAnimation({
   ...fromFile({
     source: textTrailSource,
     Component: TextTrail,
+    vanilla: textTrailPort,
     props: (p) => ({ text: String(p.text), mode: p.mode === 'stamp' ? ('stamp' as const) : ('chain' as const), spacing: Number(p.spacing) }),
   }),
   reference: { label: 'React Bits: Text Cursor', url: 'https://reactbits.dev/text-animations/text-cursor' },
@@ -677,6 +700,7 @@ export const velocityMarquee = defineAnimation({
     source: velocityMarqueeSource,
     Component: VelocityMarquee,
     props: (p) => ({ rows: String(p.rows).split(',').map((r) => r.trim()).filter(Boolean), speed: Number(p.speed), boost: Number(p.boost) }),
+    vanilla: velocityMarqueePort,
   }),
   reference: { label: 'React Bits: Scroll Velocity', url: 'https://reactbits.dev/text-animations/scroll-velocity' },
 })
@@ -740,6 +764,7 @@ export const outlineLetters = defineAnimation({
     source: outlineLettersSource,
     Component: OutlineLetters,
     props: (p) => ({ text: String(p.text), reach: Number(p.reach), dash: Number(p.dash) }),
+    vanilla: outlineLettersPort,
   }),
   reference: { label: 'React Bits: Tech Text', url: 'https://reactbits.dev/text-animations/tech-text' },
 })
@@ -772,6 +797,7 @@ export const warpText = defineAnimation({
   ...fromFile({
     source: warpTextSource,
     Component: WarpText,
+    vanilla: warpTextPort,
     props: (p) => ({ text: String(p.text), strength: Number(p.strength), lens: Number(p.lens), wave: Number(p.wave) }),
     paused: 'paused',
   }),
@@ -805,6 +831,7 @@ export const fallingWords = defineAnimation({
     source: fallingWordsSource,
     Component: FallingWords,
     props: (p) => ({ text: String(p.text), gravity: Number(p.gravity), bounce: Number(p.bounce) }),
+    vanilla: fallingWordsPort,
   }),
   reference: { label: 'React Bits: Falling Text', url: 'https://reactbits.dev/text-animations/falling-text' },
 })

@@ -5,6 +5,8 @@ import { lazySource } from './code-defaults'
 import { CubeGrid } from '../interactive/CubeGrid'
 import { OrbitImages } from '../interactive/OrbitImages'
 import { PixelTransition } from '../interactive/PixelTransition'
+import { orbitImagesPort } from '../vanilla/orbit-images'
+import { pixelTransitionPort } from '../vanilla/pixel-transition'
 
 /*
  * Effects inspired by the free React Bits catalogue, "Animations" section
@@ -135,6 +137,7 @@ export const pixelTransition = defineAnimation({
   ...fromFile({
     source: pixelTransitionSource,
     Component: PixelTransition,
+    vanilla: pixelTransitionPort,
     props: (p) => ({ grid: Number(p.grid), duration: p.duration / 1000 }),
   }),
   reference: { label: 'React Bits: Pixel Transition', url: 'https://reactbits.dev/animations/pixel-transition' },
@@ -196,6 +199,7 @@ export const orbitImages = defineAnimation({
   ...fromFile({
     source: orbitImagesSource,
     Component: OrbitImages,
+    vanilla: orbitImagesPort,
     props: (p) => ({ lap: Number(p.lap), squash: Number(p.squash), size: Number(p.size) }),
     paused: 'paused',
   }),

@@ -4,7 +4,7 @@
  * HTML page) with headless Chrome. The JSON is committed with the code it
  * checked and loaded on demand by the export panels.
  */
-import type { ResourceRef } from './types'
+import type { Relation, ResourceRef } from './types'
 
 export type CheckId =
   | 'files'
@@ -20,6 +20,7 @@ export type CheckId =
   | 'responsive'
   | 'interaction'
   | 'isolation'
+  | 'reducedMotion'
 
 export interface CheckResult {
   /** null: does not apply to this export. */
@@ -42,6 +43,8 @@ export interface FormatValidation {
   hash?: string
   /** When this export was validated (ISO date). */
   validatedAt?: string
+  /** How the validated code relates to the piece (decisão 0027); absent in results older than it. */
+  relation?: Relation
 }
 
 /**
@@ -77,9 +80,10 @@ export const CHECK_LABEL: Record<CheckId, string> = {
   responsive: 'Sem rolagem lateral em 375 px',
   interaction: 'Interação sem erros',
   isolation: 'Sem React e sem recursos externos',
+  reducedMotion: 'Parada com movimento reduzido',
 }
 
-export const CHECK_ORDER: CheckId[] = ['files', 'imports', 'deps', 'classes', 'typecheck', 'build', 'transpile', 'isolation', 'render', 'console', 'interaction', 'a11y', 'responsive']
+export const CHECK_ORDER: CheckId[] = ['files', 'imports', 'deps', 'classes', 'typecheck', 'build', 'transpile', 'isolation', 'render', 'console', 'interaction', 'a11y', 'responsive', 'reducedMotion']
 
 export const STATUS_LABEL: Record<FormatValidation['status'], string> = {
   pass: 'Aprovado',

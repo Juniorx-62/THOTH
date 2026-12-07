@@ -10,6 +10,7 @@ import { useResolvedTheme } from '~/components/app/preferences'
 import type { InspectorController } from '~/features/inspector/controller'
 import { InspectorOverlay } from '~/features/inspector/InspectorOverlay'
 import { useInspecting } from '~/features/inspector/use-inspector'
+import { VisionTools } from '~/features/inspector/VisionTools'
 import { ViewportResizer, type FrameSize } from '~/features/inspector/ViewportResizer'
 import { cn, isTypingTarget } from '~/lib/utils'
 import { A11yReport } from './A11yReport'
@@ -93,6 +94,7 @@ export function ComponentStage({
         inspect={inspector ? inspecting : undefined}
         onInspectChange={inspector ? (on) => inspector.setEnabled(on) : undefined}
       >
+        <VisionTools root={previewRoot} />
         {extraTools}
       </PreviewToolbar>
       <PreviewCanvas

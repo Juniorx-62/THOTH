@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-06 23:50 (-03:00), sessão interativa antes da execução agendada das 02:00
+ultimo_batimento: 2026-12-07 00:15 (-03:00), sessão interativa antes da execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -12,6 +12,18 @@ O usuário pediu trabalho autônomo durante a noite: terminar as pendências, de
 - [x] `68ab411` fix(bancada), item 7 do laudo: seletor pelo teclado, busca em inglês, "Limpar" com 8 s, "Peça adicionada: X.", estado vazio que ensina. Verificado no navegador (tooltip → Dica, setas, Enter, aviso, confirmação ainda armada aos 6 s).
 - [x] `479874b` fix(textos), item 8 do laudo: "variantes" → "variações".
 - [x] `bf19771` feat(guias), parte do item 3 do laudo: link para o guia em "Usar em outro projeto" e a opção "Ainda não tenho projeto, ou monto com uma IA" no guia. Verificado no navegador (link na página do Botão, âncora #g-start).
+
+- [x] `01a0f70` docs: decisão 0027, "toda peça em React e HTML" (pedido do usuário às 23:55), com plano de um agente de planejamento, e `npm run export:coverage` (etapa 0). Verificado: o script reproduz a contagem (componentes 112/52, Orthos UI 85/85, animações 112/14, modelos 57/5).
+
+## React e HTML em toda peça (docs/DECISIONS/0027-toda-peca-em-react-e-html.md)
+- [ ] Etapa 1: relações novas, selo e aviso no painel, `relation` no report.
+- [ ] Etapa 2: check de movimento reduzido no check-exports.
+- [ ] Etapa 3: gerador fromSpec → HTML (5 animações).
+- [ ] Etapa 4: infraestrutura de porte e 3 pilotos (stagger-list, magnetic-button, scroll-progress).
+- [ ] Etapa 5: portes em lotes (cerca de 40 fáceis primeiro).
+- [ ] Etapa 6: HTML estático em piloto (3 telas de seções, 2 de aplicação), medindo o tamanho.
+- [ ] Etapa 7: estático nas telas restantes e nos componentes permitidos.
+- [ ] Etapa 8: skills de criação e filtro da galeria.
 
 ## Pendências para a execução das 02:00 (numeração do laudo de experiência)
 - [ ] 1. Barra de ações igual em todas as páginas de peça ("Pegar o código", "Copiar para IA", "Testar", "…").

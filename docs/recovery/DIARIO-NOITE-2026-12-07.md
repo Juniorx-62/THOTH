@@ -1,11 +1,11 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-07 00:15 (-03:00), sessão interativa antes da execução agendada das 02:00
+ultimo_batimento: 2026-12-06 23:27 (-03:00), sessão interativa antes da execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
-## Feito na sessão interativa (até 23:50)
+## Feito na sessão interativa (até 23:30 de 06/12)
 - [x] `263044e` perf(home): a página inicial não baixa mais o catálogo de modelos.
 - [x] `eaa2472` feat(seo): imagem de compartilhamento por peça (366 imagens). Verificado: verify, check:seo nas 379 páginas.
 - [x] `1ca8650` feat(busca): busca tolerante (palavras vazias, correspondência parcial, sinônimos). Verificado: testes, verify e busca global no navegador.
@@ -13,7 +13,7 @@ O usuário pediu trabalho autônomo durante a noite: terminar as pendências, de
 - [x] `479874b` fix(textos), item 8 do laudo: "variantes" → "variações".
 - [x] `bf19771` feat(guias), parte do item 3 do laudo: link para o guia em "Usar em outro projeto" e a opção "Ainda não tenho projeto, ou monto com uma IA" no guia. Verificado no navegador (link na página do Botão, âncora #g-start).
 
-- [x] `01a0f70` docs: decisão 0027, "toda peça em React e HTML" (pedido do usuário às 23:55), com plano de um agente de planejamento, e `npm run export:coverage` (etapa 0). Verificado: o script reproduz a contagem (componentes 112/52, Orthos UI 85/85, animações 112/14, modelos 57/5).
+- [x] `01a0f70` docs: decisão 0027, "toda peça em React e HTML" (pedido do usuário na noite de 06/12), com plano de um agente de planejamento, e `npm run export:coverage` (etapa 0). Verificado: o script reproduz a contagem (componentes 112/52, Orthos UI 85/85, animações 112/14, modelos 57/5).
 
 ## React e HTML em toda peça (docs/DECISIONS/0027-toda-peca-em-react-e-html.md)
 - [ ] Etapa 1: relações novas, selo e aviso no painel, `relation` no report.

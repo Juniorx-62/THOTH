@@ -19,8 +19,7 @@ import { updateSettings, useSetting } from '~/data/stores/settings'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
-import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyPrompt } from '~/features/library/CopyPrompt'
+import { PieceActions } from '~/features/library/PieceActions'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
 import { componentsUsedBy } from '~/features/layouts/parts-used'
@@ -92,10 +91,15 @@ function LayoutDetail() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código desta tela" />
-          <FavoriteButton kind="layout" id={def.id} name={def.name} withLabel hotkey />
-        </div>
+        <PieceActions
+          kind="modelo de tela"
+          favoriteKind="layout"
+          id={def.id}
+          name={def.name}
+          exp={exp}
+          what="esta tela"
+          test={{ onClick: fullscreen, hint: 'Abre a tela em tela cheia para clicar, digitar e navegar como num produto de verdade.' }}
+        />
       </header>
 
       <PreviewToolbar

@@ -3,17 +3,15 @@ import { useEffect } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowRight02Icon,
-  SourceCodeIcon,
 } from '@hugeicons/core-free-icons'
 import { neighbours } from '~/catalog/neighbours'
 import { findKitGroup, getKitItem, kitItems, loadKitDetail } from '~/catalog/kit'
 import { ItemPager, RelatedItems, relatedActionClass } from '~/components/app/ItemPager'
 import { Page } from '~/components/app/PageHeader'
-import { Badge, Button, buttonClasses, EmptyState } from '~/components/ui'
+import { Badge, Button, EmptyState } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { useExportState } from '~/features/export/use-export'
-import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { CopyPrompt } from '~/features/library/CopyPrompt'
+import { PieceActions } from '~/features/library/PieceActions'
 import { useKitDetail } from '~/features/kit/use-kit-detail'
 import { kitItemHead } from '~/features/seo/page-heads'
 import { KitDocs, KitWorkbench, type KitDocsData } from '~/features/kit/KitDetailParts'
@@ -73,15 +71,16 @@ function KitDetailPage() {
               {item.usesPhotos && <Badge tone="outline">{item.id === 'video' ? 'Vídeo de exemplo' : 'Fotos de exemplo'}</Badge>}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Always present, so the buttons beside it don't move when the details arrive; a click before that waits for them. */}
-            <CopyPrompt getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste item do Orthos UI" />
-            <FavoriteButton kind="kit" id={item.id} name={item.name} withLabel hotkey />
-            <Link to="/code" search={{ kit: item.id }} className={buttonClasses('primary', 'md')}>
-              <HugeiconsIcon icon={SourceCodeIcon} className="size-4" aria-hidden />
-              Editar no editor
-            </Link>
-          </div>
+          {/* Always present, so the buttons don't move when the details arrive; "Copiar para IA" before that waits for them. */}
+          <PieceActions
+            kind="Orthos UI"
+            favoriteKind="kit"
+            id={item.id}
+            name={item.name}
+            exp={exp}
+            what="este componente do Orthos UI"
+            test={{ to: '/code', search: { kit: item.id }, hint: 'Abre no editor de código: mude o HTML, o CSS e o JavaScript e veja o resultado ao lado.' }}
+          />
         </div>
       </header>
 

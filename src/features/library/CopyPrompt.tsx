@@ -7,7 +7,7 @@ import { copyText } from '~/lib/utils'
 const TARGET = { react: 'React', html: 'HTML, CSS e JavaScript puro' } as const
 
 /**
- * O único botão "Copiar prompt" do THOTH. Em toda página ele copia o MESMO texto
+ * O botão "Copiar para IA" das páginas sem barra de ações de peça (Área de testes, Estúdio). Em toda página ele copia o MESMO texto
  * que a aba "Prompt para IA" do painel de código mostra: uma especificação em
  * Markdown (objetivo, visual, estrutura, comportamento, acessibilidade,
  * dependências e código de referência) para colar numa IA como o Claude ou o
@@ -47,7 +47,7 @@ export function CopyPrompt({
   return (
     <Tooltip content={`Copia ${what} como um prompt em Markdown${target ? `, para implementar em ${TARGET[target]}` : ''}. É o mesmo texto da aba "Prompt para IA".`}>
       <Button variant="ghost" size={size} leftIcon={<HugeiconsIcon icon={done ? Tick02Icon : SparklesIcon} aria-hidden />} onClick={copy} className={className}>
-        {done ? 'Prompt copiado' : 'Copiar prompt'}
+        {done ? 'Copiado' : 'Copiar para IA'}
         <span role="status" className="sr-only">{done ? 'Prompt copiado para a área de transferência' : ''}</span>
       </Button>
     </Tooltip>

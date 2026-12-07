@@ -858,7 +858,7 @@ const seed: Array<Omit<Reference, 'createdAt' | 'updatedAt' | 'seeded'>> = [
     category: 'tools',
     tags: ['ia', 'interfaces', 'react'],
     description: 'Gera telas em React e Tailwind a partir de uma descrição, da Vercel.',
-    notes: 'Compare o prompt que ele aceita com o “Copiar prompt” das peças do THOTH.',
+    notes: 'Compare o prompt que ele aceita com o “Copiar para IA” das peças do THOTH.',
   },
   {
     id: 'seed-storybook',

@@ -288,19 +288,21 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
 function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: string }) {
   const { toast } = useToast()
   const [text, setText] = useState<string | null>(null)
+  // The summary is what "Copiar para IA" copies; the full one carries the reference code (a screen passes 100 thousand characters).
+  const [size, setSize] = useState<'short' | 'full'>('short')
   const { tech, markdown } = state
   useEffect(() => {
     let alive = true
     setText(null)
-    markdown(tech).then(
+    markdown(tech, size).then(
       (t) => alive && setText(t),
       () => alive && setText('Não foi possível gerar o Markdown. Tente de novo.'),
     )
     return () => {
       alive = false
     }
-  }, [markdown, tech])
-  const name = `implementar-${state.item.id}-${tech}.md`
+  }, [markdown, tech, size])
+  const name = `implementar-${state.item.id}-${tech}${size === 'short' ? '-resumo' : ''}.md`
   const copy = () =>
     text &&
     copyText(text).then(
@@ -322,6 +324,17 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
             { id: 'html', label: 'HTML' },
           ]}
         />
+        <Tabs
+          aria-label="Tamanho do prompt"
+          variant="segmented"
+          size="sm"
+          value={size}
+          onValueChange={(v) => setSize(v as 'short' | 'full')}
+          items={[
+            { id: 'short', label: 'Resumo' },
+            { id: 'full', label: 'Completo, com o código' },
+          ]}
+        />
       </div>
       {text === null ? (
         <div className="p-3" role="status" aria-label="Gerando o Markdown">
@@ -331,7 +344,7 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
         <CodePanel key={name} files={[{ name, label: 'Prompt', code: text }]} maxHeight={maxHeight} ariaLabel="Prompt para IA (Markdown)" className="min-h-0 flex-1 rounded-none border-0" />
       )}
       <div className="flex flex-wrap items-center gap-1.5 border-t border-border px-2 py-1.5">
-        <span className="mr-auto pl-1 text-2xs text-fg-subtle">{text ? `${Math.round(text.length / 1000)} mil caracteres` : ''}</span>
+        <span className="mr-auto pl-1 text-2xs text-fg-subtle">{text ? (text.length < 1000 ? `${text.length} caracteres` : `${Math.round(text.length / 1000)} mil caracteres`) : ''}</span>
         <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={Download01Icon} aria-hidden />} onClick={() => text && downloadFile(name, text, 'text/markdown')} disabled={!text}>
           Baixar .md
         </Button>

@@ -215,11 +215,17 @@ Calculada pelo montador, nunca escrita à mão:
 
 Os componentes usam classes de token (`bg-surface`, `text-fg`, `h-control-md`, `inscription`, `animate-scale-in`) que um Tailwind 4 padrão não gera. `theme.ts` monta um arquivo a partir de `brand/tokens/*.css` e de `src/styles/catalog.css` (variantes, animações, utilitários e base da página que os componentes usam; o `app.css` importa o mesmo arquivo, então os dois nunca divergem). Os `--color-*: initial` do app ficam de fora: o tema **acrescenta** as cores do THOTH sem apagar as do projeto. Os nomes que os dois têm (`text-sm`, `rounded-lg`, `shadow-md`, `font-sans`) passam a valer como no THOTH, e o painel avisa.
 
-### Copiar prompt e a aba "Prompt para IA"
+### Barra de ações, "Copiar para IA" e a aba "Prompt para IA"
 
-Em todo o THOTH existe **um botão e um significado**: **Copiar prompt** (`src/features/library/CopyPrompt.tsx`) copia uma especificação em Markdown para colar numa IA (Claude, ChatGPT, Cursor...). A aba **Prompt para IA** do painel de código só **mostra** esse mesmo texto (o botão "Copiar prompt" dentro dela copia o mesmo); o texto copiado é sempre igual ao da aba. O destino (React ou HTML) segue a aba React/HTML escolhida. Componentes, Orthos UI, animações, famílias, telas e a Área de testes usam `exportMarkdown`; o **Estúdio** usa `studio-prompt.ts`.
+Toda página de peça (componente React, Orthos UI, animação e modelo de tela) tem a **mesma barra de ações**, `src/features/library/PieceActions.tsx`, com os mesmos nomes e na mesma ordem: **Pegar o código** (vai ao painel de código, `#codigo`), **Copiar para IA**, **Testar** (Área de testes nos componentes, editor no Orthos UI, painel Ajustes nas animações, tela cheia nos modelos de tela), favoritar e o menu **…** (prompt completo, bancada e comparar nos componentes, reportar problema).
 
-`scripts/check-prompts.mjs` gera e confere o texto de todos os itens (seções obrigatórias, nenhum placeholder, nenhum caminho local); `--dump=pasta` grava os textos para leitura.
+O prompt tem dois tamanhos, gerados por `exportMarkdown(bundle, { size })`:
+- **Resumo** (`size: 'short'`, o que "Copiar para IA" copia): objetivo, estrutura, comportamento, propriedades, dependências e a lista de arquivos, sem código, dizendo o tamanho do completo. Fica entre 2 e 4 mil caracteres.
+- **Completo** (`size: 'full'`, o padrão da função): a especificação inteira com o código de referência. O de uma tela passa de 100 mil caracteres; fica no menu "…" e na aba.
+
+A aba **Prompt para IA** do painel de código mostra os dois (Resumo e "Completo, com o código"), com o tamanho, e copia o que estiver aberto. O destino (React ou HTML) segue a aba React/HTML escolhida. Fora das páginas de peça, a Área de testes usa `CopyPrompt.tsx` com o resumo e o **Estúdio** usa `studio-prompt.ts`.
+
+`scripts/check-prompts.mjs` gera e confere o texto de todos os itens nos dois tamanhos (seções obrigatórias, nenhum placeholder, nenhum caminho local; o resumo sem código e com até 12 mil caracteres); `--dump=pasta` grava os textos para leitura.
 
 ### Conteúdo do prompt
 

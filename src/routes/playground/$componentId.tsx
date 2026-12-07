@@ -149,7 +149,7 @@ function Playground() {
         </div>
         <p className="hidden min-w-0 flex-1 truncate text-sm text-fg-muted md:block">{def.description}</p>
         <div className="ml-auto flex shrink-0 items-center gap-1">
-          <CopyPrompt size="sm" getText={() => exp.markdown()} target={exp.tech} what="a especificação e o código deste componente, com as propriedades escolhidas aqui" />
+          <CopyPrompt size="sm" getText={() => exp.markdown(undefined, 'short')} target={exp.tech} what="um resumo deste componente (sem o código), com as propriedades escolhidas aqui" />
           <FavoriteButton kind="component" id={def.id} name={def.name} hotkey />
           <Tooltip content="Copiar o link desta configuração">
             <button

@@ -2,6 +2,11 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-07
+### Experiência de uso (laudo de 06/12, noite)
+- **Mesma barra de ações em toda peça** (componente React, Orthos UI, animação e modelo de tela): "Pegar o código", "Copiar para IA", "Testar", favoritar e "…", com os mesmos nomes e na mesma ordem (`PieceActions`). As animações ganharam "Pegar o código" e "Copiar para IA" à vista; "Testar" leva à Área de testes (componentes), ao editor (Orthos UI, antes "Editar no editor"), ao painel Ajustes (animações) e à tela cheia (modelos de tela). Orthos UI e modelos de tela ganharam "Reportar problema" no "…".
+- **Prompt para IA curto por padrão:** "Copiar para IA" copia um resumo (objetivo, estrutura, comportamento, propriedades, dependências e a lista de arquivos, sem código) que diz o tamanho do completo. O de "Telas de entrada" caiu de 122 mil para 4 mil caracteres. O completo, com o código, fica no "…" e na aba "Prompt para IA", que mostra os dois com o tamanho.
+
 ## 2026-12-06
 ### Experiência de uso (laudo de 06/12)
 - **Primeira vez:** a seção "Usar em outro projeto" de toda peça leva ao guia "Como levar uma peça para o seu projeto", que ganhou a opção "Ainda não tenho projeto, ou monto com uma IA" (o .zip como projeto pronto, o prompt para v0, Lovable, Cursor e afins, e o Arquivo único do Orthos UI).

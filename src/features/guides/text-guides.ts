@@ -38,7 +38,7 @@ export const textGuides: Record<string, GuideSection[]> = {
         'Mude a largura da prévia para os tamanhos de celular, tablet e computador.',
         'Alterne o tema claro e escuro e confira o contraste do texto e do foco.',
         'Leia o código da aba "Código": é o arquivo real que você vai copiar, não uma ilustração.',
-        'Use "Copiar prompt" se for pedir a uma IA que adapte a peça ao seu projeto.',
+        'Use "Copiar para IA" se for pedir a uma IA que adapte a peça ao seu projeto.',
       ],
     },
     {

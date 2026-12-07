@@ -26,8 +26,7 @@ import { EasingCurve } from '~/features/animations/EasingCurve'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
-import { FavoriteButton } from '~/features/favorites/FavoriteButton'
-import { PieceMenu } from '~/features/library/PieceMenu'
+import { PieceActions } from '~/features/library/PieceActions'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 
@@ -100,6 +99,13 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
   // The export follows the parameters on the page (and re-runs once lazy sources arrive).
   const exportParams = useMemo(() => ({ ...params, __loaded: sourcesLoaded }) as AnimationParams, [params, sourcesLoaded])
   const exp = useExportState({ kind: 'animation', id: def.id }, { params: exportParams, defaultTech: def.engine === 'css' ? 'html' : 'react', fallbackFormats: ['react'] })
+  // "Testar" goes to the tuning panel: on a phone it sits below the stage, so it scrolls there and takes the focus.
+  const openTuning = () => {
+    const panel = document.getElementById('ajustes')
+    if (!panel) return
+    panel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    panel.focus({ preventScroll: true })
+  }
   const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
   const category = findAnimationCategory(def.category)
   // O índice leve tem a mesma ordem do catálogo: os vizinhos e os irmãos não precisam das peças.
@@ -156,10 +162,15 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <FavoriteButton kind="animation" id={def.id} name={def.name} withLabel hotkey />
-          <PieceMenu kind="animação" id={def.id} name={def.name} prompt={{ getText: () => exp.markdown(), target: exp.tech, what: 'a especificação e o código desta animação, com os ajustes da tela' }} />
-        </div>
+        <PieceActions
+          kind="animação"
+          favoriteKind="animation"
+          id={def.id}
+          name={def.name}
+          exp={exp}
+          what="esta animação, com os ajustes da tela"
+          test={{ onClick: openTuning, hint: 'Vai ao painel Ajustes: duração, curva e os controles próprios desta animação.' }}
+        />
       </header>
 
       {reduced && (
@@ -291,7 +302,7 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
             />
           </div>
 
-          <aside aria-label="Ajustes da animação" className="mt-3 flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)] @4xl:col-start-2 @4xl:row-start-2 @4xl:mt-0">
+          <aside id="ajustes" tabIndex={-1} aria-label="Ajustes da animação" className="scroll-mt-20 outline-none mt-3 flex h-fit flex-col rounded-xl border border-border bg-background-subtle @4xl:sticky @4xl:top-[calc(var(--layout-header)+1.5rem)] @4xl:col-start-2 @4xl:row-start-2 @4xl:mt-0">
             <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-4 py-2">
               <h2 className="text-sm font-medium text-fg">Ajustes</h2>
               {/* Só aparece quando algo foi alterado: um botão apagado o tempo todo era ruído. */}

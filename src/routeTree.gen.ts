@@ -16,20 +16,25 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AnimationsIndexRouteImport } from './routes/animations/index'
 import { Route as AnimationsAnimationIdRouteImport } from './routes/animations/$animationId'
+import { Route as AnimationsChar123animationIdChar125DotmdRouteImport } from './routes/animations/{$animationId}[.]md'
 import { Route as ComponentsIndexRouteImport } from './routes/components/index'
 import { Route as ComponentsComponentIdRouteImport } from './routes/components/$componentId'
+import { Route as ComponentsChar123componentIdChar125DotmdRouteImport } from './routes/components/{$componentId}[.]md'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesGuideIdRouteImport } from './routes/guides/$guideId'
 import { Route as KitIndexRouteImport } from './routes/kit/index'
 import { Route as KitKitIdRouteImport } from './routes/kit/$kitId'
+import { Route as KitChar123kitIdChar125DotmdRouteImport } from './routes/kit/{$kitId}[.]md'
 import { Route as LayoutsIndexRouteImport } from './routes/layouts/index'
 import { Route as LayoutsLayoutIdRouteImport } from './routes/layouts/$layoutId'
+import { Route as LayoutsChar123layoutIdChar125DotmdRouteImport } from './routes/layouts/{$layoutId}[.]md'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
 import { Route as PlaygroundComponentIdRouteImport } from './routes/playground/$componentId'
 import { Route as StudioIndexRouteImport } from './routes/studio/index'
@@ -70,6 +75,11 @@ const InspirationRoute = InspirationRouteImport.update({
   path: '/inspiration',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
@@ -100,6 +110,12 @@ const AnimationsAnimationIdRoute = AnimationsAnimationIdRouteImport.update({
   path: '/animations/$animationId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnimationsChar123animationIdChar125DotmdRoute =
+  AnimationsChar123animationIdChar125DotmdRouteImport.update({
+    id: '/animations/{$animationId}.md',
+    path: '/animations/{$animationId}.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
   id: '/components/',
   path: '/components/',
@@ -110,6 +126,12 @@ const ComponentsComponentIdRoute = ComponentsComponentIdRouteImport.update({
   path: '/components/$componentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComponentsChar123componentIdChar125DotmdRoute =
+  ComponentsChar123componentIdChar125DotmdRouteImport.update({
+    id: '/components/{$componentId}.md',
+    path: '/components/{$componentId}.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/guides/',
   path: '/guides/',
@@ -130,6 +152,12 @@ const KitKitIdRoute = KitKitIdRouteImport.update({
   path: '/kit/$kitId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KitChar123kitIdChar125DotmdRoute =
+  KitChar123kitIdChar125DotmdRouteImport.update({
+    id: '/kit/{$kitId}.md',
+    path: '/kit/{$kitId}.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LayoutsIndexRoute = LayoutsIndexRouteImport.update({
   id: '/layouts/',
   path: '/layouts/',
@@ -140,6 +168,12 @@ const LayoutsLayoutIdRoute = LayoutsLayoutIdRouteImport.update({
   path: '/layouts/$layoutId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LayoutsChar123layoutIdChar125DotmdRoute =
+  LayoutsChar123layoutIdChar125DotmdRouteImport.update({
+    id: '/layouts/{$layoutId}.md',
+    path: '/layouts/{$layoutId}.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PlaygroundIndexRoute = PlaygroundIndexRouteImport.update({
   id: '/playground/',
   path: '/playground/',
@@ -169,15 +203,20 @@ export interface FileRoutesByFullPath {
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
+  '/animations/{$animationId}.md': typeof AnimationsChar123animationIdChar125DotmdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
+  '/components/{$componentId}.md': typeof ComponentsChar123componentIdChar125DotmdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
   '/kit/$kitId': typeof KitKitIdRoute
+  '/kit/{$kitId}.md': typeof KitChar123kitIdChar125DotmdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
+  '/layouts/{$layoutId}.md': typeof LayoutsChar123layoutIdChar125DotmdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/studio/ver': typeof StudioVerRoute
   '/animations/': typeof AnimationsIndexRoute
@@ -196,15 +235,20 @@ export interface FileRoutesByTo {
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
+  '/animations/{$animationId}.md': typeof AnimationsChar123animationIdChar125DotmdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
+  '/components/{$componentId}.md': typeof ComponentsChar123componentIdChar125DotmdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
   '/kit/$kitId': typeof KitKitIdRoute
+  '/kit/{$kitId}.md': typeof KitChar123kitIdChar125DotmdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
+  '/layouts/{$layoutId}.md': typeof LayoutsChar123layoutIdChar125DotmdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/studio/ver': typeof StudioVerRoute
   '/animations': typeof AnimationsIndexRoute
@@ -224,15 +268,20 @@ export interface FileRoutesById {
   '/design-system': typeof DesignSystemRoute
   '/favorites': typeof FavoritesRoute
   '/inspiration': typeof InspirationRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/animations/$animationId': typeof AnimationsAnimationIdRoute
+  '/animations/{$animationId}.md': typeof AnimationsChar123animationIdChar125DotmdRoute
   '/components/$componentId': typeof ComponentsComponentIdRoute
+  '/components/{$componentId}.md': typeof ComponentsChar123componentIdChar125DotmdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
   '/kit/$kitId': typeof KitKitIdRoute
+  '/kit/{$kitId}.md': typeof KitChar123kitIdChar125DotmdRoute
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
+  '/layouts/{$layoutId}.md': typeof LayoutsChar123layoutIdChar125DotmdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
   '/studio/ver': typeof StudioVerRoute
   '/animations/': typeof AnimationsIndexRoute
@@ -253,15 +302,20 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/favorites'
     | '/inspiration'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
     | '/animations/$animationId'
+    | '/animations/{$animationId}.md'
     | '/components/$componentId'
+    | '/components/{$componentId}.md'
     | '/guides/$guideId'
     | '/kit/$kitId'
+    | '/kit/{$kitId}.md'
     | '/layouts/$layoutId'
+    | '/layouts/{$layoutId}.md'
     | '/playground/$componentId'
     | '/studio/ver'
     | '/animations/'
@@ -280,15 +334,20 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/favorites'
     | '/inspiration'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
     | '/animations/$animationId'
+    | '/animations/{$animationId}.md'
     | '/components/$componentId'
+    | '/components/{$componentId}.md'
     | '/guides/$guideId'
     | '/kit/$kitId'
+    | '/kit/{$kitId}.md'
     | '/layouts/$layoutId'
+    | '/layouts/{$layoutId}.md'
     | '/playground/$componentId'
     | '/studio/ver'
     | '/animations'
@@ -307,15 +366,20 @@ export interface FileRouteTypes {
     | '/design-system'
     | '/favorites'
     | '/inspiration'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
     | '/animations/$animationId'
+    | '/animations/{$animationId}.md'
     | '/components/$componentId'
+    | '/components/{$componentId}.md'
     | '/guides/$guideId'
     | '/kit/$kitId'
+    | '/kit/{$kitId}.md'
     | '/layouts/$layoutId'
+    | '/layouts/{$layoutId}.md'
     | '/playground/$componentId'
     | '/studio/ver'
     | '/animations/'
@@ -335,15 +399,20 @@ export interface RootRouteChildren {
   DesignSystemRoute: typeof DesignSystemRoute
   FavoritesRoute: typeof FavoritesRoute
   InspirationRoute: typeof InspirationRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AnimationsAnimationIdRoute: typeof AnimationsAnimationIdRoute
+  AnimationsChar123animationIdChar125DotmdRoute: typeof AnimationsChar123animationIdChar125DotmdRoute
   ComponentsComponentIdRoute: typeof ComponentsComponentIdRoute
+  ComponentsChar123componentIdChar125DotmdRoute: typeof ComponentsChar123componentIdChar125DotmdRoute
   GuidesGuideIdRoute: typeof GuidesGuideIdRoute
   KitKitIdRoute: typeof KitKitIdRoute
+  KitChar123kitIdChar125DotmdRoute: typeof KitChar123kitIdChar125DotmdRoute
   LayoutsLayoutIdRoute: typeof LayoutsLayoutIdRoute
+  LayoutsChar123layoutIdChar125DotmdRoute: typeof LayoutsChar123layoutIdChar125DotmdRoute
   PlaygroundComponentIdRoute: typeof PlaygroundComponentIdRoute
   StudioVerRoute: typeof StudioVerRoute
   AnimationsIndexRoute: typeof AnimationsIndexRoute
@@ -406,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InspirationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms.txt': {
       id: '/llms.txt'
       path: '/llms.txt'
@@ -448,6 +524,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnimationsAnimationIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/animations/{$animationId}.md': {
+      id: '/animations/{$animationId}.md'
+      path: '/animations/{$animationId}.md'
+      fullPath: '/animations/{$animationId}.md'
+      preLoaderRoute: typeof AnimationsChar123animationIdChar125DotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/components/': {
       id: '/components/'
       path: '/components'
@@ -460,6 +543,13 @@ declare module '@tanstack/react-router' {
       path: '/components/$componentId'
       fullPath: '/components/$componentId'
       preLoaderRoute: typeof ComponentsComponentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/components/{$componentId}.md': {
+      id: '/components/{$componentId}.md'
+      path: '/components/{$componentId}.md'
+      fullPath: '/components/{$componentId}.md'
+      preLoaderRoute: typeof ComponentsChar123componentIdChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/': {
@@ -490,6 +580,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KitKitIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kit/{$kitId}.md': {
+      id: '/kit/{$kitId}.md'
+      path: '/kit/{$kitId}.md'
+      fullPath: '/kit/{$kitId}.md'
+      preLoaderRoute: typeof KitChar123kitIdChar125DotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/layouts/': {
       id: '/layouts/'
       path: '/layouts'
@@ -502,6 +599,13 @@ declare module '@tanstack/react-router' {
       path: '/layouts/$layoutId'
       fullPath: '/layouts/$layoutId'
       preLoaderRoute: typeof LayoutsLayoutIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/layouts/{$layoutId}.md': {
+      id: '/layouts/{$layoutId}.md'
+      path: '/layouts/{$layoutId}.md'
+      fullPath: '/layouts/{$layoutId}.md'
+      preLoaderRoute: typeof LayoutsChar123layoutIdChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playground/': {
@@ -543,15 +647,23 @@ const rootRouteChildren: RootRouteChildren = {
   DesignSystemRoute: DesignSystemRoute,
   FavoritesRoute: FavoritesRoute,
   InspirationRoute: InspirationRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AnimationsAnimationIdRoute: AnimationsAnimationIdRoute,
+  AnimationsChar123animationIdChar125DotmdRoute:
+    AnimationsChar123animationIdChar125DotmdRoute,
   ComponentsComponentIdRoute: ComponentsComponentIdRoute,
+  ComponentsChar123componentIdChar125DotmdRoute:
+    ComponentsChar123componentIdChar125DotmdRoute,
   GuidesGuideIdRoute: GuidesGuideIdRoute,
   KitKitIdRoute: KitKitIdRoute,
+  KitChar123kitIdChar125DotmdRoute: KitChar123kitIdChar125DotmdRoute,
   LayoutsLayoutIdRoute: LayoutsLayoutIdRoute,
+  LayoutsChar123layoutIdChar125DotmdRoute:
+    LayoutsChar123layoutIdChar125DotmdRoute,
   PlaygroundComponentIdRoute: PlaygroundComponentIdRoute,
   StudioVerRoute: StudioVerRoute,
   AnimationsIndexRoute: AnimationsIndexRoute,

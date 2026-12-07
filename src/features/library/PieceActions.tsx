@@ -9,6 +9,7 @@ import {
   CommandLineIcon,
   DashboardSquare01Icon,
   FileScriptIcon,
+  LinkSquare02Icon,
   MoreHorizontalIcon,
   SlidersHorizontalIcon,
   Tick02Icon,
@@ -22,6 +23,7 @@ import type { ExportState } from '~/features/export/use-export'
 import { copyText } from '~/lib/utils'
 
 const TARGET = { react: 'React', html: 'HTML, CSS e JavaScript puro' } as const
+const PIECE_PATH: Partial<Record<ItemKind, string>> = { component: 'components', kit: 'kit', animation: 'animations', layout: 'layouts' }
 const promptSize = (text: string) => (text.length < 1000 ? `${text.length} caracteres` : `${Math.round(text.length / 1000)} mil caracteres`)
 
 /** Para onde "Testar" leva: outra página (Área de testes, editor) ou uma ação na própria página (ajustes, tela cheia). */
@@ -91,6 +93,8 @@ export function PieceActions({
 
   const items: MenuEntry[] = [
     { label: 'Copiar prompt completo (com o código)', icon: <HugeiconsIcon icon={FileScriptIcon} aria-hidden />, onSelect: () => void copyPrompt('full') },
+    // The same specification as a page of its own (React target; HTML for the Orthos UI), for linking or reading.
+    { label: 'Abrir como Markdown', icon: <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden />, onSelect: () => window.open(`/${PIECE_PATH[favoriteKind]}/${id}.md`, '_blank', 'noopener,noreferrer') },
     ...(bench
       ? [
           {

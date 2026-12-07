@@ -48,6 +48,11 @@ export function llmsTxt() {
     `- [Editor de código](${absoluteUrl('/code')}): HTML, CSS, JavaScript e React com prévia ao vivo e execução isolada.`,
     `- [Sistema de design](${absoluteUrl('/design-system')}): edição de tokens de cor, fonte, espaçamento e forma, com verificação de contraste e exportação em CSS ou JSON.`,
     '',
+    '## Para assistentes de IA',
+    '',
+    `- [Todas as peças em texto](${absoluteUrl('/llms-full.txt')}): o resumo de cada componente, item do Orthos UI, animação e modelo de tela (objetivo, estrutura, comportamento, propriedades e dependências).`,
+    `- Especificação completa de uma peça, com o código: o endereço da página terminado em .md (por exemplo, ${absoluteUrl('/components/button.md')}).`,
+    '',
     ...sections.flatMap(([title, intro, items]) => [`## ${title}`, '', intro, '', ...items, '']),
   ].join('\n')
 }

@@ -3,6 +3,8 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-06
+### Busca mais tolerante
+- A busca ignora palavras vazias e adjetivos de gosto ("de", "um", "quero", "bonito", "moderno") e aceita peças que casam com pelo menos metade das palavras, com nota proporcional: "botão bonito", "botao azul" e "card de preço" não voltam mais vazias. Sinônimos novos (formulário, cadastro, card, preço, tela, sidebar, dashboard); "login" não acha mais as animações de entrada e "senha" não acha "desenhado".
 ### Imagem de compartilhamento por peça
 - Cada componente, item do Orthos UI, animação e modelo de tela tem a própria imagem de compartilhamento (1200 × 630), com a prévia, o nome em português e em inglês, o tipo e o endereço. Links colados no WhatsApp, LinkedIn, Slack ou X mostram a peça em vez da imagem geral do site. Gerada por `npm run og:pieces`; peça sem imagem continua com a do site.
 - **Peso:** a página inicial não baixa mais o catálogo de modelos de tela; o modelo da vitrine carrega quando o cartão se aproxima da tela.

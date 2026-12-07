@@ -11,6 +11,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Inspecionar na Área de testes (telas estreitas):** o painel "Elemento" começa recolhido e só abre quando se escolhe um elemento, para não cobrir a prévia; Esc solta a seleção e, de novo, fecha o inspetor, em qualquer lugar da página.
 - **Arquivos do código no celular:** num painel estreito, as abas de arquivo viram uma lista ("1/4 · Como usar"), que mostra quantos arquivos há; antes, só o primeiro aparecia. Atalho **C** copia os arquivos do painel de código (na lista de atalhos e na dica do botão).
 - **Console limpo ao navegar rápido:** clicar em várias páginas seguidas não acumula mais "Uncaught (in promise) AbortError: Transition was skipped". A transição pulada é esperada; o roteador deixava a promessa `ready` sem tratamento (`src/lib/view-transitions.ts`), e a troca de tema também.
+- **Comparar em dados:** abaixo das prévias, a tabela "Lado a lado, em dados" põe as peças em colunas: categoria, nome no código, propriedades, variações, estados, arquivos, pacotes além do React, equivalente em HTML puro (Orthos UI), regras de teclado e leitores de tela e o resultado da validação fora do THOTH. No celular, a tabela rola dentro da própria caixa.
 - **"Comece aqui" na página inicial:** abaixo dos botões do topo, "Primeira vez? Comece aqui" leva ao caminho de primeira vez do guia "Como levar uma peça para o seu projeto" (do zero, com uma IA ou num projeto que já existe).
 
 ## 2026-12-06

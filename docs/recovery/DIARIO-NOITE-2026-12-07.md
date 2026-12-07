@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-07 02:20 (-03:00), execução agendada das 02:00
+ultimo_batimento: 2026-12-07 02:23 (-03:00), execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -34,7 +34,7 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 - [x] 3. "Comece aqui" na página inicial. `3c09a8a`. Verificado no navegador: link em / leva a /guides/use-in-project#g-start e a seção aparece no topo.
 - [x] 4. Passo a passo único no componente. Ver o commit "fix(componentes): passo a passo único". Verificado no navegador em /components/button (npm install com @hugeicons/react, caminhos ./components/button/Button) e `check-exports --stale` nos 3 componentes cuja instalação mudou (context-menu, action-bar, tree-view: passaram).
 - [x] 5. Selos explicados e preferência "Mostrar as explicações para quem está começando" (mesmo commit). Verificado no navegador: frase sob os selos; desligada em Configurações, some a frase e o link de primeira vez; religada depois. Teste novo em audit-f9.
-- [ ] 6. Comparar com tabela de dados.
+- [x] 6. Comparar com a tabela "Lado a lado, em dados" (10 linhas). Verificado no navegador em /compare?ids=button,copy-button,toggle-group: linhas certas (pacotes vindos do report, equivalentes do Orthos UI), sem rolagem lateral da página em 375 px (a tabela rola na própria região).
 - [x] 9. Inspetor em telas estreitas começa recolhido e fecha com Esc; abas de arquivo viram lista "1/4 · Como usar" em painel estreito; atalho C copia os arquivos. Verificado no navegador: /playground/button em 800 px (painel recolhido, Esc solta a seleção e depois fecha), /components/button em 375 px (lista com 4 arquivos, abas escondidas) e em 1024 px (abas de volta), tecla C copia uma vez só.
 - [x] AbortError das View Transitions: promessa `ready` sem tratamento no @tanstack/router-core (só aguarda updateCallbackDone) e em setThemePreference. Corrigido com `quietSkippedViewTransitions()` no getRouter e `ready.catch` no tema. Verificado no navegador: 10 cliques no menu com 60 ms de intervalo e 3 startViewTransition seguidos, nenhum unhandledrejection; o console só mostra os erros marcados "from an earlier page load".
 - [ ] Sugestões da pesquisa de referências: Markdown por peça e llms-full.txt; registry do shadcn; simulador de visão e ordem de foco; /novidades com RSS; fluxos e coleções.

@@ -6,11 +6,16 @@ import { cssEasing, toTransition } from '../runtime'
 import type { AnimationParams } from '../../types'
 import { lazySource } from './code-defaults'
 import { FlipCard } from '../interactive/FlipCard'
+import { flipCardPort } from '../vanilla/flip-card'
 import { FlipWords } from '../interactive/FlipWords'
+import { flipWordsPort } from '../vanilla/flip-words'
 import { MorphMenu } from '../interactive/MorphMenu'
 import { Spotlight } from '../interactive/Spotlight'
+import { spotlightPort } from '../vanilla/spotlight'
 import { TextScramble } from '../interactive/TextScramble'
+import { textScramblePort } from '../vanilla/text-scramble'
 import { TiltCard } from '../interactive/TiltCard'
+import { tilt3dPort } from '../vanilla/tilt-3d'
 
 /*
  * Expressive motion — text effects, 3D cards, spotlight and morphing icons.
@@ -83,7 +88,7 @@ export const textScramble = defineAnimation({
     },
   },
   // The lab's Repetir drives `loop`; the copied code keeps its default and plays once.
-  ...fromFile({ source: scrambleSource, Component: TextScramble, props: scrambleProps, paused: 'paused', loop: 'loop' }),
+  ...fromFile({ source: scrambleSource, Component: TextScramble, props: scrambleProps, paused: 'paused', loop: 'loop', vanilla: textScramblePort }),
 })
 
 /* ----------------------------------------------------------- Text shimmer */
@@ -188,6 +193,7 @@ export const flipWords = defineAnimation({
       transition: transitionProp({ ...p, delay: 0 }),
     }),
     paused: 'paused',
+    vanilla: flipWordsPort,
   }),
 })
 
@@ -212,6 +218,7 @@ export const tilt = defineAnimation({
     source: tiltSource,
     Component: TiltCard,
     props: (p) => ({ maxTilt: Number(p.max), glare: Number(p.glare) }),
+    vanilla: tilt3dPort,
     stage: () => ({ className: 'p-8' }),
   }),
 })
@@ -237,6 +244,7 @@ export const flipCard = defineAnimation({
     source: flipCardSource,
     Component: FlipCard,
     props: (p) => ({ transition: transitionProp(p) }),
+    vanilla: flipCardPort,
     stage: () => ({ className: 'p-6' }),
   }),
 })
@@ -263,6 +271,7 @@ export const spotlight = defineAnimation({
     source: spotlightSource,
     Component: Spotlight,
     props: (p) => ({ size: Number(p.size), intensity: Number(p.intensity), duration: p.duration }),
+    vanilla: spotlightPort,
     stage: () => ({ className: 'p-4' }),
   }),
 })

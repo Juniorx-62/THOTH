@@ -5,8 +5,11 @@ import { lazySource } from './code-defaults'
 import { StaggerList } from '../interactive/StaggerList'
 import { staggerListPort } from '../vanilla/stagger-list'
 import { FadeOut } from '../interactive/FadeOut'
+import { fadeOutPort } from '../vanilla/fade-out'
 import { CollapseRemove } from '../interactive/CollapseRemove'
+import { collapseRemovePort } from '../vanilla/collapse-remove'
 import { SwipeDismiss } from '../interactive/SwipeDismiss'
+import { swipeDismissPort } from '../vanilla/swipe-dismiss'
 import type { AnimationParams } from '../../types'
 
 const ADDED = '2026-11-14T12:00:00Z'
@@ -144,6 +147,7 @@ export const fadeOut = defineAnimation({
       Component: FadeOut,
       props: (p) => ({ distance: Number(p.distance), delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
+      vanilla: fadeOutPort,
     }),
     (p) => p.delay + p.duration,
   ),
@@ -170,6 +174,7 @@ export const collapse = defineAnimation({
       Component: CollapseRemove,
       props: (p) => ({ delay: p.delay / 1000, fade: p.duration / 2000, transition: motionTransition(p) }),
       paused: 'paused',
+      vanilla: collapseRemovePort,
     }),
     collapseRun,
     900,
@@ -197,6 +202,7 @@ export const swipeDismiss = defineAnimation({
       Component: SwipeDismiss,
       props: (p) => ({ delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
+      vanilla: swipeDismissPort,
     }),
     swipeRun,
     800,

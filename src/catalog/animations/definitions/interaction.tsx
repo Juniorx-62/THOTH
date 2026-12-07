@@ -6,12 +6,17 @@ import { cssEasing, toTransition } from '../runtime'
 import type { AnimationParams } from '../../types'
 import { lazySource } from './code-defaults'
 import { BadgeBump } from '../interactive/BadgeBump'
+import { badgeBumpPort } from '../vanilla/badge-bump'
 import { CheckDraw } from '../interactive/CheckDraw'
+import { checkDrawPort } from '../vanilla/check-draw'
 import { IconSwap } from '../interactive/IconSwap'
+import { iconSwapPort } from '../vanilla/icon-swap'
 import { LikeBurst } from '../interactive/LikeBurst'
+import { likeBurstPort } from '../vanilla/like-burst'
 import { MagneticButton } from '../interactive/MagneticButton'
 import { magneticButtonPort } from '../vanilla/magnetic-button'
 import { Ripple } from '../interactive/Ripple'
+import { ripplePort } from '../vanilla/ripple'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const magneticSource = lazySource(() => import('../interactive/MagneticButton.tsx?raw'))
@@ -175,6 +180,7 @@ export const ripple = defineAnimation({
     source: rippleSource,
     Component: Ripple,
     props: (p) => ({ size: Number(p.size), transition: transitionProp(p) }),
+    vanilla: ripplePort,
   }),
 })
 
@@ -204,6 +210,7 @@ export const likeBurst = defineAnimation({
       // The particles always brake at the end (emphasized curve), whatever curve the heart uses.
       particleTransition: transitionProp({ ...p, easing: 'emphasized', delay: 0 }),
     }),
+    vanilla: likeBurstPort,
   }),
 })
 
@@ -224,6 +231,7 @@ export const checkDraw = defineAnimation({
     source: checkSource,
     Component: CheckDraw,
     props: (p) => ({ transition: transitionProp(p) }),
+    vanilla: checkDrawPort,
   }),
 })
 
@@ -242,6 +250,7 @@ export const iconSwap = defineAnimation({
     source: iconSwapSource,
     Component: IconSwap,
     props: (p) => ({ transition: transitionProp(p) }),
+    vanilla: iconSwapPort,
   }),
 })
 
@@ -266,5 +275,6 @@ export const badgeBump = defineAnimation({
     source: badgeSource,
     Component: BadgeBump,
     props: (p) => ({ scale: Number(p.scale), transition: transitionProp({ ...p, delay: 0 }) }),
+    vanilla: badgeBumpPort,
   }),
 })

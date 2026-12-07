@@ -5,20 +5,28 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { circularTextPort } from '../vanilla/circular-text'
 import { FallingWords } from '../interactive/FallingWords'
+import { fallingWordsPort } from '../vanilla/falling-words'
 import { WarpText } from '../interactive/WarpText'
 import { AsciiText } from '../interactive/AsciiText'
 import { OutlineLetters } from '../interactive/OutlineLetters'
+import { outlineLettersPort } from '../vanilla/outline-letters'
 import { VelocityMarquee } from '../interactive/VelocityMarquee'
+import { velocityMarqueePort } from '../vanilla/velocity-marquee'
 import { CurvedText } from '../interactive/CurvedText'
 import { TextTrail } from '../interactive/TextTrail'
 import { LetterShuffle } from '../interactive/LetterShuffle'
+import { letterShufflePort } from '../vanilla/letter-shuffle'
 import { ParticleText } from '../interactive/ParticleText'
 import { FoldText } from '../interactive/FoldText'
+import { foldTextPort } from '../vanilla/fold-text'
 import { FuzzyText } from '../interactive/FuzzyText'
 import { DepthText } from '../interactive/DepthText'
 import { EchoText } from '../interactive/EchoText'
+import { echoTextPort } from '../vanilla/echo-text'
 import { FocusWords } from '../interactive/FocusWords'
+import { focusWordsPort } from '../vanilla/focus-words'
 import { SplitFlap } from '../interactive/SplitFlap'
 
 /*
@@ -177,7 +185,7 @@ export const circularText = defineAnimation({
     },
     draggable: { type: 'boolean', label: 'Girar com a mão' },
   },
-  ...fromFile({ source: circularTextSource, Component: CircularText, props: circularProps, paused: 'paused' }),
+  ...fromFile({ source: circularTextSource, Component: CircularText, props: circularProps, paused: 'paused', vanilla: circularTextPort }),
   reference: { label: 'React Bits: Circular Text', url: 'https://reactbits.dev/text-animations/circular-text' },
 })
 
@@ -318,6 +326,7 @@ export const focusWords = defineAnimation({
     Component: FocusWords,
     props: (p) => ({ text: String(p.text), interval: Number(p.interval), blur: Number(p.blur), manual: Boolean(p.manual) }),
     paused: 'paused',
+    vanilla: focusWordsPort,
   }),
   reference: { label: 'React Bits: True Focus', url: 'https://reactbits.dev/text-animations/true-focus' },
 })
@@ -420,6 +429,7 @@ export const echoText = defineAnimation({
     Component: EchoText,
     props: (p) => ({ text: String(p.text), echoes: Number(p.echoes), offset: Number(p.offset) }),
     paused: 'paused',
+    vanilla: echoTextPort,
   }),
   reference: { label: 'React Bits: Echo Text', url: 'https://reactbits.dev/text-animations/echo-text' },
 })
@@ -454,6 +464,7 @@ export const foldText = defineAnimation({
       source: foldTextSource,
       Component: FoldText,
       props: (p) => ({ text: String(p.text), angle: Number(p.angle), stagger: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
+      vanilla: foldTextPort,
     }),
     foldRun,
     1000,
@@ -525,6 +536,7 @@ export const letterShuffle = defineAnimation({
       source: letterShuffleSource,
       Component: LetterShuffle,
       props: (p) => ({ text: String(p.text), spins: Number(p.spins), duration: p.duration / 1000, stagger: Number(p.stagger) / 1000 }),
+      vanilla: letterShufflePort,
     }),
     shuffleRun,
     1200,
@@ -677,6 +689,7 @@ export const velocityMarquee = defineAnimation({
     source: velocityMarqueeSource,
     Component: VelocityMarquee,
     props: (p) => ({ rows: String(p.rows).split(',').map((r) => r.trim()).filter(Boolean), speed: Number(p.speed), boost: Number(p.boost) }),
+    vanilla: velocityMarqueePort,
   }),
   reference: { label: 'React Bits: Scroll Velocity', url: 'https://reactbits.dev/text-animations/scroll-velocity' },
 })
@@ -740,6 +753,7 @@ export const outlineLetters = defineAnimation({
     source: outlineLettersSource,
     Component: OutlineLetters,
     props: (p) => ({ text: String(p.text), reach: Number(p.reach), dash: Number(p.dash) }),
+    vanilla: outlineLettersPort,
   }),
   reference: { label: 'React Bits: Tech Text', url: 'https://reactbits.dev/text-animations/tech-text' },
 })
@@ -805,6 +819,7 @@ export const fallingWords = defineAnimation({
     source: fallingWordsSource,
     Component: FallingWords,
     props: (p) => ({ text: String(p.text), gravity: Number(p.gravity), bounce: Number(p.bounce) }),
+    vanilla: fallingWordsPort,
   }),
   reference: { label: 'React Bits: Falling Text', url: 'https://reactbits.dev/text-animations/falling-text' },
 })

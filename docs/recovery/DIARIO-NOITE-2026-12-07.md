@@ -1,0 +1,27 @@
+# Diário da noite de 06 para 07/12/2026
+
+estado: em-andamento
+ultimo_batimento: 2026-12-06 23:50 (-03:00), sessão interativa antes da execução agendada das 02:00
+
+O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
+
+## Feito na sessão interativa (até 23:50)
+- [x] `263044e` perf(home): a página inicial não baixa mais o catálogo de modelos.
+- [x] `eaa2472` feat(seo): imagem de compartilhamento por peça (366 imagens). Verificado: verify, check:seo nas 379 páginas.
+- [x] `1ca8650` feat(busca): busca tolerante (palavras vazias, correspondência parcial, sinônimos). Verificado: testes, verify e busca global no navegador.
+- [x] `68ab411` fix(bancada), item 7 do laudo: seletor pelo teclado, busca em inglês, "Limpar" com 8 s, "Peça adicionada: X.", estado vazio que ensina. Verificado no navegador (tooltip → Dica, setas, Enter, aviso, confirmação ainda armada aos 6 s).
+- [x] `479874b` fix(textos), item 8 do laudo: "variantes" → "variações".
+- [x] `bf19771` feat(guias), parte do item 3 do laudo: link para o guia em "Usar em outro projeto" e a opção "Ainda não tenho projeto, ou monto com uma IA" no guia. Verificado no navegador (link na página do Botão, âncora #g-start).
+
+## Pendências para a execução das 02:00 (numeração do laudo de experiência)
+- [ ] 1. Barra de ações igual em todas as páginas de peça ("Pegar o código", "Copiar para IA", "Testar", "…").
+- [ ] 2. Prompt curto como padrão, com o completo opcional e o tamanho indicado.
+- [ ] 3. Restante: "Comece aqui" na página inicial.
+- [ ] 4. Passo a passo único e coerente no componente (caminhos iguais aos de "Como usar", instalar @hugeicons/react).
+- [ ] 5. Dica nos selos e preferência para recolher as explicações.
+- [ ] 6. Comparar com tabela de dados.
+- [ ] 9. Painel "Ajustes" em 800 px e Esc; abas de arquivo em 390 px; atalho para copiar.
+- [ ] Investigar: o console acumula "Uncaught (in promise) AbortError: Transition was skipped" (View Transitions) ao navegar rápido entre páginas no servidor de desenvolvimento. Ver se é promessa sem tratamento no app e tratar.
+- [ ] Sugestões da pesquisa de referências: Markdown por peça e llms-full.txt; registry do shadcn; simulador de visão e ordem de foco; /novidades com RSS; fluxos e coleções.
+- [ ] Peças novas a partir de pesquisa de referências (a dor de "não ter ideia nem referência").
+- [ ] Fase final: auditoria contínua em vários cenários.

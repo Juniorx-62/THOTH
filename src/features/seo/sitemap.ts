@@ -6,6 +6,7 @@
  */
 import { catalog } from '~/catalog'
 import { guides } from '~/catalog/guides'
+import { ideaTopics } from '~/catalog/ideas'
 import { absoluteUrl } from '~/lib/site'
 
 export function indexablePaths(): string[] {
@@ -21,6 +22,8 @@ export function indexablePaths(): string[] {
     '/guides',
     ...guides.map((g) => `/guides/${g.id}`),
     '/novidades',
+    '/ideias',
+    ...ideaTopics.map((t) => `/ideias/${t.id}`),
     '/code',
     '/design-system',
     '/studio',

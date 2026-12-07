@@ -27,6 +27,7 @@ import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { PieceActions } from '~/features/library/PieceActions'
+import { RelatedIdeas } from '~/features/ideas/RelatedIdeas'
 import { useHotkeys } from '~/lib/hotkeys'
 import { cn } from '~/lib/utils'
 
@@ -347,6 +348,8 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
       <div className="mt-12">
         <ExportDetails state={exp} />
       </div>
+
+      <RelatedIdeas kind="animation" id={def.id} />
 
       {siblings.length > 1 && category && (
         <RelatedItems

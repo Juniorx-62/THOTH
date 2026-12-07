@@ -20,6 +20,7 @@ import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
 import { PieceActions } from '~/features/library/PieceActions'
+import { RelatedIdeas } from '~/features/ideas/RelatedIdeas'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
 import { componentsUsedBy } from '~/features/layouts/parts-used'
@@ -169,6 +170,8 @@ function LayoutDetail() {
       <div className="mt-10">
         <ExportDetails state={exp} />
       </div>
+
+      <RelatedIdeas kind="layout" id={def.id} />
 
       <RelatedItems
         title="Peças da biblioteca usadas nesta tela"

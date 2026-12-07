@@ -8,6 +8,7 @@
  */
 import { catalogIndex, findAnimationMeta, findComponentMeta, findLayoutMeta } from '~/catalog/catalog-index'
 import { getGuide, guides } from '~/catalog/guides'
+import { getIdeaTopic, ideaTopics } from '~/catalog/ideas'
 import { getKitItem, kitItems } from '~/catalog/kit'
 import { breadcrumbLd, clip, collectionLd, pageHead, webAppLd, websiteLd, type Crumb, type PageSeo } from '~/lib/seo'
 import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from '~/lib/site'
@@ -222,6 +223,26 @@ export const designSystemHead = () =>
     path: '/design-system',
     jsonLd: [webAppLd({ name: `Sistema de design do ${SITE_NAME}`, description: DESIGN_SYSTEM_DESCRIPTION, path: '/design-system' })],
   })
+
+export const ideasHead = () =>
+  sectionHead(
+    { name: 'Ideias para…', path: '/ideias' },
+    'Ideias para mudar uma tela ou um componente',
+    'Tabela, formulário longo, configurações, avisos, painel: jeitos diferentes de resolver cada um, com peças prontas e quando usar cada uma.',
+    ideaTopics.map((t) => ({ name: `Ideias para ${t.title}`, path: `/ideias/${t.id}` })),
+  )
+
+export const ideaTopicHead = (id: string) => {
+  const t = getIdeaTopic(id)
+  if (!t) return pageHead({ title: withSite('Tópico não encontrado'), description: 'Este tópico de Ideias para… não existe.', path: `/ideias/${id}`, noindex: true })
+  const path = `/ideias/${t.id}`
+  return pageHead({
+    title: withSite(`Ideias para ${t.title}`),
+    description: clip(`${t.question} ${t.criterion}`, 160),
+    path,
+    jsonLd: [breadcrumbLd([HOME, { name: 'Ideias para…', path: '/ideias' }, { name: t.title, path }])],
+  })
+}
 
 export const newsHead = () => {
   const head = pageHead({

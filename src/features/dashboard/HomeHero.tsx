@@ -61,6 +61,18 @@ export function HomeHero() {
           </Link>
           <span className="text-fg-subtle"> Do zero, com uma IA ou num projeto que já existe.</span>
         </p>
+        {/* For whoever has to change a screen and has no reference: the ways to solve it, with the pieces. */}
+        <p className="-mt-4 text-sm text-fg-muted">
+          Sem ideia de como mudar uma tela?{' '}
+          <Link
+            to="/ideias"
+            className="inline-flex min-h-6 items-center gap-1 font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
+          >
+            Ideias para…
+            <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
+          </Link>
+          <span className="text-fg-subtle"> Tabela, formulário, avisos, painel e mais.</span>
+        </p>
         <nav aria-label="Atalhos por categoria" className="flex flex-col gap-2 pt-2">
           <span className="text-xs text-fg-subtle">Vá direto para</span>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">

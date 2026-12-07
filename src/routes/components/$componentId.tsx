@@ -14,6 +14,7 @@ import { Page, SectionHeader } from '~/components/app/PageHeader'
 import { Badge, Tooltip } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { PieceActions } from '~/features/library/PieceActions'
+import { RelatedIdeas } from '~/features/ideas/RelatedIdeas'
 import { ExportDetails } from '~/features/export/ExportDetails'
 import { ExportPanel } from '~/features/export/ExportPanel'
 import { useExportState } from '~/features/export/use-export'
@@ -228,6 +229,8 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
       <div className="mt-12">
         <ExportDetails state={exp} stepsHref="#passo-a-passo" />
       </div>
+
+      <RelatedIdeas kind="component" id={def.id} />
 
       {siblings.length > 1 && category && (
         <RelatedItems

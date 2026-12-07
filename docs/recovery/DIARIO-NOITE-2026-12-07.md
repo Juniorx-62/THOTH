@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-07 02:36 (-03:00), execução agendada das 02:00
+ultimo_batimento: 2026-12-07 02:56 (-03:00), execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -20,7 +20,7 @@ O usuário pediu trabalho autônomo durante a noite: terminar as pendências, de
 - [x] Etapa 2: check de movimento reduzido no check-exports. `a50b34a`. Verificado: check-exports --kinds=animation (111 de 112 em React e 14 de 14 em HTML passaram; magnifier-lens reprovou e foi corrigida, depois passou).
 - [x] Etapa 3: gerador fromSpec → CSS (spec-html.ts, 5 testes). `9c6d574`. Verificado: testes, check-exports nas 5 animações (HTML aprovado, inclusive movimento reduzido).
 - [x] Etapa 4 (parcial no que não é essencial): `vanilla` em fromFile e os portes de stagger-list, magnetic-button e scroll-progress. `9c6d574`. Verificado: check-exports dos 3 e Chrome sem janela (cascata escalonada, mola puxa e volta, barra a 50%, parado com movimento reduzido). A prévia HTML lado a lado ficou para depois (anotado na decisão 0027). Cobertura de animações com HTML: 14 → 22.
-- [ ] Etapa 5: portes em lotes (cerca de 40 fáceis primeiro).
+- [ ] Etapa 5: portes em lotes. Lote 1 (25 animações, dois subagentes opus em paralelo) feito em `ba77958`: revalidado por mim no check-exports (25 de 25 aprovadas) e comportamento conferido em Chrome sem janela em typewriter, ripple e check-draw. Cobertura de animações com HTML: 47 de 112. Restam cerca de 65 (médias e difíceis).
 - [ ] Etapa 6: HTML estático em piloto (3 telas de seções, 2 de aplicação), medindo o tamanho.
 - [ ] Etapa 7: estático nas telas restantes e nos componentes permitidos.
 - [ ] Etapa 8: skills de criação e filtro da galeria.
@@ -40,3 +40,8 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 - [ ] Sugestões da pesquisa de referências: Markdown por peça e llms-full.txt; registry do shadcn; simulador de visão e ordem de foco; /novidades com RSS; fluxos e coleções.
 - [ ] Peças novas a partir de pesquisa de referências (a dor de "não ter ideia nem referência").
 - [ ] Fase final: auditoria contínua em vários cenários.
+- [x] Sugestão: Markdown por peça (/<tipo>/<id>.md) e /llms-full.txt. Verificado com curl no servidor de desenvolvimento: 200 text/markdown em /components/button.md e /kit/dialog.md, 404 em /components/nada.md, /components/button segue 200; /llms-full.txt com 366 peças (1,08 MB) em 1,3 s.
+- [x] Sugestão: /novidades com RSS e simulador de visão e ordem de foco. Verificado: /novidades no navegador (agrupado por dia, link alternate RSS no head), /novidades.xml 200 com 60 itens; na prévia de /components/radio-group, filtro sem cores aplicado e numeração do Tab (1 parada para o grupo de opções).
+- [x] A dor principal: seção "Ideias para…" (/ideias), 10 tópicos a partir da pesquisa de um subagente (opus), ids conferidos por teste. Verificado no navegador: /ideias/tabela-ou-lista com 6 cartões e miniaturas carregadas, trilha certa, sem rolagem lateral; /ideias/nada 404.
+- [x] Sugestão: registry do shadcn (/r/<id>.json e /r/registry.json). Verificado com curl: 200 com arquivos, dependências e alvos; 404 para id inexistente. NÃO verificado com o CLI do shadcn: rodar npx shadcn foi negado pelo modo automático (baixar e executar pacote); fica para o usuário testar com npx shadcn@latest add <site>/r/button.json.
+- [x] check:seo nas 391 páginas do sitemap (com /ideias e /novidades): nenhum erro.

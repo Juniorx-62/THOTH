@@ -159,6 +159,16 @@ export interface AnimationDefinition {
   example?: (params: AnimationParams) => string
   /** The demo stages the piece in a scene that the page can switch off ("Só o efeito"). */
   hasScene?: boolean
+  /**
+   * The declarative source of a fromSpec animation (Motion values on one element). The HTML export
+   * generates CSS from it (decisão 0027, relation 'generated'), so both formats come from the same values.
+   */
+  spec?: (params: AnimationParams) => ElementSpecData
+  /**
+   * Hand port to HTML, CSS and plain JavaScript (decisão 0027, etapa 4; files in animations/vanilla/),
+   * with the options of the page's controls. The HTML export ships it as native code.
+   */
+  vanilla?: VanillaPort
   /** CSS min-height of the preview stage, for a piece that needs more room than the default. */
   previewMinHeight?: string
   reference?: SourceReference
@@ -170,16 +180,45 @@ export interface AnimationDefinition {
 
 declare const animationSource: unique symbol
 
+/** The timing the export computes from the page's settings (a spring already turned into linear()). */
+export interface VanillaTiming {
+  /** Milliseconds. */
+  duration: number
+  /** Milliseconds. */
+  delay: number
+  /** CSS easing: cubic-bezier(), linear() or a keyword. */
+  easing: string
+}
+
+/** A hand port: the files of the HTML export, built from the page's settings. */
+export type VanillaPort = (params: AnimationParams, timing: VanillaTiming) => {
+  /** Markup of the example (what goes inside <body>). */
+  html: string
+  css: string
+  /** Plain JavaScript, no library: it finds its elements by class and respects prefers-reduced-motion. */
+  js: string
+}
+
+/** Motion values on one element, as fromSpec takes them (animations/source.tsx). */
+export interface ElementSpecData {
+  tag?: 'div' | 'button' | 'span' | 'a' | 'li'
+  keyframes?: Record<string, number | string | Array<number | string>>
+  whileHover?: Record<string, number | string | Array<number | string>>
+  whileTap?: Record<string, number | string | Array<number | string>>
+  transition: object
+  className?: string
+}
+
 /**
  * What fromSpec, fromCss and fromFile (animations/source.tsx) return: the demo
  * and the code made from one source. Only they produce it, so a definition
  * cannot write a Demo and a code string side by side.
  */
 export type AnimationSource = Pick<AnimationDefinition, 'Demo' | 'code'> &
-  Partial<Pick<AnimationDefinition, 'html' | 'example' | 'hasScene'>> & { readonly [animationSource]: true }
+  Partial<Pick<AnimationDefinition, 'html' | 'example' | 'hasScene' | 'spec' | 'vanilla'>> & { readonly [animationSource]: true }
 
 /** What defineAnimation takes: everything but the demo and the code, plus one source. */
-export type AnimationInput = Omit<AnimationDefinition, 'Demo' | 'code' | 'html' | 'example' | 'hasScene'> & AnimationSource
+export type AnimationInput = Omit<AnimationDefinition, 'Demo' | 'code' | 'html' | 'example' | 'hasScene' | 'spec' | 'vanilla'> & AnimationSource
 
 export interface LayoutRegion {
   name: string

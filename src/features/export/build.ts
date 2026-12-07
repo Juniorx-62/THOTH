@@ -609,9 +609,152 @@ export default function App() {
   }
 }
 
+/**
+ * HTML of a fromSpec animation (decisão 0027, etapa 3): CSS generated from the same Motion values as the
+ * React export (spec-html.ts), a sample element and, for an entrance, a "Repetir" button.
+ */
+async function animationHtmlFromSpec(def: AnimationDefinition, params: AnimationParams): Promise<ExportImplementation> {
+  const spec = def.spec!(params)
+  const { specToCss } = await import('./spec-html')
+  const cls = def.id
+  const tag = spec.tag ?? 'div'
+  const hoverShadow = /hover:shadow/.test(spec.className ?? '')
+  const sample =
+    tag === 'button'
+      ? `.${cls} {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #FFF21A;
+  color: #171717;
+  font: 500 14px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}`
+      : `.${cls} {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  background: #FFF21A;
+}`
+  const css = `/* ${def.name}: gerado dos mesmos valores da versão em React (THOTH). */
+
+/* Aparência do exemplo: troque pela do seu elemento. */
+${sample}
+
+/* A animação. */
+${specToCss(spec, cls, { hoverShadow })}
+`
+  const focusable = !!spec.whileHover && tag !== 'button'
+  const element =
+    tag === 'button'
+      ? `<button type="button" class="${cls}">${spec.whileTap ? 'Pressione e segure' : 'Salvar'}</button>`
+      : `<${tag} class="${cls}"${focusable ? ' tabindex="0" aria-label="Cartão de exemplo"' : ''}></${tag}>`
+  const replay = !!spec.keyframes
+  const page = [
+    '<!doctype html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${def.name}</title>`,
+    `  <link rel="stylesheet" href="${def.id}.css">`,
+    '  <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 24px; padding: 32px; font-family: system-ui, sans-serif; background: #0a0a0a; color: #fafafa; } .frame { overflow: hidden; padding: 16px; } .replay { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background: transparent; color: inherit; cursor: pointer; }</style>',
+    '</head>',
+    '<body>',
+    `  <div class="frame">${element}</div>`,
+    ...(replay
+      ? [
+          '  <button type="button" class="replay">Repetir</button>',
+          '  <script>',
+          "    // Recomeça a entrada: tira a animação, força o navegador a notar e devolve.",
+          `    document.querySelector('.replay').addEventListener('click', () => {`,
+          `      const el = document.querySelector('.${cls}')`,
+          "      el.style.animation = 'none'",
+          '      void el.offsetWidth',
+          "      el.style.animation = ''",
+          '    })',
+          '  </script>',
+        ]
+      : []),
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+  return {
+    format: 'html',
+    stack: 'HTML · CSS puro',
+    relation: 'generated',
+    equivalence: 'Gerado dos mesmos valores da versão em React: movimento, tempos e curva iguais. A mola vira uma curva linear() calculada pelo Motion na exportação, então o arquivo não leva biblioteca.',
+    files: [
+      { path: `${def.id}.css`, label: 'CSS', role: 'style', code: css },
+      { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
+    ],
+    assets: [],
+    dependencies: [],
+    steps: [
+      `Copie ${def.id}.css para a sua folha de estilos (a primeira regra é só a aparência do exemplo).`,
+      `Ponha a classe ${cls} no elemento${spec.keyframes ? ' que deve entrar' : spec.whileTap ? ' que responde ao toque' : ' que responde ao mouse e ao foco do teclado'}.`,
+      'Com movimento reduzido no sistema, o elemento aparece pronto, sem se mover.',
+    ],
+    portability: 'portable',
+    notes: ['A curva linear() funciona nos navegadores atuais (Chrome 113, Firefox 112, Safari 17.2); nos mais antigos, o navegador usa a curva padrão.'],
+    slug: `animation-html-${def.id}`,
+  }
+}
+
+/**
+ * HTML of an animation with a hand port (decisão 0027, etapa 4; animations/vanilla/): the port's markup,
+ * CSS and plain JavaScript, with the page's settings as its options and the curve already computed.
+ */
+async function animationHtmlFromPort(def: AnimationDefinition, params: AnimationParams): Promise<ExportImplementation> {
+  const [{ cssTiming }, { toTransition }] = await Promise.all([import('./spec-html'), import('~/catalog/animations/runtime')])
+  const port = def.vanilla!(params, cssTiming(toTransition(params) as Record<string, unknown>))
+  const page = [
+    '<!doctype html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${def.name}</title>`,
+    `  <link rel="stylesheet" href="${def.id}.css">`,
+    '  <style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 24px; padding: 32px; font-family: system-ui, sans-serif; background: #0a0a0a; color: #fafafa; } .replay { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #444; background: transparent; color: inherit; cursor: pointer; }</style>',
+    `  <script src="${def.id}.js" defer></script>`,
+    '</head>',
+    '<body>',
+    port.html.replace(/^/gm, '  '),
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+  return {
+    format: 'html',
+    stack: 'HTML · CSS · JavaScript puro',
+    relation: 'native',
+    equivalence: 'Porte à mão da versão em React para JavaScript puro, sem biblioteca: os mesmos ajustes da página entram como opções no topo do arquivo .js.',
+    files: [
+      { path: `${def.id}.css`, label: 'CSS', role: 'style', code: `${port.css}\n` },
+      { path: `${def.id}.js`, label: 'JavaScript', role: 'script', code: port.js },
+      { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
+    ],
+    assets: [],
+    dependencies: [],
+    steps: [
+      `Copie ${def.id}.css para a sua folha de estilos e ${def.id}.js para o projeto.`,
+      `Carregue o script com defer: <script src="${def.id}.js" defer></script>.`,
+      'Use a marcação da página de exemplo (o script acha os elementos pelos atributos data-).',
+      'Mude os ajustes no objeto options, no topo do .js.',
+    ],
+    portability: 'portable',
+    notes: ['Respeita prefers-reduced-motion: com a preferência ligada, nada se move sozinho.'],
+    slug: `animation-html-${def.id}`,
+  }
+}
+
 export async function animationHtml(def: AnimationDefinition, params: AnimationParams = def.defaults): Promise<ExportResult> {
   const code = def.code(params)
   const kind = animationCodeKind(code)
+  if (def.vanilla) return animationHtmlFromPort(def, params)
+  if (kind === 'element' && def.spec) return animationHtmlFromSpec(def, params)
   if (kind !== 'css') {
     return unavailable(
       'html',

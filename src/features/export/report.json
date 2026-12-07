@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T05:11:53.766Z",
+ "generatedAt": "2026-12-07T05:32:33.638Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -55,7 +55,8 @@
     },
     "issues": [],
     "hash": "019cb49f2f1c74",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -83,7 +84,8 @@
     },
     "issues": [],
     "hash": "03c8d729817b3f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:button-group": {
@@ -133,7 +135,8 @@
     },
     "issues": [],
     "hash": "12a67f403b37e3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:copy-button": {
@@ -183,7 +186,8 @@
     },
     "issues": [],
     "hash": "07d5d6464a647a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:split-button": {
@@ -233,7 +237,8 @@
     },
     "issues": [],
     "hash": "16c072b373390b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:generate-button": {
@@ -283,7 +288,8 @@
     },
     "issues": [],
     "hash": "118ad170d4785c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:hold-button": {
@@ -333,7 +339,8 @@
     },
     "issues": [],
     "hash": "04eb82c2b316a6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:slide-confirm": {
@@ -383,7 +390,8 @@
     },
     "issues": [],
     "hash": "1c06bd1eedd84f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:speed-dial": {
@@ -433,7 +441,8 @@
     },
     "issues": [],
     "hash": "0534c23055ff7e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:drag-ball": {
@@ -483,7 +492,8 @@
     },
     "issues": [],
     "hash": "19085f9f1f08a6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:text-field": {
@@ -533,7 +543,8 @@
     },
     "issues": [],
     "hash": "0a9e971cdfe26d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -561,7 +572,8 @@
     },
     "issues": [],
     "hash": "0b7697d6885303",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:password-field": {
@@ -611,7 +623,8 @@
     },
     "issues": [],
     "hash": "097ac30dc27292",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -639,7 +652,8 @@
     },
     "issues": [],
     "hash": "02b33ae673b642",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:number-field": {
@@ -689,7 +703,8 @@
     },
     "issues": [],
     "hash": "11bd3ffc9473e8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -717,7 +732,8 @@
     },
     "issues": [],
     "hash": "1191a40d3cad8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:money-input": {
@@ -767,7 +783,8 @@
     },
     "issues": [],
     "hash": "0c1a7689dbabe2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -795,7 +812,8 @@
     },
     "issues": [],
     "hash": "0d854e39359ce0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:mask-input": {
@@ -845,7 +863,8 @@
     },
     "issues": [],
     "hash": "1524f7f9d91436",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:otp-input": {
@@ -895,7 +914,8 @@
     },
     "issues": [],
     "hash": "1500d6cbab2381",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -923,7 +943,8 @@
     },
     "issues": [],
     "hash": "105efdc4f970af",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:input-group": {
@@ -973,7 +994,8 @@
     },
     "issues": [],
     "hash": "05d83902399559",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:label-input": {
@@ -1023,7 +1045,8 @@
     },
     "issues": [],
     "hash": "1d5173823b72be",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:editable": {
@@ -1073,7 +1096,8 @@
     },
     "issues": [],
     "hash": "0a1fe90446e1e4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:dropzone": {
@@ -1123,7 +1147,8 @@
     },
     "issues": [],
     "hash": "03dcf98acca65a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1151,7 +1176,8 @@
     },
     "issues": [],
     "hash": "0e51e6326ca94d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:signature-pad": {
@@ -1201,7 +1227,8 @@
     },
     "issues": [],
     "hash": "0771e33b0fb238",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:save-bar": {
@@ -1251,7 +1278,8 @@
     },
     "issues": [],
     "hash": "16114a6a5156f9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1279,7 +1307,8 @@
     },
     "issues": [],
     "hash": "0774cf179da02c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:select": {
@@ -1329,7 +1358,8 @@
     },
     "issues": [],
     "hash": "1cb1dd9cdaf5de",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1357,7 +1387,8 @@
     },
     "issues": [],
     "hash": "06a15f5f969a72",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:combobox": {
@@ -1407,7 +1438,8 @@
     },
     "issues": [],
     "hash": "1a29fd14264f8a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1435,7 +1467,8 @@
     },
     "issues": [],
     "hash": "0e5b5652ae875c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:tag-input": {
@@ -1485,7 +1518,8 @@
     },
     "issues": [],
     "hash": "1d84478e704e78",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1513,7 +1547,8 @@
     },
     "issues": [],
     "hash": "149ff78430407f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:asset-swap": {
@@ -1563,7 +1598,8 @@
     },
     "issues": [],
     "hash": "17ba4ae17d43cb",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:date-picker": {
@@ -1613,7 +1649,8 @@
     },
     "issues": [],
     "hash": "1552ecc7a8685d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1641,7 +1678,8 @@
     },
     "issues": [],
     "hash": "0125453541e1b8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:time-field": {
@@ -1691,7 +1729,8 @@
     },
     "issues": [],
     "hash": "001d8b3d69345e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:wheel-picker": {
@@ -1741,7 +1780,8 @@
     },
     "issues": [],
     "hash": "1789bd2afcf2bf",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:slider": {
@@ -1791,7 +1831,8 @@
     },
     "issues": [],
     "hash": "0d5e2b99d76027",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1819,7 +1860,8 @@
     },
     "issues": [],
     "hash": "1f2403b31a1dfd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:color-picker": {
@@ -1869,7 +1911,8 @@
     },
     "issues": [],
     "hash": "132704af76c178",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:rating": {
@@ -1919,7 +1962,8 @@
     },
     "issues": [],
     "hash": "1e4676dd3ad4dc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:checkbox": {
@@ -1969,7 +2013,8 @@
     },
     "issues": [],
     "hash": "1458f1b40adec8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -1997,7 +2042,8 @@
     },
     "issues": [],
     "hash": "188b200c62975b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:checkbox-group": {
@@ -2047,7 +2093,8 @@
     },
     "issues": [],
     "hash": "1fb5bafccd4705",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:checklist": {
@@ -2097,7 +2144,8 @@
     },
     "issues": [],
     "hash": "02414c2e48c6ae",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:radio-group": {
@@ -2147,7 +2195,8 @@
     },
     "issues": [],
     "hash": "0d65a363248d29",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2175,7 +2224,8 @@
     },
     "issues": [],
     "hash": "188b200c62975b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:switch": {
@@ -2225,7 +2275,8 @@
     },
     "issues": [],
     "hash": "02502e17768e8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2253,7 +2304,8 @@
     },
     "issues": [],
     "hash": "188b200c62975b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:segmented-control": {
@@ -2303,7 +2355,8 @@
     },
     "issues": [],
     "hash": "13c14575639034",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2331,7 +2384,8 @@
     },
     "issues": [],
     "hash": "0442385e974486",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:toggle-group": {
@@ -2381,7 +2435,8 @@
     },
     "issues": [],
     "hash": "0a9c82f498ee2d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2409,7 +2464,8 @@
     },
     "issues": [],
     "hash": "009cce10e09ca0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:choice-cards": {
@@ -2459,7 +2515,8 @@
     },
     "issues": [],
     "hash": "17a509c7c6878d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2487,7 +2544,8 @@
     },
     "issues": [],
     "hash": "1ceb01e4362c8a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:theme-picker": {
@@ -2537,7 +2595,8 @@
     },
     "issues": [],
     "hash": "0983f910278213",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:alert": {
@@ -2587,7 +2646,8 @@
     },
     "issues": [],
     "hash": "13e10c78b5433a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2615,7 +2675,8 @@
     },
     "issues": [],
     "hash": "08c082168d79e5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:toast": {
@@ -2665,7 +2726,8 @@
     },
     "issues": [],
     "hash": "07bc137107708a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2693,7 +2755,8 @@
     },
     "issues": [],
     "hash": "1b3ceea3533bb0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:banner-queue": {
@@ -2743,7 +2806,8 @@
     },
     "issues": [],
     "hash": "0e0a31a4ede490",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2771,7 +2835,8 @@
     },
     "issues": [],
     "hash": "0dcd36eab08f84",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:notification-center": {
@@ -2821,7 +2886,8 @@
     },
     "issues": [],
     "hash": "1980de7f112144",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:dialog": {
@@ -2871,7 +2937,8 @@
     },
     "issues": [],
     "hash": "0e8154cc191776",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2899,7 +2966,8 @@
     },
     "issues": [],
     "hash": "1e5f9b88c0c3f0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:confirm": {
@@ -2949,7 +3017,8 @@
     },
     "issues": [],
     "hash": "1906b0fe11ad32",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -2977,7 +3046,8 @@
     },
     "issues": [],
     "hash": "084fb0a67c79b8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:drawer": {
@@ -3027,7 +3097,8 @@
     },
     "issues": [],
     "hash": "1050e129e75be1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3055,7 +3126,8 @@
     },
     "issues": [],
     "hash": "06bc2a6233a099",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:tooltip": {
@@ -3105,7 +3177,8 @@
     },
     "issues": [],
     "hash": "19cdee00b34898",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3133,7 +3206,8 @@
     },
     "issues": [],
     "hash": "011833536c1921",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:popover": {
@@ -3183,7 +3257,8 @@
     },
     "issues": [],
     "hash": "0768548fe8c2c0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3211,7 +3286,8 @@
     },
     "issues": [],
     "hash": "1287d426ccf5ef",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:hover-card": {
@@ -3261,7 +3337,8 @@
     },
     "issues": [],
     "hash": "12c013cd6aff01",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3289,7 +3366,8 @@
     },
     "issues": [],
     "hash": "1287d426ccf5ef",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:dropdown-menu": {
@@ -3339,7 +3417,8 @@
     },
     "issues": [],
     "hash": "022764620f8059",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3367,7 +3446,8 @@
     },
     "issues": [],
     "hash": "1eb20f26ddb4a1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:context-menu": {
@@ -3417,7 +3497,8 @@
     },
     "issues": [],
     "hash": "06a854aaae48cb",
-    "validatedAt": "2026-12-07T05:11:53.766Z"
+    "validatedAt": "2026-12-07T05:11:53.766Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3445,7 +3526,8 @@
     },
     "issues": [],
     "hash": "1f19b82b7b4366",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:command-palette": {
@@ -3495,7 +3577,8 @@
     },
     "issues": [],
     "hash": "0c609ca309af7c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3523,7 +3606,8 @@
     },
     "issues": [],
     "hash": "19361ae0bff122",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:tabs": {
@@ -3573,7 +3657,8 @@
     },
     "issues": [],
     "hash": "1fbdd89ee1b089",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3601,7 +3686,8 @@
     },
     "issues": [],
     "hash": "017a248adc726f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:expandable-tabs": {
@@ -3651,7 +3737,8 @@
     },
     "issues": [],
     "hash": "18072d7e3c6d6f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:accordion": {
@@ -3701,7 +3788,8 @@
     },
     "issues": [],
     "hash": "0d7d364afc31d7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3729,7 +3817,8 @@
     },
     "issues": [],
     "hash": "0b0d6be01cd6f7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:folding-bill": {
@@ -3779,7 +3868,8 @@
     },
     "issues": [],
     "hash": "037dcf39e762bd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:breadcrumbs-pagination": {
@@ -3829,7 +3919,8 @@
     },
     "issues": [],
     "hash": "1da122a426ef8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3857,7 +3948,8 @@
     },
     "issues": [],
     "hash": "0b02a7c0a08311",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:stepper": {
@@ -3907,7 +3999,8 @@
     },
     "issues": [],
     "hash": "1000a57f3c676d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -3935,7 +4028,8 @@
     },
     "issues": [],
     "hash": "05b0cfd4222a5f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:navigation-menu": {
@@ -3985,7 +4079,8 @@
     },
     "issues": [],
     "hash": "09cb860d2ec0a2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:sidebar": {
@@ -4035,7 +4130,8 @@
     },
     "issues": [],
     "hash": "070e823418798d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -4063,7 +4159,8 @@
     },
     "issues": [],
     "hash": "1f1ea7d3d7bf8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:table-of-contents": {
@@ -4113,7 +4210,8 @@
     },
     "issues": [],
     "hash": "1a82d953b24163",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:step-player": {
@@ -4163,7 +4261,8 @@
     },
     "issues": [],
     "hash": "1adf06f2b9c4ba",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:guided-tour": {
@@ -4213,7 +4312,8 @@
     },
     "issues": [],
     "hash": "020d3f82d7fca6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -4241,7 +4341,8 @@
     },
     "issues": [],
     "hash": "1d17d7da49b15a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:card": {
@@ -4291,7 +4392,8 @@
     },
     "issues": [],
     "hash": "0fd8836c98710d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -4319,7 +4421,8 @@
     },
     "issues": [],
     "hash": "11a18ee08068cc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:stat-card": {
@@ -4369,7 +4472,8 @@
     },
     "issues": [],
     "hash": "02e8870636e5c0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -4397,7 +4501,8 @@
     },
     "issues": [],
     "hash": "0abf3ec8897d5c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:soft-surface": {
@@ -4447,7 +4552,8 @@
     },
     "issues": [],
     "hash": "1db8c0a8de3352",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:news-stack": {
@@ -4497,7 +4603,8 @@
     },
     "issues": [],
     "hash": "1d255f5c634234",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:task-stack": {
@@ -4547,7 +4654,8 @@
     },
     "issues": [],
     "hash": "08a9fbe7edfc65",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:scratch-reveal": {
@@ -4597,7 +4705,8 @@
     },
     "issues": [],
     "hash": "10e373c7cef869",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:data-table": {
@@ -4647,7 +4756,8 @@
     },
     "issues": [],
     "hash": "1965a4cba18c30",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -4675,7 +4785,8 @@
     },
     "issues": [],
     "hash": "13d6da47727691",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:action-bar": {
@@ -4725,7 +4836,8 @@
     },
     "issues": [],
     "hash": "19e195a7ca4794",
-    "validatedAt": "2026-12-07T05:11:53.766Z"
+    "validatedAt": "2026-12-07T05:11:53.766Z",
+    "relation": "native"
    }
   },
   "component:data-list": {
@@ -4775,7 +4887,8 @@
     },
     "issues": [],
     "hash": "1499ff5805fc97",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:code-block": {
@@ -4825,7 +4938,8 @@
     },
     "issues": [],
     "hash": "0b446355056a8e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:tree-view": {
@@ -4875,7 +4989,8 @@
     },
     "issues": [],
     "hash": "0f02de944e9741",
-    "validatedAt": "2026-12-07T05:11:53.766Z"
+    "validatedAt": "2026-12-07T05:11:53.766Z",
+    "relation": "native"
    }
   },
   "component:kanban": {
@@ -4925,7 +5040,8 @@
     },
     "issues": [],
     "hash": "1ef4eb29b5d797",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:carousel": {
@@ -4975,7 +5091,8 @@
     },
     "issues": [],
     "hash": "196c3746881b67",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5003,7 +5120,8 @@
     },
     "issues": [],
     "hash": "1b88def62ac797",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:timeline": {
@@ -5053,7 +5171,8 @@
     },
     "issues": [],
     "hash": "19cac541e8d552",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5081,7 +5200,8 @@
     },
     "issues": [],
     "hash": "1d858d90bad752",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:kbd": {
@@ -5131,7 +5251,8 @@
     },
     "issues": [],
     "hash": "0284402aebd5c5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5159,7 +5280,8 @@
     },
     "issues": [],
     "hash": "02a66d76afc114",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:context-meter": {
@@ -5209,7 +5331,8 @@
     },
     "issues": [],
     "hash": "0eaa88848ddc78",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:pull-to-refresh": {
@@ -5259,7 +5382,8 @@
     },
     "issues": [],
     "hash": "0806ea9884a106",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:action-node": {
@@ -5309,7 +5433,8 @@
     },
     "issues": [],
     "hash": "14e3c459cc9165",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:status-badge": {
@@ -5359,7 +5484,8 @@
     },
     "issues": [],
     "hash": "1e75b4cb8747ce",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5387,7 +5513,8 @@
     },
     "issues": [],
     "hash": "02a66d76afc114",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:avatar": {
@@ -5437,7 +5564,8 @@
     },
     "issues": [],
     "hash": "041249208c1548",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5465,7 +5593,8 @@
     },
     "issues": [],
     "hash": "1e72cacb753a4b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:overflow-list": {
@@ -5515,7 +5644,8 @@
     },
     "issues": [],
     "hash": "1843858a99ae3b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:spinner": {
@@ -5565,7 +5695,8 @@
     },
     "issues": [],
     "hash": "1b60ac91df1cd5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5593,7 +5724,8 @@
     },
     "issues": [],
     "hash": "1eda08182d2d4b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:progress": {
@@ -5643,7 +5775,8 @@
     },
     "issues": [],
     "hash": "0f217bffcbbac7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5671,7 +5804,8 @@
     },
     "issues": [],
     "hash": "1eda08182d2d4b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:progress-ring": {
@@ -5721,7 +5855,8 @@
     },
     "issues": [],
     "hash": "1e1644d69bb69d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5749,7 +5884,8 @@
     },
     "issues": [],
     "hash": "1eda08182d2d4b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:skeleton": {
@@ -5799,7 +5935,8 @@
     },
     "issues": [],
     "hash": "067a9020f16c9f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5827,7 +5964,8 @@
     },
     "issues": [],
     "hash": "1ace5899ccacfc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:empty-state": {
@@ -5877,7 +6015,8 @@
     },
     "issues": [],
     "hash": "0105ce0c962132",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5905,7 +6044,8 @@
     },
     "issues": [],
     "hash": "0a89eb51c27162",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:bar-chart": {
@@ -5955,7 +6095,8 @@
     },
     "issues": [],
     "hash": "0c00e56019af69",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -5983,7 +6124,8 @@
     },
     "issues": [],
     "hash": "0e81e24ab2aaf3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:line-chart": {
@@ -6033,7 +6175,8 @@
     },
     "issues": [],
     "hash": "17a5540ba21e16",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -6061,7 +6204,8 @@
     },
     "issues": [],
     "hash": "0e81e24ab2aaf3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "component:donut-chart": {
@@ -6111,7 +6255,8 @@
     },
     "issues": [],
     "hash": "1bdd89c6c2ef9a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:radar-chart": {
@@ -6161,7 +6306,8 @@
     },
     "issues": [],
     "hash": "1ccaca8c4ea148",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:activity-heatmap": {
@@ -6211,7 +6357,8 @@
     },
     "issues": [],
     "hash": "0ea5d927e079dd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:globe": {
@@ -6261,7 +6408,8 @@
     },
     "issues": [],
     "hash": "0752b7824e6935",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:compare-slider": {
@@ -6311,7 +6459,8 @@
     },
     "issues": [],
     "hash": "1c046c5936442c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:image-accordion": {
@@ -6361,7 +6510,8 @@
     },
     "issues": [],
     "hash": "0111f5bb67d419",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:photo-cropper": {
@@ -6411,7 +6561,8 @@
     },
     "issues": [],
     "hash": "059d8edd4b1d15",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:qr-code": {
@@ -6461,7 +6612,8 @@
     },
     "issues": [],
     "hash": "0c77a4e82182d5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:time-scrubber": {
@@ -6511,7 +6663,8 @@
     },
     "issues": [],
     "hash": "1bf3a50d27b09f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:volume-control": {
@@ -6561,7 +6714,8 @@
     },
     "issues": [],
     "hash": "0c8fcb71674691",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:mesh-gradient": {
@@ -6611,7 +6765,8 @@
     },
     "issues": [],
     "hash": "198bc1918c9000",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:chat-bubble": {
@@ -6661,7 +6816,8 @@
     },
     "issues": [],
     "hash": "18cfe1d9c4cfd2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:prompt-input": {
@@ -6711,7 +6867,8 @@
     },
     "issues": [],
     "hash": "161f56a7137950",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:emoji-reactions": {
@@ -6761,7 +6918,8 @@
     },
     "issues": [],
     "hash": "0f2c7de0c2c2e1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:voice-note": {
@@ -6811,7 +6969,8 @@
     },
     "issues": [],
     "hash": "114dace2cdd32b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:huddle-bar": {
@@ -6861,7 +7020,8 @@
     },
     "issues": [],
     "hash": "1a5b011b084293",
-    "validatedAt": "2026-12-02T02:48:20.543Z"
+    "validatedAt": "2026-12-02T02:48:20.543Z",
+    "relation": "native"
    }
   },
   "component:resizable": {
@@ -6911,7 +7071,8 @@
     },
     "issues": [],
     "hash": "06311de6526758",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:scroll-area": {
@@ -6961,7 +7122,8 @@
     },
     "issues": [],
     "hash": "09c65b365da600",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:device-frame": {
@@ -7011,7 +7173,8 @@
     },
     "issues": [],
     "hash": "17dd44129bab0b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "component:aspect-frame": {
@@ -7061,7 +7224,8 @@
     },
     "issues": [],
     "hash": "01783605f6ac2a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:button": {
@@ -7110,7 +7274,8 @@
     },
     "issues": [],
     "hash": "0a780179aae9ea",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7138,7 +7303,8 @@
     },
     "issues": [],
     "hash": "03c8d729817b3f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:magnetic": {
@@ -7187,7 +7353,8 @@
     },
     "issues": [],
     "hash": "0d8dafee158ec4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7215,7 +7382,8 @@
     },
     "issues": [],
     "hash": "1439c2df0ba963",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:badge": {
@@ -7264,7 +7432,8 @@
     },
     "issues": [],
     "hash": "1c7dcfdfa5fff9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7292,7 +7461,8 @@
     },
     "issues": [],
     "hash": "02a66d76afc114",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:avatar": {
@@ -7341,7 +7511,8 @@
     },
     "issues": [],
     "hash": "034dc1e9fb801c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7369,7 +7540,8 @@
     },
     "issues": [],
     "hash": "1e72cacb753a4b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tooltip": {
@@ -7418,7 +7590,8 @@
     },
     "issues": [],
     "hash": "009f07737e7ce5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7446,7 +7619,8 @@
     },
     "issues": [],
     "hash": "011833536c1921",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:toggle": {
@@ -7495,7 +7669,8 @@
     },
     "issues": [],
     "hash": "0f234fcb210e77",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7523,7 +7698,8 @@
     },
     "issues": [],
     "hash": "009cce10e09ca0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:morph-icons": {
@@ -7572,7 +7748,8 @@
     },
     "issues": [],
     "hash": "0862108e9e6ad7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7600,7 +7777,8 @@
     },
     "issues": [],
     "hash": "0fe8880fb3b2ae",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:input": {
@@ -7649,7 +7827,8 @@
     },
     "issues": [],
     "hash": "08d5241102cb50",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7677,7 +7856,8 @@
     },
     "issues": [],
     "hash": "0b7697d6885303",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:form": {
@@ -7726,7 +7906,8 @@
     },
     "issues": [],
     "hash": "1c1ab942e9e0af",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7754,7 +7935,8 @@
     },
     "issues": [],
     "hash": "1f81064ba06132",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:otp": {
@@ -7803,7 +7985,8 @@
     },
     "issues": [],
     "hash": "15d77b7baef71d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7831,7 +8014,8 @@
     },
     "issues": [],
     "hash": "105efdc4f970af",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:choice": {
@@ -7880,7 +8064,8 @@
     },
     "issues": [],
     "hash": "1c25f8ecb1cb8a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7908,7 +8093,8 @@
     },
     "issues": [],
     "hash": "188b200c62975b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:slider": {
@@ -7957,7 +8143,8 @@
     },
     "issues": [],
     "hash": "146d08c3d0a39d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -7985,7 +8172,8 @@
     },
     "issues": [],
     "hash": "1f2403b31a1dfd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:segmented": {
@@ -8034,7 +8222,8 @@
     },
     "issues": [],
     "hash": "080832543e4c0c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8062,7 +8251,8 @@
     },
     "issues": [],
     "hash": "0442385e974486",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:combobox": {
@@ -8111,7 +8301,8 @@
     },
     "issues": [],
     "hash": "124d5ead49528a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8139,7 +8330,8 @@
     },
     "issues": [],
     "hash": "0e5b5652ae875c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:datepicker": {
@@ -8188,7 +8380,8 @@
     },
     "issues": [],
     "hash": "05e10bcbc4ac22",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8216,7 +8409,8 @@
     },
     "issues": [],
     "hash": "0125453541e1b8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:dropzone": {
@@ -8265,7 +8459,8 @@
     },
     "issues": [],
     "hash": "0acdc7d28228e8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8293,7 +8488,8 @@
     },
     "issues": [],
     "hash": "0e51e6326ca94d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:palette": {
@@ -8342,7 +8538,8 @@
     },
     "issues": [],
     "hash": "0208e5fab1ef4c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8370,7 +8567,8 @@
     },
     "issues": [],
     "hash": "0974bfc851d9ec",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:select": {
@@ -8419,7 +8617,8 @@
     },
     "issues": [],
     "hash": "0aab0e4b2cf9c4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8447,7 +8646,8 @@
     },
     "issues": [],
     "hash": "06a15f5f969a72",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:number": {
@@ -8496,7 +8696,8 @@
     },
     "issues": [],
     "hash": "0790b858800903",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8524,7 +8725,8 @@
     },
     "issues": [],
     "hash": "1191a40d3cad8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:people": {
@@ -8573,7 +8775,8 @@
     },
     "issues": [],
     "hash": "10a3913ce084ba",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8601,7 +8804,8 @@
     },
     "issues": [],
     "hash": "149ff78430407f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:daterange": {
@@ -8650,7 +8854,8 @@
     },
     "issues": [],
     "hash": "0b6d83a953dac3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8678,7 +8883,8 @@
     },
     "issues": [],
     "hash": "0c5a16406920d3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:dirty": {
@@ -8727,7 +8933,8 @@
     },
     "issues": [],
     "hash": "0cb62bb676573c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8755,7 +8962,8 @@
     },
     "issues": [],
     "hash": "0774cf179da02c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:money": {
@@ -8804,7 +9012,8 @@
     },
     "issues": [],
     "hash": "1e96d9fcd00f95",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8832,7 +9041,8 @@
     },
     "issues": [],
     "hash": "0d854e39359ce0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:phone": {
@@ -8881,7 +9091,8 @@
     },
     "issues": [],
     "hash": "1167c7d4e3ddd8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8909,7 +9120,8 @@
     },
     "issues": [],
     "hash": "0bd1a52701e53b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:password": {
@@ -8958,7 +9170,8 @@
     },
     "issues": [],
     "hash": "1cd1885e161fca",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -8986,7 +9199,8 @@
     },
     "issues": [],
     "hash": "02b33ae673b642",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:copyfield": {
@@ -9035,7 +9249,8 @@
     },
     "issues": [],
     "hash": "10f8ddb7c8b646",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9063,7 +9278,8 @@
     },
     "issues": [],
     "hash": "08088a8125e70d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:choice-cards": {
@@ -9112,7 +9328,8 @@
     },
     "issues": [],
     "hash": "031477a8d23f17",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9140,7 +9357,8 @@
     },
     "issues": [],
     "hash": "1ceb01e4362c8a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:ai-editor": {
@@ -9189,7 +9407,8 @@
     },
     "issues": [],
     "hash": "0efb31ffbada78",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9217,7 +9436,8 @@
     },
     "issues": [],
     "hash": "130efe2f288b1a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tabs": {
@@ -9266,7 +9486,8 @@
     },
     "issues": [],
     "hash": "164fd6bed132d5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9294,7 +9515,8 @@
     },
     "issues": [],
     "hash": "017a248adc726f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:sidebar": {
@@ -9343,7 +9565,8 @@
     },
     "issues": [],
     "hash": "0ba5382d1009ea",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9371,7 +9594,8 @@
     },
     "issues": [],
     "hash": "1f1ea7d3d7bf8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:menu": {
@@ -9420,7 +9644,8 @@
     },
     "issues": [],
     "hash": "1bcc8f61db1f45",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9448,7 +9673,8 @@
     },
     "issues": [],
     "hash": "1eb20f26ddb4a1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:command": {
@@ -9497,7 +9723,8 @@
     },
     "issues": [],
     "hash": "129724051938e0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9525,7 +9752,8 @@
     },
     "issues": [],
     "hash": "19361ae0bff122",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:breadcrumb": {
@@ -9574,7 +9802,8 @@
     },
     "issues": [],
     "hash": "0f29afd022a6f3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9602,7 +9831,8 @@
     },
     "issues": [],
     "hash": "0b02a7c0a08311",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:stepper": {
@@ -9651,7 +9881,8 @@
     },
     "issues": [],
     "hash": "001f8529c7fa18",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9679,7 +9910,8 @@
     },
     "issues": [],
     "hash": "05b0cfd4222a5f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:accordion": {
@@ -9728,7 +9960,8 @@
     },
     "issues": [],
     "hash": "17df8de10f255e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9756,7 +9989,8 @@
     },
     "issues": [],
     "hash": "0b0d6be01cd6f7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:contextmenu": {
@@ -9805,7 +10039,8 @@
     },
     "issues": [],
     "hash": "1efd5432bcffdd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9833,7 +10068,8 @@
     },
     "issues": [],
     "hash": "1f19b82b7b4366",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tabs-many": {
@@ -9882,7 +10118,8 @@
     },
     "issues": [],
     "hash": "1e87abc8900423",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9910,7 +10147,8 @@
     },
     "issues": [],
     "hash": "1870bf6fc802d5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tour": {
@@ -9959,7 +10197,8 @@
     },
     "issues": [],
     "hash": "0a61ffe1235c4a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -9987,7 +10226,8 @@
     },
     "issues": [],
     "hash": "1d17d7da49b15a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:toast": {
@@ -10036,7 +10276,8 @@
     },
     "issues": [],
     "hash": "057e6d9bb7f050",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10064,7 +10305,8 @@
     },
     "issues": [],
     "hash": "1b3ceea3533bb0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:alert": {
@@ -10113,7 +10355,8 @@
     },
     "issues": [],
     "hash": "101f74b9ea5d32",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10141,7 +10384,8 @@
     },
     "issues": [],
     "hash": "08c082168d79e5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:dialog": {
@@ -10190,7 +10434,8 @@
     },
     "issues": [],
     "hash": "043daa6d6e41fc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10218,7 +10463,8 @@
     },
     "issues": [],
     "hash": "1e5f9b88c0c3f0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:sheet": {
@@ -10267,7 +10513,8 @@
     },
     "issues": [],
     "hash": "0bd3630eb4e0c2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10295,7 +10542,8 @@
     },
     "issues": [],
     "hash": "06bc2a6233a099",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:progress": {
@@ -10344,7 +10592,8 @@
     },
     "issues": [],
     "hash": "03e16e0a3731d3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10372,7 +10621,8 @@
     },
     "issues": [],
     "hash": "1eda08182d2d4b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:skeleton": {
@@ -10421,7 +10671,8 @@
     },
     "issues": [],
     "hash": "07992d787e1a4c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10449,7 +10700,8 @@
     },
     "issues": [],
     "hash": "1ace5899ccacfc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:empty": {
@@ -10498,7 +10750,8 @@
     },
     "issues": [],
     "hash": "031d828709b36f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10526,7 +10779,8 @@
     },
     "issues": [],
     "hash": "0a89eb51c27162",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:popover": {
@@ -10575,7 +10829,8 @@
     },
     "issues": [],
     "hash": "094635ee8e6b43",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10603,7 +10858,8 @@
     },
     "issues": [],
     "hash": "1287d426ccf5ef",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:result": {
@@ -10652,7 +10908,8 @@
     },
     "issues": [],
     "hash": "14ff364e20c17b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10680,7 +10937,8 @@
     },
     "issues": [],
     "hash": "054217148d55eb",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:logo-loader": {
@@ -10729,7 +10987,8 @@
     },
     "issues": [],
     "hash": "0467ad8f564942",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10757,7 +11016,8 @@
     },
     "issues": [],
     "hash": "1aa5c29c64ba09",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:banners": {
@@ -10806,7 +11066,8 @@
     },
     "issues": [],
     "hash": "01d3f27d38945e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10834,7 +11095,8 @@
     },
     "issues": [],
     "hash": "0dcd36eab08f84",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:sheet-mobile": {
@@ -10883,7 +11145,8 @@
     },
     "issues": [],
     "hash": "1aec5fab336ced",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10911,7 +11174,8 @@
     },
     "issues": [],
     "hash": "1c257efd0faae3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:confirm": {
@@ -10960,7 +11224,8 @@
     },
     "issues": [],
     "hash": "04f713633ca989",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -10988,7 +11253,8 @@
     },
     "issues": [],
     "hash": "084fb0a67c79b8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:orbit": {
@@ -11037,7 +11303,8 @@
     },
     "issues": [],
     "hash": "0ef14569ec3555",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11065,7 +11332,8 @@
     },
     "issues": [],
     "hash": "1296dad4517d77",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:wait-long": {
@@ -11114,7 +11382,8 @@
     },
     "issues": [],
     "hash": "0528db6b9ab2c8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11142,7 +11411,8 @@
     },
     "issues": [],
     "hash": "080f76f4ce809d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:sync": {
@@ -11191,7 +11461,8 @@
     },
     "issues": [],
     "hash": "1afc5a12c7503b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11219,7 +11490,8 @@
     },
     "issues": [],
     "hash": "06694793f5429d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:table": {
@@ -11268,7 +11540,8 @@
     },
     "issues": [],
     "hash": "1e1eefb11bc111",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11296,7 +11569,8 @@
     },
     "issues": [],
     "hash": "13d6da47727691",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:stats": {
@@ -11345,7 +11619,8 @@
     },
     "issues": [],
     "hash": "1f596eff30b299",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11373,7 +11648,8 @@
     },
     "issues": [],
     "hash": "0abf3ec8897d5c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:charts": {
@@ -11422,7 +11698,8 @@
     },
     "issues": [],
     "hash": "0011611518d009",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11450,7 +11727,8 @@
     },
     "issues": [],
     "hash": "0e81e24ab2aaf3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:collapsible": {
@@ -11499,7 +11777,8 @@
     },
     "issues": [],
     "hash": "1de52ee912204b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11527,7 +11806,8 @@
     },
     "issues": [],
     "hash": "11a18ee08068cc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:table-stack": {
@@ -11576,7 +11856,8 @@
     },
     "issues": [],
     "hash": "1324767c0b5ca8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11604,7 +11885,8 @@
     },
     "issues": [],
     "hash": "1041304298e1bb",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:timeline": {
@@ -11653,7 +11935,8 @@
     },
     "issues": [],
     "hash": "09ca1ca62080a2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11681,7 +11964,8 @@
     },
     "issues": [],
     "hash": "1d858d90bad752",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:chat": {
@@ -11730,7 +12014,8 @@
     },
     "issues": [],
     "hash": "149d848dd0281b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11758,7 +12043,8 @@
     },
     "issues": [],
     "hash": "0e1dff7397bacf",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:carousel": {
@@ -11807,7 +12093,8 @@
     },
     "issues": [],
     "hash": "1f547229add455",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -11835,7 +12122,8 @@
     },
     "issues": [],
     "hash": "1b88def62ac797",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:gallery": {
@@ -11884,7 +12172,8 @@
     },
     "issues": [],
     "hash": "18354b60b02628",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -11912,7 +12201,8 @@
     },
     "issues": [],
     "hash": "1f4862d6a502b7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:carousel-images": {
@@ -11961,7 +12251,8 @@
     },
     "issues": [],
     "hash": "13840df9867fd6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -11989,7 +12280,8 @@
     },
     "issues": [],
     "hash": "0bacce9d322686",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:hero": {
@@ -12038,7 +12330,8 @@
     },
     "issues": [],
     "hash": "1d493c633ffd03",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12066,7 +12359,8 @@
     },
     "issues": [],
     "hash": "048f92fb82cb7a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:coverflow": {
@@ -12115,7 +12409,8 @@
     },
     "issues": [],
     "hash": "0ef8947945f239",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12143,7 +12438,8 @@
     },
     "issues": [],
     "hash": "07f1c77075f26a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:conversation": {
@@ -12192,7 +12488,8 @@
     },
     "issues": [],
     "hash": "140323f0f7cab1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -12220,7 +12517,8 @@
     },
     "issues": [],
     "hash": "1b84d2bd8300fa",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:video": {
@@ -12269,7 +12567,8 @@
     },
     "issues": [],
     "hash": "13ceab16d99833",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12297,7 +12596,8 @@
     },
     "issues": [],
     "hash": "1914745e02ece6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:text-effect": {
@@ -12346,7 +12646,8 @@
     },
     "issues": [],
     "hash": "0a62efddaa3964",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -12374,7 +12675,8 @@
     },
     "issues": [],
     "hash": "12fc3e66aeca29",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:text-shimmer": {
@@ -12423,7 +12725,8 @@
     },
     "issues": [],
     "hash": "07bb0eab7bfe27",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -12451,7 +12754,8 @@
     },
     "issues": [],
     "hash": "129cfbce269540",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:marquee": {
@@ -12500,7 +12804,8 @@
     },
     "issues": [],
     "hash": "0171883426fb9e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -12528,7 +12833,8 @@
     },
     "issues": [],
     "hash": "1e597e534d0bb9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tilt": {
@@ -12577,7 +12883,8 @@
     },
     "issues": [],
     "hash": "001b64907488a7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12605,7 +12912,8 @@
     },
     "issues": [],
     "hash": "1a6b42e4ed73dc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:flip-card": {
@@ -12654,7 +12962,8 @@
     },
     "issues": [],
     "hash": "070f9fee64e1a0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12682,7 +12991,8 @@
     },
     "issues": [],
     "hash": "1bd485b9182aaf",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:marquee3d": {
@@ -12731,7 +13041,8 @@
     },
     "issues": [],
     "hash": "07df46140c774f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12759,7 +13070,8 @@
     },
     "issues": [],
     "hash": "19bd6d7e05874c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:retro-grid": {
@@ -12808,7 +13120,8 @@
     },
     "issues": [],
     "hash": "007a4eed4c8911",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -12836,7 +13149,8 @@
     },
     "issues": [],
     "hash": "0057817ddbbe74",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:sphere": {
@@ -12885,7 +13199,8 @@
     },
     "issues": [],
     "hash": "023921e7df0ab9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -12913,7 +13228,8 @@
     },
     "issues": [],
     "hash": "033ec8df5502b1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:ring3d": {
@@ -12962,7 +13278,8 @@
     },
     "issues": [],
     "hash": "1c19f0a1b57b59",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -12990,7 +13307,8 @@
     },
     "issues": [],
     "hash": "0b441089704938",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:flip-words": {
@@ -13039,7 +13357,8 @@
     },
     "issues": [],
     "hash": "133d61e4dd9313",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -13067,7 +13386,8 @@
     },
     "issues": [],
     "hash": "1cae8f29968d30",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:reveal": {
@@ -13116,7 +13436,8 @@
     },
     "issues": [],
     "hash": "1dcdc56a54fe70",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -13144,7 +13465,8 @@
     },
     "issues": [],
     "hash": "034be0288c5fc6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:aurora": {
@@ -13193,7 +13515,8 @@
     },
     "issues": [],
     "hash": "12d829b479020d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -13221,7 +13544,8 @@
     },
     "issues": [],
     "hash": "1743c6c73eabf8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:halftone": {
@@ -13270,7 +13594,8 @@
     },
     "issues": [],
     "hash": "04b410fba7dc8e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -13298,7 +13623,8 @@
     },
     "issues": [],
     "hash": "194470485a1e6a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tpl-dashboard": {
@@ -13347,7 +13673,8 @@
     },
     "issues": [],
     "hash": "17096329616852",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -13375,7 +13702,8 @@
     },
     "issues": [],
     "hash": "1f25700677e22a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tpl-login": {
@@ -13424,7 +13752,8 @@
     },
     "issues": [],
     "hash": "05309969b9e6ad",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -13452,7 +13781,8 @@
     },
     "issues": [],
     "hash": "09b90502c9467d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tpl-checkout": {
@@ -13501,7 +13831,8 @@
     },
     "issues": [],
     "hash": "1400aae6e661fe",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass-deps",
@@ -13529,7 +13860,8 @@
     },
     "issues": [],
     "hash": "03b892cdad5d4e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "kit:tpl-pricing": {
@@ -13578,7 +13910,8 @@
     },
     "issues": [],
     "hash": "03b6db6413758e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "wrapper"
    },
    "html": {
     "status": "pass",
@@ -13606,12 +13939,14 @@
     },
     "issues": [],
     "hash": "04354b968c86d6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "animation:fade-up": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13647,6 +13982,9 @@
       "detail": "sem controles"
      },
      "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
       "ok": true
      },
      "console": {
@@ -13655,12 +13993,45 @@
     },
     "issues": [],
     "hash": "1a199c841d91a5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "generated",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "3 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "15b705fb996504",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:scale-in": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13696,6 +14067,9 @@
       "detail": "sem controles"
      },
      "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
       "ok": true
      },
      "console": {
@@ -13704,12 +14078,45 @@
     },
     "issues": [],
     "hash": "184daae335d3a4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "generated",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "3 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "12b0c9815db830",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:slide-in": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13747,18 +14154,54 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "194fa4b57b37c4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "generated",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "3 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "151456a5365024",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:stagger-list": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13797,18 +14240,54 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0bd358082787f6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "12 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "025084b4b8c5e3",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:masonry": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13847,18 +14326,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "04b471cc323c65",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:fade-out": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13885,7 +14368,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "1 elementos visíveis"
+      "detail": "10 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -13897,18 +14380,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0844aba25a04dd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:collapse-remove": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13947,18 +14434,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1b6b49b756dc3b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:swipe-dismiss": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -13997,18 +14488,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "124cd003aadcf2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:hover-lift": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14046,18 +14541,54 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "17731f8edc1905",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "generated",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "2 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "00ae17892fce45",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:underline-grow": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14095,16 +14626,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1a6297b6a0ac0f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -14123,18 +14658,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "06353b4a851df9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:spotlight": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14173,18 +14712,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "018ca38826f6fa",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:magnetic-button": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14223,18 +14766,54 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "021b842a1270dc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "1 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "041b7011558d4d",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:sticky-cursor": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14273,18 +14852,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "15a1a3f3841267",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:glare-hover": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14322,16 +14905,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0efd061c36750b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -14350,18 +14937,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1c16d22721eae1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:glass-surface": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14400,18 +14991,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0d7ee5e59554bc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:mask-reveal": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14450,18 +15045,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "006bcc60007be4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:pixel-transition": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14500,18 +15099,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "02c782cf82ffd4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:dock-magnify": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14550,18 +15153,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1512e5ae367f8a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:magnifier-lens": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14600,18 +15207,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
-    "hash": "1f34e98ab409db",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1080f2de4701ce",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:dot-grid": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14650,18 +15261,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0fcdf878f292ed",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:target-cursor": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14700,18 +15315,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "11abe5c2cb916b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:chroma-grid": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14750,18 +15369,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "019fa1ba66fe41",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:magic-bento": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14800,18 +15423,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "002bc2b42af66d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:pixel-card": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14850,18 +15477,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0d4a140c0dc552",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:press-scale": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14899,18 +15530,54 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0615aa07d3d0cf",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "generated",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "2 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "15e3110ccd828b",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:ripple": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14949,18 +15616,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1c796dc60901df",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:like-burst": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -14999,18 +15670,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "18bc052f2e1c85",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:confetti-burst": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15049,18 +15724,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "15ac816bb61986",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:click-spark": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15099,18 +15778,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1e14989589a1a1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:card-stack": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15149,18 +15832,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "158b933228b698",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:stateful-button": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15199,18 +15886,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1b4b5dfd485cd2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:hold-to-confirm": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15249,18 +15940,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "135d2c39582882",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:theme-reveal": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15299,18 +15994,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "128aaf904cab36",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:folder": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15349,18 +16048,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "04e02f739edbd0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:dynamic-island": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15399,18 +16102,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0ee2fa36415fc9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:gooey-nav": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15449,18 +16156,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1f93c1bd8410ab",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:staggered-menu": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15499,18 +16210,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "04a91c76f20dff",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:card-nav": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15549,18 +16264,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0d70d664a31f0f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:flowing-menu": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15599,18 +16318,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1d9ff10c8fe9c4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:morph-menu": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15649,18 +16372,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0670e049112659",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:check-draw": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15699,18 +16426,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1a3a0d534033bf",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:icon-swap": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15749,18 +16480,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "09fc85a78587a6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:badge-bump": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15799,18 +16534,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "042d887051d3a5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:elastic-slider": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15849,18 +16588,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "15c61fea2f1154",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:spring-switch": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15899,18 +16642,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "046caf11b36035",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:dots-wave": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -15946,6 +16693,9 @@
       "detail": "sem controles"
      },
      "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
       "ok": true
      },
      "console": {
@@ -15954,10 +16704,11 @@
     },
     "issues": [],
     "hash": "1eb2d56c07d139",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -15976,18 +16727,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "01b1c0fa414645",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:skeleton-shimmer": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16025,16 +16780,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0a06b20ac0bf36",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -16053,18 +16812,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "031e0f8dc1bf3b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:sonar": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16102,16 +16865,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "11125536070576",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -16130,18 +16897,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1c85e3620e0554",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:symbol-draw": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16180,18 +16951,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "06a79e39a46202",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:stylus-loader": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16229,16 +17004,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0b2961a002f84f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -16257,18 +17036,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "010347f95c3a1a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:long-wait": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16306,16 +17089,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0d881631f66458",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -16334,18 +17121,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0496bd756c91b8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:directional-page": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16384,18 +17175,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0eb26f9af81901",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:shared-element": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16434,18 +17229,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1f833afb8a7c0e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:scroll-reveal": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16484,18 +17283,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "03380451060a5d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:scroll-progress": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16534,18 +17337,54 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "12c186e3f45e91",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:32:33.638Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "19 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "021a2986eaca0e",
+    "validatedAt": "2026-12-07T05:32:33.638Z"
    }
   },
   "animation:scroll-text-reveal": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16584,18 +17423,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0fe1e4cb754740",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:progressive-blur": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16634,18 +17477,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "012ee872916781",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:animated-list": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16684,18 +17531,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
-    "hash": "01dcd52e68a6df",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1dc48967942b47",
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:infinite-scroll": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16734,18 +17585,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1924c03c627ffb",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:scroll-stack": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16784,18 +17639,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "00124fe77cbfa0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:container-scroll": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16834,18 +17693,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "130dc8050ecdf4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:velocity-marquee": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16884,18 +17747,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "042a1c4605a01a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:word-reveal": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16934,18 +17801,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "099107dac44fb5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:typewriter": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -16984,18 +17855,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "034a8d1ba3a445",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:text-scramble": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17034,18 +17909,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1d9bda3e175b08",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:fold-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17084,18 +17963,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "00958df9a2160a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:flip-words": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17134,18 +18017,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1d75f759654172",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:focus-words": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17184,18 +18071,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "07a83516bc41cc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:falling-words": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17234,18 +18125,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "06c052ccbab714",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:letter-shuffle": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17284,18 +18179,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0511fc8d18d419",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:split-flap": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17334,18 +18233,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "01e4f6aaef8d7c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:number-counter": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17384,18 +18287,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1964ef931fd03a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:number-roll": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17434,18 +18341,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "162b56575cde42",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:highlighter-draw": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17484,18 +18395,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1a0415104e83e5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:gradient-text": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17531,6 +18446,9 @@
       "detail": "sem controles"
      },
      "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
       "ok": true
      },
      "console": {
@@ -17539,10 +18457,11 @@
     },
     "issues": [],
     "hash": "0f4665611df00a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -17561,18 +18480,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "03552907f8d988",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:text-shimmer": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17610,16 +18533,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0ec64eb514efaa",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -17638,18 +18565,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "123b80949f8b01",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:sparkles-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17676,7 +18607,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "35 elementos visíveis"
+      "detail": "25 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -17688,18 +18619,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0e45fe711383e7",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:glitch-text": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17737,16 +18672,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "16cb8be43c1ffa",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -17765,18 +18704,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1e8ba8156e62c3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:stroke-text": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17814,16 +18757,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "187275c1d01e12",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -17842,18 +18789,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0f34e6d175b0bd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:outline-letters": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17892,18 +18843,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0ed07819f1d5df",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:echo-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17942,18 +18897,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1c66deba59a8af",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:depth-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -17992,18 +18951,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0f1dc6a4bf5ed2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:fuzzy-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18042,18 +19005,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1b64da0e502f43",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:warp-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18092,18 +19059,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1f09a8c2e940d4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:curved-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18142,18 +19113,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1989b5261b0816",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:circular-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18192,18 +19167,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "142c57f1d7f93b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:text-trail": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18242,18 +19221,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "010fba6cd268cc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:ascii-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18292,18 +19275,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "016a4dc9762958",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:particle-text": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18342,18 +19329,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "08367c5e01d200",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:reactive-letters": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18392,18 +19383,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0bd0e44501dd35",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:tilt-3d": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18442,18 +19437,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0fd1c16d49c819",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:flip-card": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18492,18 +19491,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "095d72d94bca60",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:cube-3d": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18542,18 +19545,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0346c0bc5a5786",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:depth-parallax": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18592,18 +19599,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1268a5d256bf79",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:button-3d": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18642,18 +19653,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "15f8d35f688bde",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:holo-card": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18692,18 +19707,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "113f259b4f64f2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:fan-cards": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18742,18 +19761,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1de4129e7873a2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:page-turn": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18792,18 +19815,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "18afd6205fe18e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:ring-carousel": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18842,18 +19869,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "06b6280f39802a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:tag-sphere": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18892,18 +19923,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "082f8cd5d8cae1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:dome-gallery": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18942,18 +19977,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "13818a9e6a01c5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:orbit-images": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -18992,18 +20031,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0b33c38c418662",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:flying-posters": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19042,18 +20085,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1231b45717717e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:cube-grid": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19092,18 +20139,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "19d79db95de0b9",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:thoth-mascot": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19142,18 +20193,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "1584519932b885",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:marquee": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19191,16 +20246,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "15c7780b224c7e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -19219,18 +20278,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "16de1e546069b5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:logo-loop": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19269,18 +20332,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "18f59d07e5a6b3",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:path-marquee": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19319,18 +20386,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
-    "hash": "042171df38d154",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0f1315bf62b521",
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:border-beam": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19368,16 +20439,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0979db6bd4bdbb",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -19396,18 +20471,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0731ec09f76ad4",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:star-border": {
    "react": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19445,16 +20524,20 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "02de2ef6ed6eb1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -19473,18 +20556,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0960a144d02c95",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:animated-beam": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19523,18 +20610,22 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0e759596999255",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "animation:flickering-grid": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -19573,13 +20664,16 @@
      "responsive": {
       "ok": true
      },
+     "reducedMotion": {
+      "ok": true
+     },
      "console": {
       "ok": true
      }
     },
     "issues": [],
     "hash": "0ce82e50f3fb1f",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-07T05:30:27.789Z"
    }
   },
   "layout:app-shell": {
@@ -19629,7 +20723,8 @@
     },
     "issues": [],
     "hash": "17290ff04c7ba6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:master-detail": {
@@ -19679,7 +20774,8 @@
     },
     "issues": [],
     "hash": "128043be71613d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:helpdesk-inbox": {
@@ -19729,7 +20825,8 @@
     },
     "issues": [],
     "hash": "1a02d02252f5a0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:docs-page": {
@@ -19779,7 +20876,8 @@
     },
     "issues": [],
     "hash": "01b00f2814f4b2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:dashboard-overview": {
@@ -19829,7 +20927,8 @@
     },
     "issues": [],
     "hash": "0f3128a0888b60",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -19857,7 +20956,8 @@
     },
     "issues": [],
     "hash": "1f25700677e22a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "layout:analytics-report": {
@@ -19907,7 +21007,8 @@
     },
     "issues": [],
     "hash": "0adcbc0d65c5f2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:auth-split": {
@@ -19957,7 +21058,8 @@
     },
     "issues": [],
     "hash": "0ab7c5dc134182",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass-deps",
@@ -19985,12 +21087,14 @@
     },
     "issues": [],
     "hash": "09b90502c9467d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "layout:auth-screens": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -20034,8 +21138,8 @@
      }
     },
     "issues": [],
-    "hash": "0a57ef7dcc7fde",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "14ec36a32ae0a4",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:settings": {
@@ -20085,7 +21189,8 @@
     },
     "issues": [],
     "hash": "0511565057c230",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:profile": {
@@ -20135,12 +21240,14 @@
     },
     "issues": [],
     "hash": "0609d12800eaf6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:profile-cards": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -20184,8 +21291,8 @@
      }
     },
     "issues": [],
-    "hash": "14b84fb6fb2f9a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0cabeec9874d34",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:cancel-subscription": {
@@ -20235,7 +21342,8 @@
     },
     "issues": [],
     "hash": "00020df870fd9d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:user-management": {
@@ -20285,7 +21393,8 @@
     },
     "issues": [],
     "hash": "15fa483cef2613",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:permissions-matrix": {
@@ -20335,7 +21444,8 @@
     },
     "issues": [],
     "hash": "0d0dc3ae7e7fa6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:admin-table": {
@@ -20385,7 +21495,8 @@
     },
     "issues": [],
     "hash": "098cbba848c681",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:multi-step-form": {
@@ -20435,7 +21546,8 @@
     },
     "issues": [],
     "hash": "0a704fde75a510",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:onboarding-checklist": {
@@ -20485,7 +21597,8 @@
     },
     "issues": [],
     "hash": "0a80088c759017",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:task-board": {
@@ -20535,7 +21648,8 @@
     },
     "issues": [],
     "hash": "096c7b419ddfe0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:month-calendar": {
@@ -20585,7 +21699,8 @@
     },
     "issues": [],
     "hash": "0152e7e9a4f3cc",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:booking": {
@@ -20635,12 +21750,14 @@
     },
     "issues": [],
     "hash": "1ddecd9e207791",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:storefront-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -20684,8 +21801,8 @@
      }
     },
     "issues": [],
-    "hash": "0c3c5715dd65e8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1ae61b27945778",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:product-page": {
@@ -20735,7 +21852,8 @@
     },
     "issues": [],
     "hash": "0897e9f1bce312",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:checkout": {
@@ -20785,7 +21903,8 @@
     },
     "issues": [],
     "hash": "133698a847c27b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass-deps",
@@ -20813,7 +21932,8 @@
     },
     "issues": [],
     "hash": "03b892cdad5d4e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "layout:order-history": {
@@ -20863,7 +21983,8 @@
     },
     "issues": [],
     "hash": "02f45d4f470d56",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:pricing": {
@@ -20913,7 +22034,8 @@
     },
     "issues": [],
     "hash": "12c025ceba298a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -20941,12 +22063,14 @@
     },
     "issues": [],
     "hash": "04354b968c86d6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "layout:pricing-plans": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -20990,8 +22114,8 @@
      }
     },
     "issues": [],
-    "hash": "1d2af5f667349d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1617da4dca9176",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:landing-page": {
@@ -21041,12 +22165,14 @@
     },
     "issues": [],
     "hash": "1b458522e652bd",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:hero-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21090,13 +22216,14 @@
      }
     },
     "issues": [],
-    "hash": "08b7308ac09f41",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0e449f85494139",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:logo-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21140,13 +22267,14 @@
      }
     },
     "issues": [],
-    "hash": "144fdde0a2eada",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1482e75403d5a4",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:feature-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21190,13 +22318,14 @@
      }
     },
     "issues": [],
-    "hash": "0e829f61c40235",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1fc12e50fdc89d",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:how-it-works-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21240,8 +22369,8 @@
      }
     },
     "issues": [],
-    "hash": "1379c74ca0e33c",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "00f17914b8f1a9",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:bento-grid": {
@@ -21291,12 +22420,14 @@
     },
     "issues": [],
     "hash": "0f2e1259611769",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:bento-tiles": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21340,13 +22471,14 @@
      }
     },
     "issues": [],
-    "hash": "08f617317ed93e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "11250ce045478a",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:integrations-directory": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21390,13 +22522,14 @@
      }
     },
     "issues": [],
-    "hash": "1ac8937a72d435",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1b69c5d44104b3",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:social-proof-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21440,8 +22573,8 @@
      }
     },
     "issues": [],
-    "hash": "1bbc5ea605a4c5",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1c1c8f8a3fb84f",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:testimonials": {
@@ -21491,12 +22624,14 @@
     },
     "issues": [],
     "hash": "1924142f14bd8e",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    }
   },
   "layout:stats-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21540,13 +22675,14 @@
      }
     },
     "issues": [],
-    "hash": "0b3381d9ef1840",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0a55643a53ebf9",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:comparison-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21590,13 +22726,14 @@
      }
     },
     "issues": [],
-    "hash": "146056647380b1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1d6449dfd1cb2f",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:faq-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21640,13 +22777,14 @@
      }
     },
     "issues": [],
-    "hash": "00bdc4aabde782",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "061d701c25a839",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:cta-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21690,13 +22828,14 @@
      }
     },
     "issues": [],
-    "hash": "1b9b6b342d7ab0",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1c5e7761a32487",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:navigation-bars": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21740,13 +22879,14 @@
      }
     },
     "issues": [],
-    "hash": "0365943b7bda70",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "100ef6587767b7",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:announcement-banners": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21790,13 +22930,14 @@
      }
     },
     "issues": [],
-    "hash": "15f45c2c8700e2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "15d2d38eeed260",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:footer-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21840,13 +22981,14 @@
      }
     },
     "issues": [],
-    "hash": "1614e94a3502e2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1f116f5b20937c",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:newsletter-signup": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21890,13 +23032,14 @@
      }
     },
     "issues": [],
-    "hash": "0aae9ee83b7fbf",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0989b0e82e3f92",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:waitlist-signup": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21940,13 +23083,14 @@
      }
     },
     "issues": [],
-    "hash": "104b7704e24fe2",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0a01297388af12",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:download-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -21990,13 +23134,14 @@
      }
     },
     "issues": [],
-    "hash": "1e23bc413baa81",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0a13cad0ab0edb",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:about-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22040,13 +23185,14 @@
      }
     },
     "issues": [],
-    "hash": "10f52b00b5e2c1",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "122a3b22f431ee",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:team-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22090,13 +23236,14 @@
      }
     },
     "issues": [],
-    "hash": "08fc1601567d8d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "15d1de38da1aeb",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:careers-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22140,13 +23287,14 @@
      }
     },
     "issues": [],
-    "hash": "18ae55c1af8a1d",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "08f7386cbcee0a",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:timeline-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22190,13 +23338,14 @@
      }
     },
     "issues": [],
-    "hash": "11a2025f4f679b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1ffbe944c78d7d",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:contact-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22240,13 +23389,14 @@
      }
     },
     "issues": [],
-    "hash": "10120d43671873",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "09f85f2b8c4de2",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:blog-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22290,13 +23440,14 @@
      }
     },
     "issues": [],
-    "hash": "17db1208c6d0be",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1756532f3312b2",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:changelog-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22340,13 +23491,14 @@
      }
     },
     "issues": [],
-    "hash": "1d590daaf2751a",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1477dec6213a25",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:showcase-sections": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22390,13 +23542,14 @@
      }
     },
     "issues": [],
-    "hash": "15308f1b729bd6",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0cabfacf18ead4",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:photo-gallery": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22440,8 +23593,8 @@
      }
     },
     "issues": [],
-    "hash": "062bf317707808",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0ae59b5cdc7578",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   },
   "layout:error-pages": {
@@ -22491,7 +23644,8 @@
     },
     "issues": [],
     "hash": "0c21bb375f38ea",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "native"
    },
    "html": {
     "status": "pass",
@@ -22519,12 +23673,14 @@
     },
     "issues": [],
     "hash": "054217148d55eb",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "validatedAt": "2026-12-02T00:36:35.056Z",
+    "relation": "counterpart"
    }
   },
   "layout:not-found-pages": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -22568,8 +23724,8 @@
      }
     },
     "issues": [],
-    "hash": "19192efc3db522",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "1a6b92282592db",
+    "validatedAt": "2026-12-07T05:25:51.251Z"
    }
   }
  }

@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-07
+### React e HTML em toda peça (decisão 0027, etapas 1 a 4)
+- **Relação dita com honestidade:** cada formato diz se é nativo, gerado, invólucro, equivalente ou estático, com selo e aviso no painel de código e o campo `relation` no `report.json` (o `export:coverage` separa HTML completo de estático).
+- **Movimento reduzido conferido:** o `check-exports` abre cada animação exportada com `prefers-reduced-motion: reduce` e reprova se algo ainda se move 500 ms depois. Achou e corrigiu a Lupa (magnifier-lens), cuja lente crescia ao abrir a página.
+- **HTML gerado:** Aparecer subindo, Ampliar, Entrar deslizando, Elevação e Pressionar ganharam HTML com CSS gerado dos mesmos valores da versão em React (`spec-html.ts`); a mola vira uma curva `linear()` calculada pelo Motion na exportação.
+- **Portes à mão:** Lista em cascata, Botão magnético e Progresso da rolagem ganharam versão em HTML, CSS e JavaScript puro (`src/catalog/animations/vanilla/`), com os ajustes da página no objeto `options` do .js. Animações com HTML: 14 → 22.
 ### Experiência de uso (laudo de 06/12, noite)
 - **Mesma barra de ações em toda peça** (componente React, Orthos UI, animação e modelo de tela): "Pegar o código", "Copiar para IA", "Testar", favoritar e "…", com os mesmos nomes e na mesma ordem (`PieceActions`). As animações ganharam "Pegar o código" e "Copiar para IA" à vista; "Testar" leva à Área de testes (componentes), ao editor (Orthos UI, antes "Editar no editor"), ao painel Ajustes (animações) e à tela cheia (modelos de tela). Orthos UI e modelos de tela ganharam "Reportar problema" no "…".
 - **Prompt para IA curto por padrão:** "Copiar para IA" copia um resumo (objetivo, estrutura, comportamento, propriedades, dependências e a lista de arquivos, sem código) que diz o tamanho do completo. O de "Telas de entrada" caiu de 122 mil para 4 mil caracteres. O completo, com o código, fica no "…" e na aba "Prompt para IA", que mostra os dois com o tamanho.

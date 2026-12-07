@@ -3,6 +3,7 @@ import { fromFile, fromSpec, withRepeat } from '../source'
 import { toTransition } from '../runtime'
 import { lazySource } from './code-defaults'
 import { StaggerList } from '../interactive/StaggerList'
+import { staggerListPort } from '../vanilla/stagger-list'
 import { FadeOut } from '../interactive/FadeOut'
 import { CollapseRemove } from '../interactive/CollapseRemove'
 import { SwipeDismiss } from '../interactive/SwipeDismiss'
@@ -116,6 +117,7 @@ export const staggerList = defineAnimation({
       Component: StaggerList,
       props: (p) => ({ interval: Number(p.stagger) / 1000, delay: p.delay / 1000, transition: motionTransition(p) }),
       paused: 'paused',
+      vanilla: staggerListPort,
     }),
     staggerRun,
     1000,

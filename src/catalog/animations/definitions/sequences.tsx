@@ -3,6 +3,7 @@ import { fromCss, fromFile, withRepeat } from '../source'
 import { cssEasing, toTransition } from '../runtime'
 import { lazySource } from './code-defaults'
 import { motionTransition } from './entrance-exit'
+import { scrollProgressPort } from '../vanilla/scroll-progress'
 import { DirectionalPages } from '../interactive/DirectionalPages'
 import { ExpandingCards } from '../interactive/ExpandingCards'
 import { WordReveal } from '../interactive/WordReveal'
@@ -368,5 +369,6 @@ export const scrollProgress = defineAnimation({
     source: scrollProgressSource,
     Component: ScrollProgress,
     props: (p) => ({ smooth: Boolean(p.smooth) }),
+    vanilla: scrollProgressPort,
   }),
 })

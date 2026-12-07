@@ -142,6 +142,10 @@ export const MARKDOWN_FIELDS = {
     example: 'ignorado',
     // Only the demo's staging in the lab (a scene around the piece): never in the code.
     hasScene: 'ignorado',
+    // The same values the code prints (keyframes, transition): the Markdown already has them.
+    spec: 'ignorado',
+    // A port to plain JavaScript: the HTML export ships it; the Markdown points to the reference code.
+    vanilla: 'ignorado',
     previewMinHeight: 'ignorado',
     reference: 'ignorado',
   } satisfies Coverage<AnimationDefinition>,
@@ -537,9 +541,13 @@ export async function exportMarkdown(bundle: ExportBundle, { target, props, para
   const targetNote = targetImpl
     ? targetImpl.relation === 'native'
       ? `Há uma implementação pronta nesta tecnologia (abaixo). Portabilidade: ${PORTABILITY_LABEL[targetImpl.portability]}.`
-      : targetImpl.relation === 'wrapper'
-        ? `Há uma implementação pronta, que monta o componente HTML dentro do React. ${targetImpl.equivalence ?? ''}`
-        : `Há um equivalente pronto nesta tecnologia. ${targetImpl.equivalence ?? ''}`
+      : targetImpl.relation === 'generated'
+        ? `Há uma implementação pronta nesta tecnologia (abaixo), gerada da mesma fonte que a outra versão: movimento e tempos iguais por construção. Portabilidade: ${PORTABILITY_LABEL[targetImpl.portability]}.`
+        : targetImpl.relation === 'static'
+          ? `Há só a estrutura e o visual no estado inicial nesta tecnologia (abaixo): o comportamento não vem junto e precisa ser escrito. ${targetImpl.equivalence ?? ''}`
+          : targetImpl.relation === 'wrapper'
+            ? `Há uma implementação pronta, que monta o componente HTML dentro do React. ${targetImpl.equivalence ?? ''}`
+            : `Há um equivalente pronto nesta tecnologia. ${targetImpl.equivalence ?? ''}`
     : `Não há implementação pronta nesta tecnologia no THOTH. ${reason} ${reference ? `O código de referência abaixo está em ${TARGET[reference.format]}: use-o como referência de comportamento e reescreva em ${TARGET[target]}.` : ''}`
 
   const out = [

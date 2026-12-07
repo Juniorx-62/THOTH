@@ -10,6 +10,7 @@ import { CheckDraw } from '../interactive/CheckDraw'
 import { IconSwap } from '../interactive/IconSwap'
 import { LikeBurst } from '../interactive/LikeBurst'
 import { MagneticButton } from '../interactive/MagneticButton'
+import { magneticButtonPort } from '../vanilla/magnetic-button'
 import { Ripple } from '../interactive/Ripple'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
@@ -76,6 +77,7 @@ export const magnetic = defineAnimation({
     Component: MagneticButton,
     props: (p) => ({ strength: Number(p.strength) }),
     Frame: Padded,
+    vanilla: magneticButtonPort,
   }),
 })
 

@@ -55,6 +55,9 @@ O Orthos UI é outro projeto e não pode ser alterado: o HTML que falta tem de n
 
 As etapas 1 e 2 vêm antes de qualquer gerador, para que o HTML novo já nasça com a relação certa e validado no movimento reduzido. Cada etapa passa no `verify` e no `check-exports` da parte que mudou.
 
+## Andamento
+- 07/12: etapas 1 a 4 feitas. Relação no tipo, no painel e no relatório; check de movimento reduzido (111 de 112 animações em React passaram de primeira; a Lupa foi corrigida); `fromSpec` → CSS nas 5 animações; portes de stagger-list, magnetic-button e scroll-progress. A "prévia HTML lado a lado" da etapa 4 ficou para depois: a defesa contra divergência hoje é o `check-exports` por peça (render, interação, console e movimento reduzido) e a conferência em Chrome sem janela. Cobertura de animações com HTML: 14 → 22.
+
 ## Consequências
 - O número de peças com HTML cresce sem prometer o que não entrega: "estático" e "gerado" aparecem como tais.
 - Os portes à mão das animações são o maior volume de trabalho e podem divergir do React. A defesa é a prévia lado a lado e o `check-exports` por peça.

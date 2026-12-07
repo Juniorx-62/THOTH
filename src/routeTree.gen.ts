@@ -44,6 +44,7 @@ import { Route as PlaygroundComponentIdRouteImport } from './routes/playground/$
 import { Route as RChar123componentIdChar125DotjsonRouteImport } from './routes/r/{$componentId}[.]json'
 import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as StudioVerRouteImport } from './routes/studio/ver'
+import { Route as EstaticoKindIdRouteImport } from './routes/estatico/$kind.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -225,6 +226,11 @@ const StudioVerRoute = StudioVerRouteImport.update({
   path: '/studio/ver',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EstaticoKindIdRoute = EstaticoKindIdRouteImport.update({
+  id: '/estatico/$kind/$id',
+  path: '/estatico/$kind/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -262,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/studio/': typeof StudioIndexRoute
+  '/estatico/$kind/$id': typeof EstaticoKindIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/layouts': typeof LayoutsIndexRoute
   '/playground': typeof PlaygroundIndexRoute
   '/studio': typeof StudioIndexRoute
+  '/estatico/$kind/$id': typeof EstaticoKindIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -337,6 +345,7 @@ export interface FileRoutesById {
   '/layouts/': typeof LayoutsIndexRoute
   '/playground/': typeof PlaygroundIndexRoute
   '/studio/': typeof StudioIndexRoute
+  '/estatico/$kind/$id': typeof EstaticoKindIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -376,6 +385,7 @@ export interface FileRouteTypes {
     | '/layouts/'
     | '/playground/'
     | '/studio/'
+    | '/estatico/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -413,6 +423,7 @@ export interface FileRouteTypes {
     | '/layouts'
     | '/playground'
     | '/studio'
+    | '/estatico/$kind/$id'
   id:
     | '__root__'
     | '/'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/layouts/'
     | '/playground/'
     | '/studio/'
+    | '/estatico/$kind/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -488,6 +500,7 @@ export interface RootRouteChildren {
   LayoutsIndexRoute: typeof LayoutsIndexRoute
   PlaygroundIndexRoute: typeof PlaygroundIndexRoute
   StudioIndexRoute: typeof StudioIndexRoute
+  EstaticoKindIdRoute: typeof EstaticoKindIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -737,6 +750,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioVerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/estatico/$kind/$id': {
+      id: '/estatico/$kind/$id'
+      path: '/estatico/$kind/$id'
+      fullPath: '/estatico/$kind/$id'
+      preLoaderRoute: typeof EstaticoKindIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -780,6 +800,7 @@ const rootRouteChildren: RootRouteChildren = {
   LayoutsIndexRoute: LayoutsIndexRoute,
   PlaygroundIndexRoute: PlaygroundIndexRoute,
   StudioIndexRoute: StudioIndexRoute,
+  EstaticoKindIdRoute: EstaticoKindIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

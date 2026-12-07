@@ -13,6 +13,7 @@ import { appFromUsage } from './app-from-usage'
 import { componentToKit, layoutToKit, layoutsForKit, reactForKit, type KitCounterpart } from './counterparts'
 import { assetUrls, collectModules, importSpecifiers, packagesOf, type ModuleFile } from './graph'
 import { htmlPage, reactProject } from './project'
+import { loadStaticSnapshot, staticHtml, staticSourceHash } from './static'
 import { THEME_FILE, themeCss, tokenBlock } from './theme'
 import type { Counterpart, ExportAsset, ExportDependency, ExportFile, ExportImplementation, ExportResult, Portability, Unavailable } from './types'
 
@@ -221,13 +222,14 @@ export default function App() {
 
 export async function layoutHtml(def: LayoutDefinition): Promise<ExportResult> {
   const pair = layoutToKit[def.id]
-  if (!pair) {
-    return unavailable(
-      'html',
-      'Esta tela só existe em React. O Orthos UI tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
-    )
-  }
-  return kitAsCounterpart(pair, def.name)
+  if (pair) return kitAsCounterpart(pair, def.name)
+  // Sem equivalente no Orthos UI: o HTML estático capturado por scripts/export-static.mjs (decisão 0027, etapa 6).
+  const snap = await loadStaticSnapshot('layout', def.id)
+  if (snap) return staticHtml(snap, await staticSourceHash(def.files.map((f) => f.path)).catch(() => undefined))
+  return unavailable(
+    'html',
+    'Esta tela só existe em React. O Orthos UI tem telas prontas de painel, entrada, pagamento, preços e erro, mas não esta. Use “Prompt para IA” com destino HTML para pedir a versão em HTML puro.',
+  )
 }
 
 /* --------------------------------------------------------------- Orthos UI */

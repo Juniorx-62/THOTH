@@ -418,7 +418,9 @@ try {
       else pass(slug, 'a11y', a11y.length ? `${a11y.length} aviso(s)` : undefined)
 
       page.clearEvents()
-      const clicked = await page.eval(`(async () => {
+      // Decisão 0027, etapa 6: o HTML estático não tem comportamento. Clicar nele não prova nada,
+      // então a interação fica "não se aplica" em vez de aprovada.
+      const clicked = impl.relation === 'static' ? null : await page.eval(`(async () => {
         window.alert = window.confirm = window.prompt = () => true;
         // A form with no handler of its own would reload the page: the host app wires it.
         document.addEventListener('submit', (e) => e.preventDefault(), true);
@@ -434,7 +436,8 @@ try {
         return targets.length;
       })()`)
       const clickErrors = errorsOf(page)
-      if (clickErrors.length) fail(slug, 'interaction', `Erro depois de clicar: ${clickErrors[0].slice(0, 240)}`)
+      if (clicked === null) result(slug).checks.interaction = { ok: null, detail: 'estático: sem comportamento, a interação fica por conta de quem usa' }
+      else if (clickErrors.length) fail(slug, 'interaction', `Erro depois de clicar: ${clickErrors[0].slice(0, 240)}`)
       else pass(slug, 'interaction', clicked ? `${clicked} controles` : 'sem controles')
 
       await page.resize(375, 800, true)

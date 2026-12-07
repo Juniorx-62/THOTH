@@ -223,6 +223,16 @@ export const designSystemHead = () =>
     jsonLd: [webAppLd({ name: `Sistema de design do ${SITE_NAME}`, description: DESIGN_SYSTEM_DESCRIPTION, path: '/design-system' })],
   })
 
+export const newsHead = () => {
+  const head = pageHead({
+    title: withSite('Novidades: peças novas'),
+    description: 'As peças na ordem em que chegaram ao THOTH: componentes React, HTML puro do Orthos UI, animações e modelos de tela. Também em RSS.',
+    path: '/novidades',
+    jsonLd: [breadcrumbLd([HOME, { name: 'Novidades', path: '/novidades' }])],
+  })
+  return { ...head, links: [...head.links, { rel: 'alternate', type: 'application/rss+xml', title: `${SITE_NAME}: novidades`, href: absoluteUrl('/novidades.xml') }] }
+}
+
 /** Pages built from the visitor's own data: useful to them, empty for search engines. */
 export const privateHead = (title: string, path: string, description: string) =>
   pageHead({ title: withSite(title), description, path, noindex: true })

@@ -18,6 +18,8 @@ import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as NovidadesRouteImport } from './routes/novidades'
+import { Route as NovidadesDotxmlRouteImport } from './routes/novidades[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -83,6 +85,16 @@ const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NovidadesRoute = NovidadesRouteImport.update({
+  id: '/novidades',
+  path: '/novidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NovidadesDotxmlRoute = NovidadesDotxmlRouteImport.update({
+  id: '/novidades.xml',
+  path: '/novidades.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -205,6 +217,8 @@ export interface FileRoutesByFullPath {
   '/inspiration': typeof InspirationRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/novidades': typeof NovidadesRoute
+  '/novidades.xml': typeof NovidadesDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -237,6 +251,8 @@ export interface FileRoutesByTo {
   '/inspiration': typeof InspirationRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/novidades': typeof NovidadesRoute
+  '/novidades.xml': typeof NovidadesDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -270,6 +286,8 @@ export interface FileRoutesById {
   '/inspiration': typeof InspirationRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/novidades': typeof NovidadesRoute
+  '/novidades.xml': typeof NovidadesDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -304,6 +322,8 @@ export interface FileRouteTypes {
     | '/inspiration'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/novidades'
+    | '/novidades.xml'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
@@ -336,6 +356,8 @@ export interface FileRouteTypes {
     | '/inspiration'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/novidades'
+    | '/novidades.xml'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
@@ -368,6 +390,8 @@ export interface FileRouteTypes {
     | '/inspiration'
     | '/llms-full.txt'
     | '/llms.txt'
+    | '/novidades'
+    | '/novidades.xml'
     | '/robots.txt'
     | '/settings'
     | '/sitemap.xml'
@@ -401,6 +425,8 @@ export interface RootRouteChildren {
   InspirationRoute: typeof InspirationRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  NovidadesRoute: typeof NovidadesRoute
+  NovidadesDotxmlRoute: typeof NovidadesDotxmlRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -487,6 +513,20 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/novidades': {
+      id: '/novidades'
+      path: '/novidades'
+      fullPath: '/novidades'
+      preLoaderRoute: typeof NovidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/novidades.xml': {
+      id: '/novidades.xml'
+      path: '/novidades.xml'
+      fullPath: '/novidades.xml'
+      preLoaderRoute: typeof NovidadesDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -649,6 +689,8 @@ const rootRouteChildren: RootRouteChildren = {
   InspirationRoute: InspirationRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  NovidadesRoute: NovidadesRoute,
+  NovidadesDotxmlRoute: NovidadesDotxmlRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

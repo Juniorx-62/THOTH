@@ -20,6 +20,7 @@ export function indexablePaths(): string[] {
     ...catalog.layouts.map((l) => `/layouts/${l.id}`),
     '/guides',
     ...guides.map((g) => `/guides/${g.id}`),
+    '/novidades',
     '/code',
     '/design-system',
     '/studio',

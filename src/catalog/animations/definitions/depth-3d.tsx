@@ -15,6 +15,8 @@ import { PhotoCube } from '../interactive/PhotoCube'
 import { RingCarousel } from '../interactive/RingCarousel'
 import { TagSphere } from '../interactive/TagSphere'
 import { holoCardPort } from '../vanilla/holo-card'
+import { depthParallaxPort } from '../vanilla/depth-parallax'
+import { pageTurnPort } from '../vanilla/page-turn'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const buttonSource = lazySource(() => import('../interactive/Button3D.tsx?raw'))
@@ -182,6 +184,7 @@ export const depthParallax = defineAnimation({
     Component: DepthParallax,
     props: (p) => ({ depth: Number(p.depth), tilt: Number(p.tilt) }),
     stage: () => ({ className: '@3xl:w-[440px]' }),
+    vanilla: depthParallaxPort,
   }),
   reference: { label: 'Motion: useSpring', url: 'https://motion.dev/docs/react-use-spring' },
 })
@@ -211,6 +214,7 @@ export const pageTurn = defineAnimation({
     Component: PageTurn,
     props: (p) => ({ perspective: Number(p.perspective), shadow: Number(p.shadow), transition: transitionOf(p) }),
     stage: () => ({ className: '@3xl:w-[400px]' }),
+    vanilla: pageTurnPort,
   }),
   reference: { label: 'MDN: perspective', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/perspective' },
 })

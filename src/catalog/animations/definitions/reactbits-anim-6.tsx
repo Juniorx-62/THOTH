@@ -7,6 +7,7 @@ import { CardNav } from '../interactive/CardNav'
 import { cardNavPort } from '../vanilla/card-nav'
 import { InfiniteScroll } from '../interactive/InfiniteScroll'
 import { staggeredMenuPort } from '../vanilla/staggered-menu'
+import { infiniteScrollPort } from '../vanilla/infinite-scroll'
 
 /*
  * Third batch of interface effects inspired by the free React Bits
@@ -107,6 +108,7 @@ export const infiniteScroll = defineAnimation({
   ...fromFile({
     source: infiniteScrollSource,
     Component: InfiniteScroll,
+    vanilla: infiniteScrollPort,
     Frame: dashScene,
     stage: () => ({ className: 'w-full!' }),
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'down' ? ('down' as const) : ('up' as const), slowOnHover: Boolean(p.slowOnHover) }),

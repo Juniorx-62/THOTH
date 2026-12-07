@@ -14,6 +14,7 @@ import { OutlineLetters } from '../interactive/OutlineLetters'
 import { outlineLettersPort } from '../vanilla/outline-letters'
 import { VelocityMarquee } from '../interactive/VelocityMarquee'
 import { velocityMarqueePort } from '../vanilla/velocity-marquee'
+import { splitFlapPort } from '../vanilla/split-flap'
 import { CurvedText } from '../interactive/CurvedText'
 import { curvedTextPort } from '../vanilla/curved-text'
 import { TextTrail } from '../interactive/TextTrail'
@@ -370,6 +371,7 @@ export const splitFlap = defineAnimation({
       speed: Number(p.speed),
     }),
     paused: 'paused',
+    vanilla: splitFlapPort,
   }),
   reference: { label: 'React Bits: Split Flap Text', url: 'https://reactbits.dev/text-animations/split-flap-text' },
 })

@@ -5,6 +5,8 @@ import { fromFile } from '../source'
 import { printValue } from '../print'
 import { ContainerScroll, type ContainerScrollProps } from '../interactive/ContainerScroll'
 import { PathMarquee } from '../interactive/PathMarquee'
+import { containerScrollPort } from '../vanilla/container-scroll'
+import { pathMarqueePort } from '../vanilla/path-marquee'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const containerScrollSource = lazySource(() => import('../interactive/ContainerScroll.tsx?raw'))
@@ -191,6 +193,7 @@ export const containerScroll = defineAnimation({
   ...fromFile({
     source: containerScrollSource,
     Component: ContainerScroll,
+    vanilla: containerScrollPort,
     props: (p) => ({ tilt: Number(p.tilt), rise: Number(p.rise), lag: Number(p.delay) }),
     stage: () => ({
       title: (
@@ -277,6 +280,7 @@ export const pathMarquee = defineAnimation({
   ...fromFile({
     source: pathMarqueeSource,
     Component: PathMarquee,
+    vanilla: pathMarqueePort,
     props: (p) => ({
       speed: Number(p.speed),
       direction: p.direction === 'reverse' ? ('reverse' as const) : ('normal' as const),

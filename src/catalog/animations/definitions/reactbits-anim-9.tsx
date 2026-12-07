@@ -7,6 +7,7 @@ import { SpringSwitch } from '../interactive/SpringSwitch'
 import { maskRevealPort } from '../vanilla/mask-reveal'
 import { springSwitchPort } from '../vanilla/spring-switch'
 import { DynamicIsland } from '../interactive/DynamicIsland'
+import { dynamicIslandPort } from '../vanilla/dynamic-island'
 
 /*
  * Pieces made after the audit of the React Bits batch, to replace repeated
@@ -89,7 +90,8 @@ export const dynamicIsland = defineAnimation({
   ...fromFile({ source: dynamicIslandSource, Component: DynamicIsland,
     Frame: phoneScene,
     stage: () => ({ className: 'w-full! border-0! bg-transparent! p-0! gap-3!' }),
-    props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
+    props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }),
+    vanilla: dynamicIslandPort }),
 })
 
 export const afterAudit = [maskReveal, springSwitch, dynamicIsland]

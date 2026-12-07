@@ -16,6 +16,8 @@ import { ScrollReveal } from '../interactive/ScrollReveal'
 import { scrollRevealPort } from '../vanilla/scroll-reveal'
 import { ScrollProgress } from '../interactive/ScrollProgress'
 import type { AnimationParams } from '../../types'
+import { directionalPagePort } from '../vanilla/directional-page'
+import { sharedElementPort } from '../vanilla/shared-element'
 
 const ADDED = '2026-11-14T13:00:00Z'
 
@@ -204,6 +206,7 @@ export const slideFade = defineAnimation({
   ...fromFile({
     source: directionalPagesSource,
     Component: DirectionalPages,
+    vanilla: directionalPagePort,
     props: (p) => ({ distance: Number(p.distance), transition: pressTransition(p) }),
   }),
 })
@@ -224,6 +227,7 @@ export const sharedLayout = defineAnimation({
   ...fromFile({
     source: expandingCardsSource,
     Component: ExpandingCards,
+    vanilla: sharedElementPort,
     props: (p) => ({ transition: pressTransition(p) }),
   }),
 })

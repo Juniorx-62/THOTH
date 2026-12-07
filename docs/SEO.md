@@ -329,4 +329,5 @@ Não se aplica: o THOTH não é um negócio local nem atende uma região. Não f
 - **Rota nova:** chame uma função de `src/features/seo/page-heads.ts` no `head()` da rota (ou crie uma) e, se for indexável, inclua-a em `indexablePaths()` em `src/features/seo/sitemap.ts`.
 - **Antes de cada deploy:** `node scripts/check-seo.mjs` com o servidor rodando.
 - **Imagem de compartilhamento:** `node scripts/og-image.mjs` refaz `public/og/thoth.jpg`.
+- **Imagem de cada peça:** `npm run og:pieces` (com o servidor rodando) gera `public/og/<tipo>/<id>.jpg` com a prévia, o nome e o tipo da peça, e a lista `src/features/seo/og-images.json`, que `page-heads.ts` usa no `og:image`. Peça sem imagem fica com a do site. O teste `og-images.test.ts` confere a lista contra os arquivos e o catálogo.
 - **Domínio próprio:** defina `VITE_SITE_URL` na Vercel e faça um novo deploy.

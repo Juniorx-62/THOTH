@@ -2,6 +2,11 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-06
+### Imagem de compartilhamento por peça
+- Cada componente, item do Orthos UI, animação e modelo de tela tem a própria imagem de compartilhamento (1200 × 630), com a prévia, o nome em português e em inglês, o tipo e o endereço. Links colados no WhatsApp, LinkedIn, Slack ou X mostram a peça em vez da imagem geral do site. Gerada por `npm run og:pieces`; peça sem imagem continua com a do site.
+- **Peso:** a página inicial não baixa mais o catálogo de modelos de tela; o modelo da vitrine carrega quando o cartão se aproxima da tela.
+
 ## 2026-12-03
 ### Auditoria completa antes do deploy
 - **Erros:** `/animations/path-marquee` não quebra mais sem os parâmetros do palco (curva padrão). Sem rede, uma página nunca aberta leva ao início em vez de causar erro de hidratação.

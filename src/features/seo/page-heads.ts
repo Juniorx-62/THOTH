@@ -9,8 +9,9 @@
 import { catalogIndex, findAnimationMeta, findComponentMeta, findLayoutMeta } from '~/catalog/catalog-index'
 import { getGuide, guides } from '~/catalog/guides'
 import { getKitItem, kitItems } from '~/catalog/kit'
-import { breadcrumbLd, clip, collectionLd, pageHead, webAppLd, websiteLd, type Crumb } from '~/lib/seo'
-import { SITE_DESCRIPTION, SITE_NAME } from '~/lib/site'
+import { breadcrumbLd, clip, collectionLd, pageHead, webAppLd, websiteLd, type Crumb, type PageSeo } from '~/lib/seo'
+import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from '~/lib/site'
+import ogImages from './og-images.json'
 
 const HOME: Crumb = { name: 'Início', path: '/' }
 
@@ -41,11 +42,30 @@ function sectionHead(section: Crumb, title: string, description: string, items: 
   })
 }
 
-function itemHead(section: Crumb, item: Crumb, title: string, description: string) {
+/**
+ * The share image of one piece (public/og/<kind>/<id>.jpg, made by `npm run og:pieces`):
+ * the piece's own preview with its name. Pieces without one yet keep the site image.
+ */
+type PieceKind = keyof typeof ogImages
+const OG_LABEL: Record<PieceKind, string> = {
+  components: 'componente React',
+  kit: 'componente em HTML, CSS e JavaScript',
+  animations: 'animação',
+  layouts: 'modelo de tela',
+}
+const ogSets = Object.fromEntries(Object.entries(ogImages).map(([kind, ids]) => [kind, new Set(ids)])) as Record<PieceKind, Set<string>>
+
+export function pieceImage(kind: PieceKind, id: string, name: string): PageSeo['image'] {
+  if (!ogSets[kind].has(id)) return undefined
+  return { url: absoluteUrl(`/og/${kind}/${id}.jpg`), width: 1200, height: 630, alt: `Prévia de ${name}, ${OG_LABEL[kind]}, no ${SITE_NAME}` }
+}
+
+function itemHead(section: Crumb, item: Crumb, title: string, description: string, image?: PageSeo['image']) {
   return pageHead({
     title: withSite(title),
     description: clip(description),
     path: item.path,
+    image,
     jsonLd: [breadcrumbLd([HOME, section, item])],
   })
 }
@@ -114,6 +134,7 @@ export function componentHead(id: string | undefined) {
     { name: def.name, path: `/components/${def.id}` },
     fitTitle(`${label} em React`, `${def.name} em React`, def.name),
     `${def.description} Prévia ao vivo, variações e código em React com Tailwind CSS.`,
+    pieceImage('components', def.id, def.name),
   )
 }
 
@@ -125,6 +146,7 @@ export function kitItemHead(id: string | undefined) {
     { name: item.name, path: `/kit/${item.id}` },
     fitTitle(`${item.name} em HTML, CSS e JS · Orthos UI`, `${item.name} em HTML, CSS e JS`, `${item.name} · Orthos UI`, item.name),
     `${item.name} em HTML, CSS e JavaScript puro. ${item.description}`,
+    pieceImage('kit', item.id, item.name),
   )
 }
 
@@ -136,6 +158,7 @@ export function animationHead(id: string | undefined) {
     { name: def.name, path: `/animations/${def.id}` },
     fitTitle(`${def.name}: animação com código pronto`, `${def.name}: animação com código`, `${def.name} · Animações`, def.name),
     `${def.description} Veja ao vivo, ajuste duração e curva e copie o código.`,
+    pieceImage('animations', def.id, def.name),
   )
 }
 
@@ -147,6 +170,7 @@ export function layoutHead(id: string | undefined) {
     { name: def.name, path: `/layouts/${def.id}` },
     fitTitle(`${def.name}: modelo de tela em React`, `${def.name}: modelo de tela`, `${def.name} · Modelos de tela`, def.name),
     `${def.description} Tela completa em React, com prévia ao vivo e código para copiar.`,
+    pieceImage('layouts', def.id, def.name),
   )
 }
 

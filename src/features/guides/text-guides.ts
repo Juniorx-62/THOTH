@@ -34,7 +34,7 @@ export const textGuides: Record<string, GuideSection[]> = {
     {
       title: 'Como testar uma peça no THOTH',
       items: [
-        'Abra a página da peça e use a Área de testes para mudar propriedades e alternar variantes e estados.',
+        'Abra a página da peça e use a Área de testes para mudar propriedades e alternar variações e estados.',
         'Mude a largura da prévia para os tamanhos de celular, tablet e computador.',
         'Alterne o tema claro e escuro e confira o contraste do texto e do foco.',
         'Leia o código da aba "Código": é o arquivo real que você vai copiar, não uma ilustração.',

@@ -140,7 +140,7 @@ export function Areas() {
           unit="em React"
           to="/components"
           see={{ to: '/components/$componentId', params: { componentId: 'button' }, label: 'Ver o Botão' }}
-          text="Peças de interface em React, com o código-fonte e uma área para testar propriedades, variantes e estados."
+          text="Peças de interface em React, com o código-fonte e uma área para testar propriedades, variações e estados."
         >
           {/* The library's own Button, Input and Badge (not a drawing of them); inert inside the card. */}
           <span aria-hidden inert className="pointer-events-none mt-auto flex flex-col gap-3 rounded-xl border border-border bg-background-subtle p-4">

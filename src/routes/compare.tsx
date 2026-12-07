@@ -31,7 +31,7 @@ function ComparePage() {
     <Page>
       <PageHeader
         title="Comparar componentes"
-        description="Coloque duas ou três peças lado a lado, cada uma com as propriedades de partida, e abra a que servir melhor. Dá para comparar variantes do mesmo tipo (dois selecionáveis, três botões) ou peças que fazem coisas parecidas."
+        description="Coloque duas ou três peças lado a lado, cada uma com as propriedades de partida, e abra a que servir melhor. Dá para comparar variações do mesmo tipo (dois selecionáveis, três botões) ou peças que fazem coisas parecidas."
       />
       <div className="mb-6 flex flex-wrap items-center gap-3">
         {list.map((id) => (

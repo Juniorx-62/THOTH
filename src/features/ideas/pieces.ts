@@ -4,7 +4,7 @@ import { getKitItem } from '~/catalog/kit'
 import ogImages from '~/features/seo/og-images.json'
 
 const FOLDER: Record<IdeaKind, keyof typeof ogImages & string> = { component: 'components', kit: 'kit', animation: 'animations', layout: 'layouts' }
-export const KIND_LABEL: Record<IdeaKind, string> = { component: 'Componente', kit: 'HTML puro', animation: 'Animação', layout: 'Modelo de tela' }
+export const KIND_LABEL: Record<IdeaKind, string> = { component: 'Componente', kit: 'Orthos UI (HTML)', animation: 'Animação', layout: 'Modelo de tela' }
 
 /** Name, page and picture of one piece cited by "Ideias para…" (the picture is its share image). */
 export function ideaPiece(kind: IdeaKind, id: string) {

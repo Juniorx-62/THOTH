@@ -25,18 +25,35 @@ export const NEWS_KIND_LABEL: Record<NewsKind, string> = {
   layout: 'Modelo de tela',
 }
 
-/** Every piece with a date, newest first (same day: by kind, then name). */
-export function newsItems(): NewsItem[] {
-  const all: NewsItem[] = [
+function allNews(): NewsItem[] {
+  return [
     ...catalogIndex.components.map((c) => ({ kind: 'component' as const, id: c.id, name: c.name, description: c.description, addedAt: c.addedAt ?? '', path: `/components/${c.id}` })),
     ...kitItems.map((k) => ({ kind: 'kit' as const, id: k.id, name: k.name, description: k.description, addedAt: k.addedAt ?? '', path: `/kit/${k.id}` })),
     ...catalogIndex.animations.map((a) => ({ kind: 'animation' as const, id: a.id, name: a.name, description: a.description, addedAt: a.addedAt ?? '', path: `/animations/${a.id}` })),
     ...catalogIndex.layouts.map((l) => ({ kind: 'layout' as const, id: l.id, name: l.name, description: l.description, addedAt: l.addedAt ?? '', path: `/layouts/${l.id}` })),
   ]
-  const order: NewsKind[] = ['component', 'kit', 'animation', 'layout']
-  return all
-    .filter((i) => !Number.isNaN(Date.parse(i.addedAt)))
-    .sort((a, b) => b.addedAt.slice(0, 10).localeCompare(a.addedAt.slice(0, 10)) || order.indexOf(a.kind) - order.indexOf(b.kind) || a.name.localeCompare(b.name, 'pt-BR'))
+}
+
+const ORDER: NewsKind[] = ['component', 'kit', 'animation', 'layout']
+const dated = (i: NewsItem) => !Number.isNaN(Date.parse(i.addedAt))
+const byKindThenName = (a: NewsItem, b: NewsItem) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.name.localeCompare(b.name, 'pt-BR')
+
+/** Every piece with a date, newest first (same day: by kind, then name). */
+export function newsItems(): NewsItem[] {
+  return allNews()
+    .filter(dated)
+    .sort((a, b) => b.addedAt.slice(0, 10).localeCompare(a.addedAt.slice(0, 10)) || byKindThenName(a, b))
+}
+
+/**
+ * Pieces with no `addedAt` (they came before the dates were kept, or from an import that has none): /novidades
+ * lists them at the end, by kind and name, instead of dropping them. The RSS feed keeps only dated pieces.
+ */
+export function undatedNewsItems(): NewsItem[] {
+  return allNews()
+    .filter((i) => !dated(i))
+    .map((i) => ({ ...i, addedAt: '' }))
+    .sort(byKindThenName)
 }
 
 const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

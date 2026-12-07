@@ -77,6 +77,7 @@ const options = {
   boost: ${Number(p.boost ?? 4)}, // quanto uma rolagem rápida acelera
   spring: { stiffness: 400, damping: 50, mass: 1 }, // suaviza a velocidade da rolagem
 }
+const STEP = 1 / 120 // passo da mola, em segundos
 
 function velocityMarquee(box, opts = options) {
   const strips = [...box.querySelectorAll('.velocity-marquee__strip')]
@@ -97,8 +98,12 @@ function velocityMarquee(box, opts = options) {
     const raw = (box.scrollTop - lastTop) / dt
     lastTop = box.scrollTop
     const { stiffness, damping, mass } = opts.spring
-    springVel += ((-stiffness * (velocity - raw) - damping * springVel) / mass) * dt
-    velocity += springVel * dt
+    // Subpassos fixos de 1/120 s: um passo único de até 0,05 s diverge com esta mola (damping·dt > 2).
+    for (let left = dt; left > 1e-9; left -= STEP) {
+      const h = Math.min(STEP, left)
+      springVel += ((-stiffness * (velocity - raw) - damping * springVel) / mass) * h
+      velocity += springVel * h
+    }
     // -1000 px/s vira -boost; 1000 px/s vira +boost (sem limite, como no React).
     const f = (velocity / 1000) * opts.boost
     for (const row of rows) {

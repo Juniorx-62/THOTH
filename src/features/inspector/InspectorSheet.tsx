@@ -16,7 +16,7 @@ import { useInspectorState } from './use-inspector'
  * On narrow screens the "Elemento" panel is a bottom sheet that does not block
  * the page: the preview stays visible and tappable above it. A spacer with the
  * sheet's height keeps the end of the page reachable. It opens when an element
- * is picked and closes with Esc (see InspectorPanel).
+ * is picked and closes with Esc (useInspectorEscape, in InspectorPanel).
  */
 export function InspectorSheet({ controller, componentName }: { controller: InspectorController; componentName?: string }) {
   const state = useInspectorState(controller)

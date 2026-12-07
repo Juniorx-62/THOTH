@@ -52,7 +52,7 @@ function ComparePage() {
       </div>
       {list.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border-strong p-8 text-center text-sm text-fg-muted">
-          Escolha uma peça acima. Em cada página de componente também há o botão <strong className="text-fg">Comparar</strong>.
+          Escolha uma peça acima. Na página de cada componente, o menu <strong className="text-fg">…</strong> também tem o item <strong className="text-fg">Comparar com outras peças</strong>.
         </p>
       ) : (
         <div className="grid gap-4 @container" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${list.length === 1 ? '28rem' : '18rem'}), 1fr))` }}>
@@ -78,7 +78,12 @@ function loadTable(ids: string[]) {
   const key = ids.join(',')
   let p = tableData.get(key)
   if (!p) {
-    p = Promise.all([Promise.all(ids.map(loadComponent)), loadReport()])
+    // A failed load leaves the cache, so the next render (or a retry) tries again instead of reusing the error.
+    const next: Promise<[Array<Awaited<ReturnType<typeof loadComponent>>>, ValidationReport]> = Promise.all([Promise.all(ids.map(loadComponent)), loadReport()]).catch((err: unknown) => {
+      if (tableData.get(key) === next) tableData.delete(key)
+      throw err
+    })
+    p = next
     tableData.set(key, p)
   }
   return p

@@ -32,7 +32,8 @@ export type TestAction = { hint: string } & ({ to: string; params?: Record<strin
 /**
  * A mesma barra de ações em toda página de peça (componente React, Orthos UI, animação e modelo de tela), com os
  * mesmos nomes e na mesma ordem: "Pegar o código" (vai ao painel de código), "Copiar para IA" (o prompt curto),
- * "Testar" (onde dá para mexer na peça), favoritar e o menu "…" (prompt completo, bancada, comparar, reportar).
+ * "Testar" (onde dá para mexer na peça), favoritar e o menu "…" (prompt completo, Markdown e, conforme o tipo, shadcn,
+ * bancada e comparar, além de reportar).
  * Quem aprende um tipo de peça já sabe usar os outros.
  */
 export function PieceActions({
@@ -125,6 +126,11 @@ export function PieceActions({
     { label: 'Reportar problema', icon: <HugeiconsIcon icon={Alert02Icon} aria-hidden />, onSelect: () => window.open(reportUrl(kind, id, name), '_blank', 'noopener,noreferrer') },
   ]
 
+  // The "…" tooltip names what is really in the menu (bench and compare only exist for React components).
+  const menuTitle = `Mais ações: ${items
+    .flatMap((e) => (e.type !== 'separator' && e.type !== 'label' ? [e.label.charAt(0).toLowerCase() + e.label.slice(1)] : []))
+    .join(', ')}`
+
   const testContent: ReactNode = (
     <>
       <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-4" aria-hidden />
@@ -162,7 +168,7 @@ export function PieceActions({
         ))}
       <FavoriteButton kind={favoriteKind} id={id} name={name} hotkey />
       <DropdownMenu align="end" items={items}>
-        <Button variant="ghost" size="icon" aria-label={`Mais ações para ${name}`} title="Mais ações: prompt completo, bancada, comparar, reportar problema">
+        <Button variant="ghost" size="icon" aria-label={`Mais ações para ${name}`} title={menuTitle}>
           <HugeiconsIcon icon={MoreHorizontalIcon} aria-hidden />
         </Button>
       </DropdownMenu>

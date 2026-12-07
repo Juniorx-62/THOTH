@@ -64,9 +64,23 @@ function LayoutDetail() {
   const segmentSets = useMemo(() => segmentTokenSets(), [])
   const brandSets = [...allTokenSets(tokenData), ...segmentSets]
   const brand = segmentSets.find((x) => x.id === brandId) ?? getTokenSet(tokenData, brandId)
+  // Safari on the iPhone has no Fullscreen API for elements, and the browser may also refuse it: then the
+  // preview is brought into view and focused instead, so the button still does something useful.
   const fullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void stage.current?.requestFullscreen?.()
+    const el = stage.current
+    if (!el) return
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {})
+      return
+    }
+    const showInPage = () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      // Focus first: focusing during a smooth scroll stops it halfway.
+      el.focus({ preventScroll: true })
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
+    if (typeof el.requestFullscreen !== 'function' || document.fullscreenEnabled === false) showInPage()
+    else el.requestFullscreen().catch(showInPage)
   }
   // Loaded once for both the code panel and the list of library parts.
   const sources = useSources(def.files)
@@ -133,7 +147,7 @@ function LayoutDetail() {
           {viewport ? `${viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · ` : ''}dados de exemplo
         </span>
       </PreviewToolbar>
-      <div ref={stage} className={cn('rounded-xl border border-border p-2 sm:p-6', bgClass[previewBackground])}>
+      <div ref={stage} tabIndex={-1} aria-label={`Prévia: ${def.name}`} role="region" className={cn('scroll-mt-4 rounded-xl border border-border p-2 focus-visible:outline-2 focus-visible:outline-ring sm:p-6', bgClass[previewBackground])}>
         {def.inline ? (
           <LayoutOnPage Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} vars={brandVars} />
         ) : viewport ? (

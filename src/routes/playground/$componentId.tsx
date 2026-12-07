@@ -12,7 +12,7 @@ import { sameProps, TestAreaModes } from '~/features/code-playground/TestAreaMod
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 // Direct imports (not the feature index): the route definition stays light and
 // the panel code loads with the page chunk.
-import { InspectorPanel } from '~/features/inspector/InspectorPanel'
+import { InspectorPanel, useInspectorEscape } from '~/features/inspector/InspectorPanel'
 import { InspectorSheet } from '~/features/inspector/InspectorSheet'
 import { useInspecting, useInspectorController } from '~/features/inspector/use-inspector'
 import { parseFrameSize, type FrameSize } from '~/features/inspector/ViewportResizer'
@@ -71,6 +71,8 @@ function Playground() {
   const [frame, setFrame] = useState<FrameSize | null>(() => parseFrameSize(search.w, search.h))
   const inspector = useInspectorController()
   const inspecting = useInspecting(inspector)
+  // Esc lives at page level: it must work whichever side tab is open.
+  useInspectorEscape(inspector)
   // Two columns only when the content area itself is wide enough (Tailwind @4xl
   // = 56rem). Keyed to the container, not the viewport, so an expanded sidebar
   // at 1024–1279px no longer squeezes the preview and code into ~420px.

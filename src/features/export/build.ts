@@ -109,7 +109,9 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
   const extra = exampleEntries(example, new Set(graph0.files.map((f) => baseName(f.path))))
   const graph = extra.length ? await collectModules([...entries, ...extra]) : graph0
   const index = basenameIndex(graph.files)
-  const packages = [...new Set([...graph.packages.map((p) => p.name), ...packagesOf(example).map((p) => p.name)])].filter((p) => p !== 'react' && p !== 'react-dom')
+  // The usage snippet follows the props chosen on the page (an icon brings @hugeicons/react): its packages count too.
+  const usage = def.usage(props)
+  const packages = [...new Set([...graph.packages.map((p) => p.name), ...packagesOf(example).map((p) => p.name), ...packagesOf(usage).map((p) => p.name)])].filter((p) => p !== 'react' && p !== 'react-dom')
   const assets = publicAssets([...new Set([...graph.assets, ...assetUrls(example)])])
   const slug = `component-${def.id}`
   const portability: Portability = graph.missing.length ? 'not-portable' : assets.length ? 'adaptable' : 'portable-deps'
@@ -118,7 +120,7 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
     stack: 'React 19 · TypeScript · Tailwind CSS 4',
     relation: 'native',
     files: [
-      { path: 'src/usage.tsx', label: 'Como usar', role: 'example', code: rewriteFlatImports(def.usage(props), index), zip: false },
+      { path: 'src/usage.tsx', label: 'Como usar', role: 'example', code: rewriteFlatImports(usage, index), zip: false },
       ...graph.files.map((f): ExportFile => ({ path: `src/${f.path}`, role: 'source', code: f.source })),
       { path: `src/${THEME_FILE}`, role: 'style', code: themeCss() },
       { path: 'src/App.tsx', label: 'Exemplo (App.tsx)', role: 'example', code: rewriteFlatImports(example, index) },
@@ -131,7 +133,7 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
       ...(packages.length ? [`Instale os pacotes: npm install ${packages.join(' ')}`] : []),
       'Tenha o Tailwind CSS 4 no projeto e, no CSS de entrada, importe o tema depois dele: @import "tailwindcss"; @import "./thoth-theme.css";',
       `Copie os arquivos mantendo as pastas (${graph.files.map((f) => f.path).join(', ')}): os imports entre eles são relativos.`,
-      'Use como em “Como usar” ou no exemplo App.tsx. O .zip traz o projeto pronto: npm install e npm run dev.',
+      'Importe pelo caminho a partir de src/ e use como em “Como usar” ou no exemplo App.tsx. O .zip traz o projeto pronto: npm install e npm run dev.',
       ...(assets.length ? ['As fotos do exemplo vêm no .zip (pasta public/): troque pelas suas.'] : []),
     ],
     portability,

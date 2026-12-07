@@ -16,6 +16,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { SectionHeader } from '~/components/app/PageHeader'
 import { Badge, Button, CopyButton, Skeleton } from '~/components/ui'
+import { useSetting } from '~/data/stores/settings'
 import { cn } from '~/lib/utils'
 import { CHECK_LABEL, CHECK_ORDER, STATUS_LABEL, type FormatValidation } from './report'
 import { PortabilityBadge } from './ExportPanel'
@@ -133,8 +134,9 @@ function LiveCheck({ impl }: { impl: ExportImplementation }) {
  * two columns and the steps sit beside the validation, so neither side is left
  * empty; in a narrow column or on a phone it reads top to bottom.
  */
-export function ExportDetails({ state }: { state: ExportState }) {
+export function ExportDetails({ state, stepsHref }: { state: ExportState; /** Where the page's own step-by-step is (components in React): one list per page, not two. */ stepsHref?: string }) {
   const impl = state.bundle?.[state.tech]
+  const explain = useSetting('explanations')
   const v = state.validation
   const when = v?.validatedAt ?? state.report?.generatedAt
   const date = when ? new Date(when).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : null
@@ -152,13 +154,15 @@ export function ExportDetails({ state }: { state: ExportState }) {
       ) : (
         <div className="flex flex-col gap-6">
           {/* The beginner's way in: whoever lands here without a project, or building with an AI, finds the path. */}
-          <p className="text-sm text-fg-muted">
-            Primeira vez levando uma peça para um projeto?{' '}
-            <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} className="text-primary-emphasis underline underline-offset-2">
-              Veja o passo a passo
-            </Link>{' '}
-            para site em HTML, projeto em React ou para começar do zero, com o .zip pronto para rodar ou com uma IA.
-          </p>
+          {explain && (
+            <p className="text-sm text-fg-muted">
+              Primeira vez levando uma peça para um projeto?{' '}
+              <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} className="text-primary-emphasis underline underline-offset-2">
+                Veja o passo a passo
+              </Link>{' '}
+              para site em HTML, projeto em React ou para começar do zero, com o .zip pronto para rodar ou com uma IA.
+            </p>
+          )}
           {impl.equivalence && <p className="rounded-lg border border-border bg-background-subtle px-3 py-2.5 text-sm text-fg-muted">{impl.equivalence}</p>}
 
           <div className="flex flex-col gap-2">
@@ -181,11 +185,21 @@ export function ExportDetails({ state }: { state: ExportState }) {
             <div className="flex min-w-0 flex-col gap-6">
               <div className="flex flex-col gap-2">
                 <h3 className="inscription text-fg-subtle">Passo a passo</h3>
-                <ol className="flex min-w-0 list-decimal flex-col gap-1.5 pl-5 text-sm [overflow-wrap:anywhere] text-fg-muted marker:text-fg-subtle">
-                  {impl.steps.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ol>
+                {stepsHref && state.tech === 'react' ? (
+                  <p className="text-sm text-fg-muted">
+                    Instalar, copiar mantendo as pastas, importar e usar, com o código de cada passo:{' '}
+                    <a href={stepsHref} className="text-primary-emphasis underline underline-offset-2">
+                      veja o Passo a passo
+                    </a>
+                    .
+                  </p>
+                ) : (
+                  <ol className="flex min-w-0 list-decimal flex-col gap-1.5 pl-5 text-sm [overflow-wrap:anywhere] text-fg-muted marker:text-fg-subtle">
+                    {impl.steps.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ol>
+                )}
               </div>
 
               {impl.notes.length > 0 && (

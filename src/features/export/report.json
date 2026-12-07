@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T02:48:20.543Z",
+ "generatedAt": "2026-12-07T05:11:53.766Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -3383,7 +3383,7 @@
      },
      "deps": {
       "ok": true,
-      "detail": "react, react-dom"
+      "detail": "@hugeicons/core-free-icons, @hugeicons/react, react, react-dom"
      },
      "classes": {
       "ok": true,
@@ -3416,8 +3416,8 @@
      }
     },
     "issues": [],
-    "hash": "01ba6eb476bed8",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "06a854aaae48cb",
+    "validatedAt": "2026-12-07T05:11:53.766Z"
    },
    "html": {
     "status": "pass",
@@ -4724,8 +4724,8 @@
      }
     },
     "issues": [],
-    "hash": "0b91b711b0ae83",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "19e195a7ca4794",
+    "validatedAt": "2026-12-07T05:11:53.766Z"
    }
   },
   "component:data-list": {
@@ -4874,8 +4874,8 @@
      }
     },
     "issues": [],
-    "hash": "1bb518117f089b",
-    "validatedAt": "2026-12-02T00:36:35.056Z"
+    "hash": "0f02de944e9741",
+    "validatedAt": "2026-12-07T05:11:53.766Z"
    }
   },
   "component:kanban": {

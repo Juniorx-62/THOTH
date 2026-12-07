@@ -13,6 +13,7 @@ export const defaultSettings: Settings = {
   autoRunCode: true,
   exportTech: null,
   inspirationView: 'grid',
+  explanations: true,
 }
 
 export const settingsStore = createPersistentStore<Settings>({
@@ -34,7 +35,7 @@ const oneOf = <T,>(v: unknown, allowed: readonly T[], fallback: T): T => (allowe
 /** Each saved setting keeps its value only if it is one this version knows; otherwise the default. */
 function sanitizeSettings(raw: Record<string, unknown>): Settings {
   const d = defaultSettings
-  const bool = (k: 'codeWrap' | 'previewOutline' | 'sidebarCollapsed' | 'autoRunCode') => (typeof raw[k] === 'boolean' ? (raw[k] as boolean) : d[k])
+  const bool = (k: 'codeWrap' | 'previewOutline' | 'sidebarCollapsed' | 'autoRunCode' | 'explanations') => (typeof raw[k] === 'boolean' ? (raw[k] as boolean) : d[k])
   return {
     theme: oneOf(raw.theme, ['dark', 'light', 'system'], d.theme),
     motion: oneOf(raw.motion, ['system', 'reduce', 'full'], d.motion),
@@ -46,6 +47,7 @@ function sanitizeSettings(raw: Record<string, unknown>): Settings {
     autoRunCode: bool('autoRunCode'),
     exportTech: oneOf(raw.exportTech, ['react', 'html', null], d.exportTech),
     inspirationView: oneOf(raw.inspirationView, ['grid', 'list'], d.inspirationView),
+    explanations: bool('explanations'),
   }
 }
 

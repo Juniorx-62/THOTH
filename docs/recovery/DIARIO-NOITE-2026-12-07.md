@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-07 02:08 (-03:00), execução agendada das 02:00
+ultimo_batimento: 2026-12-07 02:14 (-03:00), execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -31,9 +31,9 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 ## Pendências para a execução das 02:00 (numeração do laudo de experiência)
 - [x] 1. Barra de ações igual em todas as páginas de peça. `2b60b51` (`PieceActions`). Verificado no navegador: botões em /components/button, /kit/dialog, /animations/fade-up (Testar foca o painel Ajustes) e /layouts/auth-screens; menu "…" abre; console sem erros.
 - [x] 2. Prompt curto como padrão. `2b60b51`. Resumo sem código com o tamanho do completo (auth-screens 122 mil → 3,7 mil). Verificado: `check-prompts` nos 1470 prompts (completo e resumo), cópia real no navegador com a área de transferência simulada e a aba Resumo/Completo.
-- [ ] 3. Restante: "Comece aqui" na página inicial.
-- [ ] 4. Passo a passo único e coerente no componente (caminhos iguais aos de "Como usar", instalar @hugeicons/react).
-- [ ] 5. Dica nos selos e preferência para recolher as explicações.
+- [x] 3. "Comece aqui" na página inicial. `3c09a8a`. Verificado no navegador: link em / leva a /guides/use-in-project#g-start e a seção aparece no topo.
+- [x] 4. Passo a passo único no componente. Ver o commit "fix(componentes): passo a passo único". Verificado no navegador em /components/button (npm install com @hugeicons/react, caminhos ./components/button/Button) e `check-exports --stale` nos 3 componentes cuja instalação mudou (context-menu, action-bar, tree-view: passaram).
+- [x] 5. Selos explicados e preferência "Mostrar as explicações para quem está começando" (mesmo commit). Verificado no navegador: frase sob os selos; desligada em Configurações, some a frase e o link de primeira vez; religada depois. Teste novo em audit-f9.
 - [ ] 6. Comparar com tabela de dados.
 - [ ] 9. Painel "Ajustes" em 800 px e Esc; abas de arquivo em 390 px; atalho para copiar.
 - [ ] Investigar: o console acumula "Uncaught (in promise) AbortError: Transition was skipped" (View Transitions) ao navegar rápido entre páginas no servidor de desenvolvimento. Ver se é promessa sem tratamento no app e tratar.

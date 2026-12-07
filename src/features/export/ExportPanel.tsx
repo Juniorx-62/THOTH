@@ -15,6 +15,7 @@ import {
 import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
 import { Badge, Button, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
 import { cn, copyText, downloadFile } from '~/lib/utils'
+import { useSetting } from '~/data/stores/settings'
 import { STATUS_LABEL } from './report'
 import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability } from './types'
 import type { ExportState } from './use-export'
@@ -81,6 +82,19 @@ export function PortabilityBadge({ value }: { value: Portability }) {
   )
 }
 
+/** The two badges in words, for whoever doesn't know them yet (Configurações › "Mostrar as explicações"). */
+function badgeExplanation(portability: Portability, state: ExportState) {
+  const v = state.validation
+  const validation = !v
+    ? 'Ainda não passou pelo teste automático fora do THOTH.'
+    : state.freshness === 'stale'
+      ? 'O código mudou depois do último teste automático fora do THOTH; o resultado anterior pode não valer mais.'
+      : v.status === 'fail'
+        ? 'O teste automático fora do THOTH achou problemas: veja em “Usar em outro projeto”.'
+        : 'Testado fora do THOTH, num projeto limpo, só com estes arquivos.'
+  return `${PORTABILITY_LABEL[portability]}: ${PORTABILITY_HELP[portability].charAt(0).toLowerCase()}${PORTABILITY_HELP[portability].slice(1)} ${validation}`
+}
+
 export function ValidationBadge({ state, href = '#usar-fora' }: { state: ExportState; href?: string }) {
   const v = state.validation
   const when = v?.validatedAt ?? state.report?.generatedAt
@@ -131,6 +145,7 @@ export function ExportPanel({
   const { bundle, error, tech, view } = state
   const impl = bundle?.[tech]
   const tab = view === 'markdown' ? 'markdown' : tech
+  const explain = useSetting('explanations')
 
   return (
     <div id="codigo" className={cn('flex min-w-0 scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
@@ -159,6 +174,7 @@ export function ExportPanel({
           <span className="mr-auto min-w-0 truncate font-mono text-2xs text-fg-subtle">{impl.stack}</span>
           <PortabilityBadge value={impl.portability} />
           <ValidationBadge state={state} href={detailsHref} />
+          {explain && <p className="w-full text-2xs text-pretty text-fg-subtle">{badgeExplanation(impl.portability, state)}</p>}
         </div>
       )}
 

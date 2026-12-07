@@ -147,6 +147,13 @@ function SettingsPage() {
           labelPosition="start"
         />
         <Switch checked={settings.sidebarCollapsed} onCheckedChange={(v) => updateSettings({ sidebarCollapsed: v })} label="Recolher o menu lateral" description="Atalho: [" labelPosition="start" />
+        <Switch
+          checked={settings.explanations}
+          onCheckedChange={(v) => updateSettings({ explanations: v })}
+          label="Mostrar as explicações para quem está começando"
+          description="O que quer dizer cada selo do painel de código e o link para o guia de primeira vez. Desligue se já conhece; as dicas ao passar o mouse continuam."
+          labelPosition="start"
+        />
       </Section>
 
       <Section title="Dados" description="Tudo o que você cria no THOTH fica guardado neste navegador. Para levar seus dados a outro navegador ou computador, exporte uma cópia de segurança.">

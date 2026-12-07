@@ -221,12 +221,12 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
       </div>
 
       <div className="mt-12">
-        <PieceTutorial def={def} props={state.props} />
+        <PieceTutorial def={def} props={state.props} exp={exp} />
       </div>
 
       {/* The longest part of the page takes the whole width and lays itself out in columns. */}
       <div className="mt-12">
-        <ExportDetails state={exp} />
+        <ExportDetails state={exp} stepsHref="#passo-a-passo" />
       </div>
 
       {siblings.length > 1 && category && (

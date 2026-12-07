@@ -7,6 +7,7 @@ import { MagicBento } from '../interactive/MagicBento'
 import { GooeyNav } from '../interactive/GooeyNav'
 import { FlowingMenu } from '../interactive/FlowingMenu'
 import { Folder } from '../interactive/Folder'
+import { folderPort } from '../vanilla/folder'
 
 /*
  * Interface effects inspired by the free React Bits "Components" section
@@ -136,7 +137,8 @@ export const folder = defineAnimation({
   },
   ...fromFile({ source: folderSource, Component: Folder,
     Frame: filesScene,
-    props: (p) => ({ sheets: Number(p.sheets), open: Number(p.open) }) }),
+    props: (p) => ({ sheets: Number(p.sheets), open: Number(p.open) }),
+    vanilla: folderPort }),
   reference: { label: 'React Bits: Folder', url: 'https://reactbits.dev/components/folder' },
 })
 

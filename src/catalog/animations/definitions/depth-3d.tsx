@@ -7,6 +7,8 @@ import { fromFile } from '../source'
 import { Button3D, type Button3DProps } from '../interactive/Button3D'
 import { DepthParallax } from '../interactive/DepthParallax'
 import { FanCards } from '../interactive/FanCards'
+import { button3dPort } from '../vanilla/button-3d'
+import { fanCardsPort } from '../vanilla/fan-cards'
 import { HoloCard } from '../interactive/HoloCard'
 import { PageTurn } from '../interactive/PageTurn'
 import { PhotoCube } from '../interactive/PhotoCube'
@@ -263,6 +265,7 @@ export const fanCards = defineAnimation({
     source: fanSource,
     Component: FanCards,
     props: (p) => ({ spread: Number(p.spread), lift: Number(p.lift), twist: Number(p.twist), transition: transitionOf(p) }),
+    vanilla: fanCardsPort,
   }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })
@@ -311,6 +314,7 @@ export const button3d = defineAnimation({
       transition: transitionOf(p),
     }),
     Frame: CartFrame,
+    vanilla: button3dPort,
   }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })

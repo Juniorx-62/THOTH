@@ -15,6 +15,7 @@ import { outlineLettersPort } from '../vanilla/outline-letters'
 import { VelocityMarquee } from '../interactive/VelocityMarquee'
 import { velocityMarqueePort } from '../vanilla/velocity-marquee'
 import { CurvedText } from '../interactive/CurvedText'
+import { curvedTextPort } from '../vanilla/curved-text'
 import { TextTrail } from '../interactive/TextTrail'
 import { LetterShuffle } from '../interactive/LetterShuffle'
 import { letterShufflePort } from '../vanilla/letter-shuffle'
@@ -622,6 +623,7 @@ export const curvedText = defineAnimation({
       hoverSpeed: Number(p.hoverSpeed),
     }),
     paused: 'paused',
+    vanilla: curvedTextPort,
   }),
   reference: { label: 'React Bits: Curved Loop e Text Loop', url: 'https://reactbits.dev/text-animations/curved-loop' },
 })

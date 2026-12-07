@@ -11,6 +11,13 @@ import { HoldToConfirm } from '../interactive/HoldToConfirm'
 import { NumberRoll, digitCount, formatNumber } from '../interactive/NumberRoll'
 import { ScrollTextReveal } from '../interactive/ScrollTextReveal'
 import { StatefulButton } from '../interactive/StatefulButton'
+import { animatedBeamPort } from '../vanilla/animated-beam'
+import { cardStackPort } from '../vanilla/card-stack'
+import { highlighterDrawPort } from '../vanilla/highlighter-draw'
+import { holdToConfirmPort } from '../vanilla/hold-to-confirm'
+import { numberRollPort } from '../vanilla/number-roll'
+import { scrollTextRevealPort } from '../vanilla/scroll-text-reveal'
+import { statefulButtonPort } from '../vanilla/stateful-button'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const beamSource = lazySource(() => import('../interactive/AnimatedBeam.tsx?raw'))
@@ -65,6 +72,7 @@ export const animatedBeam = defineAnimation({
     Component: AnimatedBeam,
     props: (p) => ({ color: String(p.color), curve: Number(p.curve), duration: p.duration / 1000, delay: p.delay / 1000, ease: ease(p) }),
     paused: 'paused',
+    vanilla: animatedBeamPort,
   }),
   reference: { label: 'Motion: animação de SVG', url: 'https://motion.dev/docs/react-svg-animation' },
 })
@@ -96,6 +104,7 @@ export const highlighterDraw = defineAnimation({
     Component: Highlighter,
     props: (p) => ({ text: String(p.text), color: String(p.color), transition: transition(p), stagger: Number(p.stagger) / 1000 }),
     paused: 'paused',
+    vanilla: highlighterDrawPort,
   }), (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, markCount(String(p.text)) - 1), 900),
   reference: { label: 'MDN: box-decoration-break', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/box-decoration-break' },
 })
@@ -131,6 +140,7 @@ export const scrollTextReveal = defineAnimation({
     props: (p) => ({ text: String(p.text), dim: Number(p.dim), blur: Number(p.blur), duration: p.duration, delay: p.delay, easing: cssEasing(p.easing) }),
     // The preview starts a third of the way in, so its resting frame already shows the effect.
     stage: () => ({ start: 0.3 }),
+    vanilla: scrollTextRevealPort,
   }),
   reference: { label: 'Motion: useScroll', url: 'https://motion.dev/docs/react-use-scroll' },
 })
@@ -158,6 +168,7 @@ export const cardStack = defineAnimation({
     source: cardStackSource,
     Component: CardStack,
     props: (p) => ({ gap: Number(p.gap), shrink: Number(p.shrink), transition: transition(p) }),
+    vanilla: cardStackPort,
   }),
   reference: { label: 'Motion: transições', url: 'https://motion.dev/docs/react-transitions' },
 })
@@ -184,6 +195,7 @@ export const statefulButton = defineAnimation({
     source: statefulSource,
     Component: StatefulButton,
     props: (p) => ({ wait: Number(p.wait), transition: transition(p) }),
+    vanilla: statefulButtonPort,
   }),
   reference: { label: 'Motion: AnimatePresence', url: 'https://motion.dev/docs/react-animate-presence' },
 })
@@ -209,6 +221,7 @@ export const holdToConfirm = defineAnimation({
     source: holdSource,
     Component: HoldToConfirm,
     props: (p) => ({ hold: Number(p.hold), delay: p.delay, tone: String(p.tone) }),
+    vanilla: holdToConfirmPort,
   }),
   reference: { label: 'Motion: valores animáveis', url: 'https://motion.dev/docs/react-motion-value' },
 })
@@ -254,6 +267,7 @@ export const numberRoll = defineAnimation({
       ease: ease(p),
     }),
     paused: 'paused',
+    vanilla: numberRollPort,
   }), (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, digitCount(formatRoll(p)) - 1), 900),
   reference: { label: 'MDN: Intl.NumberFormat', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat' },
 })

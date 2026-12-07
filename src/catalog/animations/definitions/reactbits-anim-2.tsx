@@ -4,6 +4,7 @@ import { lazySource } from './code-defaults'
 import { FILL, FILL_BARE, ProductInfo, proofScene, shopScene } from './pages'
 import { TargetCursor } from '../interactive/TargetCursor'
 import { LogoLoop } from '../interactive/LogoLoop'
+import { logoLoopPort } from '../vanilla/logo-loop'
 
 /*
  * Second batch of effects inspired by the free React Bits catalogue
@@ -156,6 +157,7 @@ export const logoLoop = defineAnimation({
     Frame: proofScene,
     stage: () => ({ className: FILL }),
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'right' ? ('right' as const) : ('left' as const), slowOnHover: Boolean(p.slowOnHover) }),
+    vanilla: logoLoopPort,
     paused: 'paused',
   }),
   reference: { label: 'React Bits: Logo Loop', url: 'https://reactbits.dev/animations/logo-loop' },

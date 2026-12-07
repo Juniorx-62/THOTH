@@ -2,6 +2,7 @@ import { defineAnimation } from '../../define'
 import { fromCss, fromFile } from '../source'
 import { lazySource } from './code-defaults'
 import { FlickeringGrid } from '../interactive/FlickeringGrid'
+import { flickeringGridPort } from '../vanilla/flickering-grid'
 
 /*
  * Ambient motion — continuous, decorative backgrounds and strips (marquee,
@@ -135,6 +136,7 @@ export const flickeringGrid = defineAnimation({
     source: flickeringSource,
     Component: FlickeringGrid,
     props: (p) => ({ square: Number(p.square), gap: Number(p.gap), chance: Number(p.chance) }),
+    vanilla: flickeringGridPort,
     paused: 'paused',
   }),
 })

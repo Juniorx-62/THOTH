@@ -4,6 +4,8 @@ import { lazySource } from './code-defaults'
 import { FILL_BARE, phoneScene, settingsScene } from './pages'
 import { MaskReveal } from '../interactive/MaskReveal'
 import { SpringSwitch } from '../interactive/SpringSwitch'
+import { maskRevealPort } from '../vanilla/mask-reveal'
+import { springSwitchPort } from '../vanilla/spring-switch'
 import { DynamicIsland } from '../interactive/DynamicIsland'
 
 /*
@@ -34,7 +36,7 @@ export const maskReveal = defineAnimation({
     radius: { type: 'number', label: 'Tamanho da lente', min: 40, max: 160, step: 5, unit: 'px' },
     follow: { type: 'number', label: 'Quanto ela acompanha', min: 0.04, max: 0.4, step: 0.01 },
   },
-  ...fromFile({ source: maskRevealSource, Component: MaskReveal, props: (p) => ({ radius: Number(p.radius), follow: Number(p.follow) }) }),
+  ...fromFile({ source: maskRevealSource, Component: MaskReveal, props: (p) => ({ radius: Number(p.radius), follow: Number(p.follow) }), vanilla: maskRevealPort }),
 })
 
 const springSwitchSource = lazySource(() => import('../interactive/SpringSwitch.tsx?raw'))
@@ -60,7 +62,8 @@ export const springSwitch = defineAnimation({
   ...fromFile({ source: springSwitchSource, Component: SpringSwitch,
     Frame: settingsScene,
     stage: () => ({ className: FILL_BARE }),
-    props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }) }),
+    props: (p) => ({ stiffness: Number(p.stiffness), damping: Number(p.damping) }),
+    vanilla: springSwitchPort }),
 })
 
 const dynamicIslandSource = lazySource(() => import('../interactive/DynamicIsland.tsx?raw'))

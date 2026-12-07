@@ -45,3 +45,14 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 - [x] A dor principal: seção "Ideias para…" (/ideias), 10 tópicos a partir da pesquisa de um subagente (opus), ids conferidos por teste. Verificado no navegador: /ideias/tabela-ou-lista com 6 cartões e miniaturas carregadas, trilha certa, sem rolagem lateral; /ideias/nada 404.
 - [x] Sugestão: registry do shadcn (/r/<id>.json e /r/registry.json). Verificado com curl: 200 com arquivos, dependências e alvos; 404 para id inexistente. NÃO verificado com o CLI do shadcn: rodar npx shadcn foi negado pelo modo automático (baixar e executar pacote); fica para o usuário testar com npx shadcn@latest add <site>/r/button.json.
 - [x] check:seo nas 391 páginas do sitemap (com /ideias e /novidades): nenhum erro.
+
+## Manhã e tarde de 07/12 (agentes opus em paralelo)
+- [x] `2cff54e` tela Detalhe de registro. `2f65287`, `bb82a6b`, `459a1d8` lotes 2, 3 e 4 de portes: animações com HTML 47 → 89 de 112 (faltam 23, sendo 8 de 3D pesado). Cada lote com check-exports html aprovado e verify; amostras revalidadas por mim nos lotes 2 e 3.
+- [x] `08e2c08` etapa 6: HTML estático em piloto (5 telas, 286 KB, 50 KB com gzip). `9da2844` etapa 8: skills.
+- [x] `7c14d2c` defeitos da auditoria dos commits da madrugada; `72b60b9` noindex nas rotas .md e /r; `537c1cc` docs de testes.
+- [x] Auditoria do build de produção (391 páginas, 1440 e 390 px): nenhuma falha.
+- [x] `09715b6` Barra de filtros e Campo de telefone.
+- [x] `942d652` tela cheia dos modelos ocupava 1280 x 720 com bordas cortadas (relato do usuário): corrigida e verificada em 3 tamanhos.
+- [ ] Pendentes: 23 animações (5 grandes e 10 fora da lista, mais 8 de 3D só em React), etapa 7, filtro da galeria por relação, rádio no menu suspenso, aviso de ids inválidos no /compare e de categoria inválida em /components.
+
+ultimo_batimento: 2026-12-07 15:55

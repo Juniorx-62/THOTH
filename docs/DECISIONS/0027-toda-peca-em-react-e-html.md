@@ -1,0 +1,61 @@
+# 0027. Toda peça em React e em HTML
+
+Data: 2026-12-07. Status: aceita (implementação em etapas).
+
+## Contexto
+O dono do projeto quer que toda peça atenda quem usa HTML puro e quem usa React. A camada de exportação (`src/features/export`) já modela os dois formatos por peça, com as relações `native`, `wrapper` e `counterpart`. A cobertura medida no `report.json` em 06/12 era:
+
+| Tipo | React | HTML |
+|---|---|---|
+| Componentes (112) | 112 | 52, pela peça equivalente do Orthos UI (`counterparts.ts`) |
+| Orthos UI (85) | 85, por invólucro | 85 |
+| Animações (112) | 112 | 14, as de `fromCss` |
+| Modelos de tela (57) | 57 | 5 |
+
+O Orthos UI é outro projeto e não pode ser alterado: o HTML que falta tem de nascer no THOTH. Das animações sem HTML, só 5 são declarativas (`fromSpec`); as outras 93 são componentes TSX (`fromFile`), que não se convertem automaticamente.
+
+## Decisão
+1. **Cinco relações, ditas com honestidade na interface e no relatório:**
+   - `native`: escrito para a tecnologia, inclusive os portes à mão do THOTH;
+   - `generated`: derivado da mesma fonte declarativa, igual por construção;
+   - `wrapper`: Orthos UI montado pelo React;
+   - `counterpart`: a peça equivalente do Orthos UI;
+   - `static`: estrutura e visual no estado inicial, sem comportamento.
+
+   A cobertura conta "HTML completo" (native, generated, counterpart) separado de "HTML estático".
+2. **Animações:**
+   - **Ordem de preferência:** CSS (`@keyframes`, `transition`, `:hover`, `:active`), depois Web Animations API, por último o `animate()` do motion embutido como arquivo (nunca CDN: o check de isolamento reprova).
+   - **Molas:** viram curva `linear()` calculada na exportação pelo próprio motion, então o arquivo exportado não leva biblioteca.
+   - **`fromSpec`:** gera HTML automaticamente.
+   - **Fonte declarativa nova `fromTimeline`:** opcional, cobre sequências simples.
+   - **As demais:** ganham porte à mão em `src/catalog/animations/vanilla/`, com as opções acompanhando os controles da página.
+   - **Exceção:** 3D pesado, como `thoth-mascot`, fica só em React, com o motivo dito.
+3. **Modelos de tela e componentes sem equivalente:**
+   - **HTML estático gerado num script de build** (`scripts/export-static.mjs`), não no navegador: só o build dá um resultado validável.
+   - **Captura:** uma rota isolada renderiza a peça com as animações instantâneas. O script lê o HTML num Chrome com movimento reduzido e compila só as classes usadas com o `compile()` do Tailwind, mais os tokens dos dois temas.
+   - **O que é gravado:** `src/features/export/static/<tipo>-<id>.json`, com o hash da fonte (aviso quando a peça mudou depois) e a lista de comportamentos a ligar.
+   - **Política dos componentes:** fica numa tabela à mão (`static-policy.ts`). Componentes em que o comportamento é a peça (assinatura, recorte de foto, kanban…) não ganham estático: entram numa fila de HTML nativo escrito no THOTH.
+4. **Peças novas:** as skills de criação passam a exigir o lado HTML, ou o motivo de não ter:
+   - `animation-creator`: `fromCss` > `fromSpec` > `fromTimeline` > `fromFile` mais o porte em `vanilla/`;
+   - `component-creator`: equivalente do Orthos UI, senão HTML nativo ou estático com motivo;
+   - `layout-creator`: equivalente, senão estático.
+
+## Etapas
+| # | Etapa | Risco |
+|---|---|---|
+| 0 | Script de cobertura por tipo e relação (`npm run export:coverage`) | Baixo |
+| 1 | Relações novas no tipo, selo e aviso no painel, `relation` no `report.json`, sem exportação nova | Baixo |
+| 2 | Check de movimento reduzido no `check-exports` (nenhuma animação de transform rodando após 500 ms com a preferência ligada) | Médio |
+| 3 | Gerador `fromSpec` → HTML, com testes da mola, dos quadros-chave e do `@media` | Baixo a médio |
+| 4 | Infraestrutura de porte (`vanilla` em `fromFile`, opções, prévia HTML lado a lado) e três pilotos: stagger-list, magnetic-button, scroll-progress | Médio |
+| 5 | Portes em lotes: cerca de 40 fáceis, depois cerca de 45 médios; os difíceis caso a caso | Médio (volume) |
+| 6 | Estático em piloto: 3 telas de seções e 2 de aplicação | Médio a alto |
+| 7 | Estático nas telas restantes e nos componentes permitidos | Médio |
+| 8 | Skills e filtro da galeria por relação | Baixo |
+
+As etapas 1 e 2 vêm antes de qualquer gerador, para que o HTML novo já nasça com a relação certa e validado no movimento reduzido. Cada etapa passa no `verify` e no `check-exports` da parte que mudou.
+
+## Consequências
+- O número de peças com HTML cresce sem prometer o que não entrega: "estático" e "gerado" aparecem como tais.
+- Os portes à mão das animações são o maior volume de trabalho e podem divergir do React. A defesa é a prévia lado a lado e o `check-exports` por peça.
+- O HTML estático vai para o repositório (JSON por peça). O tamanho precisa ser medido no piloto da etapa 6 antes de estender.

@@ -33,6 +33,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "check:pieces": "node scripts/check-pieces.mjs",
     "check:exports": "node scripts/check-exports.mjs",
+    "export:coverage": "node scripts/export-coverage.mjs",
     "check:snippets": "node scripts/check-snippets.mjs",
     "check:seo": "node scripts/check-seo.mjs"
   },

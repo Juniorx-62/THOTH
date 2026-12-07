@@ -38,6 +38,7 @@ Abra <http://localhost:3000>. Se a porta estiver ocupada (outra sessão, outro s
 | `npm run brand` | Regenera logos, ícones, tokens e as cores do manifest a partir de `brand/geometry.ts` e `brand/tokens/source.ts` |
 | `npm run catalog:index` | Regenera o índice leve do catálogo (`src/catalog/catalog-index.json`) depois de mudar nomes, descrições, categorias ou etiquetas |
 | `npm run og` | Gera a imagem de compartilhamento (`public/og/thoth.jpg`) |
+| `npm run export:coverage [-- --faltando]` | Mostra quantas peças de cada tipo têm React e HTML (completo ou estático), lido do `report.json` do `check:exports`. Com `--faltando`, lista as peças sem HTML. Ver [DECISIONS/0027](DECISIONS/0027-toda-peca-em-react-e-html.md) |
 | `npm run og:pieces -- [id…]` | Gera a imagem de compartilhamento de cada peça (`public/og/<tipo>/<id>.jpg`) e a lista `src/features/seo/og-images.json`. Precisa do `npm run dev` rodando (ou `THOTH_URL`). Rode depois de criar uma peça; sem imagem, a página usa a do site |
 | `npm run kit:import <pasta>` | Importa o Orthos UI de uma cópia do Orthos UI (a pasta só é lida) |
 | `npm run kit:thumbs [ids]` | Miniaturas do Orthos UI nos dois temas |

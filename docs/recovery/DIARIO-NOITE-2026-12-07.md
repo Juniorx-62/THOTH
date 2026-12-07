@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-07 02:23 (-03:00), execução agendada das 02:00
+ultimo_batimento: 2026-12-07 02:36 (-03:00), execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -16,10 +16,10 @@ O usuário pediu trabalho autônomo durante a noite: terminar as pendências, de
 - [x] `01a0f70` docs: decisão 0027, "toda peça em React e HTML" (pedido do usuário na noite de 06/12), com plano de um agente de planejamento, e `npm run export:coverage` (etapa 0). Verificado: o script reproduz a contagem (componentes 112/52, Orthos UI 85/85, animações 112/14, modelos 57/5).
 
 ## React e HTML em toda peça (docs/DECISIONS/0027-toda-peca-em-react-e-html.md)
-- [ ] Etapa 1: relações novas, selo e aviso no painel, `relation` no report.
-- [ ] Etapa 2: check de movimento reduzido no check-exports.
-- [ ] Etapa 3: gerador fromSpec → HTML (5 animações).
-- [ ] Etapa 4: infraestrutura de porte e 3 pilotos (stagger-list, magnetic-button, scroll-progress).
+- [x] Etapa 1: relações no tipo, selo e aviso no painel, `relation` no report (522 resultados). `a50b34a`. Verificado: check-exports --stale (33 telas desatualizadas revalidadas, todas aprovadas) e selo "Gerado" na aba HTML de /animations/slide-in.
+- [x] Etapa 2: check de movimento reduzido no check-exports. `a50b34a`. Verificado: check-exports --kinds=animation (111 de 112 em React e 14 de 14 em HTML passaram; magnifier-lens reprovou e foi corrigida, depois passou).
+- [x] Etapa 3: gerador fromSpec → CSS (spec-html.ts, 5 testes). `9c6d574`. Verificado: testes, check-exports nas 5 animações (HTML aprovado, inclusive movimento reduzido).
+- [x] Etapa 4 (parcial no que não é essencial): `vanilla` em fromFile e os portes de stagger-list, magnetic-button e scroll-progress. `9c6d574`. Verificado: check-exports dos 3 e Chrome sem janela (cascata escalonada, mola puxa e volta, barra a 50%, parado com movimento reduzido). A prévia HTML lado a lado ficou para depois (anotado na decisão 0027). Cobertura de animações com HTML: 14 → 22.
 - [ ] Etapa 5: portes em lotes (cerca de 40 fáceis primeiro).
 - [ ] Etapa 6: HTML estático em piloto (3 telas de seções, 2 de aplicação), medindo o tamanho.
 - [ ] Etapa 7: estático nas telas restantes e nos componentes permitidos.
@@ -32,8 +32,8 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 - [x] 1. Barra de ações igual em todas as páginas de peça. `2b60b51` (`PieceActions`). Verificado no navegador: botões em /components/button, /kit/dialog, /animations/fade-up (Testar foca o painel Ajustes) e /layouts/auth-screens; menu "…" abre; console sem erros.
 - [x] 2. Prompt curto como padrão. `2b60b51`. Resumo sem código com o tamanho do completo (auth-screens 122 mil → 3,7 mil). Verificado: `check-prompts` nos 1470 prompts (completo e resumo), cópia real no navegador com a área de transferência simulada e a aba Resumo/Completo.
 - [x] 3. "Comece aqui" na página inicial. `3c09a8a`. Verificado no navegador: link em / leva a /guides/use-in-project#g-start e a seção aparece no topo.
-- [x] 4. Passo a passo único no componente. Ver o commit "fix(componentes): passo a passo único". Verificado no navegador em /components/button (npm install com @hugeicons/react, caminhos ./components/button/Button) e `check-exports --stale` nos 3 componentes cuja instalação mudou (context-menu, action-bar, tree-view: passaram).
-- [x] 5. Selos explicados e preferência "Mostrar as explicações para quem está começando" (mesmo commit). Verificado no navegador: frase sob os selos; desligada em Configurações, some a frase e o link de primeira vez; religada depois. Teste novo em audit-f9.
+- [x] 4. Passo a passo único no componente. `561d0e1`. Verificado no navegador em /components/button (npm install com @hugeicons/react, caminhos ./components/button/Button) e check-exports --stale nos 3 componentes cuja instalação mudou (context-menu, action-bar, tree-view: passaram).
+- [x] 5. Selos explicados e preferência "Mostrar as explicações para quem está começando". `561d0e1`. Verificado no navegador: frase sob os selos; desligada, somem a frase e o link de primeira vez; religada depois. Teste novo em audit-f9.
 - [x] 6. Comparar com a tabela "Lado a lado, em dados" (10 linhas). Verificado no navegador em /compare?ids=button,copy-button,toggle-group: linhas certas (pacotes vindos do report, equivalentes do Orthos UI), sem rolagem lateral da página em 375 px (a tabela rola na própria região).
 - [x] 9. Inspetor em telas estreitas começa recolhido e fecha com Esc; abas de arquivo viram lista "1/4 · Como usar" em painel estreito; atalho C copia os arquivos. Verificado no navegador: /playground/button em 800 px (painel recolhido, Esc solta a seleção e depois fecha), /components/button em 375 px (lista com 4 arquivos, abas escondidas) e em 1024 px (abas de volta), tecla C copia uma vez só.
 - [x] AbortError das View Transitions: promessa `ready` sem tratamento no @tanstack/router-core (só aguarda updateCallbackDone) e em setThemePreference. Corrigido com `quietSkippedViewTransitions()` no getRouter e `ready.catch` no tema. Verificado no navegador: 10 cliques no menu com 60 ms de intervalo e 3 startViewTransition seguidos, nenhum unhandledrejection; o console só mostra os erros marcados "from an earlier page load".

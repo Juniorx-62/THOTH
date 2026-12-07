@@ -58,6 +58,13 @@ function LayoutDetail() {
   const viewport = (picked?.id === def.id ? picked.viewport : undefined) ?? deviceViewport
   const setViewport = (v: PreviewViewport) => setPicked({ id: def.id, viewport: v })
   const stage = useRef<HTMLDivElement>(null)
+  // In full screen the screen fills the whole display (no frame, padding or fixed 720 px height).
+  const [isFull, setIsFull] = useState(false)
+  useEffect(() => {
+    const sync = () => setIsFull(document.fullscreenElement !== null && document.fullscreenElement === stage.current)
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
   // Marca da prévia: o conjunto de tokens do Sistema de design (cor, fonte e cantos) aplicado só a esta tela.
   const { data: tokenData } = useTokenSets()
   const [brandId, setBrandId] = useState(BRAND_TOKEN_SET_ID)
@@ -147,9 +154,22 @@ function LayoutDetail() {
           {viewport ? `${viewport === 'full' ? 1280 : viewport === 'tablet' ? 768 : 375} px · ` : ''}dados de exemplo
         </span>
       </PreviewToolbar>
-      <div ref={stage} tabIndex={-1} aria-label={`Prévia: ${def.name}`} role="region" className={cn('scroll-mt-4 rounded-xl border border-border p-2 focus-visible:outline-2 focus-visible:outline-ring sm:p-6', bgClass[previewBackground])}>
-        {def.inline ? (
-          <LayoutOnPage Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} vars={brandVars} />
+      <div ref={stage} tabIndex={-1} aria-label={`Prévia: ${def.name}`} role="region" className={cn(
+          'scroll-mt-4 focus-visible:outline-2 focus-visible:outline-ring',
+          isFull ? 'h-dvh w-dvw overflow-y-auto' : 'rounded-xl border border-border p-2 sm:p-6',
+          bgClass[previewBackground],
+        )}
+      >
+        {isFull && !def.inline ? (
+          <LayoutFrame fill Component={def.Component} theme={theme ?? appTheme} viewport={viewport ?? 'full'} vars={brandVars} />
+        ) : def.inline ? (
+          <LayoutOnPage
+            Component={def.Component}
+            theme={theme ?? appTheme}
+            viewport={viewport ?? 'full'}
+            vars={brandVars}
+            className={isFull ? (viewport === 'full' || !viewport ? 'max-w-none min-h-dvh rounded-none ring-0 shadow-none' : 'min-h-dvh') : undefined}
+          />
         ) : viewport ? (
           <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} vars={brandVars} />
         ) : (

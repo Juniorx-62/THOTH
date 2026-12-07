@@ -26,6 +26,7 @@ export function LayoutFrame({
   height = 640,
   vars,
   interactive = true,
+  fill = false,
   className,
 }: {
   Component: ComponentType
@@ -37,6 +38,11 @@ export function LayoutFrame({
   vars?: CSSProperties
   /** false: a still picture (galleries) — not focusable, no scrolling inside. */
   interactive?: boolean
+  /**
+   * Full screen: the host fills its parent and the screen takes all of its height, at the real width of the
+   * device picked (the whole width on "full"), with no scaling, so nothing is cropped or left off-centre.
+   */
+  fill?: boolean
   className?: string
 }) {
   const host = useRef<HTMLDivElement>(null)
@@ -47,6 +53,11 @@ export function LayoutFrame({
     const box = host.current
     const screen = frame.current
     if (!box || !screen) return
+    if (fill) {
+      screen.style.transform = 'translateX(-50%)'
+      screen.style.visibility = 'visible'
+      return
+    }
     const fit = (available: number) => {
       const scale = available ? Math.min(1, available / width) : 0
       screen.style.transform = `translateX(-50%) scale(${scale || 1})`
@@ -56,7 +67,7 @@ export function LayoutFrame({
     const ro = new ResizeObserver(([entry]) => fit(entry.contentRect.width))
     ro.observe(box)
     return () => ro.disconnect()
-  }, [width])
+  }, [width, fill])
 
   // A página já tem o seu título principal: para o leitor de tela, o `h1` da tela de exemplo é nível 2.
   useEffect(() => {
@@ -73,17 +84,28 @@ export function LayoutFrame({
   const screen = useMemo(() => <Component />, [Component])
 
   return (
-    <div ref={host} className={cn('relative w-full overflow-hidden', className)} style={{ aspectRatio: `${width} / ${height}`, maxHeight: height }}>
+    <div
+      ref={host}
+      className={cn('relative w-full overflow-hidden', fill && 'h-full', className)}
+      style={fill ? undefined : { aspectRatio: `${width} / ${height}`, maxHeight: height }}
+    >
       <div
         ref={frame}
         data-theme={theme}
         translate="no"
         inert={!interactive || undefined}
         className={cn(
-          'absolute top-0 left-1/2 rounded-lg bg-background font-sans text-fg shadow-lg ring-1 ring-border-strong ring-inset',
+          'absolute top-0 left-1/2 bg-background font-sans text-fg',
+          fill ? (viewport === 'full' ? '' : 'ring-1 ring-border-strong') : 'rounded-lg shadow-lg ring-1 ring-border-strong ring-inset',
           interactive ? 'overflow-y-auto' : 'still-preview overflow-hidden',
         )}
-        style={{ ...vars, width, height, transformOrigin: 'top center', visibility: 'hidden' }}
+        style={{
+          ...vars,
+          width: fill ? (viewport === 'full' ? '100%' : `min(100%, ${width}px)`) : width,
+          height: fill ? '100%' : height,
+          transformOrigin: 'top center',
+          visibility: 'hidden',
+        }}
       >
         {screen}
       </div>

@@ -16,6 +16,7 @@ import { TextScramble } from '../interactive/TextScramble'
 import { textScramblePort } from '../vanilla/text-scramble'
 import { TiltCard } from '../interactive/TiltCard'
 import { tilt3dPort } from '../vanilla/tilt-3d'
+import { morphMenuPort } from '../vanilla/morph-menu'
 
 /*
  * Expressive motion — text effects, 3D cards, spotlight and morphing icons.
@@ -309,6 +310,7 @@ export const morphMenu = defineAnimation({
   ...fromFile({
     source: morphSource,
     Component: MorphMenu,
+    vanilla: morphMenuPort,
     props: (p) => ({ transition: transitionProp(p) }),
     Frame: MenuState,
   }),

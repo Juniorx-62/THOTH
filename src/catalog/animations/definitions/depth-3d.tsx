@@ -14,6 +14,7 @@ import { PageTurn } from '../interactive/PageTurn'
 import { PhotoCube } from '../interactive/PhotoCube'
 import { RingCarousel } from '../interactive/RingCarousel'
 import { TagSphere } from '../interactive/TagSphere'
+import { holoCardPort } from '../vanilla/holo-card'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const buttonSource = lazySource(() => import('../interactive/Button3D.tsx?raw'))
@@ -73,6 +74,7 @@ export const holoCard = defineAnimation({
   ...fromFile({
     source: holoSource,
     Component: HoloCard,
+    vanilla: holoCardPort,
     props: (p) => ({
       image: holoImage(String(p.photo)),
       alt: art(String(p.photo)).alt,

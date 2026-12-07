@@ -5,6 +5,7 @@ import { FILL, FILL_BARE, ProductInfo, proofScene, shopScene } from './pages'
 import { TargetCursor } from '../interactive/TargetCursor'
 import { LogoLoop } from '../interactive/LogoLoop'
 import { logoLoopPort } from '../vanilla/logo-loop'
+import { targetCursorPort } from '../vanilla/target-cursor'
 
 /*
  * Second batch of effects inspired by the free React Bits catalogue
@@ -113,7 +114,7 @@ export const targetCursor = defineAnimation({
   controls: {
     size: { type: 'number', label: 'Tamanho da mira livre', min: 20, max: 64, step: 2, unit: 'px' },
   },
-  ...fromFile({ source: targetCursorSource, Component: TargetCursor,
+  ...fromFile({ source: targetCursorSource, Component: TargetCursor, vanilla: targetCursorPort,
     Frame: shopScene,
     stage: () => ({ className: `${FILL_BARE} items-start! justify-start! min-h-0! [&>div:last-child]:justify-start!`, children: <ProductInfo /> }),
     props: (p) => ({ size: Number(p.size) }) }),

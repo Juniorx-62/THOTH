@@ -3,6 +3,7 @@ import { fromCss, fromFile } from '../source'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { SymbolDraw } from '../interactive/SymbolDraw'
+import { symbolDrawPort } from '../vanilla/symbol-draw'
 
 /*
  * Loading states in the THOTH identity:
@@ -43,6 +44,7 @@ export const symbolDraw = defineAnimation({
   ...fromFile({
     source: symbolDrawSource,
     Component: SymbolDraw,
+    vanilla: symbolDrawPort,
     props: (p) => ({ size: Number(p.size), duration: p.duration, shine: Boolean(p.shine) }),
     paused: 'paused',
   }),

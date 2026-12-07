@@ -15,6 +15,7 @@ import { confettiBurstPort } from '../vanilla/confetti-burst'
 import { dockMagnifyPort } from '../vanilla/dock-magnify'
 import { progressiveBlurPort } from '../vanilla/progressive-blur'
 import { sparklesTextPort } from '../vanilla/sparkles-text'
+import { themeRevealPort } from '../vanilla/theme-reveal'
 
 /*
  * Effects: border beam, dock, circular theme reveal, progressive blur,
@@ -216,6 +217,7 @@ export const themeReveal = defineAnimation({
   ...fromFile({
     source: themeRevealSource,
     Component: ThemeReveal,
+    vanilla: themeRevealPort,
     props: (p) => ({ duration: p.duration, delay: p.delay, easing: cssEasing(p.easing) }),
   }),
   reference: { label: 'MDN: View Transitions API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API' },

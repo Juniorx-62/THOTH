@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T13:43:37.872Z",
+ "generatedAt": "2026-12-07T18:48:24.826Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -9121,7 +9121,7 @@
     },
     "issues": [],
     "hash": "0bd1a52701e53b",
-    "validatedAt": "2026-12-07T13:39:02.320Z"
+    "validatedAt": "2026-12-07T18:48:24.826Z"
    }
   },
   "kit:password": {
@@ -15472,7 +15472,39 @@
     },
     "issues": [],
     "hash": "1080f2de4701ce",
-    "validatedAt": "2026-12-07T05:32:33.638Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "7 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "12032430df6eea",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:dot-grid": {
@@ -15580,7 +15612,39 @@
     },
     "issues": [],
     "hash": "11abe5c2cb916b",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "14 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "3 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0a0f65fa7fd2c2",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:chroma-grid": {
@@ -15634,7 +15698,39 @@
     },
     "issues": [],
     "hash": "019fa1ba66fe41",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "53 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "10537bbc22aabe",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:magic-bento": {
@@ -15688,7 +15784,39 @@
     },
     "issues": [],
     "hash": "002bc2b42af66d",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "60 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "048b9c76b2c5db",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:pixel-card": {
@@ -16515,7 +16643,39 @@
     },
     "issues": [],
     "hash": "128aaf904cab36",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "23 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "04826911a76546",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:folder": {
@@ -16709,7 +16869,39 @@
     },
     "issues": [],
     "hash": "1f93c1bd8410ab",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "12 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "4 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "05386fcbe02302",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:staggered-menu": {
@@ -16763,7 +16955,39 @@
     },
     "issues": [],
     "hash": "04a91c76f20dff",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "40 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "129c7aa2fa627d",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:card-nav": {
@@ -16903,7 +17127,39 @@
     },
     "issues": [],
     "hash": "1d9ff10c8fe9c4",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "130 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "125950201a40d6",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:morph-menu": {
@@ -16957,7 +17213,39 @@
     },
     "issues": [],
     "hash": "0670e049112659",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "6 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "120e4cf9df9677",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:check-draw": {
@@ -17696,7 +17984,39 @@
     },
     "issues": [],
     "hash": "06a79e39a46202",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "13 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "018c2649416ed1",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:stylus-loader": {
@@ -20336,7 +20656,39 @@
     },
     "issues": [],
     "hash": "0f1dc6a4bf5ed2",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "17 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18a412ac267927",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:fuzzy-text": {
@@ -20390,7 +20742,39 @@
     },
     "issues": [],
     "hash": "1b64da0e502f43",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "3 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "11bc9e9eb97998",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:warp-text": {
@@ -20444,7 +20828,39 @@
     },
     "issues": [],
     "hash": "1f09a8c2e940d4",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "3 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "00718413bd49a7",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:curved-text": {
@@ -20670,7 +21086,39 @@
     },
     "issues": [],
     "hash": "010fba6cd268cc",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "6 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "035bfe5d7b1ad4",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:ascii-text": {
@@ -21252,7 +21700,39 @@
     },
     "issues": [],
     "hash": "113f259b4f64f2",
-    "validatedAt": "2026-12-07T05:30:27.789Z"
+    "validatedAt": "2026-12-07T14:01:39.120Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "11 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "reducedMotion": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "033edf14779ee3",
+    "validatedAt": "2026-12-07T14:01:39.120Z"
    }
   },
   "animation:fan-cards": {
@@ -25635,8 +26115,8 @@
      }
     },
     "issues": [],
-    "hash": "1b0bd8ae261d24",
-    "validatedAt": "2026-12-07T13:39:02.320Z"
+    "hash": "0f4f8f8f291c6f",
+    "validatedAt": "2026-12-07T18:48:24.826Z"
    },
    "html": {
     "status": "pass",
@@ -25665,7 +26145,7 @@
     },
     "issues": [],
     "hash": "0bd1a52701e53b",
-    "validatedAt": "2026-12-07T13:39:02.320Z"
+    "validatedAt": "2026-12-07T18:48:24.826Z"
    }
   },
   "component:filter-bar": {
@@ -25715,8 +26195,8 @@
      }
     },
     "issues": [],
-    "hash": "13dd3f1842425b",
-    "validatedAt": "2026-12-07T13:39:02.320Z"
+    "hash": "04b97eb0e62220",
+    "validatedAt": "2026-12-07T18:48:24.826Z"
    }
   }
  }

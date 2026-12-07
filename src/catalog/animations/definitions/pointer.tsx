@@ -5,6 +5,7 @@ import { DotGrid } from '../interactive/DotGrid'
 import { MagnifierLens } from '../interactive/MagnifierLens'
 import { ReactiveLetters } from '../interactive/ReactiveLetters'
 import { StickyCursor } from '../interactive/StickyCursor'
+import { magnifierLensPort } from '../vanilla/magnifier-lens'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const dotGridSource = lazySource(() => import('../interactive/DotGrid.tsx?raw'))
@@ -136,6 +137,7 @@ export const magnifierLens = defineAnimation({
   ...fromFile({
     source: magnifierSource,
     Component: MagnifierLens,
+    vanilla: magnifierLensPort,
     props: (p) => ({ zoom: Number(p.zoom), size: Number(p.size), shape: p.shape === 'square' ? ('square' as const) : ('circle' as const) }),
     stage: () => ({ className: '@3xl:w-[420px]' }),
   }),

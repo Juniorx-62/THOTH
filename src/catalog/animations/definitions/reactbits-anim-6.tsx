@@ -6,6 +6,7 @@ import { StaggeredMenu } from '../interactive/StaggeredMenu'
 import { CardNav } from '../interactive/CardNav'
 import { cardNavPort } from '../vanilla/card-nav'
 import { InfiniteScroll } from '../interactive/InfiniteScroll'
+import { staggeredMenuPort } from '../vanilla/staggered-menu'
 
 /*
  * Third batch of interface effects inspired by the free React Bits
@@ -41,7 +42,7 @@ export const staggeredMenu = defineAnimation({
       ],
     },
   },
-  ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu,
+  ...fromFile({ source: staggeredMenuSource, Component: StaggeredMenu, vanilla: staggeredMenuPort,
     Frame: studioScene,
     stage: () => ({ className: FILL }),
     props: (p) => ({ stagger: Number(p.stagger), side: p.side === 'left' ? ('left' as const) : ('right' as const) }) }),

@@ -29,6 +29,10 @@ import { echoTextPort } from '../vanilla/echo-text'
 import { FocusWords } from '../interactive/FocusWords'
 import { focusWordsPort } from '../vanilla/focus-words'
 import { SplitFlap } from '../interactive/SplitFlap'
+import { depthTextPort } from '../vanilla/depth-text'
+import { fuzzyTextPort } from '../vanilla/fuzzy-text'
+import { textTrailPort } from '../vanilla/text-trail'
+import { warpTextPort } from '../vanilla/warp-text'
 
 /*
  * Text effects inspired by the free React Bits catalogue (reactbits.dev,
@@ -396,6 +400,7 @@ export const depthText = defineAnimation({
   ...fromFile({
     source: depthTextSource,
     Component: DepthText,
+    vanilla: depthTextPort,
     props: (p) => ({ text: String(p.text), layers: Number(p.layers), depth: Number(p.depth), tilt: Number(p.tilt) }),
   }),
   reference: { label: 'React Bits: Depth Text', url: 'https://reactbits.dev/text-animations/depth-text' },
@@ -501,6 +506,7 @@ export const fuzzyText = defineAnimation({
   ...fromFile({
     source: fuzzyTextSource,
     Component: FuzzyText,
+    vanilla: fuzzyTextPort,
     props: (p) => ({ text: String(p.text), base: Number(p.base), hover: Number(p.hover), range: Number(p.range) }),
     paused: 'paused',
   }),
@@ -660,6 +666,7 @@ export const textTrail = defineAnimation({
   ...fromFile({
     source: textTrailSource,
     Component: TextTrail,
+    vanilla: textTrailPort,
     props: (p) => ({ text: String(p.text), mode: p.mode === 'stamp' ? ('stamp' as const) : ('chain' as const), spacing: Number(p.spacing) }),
   }),
   reference: { label: 'React Bits: Text Cursor', url: 'https://reactbits.dev/text-animations/text-cursor' },
@@ -788,6 +795,7 @@ export const warpText = defineAnimation({
   ...fromFile({
     source: warpTextSource,
     Component: WarpText,
+    vanilla: warpTextPort,
     props: (p) => ({ text: String(p.text), strength: Number(p.strength), lens: Number(p.lens), wave: Number(p.wave) }),
     paused: 'paused',
   }),

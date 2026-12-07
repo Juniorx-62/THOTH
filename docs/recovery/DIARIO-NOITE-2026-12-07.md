@@ -1,7 +1,7 @@
 # Diário da noite de 06 para 07/12/2026
 
 estado: em-andamento
-ultimo_batimento: 2026-12-07 02:14 (-03:00), execução agendada das 02:00
+ultimo_batimento: 2026-12-07 02:19 (-03:00), execução agendada das 02:00
 
 O usuário pediu trabalho autônomo durante a noite: terminar as pendências, decidir pelo projeto (com a opinião de subagentes em caso de dúvida), procurar peças novas e, sobrando crédito, auditar sem parar. O roteiro completo está na tarefa agendada `thoth-noite-0200` (C:\Users\4Selet\.claude\scheduled-tasks\thoth-noite-0200\SKILL.md).
 
@@ -35,7 +35,7 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 - [x] 4. Passo a passo único no componente. Ver o commit "fix(componentes): passo a passo único". Verificado no navegador em /components/button (npm install com @hugeicons/react, caminhos ./components/button/Button) e `check-exports --stale` nos 3 componentes cuja instalação mudou (context-menu, action-bar, tree-view: passaram).
 - [x] 5. Selos explicados e preferência "Mostrar as explicações para quem está começando" (mesmo commit). Verificado no navegador: frase sob os selos; desligada em Configurações, some a frase e o link de primeira vez; religada depois. Teste novo em audit-f9.
 - [ ] 6. Comparar com tabela de dados.
-- [ ] 9. Painel "Ajustes" em 800 px e Esc; abas de arquivo em 390 px; atalho para copiar.
+- [x] 9. Inspetor em telas estreitas começa recolhido e fecha com Esc; abas de arquivo viram lista "1/4 · Como usar" em painel estreito; atalho C copia os arquivos. Verificado no navegador: /playground/button em 800 px (painel recolhido, Esc solta a seleção e depois fecha), /components/button em 375 px (lista com 4 arquivos, abas escondidas) e em 1024 px (abas de volta), tecla C copia uma vez só.
 - [ ] Investigar: o console acumula "Uncaught (in promise) AbortError: Transition was skipped" (View Transitions) ao navegar rápido entre páginas no servidor de desenvolvimento. Ver se é promessa sem tratamento no app e tratar.
 - [ ] Sugestões da pesquisa de referências: Markdown por peça e llms-full.txt; registry do shadcn; simulador de visão e ordem de foco; /novidades com RSS; fluxos e coleções.
 - [ ] Peças novas a partir de pesquisa de referências (a dor de "não ter ideia nem referência").

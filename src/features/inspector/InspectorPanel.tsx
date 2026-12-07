@@ -75,6 +75,22 @@ export function InspectorPanel({ controller, componentName, compact }: { control
   const state = useInspectorState(controller)
   const el = state.selected && state.selected.isConnected ? state.selected : null
 
+  // Esc anywhere on the page, as on the preview: first drops the selection, then turns the inspector off.
+  // The preview handles its own Esc (and prevents it); a field being typed in keeps Esc to cancel its value.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
+      const t = e.target
+      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      // Dialogs and menus on top close first.
+      if (document.querySelector('[role="dialog"][aria-modal="true"], [role="menu"]')) return
+      if (controller.getSnapshot().selected) controller.select(null)
+      else controller.setEnabled(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [controller])
+
   return (
     <div className="flex min-w-0 flex-col">
       {compact ? el && <PanelHeader controller={controller} el={el} crumbsOnly /> : <PanelHeader controller={controller} el={el} />}

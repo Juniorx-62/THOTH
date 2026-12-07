@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Download01Icon, FileCodeIcon, FolderCodeIcon, TextWrapIcon } from '@hugeicons/core-free-icons'
+import { ArrowDown01Icon, Download01Icon, FileCodeIcon, FolderCodeIcon, TextWrapIcon } from '@hugeicons/core-free-icons'
 import { CopyButton, Tabs, Tooltip, useToast } from '~/components/ui'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { languageFromFilename } from '~/lib/code/highlighter'
@@ -34,18 +34,37 @@ export function CodePanel({ files, className, maxHeight = '520px', actions, aria
   if (!file) return null
 
   return (
-    <div className={cn('flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
+    <div className={cn('@container flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
       <div className="flex items-center gap-2 border-b border-border bg-surface/60 pr-2 pl-1">
         {files.length > 1 ? (
-          <Tabs
-            aria-label={ariaLabel}
-            size="sm"
-            variant="pills"
-            className="min-w-0 flex-1 py-1.5"
-            value={file.name}
-            onValueChange={setActive}
-            items={files.map((f) => ({ id: f.name, label: f.label ?? f.name, icon: <HugeiconsIcon icon={FileCodeIcon} aria-hidden /> }))}
-          />
+          <>
+            {/* Narrow panel (phones): the tabs would hide most files behind a scroll; a list shows them all, and how many. */}
+            <label className="relative flex min-w-0 flex-1 items-center py-1.5 @lg:hidden">
+              <span className="sr-only">{ariaLabel}</span>
+              <HugeiconsIcon icon={FileCodeIcon} className="pointer-events-none absolute left-2 size-3.5 text-fg-subtle" aria-hidden />
+              <select
+                value={file.name}
+                onChange={(e) => setActive(e.target.value)}
+                className="h-8 min-w-0 flex-1 appearance-none truncate rounded-md border border-border bg-surface pr-7 pl-7 font-mono text-xs text-fg focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:h-11"
+              >
+                {files.map((f, i) => (
+                  <option key={f.name} value={f.name}>
+                    {`${i + 1}/${files.length} · ${f.label ?? f.name}`}
+                  </option>
+                ))}
+              </select>
+              <HugeiconsIcon icon={ArrowDown01Icon} className="pointer-events-none absolute right-2 size-3.5 text-fg-subtle" aria-hidden />
+            </label>
+            <Tabs
+              aria-label={ariaLabel}
+              size="sm"
+              variant="pills"
+              className="min-w-0 flex-1 py-1.5 @max-lg:hidden"
+              value={file.name}
+              onValueChange={setActive}
+              items={files.map((f) => ({ id: f.name, label: f.label ?? f.name, icon: <HugeiconsIcon icon={FileCodeIcon} aria-hidden /> }))}
+            />
+          </>
         ) : (
           <span className="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-2.5 font-mono text-xs text-fg-muted">
             <HugeiconsIcon icon={FileCodeIcon} className="size-3.5 shrink-0" aria-hidden />

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
@@ -16,6 +16,7 @@ import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
 import { Badge, Button, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
 import { cn, copyText, downloadFile } from '~/lib/utils'
 import { useSetting } from '~/data/stores/settings'
+import { useHotkeys } from '~/lib/hotkeys'
 import { STATUS_LABEL } from './report'
 import { isAvailable, PORTABILITY_HELP, PORTABILITY_LABEL, type ExportFile, type ExportFormat, type ExportImplementation, type Portability } from './types'
 import type { ExportState } from './use-export'
@@ -242,6 +243,10 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
       () => toast({ title: 'Arquivos copiados', description: 'Cada arquivo vem com o caminho dele no projeto.', variant: 'success' }),
       () => toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' }),
     )
+  // "c" copies every file, like the button: the quick way for whoever already knows the piece.
+  // A hidden copy of the panel (the Área de testes keeps one per layout) stays quiet.
+  const bar = useRef<HTMLDivElement>(null)
+  useHotkeys({ c: () => bar.current?.offsetParent && void copyAll() })
   const zip = async () => {
     setZipping(true)
     try {
@@ -284,8 +289,8 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
           </span>
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-end gap-1.5 border-b border-border px-2 py-1.5">
-        <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele">
+      <div ref={bar} className="flex flex-wrap items-center justify-end gap-1.5 border-b border-border px-2 py-1.5">
+        <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele" shortcut="C">
           <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
             Copiar arquivos
           </Button>

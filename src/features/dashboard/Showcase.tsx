@@ -2,10 +2,12 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import { ArrowRight02Icon, ComponentIcon, HtmlFile01Icon, LayoutTemplateIcon, Motion02Icon, Notification01Icon } from '@hugeicons/core-free-icons'
-import { catalog, getAnimation, getLayout } from '~/catalog'
+import { animations, getAnimation } from '~/catalog/animations-catalog'
+import { catalogIndex } from '~/catalog/catalog-index'
+import { components } from '~/catalog/components-catalog'
 import { BarChart } from '~/catalog/components/bar-chart/BarChart'
 import { guides } from '~/catalog/guides'
-import { getKitItem, loadKitDetail, type KitDetail } from '~/catalog/kit'
+import { getKitItem, kitItems, loadKitDetail, type KitDetail } from '~/catalog/kit'
 import { navGroups } from '~/components/app/navigation'
 import { useReducedMotionPreference, useResolvedTheme } from '~/components/app/preferences'
 import { Badge, Button, Input, Skeleton, Switch, useToast } from '~/components/ui'
@@ -15,6 +17,7 @@ import { LazyMount } from '~/components/preview/LazyMount'
 import { KitFrame } from '~/features/kit/KitFrame'
 import { LivePoster } from '~/features/kit/KitParts'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
+import type { LayoutDefinition } from '~/catalog/types'
 import { useInView } from '~/lib/use-in-view'
 import { cn } from '~/lib/utils'
 
@@ -133,7 +136,7 @@ export function Areas() {
           big
           icon={ComponentIcon}
           title="Componentes"
-          count={catalog.components.length}
+          count={components.length}
           unit="em React"
           to="/components"
           see={{ to: '/components/$componentId', params: { componentId: 'button' }, label: 'Ver o Botão' }}
@@ -158,7 +161,7 @@ export function Areas() {
         <AreaTile
           icon={HtmlFile01Icon}
           title="Orthos UI"
-          count={catalog.kit.length}
+          count={kitItems.length}
           unit="peças"
           to="/components"
           search={{ tech: 'html' }}
@@ -172,7 +175,7 @@ export function Areas() {
         <AreaTile
           icon={Motion02Icon}
           title="Animações"
-          count={catalog.animations.length}
+          count={animations.length}
           unit="efeitos"
           to="/animations"
           see={{ to: '/animations/$animationId', params: { animationId: 'thoth-mascot' }, label: 'Ver o mascote' }}
@@ -190,7 +193,7 @@ export function Areas() {
           className="md:col-span-2 lg:col-span-4"
           icon={LayoutTemplateIcon}
           title="Modelos de tela"
-          count={catalog.layouts.length}
+          count={catalogIndex.layouts.length}
           unit="telas"
           to="/layouts"
           see={{ to: '/layouts/$layoutId', params: { layoutId: 'dashboard-overview' }, label: 'Ver o painel de visão geral' }}
@@ -351,16 +354,36 @@ function ToastDemo() {
 
 /** Um modelo de tela montado ao vivo quando chega perto da tela; inerte, porque o cartão inteiro é um link. */
 function LayoutStage({ id }: { id: string }) {
-  const def = getLayout(id)
-  const theme = useResolvedTheme()
-  if (!def) return null
   return (
     <LazyMount className="aspect-[4/3] max-h-[440px] w-full self-stretch sm:aspect-[2/1]">
       <div aria-hidden inert className="pointer-events-none size-full">
-        <LayoutFrame Component={def.Component} theme={theme} viewport="full" height={440} interactive={false} />
+        <LayoutStageFrame id={id} />
       </div>
     </LazyMount>
   )
+}
+
+/**
+ * Busca o modelo só quando o cartão chega perto da tela: o catálogo de modelos de tela é o maior pedaço do site
+ * e o início usa só um deles (contagem e "Tela do dia" saem do índice leve).
+ */
+function LayoutStageFrame({ id }: { id: string }) {
+  const theme = useResolvedTheme()
+  // undefined: carregando; null: o modelo não existe ou o arquivo não carregou (sem rede, deploy novo), e o cartão fica sem prévia.
+  const [def, setDef] = useState<LayoutDefinition | null | undefined>(undefined)
+  useEffect(() => {
+    let alive = true
+    import('~/catalog/layouts-catalog').then(
+      (m) => alive && setDef(m.getLayout(id) ?? null),
+      () => alive && setDef(null),
+    )
+    return () => {
+      alive = false
+    }
+  }, [id])
+  if (def === undefined) return <Skeleton className="size-full" />
+  if (def === null) return null
+  return <LayoutFrame Component={def.Component} theme={theme} viewport="full" height={440} interactive={false} />
 }
 
 /** A Orthos UI component, loaded only when it scrolls into view. */

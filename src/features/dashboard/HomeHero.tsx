@@ -2,7 +2,8 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { HtmlFile01Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
-import { catalog, componentsInCategory } from '~/catalog'
+import { componentsInCategory } from '~/catalog/components-catalog'
+import { kitItems } from '~/catalog/kit'
 import { findComponentCategory } from '~/catalog/categories'
 import { Avatar } from '~/catalog/components/avatar/Avatar'
 import { useReducedMotionPreference } from '~/components/app/preferences'
@@ -22,7 +23,7 @@ export function HomeHero() {
       const c = findComponentCategory(id)
       return c ? [{ key: id, label: c.name, icon: c.icon, count: componentsInCategory(id).length, to: '/components' as const, search: { category: id } }] : []
     }),
-    { key: 'html', label: 'HTML puro', icon: HtmlFile01Icon, count: catalog.kit.length, to: '/components' as const, search: { tech: 'html' } },
+    { key: 'html', label: 'HTML puro', icon: HtmlFile01Icon, count: kitItems.length, to: '/components' as const, search: { tech: 'html' } },
   ]
 
   return (

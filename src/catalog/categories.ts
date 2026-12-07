@@ -405,6 +405,7 @@ export const layoutCategories: Category[] = [
     'master-detail',
     'helpdesk-inbox',
     'docs-page',
+    'record-detail',
   ]),
   layoutCategory('Painéis e análises', 'Visão geral com indicadores e relatórios para ler e comparar números.', ChartLineData01Icon, ['dashboard-overview', 'analytics-report']),
   layoutCategory('Entrada e cadastro', 'Entrar, criar conta e recuperar o acesso.', Login01Icon, ['auth-split', 'auth-screens']),

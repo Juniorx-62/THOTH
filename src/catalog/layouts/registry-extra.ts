@@ -11,11 +11,32 @@ import OrderHistory from './screens/OrderHistory'
 import ProductPage from './screens/ProductPage'
 import TaskBoard from './screens/TaskBoard'
 import Testimonials from './screens/Testimonials'
+import RecordDetail from './screens/RecordDetail'
 
 const ADDED_BATCH_7 = '2026-11-15T20:30:00Z'
 
 /** New screens (batch 7). Each screen lives in ./screens/<Name>.tsx, like the rest. */
 export const extraLayouts: LayoutDefinition[] = [
+  defineLayout({
+    id: 'record-detail',
+    name: 'Detalhe de registro',
+    description:
+      'A ficha de um cliente num CRM: nome editável, situação, ação principal com alternativas, abas de visão geral, atividade e arquivos, propriedades ao lado e comentários na linha do tempo, com arquivar, excluir com desfazer e carregando.',
+    category: 'Estrutura de aplicativo',
+    tags: ['ficha', 'crm', 'cliente', 'detalhe', 'registro', 'linha do tempo', 'propriedades', 'abas'],
+    addedAt: '2026-12-07T06:00:00Z',
+    grid: 'Conteúdo de até 1152 px · conteúdo e propriedades em 2 colunas (1fr + 300 px) a partir de 896 px; empilhado abaixo',
+    structure: [
+      { name: 'Trilha de navegação', detail: 'Onde a ficha está (Clientes › Empresas › nome).' },
+      { name: 'Cabeçalho', detail: 'Nome editável no próprio lugar, situação e segmento; ação principal com alternativas e o menu com arquivar e excluir. Abaixo de 1024 px, as ações descem para baixo do nome.' },
+      { name: 'Aviso de arquivado', detail: 'Aparece quando o cliente é arquivado, com Desarquivar.' },
+      { name: 'Abas', detail: 'Visão geral (negócio e contatos), Atividade (comentário e linha do tempo) e Arquivos; o contador de cada aba acompanha os itens.' },
+      { name: 'Propriedades', detail: 'Pares rótulo e valor (responsável, CNPJ copiável, telefone); ao lado no desktop, abaixo do conteúdo nas telas estreitas.' },
+      { name: 'Estados', detail: 'Esqueleto ao recarregar, erro no comentário vazio, confirmação antes de excluir e Desfazer depois.' },
+    ],
+    Component: RecordDetail,
+    files: [{ name: 'RecordDetail.tsx', path: 'layouts/screens/RecordDetail.tsx' }],
+  }),
   defineLayout({
     id: 'landing-page',
     name: 'Página de apresentação',

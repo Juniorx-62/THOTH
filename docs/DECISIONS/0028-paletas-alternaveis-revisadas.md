@@ -1,4 +1,4 @@
-# 0027. Paletas alternáveis revisadas: neutros quentes, um acento só e AA testado
+# 0028. Paletas alternáveis revisadas: neutros quentes, um acento só e AA testado
 
 Data: 2026-12-07. Status: aceita.
 

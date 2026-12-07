@@ -56,3 +56,7 @@ Início: 2026-12-07 02:00. O servidor da porta 3000 já estava rodando (de outra
 - [ ] Pendentes: 23 animações (5 grandes e 10 fora da lista, mais 8 de 3D só em React), etapa 7, filtro da galeria por relação, rádio no menu suspenso, aviso de ids inválidos no /compare e de categoria inválida em /components.
 
 ultimo_batimento: 2026-12-07 15:55
+- [x] `d2b7b2b` últimas 15 animações em HTML (dois agentes opus): cobertura 104 de 112; as 8 de 3D pesado ficam só em React (decisão 0027). Validado por mim: check-exports nas 15 (html 15, react 15) e verify. `1fcbb0a` falso positivo de React no isolamento (reactive-letters.js).
+- [ ] Revisão das paletas de cores em sessão separada (branch revisao-paletas), a pedido do usuário.
+
+ultimo_batimento: 2026-12-07 16:44

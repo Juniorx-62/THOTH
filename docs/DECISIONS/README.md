@@ -30,3 +30,4 @@ Registros curtos das escolhas que dão forma ao THOTH: o contexto, a decisão e 
 | [0024](0024-organizacao-das-categorias.md) | Categorias reorganizadas e ordem explícita das peças (`order`) |
 | [0025](0025-biblioteca-unica-com-filtro-de-tecnologia.md) | Uma biblioteca só (React e HTML) com filtro de tecnologia, e o nome Orthos UI |
 | [0026](0026-suporte-offline-com-service-worker.md) | Suporte offline com um service worker simples |
+| [0027](0027-paletas-alternaveis-revisadas.md) | Paletas alternáveis revisadas: neutros quentes, um acento só e contraste AA testado |

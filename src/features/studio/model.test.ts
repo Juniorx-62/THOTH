@@ -104,3 +104,14 @@ test('as predefinições são válidas: sanitizar não muda nada e cada tipo apa
   for (const k of KINDS) assert.ok(PRESETS.some((p) => p.state.kind === k.id), k.id)
   assert.ok(PRESETS.length >= 16)
 })
+
+test('o padrão e as predefinições revisadas em 12/2026 passam em AA com o texto escolhido', () => {
+  const revised = ['Duna', 'Opala', 'Floresta', 'Plasma']
+  assert.ok(worstContrast(DEFAULT_STATE) >= 4.5, 'padrão')
+  for (const name of revised) {
+    const p = PRESETS.find((x) => x.name === name)
+    assert.ok(p, name)
+    assert.ok(worstContrast({ ...DEFAULT_STATE, ...p.state }) >= 4.5, name)
+  }
+  assert.ok(!PRESETS.some((p) => p.name === 'Neon' || p.name === 'Prisma'), 'Neon e Prisma saíram')
+})

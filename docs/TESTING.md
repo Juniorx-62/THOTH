@@ -9,7 +9,7 @@ Menos de um minuto. Falha se qualquer etapa falhar.
 | Etapa | Comando avulso | O que cobre |
 | --- | --- | --- |
 | Tipos | `npm run typecheck` | `tsc --noEmit` estrito em `src/` e `vite.config.ts` |
-| Testes | `npm test` | `src/**/*.test.ts`: a primitiva das stores (escritas antes da carga, abas, `flush`, `accept`) e a cópia de segurança (formatos 1 e 2, arquivo danificado, anexos, ida e volta) |
+| Testes | `npm test` | `src/**/*.test.ts`: a primitiva das stores (escritas antes da carga, abas, `flush`, `accept`), a cópia de segurança (formatos 1 e 2, arquivo danificado, anexos, ida e volta) e o contraste AA das paletas alternáveis: marcas por segmento (`segment-themes.test.ts`), esquemas do Seletor de tema (`schemes.test.ts`) e predefinições revisadas do Estúdio (`model.test.ts`) |
 | Dependências | `npm run check:deps` | As [regras de dependência](ARCHITECTURE.md#regras-de-dependência) entre as pastas de `src/`, a regra dos arquivos copiáveis do catálogo e a ausência de ciclos |
 | Marca | `npm run check:brand` | Os arquivos gerados de `brand/` e as cores do manifest batem com `brand/geometry.ts` e `brand/tokens/source.ts` |
 | Catálogo | `npm run check:catalog` | Ids repetidos, categorias que não existem, pares React ↔ Kit e apps de exemplo apontando para ids reais, arquivos de `files` existentes e completos (o Editor só recebe os listados), `KNOWN_VERSIONS` igual ao instalado e o índice leve em dia. Avisa peças sem resultado no `report.json` e peças cujo código mudou depois da validação guardada |

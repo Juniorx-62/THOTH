@@ -419,7 +419,7 @@ export default function App() {
           { value: 'dark', label: 'Escuro', theme: 'dark', description: 'Fundo carvão, limão na ação.' },
           { value: 'light', label: 'Claro', theme: 'light', description: 'Fundo de papel.' },
           { value: 'system', label: 'Do sistema', theme: 'system', description: 'Segue o aparelho.' },
-          { value: 'ocean', label: 'Oceano', description: 'Azul profundo com ciano.', colors: { background: '#0B1E2D', sidebar: '#0F2A3D', card: '#12344B', line: '#2F5F7D', text: '#E6F3FA', muted: '#7FA8C0', accent: '#3FB8E0', select: '#8EE0C8' } },
+          { value: 'graphite', label: 'Grafite', description: 'Neutro, com um só acento.', colors: { background: '#141413', sidebar: '#1A1A19', card: '#20201F', line: '#4A4A47', text: '#F2F1EC', muted: '#A8A7A0', accent: '#8FA7FF', select: '#F2F1EC' } },
         ]} />
         <p className="text-sm opacity-70">Escolhido: {tema}</p>
       </div>`,

@@ -10,14 +10,15 @@ interface ColorDemoProps {
   disabled: boolean
 }
 
+/** Cores prontas: as duas da marca THOTH, tons dessaturados e terrosos e dois neutros. */
 const palette = [
   { value: '#FFF21A', label: 'Limão' },
-  { value: '#6FB3E0', label: 'Ciano' },
-  { value: '#45B97C', label: 'Verde' },
   { value: '#A668FF', label: 'Lavanda' },
-  { value: '#F08A3E', label: 'Laranja' },
-  { value: '#FF5C7C', label: 'Vermelho' },
-  { value: '#8B5CF6', label: 'Roxo' },
+  { value: '#4F55C4', label: 'Índigo' },
+  { value: '#5B7FA6', label: 'Ardósia' },
+  { value: '#7E9C76', label: 'Sálvia' },
+  { value: '#C99A3E', label: 'Ocre' },
+  { value: '#C2643F', label: 'Terracota' },
   { value: '#F6F6F0', label: 'Osso' },
   { value: '#1D1D1B', label: 'Grafite' },
 ]
@@ -59,7 +60,7 @@ export const colorPickerDefinition = defineComponent<ColorDemoProps>({
   variants: [
     { name: 'Cor da marca', props: {} },
     { name: 'Com transparência', props: { alpha: true, value: '#FFF21AB3' } },
-    { name: 'Só o seletor', props: { presets: false, copyable: false, value: '#45B97C' } },
+    { name: 'Só o seletor', props: { presets: false, copyable: false, value: '#7E9C76' } },
   ],
   states: [
     { name: 'Padrão', props: {} },
@@ -76,7 +77,7 @@ export const colorPickerDefinition = defineComponent<ColorDemoProps>({
         value: raw('cor'),
         onValueChange: raw('setCor'),
         alpha: p.alpha,
-        presets: p.presets ? raw("['#FFF21A', '#45B97C', '#A668FF', '#FF5C7C', { value: '#1D1D1B', label: 'Grafite' }]") : undefined,
+        presets: p.presets ? raw("['#FFF21A', '#7E9C76', '#A668FF', '#C2643F', { value: '#1D1D1B', label: 'Grafite' }]") : undefined,
         copyable: p.copyable,
         disabled: p.disabled,
       },

@@ -2,6 +2,15 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-07
+### Paletas alternáveis revisadas (ADR 0027)
+Relatório com antes e depois, referências e capturas: `docs/proposals/paletas-2026-12/README.md`.
+- **Marcas da prévia (modelos de tela):** Café e Viagens ajustados (o texto do botão do Café claro estava em 4,34:1; Viagens trocou o ciano e o fundo azul-gelo por verde-mar suave sobre areia). Esporte perdeu o verde elétrico e ficou com grafite e um só acento laranja-sinal. Novas: Ateliê, Bem-estar e Produto digital. Todas definem texto, destaque e foco próprios e passam em AA nos dois temas, incluindo a borda de campo (antes abaixo de 3:1 nas três).
+- **Seletor de tema:** saem Oceano e Floresta; entram Grafite, Sálvia e Névoa; Areia fica com o texto discreto em AA (era 3,28:1). Os esquemas moram em `theme-picker/schemes.ts`.
+- **Seletor de cor:** saem Ciano, Verde, Laranja, Vermelho e Roxo; entram Índigo, Ardósia, Sálvia, Ocre e Terracota.
+- **Estúdio de shaders:** o degradê padrão vira índigo e argila (era azul, roxo e rosa); saem Neon e Prisma, entram Duna e Opala; Floresta e Plasma com cores menos saturadas. As novas passam em AA com o texto que o Estúdio escolhe.
+- **Testes:** `segment-themes.test.ts`, `schemes.test.ts` e um caso novo em `studio/model.test.ts` conferem o contraste.
+
 ## 2026-12-03
 ### Auditoria completa antes do deploy
 - **Erros:** `/animations/path-marquee` não quebra mais sem os parâmetros do palco (curva padrão). Sem rede, uma página nunca aberta leva ao início em vez de causar erro de hidratação.

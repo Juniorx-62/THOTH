@@ -1,6 +1,7 @@
 import { defineComponent, useSyncedState } from '../../define'
 import { jsx, raw } from '~/lib/code/jsx'
 import { ThemePicker, type ThemeChoice } from './ThemePicker'
+import { schemes } from './schemes'
 
 interface ThemePickerDemoProps {
   value: string
@@ -16,31 +17,6 @@ const themes: ThemeChoice[] = [
   { value: 'dark', label: 'Escuro', theme: 'dark', description: 'Fundo carvão, limão na ação e lavanda no que está escolhido.' },
   { value: 'light', label: 'Claro', theme: 'light', description: 'Fundo de papel, para ler com muita luz.' },
   { value: 'system', label: 'Do sistema', theme: 'system', description: 'Troca sozinho com o escuro e o claro do aparelho.' },
-]
-
-/** Example schemes: colours that belong to the demo, not to THOTH. */
-const schemes: ThemeChoice[] = [
-  {
-    value: 'ocean',
-    label: 'Oceano',
-    description: 'Azul profundo com ciano na ação.',
-    theme: 'dark',
-    colors: { background: '#0B1E2D', sidebar: '#0F2A3D', card: '#12344B', line: '#2F5F7D', text: '#E6F3FA', muted: '#7FA8C0', accent: '#3FB8E0', select: '#8EE0C8' },
-  },
-  {
-    value: 'forest',
-    label: 'Floresta',
-    description: 'Verde escuro com um toque de âmbar.',
-    theme: 'dark',
-    colors: { background: '#10201A', sidebar: '#152A22', card: '#1B3329', line: '#3C6B58', text: '#E9F4EE', muted: '#86AF9C', accent: '#7FD66B', select: '#E8C468' },
-  },
-  {
-    value: 'sand',
-    label: 'Areia',
-    description: 'Tons de papel quente, com telha na ação.',
-    theme: 'light',
-    colors: { background: '#F4EEE3', sidebar: '#EBE2D2', card: '#FBF8F2', line: '#CDBFA6', text: '#2B2418', muted: '#8F8266', accent: '#B5532A', select: '#2E6F95' },
-  },
 ]
 
 const pick = (set: ThemePickerDemoProps['set']) => (set === 'themes' ? themes : set === 'schemes' ? schemes : [...themes, ...schemes])
@@ -116,13 +92,13 @@ export const themePickerDefinition = defineComponent<ThemePickerDemoProps>({
   },
   variants: [
     { name: 'Temas do THOTH', props: { set: 'themes' } },
-    { name: 'Esquemas de exemplo', props: { set: 'schemes', value: 'ocean' } },
-    { name: 'Em carretel', props: { layout: 'reel', value: 'forest' } },
+    { name: 'Esquemas de exemplo', props: { set: 'schemes', value: 'graphite' } },
+    { name: 'Em carretel', props: { layout: 'reel', value: 'sage' } },
     { name: 'Sem descrições', props: { descriptions: false, set: 'themes' } },
   ],
   states: [
     { name: 'Padrão', props: {} },
-    { name: 'Escolha no meio da lista', props: { value: 'forest' } },
+    { name: 'Escolha no meio da lista', props: { value: 'sage' } },
     { name: 'Escolhido o tema do sistema', props: { value: 'system', set: 'themes' } },
     { name: 'Desativado', props: { disabled: true } },
   ],

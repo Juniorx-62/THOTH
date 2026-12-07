@@ -55,7 +55,7 @@ function rgb(hex: string): [number, number, number] {
  * and, with reduced motion, draws a single still frame.
  */
 export function FlowShader({
-  colors = ['#1d4ed8', '#7c3aed', '#ec4899', '#0b1020'],
+  colors = ['#2e2a6b', '#6b3a5c', '#8a4a32', '#121120'],
   speed = 0.35,
   scale = 1.4,
   warp = 0.8,

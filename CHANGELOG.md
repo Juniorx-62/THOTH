@@ -19,6 +19,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Markdown para IA
 - **Cada peça em Markdown:** o endereço da página terminado em `.md` (`/components/button.md`, `/kit/dialog.md`, `/animations/fade-up.md`, `/layouts/auth-screens.md`) entrega a especificação completa, com o código; o menu "…" das peças ganhou "Abrir como Markdown".
+- **Registry do shadcn:** `/r/<id>.json` descreve cada componente React no formato do CLI do shadcn (`npx shadcn@latest add <site>/r/button.json` copia os arquivos para `components/thoth/` e instala os pacotes); `/r/registry.json` lista todos. O menu "…" dos componentes ganhou "Copiar comando do shadcn".
 - **`/llms-full.txt`:** o resumo de todas as 366 peças num arquivo só, citado no `/llms.txt`.
 
 ### Experiência de uso (laudo de 06/12, noite)

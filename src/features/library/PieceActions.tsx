@@ -95,6 +95,20 @@ export function PieceActions({
     { label: 'Copiar prompt completo (com o código)', icon: <HugeiconsIcon icon={FileScriptIcon} aria-hidden />, onSelect: () => void copyPrompt('full') },
     // The same specification as a page of its own (React target; HTML for the Orthos UI), for linking or reading.
     { label: 'Abrir como Markdown', icon: <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden />, onSelect: () => window.open(`/${PIECE_PATH[favoriteKind]}/${id}.md`, '_blank', 'noopener,noreferrer') },
+    // React components also install through the shadcn CLI (/r/<id>.json, built from the same export).
+    ...(favoriteKind === 'component'
+      ? [
+          {
+            label: 'Copiar comando do shadcn',
+            icon: <HugeiconsIcon icon={CommandLineIcon} aria-hidden />,
+            onSelect: () =>
+              void copyText(`npx shadcn@latest add ${window.location.origin}/r/${id}.json`).then(
+                () => toast({ title: 'Comando copiado', description: 'Rode na raiz do projeto: o CLI do shadcn copia os arquivos para components/thoth/ e instala os pacotes.', variant: 'success' }),
+                () => toast({ title: 'Não foi possível copiar', description: 'O navegador bloqueou a área de transferência.', variant: 'error' }),
+              ),
+          },
+        ]
+      : []),
     ...(bench
       ? [
           {

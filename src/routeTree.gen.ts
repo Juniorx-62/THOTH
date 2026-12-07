@@ -41,6 +41,7 @@ import { Route as LayoutsLayoutIdRouteImport } from './routes/layouts/$layoutId'
 import { Route as LayoutsChar123layoutIdChar125DotmdRouteImport } from './routes/layouts/{$layoutId}[.]md'
 import { Route as PlaygroundIndexRouteImport } from './routes/playground/index'
 import { Route as PlaygroundComponentIdRouteImport } from './routes/playground/$componentId'
+import { Route as RChar123componentIdChar125DotjsonRouteImport } from './routes/r/{$componentId}[.]json'
 import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as StudioVerRouteImport } from './routes/studio/ver'
 
@@ -208,6 +209,12 @@ const PlaygroundComponentIdRoute = PlaygroundComponentIdRouteImport.update({
   path: '/playground/$componentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RChar123componentIdChar125DotjsonRoute =
+  RChar123componentIdChar125DotjsonRouteImport.update({
+    id: '/r/{$componentId}.json',
+    path: '/r/{$componentId}.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StudioIndexRoute = StudioIndexRouteImport.update({
   id: '/studio/',
   path: '/studio/',
@@ -245,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/layouts/{$layoutId}.md': typeof LayoutsChar123layoutIdChar125DotmdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
+  '/r/{$componentId}.json': typeof RChar123componentIdChar125DotjsonRoute
   '/studio/ver': typeof StudioVerRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
@@ -281,6 +289,7 @@ export interface FileRoutesByTo {
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/layouts/{$layoutId}.md': typeof LayoutsChar123layoutIdChar125DotmdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
+  '/r/{$componentId}.json': typeof RChar123componentIdChar125DotjsonRoute
   '/studio/ver': typeof StudioVerRoute
   '/animations': typeof AnimationsIndexRoute
   '/components': typeof ComponentsIndexRoute
@@ -318,6 +327,7 @@ export interface FileRoutesById {
   '/layouts/$layoutId': typeof LayoutsLayoutIdRoute
   '/layouts/{$layoutId}.md': typeof LayoutsChar123layoutIdChar125DotmdRoute
   '/playground/$componentId': typeof PlaygroundComponentIdRoute
+  '/r/{$componentId}.json': typeof RChar123componentIdChar125DotjsonRoute
   '/studio/ver': typeof StudioVerRoute
   '/animations/': typeof AnimationsIndexRoute
   '/components/': typeof ComponentsIndexRoute
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
     | '/layouts/$layoutId'
     | '/layouts/{$layoutId}.md'
     | '/playground/$componentId'
+    | '/r/{$componentId}.json'
     | '/studio/ver'
     | '/animations/'
     | '/components/'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/layouts/$layoutId'
     | '/layouts/{$layoutId}.md'
     | '/playground/$componentId'
+    | '/r/{$componentId}.json'
     | '/studio/ver'
     | '/animations'
     | '/components'
@@ -428,6 +440,7 @@ export interface FileRouteTypes {
     | '/layouts/$layoutId'
     | '/layouts/{$layoutId}.md'
     | '/playground/$componentId'
+    | '/r/{$componentId}.json'
     | '/studio/ver'
     | '/animations/'
     | '/components/'
@@ -465,6 +478,7 @@ export interface RootRouteChildren {
   LayoutsLayoutIdRoute: typeof LayoutsLayoutIdRoute
   LayoutsChar123layoutIdChar125DotmdRoute: typeof LayoutsChar123layoutIdChar125DotmdRoute
   PlaygroundComponentIdRoute: typeof PlaygroundComponentIdRoute
+  RChar123componentIdChar125DotjsonRoute: typeof RChar123componentIdChar125DotjsonRoute
   StudioVerRoute: typeof StudioVerRoute
   AnimationsIndexRoute: typeof AnimationsIndexRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
@@ -702,6 +716,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundComponentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/r/{$componentId}.json': {
+      id: '/r/{$componentId}.json'
+      path: '/r/{$componentId}.json'
+      fullPath: '/r/{$componentId}.json'
+      preLoaderRoute: typeof RChar123componentIdChar125DotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio/': {
       id: '/studio/'
       path: '/studio'
@@ -748,6 +769,8 @@ const rootRouteChildren: RootRouteChildren = {
   LayoutsChar123layoutIdChar125DotmdRoute:
     LayoutsChar123layoutIdChar125DotmdRoute,
   PlaygroundComponentIdRoute: PlaygroundComponentIdRoute,
+  RChar123componentIdChar125DotjsonRoute:
+    RChar123componentIdChar125DotjsonRoute,
   StudioVerRoute: StudioVerRoute,
   AnimationsIndexRoute: AnimationsIndexRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,

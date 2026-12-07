@@ -52,6 +52,7 @@ export function llmsTxt() {
     '',
     `- [Todas as peças em texto](${absoluteUrl('/llms-full.txt')}): o resumo de cada componente, item do Orthos UI, animação e modelo de tela (objetivo, estrutura, comportamento, propriedades e dependências).`,
     `- Especificação completa de uma peça, com o código: o endereço da página terminado em .md (por exemplo, ${absoluteUrl('/components/button.md')}).`,
+    `- Registry para o CLI do shadcn: ${absoluteUrl('/r/registry.json')} lista os componentes React; instale um com npx shadcn@latest add ${absoluteUrl('/r/button.json')}.`,
     '',
     ...sections.flatMap(([title, intro, items]) => [`## ${title}`, '', intro, '', ...items, '']),
   ].join('\n')

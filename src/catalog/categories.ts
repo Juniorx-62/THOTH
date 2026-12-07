@@ -94,6 +94,7 @@ export const componentCategories = categoryList([
       'number-field',
       'money-input',
       'mask-input',
+      'phone-field',
       'otp-input',
       'input-group',
       'label-input',
@@ -185,7 +186,7 @@ export const componentCategories = categoryList([
     name: 'Tabelas e listas',
     description: 'Dados para ordenar e selecionar, ações em lote e listas de rótulo e valor.',
     icon: TableIcon,
-    order: ['data-table', 'action-bar', 'data-list'],
+    order: ['data-table', 'filter-bar', 'action-bar', 'data-list'],
   },
   {
     id: 'data-display',

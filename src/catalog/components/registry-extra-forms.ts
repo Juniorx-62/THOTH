@@ -29,6 +29,8 @@ import { taskStackDefinition } from './task-stack/definition'
 import { speedDialDefinition } from './speed-dial/definition'
 import { slideConfirmDefinition } from './slide-confirm/definition'
 import { emojiReactionsDefinition } from './emoji-reactions/definition'
+import { phoneFieldDefinition } from './phone-field/definition'
+import { filterBarDefinition } from './filter-bar/definition'
 
 /**
  * New components (batch "forms"). Each one lives in its own folder,
@@ -67,6 +69,8 @@ export const extraForms: ComponentDefinition<any>[] = [
   speedDialDefinition,
   slideConfirmDefinition,
   emojiReactionsDefinition,
+  phoneFieldDefinition,
+  filterBarDefinition,
 ]
 
 /** Same shape as sandbox-apps.ts: imports, JSX body and optional hooks inside App(). */
@@ -83,6 +87,67 @@ ${body}
 
 /** Runnable App.tsx per component id for "Abrir no editor de código" (optional). */
 export const extraFormsSandbox: Record<string, string> = {
+  'phone-field': wrap(
+    `import { useState } from 'react'
+import { PhoneField, type PhoneValueDetails } from './PhoneField'`,
+    `      <form className="flex w-full max-w-sm flex-col gap-3" onSubmit={(e) => { e.preventDefault(); console.log('enviar', telefone) }}>
+        <PhoneField label="Celular" hint="Usamos só para confirmar o pedido por SMS." name="telefone" required
+          value={telefone} onValueChange={(valor, d) => { setTelefone(valor); setDetalhes(d) }}
+          onBlur={() => setSaiu(true)}
+          error={saiu && telefone !== '' && detalhes !== null && !detalhes.valid ? 'Número incompleto. Confira o DDD e todos os dígitos.' : undefined} />
+        <p className="text-sm opacity-70">Valor entregue: {telefone || '(vazio)'}</p>
+        <button type="submit" className="h-10 rounded-md border px-4 text-sm font-medium">Continuar</button>
+      </form>`,
+    `  const [telefone, setTelefone] = useState<string>('')\n  const [detalhes, setDetalhes] = useState<PhoneValueDetails | null>(null)\n  const [saiu, setSaiu] = useState<boolean>(false)`,
+  ),
+  'filter-bar': wrap(
+    `import { useState } from 'react'
+import { FilterBar, type FilterFacet, type FilterValue } from './FilterBar'
+
+interface Pedido {
+  id: string
+  cliente: string
+  status: 'paid' | 'pending' | 'canceled'
+  pagamento: 'pix' | 'card' | 'boleto'
+}
+
+const pedidos: Pedido[] = [
+  { id: '4821', cliente: 'Ana Souza', status: 'paid', pagamento: 'pix' },
+  { id: '4820', cliente: 'Rafael Lima', status: 'pending', pagamento: 'boleto' },
+  { id: '4819', cliente: 'Camila Rocha', status: 'paid', pagamento: 'card' },
+  { id: '4818', cliente: 'Diego Martins', status: 'canceled', pagamento: 'card' },
+  { id: '4817', cliente: 'Juliana Prado', status: 'paid', pagamento: 'pix' },
+]
+
+const passa = (p: Pedido, f: FilterValue, busca: string) =>
+  p.cliente.toLowerCase().includes(busca.trim().toLowerCase()) &&
+  (!f.status?.length || f.status.includes(p.status)) &&
+  (!f.pagamento?.length || f.pagamento.includes(p.pagamento))`,
+    `      <div className="flex w-full max-w-xl flex-col gap-3">
+        <FilterBar facets={facets} value={filtros} onValueChange={setFiltros} search={busca} onSearchChange={setBusca}
+          searchPlaceholder="Buscar cliente" resultCount={resultados.length} />
+        <ul className="divide-y rounded-xl border text-sm">
+          {resultados.map((p) => <li key={p.id} className="px-3 py-2">#{p.id} · {p.cliente}</li>)}
+          {resultados.length === 0 && <li className="px-3 py-6 text-center opacity-70">Nenhum pedido com esses filtros.</li>}
+        </ul>
+      </div>`,
+    `  const [filtros, setFiltros] = useState<FilterValue>({})
+  const [busca, setBusca] = useState<string>('')
+  const resultados = pedidos.filter((p) => passa(p, filtros, busca))
+  const conta = (campo: 'status' | 'pagamento', valor: string) => pedidos.filter((p) => passa(p, { ...filtros, [campo]: [] }, busca) && p[campo] === valor).length
+  const facets: FilterFacet[] = [
+    { id: 'status', label: 'Status', options: [
+      { value: 'paid', label: 'Pago', count: conta('status', 'paid') },
+      { value: 'pending', label: 'Pendente', count: conta('status', 'pending') },
+      { value: 'canceled', label: 'Cancelado', count: conta('status', 'canceled') },
+    ] },
+    { id: 'pagamento', label: 'Pagamento', options: [
+      { value: 'pix', label: 'Pix', count: conta('pagamento', 'pix') },
+      { value: 'card', label: 'Cartão', count: conta('pagamento', 'card') },
+      { value: 'boleto', label: 'Boleto', count: conta('pagamento', 'boleto') },
+    ] },
+  ]`,
+  ),
   'mask-input': wrap(
     `import { useState } from 'react'\nimport { MaskInput } from './MaskInput'`,
     `      <div className="flex w-80 flex-col gap-4">

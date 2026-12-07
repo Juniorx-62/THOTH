@@ -172,6 +172,10 @@
    "expandable-tabs/definition",
    "expandableTabsDefinition"
   ],
+  "filter-bar": [
+   "filter-bar/definition",
+   "filterBarDefinition"
+  ],
   "folding-bill": [
    "folding-bill/definition",
    "foldingBillDefinition"
@@ -263,6 +267,10 @@
   "password-field": [
    "number-field/definition",
    "passwordFieldDefinition"
+  ],
+  "phone-field": [
+   "phone-field/definition",
+   "phoneFieldDefinition"
   ],
   "photo-cropper": [
    "photo-cropper/definition",

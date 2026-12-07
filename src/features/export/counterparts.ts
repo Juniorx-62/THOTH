@@ -22,6 +22,10 @@ export const componentToKit: Record<string, KitCounterpart> = {
   'number-field': { kit: 'number' },
   'password-field': { kit: 'password' },
   'money-input': { kit: 'money' },
+  'phone-field': {
+    kit: 'phone',
+    note: 'No Orthos UI, o número, o DDI e o país vão em três campos ocultos separados; aqui o formulário recebe um só, no formato internacional (+55…).',
+  },
   slider: { kit: 'slider' },
   dropzone: { kit: 'dropzone', note: 'O envio no Orthos UI é simulado: ligue-o ao seu servidor.' },
   'date-picker': { kit: 'datepicker', note: 'Para escolher um período, o Orthos UI tem um componente à parte: Intervalo de datas.' },
@@ -71,6 +75,14 @@ export const componentToKit: Record<string, KitCounterpart> = {
   'line-chart': { kit: 'charts', note: 'No Orthos UI, barras, área e meta ficam juntas em Gráficos.' },
   carousel: { kit: 'carousel' },
 }
+
+/*
+ * Components with no Orthos UI counterpart, and why (ADR 0027):
+ * - filter-bar: the Orthos UI "Tabela de dados" has a single status filter on a
+ *   native-style select, with no facets, counts, chips or "clear all"; that is a
+ *   partial match, so it stays out. Its HTML side is queued as native HTML to be
+ *   written in THOTH (the behaviour is the piece; a static capture would not filter).
+ */
 
 export const layoutToKit: Record<string, KitCounterpart> = {
   'dashboard-overview': { kit: 'tpl-dashboard' },

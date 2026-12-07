@@ -36,7 +36,7 @@ O que conferir em cada tipo, como obter a evidência e o critério estão em [re
    Leia também o código-fonte inteiro da peça e do fecho dos imports: o inspetor acha violações de contrato, não erros de lógica. Consumidores que não são peças do catálogo (guias, partes do app) são abertos pela rota (`/guides/<id>`, tabela em `verification.md`).
 4. **Tipos**: `npm run verify` (tipos, testes, dependências, marca e catálogo; só os tipos: `npm run typecheck`).
 5. **Navegador**: página da peça, controles um a um, variações e estados, temas, 375 px, teclado, movimento reduzido, console, painel de código, editor. Cada checagem com sua evidência.
-6. **Fora do THOTH**: `node scripts/check-exports.mjs --only=<tipo>:<id> --no-write` (e consumidores); compare com o `report.json` guardado.
+6. **Fora do THOTH**: `node scripts/check-exports.mjs --only=<tipo>:<id> --formats=react,html --no-write` (e consumidores); compare com o `report.json` guardado. Confira também se a **relação declarada** de cada formato é honesta (nativo, gerado, invólucro, equivalente, estático): o selo do painel e o campo `relation` do relatório dizem o que o código de fato é, e a peça sem HTML diz por quê (critérios em [references/checks.md](references/checks.md), "Relação de cada formato"). `npm run export:coverage` é a medida de contexto, não prova da peça.
 7. **Regressões**: consumidores verificados; o que mudou não quebrou o que já funcionava (compare com a versão publicada em `https://thoth-lab.vercel.app/<rota>` quando a peça já existia).
 8. **Laudo** no formato de [references/report-template.md](references/report-template.md).
 
@@ -49,8 +49,8 @@ Escala de prioridades:
 | Prioridade | Quando |
 | --- | --- |
 | **P0** | a peça ou a página quebra: erro de renderização ou de hidratação, exceção no console que impede o uso, exportação que não compila ou não roda, conteúdo inalcançável por teclado |
-| **P1** | algo prometido não funciona: controle sem efeito em qualquer configuração, estado inalcançável, editor de código que falha, erro na verificação automática de acessibilidade, rolagem lateral em 375 px, tema quebrado, movimento que ignora a preferência reduzida na página do THOTH, demo que reage ao ponteiro na página mas fica inerte no cartão da lista |
-| **P2** | desvio de convenção com efeito real: cor fora dos tokens, texto fora da escala, contraste abaixo do AA num texto secundário, controle que só funciona combinado com outro sem o painel avisar, metadado incompleto ou incoerente, código copiado que não reflete os ajustes, movimento reduzido que só falha no código exportado, relatório de validação desatualizado |
+| **P1** | algo prometido não funciona: relação declarada desonesta (estático apresentado como HTML completo, equivalente que não cobre o comportamento principal, porte chamado de gerado), controle sem efeito em qualquer configuração, estado inalcançável, editor de código que falha, erro na verificação automática de acessibilidade, rolagem lateral em 375 px, tema quebrado, movimento que ignora a preferência reduzida na página do THOTH, demo que reage ao ponteiro na página mas fica inerte no cartão da lista |
+| **P2** | desvio de convenção com efeito real: cor fora dos tokens, texto fora da escala, contraste abaixo do AA num texto secundário, controle que só funciona combinado com outro sem o painel avisar, metadado incompleto ou incoerente, código copiado que não reflete os ajustes, movimento reduzido que só falha no código exportado, relatório de validação desatualizado, peça nova sem HTML e sem o motivo dito (decisão 0027), porte HTML que não acompanha algum ajuste da página |
 | **P3** | polimento: descrição longa demais para a meta description, nota de acessibilidade vaga, detalhe visual |
 
 Veredito:

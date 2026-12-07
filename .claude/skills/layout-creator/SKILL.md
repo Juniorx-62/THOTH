@@ -12,7 +12,7 @@ Um modelo de tela do THOTH é um pedaço de aplicação que funciona: filtros fi
 
 - Qual tarefa real a tela resolve, para quem, e qual é a ação principal? Escreva isso em uma frase antes de desenhar: ela vira a `description`.
 - As telas existentes estão em `src/catalog/layouts/screens/`. Abra as do mesmo tipo (tabela em [references/screen-patterns.md](references/screen-patterns.md)) e reaproveite a estrutura delas. Ampliar uma tela existente (um estado novo, um passo novo) costuma ser melhor que uma tela quase igual.
-- O Kit HTML tem telas prontas (`tpl-dashboard`, `tpl-login`, `tpl-checkout`, `tpl-pricing`, `result`): se a tela nova tiver o mesmo propósito, ela ganha versão HTML pelo `layoutToKit`.
+- O Kit HTML tem telas prontas (`tpl-dashboard`, `tpl-login`, `tpl-checkout`, `tpl-pricing`, `result`): se a tela nova tiver o mesmo propósito, ela ganha versão HTML pelo `layoutToKit`. Sem par, ela sai em HTML estático (seção 5).
 
 ## 2. Monte com o catálogo
 
@@ -43,7 +43,27 @@ Em `src/catalog/layouts/registry.ts` ou `registry-extra.ts`, com `defineLayout`:
 - `Component` e `files` (`[{ name: '<Nome>.tsx', path: 'layouts/screens/<Nome>.tsx' }]`, mais `parts.tsx` se usado).
 - Mesmo propósito de uma tela do Kit: `layoutToKit` em `src/features/export/counterparts.ts`.
 
-## 5. Verifique de verdade
+## 5. Resolva o lado HTML
+
+**Toda tela nova sai em React e em HTML, ou diz por que não sai** (decisão 0027, `docs/DECISIONS/0027-toda-peca-em-react-e-html.md`). O Orthos UI é outro projeto e não se altera daqui. Ordem:
+
+| Ordem | Caminho | Quando | Relação no painel e no relatório |
+| --- | --- | --- | --- |
+| 1 | Equivalente: `layoutToKit` em `src/features/export/counterparts.ts` | uma tela do Kit tem o mesmo propósito e cobre o fluxo principal (par parcial fica de fora) | `counterpart` (Equivalente) |
+| 2 | HTML estático gerado no build: `scripts/export-static.mjs` (etapa 6) | todos os outros casos | `static` (Estático) |
+
+O estático, como a decisão o descreve (seção "Decisão", item 3):
+
+- **Sai do build, não do navegador do usuário**: só o build dá um resultado validável.
+- **Captura**: uma rota isolada renderiza a tela com as animações instantâneas; o script lê o HTML num Chrome com movimento reduzido e compila só as classes usadas com o `compile()` do Tailwind, mais os tokens dos dois temas.
+- **O que é gravado**: `src/features/export/static/layout-<id>.json`, com o hash da fonte (a tela mudou depois da captura: aviso de estático desatualizado, então capture de novo a cada mudança) e a lista de comportamentos a ligar (filtros, abas, envio, validação), que a pessoa liga no projeto dela.
+- **O que não leva**: comportamento. Filtro não filtra, aba não troca, formulário não valida. Por isso a tela continua tendo de funcionar em React (seção 3), e os estados de interface aparecem no estático só no estado inicial.
+
+A etapa 6 está em andamento: se `scripts/export-static.mjs` ainda não existir ou não aceitar a tela, não escreva HTML à mão nem chame outra coisa de estático. Entregue com o HTML indisponível, diga que a tela espera o estático e registre a pendência na entrega.
+
+**Regra de honestidade**: nunca chame de "HTML" o que é estático sem dizer "estático" (na descrição, na entrega, numa mensagem). Equivalente também se diz: é outra tela, com o visual do Orthos UI.
+
+## 6. Verifique de verdade
 
 Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 
@@ -53,9 +73,11 @@ Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 4. Use a tela: cada filtro, aba, botão, campo e passo faz o que promete; os estados que os fluxos produzem (vazio, envio, erro, sucesso, alterações não salvas) aparecem quando devem; teclado e Esc funcionam.
 5. Acessibilidade da tela no servidor de desenvolvimento: `auditElement` (receita em `verification.md`) sem erros.
 6. Console limpo; "Peças da biblioteca usadas nesta tela" lista o que a tela importa.
-7. Exportação React disponível e `node scripts/check-exports.mjs --only=layout:<id> --no-write` (o GitHub grava o `report.json` depois do push).
-8. Cartão em `/layouts`: a miniatura reduzida se entende.
+7. Exportação nos dois formatos: React disponível; HTML com o selo de relação esperado (Equivalente ou Estático) ou, se o estático ainda não puder ser gerado, indisponível com o motivo. Depois `node scripts/check-exports.mjs --only=layout:<id> --formats=react,html --no-write` (o GitHub grava o `report.json` depois do push): Aprovado em cada formato disponível.
+8. No estático: abra a página exportada nos dois temas e em 375 px; a estrutura e o visual batem com o estado inicial da tela em React, e a lista de comportamentos a ligar cobre o que a `structure` promete.
+9. Medida: `npm run export:coverage` (a tela entra em "HTML completo" se for equivalente, em "HTML estático" se for estática). Ela lê o `report.json`: até a validação gravar o relatório, diga o resultado esperado, não uma medida.
+10. Cartão em `/layouts`: a miniatura reduzida se entende.
 
-## 6. Entregue
+## 7. Entregue
 
-Arquivos, componentes reaproveitados (e algum ampliado, com o motivo), evidências por verificação e limitações. Sem commit, push ou deploy sem pedido.
+Arquivos, componentes reaproveitados (e algum ampliado, com o motivo), o lado HTML (equivalente, estático ou pendente, com o motivo), evidências por verificação e limitações. Sem commit, push ou deploy sem pedido.

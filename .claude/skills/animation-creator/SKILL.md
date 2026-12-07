@@ -6,7 +6,7 @@ argument-hint: "[efeito ou id da animação]"
 
 # Criar ou ajustar uma animação
 
-Leia antes `.claude/skills/thoth-standards/SKILL.md`, `.claude/skills/thoth-standards/references/accessibility.md` (movimento reduzido) e `.claude/skills/thoth-standards/references/export-and-dependencies.md` (tipos de código de animação). Modelos prontos para copiar estão em [references/definition-patterns.md](references/definition-patterns.md), nesta skill.
+Leia antes `.claude/skills/thoth-standards/SKILL.md`, `.claude/skills/thoth-standards/references/accessibility.md` (movimento reduzido) e `.claude/skills/thoth-standards/references/export-and-dependencies.md` (tipos de código de animação e relações de cada formato). Modelos prontos para copiar estão em [references/definition-patterns.md](references/definition-patterns.md), nesta skill.
 
 ## 1. A animação precisa existir?
 
@@ -27,6 +27,18 @@ Movimento no THOTH é retorno, orientação ou continuidade, não enfeite (`bran
 
 **Regra da fonte única: a prévia executa exatamente o código que a pessoa copia.** Nunca escreva uma `Demo` e um `code` lado a lado: a definição recebe uma das fontes de `src/catalog/animations/source.tsx`, que gera os dois (seção 3). Decida também o **tipo de código** que `code(params)` vai devolver, porque ele define a exportação: módulo completo (React pronto), um único `<motion.x … />` só com literais (vira componente), CSS (HTML e React) ou trecho (sem exportação; evite, a menos que o efeito só faça sentido dentro de um componente).
 
+**Regra dos dois formatos: toda animação nova sai em React e em HTML, ou diz por que não sai** (decisão 0027, `docs/DECISIONS/0027-toda-peca-em-react-e-html.md`). Escolha a fonte nesta ordem e só desça um degrau quando o de cima não der conta do efeito:
+
+| Ordem | Fonte | Quando basta | HTML que sai (relação) |
+| --- | --- | --- | --- |
+| 1 | `fromCss` | `@keyframes`, `transition`, `:hover`, `:active` resolvem | a mesma página, nos dois formatos (`native`) |
+| 2 | `fromSpec` | valores do Motion num elemento só (entrada, passar o mouse, clique), molas inclusive | CSS gerado do mesmo spec, a mola como `linear()` (`generated`) |
+| 3 | `fromTimeline` | sequência simples de passos; **só se a fonte já existir** em `source.tsx` (é opcional na decisão: hoje não existe; não a invente nesta skill) | gerado (`generated`) |
+| 4 | `fromFile` **mais** porte em `src/catalog/animations/vanilla/` | estado, ponteiro, tempo, rolagem | o porte à mão em HTML, CSS e JavaScript puro (`native`) |
+
+- **O porte é obrigatório no degrau 4.** Sem ele a peça nasce sem HTML. No porte, prefira CSS, depois a Web Animations API (`element.animate`); só em último caso o `animate()` do motion embutido como arquivo, nunca por CDN (o check de isolamento reprova). Modelo em [references/definition-patterns.md](references/definition-patterns.md), seção G.
+- **Exceção, a única:** 3D ou WebGL pesado (como `thoth-mascot`), em que um porte à mão seria outra peça. Fica só em React **com o motivo exposto**: um comentário `// Sem porte HTML: <motivo>` logo acima do `fromFile(…)` na definição e o mesmo motivo na entrega. Efeito difícil não é exceção: é porte demorado; pergunte ao usuário antes de deixar sem.
+
 ## 3. Escreva a definição
 
 Num arquivo de `src/catalog/animations/definitions/` do mesmo tema (ou um novo, registrado), com `defineAnimation`:
@@ -36,10 +48,11 @@ Num arquivo de `src/catalog/animations/definitions/` do mesmo tema (ou um novo, 
 - `controls` só para os parâmetros próprios; a página acrescenta Duração, Atraso e Curva sozinha (`src/routes/animations/$animationId.tsx`): Atraso some em `hover` com Motion; Curva some quando `duration` é 0 num efeito Motion sem `supportsSpring`; `bounce` só aparece com a curva Mola.
 - `cycle(params)` quando uma execução dura mais que `delay + duration` (cascatas, digitação); `continuous: true` para o que roda sem parar (carregadores e fundos já são tratados como contínuos pela categoria).
 - **Regra do cartão: demo que reage ao mouse reage também no cartão da lista.** O cartão é um link e só entrega o mouse à demo quando ela declara um gesto: o `trigger` interativo ou, numa `timeline` que também reage ao ponteiro (desacelera ou pausa com o mouse em cima, se arrasta, tem itens que crescem ou que se clicam), `gestures` com tudo o que ela aceita, o primeiro dando a dica do cartão (`gestures: ['drag', 'hover']` em `path-marquee`, `['hover']` em `marquee`). Sem isso, a demo fica inerte sob o link do cartão e o mouse nunca chega nela. Regra completa em `docs/ADDING_CONTENT.md` ("Nova animação").
-- **A fonte** (`src/catalog/animations/source.tsx`), uma só, espalhada na definição (`...fromSpec(…)`):
-  - `fromSpec((p) => ({ keyframes | whileHover | whileTap, transition: toTransition(p), tag?, className? }), stage?)`: valores do Motion num elemento. A prévia toca o spec e o código imprime o mesmo `<motion.x … />` (vira componente na exportação). `stage` só põe o conteúdo e a moldura da prévia (`children`, `className`, `frameClassName`), nunca valores animados.
+- **A fonte** (`src/catalog/animations/source.tsx`), uma só, espalhada na definição (`...fromCss(…)`), na ordem da seção 2:
   - `fromCss({ css: (p) => …, html: (p) => … })`: a prévia renderiza esse mesmo HTML com esse mesmo CSS, restrito a ela; o laboratório só acrescenta pausa e reinício. Cores por token com reserva (`var(--color-primary-emphasis, #3f63e6)`), para a prévia seguir o tema e o arquivo exportado funcionar sozinho. Inclua `@media (prefers-reduced-motion: reduce)` no CSS.
-  - `fromFile({ source, Component, props: (p) => …, stage?, Frame?, paused?, example? })`: efeito com estado, ponteiro ou tempo. O componente fica em `src/catalog/animations/interactive/<Nome>.tsx` (só importa pacotes), com cada propriedade padrão numa linha `  nome = valor,`; `source: lazySource(() => import('../interactive/<Nome>.tsx?raw'))` (nunca `?raw` estático). `props(p)` é o que a prévia passa **e** o que o código escreve como padrão; o `check:catalog` falha se o arquivo não tiver a linha de alguma. `stage` e `Frame` são só da prévia (classes de layout, área de rolagem). Contínuas recebem `paused` (o Pausar do laboratório); reiniciar remonta o componente. Componente com propriedade de repetição usa `loop` (o Repetir a liga); o que toca uma vez só vai dentro de `withRepeat(fromFile(…), (p) => duraçãoDaExecução)`, que remonta a prévia a cada ciclo e quando um ajuste muda, e o código copiado continua tocando uma vez.
+  - `fromSpec((p) => ({ keyframes | whileHover | whileTap, transition: toTransition(p), tag?, className? }), stage?)`: valores do Motion num elemento. A prévia toca o spec e o código imprime o mesmo `<motion.x … />` (vira componente na exportação); o HTML é gerado do mesmo spec (`spec-html.ts`). `stage` só põe o conteúdo e a moldura da prévia (`children`, `className`, `frameClassName`), nunca valores animados.
+  - `fromTimeline`: use só se já existir em `source.tsx` (leia a assinatura lá); senão, pule para `fromFile`.
+  - `fromFile({ source, Component, props: (p) => …, vanilla, stage?, Frame?, paused?, example? })`: efeito com estado, ponteiro ou tempo. `vanilla` é o porte (`src/catalog/animations/vanilla/<id>.ts`, um `VanillaPort` de `src/catalog/types.ts` que recebe os parâmetros e o tempo já calculado e devolve `{ html, css, js }`); falta dele só com a exceção da seção 2. O componente fica em `src/catalog/animations/interactive/<Nome>.tsx` (só importa pacotes), com cada propriedade padrão numa linha `  nome = valor,`; `source: lazySource(() => import('../interactive/<Nome>.tsx?raw'))` (nunca `?raw` estático). `props(p)` é o que a prévia passa **e** o que o código escreve como padrão; o `check:catalog` falha se o arquivo não tiver a linha de alguma. `stage` e `Frame` são só da prévia (classes de layout, área de rolagem). Contínuas recebem `paused` (o Pausar do laboratório); reiniciar remonta o componente. Componente com propriedade de repetição usa `loop` (o Repetir a liga); o que toca uma vez só vai dentro de `withRepeat(fromFile(…), (p) => duraçãoDaExecução)`, que remonta a prévia a cada ciclo e quando um ajuste muda, e o código copiado continua tocando uma vez.
 - Todos os parâmetros que a página deixa mudar chegam à fonte. Duração, Atraso e Curva são acrescentados pela página: `toTransition(p)` no Motion (o código imprime o mesmo objeto) e `cssEasing(p.easing)`, `p.duration` e `p.delay` no CSS. Se o efeito precisa fixar um deles (um letreiro é sempre linear), diga isso na descrição e num comentário do código; o aviso do inspetor fica justificado.
 - Módulo com propriedades obrigatórias: `example(params)` com o JSX que o renderiza.
 
@@ -49,7 +62,7 @@ A prévia sai da fonte; o que cabe à definição é o palco:
 
 - Gatilhos interativos (e `gestures`): a demo responde ao gesto de verdade e tem alternativa de teclado quando há controle. Armadilhas: `cssAnimation` grava `animation-play-state` no elemento, então uma pausa por classe precisa de `!` (`group-hover:[animation-play-state:paused]!`); cópias repetidas (letreiros) usam `aria-hidden` e `tabIndex={-1}` nos focáveis, nunca `inert`, que também tira o mouse e o clique.
 - Sujeito neutro: `Specimen` (`src/catalog/animations/specimen.tsx`) ou conteúdo plausível em português; só tokens; cabe no cartão e em 375 px.
-- Movimento reduzido: a regra CSS do app não para JavaScript; molas e `requestAnimationFrame` consultam `useReducedMotionConfig()`. O código exportado trata a preferência (`@media (prefers-reduced-motion: reduce)` no CSS; `useReducedMotion`/`MotionConfig` no Motion).
+- Movimento reduzido: a regra CSS do app não para JavaScript; molas e `requestAnimationFrame` consultam `useReducedMotionConfig()`. O código exportado trata a preferência (`@media (prefers-reduced-motion: reduce)` no CSS; `useReducedMotion`/`MotionConfig` no Motion; `matchMedia('(prefers-reduced-motion: reduce)')` no JavaScript do porte, que não liga nada que se mova sozinho).
 - SSR: nada de `window` na renderização; nada de sorteio ou hora na saída.
 
 ## 5. Registre
@@ -66,8 +79,9 @@ Mecânica em `.claude/skills/thoth-standards/references/verification.md`.
 4. Movimento reduzido (`prefers-reduced-motion: reduce`): na lista, nenhum cartão toca sozinho; na página, uma demo `timeline` só toca depois de Reproduzir. Demos interativas (`hover`, `press`, `drag`, `scroll`) sempre se movem na página da animação, de propósito (`MotionConfig reducedMotion="never"` em `src/routes/animations/$animationId.tsx`): confira a preferência no cartão da lista e no código exportado (o componente consulta `useReducedMotionConfig()`/`useReducedMotion`, ou o CSS tem `@media (prefers-reduced-motion: reduce)`).
 5. Lista `/animations?category=<categoria>`: o cartão toca ao aparecer, repete com o mouse em cima e para; com `cycle`/`continuous`, o ritmo está certo. Se a demo reage ao ponteiro, pare o mouse sobre o cartão e use o gesto: ela responde como na página dela, sem abrir a página, e a dica do canto nomeia o gesto.
 6. Temas claro e escuro, 375 px sem rolagem lateral.
-7. Exportação: painel React (e HTML, se for CSS) disponível como planejado; `node scripts/check-exports.mjs --only=animation:<id> --no-write` (o GitHub grava o `report.json` depois do push).
+7. Exportação nos dois formatos: no painel, React e HTML disponíveis, com o selo de relação que a seção 2 previu (Nativo, Gerado); no porte, mude cada ajuste da página e confira que as opções no topo do `.js` acompanham. Depois `node scripts/check-exports.mjs --only=animation:<id> --formats=react,html --no-write` (o GitHub grava o `report.json` depois do push): os dois formatos Aprovados (ou Aprovados com dependências), inclusive a checagem `reducedMotion` (com a preferência ligada, nenhuma animação de `transform` rodando 500 ms depois de carregar) e a `isolation` do HTML. Peça da exceção: React aprovado e o HTML indisponível, com o motivo no comentário da definição.
+8. Medida: `npm run export:coverage` antes e depois; a animação nova soma em "HTML completo" (ou aparece em `-- --faltando`, se for da exceção). O número vem do `report.json`, então só muda depois que a validação gravar o relatório; até lá, diga que a medida é a esperada, não a medida.
 
 ## 7. Entregue
 
-Arquivos alterados, motor, gatilho, tipo de código e por quê, evidências de cada verificação e o que ficou de fora. Sem commit, push ou deploy sem pedido.
+Arquivos alterados, motor, gatilho, fonte (e o degrau da ordem em que parou, com o porquê), tipo de código, a relação de cada formato (ou o motivo de não haver HTML), evidências de cada verificação e o que ficou de fora. Nunca chame de HTML o que não é: porte é "nativo", spec é "gerado". Sem commit, push ou deploy sem pedido.

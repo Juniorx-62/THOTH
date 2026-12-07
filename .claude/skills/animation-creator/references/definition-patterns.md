@@ -146,13 +146,57 @@ export const letreiro = defineAnimation({
 
 Demo com `useState` na própria demo, e `code` como módulo completo quando o efeito precisa do estado (um botão que confirma, um coração que pulsa). Se o código depender de variáveis do componente onde entra, ele vira "trecho" e fica sem exportação: prefira um módulo com `export function` e propriedades.
 
+## G. Porte em HTML, CSS e JavaScript puro (`vanilla/badge-bump.ts`, `vanilla/dock-magnify.ts`)
+
+Obrigatório para toda animação nova em `fromFile` (a exceção, 3D ou WebGL pesado, fica na SKILL.md, seção 2). O porte é um `VanillaPort` (`src/catalog/types.ts`): recebe os parâmetros da página e o tempo já calculado (`duration` e `delay` em ms, `easing` em CSS, a mola já como `linear()`) e devolve os três arquivos da exportação HTML. A exportação monta a página de exemplo e marca a relação como **Nativo** (`animationHtmlFromPort` em `src/features/export/build.ts`).
+
+```ts
+// src/catalog/animations/vanilla/<id>.ts
+import type { VanillaPort } from '../../types'
+import { TONES } from './tones' // só se houver controle de cor: a página exportada não carrega os tokens
+
+/** O que faz, em português, de qual arquivo é porte e o que acontece com movimento reduzido. */
+export const efeitoPort: VanillaPort = (p, t) => ({
+  html: `<div class="efeito" data-efeito>…</div>`, // só o que vai dentro de <body>
+  css: `.efeito { … }`, // valores literais: cores do tema escuro, sem var(--…) do THOTH
+  js: `// Efeito: o que faz (Web Animations API, sem biblioteca).
+const options = {
+  intensity: ${Number(p.intensity)}, // o que o ajuste muda
+  duration: ${t.duration}, // ms
+  easing: '${t.easing}', // uma mola já vem como linear()
+}
+
+function efeito(el, opts = options) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return // nada se move sozinho
+  // …
+}
+
+document.querySelectorAll('[data-efeito]').forEach((el) => efeito(el))
+`,
+})
+```
+
+```tsx
+// definitions/<tema>.tsx
+...fromFile({ source: efeitoSource, Component: Efeito, vanilla: efeitoPort, props: (p) => ({ intensity: Number(p.intensity) }) }),
+```
+
+- **Cada controle da página vira uma opção** no objeto `options`, no topo do `.js`, com o mesmo efeito que tem no React. Ajuste que o porte não consegue seguir é divergência: resolva ou diga no comentário do porte e na entrega.
+- **Ordem dentro do porte**: CSS (`@keyframes`, `transition`, `:hover`, `:focus-visible`) quando basta; depois a Web Animations API (`el.animate`, `getAnimations().forEach((a) => a.cancel())` antes de tocar de novo); por último o `animate()` do motion embutido como arquivo. Nunca CDN nem recurso externo: o check `isolation` reprova.
+- **Mesmo comportamento, não o mesmo código**: teclado, foco visível, `aria-*` e textos em português iguais aos da versão React. O elemento é achado por atributo `data-<id>`, para várias cópias na mesma página funcionarem.
+- **Movimento reduzido**: `matchMedia('(prefers-reduced-motion: reduce)')` antes de tudo o que se move sozinho, e `@media (prefers-reduced-motion: reduce)` no CSS. O `check-exports` reprova a página que ainda move `transform` 500 ms depois de carregar com a preferência ligada.
+- **Fotos** por caminho literal (`/fotos/…`): a exportação as leva no `.zip`, com caminho relativo.
+
 ## Tipos de código e exportação
 
-| `code(params)` | Detectado por (`animationCodeKind`) | React | HTML |
+A ordem das fontes (SKILL.md, seção 2) decide o HTML: `fromCss` > `fromSpec` > `fromTimeline` (se existir) > `fromFile` com porte.
+
+| Fonte e `code(params)` | Detectado por (`animationCodeKind`) | React | HTML (relação) |
 | --- | --- | --- | --- |
-| Módulo | `export function Maiuscula` + import de `react` ou `motion/react` | componente pronto | indisponível |
-| Elemento | um único `<motion.x … />`, só literais | componente com `children` | indisponível |
-| CSS | começa como CSS, sem sintaxe de JS | CSS + exemplo em JSX | página que funciona sozinha |
+| `fromCss`: CSS | começa como CSS, sem sintaxe de JS | CSS + exemplo em JSX | página que funciona sozinha (`native`) |
+| `fromSpec`: elemento | um único `<motion.x … />`, só literais | componente com `children` | CSS gerado do spec (`generated`) |
+| `fromFile` com `vanilla`: módulo | `export function Maiuscula` + import de `react` ou `motion/react` | componente pronto | o porte (`native`) |
+| `fromFile` sem `vanilla`: módulo | idem | componente pronto | indisponível: só a exceção de 3D ou WebGL pesado, com o motivo na definição |
 | Trecho | qualquer outra coisa | indisponível ("Trecho, não um componente pronto") | indisponível |
 
 ## Parâmetros e controles

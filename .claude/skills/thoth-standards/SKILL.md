@@ -46,6 +46,7 @@ O caminho completo de uma peça (definição → registro → `src/catalog/index
 7. **SSR.** Toda rota é renderizada no servidor. Nada de `window`, `document`, `localStorage` ou `matchMedia` no topo do módulo ou durante a renderização. Veja a seção SSR de [references/architecture.md](references/architecture.md#ssr-e-carregamento-sob-demanda).
 8. **Sem dependências novas sem justificativa e sem aprovação do usuário.** O que um pacote novo exige está em [references/export-and-dependencies.md](references/export-and-dependencies.md#dependências).
 9. **Pense em quem copia.** O código mostrado é o arquivo real (carregado de `src/catalog/sources.ts`). Ele precisa ser legível, sem dependência escondida do app, e precisa funcionar fora do THOTH (`check:exports`).
+   **React e HTML.** Toda peça nova sai nos dois formatos ou diz por que não sai ([DECISIONS/0027](../../../docs/DECISIONS/0027-toda-peca-em-react-e-html.md)), e cada formato declara a relação honesta: nativo, gerado, invólucro, equivalente ou estático. Estático nunca é chamado de "HTML" sem a palavra "estático". Ordem por tipo e medida (`npm run export:coverage`) em [references/export-and-dependencies.md](references/export-and-dependencies.md), seção "Relação de cada formato".
 10. **Prove que funciona.** Compilar não basta: abra a peça no navegador, use cada controle, troque o tema, encolha para 375 px e leia o console. Como fazer nesta máquina: [references/verification.md](references/verification.md).
 
 ## Arquivos gerados: nunca edite à mão
@@ -85,7 +86,7 @@ Use uma só quando ela basta. Um componente novo não precisa de uma animação 
 - [references/code-conventions.md](references/code-conventions.md): TypeScript, nomes, imports permitidos, arquivos listados na definição, API das propriedades, auxiliares compartilhados.
 - [references/visual-identity.md](references/visual-identity.md): tokens, tipografia, espaçamento, elevação, temas, ícones, fotos e textos.
 - [references/accessibility.md](references/accessibility.md): regras, padrões WAI-ARIA, movimento reduzido e a verificação automática da prévia.
-- [references/export-and-dependencies.md](references/export-and-dependencies.md): React, HTML e Markdown para IA, portabilidade, tema exportado, equivalentes do Kit HTML, dependências e validação.
+- [references/export-and-dependencies.md](references/export-and-dependencies.md): React, HTML e Markdown para IA, relação de cada formato (nativo, gerado, invólucro, equivalente, estático) e cobertura (`npm run export:coverage`), portabilidade, tema exportado, equivalentes do Kit HTML, dependências e validação.
 - [references/verification.md](references/verification.md): comandos, servidor de desenvolvimento, navegador automatizado e armadilhas desta máquina.
 - [references/doc-drift.md](references/doc-drift.md): onde a documentação e o código divergem hoje.
 - [scripts/inspect-element.mjs](scripts/inspect-element.mjs): confere os contratos de uma peça (metadados, arquivos, imports, controles, exportação e relatório de validação) sem alterar nada. Uso: `node .claude/skills/thoth-standards/scripts/inspect-element.mjs component:<id>` (ou `kit:`, `animation:`, `layout:`).

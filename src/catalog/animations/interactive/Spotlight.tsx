@@ -16,8 +16,10 @@ export interface SpotlightProps {
 /** Pointer position inside the card, as CSS variables: no React render per frame. */
 function track(e: PointerEvent<HTMLDivElement>) {
   const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
+  // Divided by the scale: inside a scaled container (a reduced preview) the screen pixels are not the element's own.
+  const k = r.width / (e.currentTarget.offsetWidth || r.width) || 1
+  e.currentTarget.style.setProperty('--x', `${(e.clientX - r.left) / k}px`)
+  e.currentTarget.style.setProperty('--y', `${(e.clientY - r.top) / k}px`)
 }
 
 /**

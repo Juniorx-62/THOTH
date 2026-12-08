@@ -157,7 +157,9 @@ const port: VanillaPort = (p) => {
     }
     function point(e) {
       const r = canvas.getBoundingClientRect()
-      return { x: e.clientX - r.left, y: e.clientY - r.top }
+      // Dividido pela escala: num contêiner reduzido, o pixel da tela não é o do elemento.
+      const k = r.width / (canvas.offsetWidth || r.width) || 1
+      return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
     }
     function up() {
       if (!last) return

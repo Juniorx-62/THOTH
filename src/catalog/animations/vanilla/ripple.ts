@@ -47,8 +47,10 @@ function ripple(button, opts = options) {
     const ring = document.createElement('span')
     ring.className = 'ripple__ring'
     ring.setAttribute('aria-hidden', 'true')
-    ring.style.left = e.clientX - r.left + 'px'
-    ring.style.top = e.clientY - r.top + 'px'
+    // Dividido pela escala: num contêiner reduzido, o pixel da tela não é o do elemento.
+    const k = r.width / (button.offsetWidth || r.width) || 1
+    ring.style.left = (e.clientX - r.left) / k + 'px'
+    ring.style.top = (e.clientY - r.top) / k + 'px'
     button.append(ring)
     const center = 'translate(-50%, -50%) '
     // Movimento reduzido: o anel já nasce no tamanho final e só esmaece.

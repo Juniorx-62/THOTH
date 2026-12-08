@@ -128,9 +128,11 @@ export function QrCode({
     const target = disc.current
     if (!target || !live) return
     const box = event.currentTarget.getBoundingClientRect()
-    const radius = box.width * (DISC / 2)
+    // Divided by the scale: inside a scaled container (a reduced preview) the screen pixels are not the element's own.
+    const k = box.width / (event.currentTarget.offsetWidth || box.width) || 1
+    const radius = (box.width / k) * (DISC / 2)
     // Only the position changes (transform): the dots are never repainted.
-    target.style.transform = `translate3d(${Math.round(event.clientX - box.left - radius)}px, ${Math.round(event.clientY - box.top - radius)}px, 0)`
+    target.style.transform = `translate3d(${Math.round((event.clientX - box.left) / k - radius)}px, ${Math.round((event.clientY - box.top) / k - radius)}px, 0)`
     target.setAttribute('data-live', '')
     clearTimeout(idle.current)
     idle.current = setTimeout(turnOff, IDLE_MS)

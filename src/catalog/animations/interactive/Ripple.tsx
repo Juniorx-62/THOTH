@@ -29,8 +29,10 @@ export function Ripple({
 
   const add = (e: PointerEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
+    // Divided by the scale: inside a scaled container (a reduced preview) the screen pixels are not the element's own.
+    const k = r.width / (e.currentTarget.offsetWidth || r.width) || 1
     const id = next.current++
-    setRipples((rs) => [...rs, { id, x: e.clientX - r.left, y: e.clientY - r.top }])
+    setRipples((rs) => [...rs, { id, x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }])
   }
 
   return (

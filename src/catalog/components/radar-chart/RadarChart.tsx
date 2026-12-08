@@ -140,8 +140,10 @@ export function RadarChart({
   /** Pointer anywhere over the plot picks the nearest spoke. */
   const onMove = (e: PointerEvent<SVGRectElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
-    const dx = e.clientX - box.left - c.x
-    const dy = e.clientY - box.top - c.y
+    // The plot is w px wide: dividing by the scale keeps a reduced preview pointing at the right spoke.
+    const k = box.width / w || 1
+    const dx = (e.clientX - box.left) / k - c.x
+    const dy = (e.clientY - box.top) / k - c.y
     if (Math.hypot(dx, dy) < 6) return
     const turn = (Math.atan2(dy, dx) + Math.PI / 2 + Math.PI * 2) % (Math.PI * 2)
     setActive(Math.round(turn / ((Math.PI * 2) / n)) % n)

@@ -55,7 +55,9 @@ export function SignaturePad({ label = 'Assinatura', onChange, height = 160, all
 
   const point = (e: PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
-    return { x: e.clientX - r.left, y: e.clientY - r.top }
+    // Divided by the scale: inside a scaled container (a reduced preview) the screen pixels are not the element's own.
+    const k = r.width / (e.currentTarget.offsetWidth || r.width) || 1
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }
   }
   const down = (e: PointerEvent<HTMLCanvasElement>) => {
     if (disabled) return

@@ -121,13 +121,17 @@ export function ScratchReveal({ children, threshold = 0.55, brush = 36, hint = '
     const ctx = el?.getContext('2d')
     if (!el || !ctx || done.current) return
     const rect = el.getBoundingClientRect()
-    const dpr = el.width / rect.width
-    const x = (e.clientX - rect.left) * dpr
-    const y = (e.clientY - rect.top) * dpr
+    if (!rect.width || !rect.height) return
+    // Draw in on-screen pixels: the transform maps them onto the canvas buffer on each axis. It replaces
+    // the scale paintCover left behind, which was being applied on top of coordinates already multiplied
+    // by the pixel ratio (on a 125% screen the stroke landed 25% further from the pointer).
+    ctx.setTransform(el.width / rect.width, 0, 0, el.height / rect.height, 0, 0)
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
     ctx.globalCompositeOperation = 'destination-out'
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    ctx.lineWidth = brush * dpr
+    ctx.lineWidth = brush
     ctx.beginPath()
     const from = last.current ?? { x, y }
     ctx.moveTo(from.x, from.y)

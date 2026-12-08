@@ -77,8 +77,10 @@ function spotlight(grid, opts = options) {
   grid.querySelectorAll('.spotlight__card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect()
-      card.style.setProperty('--x', e.clientX - r.left + 'px')
-      card.style.setProperty('--y', e.clientY - r.top + 'px')
+      // Dividido pela escala: num contêiner reduzido, o pixel da tela não é o do elemento.
+      const k = r.width / (card.offsetWidth || r.width) || 1
+      card.style.setProperty('--x', (e.clientX - r.left) / k + 'px')
+      card.style.setProperty('--y', (e.clientY - r.top) / k + 'px')
     })
   })
 }

@@ -6,6 +6,10 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 ### Calendário do mês ocupa a tela inteira
 - **Semanas esticam:** a partir de 672 px de largura, a grade do mês divide entre as semanas a altura que sobra, então em tela cheia vai até o fim da janela (antes parava na metade). No celular as linhas mantêm a altura mínima. HTML estático recapturado.
 
+### O ponteiro e o efeito no mesmo lugar
+- **Raspadinha:** o traço não acompanhava o mouse em telas com escala acima de 100% (a escala da tela entrava duas vezes; em 125%, o traço caía 25% mais longe). Agora desenha em pixels da tela, convertidos para o canvas em cada eixo. A versão em HTML já estava certa.
+- **Mesmo cuidado em outras peças:** Assinatura (React e HTML), Bola arrastável (React e HTML), QR Code (disco do efeito), Gráfico de radar (eixo sob o ponteiro), Holofote e Ondulação (React e HTML) passam a dividir a posição pela escala do contêiner, para não errar o ponteiro quando aparecem reduzidas.
+
 ### Quatro correções pequenas das auditorias
 - **Comparar:** `/compare?ids=a&ids=b` (parâmetro repetido) era ignorado sem aviso; agora vale como `ids=a,b` (`searchIds` em `compare-ids.ts`, com teste).
 - **Menu suspenso:** o "Como usar" com escolha única declara `order` e `setOrder` com `useState`.

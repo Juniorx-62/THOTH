@@ -120,8 +120,10 @@ ${srOnlyCss('.dball__sr')}
       ball.setPointerCapture(e.pointerId)
       const b = ball.getBoundingClientRect()
       const r = root.getBoundingClientRect()
-      drag = { dx: e.clientX - b.left, dy: e.clientY - b.top }
-      latest = { x: b.left - r.left, y: b.top - r.top }
+      // Dividido pela escala: num contêiner reduzido, o pixel da tela não é o do elemento.
+      const k = r.width / (root.offsetWidth || r.width) || 1
+      drag = { dx: (e.clientX - b.left) / k, dy: (e.clientY - b.top) / k }
+      latest = { x: (b.left - r.left) / k, y: (b.top - r.top) / k }
       root.dataset.dragging = ''
       place(latest)
     })
@@ -129,9 +131,10 @@ ${srOnlyCss('.dball__sr')}
       if (!drag) return
       const r = root.getBoundingClientRect()
       const size = ball.offsetWidth
+      const k = r.width / (root.offsetWidth || r.width) || 1
       latest = {
-        x: Math.min(r.width - size, Math.max(0, e.clientX - r.left - drag.dx)),
-        y: Math.min(r.height - size, Math.max(0, e.clientY - r.top - drag.dy)),
+        x: Math.min(r.width / k - size, Math.max(0, (e.clientX - r.left) / k - drag.dx)),
+        y: Math.min(r.height / k - size, Math.max(0, (e.clientY - r.top) / k - drag.dy)),
       }
       place(latest)
     })

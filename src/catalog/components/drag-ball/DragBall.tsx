@@ -44,17 +44,20 @@ export function DragBall({ corner, onCornerChange, label, children, size = 48, i
     if (disabled || !box.current) return
     e.currentTarget.setPointerCapture(e.pointerId)
     const b = e.currentTarget.getBoundingClientRect()
-    drag.current = { dx: e.clientX - b.left, dy: e.clientY - b.top }
     const r = box.current.getBoundingClientRect()
-    latest.current = { x: b.left - r.left, y: b.top - r.top }
+    // Divided by the scale: inside a scaled container (a reduced preview) the screen pixels are not the element's own.
+    const k = r.width / (box.current.offsetWidth || r.width) || 1
+    drag.current = { dx: (e.clientX - b.left) / k, dy: (e.clientY - b.top) / k }
+    latest.current = { x: (b.left - r.left) / k, y: (b.top - r.top) / k }
     setPos(latest.current)
   }
   const move = (e: PointerEvent<HTMLButtonElement>) => {
     if (!drag.current || !box.current) return
     const r = box.current.getBoundingClientRect()
+    const k = r.width / (box.current.offsetWidth || r.width) || 1
     latest.current = {
-      x: Math.min(r.width - size, Math.max(0, e.clientX - r.left - drag.current.dx)),
-      y: Math.min(r.height - size, Math.max(0, e.clientY - r.top - drag.current.dy)),
+      x: Math.min(r.width / k - size, Math.max(0, (e.clientX - r.left) / k - drag.current.dx)),
+      y: Math.min(r.height / k - size, Math.max(0, (e.clientY - r.top) / k - drag.current.dy)),
     }
     setPos(latest.current)
   }

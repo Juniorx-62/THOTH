@@ -66,3 +66,11 @@ ultimo_batimento: 2026-12-07 16:44
 - [ ] Restante da decisão 0027: HTML nativo dos 46 componentes da fila; as 8 animações 3D ficam só em React.
 
 ultimo_batimento: 2026-12-07 21:55
+
+## Noite de 07 para 08/12 (pedido do usuário às 22:20: "repita o mesmo esquema de ontem")
+- Esta sessão segue com o HTML nativo dos componentes até o limite de 5 h (renova às 01:40). A tarefa agendada `thoth-noite-0812` dispara às 01:50 e continua: validar o que estiver sem commit, portar o restante da fila em lotes e depois auditar.
+- [ ] HTML nativo: infraestrutura e lote 1 (agente em andamento desde 22:15).
+- [ ] HTML nativo: lotes seguintes (38 componentes).
+- [ ] Auditoria contínua do que mudou em 07/12.
+
+ultimo_batimento: 2026-12-07 22:22

@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-08T17:18:46.246Z",
+ "generatedAt": "2026-12-08T20:00:16.689Z",
  "environment": {
-  "node": "v24.16.0",
-  "chrome": "Chrome/157.0.8103.81",
+  "node": "v24.22.3",
+  "chrome": "Chrome/158.0.8127.88",
   "vite": "8.3.8",
   "typescript": "5.9.3",
   "tailwindcss": "4.3.5"
@@ -24211,8 +24211,8 @@
      }
     },
     "issues": [],
-    "hash": "0b33c38c418662",
-    "validatedAt": "2026-12-07T19:42:32.014Z"
+    "hash": "0076fba539592e",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    },
    "html": {
     "status": "pass",
@@ -25116,8 +25116,8 @@
      }
     },
     "issues": [],
-    "hash": "1f663fdfc123d5",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0ecb4b36777989",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:master-detail": {
@@ -25196,8 +25196,8 @@
      }
     },
     "issues": [],
-    "hash": "199d6becbd5bc6",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "05629e2f569c8d",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:helpdesk-inbox": {
@@ -25276,8 +25276,8 @@
      }
     },
     "issues": [],
-    "hash": "09566d1edae6df",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "08108dbe8f21e7",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:docs-page": {
@@ -25356,8 +25356,8 @@
      }
     },
     "issues": [],
-    "hash": "164fbd854ab878",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "15b588eae806e2",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:dashboard-overview": {
@@ -25516,8 +25516,8 @@
      }
     },
     "issues": [],
-    "hash": "15ee5c6169be2b",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "099acaffed5c53",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:auth-split": {
@@ -25676,8 +25676,8 @@
      }
     },
     "issues": [],
-    "hash": "0fcc90c05f188e",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "084a93eea02000",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:settings": {
@@ -25756,8 +25756,8 @@
      }
     },
     "issues": [],
-    "hash": "02ba1bbc3e2f83",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "07fa481707e711",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:profile": {
@@ -25836,8 +25836,8 @@
      }
     },
     "issues": [],
-    "hash": "104225aca95bd0",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "06fd0f801f6f14",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:profile-cards": {
@@ -25916,8 +25916,8 @@
      }
     },
     "issues": [],
-    "hash": "05e63437d52c22",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "148e406a5972ba",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:cancel-subscription": {
@@ -25996,8 +25996,8 @@
      }
     },
     "issues": [],
-    "hash": "011546f70a7dc9",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "11b5431d59f1db",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:user-management": {
@@ -26076,8 +26076,8 @@
      }
     },
     "issues": [],
-    "hash": "0e3308539bb6ec",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "05df9ff53bf0d9",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:permissions-matrix": {
@@ -26156,8 +26156,8 @@
      }
     },
     "issues": [],
-    "hash": "1e07300bec25a0",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "127fc734d3850b",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:admin-table": {
@@ -26236,8 +26236,8 @@
      }
     },
     "issues": [],
-    "hash": "1fed9534f891cf",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "076796b0ba120b",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:multi-step-form": {
@@ -26316,8 +26316,8 @@
      }
     },
     "issues": [],
-    "hash": "14e31144e78cdd",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0a1921cbe8fc24",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:onboarding-checklist": {
@@ -26396,8 +26396,8 @@
      }
     },
     "issues": [],
-    "hash": "1868ef614a7de8",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "00ac7661f0a202",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:task-board": {
@@ -26476,8 +26476,8 @@
      }
     },
     "issues": [],
-    "hash": "0799bccb83bf5c",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1a5693f48d3e3e",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:month-calendar": {
@@ -26556,8 +26556,8 @@
      }
     },
     "issues": [],
-    "hash": "04305bc9f78a08",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "16ca55d3ac3929",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:booking": {
@@ -26636,8 +26636,8 @@
      }
     },
     "issues": [],
-    "hash": "0ec28a0106d5ff",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "13642b2f83ffbd",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:storefront-sections": {
@@ -26716,8 +26716,8 @@
      }
     },
     "issues": [],
-    "hash": "0c736b35c86241",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0d70b20d13eef3",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:product-page": {
@@ -26796,8 +26796,8 @@
      }
     },
     "issues": [],
-    "hash": "0db120138d3590",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0fe6185b39c116",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:checkout": {
@@ -26956,8 +26956,8 @@
      }
     },
     "issues": [],
-    "hash": "1a4bf2a2616d40",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0377c7fa3b5be7",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:pricing": {
@@ -27116,8 +27116,8 @@
      }
     },
     "issues": [],
-    "hash": "025031bcf023d1",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1688bb60d35367",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:landing-page": {
@@ -27196,8 +27196,8 @@
      }
     },
     "issues": [],
-    "hash": "04fc0d9cd62e71",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1c66ca18ed8ce7",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:hero-sections": {
@@ -27276,8 +27276,8 @@
      }
     },
     "issues": [],
-    "hash": "18286856b8a7cd",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1cb92868105b62",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:logo-sections": {
@@ -27356,8 +27356,8 @@
      }
     },
     "issues": [],
-    "hash": "1993a06990baca",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0bc29c98c32bad",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:feature-sections": {
@@ -27436,8 +27436,8 @@
      }
     },
     "issues": [],
-    "hash": "1f19e35d279629",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1e2f85ed79d131",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:how-it-works-sections": {
@@ -27516,8 +27516,8 @@
      }
     },
     "issues": [],
-    "hash": "17fb890198dbb1",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0587e8dd825900",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:bento-grid": {
@@ -27596,8 +27596,8 @@
      }
     },
     "issues": [],
-    "hash": "08f9e73c81bc69",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "03766626e06e81",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:bento-tiles": {
@@ -27676,8 +27676,8 @@
      }
     },
     "issues": [],
-    "hash": "13957021e26d92",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0797bad6fb9e3f",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:integrations-directory": {
@@ -27756,8 +27756,8 @@
      }
     },
     "issues": [],
-    "hash": "1c30d7c0e7df7a",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1777e636eb9465",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:social-proof-sections": {
@@ -27836,8 +27836,8 @@
      }
     },
     "issues": [],
-    "hash": "0a45f0a08a71c4",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "112e77b5183e1e",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:testimonials": {
@@ -27916,8 +27916,8 @@
      }
     },
     "issues": [],
-    "hash": "1fd05ae00d171f",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0a64efe1d7237c",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:stats-sections": {
@@ -27996,8 +27996,8 @@
      }
     },
     "issues": [],
-    "hash": "1372ad6b770f3f",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1e6d9c2376aff8",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:comparison-sections": {
@@ -28076,8 +28076,8 @@
      }
     },
     "issues": [],
-    "hash": "0a39e2d2726168",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1c00bcb01aabb0",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:faq-sections": {
@@ -28156,8 +28156,8 @@
      }
     },
     "issues": [],
-    "hash": "1fe730e5ce54d0",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "14f18767bc403e",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:cta-sections": {
@@ -28236,8 +28236,8 @@
      }
     },
     "issues": [],
-    "hash": "09ede09d0448be",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1e851a82c19807",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:navigation-bars": {
@@ -28316,8 +28316,8 @@
      }
     },
     "issues": [],
-    "hash": "1fe1fa4321b365",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1344aa5850f1f8",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:announcement-banners": {
@@ -28396,8 +28396,8 @@
      }
     },
     "issues": [],
-    "hash": "057eaa523e83cc",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "15e38aef247591",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:footer-sections": {
@@ -28476,8 +28476,8 @@
      }
     },
     "issues": [],
-    "hash": "066575701ff15d",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0c79d8b88e8ea6",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:newsletter-signup": {
@@ -28556,8 +28556,8 @@
      }
     },
     "issues": [],
-    "hash": "0d048967a42e67",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1041a453ec7d72",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:waitlist-signup": {
@@ -28636,8 +28636,8 @@
      }
     },
     "issues": [],
-    "hash": "14a844e0b30461",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0cfe658382c776",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:download-sections": {
@@ -28716,8 +28716,8 @@
      }
     },
     "issues": [],
-    "hash": "199ac18621b30b",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1dfec8d5d3353b",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:about-sections": {
@@ -28776,7 +28776,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "197 elementos visíveis"
+      "detail": "194 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -28796,8 +28796,8 @@
      }
     },
     "issues": [],
-    "hash": "01dde08d861743",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0f4c0946588992",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:team-sections": {
@@ -28876,8 +28876,8 @@
      }
     },
     "issues": [],
-    "hash": "1c583a9cae34ef",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "16277e71fce0c9",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:careers-sections": {
@@ -28956,8 +28956,8 @@
      }
     },
     "issues": [],
-    "hash": "0712f460ee0c51",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "15b59faaea1c01",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:timeline-sections": {
@@ -29036,8 +29036,8 @@
      }
     },
     "issues": [],
-    "hash": "18966c165069eb",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "137a48c3874a0a",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:contact-sections": {
@@ -29116,8 +29116,8 @@
      }
     },
     "issues": [],
-    "hash": "1233e6f5f596ec",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "0964e5f701c9fb",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:blog-sections": {
@@ -29196,8 +29196,8 @@
      }
     },
     "issues": [],
-    "hash": "0ffd5efd6e862c",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1959841b0b6de0",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:changelog-sections": {
@@ -29276,8 +29276,8 @@
      }
     },
     "issues": [],
-    "hash": "09d024547a6447",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1e75d8b4d9068c",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:showcase-sections": {
@@ -29356,8 +29356,8 @@
      }
     },
     "issues": [],
-    "hash": "1d88a1ed38838d",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "009dbdad108e77",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:photo-gallery": {
@@ -29436,8 +29436,8 @@
      }
     },
     "issues": [],
-    "hash": "0661b16164035c",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "053c7a6ebe4409",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:error-pages": {
@@ -29596,8 +29596,8 @@
      }
     },
     "issues": [],
-    "hash": "1057a244026588",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1ec419dba5af7d",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "layout:record-detail": {
@@ -29676,8 +29676,8 @@
      }
     },
     "issues": [],
-    "hash": "0319e98cd1976a",
-    "validatedAt": "2026-12-08T00:37:59.728Z"
+    "hash": "1fce33a900be9d",
+    "validatedAt": "2026-12-08T20:00:16.689Z"
    }
   },
   "component:phone-field": {

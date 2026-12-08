@@ -315,6 +315,10 @@ function FacetMenu({ facet, selected, onChange, size, disabled, labels }: FacetM
     } else if ((e.key === 'Enter' || (e.key === ' ' && !inSearch)) && filtered[active]) {
       e.preventDefault()
       toggle(filtered[active].value)
+    } else if (e.key === 'Tab') {
+      // Focus back on the facet button before the default Tab (the panel is in a portal), so Tab and
+      // Shift+Tab move on from the button and the panel closes instead of leaving focus on the body.
+      close(true)
     }
   }
 

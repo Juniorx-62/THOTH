@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T16:36:48.263Z",
+ "generatedAt": "2026-12-08T17:13:14.481Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -4055,11 +4055,12 @@
      }
     },
     "issues": [],
-    "hash": "00c60e250d085f",
-    "validatedAt": "2026-12-08T00:53:40.399Z"
+    "hash": "18aa97eb0dc60b",
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    },
    "html": {
     "status": "pass",
+    "relation": "counterpart",
     "checks": {
      "render": {
       "ok": true,
@@ -4084,8 +4085,7 @@
     },
     "issues": [],
     "hash": "1eb20f26ddb4a1",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "counterpart"
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    }
   },
   "component:context-menu": {
@@ -5976,7 +5976,7 @@
     },
     "issues": [],
     "hash": "0f02de944e9741",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    },
    "html": {
     "status": "pass",
@@ -6004,8 +6004,8 @@
      }
     },
     "issues": [],
-    "hash": "05e46e404baaee",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "16c2dc281a35fe",
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    }
   },
   "component:kanban": {
@@ -10861,7 +10861,7 @@
     },
     "issues": [],
     "hash": "0bd1a52701e53b",
-    "validatedAt": "2026-12-07T18:48:24.826Z"
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    }
   },
   "kit:password": {
@@ -11389,6 +11389,7 @@
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -11413,8 +11414,7 @@
     },
     "issues": [],
     "hash": "1eb20f26ddb4a1",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    }
   },
   "kit:command": {
@@ -29727,8 +29727,8 @@
      }
     },
     "issues": [],
-    "hash": "0f4f8f8f291c6f",
-    "validatedAt": "2026-12-07T18:48:24.826Z"
+    "hash": "0cd70ee754ef70",
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    },
    "html": {
     "status": "pass",
@@ -29757,7 +29757,7 @@
     },
     "issues": [],
     "hash": "0bd1a52701e53b",
-    "validatedAt": "2026-12-07T18:48:24.826Z"
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    }
   },
   "component:filter-bar": {
@@ -29807,8 +29807,8 @@
      }
     },
     "issues": [],
-    "hash": "04b97eb0e62220",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "18987a5c10618b",
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    },
    "html": {
     "status": "pass",
@@ -29836,8 +29836,8 @@
      }
     },
     "issues": [],
-    "hash": "1869eebec91e13",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "042b8ca5c684a8",
+    "validatedAt": "2026-12-08T17:13:14.481Z"
    }
   }
  }

@@ -331,7 +331,8 @@ export function PhoneField({
       e.preventDefault()
       pick(filtered[active])
     } else if (e.key === 'Tab') {
-      close(null)
+      // Focus back on the country button before the default Tab: Tab then goes on to the number field.
+      close('button')
     }
   }
 

@@ -198,7 +198,7 @@ export function portTokens(css: string): string {
 
 /** The example page around a component port: the theme's background and text, the piece centred. */
 const PORT_PAGE_STYLE =
-  'body { margin: 0; min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 24px; padding: 32px; box-sizing: border-box; font-family: system-ui, sans-serif; background: var(--color-background); color: var(--color-fg); }'
+  'body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; justify-items: center; align-content: center; gap: 24px; padding: 32px; box-sizing: border-box; font-family: system-ui, sans-serif; background: var(--color-background); color: var(--color-fg); }'
 
 /**
  * HTML of a component with a hand port (src/catalog/components/<id>/html.ts): markup, CSS with THOTH's
@@ -235,7 +235,7 @@ async function componentHtmlFromPort(def: AnyDef, port: VanillaPort, props: Reco
       'Porte à mão da versão em React para HTML, CSS e JavaScript puro, sem biblioteca: o mesmo comportamento, o mesmo teclado e os mesmos avisos para leitores de tela. Os ajustes da página entram na marcação e no objeto options do .js.',
     files: [
       { path: `${def.id}.css`, label: 'CSS', role: 'style', code: `${tokens ? `${tokens}\n` : ''}${css}\n` },
-      { path: `${def.id}.js`, label: 'JavaScript', role: 'script', code: raw.js },
+      { path: `${def.id}.js`, label: 'JavaScript', role: 'script', code: relative(raw.js) },
       { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
     ],
     assets,

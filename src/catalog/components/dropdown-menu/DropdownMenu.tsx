@@ -83,6 +83,7 @@ const toRows = (items: MenuEntry[]): Row[] =>
 export function DropdownMenu({ children, items, side = 'bottom', align = 'start', className }: DropdownMenuProps) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const fallbackTriggerId = useId()
   const openedByKey = useRef(false)
   // Open submenus register a "close me" callback, so Escape closes one level at a time.
   const backStack = useRef<Array<() => void>>([])
@@ -103,9 +104,12 @@ export function DropdownMenu({ children, items, side = 'bottom', align = 'start'
     [anchorRef, floatingRef],
   )
 
-  const childProps = children.props as Record<string, (e: unknown) => void>
+  const childProps = children.props as Record<string, (e: unknown) => void> & { id?: string }
+  // The menu is named by its trigger (aria-labelledby), so the trigger needs an id: keep the caller's one.
+  const triggerId = childProps.id ?? fallbackTriggerId
   const trigger = cloneElement(children, {
     ref: anchorRef,
+    id: triggerId,
     'aria-haspopup': 'menu',
     'aria-expanded': open,
     'aria-controls': open ? menuId : undefined,
@@ -134,13 +138,15 @@ export function DropdownMenu({ children, items, side = 'bottom', align = 'start'
         createPortal(
           <MenuPanel
             id={menuId}
+            labelledBy={triggerId}
             items={items}
             panelRef={floatingRef as Ref<HTMLDivElement>}
             style={style}
             className={className}
             autoActivate={openedByKey.current}
             onDone={() => close()}
-            onTab={() => close(false)}
+            // Focus back on the trigger before the default Tab, so Tab and Shift+Tab move on from there.
+            onTab={() => close(true)}
             backStack={backStack}
           />,
           target,
@@ -167,6 +173,8 @@ interface MenuPanelProps {
   onPointerEnter?: () => void
   backStack: MutableRefObject<Array<() => void>>
   label?: string
+  /** Root menu only: id of the element that names the menu (the trigger). */
+  labelledBy?: string
 }
 
 function MenuPanel({
@@ -183,6 +191,7 @@ function MenuPanel({
   onPointerEnter,
   backStack,
   label,
+  labelledBy,
 }: MenuPanelProps) {
   const ref = useRef<HTMLDivElement | null>(null)
   const items = toRows(entries)
@@ -422,6 +431,7 @@ function MenuPanel({
       id={id}
       role="menu"
       aria-label={label}
+      aria-labelledby={label ? undefined : labelledBy}
       tabIndex={-1}
       aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
       onKeyDown={onKey}

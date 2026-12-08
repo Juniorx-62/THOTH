@@ -288,11 +288,11 @@ export function StudioPage() {
                   <GlslEditor value={state.glsl} onChange={(v) => set('glsl', v)} errorLines={errorLines} jump={jump} />
                 </Suspense>
                 {errors.length > 0 ? (
-                  <ul role="alert" className="flex max-h-40 flex-col gap-1 overflow-auto rounded-lg border border-danger/40 bg-danger/10 p-2 font-mono text-xs text-fg">
+                  <ul role="alert" className="flex max-h-40 flex-col gap-1 overflow-auto rounded-lg border border-error/40 bg-error/10 p-2 font-mono text-xs text-fg">
                     {errors.map((e, i) => (
                       <li key={i}>
                         {e.line > 0 ? (
-                          <button type="button" onClick={() => setJump((j) => ({ line: e.line, n: j.n + 1 }))} className="mr-2 rounded px-1.5 py-0.5 underline hover:bg-danger/20 focus-visible:outline-2 focus-visible:outline-ring">
+                          <button type="button" onClick={() => setJump((j) => ({ line: e.line, n: j.n + 1 }))} className="mr-2 rounded px-1.5 py-0.5 underline hover:bg-error/20 focus-visible:outline-2 focus-visible:outline-ring">
                             linha {e.line}
                           </button>
                         ) : null}

@@ -60,3 +60,9 @@ ultimo_batimento: 2026-12-07 15:55
 - [ ] Revisão das paletas de cores em sessão separada (branch revisao-paletas), a pedido do usuário.
 
 ultimo_batimento: 2026-12-07 16:44
+- [x] `df9b315` revisão das paletas juntada ao branch (verify aprovado aqui depois da junção).
+- [x] `31ae7f7` etapa 7: estático nas 53 telas e em 15 componentes de apresentação; 46 componentes na fila de HTML nativo (static-policy.ts). static/ com 3,9 MB (616 KB gzip), carregada sob demanda. Validado: check-exports (58 telas, 15 componentes, --stale), verify.
+- [x] `b316b89` etapa 8 completa (filtro "Versão em HTML" nas galerias), rádio no menu, avisos no /compare e /components, guias em .md.
+- [ ] Restante da decisão 0027: HTML nativo dos 46 componentes da fila; as 8 animações 3D ficam só em React.
+
+ultimo_batimento: 2026-12-07 21:55

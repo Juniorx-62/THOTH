@@ -10,7 +10,7 @@ import { Page, PageHeader, SectionHeader } from '~/components/app/PageHeader'
 import { componentToKit } from '~/features/export/counterparts'
 import { loadReport, STATUS_LABEL, type ValidationReport } from '~/features/export/report'
 import { Select, Skeleton } from '~/components/ui'
-import { parseCompareIds, quotedList } from '~/features/library/compare-ids'
+import { parseCompareIds, quotedList, searchIds } from '~/features/library/compare-ids'
 import { privateHead } from '~/features/seo/page-heads'
 
 const MAX = 3
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/compare')({
   // `ids`: os ids dos componentes separados por vírgula, no máximo três. Fica como veio: o que não existe
   // (ou passa de três) é deixado de fora pela página, que avisa quais foram ignorados.
   validateSearch: (s: Record<string, unknown>) => ({
-    ids: typeof s.ids === 'string' ? s.ids || undefined : typeof s.ids === 'number' ? String(s.ids) : undefined,
+    ids: searchIds(s.ids),
   }),
   head: () => privateHead('Comparar componentes', '/compare', 'Duas ou três peças lado a lado, com as propriedades de partida de cada uma.'),
   staticData: { crumb: 'Comparar', trail: [{ label: 'Biblioteca' }] },

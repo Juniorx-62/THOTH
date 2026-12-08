@@ -65,7 +65,13 @@ const MEDIA = /\/(?:fotos|kit\/assets)\/[\w./%-]+\.(?:webp|jpe?g|png|avif|gif|sv
 /** /fotos/x.webp → fotos/x.webp: a página abre também direto do disco (file://). */
 const relativeMedia = (code: string) => code.replace(/(["'(\s,])\/(fotos|kit\/assets)\//g, '$1$2/')
 
-export function staticPage({ title, css, body }: { title: string; css: string; body: string }) {
+/**
+ * Modelos de tela ocupam a janela inteira: a raiz deles usa min-h-full, que só vale com um pai de altura
+ * definida. Sem isto, numa janela mais alta que a captura, o fundo (e a barra lateral) param no meio.
+ */
+const FILL_STYLE = 'body{display:flex;flex-direction:column}body>div{flex:1;display:flex;flex-direction:column}body>div>:not(svg){flex:1}'
+
+export function staticPage({ title, css, body, fill = false }: { title: string; css: string; body: string; fill?: boolean }) {
   return [
     '<!doctype html>',
     '<html lang="pt-BR" data-theme="dark">',
@@ -74,6 +80,7 @@ export function staticPage({ title, css, body }: { title: string; css: string; b
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     `  <title>${title}</title>`,
     `  <link rel="stylesheet" href="${css}">`,
+    ...(fill ? [`  <style>${FILL_STYLE}</style>`] : []),
     '</head>',
     '<body>',
     body,
@@ -100,7 +107,7 @@ export function staticHtml(snap: StaticSnapshot, currentHash: string | undefined
     files: [
       { path: `${snap.id}.html`, label: 'HTML', role: 'markup', code: `${markup}\n`, zip: false },
       { path: `${snap.id}.css`, label: 'CSS', role: 'style', code: css },
-      { path: 'index.html', role: 'project', code: staticPage({ title: snap.name, css: `${snap.id}.css`, body: markup }) },
+      { path: 'index.html', role: 'project', code: staticPage({ title: snap.name, css: `${snap.id}.css`, body: markup, fill: snap.kind === 'layout' }) },
     ],
     assets,
     dependencies: [

@@ -2,6 +2,13 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-08
+### Quatro correções pequenas das auditorias
+- **Comparar:** `/compare?ids=a&ids=b` (parâmetro repetido) era ignorado sem aviso; agora vale como `ids=a,b` (`searchIds` em `compare-ids.ts`, com teste).
+- **Menu suspenso:** o "Como usar" com escolha única declara `order` e `setOrder` com `useState`.
+- **HTML estático dos modelos de tela:** a página ocupa a janela inteira; no Calendário do mês, o fundo e a barra lateral paravam na altura da captura.
+- **Imagens em órbita:** a foto da Eduarda tinha o texto alternativo "Juliana".
+
 ## 2026-12-07
 ### Paletas alternáveis revisadas (ADR 0028)
 Relatório com antes e depois, referências e capturas: `docs/proposals/paletas-2026-12/README.md`.

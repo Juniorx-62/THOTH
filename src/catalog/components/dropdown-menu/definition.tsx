@@ -123,7 +123,10 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
     )
   },
   usage: (p) =>
-    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\nimport { Button } from './Button'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n` +
+    (p.radios ? `import { useState } from 'react'\n` : '') +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\nimport { Button } from './Button'\n\n` +
+    (p.radios ? `const [order, setOrder] = useState('recent')\n` : '') +
+    `const items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n` +
     (p.radios
       ? `  {\n    type: 'radio-group',\n    label: 'Ordenar por',\n    value: order,\n    onValueChange: setOrder,\n    options: [\n      { value: 'recent', label: 'Mais recentes' },\n      { value: 'name', label: 'Nome' },\n    ],\n  },\n  { type: 'separator' },\n`
       : '') +

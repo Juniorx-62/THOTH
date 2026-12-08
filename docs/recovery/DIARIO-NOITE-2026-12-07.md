@@ -69,8 +69,12 @@ ultimo_batimento: 2026-12-07 21:55
 
 ## Noite de 07 para 08/12 (pedido do usuário às 22:20: "repita o mesmo esquema de ontem")
 - Esta sessão segue com o HTML nativo dos componentes até o limite de 5 h (renova às 01:40). A tarefa agendada `thoth-noite-0812` dispara às 01:50 e continua: validar o que estiver sem commit, portar o restante da fila em lotes e depois auditar.
-- [ ] HTML nativo: infraestrutura e lote 1 (agente em andamento desde 22:15).
+- [x] HTML nativo: infraestrutura e lote 1, `1eda0ee` (8 componentes; check-exports 8/8, amostra de 3 repetida por mim, verify, 13 testes). Componentes com HTML completo: 53 -> 61.
+- [ ] Lotes 2, 3 e 4 em andamento (três agentes opus, 7 cada): generate-button, hold-button, slide-confirm, speed-dial, input-group, label-input, time-field | checklist, expandable-tabs, navigation-menu, table-of-contents, overflow-list, action-bar, emoji-reactions | tree-view, image-accordion, compare-slider, volume-control, prompt-input, filter-bar, theme-picker. Os portes ficam sem commit até eu validar; se a sessão parar, a tarefa das 01:50 valida.
+- Restantes para a tarefa das 01:50 (os mais difíceis): drag-ball, signature-pad, asset-swap, wheel-picker, color-picker, notification-center, folding-bill, step-player, task-stack, scratch-reveal, kanban, pull-to-refresh, globe, photo-cropper, time-scrubber, voice-note, huddle-bar.
 - [ ] HTML nativo: lotes seguintes (38 componentes).
 - [ ] Auditoria contínua do que mudou em 07/12.
 
 ultimo_batimento: 2026-12-07 22:22
+
+ultimo_batimento: 2026-12-07 22:33

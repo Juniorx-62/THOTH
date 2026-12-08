@@ -72,8 +72,8 @@ ultimo_batimento: 2026-12-07 21:55
 - [x] HTML nativo: infraestrutura e lote 1, `1eda0ee` (8 componentes; check-exports 8/8, amostra de 3 repetida por mim, verify, 13 testes). Componentes com HTML completo: 53 -> 61.
 - [x] Lotes 2, 3 e 4 commitados em `92a4958` (check-exports por mim 21/21, verify). Componentes com HTML completo: 82 de 114; 15 estáticos; 17 na fila. `3d86884`: bg-danger inexistente no Botão de segurar e no estúdio trocado por error. Lotes: generate-button, hold-button, slide-confirm, speed-dial, input-group, label-input, time-field | checklist, expandable-tabs, navigation-menu, table-of-contents, overflow-list, action-bar, emoji-reactions | tree-view, image-accordion, compare-slider, volume-control, prompt-input, filter-bar, theme-picker. Os portes ficam sem commit até eu validar; se a sessão parar, a tarefa das 01:50 valida.
 - Restantes para a tarefa das 01:50 (os mais difíceis): drag-ball, signature-pad, asset-swap, wheel-picker, color-picker, notification-center, folding-bill, step-player, task-stack, scratch-reveal, kanban, pull-to-refresh, globe, photo-cropper, time-scrubber, voice-note, huddle-bar.
-- [ ] HTML nativo: lotes seguintes (38 componentes).
-- [ ] Auditoria contínua do que mudou em 07/12.
+- [x] HTML nativo: lotes seguintes concluídos em 08/12 (`92a4958`, `f091402`). Fila zerada: componentes 99 com HTML completo e 15 estáticos, nenhum sem HTML.
+- [x] Auditoria do que mudou em 07/12 (08/12, agente opus só leitura): 4 defeitos confirmados mais 2 anteriores no menu suspenso, corrigidos em `a44e191`. check-exports --stale nas 48 peças desatualizadas: todas aprovadas.
 
 ultimo_batimento: 2026-12-07 22:22
 
@@ -81,3 +81,8 @@ ultimo_batimento: 2026-12-07 22:33
 
 Sessão interativa parou às 22:55 com 98% do limite de 5 h. Árvore limpa. A tarefa das 01:50 segue com os 17 restantes e depois a auditoria.
 ultimo_batimento: 2026-12-07 22:55
+
+A tarefa agendada thoth-noite-0812 disparou às 01:50 de 08/12 e parou no primeiro pedido de permissão (modo padrão, não Auto): nada feito; o trabalho foi retomado na sessão interativa às 12:05.
+Cobertura final da decisão 0027: componentes 99 + 15 estáticos de 114; animações 104 de 112 (8 de 3D só em React); modelos de tela 5 + 53 estáticos de 58.
+estado: concluida (pendências da decisão 0027 encerradas; as 8 animações 3D ficam só em React por decisão)
+ultimo_batimento: 2026-12-08 14:20

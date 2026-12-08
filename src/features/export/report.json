@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T17:13:14.481Z",
+ "generatedAt": "2026-12-08T17:18:46.246Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -244,8 +244,8 @@
      }
     },
     "issues": [],
-    "hash": "00c1dd83a705e3",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "131316d31f31b5",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:split-button": {
@@ -324,8 +324,8 @@
      }
     },
     "issues": [],
-    "hash": "17fd45aee0b558",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "10cba22b966d83",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:generate-button": {
@@ -404,8 +404,8 @@
      }
     },
     "issues": [],
-    "hash": "137b5dbd26c1f5",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "127396e8e4d8e8",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:hold-button": {
@@ -484,8 +484,8 @@
      }
     },
     "issues": [],
-    "hash": "11d44a40da7651",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "122e95e271b497",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:slide-confirm": {
@@ -564,8 +564,8 @@
      }
     },
     "issues": [],
-    "hash": "0e9af4d605ccda",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "1610a31ad60bab",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:speed-dial": {
@@ -644,8 +644,8 @@
      }
     },
     "issues": [],
-    "hash": "052321a053a34d",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "0e1af22dcce2c3",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:drag-ball": {
@@ -724,8 +724,8 @@
      }
     },
     "issues": [],
-    "hash": "1832a378202419",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "1211140e42d882",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:text-field": {
@@ -1124,8 +1124,8 @@
      }
     },
     "issues": [],
-    "hash": "0e643f646513cd",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "14dea16376b6a9",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:otp-input": {
@@ -1284,8 +1284,8 @@
      }
     },
     "issues": [],
-    "hash": "1cb1189dea6304",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "179046d637b988",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:label-input": {
@@ -1364,8 +1364,8 @@
      }
     },
     "issues": [],
-    "hash": "02af461d43839b",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "0947c5f0a229ad",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:editable": {
@@ -1444,8 +1444,8 @@
      }
     },
     "issues": [],
-    "hash": "14ae649ea72755",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "0ce1c4addb9bb9",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:dropzone": {
@@ -1604,8 +1604,8 @@
      }
     },
     "issues": [],
-    "hash": "1ef75dcececc7b",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0fe0f719447d10",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:save-bar": {
@@ -2004,8 +2004,8 @@
      }
     },
     "issues": [],
-    "hash": "160d25fb946df4",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "16a4ea88041d47",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:date-picker": {
@@ -2164,8 +2164,8 @@
      }
     },
     "issues": [],
-    "hash": "12aa1fe4475aeb",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "022807fc1195b1",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:wheel-picker": {
@@ -2244,8 +2244,8 @@
      }
     },
     "issues": [],
-    "hash": "0917489b7f8e48",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0032aec9741103",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:slider": {
@@ -2404,8 +2404,8 @@
      }
     },
     "issues": [],
-    "hash": "1535f71c696903",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0073b07fe894d2",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:rating": {
@@ -2484,8 +2484,8 @@
      }
     },
     "issues": [],
-    "hash": "11e063b7106a01",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "09112ddcb80714",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:checkbox": {
@@ -2644,8 +2644,8 @@
      }
     },
     "issues": [],
-    "hash": "01a8026da8f67c",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "0f79c1403f3ada",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:checklist": {
@@ -2724,8 +2724,8 @@
      }
     },
     "issues": [],
-    "hash": "1676585ab428ed",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "00057932b77c38",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:radio-group": {
@@ -3204,8 +3204,8 @@
      }
     },
     "issues": [],
-    "hash": "0c3adc5559a3fd",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "060132f3426eef",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:alert": {
@@ -3524,8 +3524,8 @@
      }
     },
     "issues": [],
-    "hash": "0d62f7999e2e66",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0427031e2adfc4",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:dialog": {
@@ -4404,8 +4404,8 @@
      }
     },
     "issues": [],
-    "hash": "0bcae0ede5e87f",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "13327a9d46b087",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:accordion": {
@@ -4564,8 +4564,8 @@
      }
     },
     "issues": [],
-    "hash": "029d066b30fab5",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0fc2e6989a1c58",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:breadcrumbs-pagination": {
@@ -4804,8 +4804,8 @@
      }
     },
     "issues": [],
-    "hash": "06b27cf2786f28",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "0d15ab6bfd7a76",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:sidebar": {
@@ -4964,8 +4964,8 @@
      }
     },
     "issues": [],
-    "hash": "1edae04ae572bc",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "164832d0722b82",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:step-player": {
@@ -5044,8 +5044,8 @@
      }
     },
     "issues": [],
-    "hash": "086ccd63f13d35",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "1e103addbe330b",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:guided-tour": {
@@ -5524,8 +5524,8 @@
      }
     },
     "issues": [],
-    "hash": "0a15f6048da321",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0b21d444bc18f4",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:scratch-reveal": {
@@ -5604,8 +5604,8 @@
      }
     },
     "issues": [],
-    "hash": "13cad2ee316259",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "058197d866a4fb",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:data-table": {
@@ -5655,8 +5655,8 @@
      }
     },
     "issues": [],
-    "hash": "0078d23ee07171",
-    "validatedAt": "2026-12-08T00:53:40.399Z"
+    "hash": "0f5b2d9ce6bc50",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    },
    "html": {
     "status": "pass",
@@ -5764,8 +5764,8 @@
      }
     },
     "issues": [],
-    "hash": "1ff4291589d8e5",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "152b1bc6baef82",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:data-list": {
@@ -6084,8 +6084,8 @@
      }
     },
     "issues": [],
-    "hash": "11facd9529d17c",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0a0fcd0b44db37",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:carousel": {
@@ -6484,8 +6484,8 @@
      }
     },
     "issues": [],
-    "hash": "0c01d139ae5855",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0461fbe878e3e5",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:action-node": {
@@ -6804,8 +6804,8 @@
      }
     },
     "issues": [],
-    "hash": "18752854fe61b3",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "13542e06dc2432",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:spinner": {
@@ -7684,8 +7684,8 @@
      }
     },
     "issues": [],
-    "hash": "09d07669feb015",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "182daa43b6b604",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:compare-slider": {
@@ -7764,8 +7764,8 @@
      }
     },
     "issues": [],
-    "hash": "0400c699df8879",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "10e2d3963bb6de",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:image-accordion": {
@@ -7844,8 +7844,8 @@
      }
     },
     "issues": [],
-    "hash": "0955f30e3de794",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "110c4c36379efa",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:photo-cropper": {
@@ -7924,8 +7924,8 @@
      }
     },
     "issues": [],
-    "hash": "1dac4158bbc041",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0c4818f68073bf",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:qr-code": {
@@ -8084,8 +8084,8 @@
      }
     },
     "issues": [],
-    "hash": "1121c362cd4622",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0dd4a6c08961aa",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:volume-control": {
@@ -8164,8 +8164,8 @@
      }
     },
     "issues": [],
-    "hash": "016ab69864b77d",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "00c2c4ebf9ca6e",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:mesh-gradient": {
@@ -8404,8 +8404,8 @@
      }
     },
     "issues": [],
-    "hash": "06f11856072978",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "09054a91d2474c",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:emoji-reactions": {
@@ -8484,8 +8484,8 @@
      }
     },
     "issues": [],
-    "hash": "0dbb7a74bef4ab",
-    "validatedAt": "2026-12-08T01:50:17.280Z"
+    "hash": "1da8deee1fd6ae",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:voice-note": {
@@ -8564,8 +8564,8 @@
      }
     },
     "issues": [],
-    "hash": "1bd2807b1e9c43",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "08cd47a750f609",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:huddle-bar": {
@@ -8644,8 +8644,8 @@
      }
     },
     "issues": [],
-    "hash": "1045f5f878e959",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "04f9bf81971103",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:resizable": {
@@ -8724,8 +8724,8 @@
      }
     },
     "issues": [],
-    "hash": "095300c5eaf073",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "08d7daa3d8072e",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:scroll-area": {
@@ -8804,8 +8804,8 @@
      }
     },
     "issues": [],
-    "hash": "1114af11a525d6",
-    "validatedAt": "2026-12-08T01:28:04.704Z"
+    "hash": "0e79e882c3ca59",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    }
   },
   "component:device-frame": {
@@ -26047,8 +26047,8 @@
      }
     },
     "issues": [],
-    "hash": "1948e2fc9203ba",
-    "validatedAt": "2026-12-08T00:53:40.399Z"
+    "hash": "1d50bcea186c64",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    },
    "html": {
     "status": "pass-deps",
@@ -26207,8 +26207,8 @@
      }
     },
     "issues": [],
-    "hash": "1204c3eb7ae6ac",
-    "validatedAt": "2026-12-08T00:53:40.399Z"
+    "hash": "03901065b19126",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29647,8 +29647,8 @@
      }
     },
     "issues": [],
-    "hash": "0511c7171253b8",
-    "validatedAt": "2026-12-08T00:53:40.399Z"
+    "hash": "1134d9da4cd602",
+    "validatedAt": "2026-12-08T17:18:46.246Z"
    },
    "html": {
     "status": "pass-deps",

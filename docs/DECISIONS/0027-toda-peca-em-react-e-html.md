@@ -70,6 +70,8 @@ As etapas 1 e 2 vêm antes de qualquer gerador, para que o HTML novo já nasça 
   - **Lote 1 (8):** copy-button, split-button, rating, checkbox-group, mask-input, editable, scroll-area e resizable. `html-port-policy.test.ts` (13 testes) confere o glob, a ordem dos caminhos, a fila e o contrato de cada porte (sem hexadecimal, com movimento reduzido, JS que compila). `check-exports` aprovou os 8 (render, isolamento, acessibilidade, interação, 375 px e console); um roteiro em Chrome sem janela, com dois exemplares por página, passou 29 de 29 conferências pelo teclado (menu do botão dividido, notas, selecionar todos, máscara de CPF, edição no lugar, divisórias, rolagem), mais transições zeradas com movimento reduzido nos 8 e os dois temas.
   - **Cobertura de componentes:** HTML completo 53 → 61, estático 15, sem HTML 46 → 38.
 
+- 08/12: fila de HTML nativo zerada (46 portes em `src/catalog/components/<id>/html.ts`). Cobertura: componentes 99 completos e 15 estáticos de 114; animações 104 de 112 (as 8 de 3D pesado ficam só em React); modelos de tela 5 completos e 53 estáticos de 58.
+
 ## Consequências
 - O número de peças com HTML cresce sem prometer o que não entrega: "estático" e "gerado" aparecem como tais.
 - Os portes à mão das animações são o maior volume de trabalho e podem divergir do React. A defesa é a prévia lado a lado e o `check-exports` por peça.

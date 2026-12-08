@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T19:42:32.014Z",
+ "generatedAt": "2026-12-08T00:53:40.399Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -137,6 +137,35 @@
     "hash": "12a67f403b37e3",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "14 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "06d780455a6e44",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:copy-button": {
@@ -1867,6 +1896,7 @@
   "component:color-picker": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -1910,9 +1940,8 @@
      }
     },
     "issues": [],
-    "hash": "132704af76c178",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "0f111096404ac0",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
    }
   },
   "component:rating": {
@@ -2551,6 +2580,7 @@
   "component:theme-picker": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -2594,9 +2624,8 @@
      }
     },
     "issues": [],
-    "hash": "0983f910278213",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "076ebeed3d4389",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
    }
   },
   "component:alert": {
@@ -3373,6 +3402,7 @@
   "component:dropdown-menu": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -3387,7 +3417,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "130 classes"
+      "detail": "134 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3416,9 +3446,8 @@
      }
     },
     "issues": [],
-    "hash": "022764620f8059",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "00c60e250d085f",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
    },
    "html": {
     "status": "pass",
@@ -4554,6 +4583,35 @@
     "hash": "1db8c0a8de3352",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "6 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "054fadde5765cf",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:news-stack": {
@@ -4605,6 +4663,35 @@
     "hash": "1d255f5c634234",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "35 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0c65ea7eda8f5d",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:task-stack": {
@@ -4712,6 +4799,7 @@
   "component:data-table": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -4726,7 +4814,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "147 classes"
+      "detail": "151 classes"
      },
      "typecheck": {
       "ok": true,
@@ -4755,9 +4843,8 @@
      }
     },
     "issues": [],
-    "hash": "1965a4cba18c30",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "0078d23ee07171",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
    },
    "html": {
     "status": "pass",
@@ -4889,6 +4976,35 @@
     "hash": "1499ff5805fc97",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "60 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "16c776fb34d9cf",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:code-block": {
@@ -4940,6 +5056,35 @@
     "hash": "0b446355056a8e",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "247 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18ce62b50dca4c",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:tree-view": {
@@ -5333,6 +5478,35 @@
     "hash": "0eaa88848ddc78",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "29 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0b8bab69703260",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:pull-to-refresh": {
@@ -5435,6 +5609,35 @@
     "hash": "14e3c459cc9165",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "50 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1e7f50f31f994f",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:status-badge": {
@@ -6257,6 +6460,35 @@
     "hash": "1bdd89c6c2ef9a",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "82 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0303a99e01f61e",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:radar-chart": {
@@ -6308,6 +6540,35 @@
     "hash": "1ccaca8c4ea148",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "86 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "17f8714d2fc462",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:activity-heatmap": {
@@ -6359,6 +6620,35 @@
     "hash": "0ea5d927e079dd",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "435 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0549f66d031741",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:globe": {
@@ -6614,6 +6904,35 @@
     "hash": "0c77a4e82182d5",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "29 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18039b735aa95b",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:time-scrubber": {
@@ -6767,6 +7086,35 @@
     "hash": "198bc1918c9000",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "10 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "13742b9f5b3f76",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:chat-bubble": {
@@ -6818,6 +7166,35 @@
     "hash": "18cfe1d9c4cfd2",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "20 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1392c134fdaec5",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:prompt-input": {
@@ -7175,6 +7552,35 @@
     "hash": "17dd44129bab0b",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "182 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "10b270ed3c2af8",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "component:aspect-frame": {
@@ -7226,6 +7632,35 @@
     "hash": "01783605f6ac2a",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "6 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "06393aedb27a89",
+    "validatedAt": "2026-12-08T00:39:23.012Z"
    }
   },
   "kit:button": {
@@ -10913,10 +11348,11 @@
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
-      "detail": "34 elementos visíveis"
+      "detail": "36 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -10937,8 +11373,7 @@
     },
     "issues": [],
     "hash": "054217148d55eb",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "kit:logo-loader": {
@@ -13678,10 +14113,11 @@
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
-      "detail": "161 elementos visíveis"
+      "detail": "153 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -13702,8 +14138,7 @@
     },
     "issues": [],
     "hash": "1f25700677e22a",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "kit:tpl-login": {
@@ -13757,6 +14192,7 @@
    },
    "html": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -13781,8 +14217,7 @@
     },
     "issues": [],
     "hash": "09b90502c9467d",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "kit:tpl-checkout": {
@@ -13836,6 +14271,7 @@
    },
    "html": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -13860,8 +14296,7 @@
     },
     "issues": [],
     "hash": "03b892cdad5d4e",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "kit:tpl-pricing": {
@@ -13915,6 +14350,7 @@
    },
    "html": {
     "status": "pass",
+    "relation": "native",
     "checks": {
      "render": {
       "ok": true,
@@ -13939,8 +14375,7 @@
     },
     "issues": [],
     "hash": "04354b968c86d6",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "animation:fade-up": {
@@ -19259,8 +19694,8 @@
      }
     },
     "issues": [],
-    "hash": "1d652bcd70c3ee",
-    "validatedAt": "2026-12-07T05:49:59.948Z"
+    "hash": "1e95162ba46f74",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
    }
   },
   "animation:word-reveal": {
@@ -23349,6 +23784,35 @@
     "hash": "17290ff04c7ba6",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "138 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1f663fdfc123d5",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:master-detail": {
@@ -23400,6 +23864,35 @@
     "hash": "128043be71613d",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "136 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "199d6becbd5bc6",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:helpdesk-inbox": {
@@ -23451,6 +23944,35 @@
     "hash": "1a02d02252f5a0",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "254 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "09566d1edae6df",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:docs-page": {
@@ -23502,6 +24024,35 @@
     "hash": "01b00f2814f4b2",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "63 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "164fbd854ab878",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:dashboard-overview": {
@@ -23556,10 +24107,11 @@
    },
    "html": {
     "status": "pass",
+    "relation": "counterpart",
     "checks": {
      "render": {
       "ok": true,
-      "detail": "161 elementos visíveis"
+      "detail": "153 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -23580,8 +24132,7 @@
     },
     "issues": [],
     "hash": "1f25700677e22a",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "counterpart"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:analytics-report": {
@@ -23633,6 +24184,35 @@
     "hash": "0adcbc0d65c5f2",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "180 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "15ee5c6169be2b",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:auth-split": {
@@ -23687,6 +24267,7 @@
    },
    "html": {
     "status": "pass-deps",
+    "relation": "counterpart",
     "checks": {
      "render": {
       "ok": true,
@@ -23711,8 +24292,7 @@
     },
     "issues": [],
     "hash": "09b90502c9467d",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "counterpart"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:auth-screens": {
@@ -23764,6 +24344,35 @@
     "issues": [],
     "hash": "14ec36a32ae0a4",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "263 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0fcc90c05f188e",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:settings": {
@@ -23842,8 +24451,8 @@
      }
     },
     "issues": [],
-    "hash": "086a450d07edd1",
-    "validatedAt": "2026-12-07T13:40:35.076Z"
+    "hash": "02ba1bbc3e2f83",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:profile": {
@@ -23895,6 +24504,35 @@
     "hash": "0609d12800eaf6",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "63 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "104225aca95bd0",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:profile-cards": {
@@ -23946,6 +24584,35 @@
     "issues": [],
     "hash": "0cabeec9874d34",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "519 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "05e63437d52c22",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:cancel-subscription": {
@@ -23997,11 +24664,41 @@
     "hash": "00020df870fd9d",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "87 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "011546f70a7dc9",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:user-management": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -24016,7 +24713,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "311 classes"
+      "detail": "313 classes"
      },
      "typecheck": {
       "ok": true,
@@ -24045,9 +24742,37 @@
      }
     },
     "issues": [],
-    "hash": "15fa483cef2613",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1948e2fc9203ba",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "169 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0e3308539bb6ec",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:permissions-matrix": {
@@ -24099,11 +24824,41 @@
     "hash": "0d0dc3ae7e7fa6",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "151 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1e07300bec25a0",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:admin-table": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -24118,7 +24873,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "368 classes"
+      "detail": "370 classes"
      },
      "typecheck": {
       "ok": true,
@@ -24147,9 +24902,37 @@
      }
     },
     "issues": [],
-    "hash": "098cbba848c681",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1204c3eb7ae6ac",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "235 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1fed9534f891cf",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:multi-step-form": {
@@ -24201,6 +24984,35 @@
     "hash": "0a704fde75a510",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "42 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "14e31144e78cdd",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:onboarding-checklist": {
@@ -24252,6 +25064,35 @@
     "hash": "0a80088c759017",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "59 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1868ef614a7de8",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:task-board": {
@@ -24303,6 +25144,35 @@
     "hash": "096c7b419ddfe0",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "368 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0799bccb83bf5c",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:month-calendar": {
@@ -24354,6 +25224,35 @@
     "hash": "0152e7e9a4f3cc",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "317 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "04305bc9f78a08",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:booking": {
@@ -24405,6 +25304,35 @@
     "hash": "1ddecd9e207791",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "161 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0ec28a0106d5ff",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:storefront-sections": {
@@ -24456,6 +25384,35 @@
     "issues": [],
     "hash": "1ae61b27945778",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "500 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0c736b35c86241",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:product-page": {
@@ -24507,6 +25464,35 @@
     "hash": "0897e9f1bce312",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "387 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0db120138d3590",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:checkout": {
@@ -24561,6 +25547,7 @@
    },
    "html": {
     "status": "pass-deps",
+    "relation": "counterpart",
     "checks": {
      "render": {
       "ok": true,
@@ -24585,8 +25572,7 @@
     },
     "issues": [],
     "hash": "03b892cdad5d4e",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "counterpart"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:order-history": {
@@ -24645,7 +25631,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "341 elementos visíveis"
+      "detail": "334 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -24665,8 +25651,8 @@
      }
     },
     "issues": [],
-    "hash": "06a1568b3b87ed",
-    "validatedAt": "2026-12-07T13:40:35.076Z"
+    "hash": "1a4bf2a2616d40",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:pricing": {
@@ -24721,6 +25707,7 @@
    },
    "html": {
     "status": "pass",
+    "relation": "counterpart",
     "checks": {
      "render": {
       "ok": true,
@@ -24745,8 +25732,7 @@
     },
     "issues": [],
     "hash": "04354b968c86d6",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "counterpart"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:pricing-plans": {
@@ -24798,6 +25784,35 @@
     "issues": [],
     "hash": "1617da4dca9176",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "590 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "025031bcf023d1",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:landing-page": {
@@ -24849,6 +25864,35 @@
     "hash": "1b458522e652bd",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "277 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "04fc0d9cd62e71",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:hero-sections": {
@@ -24900,6 +25944,35 @@
     "issues": [],
     "hash": "0e449f85494139",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "289 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18286856b8a7cd",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:logo-sections": {
@@ -24951,6 +26024,35 @@
     "issues": [],
     "hash": "1482e75403d5a4",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "292 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1993a06990baca",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:feature-sections": {
@@ -25002,6 +26104,35 @@
     "issues": [],
     "hash": "1fc12e50fdc89d",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "368 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1f19e35d279629",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:how-it-works-sections": {
@@ -25053,6 +26184,35 @@
     "issues": [],
     "hash": "00f17914b8f1a9",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "255 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "17fb890198dbb1",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:bento-grid": {
@@ -25104,6 +26264,35 @@
     "hash": "0f2e1259611769",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "374 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "08f9e73c81bc69",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:bento-tiles": {
@@ -25155,6 +26344,35 @@
     "issues": [],
     "hash": "11250ce045478a",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "514 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "13957021e26d92",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:integrations-directory": {
@@ -25206,6 +26424,35 @@
     "issues": [],
     "hash": "1b69c5d44104b3",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "623 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1c30d7c0e7df7a",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:social-proof-sections": {
@@ -25257,6 +26504,35 @@
     "issues": [],
     "hash": "1c1c8f8a3fb84f",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "1085 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0a45f0a08a71c4",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:testimonials": {
@@ -25308,6 +26584,35 @@
     "hash": "1924142f14bd8e",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "224 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1fd05ae00d171f",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:stats-sections": {
@@ -25366,7 +26671,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "150 elementos visíveis"
+      "detail": "604 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -25386,8 +26691,8 @@
      }
     },
     "issues": [],
-    "hash": "1a163b565edbed",
-    "validatedAt": "2026-12-07T13:40:35.076Z"
+    "hash": "1372ad6b770f3f",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:comparison-sections": {
@@ -25439,6 +26744,35 @@
     "issues": [],
     "hash": "1d6449dfd1cb2f",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "639 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0a39e2d2726168",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:faq-sections": {
@@ -25497,7 +26831,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "108 elementos visíveis"
+      "detail": "198 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -25517,8 +26851,8 @@
      }
     },
     "issues": [],
-    "hash": "01c9e83459057c",
-    "validatedAt": "2026-12-07T13:40:35.076Z"
+    "hash": "1fe730e5ce54d0",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:cta-sections": {
@@ -25577,7 +26911,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "89 elementos visíveis"
+      "detail": "199 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -25597,8 +26931,8 @@
      }
     },
     "issues": [],
-    "hash": "1e01a15314ed86",
-    "validatedAt": "2026-12-07T13:40:35.076Z"
+    "hash": "09ede09d0448be",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:navigation-bars": {
@@ -25650,6 +26984,35 @@
     "issues": [],
     "hash": "100ef6587767b7",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "203 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1fe1fa4321b365",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:announcement-banners": {
@@ -25701,6 +27064,35 @@
     "issues": [],
     "hash": "15d2d38eeed260",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "192 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "057eaa523e83cc",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:footer-sections": {
@@ -25752,6 +27144,35 @@
     "issues": [],
     "hash": "1f116f5b20937c",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "245 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "066575701ff15d",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:newsletter-signup": {
@@ -25803,6 +27224,35 @@
     "issues": [],
     "hash": "0989b0e82e3f92",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "288 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0d048967a42e67",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:waitlist-signup": {
@@ -25854,6 +27304,35 @@
     "issues": [],
     "hash": "0a01297388af12",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "295 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "14a844e0b30461",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:download-sections": {
@@ -25905,6 +27384,35 @@
     "issues": [],
     "hash": "0a13cad0ab0edb",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "384 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "199ac18621b30b",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:about-sections": {
@@ -25956,6 +27464,35 @@
     "issues": [],
     "hash": "122a3b22f431ee",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "197 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "01dde08d861743",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:team-sections": {
@@ -26007,6 +27544,35 @@
     "issues": [],
     "hash": "15d1de38da1aeb",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "553 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1c583a9cae34ef",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:careers-sections": {
@@ -26058,6 +27624,35 @@
     "issues": [],
     "hash": "08f7386cbcee0a",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "769 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0712f460ee0c51",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:timeline-sections": {
@@ -26109,6 +27704,35 @@
     "issues": [],
     "hash": "1ffbe944c78d7d",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "714 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "18966c165069eb",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:contact-sections": {
@@ -26160,6 +27784,35 @@
     "issues": [],
     "hash": "09f85f2b8c4de2",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "333 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1233e6f5f596ec",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:blog-sections": {
@@ -26211,6 +27864,35 @@
     "issues": [],
     "hash": "1756532f3312b2",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "377 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0ffd5efd6e862c",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:changelog-sections": {
@@ -26262,6 +27944,35 @@
     "issues": [],
     "hash": "1477dec6213a25",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "591 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "09d024547a6447",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:showcase-sections": {
@@ -26313,6 +28024,35 @@
     "issues": [],
     "hash": "0cabfacf18ead4",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "347 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1d88a1ed38838d",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:photo-gallery": {
@@ -26364,6 +28104,35 @@
     "issues": [],
     "hash": "0ae59b5cdc7578",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "253 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0661b16164035c",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:error-pages": {
@@ -26418,10 +28187,11 @@
    },
    "html": {
     "status": "pass",
+    "relation": "counterpart",
     "checks": {
      "render": {
       "ok": true,
-      "detail": "34 elementos visíveis"
+      "detail": "36 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -26442,8 +28212,7 @@
     },
     "issues": [],
     "hash": "054217148d55eb",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "counterpart"
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:not-found-pages": {
@@ -26495,6 +28264,35 @@
     "issues": [],
     "hash": "1a6b92282592db",
     "validatedAt": "2026-12-07T05:25:51.251Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "240 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1057a244026588",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "layout:record-detail": {
@@ -26515,7 +28313,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "374 classes"
+      "detail": "375 classes"
      },
      "typecheck": {
       "ok": true,
@@ -26544,8 +28342,37 @@
      }
     },
     "issues": [],
-    "hash": "1f8ca2d29eed4a",
-    "validatedAt": "2026-12-07T06:02:00.248Z"
+    "hash": "0511c7171253b8",
+    "validatedAt": "2026-12-08T00:53:40.399Z"
+   },
+   "html": {
+    "status": "pass-deps",
+    "relation": "static",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "142 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": null,
+      "detail": "estático: sem comportamento, a interação fica por conta de quem usa"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0319e98cd1976a",
+    "validatedAt": "2026-12-08T00:37:59.728Z"
    }
   },
   "component:phone-field": {

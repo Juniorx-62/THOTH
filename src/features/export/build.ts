@@ -14,6 +14,7 @@ import { componentToKit, layoutToKit, layoutsForKit, reactForKit, type KitCounte
 import { assetUrls, collectModules, importSpecifiers, packagesOf, type ModuleFile } from './graph'
 import { htmlPage, reactProject } from './project'
 import { loadStaticSnapshot, staticHtml, staticSourceHash } from './static'
+import { componentStaticPolicy } from './static-policy'
 import { THEME_FILE, themeCss, tokenBlock } from './theme'
 import type { Counterpart, ExportAsset, ExportDependency, ExportFile, ExportImplementation, ExportResult, Portability, Unavailable } from './types'
 
@@ -152,6 +153,18 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
 export async function componentHtml(def: AnyDef): Promise<ExportResult> {
   const pair = componentToKit[def.id]
   if (!pair) {
+    // Sem equivalente: o estático, só se a política (static-policy.ts) liberar o componente (decisão 0027, etapa 7).
+    const policy = componentStaticPolicy[def.id]
+    if (policy?.mode === 'static') {
+      const snap = await loadStaticSnapshot('component', def.id)
+      if (snap) return staticHtml(snap, await staticSourceHash(def.files.map((f) => f.path)).catch(() => undefined))
+    }
+    if (policy?.mode === 'native') {
+      return unavailable(
+        'html',
+        `Ainda não há versão em HTML, CSS e JavaScript puro deste componente: ele está na fila de HTML nativo do THOTH, porque um retrato parado enganaria (${policy.reason.replace(/\.$/, '')}). Enquanto isso, use “Prompt para IA” com destino HTML, com este código como referência de comportamento.`,
+      )
+    }
     return unavailable(
       'html',
       'Não há versão em HTML, CSS e JavaScript puro deste componente, nem um equivalente no Orthos UI. Use “Prompt para IA” com destino HTML para pedir a implementação a uma IA, com este código como referência de comportamento.',

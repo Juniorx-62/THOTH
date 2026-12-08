@@ -10,6 +10,10 @@ Relatório com antes e depois, referências e capturas: `docs/proposals/paletas-
 - **Seletor de cor:** saem Ciano, Verde, Laranja, Vermelho e Roxo; entram Índigo, Ardósia, Sálvia, Ocre e Terracota.
 - **Estúdio de shaders:** o degradê padrão vira índigo e argila (era azul, roxo e rosa); saem Neon e Prisma, entram Duna e Opala; Floresta e Plasma com cores menos saturadas. As novas passam em AA com o texto que o Estúdio escolhe.
 - **Testes:** `segment-themes.test.ts`, `schemes.test.ts` e um caso novo em `studio/model.test.ts` conferem o contraste.
+### HTML estático nas telas e nos componentes de apresentação (decisão 0027, etapas 6 e 7)
+- **Toda tela tem HTML:** os 53 modelos de tela sem equivalente no Orthos UI ganharam HTML estático (estrutura e visual no estado inicial, sem JavaScript, com a lista do que fica por conta de quem usa). Telas de seções trazem todas as variações, uma depois da outra.
+- **Componentes:** `static-policy.ts` libera o estático só para os de apresentação (15, como moldura de aparelho, gráficos, balões e bloco de código); os 46 em que o comportamento é a peça entram na fila de HTML nativo, com o motivo dito na exportação.
+- **Menos peso no repositório:** o CSS comum a todas as peças fica uma vez só em `static/_base.css` e logos repetidos viram `<symbol>`; a exportação continua entregando um CSS completo.
 ### React e HTML em toda peça (decisão 0027, etapas 1 a 4)
 - **Relação dita com honestidade:** cada formato diz se é nativo, gerado, invólucro, equivalente ou estático, com selo e aviso no painel de código e o campo `relation` no `report.json` (o `export:coverage` separa HTML completo de estático).
 - **Movimento reduzido conferido:** o `check-exports` abre cada animação exportada com `prefers-reduced-motion: reduce` e reprova se algo ainda se move 500 ms depois. Achou e corrigiu a Lupa (magnifier-lens), cuja lente crescia ao abrir a página.

@@ -8,6 +8,7 @@
  */
 import { collectModules } from './graph'
 import { cyrb53 } from './fingerprint'
+import { assembleCss } from './static-css'
 import type { ExportAsset, ExportImplementation, ResourceKind } from './types'
 
 /** O que scripts/export-static.mjs grava para cada peça. */
@@ -21,8 +22,14 @@ export interface StaticSnapshot {
   sourceHash: string
   /** Marcação da peça, com o invólucro que leva o fundo, a fonte e a cor do texto. */
   html: string
-  /** Só as classes usadas, compiladas pelo Tailwind CSS 4, mais os tokens dos dois temas. */
+  /**
+   * Só as classes usadas, compiladas pelo Tailwind CSS 4, mais os tokens dos dois temas. No JSON, os
+   * blocos comuns a todas as peças vêm como marcas (static-css.ts) e ficam uma vez só em
+   * static/_base.css; loadStaticSnapshot devolve o CSS já completo.
+   */
   css: string
+  /** Telas de seções: os nomes das variações capturadas, na ordem do seletor (todas vêm no HTML, uma depois da outra). */
+  variations?: string[]
   /** O que a versão React faz e o estático não: fica por conta de quem usa. */
   behaviors: string[]
   /** Avisos da captura (elementos que ficaram invisíveis, desenho em canvas…). */
@@ -31,10 +38,13 @@ export interface StaticSnapshot {
 
 const loaders = import.meta.glob<{ default: StaticSnapshot }>('./static/*.json')
 
-/** O JSON estático de uma peça, ou undefined quando ela não tem. */
+/** O JSON estático de uma peça, com o CSS completo (base + o da peça), ou undefined quando ela não tem. */
 export async function loadStaticSnapshot(kind: ResourceKind, id: string): Promise<StaticSnapshot | undefined> {
   const load = loaders[`./static/${kind}-${id}.json`]
-  return load ? (await load()).default : undefined
+  if (!load) return undefined
+  const snap = (await load()).default
+  const base = (await import('./static/_base.css?raw')).default
+  return { ...snap, css: assembleCss(snap.css, base) }
 }
 
 const normalize = (text: string) => text.replace(/\r\n?/g, '\n')
@@ -94,13 +104,13 @@ export function staticHtml(snap: StaticSnapshot, currentHash: string | undefined
     ],
     assets,
     dependencies: [
-      { name: `${snap.id}.css`, kind: 'file', reason: 'Só as classes que a tela usa, geradas pelo Tailwind CSS 4, mais os tokens do THOTH nos dois temas' },
+      { name: `${snap.id}.css`, kind: 'file', reason: 'Só as classes que a peça usa, geradas pelo Tailwind CSS 4, mais os tokens do THOTH nos dois temas' },
       { name: 'Geist', kind: 'font', reason: 'Fonte da interface: não vem junto. Sem ela, vale a fonte do sistema', optional: true },
       ...(assets.length ? [{ name: `${assets.length} ${assets.length === 1 ? 'arquivo' : 'arquivos'} de mídia de exemplo`, kind: 'asset' as const, reason: 'Fotos da demonstração: vêm no .zip (pasta fotos/); troque pelas suas' }] : []),
     ],
     steps: [
       `Inclua ${snap.id}.css no <head> (ou cole o conteúdo num <style>).`,
-      'Cole o HTML onde a tela deve aparecer e troque textos, dados e imagens pelos seus.',
+      'Cole o HTML onde a peça deve aparecer e troque textos, dados e imagens pelos seus.',
       'Ligue os comportamentos que a versão React tem (lista nas observações): o estático só traz a estrutura e o visual.',
       'Tema escuro por padrão: ponha data-theme="light" no <html> (ou num bloco) para o claro.',
     ],
@@ -110,7 +120,7 @@ export function staticHtml(snap: StaticSnapshot, currentHash: string | undefined
       `Fica por conta de quem usa: ${todo.join('; ')}.`,
       'O CSS foi gerado pelo Tailwind CSS 4 com só as classes usadas: se mudar a marcação, gere de novo ou use o Tailwind no projeto.',
       ...snap.warnings,
-      ...(stale ? [`A tela mudou depois da captura (${snap.capturedAt.slice(0, 10)}): o estático pode estar desatualizado. Gere de novo com npm run export:static -- ${snap.kind}:${snap.id}.`] : []),
+      ...(stale ? [`A peça mudou depois da captura (${snap.capturedAt.slice(0, 10)}): o estático pode estar desatualizado. Gere de novo com npm run export:static -- ${snap.kind}:${snap.id}.`] : []),
     ],
     slug: `${slug}-static`,
   }

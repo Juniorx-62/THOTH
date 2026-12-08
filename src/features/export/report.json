@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T20:00:16.689Z",
+ "generatedAt": "2026-12-08T20:34:18.112Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/158.0.8127.88",
@@ -695,8 +695,8 @@
      }
     },
     "issues": [],
-    "hash": "19085f9f1f08a6",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "18f499c9e17414",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass",
@@ -724,8 +724,8 @@
      }
     },
     "issues": [],
-    "hash": "1211140e42d882",
-    "validatedAt": "2026-12-08T17:18:46.246Z"
+    "hash": "1f73b4de940684",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    }
   },
   "component:text-field": {
@@ -1575,8 +1575,8 @@
      }
     },
     "issues": [],
-    "hash": "0771e33b0fb238",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "1509f239810d82",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass",
@@ -1604,8 +1604,8 @@
      }
     },
     "issues": [],
-    "hash": "0fe0f719447d10",
-    "validatedAt": "2026-12-08T17:18:46.246Z"
+    "hash": "03a2835cc6ae2b",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    }
   },
   "component:save-bar": {
@@ -5575,8 +5575,8 @@
      }
     },
     "issues": [],
-    "hash": "10e373c7cef869",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "06f5e038e60529",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass",
@@ -7451,6 +7451,7 @@
   "component:radar-chart": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -7494,9 +7495,8 @@
      }
     },
     "issues": [],
-    "hash": "1ccaca8c4ea148",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "13b8c5752b7935",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass-deps",
@@ -7931,6 +7931,7 @@
   "component:qr-code": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -7974,9 +7975,8 @@
      }
     },
     "issues": [],
-    "hash": "0c77a4e82182d5",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "14e1898fee8e01",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass-deps",
@@ -16588,8 +16588,8 @@
      }
     },
     "issues": [],
-    "hash": "018ca38826f6fa",
-    "validatedAt": "2026-12-07T05:49:59.948Z"
+    "hash": "1c1203d156dde4",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass",
@@ -16620,8 +16620,8 @@
      }
     },
     "issues": [],
-    "hash": "1d827e3ef805f9",
-    "validatedAt": "2026-12-07T05:49:59.948Z"
+    "hash": "1debb40f8c8797",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    }
   },
   "animation:magnetic-button": {
@@ -17876,8 +17876,8 @@
      }
     },
     "issues": [],
-    "hash": "1c796dc60901df",
-    "validatedAt": "2026-12-07T05:52:32.550Z"
+    "hash": "0203332279981b",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass",
@@ -17908,8 +17908,8 @@
      }
     },
     "issues": [],
-    "hash": "17d055621ac929",
-    "validatedAt": "2026-12-07T05:52:32.550Z"
+    "hash": "13ad03d89b96bc",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    }
   },
   "animation:like-burst": {
@@ -26483,6 +26483,7 @@
   "layout:month-calendar": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -26497,7 +26498,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "256 classes"
+      "detail": "259 classes"
      },
      "typecheck": {
       "ok": true,
@@ -26526,9 +26527,8 @@
      }
     },
     "issues": [],
-    "hash": "0152e7e9a4f3cc",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1f4beb7a87b9bc",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    },
    "html": {
     "status": "pass-deps",
@@ -26556,8 +26556,8 @@
      }
     },
     "issues": [],
-    "hash": "16ca55d3ac3929",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0f89a47c794746",
+    "validatedAt": "2026-12-08T20:34:18.112Z"
    }
   },
   "layout:booking": {

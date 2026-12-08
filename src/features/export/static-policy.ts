@@ -10,6 +10,9 @@
  *   (moldura, gráfico, balão, bloco de código). O comportamento que tiverem é acessório.
  * - `native`: o comportamento é a peça (assinar, recortar, arrastar, escolher, filtrar…).
  *   Um retrato parado enganaria: ficam sem HTML até ganharem um porte nativo.
+ *   O porte é `src/catalog/components/<id>/html.ts`, achado por import.meta.glob (html-ports.ts):
+ *   quando ele existe, o componente sai da fila sozinho (componentHtml usa o porte e
+ *   pendingNativeQueue() deixa de listá-lo). A linha daqui fica como registro do motivo.
  *
  * Componentes com equivalente no Orthos UI (counterparts.ts) não precisam estar aqui: o
  * equivalente vem antes. Um componente fora da tabela não ganha estático.

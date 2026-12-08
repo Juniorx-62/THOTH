@@ -91,6 +91,7 @@ Busca, contagens, início, SEO, favoritos e páginas vizinhas reconhecem o compo
 
 - **Procure o equivalente de verdade**: `rg -i "<termo>" src/catalog/kit/items.json` e abra o item em `/kit/<id>`; use a demo antes de ligar. Nome parecido não é comportamento igual.
 - **Estático só com motivo.** Ele leva estrutura e visual no estado inicial, sem cliques, abrir e fechar nem animação. Componente em que o comportamento é a peça não ganha estático: vai para o degrau 2. A política fica na tabela à mão `src/features/export/static-policy.ts` e o HTML sai do build (`scripts/export-static.mjs`), etapas 6 e 7 da decisão.
+- **HTML nativo (degrau 2)**: escreva o porte à mão em `src/catalog/components/<id>/html.ts` seguindo [`references/html-port.md`](references/html-port.md) (contrato, tokens, JS por atributos `data-`, acessibilidade equivalente e validação). É achado sozinho por `import.meta.glob`: não edite registro nem `static-policy.ts`.
 - **Infraestrutura que ainda não existe**: se o degrau escolhido não tiver como ser gravado no código (sem lugar para o HTML nativo do componente, sem `static-policy.ts` ou sem o script), não improvise um formato. Entregue o componente com o HTML indisponível, diga o degrau que ele espera e o motivo, e registre a pendência na entrega para o usuário decidir.
 - **Honestidade**: nunca chame de HTML o que é estático sem dizer "estático"; nem de idêntico o que é equivalente.
 

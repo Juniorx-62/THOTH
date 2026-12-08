@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T00:53:40.399Z",
+ "generatedAt": "2026-12-08T01:28:04.704Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -217,6 +217,35 @@
     "hash": "07d5d6464a647a",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "10 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "00c1dd83a705e3",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:split-button": {
@@ -268,6 +297,35 @@
     "hash": "16c072b373390b",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "11 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "2 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "17fd45aee0b558",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:generate-button": {
@@ -894,6 +952,35 @@
     "hash": "1524f7f9d91436",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "13 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0e643f646513cd",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:otp-input": {
@@ -1127,6 +1214,35 @@
     "hash": "0a1fe90446e1e4",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "9 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "14ae649ea72755",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:dropzone": {
@@ -1993,6 +2109,35 @@
     "hash": "1e4676dd3ad4dc",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "45 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "11e063b7106a01",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:checkbox": {
@@ -2124,6 +2269,35 @@
     "hash": "1fb5bafccd4705",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "50 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "4 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "01a8026da8f67c",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:checklist": {
@@ -7450,6 +7624,35 @@
     "hash": "06311de6526758",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "95 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "095300c5eaf073",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:scroll-area": {
@@ -7501,6 +7704,35 @@
     "hash": "09c65b365da600",
     "validatedAt": "2026-12-02T00:36:35.056Z",
     "relation": "native"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "72 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1114af11a525d6",
+    "validatedAt": "2026-12-08T01:28:04.704Z"
    }
   },
   "component:device-frame": {

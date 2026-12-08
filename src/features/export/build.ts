@@ -7,7 +7,7 @@ import { getComponent, getLayout } from './lookup'
 import { sandboxApps } from '~/catalog/components/sandbox-apps'
 import { getKitItem, kitFullPage, kitStandalonePage, loadKitDetail, type KitDetail, type KitItem } from '~/catalog/kit'
 import { sourcePaths } from '~/catalog/sources'
-import type { AnimationDefinition, AnimationParams, ComponentDefinition, LayoutDefinition } from '~/catalog/types'
+import type { AnimationDefinition, AnimationParams, ComponentDefinition, LayoutDefinition, VanillaPort } from '~/catalog/types'
 import { KNOWN_VERSIONS } from '~/lib/code/dependencies'
 import { appFromUsage } from './app-from-usage'
 import { componentToKit, layoutToKit, layoutsForKit, reactForKit, type KitCounterpart } from './counterparts'
@@ -15,6 +15,8 @@ import { assetUrls, collectModules, importSpecifiers, packagesOf, type ModuleFil
 import { htmlPage, reactProject } from './project'
 import { loadStaticSnapshot, staticHtml, staticSourceHash } from './static'
 import { componentStaticPolicy } from './static-policy'
+import { COMPONENT_TIMING } from './html-port-policy'
+import { loadHtmlPort } from './html-ports'
 import { THEME_FILE, themeCss, tokenBlock } from './theme'
 import type { Counterpart, ExportAsset, ExportDependency, ExportFile, ExportImplementation, ExportResult, Portability, Unavailable } from './types'
 
@@ -149,8 +151,13 @@ export async function componentReact(def: AnyDef, props: Record<string, unknown>
   }
 }
 
-/** HTML for a React component: the Orthos UI piece with the same pattern, if there is one. */
-export async function componentHtml(def: AnyDef): Promise<ExportResult> {
+/**
+ * HTML for a React component, in order: the THOTH hand port (components/<id>/html.ts, decisão 0027),
+ * the Orthos UI piece with the same pattern, the static snapshot the policy allows, or why there is none.
+ */
+export async function componentHtml(def: AnyDef, props: Record<string, unknown> = def.defaultProps): Promise<ExportResult> {
+  const port = await loadHtmlPort(def.id)
+  if (port) return componentHtmlFromPort(def, port, props)
   const pair = componentToKit[def.id]
   if (!pair) {
     // Sem equivalente: o estático, só se a política (static-policy.ts) liberar o componente (decisão 0027, etapa 7).
@@ -171,6 +178,81 @@ export async function componentHtml(def: AnyDef): Promise<ExportResult> {
     )
   }
   return kitAsCounterpart(pair, def.name)
+}
+
+/**
+ * Light theme also by the system preference when the page sets no data-theme, and dark tokens under
+ * [data-theme='dark'] too, so a dark block inside a light page works (tokenBlock gives :root and light).
+ */
+export function portTokens(css: string): string {
+  const block = tokenBlock(css)
+  if (!block) return ''
+  const light = /\[data-theme='light'\] \{\n([\s\S]*?)\n\}/.exec(block)?.[1]
+  const withScheme = block
+    .replace(':root {\n', ":root,\n[data-theme='dark'] {\n  color-scheme: dark;\n")
+    .replace("[data-theme='light'] {\n", "[data-theme='light'] {\n  color-scheme: light;\n")
+  if (!light) return withScheme
+  const indented = light.replace(/^/gm, '  ')
+  return `${withScheme.trimEnd()}\n@media (prefers-color-scheme: light) {\n  :root:not([data-theme]) {\n    color-scheme: light;\n${indented}\n  }\n}\n`
+}
+
+/** The example page around a component port: the theme's background and text, the piece centred. */
+const PORT_PAGE_STYLE =
+  'body { margin: 0; min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 24px; padding: 32px; box-sizing: border-box; font-family: system-ui, sans-serif; background: var(--color-background); color: var(--color-fg); }'
+
+/**
+ * HTML of a component with a hand port (src/catalog/components/<id>/html.ts): markup, CSS with THOTH's
+ * colour tokens in both themes and plain JavaScript turned on by data- attributes, from the page's props.
+ */
+async function componentHtmlFromPort(def: AnyDef, port: VanillaPort, props: Record<string, unknown>): Promise<ExportImplementation> {
+  const raw = port({ ...COMPONENT_TIMING, ...(props as Record<string, AnimationParams[string]>) }, COMPONENT_TIMING)
+  const relative = (s: string) => s.replace(/(["'(])\/(fotos|kit\/assets)\//g, '$1$2/')
+  const assets: ExportAsset[] = [...new Set([raw.html, raw.css, raw.js].flatMap((s) => assetUrls(s)))].map((url) => ({ path: url.slice(1), url }))
+  const css = relative(raw.css).trim()
+  const tokens = portTokens(`${css}\n${PORT_PAGE_STYLE}`)
+  const page = [
+    '<!doctype html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${def.name}</title>`,
+    `  <link rel="stylesheet" href="${def.id}.css">`,
+    `  <style>${PORT_PAGE_STYLE}</style>`,
+    `  <script src="${def.id}.js" defer></script>`,
+    '</head>',
+    '<body>',
+    relative(raw.html).replace(/^/gm, '  '),
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+  return {
+    format: 'html',
+    stack: 'HTML · CSS · JavaScript puro',
+    relation: 'native',
+    equivalence:
+      'Porte à mão da versão em React para HTML, CSS e JavaScript puro, sem biblioteca: o mesmo comportamento, o mesmo teclado e os mesmos avisos para leitores de tela. Os ajustes da página entram na marcação e no objeto options do .js.',
+    files: [
+      { path: `${def.id}.css`, label: 'CSS', role: 'style', code: `${tokens ? `${tokens}\n` : ''}${css}\n` },
+      { path: `${def.id}.js`, label: 'JavaScript', role: 'script', code: raw.js },
+      { path: 'index.html', label: 'Página de exemplo', role: 'markup', code: page },
+    ],
+    assets,
+    dependencies: assetDep(assets),
+    steps: [
+      `Copie ${def.id}.css para a sua folha de estilos e ${def.id}.js para o projeto.`,
+      `Carregue o script com defer: <script src="${def.id}.js" defer></script>.`,
+      'Use a marcação da página de exemplo: o script acha cada exemplar pelos atributos data- e funciona com vários na mesma página.',
+      ...(assets.length ? ['As fotos do exemplo vêm no .zip, ao lado da página (pasta fotos/): troque pelas suas.'] : []),
+    ],
+    portability: 'portable',
+    notes: [
+      'As cores são os tokens do THOTH, no topo do CSS: escuro por padrão, claro com data-theme="light" ou, sem data-theme, quando o sistema pede o claro. Troque pelos do seu projeto, se quiser.',
+      'Respeita prefers-reduced-motion: com a preferência ligada, as transições somem e nada se move sozinho.',
+    ],
+    slug: `component-html-${def.id}`,
+  }
 }
 
 async function kitAsCounterpart(pair: KitCounterpart, name: string): Promise<ExportImplementation> {

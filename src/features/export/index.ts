@@ -23,7 +23,7 @@ export async function loadExport(ref: ResourceRef, opts: ExportOptions = {}): Pr
     case 'component': {
       const def = await getComponent(ref.id)
       if (!def) throw new Error(`Componente não encontrado: ${ref.id}`)
-      const [react, html] = await Promise.all([componentReact(def, opts.props), componentHtml(def)])
+      const [react, html] = await Promise.all([componentReact(def, opts.props), componentHtml(def, opts.props)])
       return { ref, name: def.name, react, html }
     }
     case 'kit': {

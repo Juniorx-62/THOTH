@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T01:52:56.813Z",
+ "generatedAt": "2026-12-08T16:36:48.263Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -651,6 +651,7 @@
   "component:drag-ball": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -695,8 +696,36 @@
     },
     "issues": [],
     "hash": "19085f9f1f08a6",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "5 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1832a378202419",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:text-field": {
@@ -1502,6 +1531,7 @@
   "component:signature-pad": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -1546,8 +1576,36 @@
     },
     "issues": [],
     "hash": "0771e33b0fb238",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "12 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1ef75dcececc7b",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:save-bar": {
@@ -1873,6 +1931,7 @@
   "component:asset-swap": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -1917,8 +1976,36 @@
     },
     "issues": [],
     "hash": "17ba4ae17d43cb",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "15 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "160d25fb946df4",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:date-picker": {
@@ -2084,6 +2171,7 @@
   "component:wheel-picker": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -2128,8 +2216,36 @@
     },
     "issues": [],
     "hash": "1789bd2afcf2bf",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "313 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0917489b7f8e48",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:slider": {
@@ -2260,7 +2376,36 @@
     },
     "issues": [],
     "hash": "0f111096404ac0",
-    "validatedAt": "2026-12-08T00:53:40.399Z"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "46 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "6 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1535f71c696903",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:rating": {
@@ -3306,6 +3451,7 @@
   "component:notification-center": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -3350,8 +3496,36 @@
     },
     "issues": [],
     "hash": "1980de7f112144",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "9 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0d62f7999e2e66",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:dialog": {
@@ -4317,6 +4491,7 @@
   "component:folding-bill": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -4361,8 +4536,36 @@
     },
     "issues": [],
     "hash": "037dcf39e762bd",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "32 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "029d066b30fab5",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:breadcrumbs-pagination": {
@@ -4768,6 +4971,7 @@
   "component:step-player": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -4812,8 +5016,36 @@
     },
     "issues": [],
     "hash": "1adf06f2b9c4ba",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "28 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "6 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "086ccd63f13d35",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:guided-tour": {
@@ -5219,6 +5451,7 @@
   "component:task-stack": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -5263,13 +5496,42 @@
     },
     "issues": [],
     "hash": "08a9fbe7edfc65",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "28 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "6 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0a15f6048da321",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:scratch-reveal": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -5314,8 +5576,36 @@
     },
     "issues": [],
     "hash": "10e373c7cef869",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "12 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "13cad2ee316259",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:data-table": {
@@ -5721,6 +6011,7 @@
   "component:kanban": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -5765,8 +6056,36 @@
     },
     "issues": [],
     "hash": "1ef4eb29b5d797",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "224 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "6 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "11facd9529d17c",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:carousel": {
@@ -6092,6 +6411,7 @@
   "component:pull-to-refresh": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -6136,8 +6456,36 @@
     },
     "issues": [],
     "hash": "0806ea9884a106",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "21 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "0c01d139ae5855",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:action-node": {
@@ -7263,6 +7611,7 @@
   "component:globe": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -7307,8 +7656,36 @@
     },
     "issues": [],
     "hash": "0752b7824e6935",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "8 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "sem controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "09d07669feb015",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:compare-slider": {
@@ -7474,6 +7851,7 @@
   "component:photo-cropper": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -7518,8 +7896,36 @@
     },
     "issues": [],
     "hash": "059d8edd4b1d15",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "52 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "4 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1dac4158bbc041",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:qr-code": {
@@ -7605,6 +8011,7 @@
   "component:time-scrubber": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -7649,8 +8056,36 @@
     },
     "issues": [],
     "hash": "1bf3a50d27b09f",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "12 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1121c362cd4622",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:volume-control": {
@@ -8056,6 +8491,7 @@
   "component:voice-note": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -8100,13 +8536,42 @@
     },
     "issues": [],
     "hash": "114dace2cdd32b",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "48 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "1 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1bd2807b1e9c43",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:huddle-bar": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -8151,8 +8616,36 @@
     },
     "issues": [],
     "hash": "1a5b011b084293",
-    "validatedAt": "2026-12-02T02:48:20.543Z",
-    "relation": "native"
+    "validatedAt": "2026-12-08T16:36:48.263Z"
+   },
+   "html": {
+    "status": "pass",
+    "relation": "native",
+    "checks": {
+     "render": {
+      "ok": true,
+      "detail": "16 elementos visíveis"
+     },
+     "isolation": {
+      "ok": true
+     },
+     "a11y": {
+      "ok": true
+     },
+     "interaction": {
+      "ok": true,
+      "detail": "2 controles"
+     },
+     "responsive": {
+      "ok": true
+     },
+     "console": {
+      "ok": true
+     }
+    },
+    "issues": [],
+    "hash": "1045f5f878e959",
+    "validatedAt": "2026-12-08T16:36:48.263Z"
    }
   },
   "component:resizable": {

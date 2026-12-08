@@ -376,8 +376,9 @@ export default function MonthCalendarLayout() {
             {announcement}
           </p>
 
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table ref={gridRef} onKeyDown={onGridKey} className="w-full table-fixed border-collapse">
+          {/* From @2xl the weeks share whatever height is left, so the month fills the screen (full screen included). */}
+          <div className="flex flex-col overflow-hidden rounded-xl border border-border @2xl:flex-1">
+            <table ref={gridRef} onKeyDown={onGridKey} className="w-full table-fixed border-collapse @2xl:flex-1">
               <caption className="sr-only">
                 {MONTHS[month.m]} de {month.y}. Use as setas para trocar de dia e Page Up ou Page Down para trocar de mês.
               </caption>
@@ -404,7 +405,7 @@ export default function MonthCalendarLayout() {
                       const isSelected = key === selected
                       const spoken = list.length === 0 ? 'sem eventos' : list.length === 1 ? '1 evento' : `${list.length} eventos`
                       return (
-                        <td key={key} className="border-t border-l border-border p-0 align-top first:border-l-0">
+                        <td key={key} className="h-px border-t border-l border-border p-0 align-top first:border-l-0">
                           <button
                             type="button"
                             data-day={key}
@@ -413,7 +414,7 @@ export default function MonthCalendarLayout() {
                             aria-current={isToday ? 'date' : undefined}
                             onClick={() => selectDay(key)}
                             className={cx(
-                              'flex min-h-14 w-full flex-col items-center gap-1 p-1 text-left transition-colors @2xl:min-h-24 @2xl:items-stretch @2xl:p-1.5',
+                              'flex h-full min-h-14 w-full flex-col items-center gap-1 p-1 text-left transition-colors @2xl:min-h-24 @2xl:items-stretch @2xl:p-1.5',
                               'focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring',
                               isSelected ? 'bg-primary/8' : inMonth ? 'hover:bg-muted/50' : 'bg-background-subtle hover:bg-muted/50',
                             )}

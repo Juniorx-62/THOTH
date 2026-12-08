@@ -3,6 +3,9 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Calendário do mês ocupa a tela inteira
+- **Semanas esticam:** a partir de 672 px de largura, a grade do mês divide entre as semanas a altura que sobra, então em tela cheia vai até o fim da janela (antes parava na metade). No celular as linhas mantêm a altura mínima. HTML estático recapturado.
+
 ### Quatro correções pequenas das auditorias
 - **Comparar:** `/compare?ids=a&ids=b` (parâmetro repetido) era ignorado sem aviso; agora vale como `ids=a,b` (`searchIds` em `compare-ids.ts`, com teste).
 - **Menu suspenso:** o "Como usar" com escolha única declara `order` e `setOrder` com `useState`.

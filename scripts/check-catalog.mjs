@@ -17,7 +17,7 @@
  * Avisos: categoria com uma peça só ou vazia; peça fora da ordem da sua categoria; componente, item do Kit ou tela
  * sem resultado em src/features/export/report.json (rode check:exports); e peça cujo código mudou
  * depois da validação guardada (a impressão digital não bate; o GitHub Actions
- * valida de novo depois do push).
+ * valida de novo depois do push); e src/catalog/html-relations.json atrasado em relação ao report.json.
  *
  * Carrega o catálogo pelo Vite (SSR), como scripts/check-exports.mjs.
  */
@@ -104,6 +104,39 @@ try {
   } else {
     const current = existsSync(pieceMapPath) ? readFileSync(pieceMapPath, 'utf8').split('\r\n').join('\n') : ''
     if (current !== pieceMapText) errors.push('src/catalog/piece-map.json está desatualizado: rode npm run catalog:index')
+  }
+
+  // Relação do HTML de cada peça (src/catalog/html-relations.json), para as galerias filtrarem por
+  // "HTML completo", "HTML estático" e "Só React" sem baixar o report.json inteiro. Vem do campo
+  // `relation` do formato HTML no report.json; peça sem HTML (ou ainda sem validação) fica de fora.
+  // Desatualizado é só aviso: o GitHub regrava o report.json depois do push, e o mapa segue no
+  // próximo catalog:index.
+  {
+    const report = JSON.parse(readFileSync(join(ROOT, 'src/features/export/report.json'), 'utf8'))
+    const relations = { component: {}, kit: {}, animation: {}, layout: {} }
+    const kinds = [
+      ['component', catalog.components],
+      ['kit', catalog.kit],
+      ['animation', catalog.animations],
+      ['layout', catalog.layouts],
+    ]
+    for (const [kind, items] of kinds) {
+      for (const { id } of items) {
+        const relation = report.results[`${kind}:${id}`]?.html?.relation
+        if (relation) relations[kind][id] = relation
+      }
+    }
+    const relationsText = `{\n${Object.entries(relations)
+      .map(([kind, map]) => `  ${JSON.stringify(kind)}: ${JSON.stringify(sortObj(map))}`)
+      .join(',\n')}\n}\n`
+    const relationsPath = join(ROOT, 'src/catalog/html-relations.json')
+    if (process.argv.includes('--write')) {
+      writeFileSync(relationsPath, relationsText)
+      console.log('Relações do HTML gravadas em src/catalog/html-relations.json.')
+    } else {
+      const current = existsSync(relationsPath) ? readFileSync(relationsPath, 'utf8').split('\r\n').join('\n') : ''
+      if (current !== relationsText) warnings.push('src/catalog/html-relations.json não acompanha o report.json (o filtro "Versão em HTML" das galerias pode estar atrasado): rode npm run catalog:index')
+    }
   }
 
   const lists = {

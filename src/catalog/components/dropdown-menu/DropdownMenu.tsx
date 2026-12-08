@@ -30,6 +30,16 @@ export type MenuEntry =
       destructive?: boolean
     }
   | { type: 'checkbox'; label: string; checked: boolean; onCheckedChange: (v: boolean) => void; disabled?: boolean }
+  | {
+      /** Options where exactly one is chosen (menuitemradio inside a group). The menu stays open on change. */
+      type: 'radio-group'
+      /** Title shown above the options, also the accessible name of the group. */
+      label: string
+      value: string
+      onValueChange: (value: string) => void
+      options: Array<{ value: string; label: string; disabled?: boolean }>
+      disabled?: boolean
+    }
   | { type: 'submenu'; label: string; icon?: ReactNode; items: MenuEntry[]; disabled?: boolean }
   | { type: 'separator' }
   | { type: 'label'; label: string }
@@ -43,13 +53,32 @@ export interface DropdownMenuProps {
   className?: string
 }
 
-type Actionable = Exclude<MenuEntry, { type: 'separator' } | { type: 'label' }>
-const isActionable = (e: MenuEntry): e is Actionable => e.type !== 'separator' && e.type !== 'label'
+/** One option of a radio group, as the panel lists it: radio groups are spread into their options. */
+type RadioRow = { type: 'radio'; label: string; checked: boolean; disabled?: boolean; onSelect: () => void; group: number; groupLabel: string }
+type Row = Exclude<MenuEntry, { type: 'radio-group' }> | RadioRow
+type Actionable = Exclude<Row, { type: 'separator' } | { type: 'label' }>
+const isActionable = (e: Row): e is Actionable => e.type !== 'separator' && e.type !== 'label'
+
+const toRows = (items: MenuEntry[]): Row[] =>
+  items.flatMap((e, group): Row[] =>
+    e.type === 'radio-group'
+      ? e.options.map((o) => ({
+          type: 'radio',
+          label: o.label,
+          checked: o.value === e.value,
+          disabled: e.disabled || o.disabled,
+          onSelect: () => e.onValueChange(o.value),
+          group,
+          groupLabel: e.label,
+        }))
+      : [e],
+  )
 
 /**
  * Action menu (WAI-ARIA menu button). ↑ ↓ Home End move, Enter/Space
  * select, → opens a submenu and ← closes it, Esc closes one level and
  * restores focus, typing jumps by label (repeat a letter to cycle).
+ * Checkbox items and radio groups keep the menu open when they change.
  */
 export function DropdownMenu({ children, items, side = 'bottom', align = 'start', className }: DropdownMenuProps) {
   const [open, setOpen] = useState(false)
@@ -142,7 +171,7 @@ interface MenuPanelProps {
 
 function MenuPanel({
   id,
-  items,
+  items: entries,
   panelRef,
   style,
   className,
@@ -156,6 +185,7 @@ function MenuPanel({
   label,
 }: MenuPanelProps) {
   const ref = useRef<HTMLDivElement | null>(null)
+  const items = toRows(entries)
   const [active, setActive] = useState(-1)
   const [sub, setSub] = useState<{ index: number; byKey: boolean } | null>(null)
   const [flip, setFlip] = useState<CSSProperties>({})
@@ -208,6 +238,10 @@ function MenuPanel({
     }
     if (entry.type === 'checkbox') {
       entry.onCheckedChange(!entry.checked)
+      return
+    }
+    if (entry.type === 'radio') {
+      if (!entry.checked) entry.onSelect()
       return
     }
     onDone()
@@ -282,6 +316,102 @@ function MenuPanel({
     } else if (sub) hoverTimer.current = setTimeout(() => closeSub(false), 200)
   }
 
+  const renderRow = (entry: Row, i: number) => {
+    if (entry.type === 'separator') return <div key={i} role="separator" className="-mx-1 my-1 h-px bg-border" />
+    if (entry.type === 'label')
+      return (
+        <div key={i} role="presentation" className="px-2 pt-1.5 pb-1 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">
+          {entry.label}
+        </div>
+      )
+    const isCheck = entry.type === 'checkbox'
+    const isRadio = entry.type === 'radio'
+    const isSub = entry.type === 'submenu'
+    const destructive = entry.type === undefined || entry.type === 'item' ? entry.destructive : false
+    const item = (
+      <div
+        id={`${id}-${i}`}
+        role={isCheck ? 'menuitemcheckbox' : isRadio ? 'menuitemradio' : 'menuitem'}
+        aria-checked={isCheck || isRadio ? entry.checked : undefined}
+        aria-haspopup={isSub ? 'menu' : undefined}
+        aria-expanded={isSub ? sub?.index === i : undefined}
+        aria-controls={isSub && sub?.index === i ? `${id}-${i}-menu` : undefined}
+        aria-disabled={entry.disabled || undefined}
+        onPointerMove={() => !entry.disabled && active !== i && hover(i, entry)}
+        onPointerLeave={() => sub?.index !== i && setActive(-1)}
+        onClick={() => select(i, false)}
+        className={cx(
+          'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm select-none',
+          destructive ? 'text-error' : 'text-fg',
+          (i === active || sub?.index === i) && (destructive ? 'bg-error/12' : 'bg-muted'),
+          entry.disabled && 'opacity-40',
+          '[&_svg]:size-4 [&_svg]:shrink-0',
+        )}
+      >
+        {isCheck ? (
+          <HugeiconsIcon icon={Tick02Icon} className={cx('text-primary-emphasis', !entry.checked && 'invisible')} aria-hidden />
+        ) : isRadio ? (
+          <span aria-hidden className="grid size-4 shrink-0 place-items-center">
+            <span className={cx('size-2 rounded-full bg-primary-emphasis', !entry.checked && 'invisible')} />
+          </span>
+        ) : (
+          entry.icon && <span className={destructive ? '' : 'text-fg-muted'}>{entry.icon}</span>
+        )}
+        <span className="flex-1 truncate">{entry.label}</span>
+        {(entry.type === undefined || entry.type === 'item') && entry.shortcut && (
+          <kbd className="font-mono text-2xs tracking-wide text-fg-subtle">{entry.shortcut}</kbd>
+        )}
+        {isSub && <HugeiconsIcon icon={ArrowRight01Icon} className="text-fg-subtle" aria-hidden />}
+      </div>
+    )
+    if (!isSub) return <div key={i} role="none">{item}</div>
+    return (
+      <div key={i} role="none" className="relative">
+        {item}
+        {sub?.index === i && (
+          <MenuPanel
+            // Remount when a hover-opened submenu is entered by keyboard, so it takes focus.
+            key={sub.byKey ? 'keyboard' : 'pointer'}
+            id={`${id}-${i}-menu`}
+            label={entry.label}
+            items={entry.items}
+            autoActivate={sub.byKey}
+            autoFocus={sub.byKey}
+            onDone={onDone}
+            onTab={onTab}
+            onBack={() => closeSub(true)}
+            onPointerEnter={() => {
+              clearTimeout(hoverTimer.current)
+              setActive(i)
+            }}
+            backStack={backStack}
+          />
+        )}
+      </div>
+    )
+  }
+
+  // Each radio group is one role="group" around its options, named by its title.
+  const rows: ReactNode[] = []
+  for (let i = 0; i < items.length; i++) {
+    const row = items[i]
+    if (row.type !== 'radio') {
+      rows.push(renderRow(row, i))
+      continue
+    }
+    const start = i
+    while (i + 1 < items.length && (items[i + 1] as Row).type === 'radio' && (items[i + 1] as RadioRow).group === row.group) i++
+    const titleId = `${id}-group-${row.group}`
+    rows.push(
+      <div key={`group-${start}`} role="group" aria-labelledby={titleId}>
+        <div id={titleId} role="presentation" className="px-2 pt-1.5 pb-1 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">
+          {row.groupLabel}
+        </div>
+        {items.slice(start, i + 1).map((r, k) => renderRow(r, start + k))}
+      </div>,
+    )
+  }
+
   return (
     <div
       ref={(el) => {
@@ -303,75 +433,7 @@ function MenuPanel({
         className,
       )}
     >
-      {items.map((entry, i) => {
-        if (entry.type === 'separator') return <div key={i} role="separator" className="-mx-1 my-1 h-px bg-border" />
-        if (entry.type === 'label')
-          return (
-            <div key={i} role="presentation" className="px-2 pt-1.5 pb-1 font-mono text-2xs tracking-inscription text-fg-subtle uppercase">
-              {entry.label}
-            </div>
-          )
-        const isCheck = entry.type === 'checkbox'
-        const isSub = entry.type === 'submenu'
-        const destructive = entry.type !== 'checkbox' && entry.type !== 'submenu' && entry.destructive
-        const item = (
-          <div
-            id={`${id}-${i}`}
-            role={isCheck ? 'menuitemcheckbox' : 'menuitem'}
-            aria-checked={isCheck ? entry.checked : undefined}
-            aria-haspopup={isSub ? 'menu' : undefined}
-            aria-expanded={isSub ? sub?.index === i : undefined}
-            aria-controls={isSub && sub?.index === i ? `${id}-${i}-menu` : undefined}
-            aria-disabled={entry.disabled || undefined}
-            onPointerMove={() => !entry.disabled && active !== i && hover(i, entry)}
-            onPointerLeave={() => sub?.index !== i && setActive(-1)}
-            onClick={() => select(i, false)}
-            className={cx(
-              'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm select-none',
-              destructive ? 'text-error' : 'text-fg',
-              (i === active || sub?.index === i) && (destructive ? 'bg-error/12' : 'bg-muted'),
-              entry.disabled && 'opacity-40',
-              '[&_svg]:size-4 [&_svg]:shrink-0',
-            )}
-          >
-            {isCheck ? (
-              <HugeiconsIcon icon={Tick02Icon} className={cx('text-primary-emphasis', !entry.checked && 'invisible')} aria-hidden />
-            ) : (
-              entry.icon && <span className={destructive ? '' : 'text-fg-muted'}>{entry.icon}</span>
-            )}
-            <span className="flex-1 truncate">{entry.label}</span>
-            {entry.type !== 'checkbox' && entry.type !== 'submenu' && entry.shortcut && (
-              <kbd className="font-mono text-2xs tracking-wide text-fg-subtle">{entry.shortcut}</kbd>
-            )}
-            {isSub && <HugeiconsIcon icon={ArrowRight01Icon} className="text-fg-subtle" aria-hidden />}
-          </div>
-        )
-        if (!isSub) return <div key={i} role="none">{item}</div>
-        return (
-          <div key={i} role="none" className="relative">
-            {item}
-            {sub?.index === i && (
-              <MenuPanel
-                // Remount when a hover-opened submenu is entered by keyboard, so it takes focus.
-                key={sub.byKey ? 'keyboard' : 'pointer'}
-                id={`${id}-${i}-menu`}
-                label={entry.label}
-                items={entry.items}
-                autoActivate={sub.byKey}
-                autoFocus={sub.byKey}
-                onDone={onDone}
-                onTab={onTab}
-                onBack={() => closeSub(true)}
-                onPointerEnter={() => {
-                  clearTimeout(hoverTimer.current)
-                  setActive(i)
-                }}
-                backStack={backStack}
-              />
-            )}
-          </div>
-        )
-      })}
+      {rows}
     </div>
   )
 }

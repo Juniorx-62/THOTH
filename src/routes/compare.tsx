@@ -10,14 +10,16 @@ import { Page, PageHeader, SectionHeader } from '~/components/app/PageHeader'
 import { componentToKit } from '~/features/export/counterparts'
 import { loadReport, STATUS_LABEL, type ValidationReport } from '~/features/export/report'
 import { Select, Skeleton } from '~/components/ui'
+import { parseCompareIds, quotedList } from '~/features/library/compare-ids'
 import { privateHead } from '~/features/seo/page-heads'
 
 const MAX = 3
 
 export const Route = createFileRoute('/compare')({
-  // `ids`: os ids dos componentes separados por vírgula, no máximo três; o que não existe é ignorado.
+  // `ids`: os ids dos componentes separados por vírgula, no máximo três. Fica como veio: o que não existe
+  // (ou passa de três) é deixado de fora pela página, que avisa quais foram ignorados.
   validateSearch: (s: Record<string, unknown>) => ({
-    ids: typeof s.ids === 'string' ? [...new Set(s.ids.split(',').filter((id) => findComponentMeta(id)))].slice(0, MAX).join(',') || undefined : undefined,
+    ids: typeof s.ids === 'string' ? s.ids || undefined : typeof s.ids === 'number' ? String(s.ids) : undefined,
   }),
   head: () => privateHead('Comparar componentes', '/compare', 'Duas ou três peças lado a lado, com as propriedades de partida de cada uma.'),
   staticData: { crumb: 'Comparar', trail: [{ label: 'Biblioteca' }] },
@@ -27,7 +29,7 @@ export const Route = createFileRoute('/compare')({
 function ComparePage() {
   const { ids } = Route.useSearch()
   const navigate = useNavigate({ from: '/compare' })
-  const list = ids ? ids.split(',') : []
+  const { list, unknown, extra } = parseCompareIds(ids, (id) => !!findComponentMeta(id), MAX)
   const go = (next: string[]) => navigate({ search: { ids: next.join(',') || undefined }, replace: true })
   const options = catalogIndex.components.filter((c) => !list.includes(c.id)).map((c) => ({ value: c.id, label: `${c.name} (${c.term ?? c.techName})` }))
 
@@ -50,6 +52,13 @@ function ComparePage() {
           <Select aria-label="Adicionar uma peça à comparação" className="w-72" value="" placeholder={list.length ? 'Adicionar outra peça…' : 'Escolher uma peça…'} onValueChange={(id) => go([...list, id])} options={options} />
         )}
       </div>
+      {(unknown.length > 0 || extra.length > 0) && (
+        <p className="-mt-3 mb-6 text-xs text-fg-subtle">
+          {unknown.length > 0 &&
+            `${quotedList(unknown)} não ${unknown.length > 1 ? 'são componentes' : 'é um componente'} do catálogo: ${unknown.length > 1 ? 'foram ignorados' : 'foi ignorado'}. `}
+          {extra.length > 0 && `A comparação mostra até ${MAX} peças: ${quotedList(extra)} ${extra.length > 1 ? 'ficaram' : 'ficou'} de fora.`}
+        </p>
+      )}
       {list.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border-strong p-8 text-center text-sm text-fg-muted">
           Escolha uma peça acima. Na página de cada componente, o menu <strong className="text-fg">…</strong> também tem o item <strong className="text-fg">Comparar com outras peças</strong>.

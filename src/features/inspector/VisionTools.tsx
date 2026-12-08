@@ -126,8 +126,14 @@ export function VisionTools({ root }: { root: RefObject<HTMLElement | null> }) {
 
   const active = vision !== 'normal' || focusOrder
   const items: MenuEntry[] = [
-    { type: 'label', label: 'Como a prévia aparece' },
-    ...VISIONS.map((v) => ({ type: 'checkbox' as const, label: v.hint ? `${v.label}: ${v.hint}` : v.label, checked: vision === v.id, onCheckedChange: () => setVision(v.id) })),
+    {
+      // Exclusive: one way of seeing at a time (menuitemradio).
+      type: 'radio-group',
+      label: 'Como a prévia aparece',
+      value: vision,
+      onValueChange: (v) => setVision(v as Vision),
+      options: VISIONS.map((v) => ({ value: v.id, label: v.hint ? `${v.label}: ${v.hint}` : v.label })),
+    },
     { type: 'separator' },
     { type: 'checkbox', label: 'Numerar a ordem do Tab', checked: focusOrder, onCheckedChange: setFocusOrder },
   ]

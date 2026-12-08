@@ -36,6 +36,11 @@ export interface BrowseFacet<T> {
   allLabel?: string
   /** Chips shown before "Mostrar todas" in a multiple facet. */
   limit?: number
+  /**
+   * Params cleared when this facet changes to `id`: filters that only exist for some of its options
+   * (Componentes: the categories belong to React, the groups to HTML).
+   */
+  resets?: (id: string | undefined) => readonly string[]
 }
 
 export interface BrowseNoun {
@@ -69,6 +74,11 @@ export interface BrowseConfig<T> {
   favorites?: ItemKind | Partial<Record<ItemKind, string>>
   /** Orders offered for the list; the first is the default. While searching, the best matches come first. */
   sorts?: readonly BrowseSort<T>[]
+  /**
+   * Params the page knows but does not apply right now (a filter of another technology). When the URL
+   * has one, `message` says why it was ignored, like an unknown option.
+   */
+  ignored?: ReadonlyArray<{ param: string; message: string }>
 }
 
 /** URL state of a list: `q`, `fav`, `sort` and one param per facet. */
@@ -228,6 +238,8 @@ export function useBrowse<T>(config: BrowseConfig<T>, params: BrowseParams, setP
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [facets, selectionKey])
 
+  const ignored = (config.ignored ?? []).filter((p) => typeof params[p.param] === 'string' && params[p.param] !== '').map((p) => p.message)
+
   /* ------------------------------------------------- favourites, order */
 
   const favs = useFavorites()
@@ -251,7 +263,15 @@ export function useBrowse<T>(config: BrowseConfig<T>, params: BrowseParams, setP
 
   /* ------------------------------------------------------------ actions */
 
-  const select = useCallback((param: string, id: string | undefined) => patch({ [param]: id }), [patch])
+  /** The URL change of choosing `id` in a single facet, with the params it clears (also the href of its links). */
+  const facetPatch = useCallback(
+    (param: string, id: string | undefined): BrowseParams => {
+      const resets = facets.find((f) => f.param === param)?.resets?.(id) ?? []
+      return { ...Object.fromEntries(resets.map((r) => [r, undefined])), [param]: id }
+    },
+    [facets],
+  )
+  const select = useCallback((param: string, id: string | undefined) => patch(facetPatch(param, id)), [patch, facetPatch])
   const toggle = useCallback(
     (param: string, id: string) => {
       const current = selection[param] ?? []
@@ -312,6 +332,9 @@ export function useBrowse<T>(config: BrowseConfig<T>, params: BrowseParams, setP
     selection,
     /** Options named in the URL that the list does not have (a stale link). */
     unknown,
+    /** Why each param of `config.ignored` present in the URL was left out. */
+    ignored,
+    facetPatch,
     select,
     toggle,
     favOnly,

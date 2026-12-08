@@ -12,6 +12,7 @@ import { LazyMount } from '~/components/preview/LazyMount'
 import { gestureInfo, PreviewCue } from '~/components/preview/PreviewCue'
 import { Badge } from '~/components/ui'
 import { Browse, EAGER_PREVIEWS } from '~/features/browse/Browse'
+import { htmlAvailability, htmlFacet } from '~/features/browse/html-relation'
 import { parseBrowseParams, useBrowse, type BrowseConfig } from '~/features/browse/use-browse'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { useInView } from '~/lib/use-in-view'
@@ -19,7 +20,7 @@ import { cn } from '~/lib/utils'
 import { animationsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/animations/')({
-  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category', 'engine', 'gesture']),
+  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category', 'engine', 'gesture', 'html']),
   head: () => animationsHead(),
   staticData: { crumb: 'Animações', trail: [{ label: 'Biblioteca' }] },
   component: AnimationLab,
@@ -54,6 +55,7 @@ const config: BrowseConfig<AnimationDefinition> = {
     { param: 'category', label: 'Categoria', allLabel: 'Todas', select: 'single', options: animationCategories, of: (a) => a.category },
     { param: 'engine', label: 'Tecnologia', allLabel: 'Todas', select: 'single', options: engines, of: (a) => a.engine },
     { param: 'gesture', label: 'Gesto', allLabel: 'Todos', select: 'single', options: gestureOptions, of: (a) => (a.trigger === 'timeline' ? ['timeline', ...(a.gestures ?? [])] : gesturesOf(a)) },
+    htmlFacet((a) => htmlAvailability('animation', a.id), animations),
   ],
   fields: (a) => [
     { value: a.name, weight: 4 },

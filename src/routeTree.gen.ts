@@ -31,6 +31,7 @@ import { Route as ComponentsComponentIdRouteImport } from './routes/components/$
 import { Route as ComponentsChar123componentIdChar125DotmdRouteImport } from './routes/components/{$componentId}[.]md'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
 import { Route as GuidesGuideIdRouteImport } from './routes/guides/$guideId'
+import { Route as GuidesChar123guideIdChar125DotmdRouteImport } from './routes/guides/{$guideId}[.]md'
 import { Route as IdeiasIndexRouteImport } from './routes/ideias/index'
 import { Route as IdeiasTopicIdRouteImport } from './routes/ideias/$topicId'
 import { Route as KitIndexRouteImport } from './routes/kit/index'
@@ -158,6 +159,12 @@ const GuidesGuideIdRoute = GuidesGuideIdRouteImport.update({
   path: '/guides/$guideId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesChar123guideIdChar125DotmdRoute =
+  GuidesChar123guideIdChar125DotmdRouteImport.update({
+    id: '/guides/{$guideId}.md',
+    path: '/guides/{$guideId}.md',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IdeiasIndexRoute = IdeiasIndexRouteImport.update({
   id: '/ideias/',
   path: '/ideias/',
@@ -252,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/components/{$componentId}.md': typeof ComponentsChar123componentIdChar125DotmdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
+  '/guides/{$guideId}.md': typeof GuidesChar123guideIdChar125DotmdRoute
   '/ideias/$topicId': typeof IdeiasTopicIdRoute
   '/kit/$kitId': typeof KitKitIdRoute
   '/kit/{$kitId}.md': typeof KitChar123kitIdChar125DotmdRoute
@@ -290,6 +298,7 @@ export interface FileRoutesByTo {
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/components/{$componentId}.md': typeof ComponentsChar123componentIdChar125DotmdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
+  '/guides/{$guideId}.md': typeof GuidesChar123guideIdChar125DotmdRoute
   '/ideias/$topicId': typeof IdeiasTopicIdRoute
   '/kit/$kitId': typeof KitKitIdRoute
   '/kit/{$kitId}.md': typeof KitChar123kitIdChar125DotmdRoute
@@ -329,6 +338,7 @@ export interface FileRoutesById {
   '/components/$componentId': typeof ComponentsComponentIdRoute
   '/components/{$componentId}.md': typeof ComponentsChar123componentIdChar125DotmdRoute
   '/guides/$guideId': typeof GuidesGuideIdRoute
+  '/guides/{$guideId}.md': typeof GuidesChar123guideIdChar125DotmdRoute
   '/ideias/$topicId': typeof IdeiasTopicIdRoute
   '/kit/$kitId': typeof KitKitIdRoute
   '/kit/{$kitId}.md': typeof KitChar123kitIdChar125DotmdRoute
@@ -369,6 +379,7 @@ export interface FileRouteTypes {
     | '/components/$componentId'
     | '/components/{$componentId}.md'
     | '/guides/$guideId'
+    | '/guides/{$guideId}.md'
     | '/ideias/$topicId'
     | '/kit/$kitId'
     | '/kit/{$kitId}.md'
@@ -407,6 +418,7 @@ export interface FileRouteTypes {
     | '/components/$componentId'
     | '/components/{$componentId}.md'
     | '/guides/$guideId'
+    | '/guides/{$guideId}.md'
     | '/ideias/$topicId'
     | '/kit/$kitId'
     | '/kit/{$kitId}.md'
@@ -445,6 +457,7 @@ export interface FileRouteTypes {
     | '/components/$componentId'
     | '/components/{$componentId}.md'
     | '/guides/$guideId'
+    | '/guides/{$guideId}.md'
     | '/ideias/$topicId'
     | '/kit/$kitId'
     | '/kit/{$kitId}.md'
@@ -484,6 +497,7 @@ export interface RootRouteChildren {
   ComponentsComponentIdRoute: typeof ComponentsComponentIdRoute
   ComponentsChar123componentIdChar125DotmdRoute: typeof ComponentsChar123componentIdChar125DotmdRoute
   GuidesGuideIdRoute: typeof GuidesGuideIdRoute
+  GuidesChar123guideIdChar125DotmdRoute: typeof GuidesChar123guideIdChar125DotmdRoute
   IdeiasTopicIdRoute: typeof IdeiasTopicIdRoute
   KitKitIdRoute: typeof KitKitIdRoute
   KitChar123kitIdChar125DotmdRoute: typeof KitChar123kitIdChar125DotmdRoute
@@ -659,6 +673,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesGuideIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/{$guideId}.md': {
+      id: '/guides/{$guideId}.md'
+      path: '/guides/{$guideId}.md'
+      fullPath: '/guides/{$guideId}.md'
+      preLoaderRoute: typeof GuidesChar123guideIdChar125DotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ideias/': {
       id: '/ideias/'
       path: '/ideias'
@@ -782,6 +803,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsChar123componentIdChar125DotmdRoute:
     ComponentsChar123componentIdChar125DotmdRoute,
   GuidesGuideIdRoute: GuidesGuideIdRoute,
+  GuidesChar123guideIdChar125DotmdRoute: GuidesChar123guideIdChar125DotmdRoute,
   IdeiasTopicIdRoute: IdeiasTopicIdRoute,
   KitKitIdRoute: KitKitIdRoute,
   KitChar123kitIdChar125DotmdRoute: KitChar123kitIdChar125DotmdRoute,

@@ -13,6 +13,7 @@ interface MenuDemoProps {
   align: Align
   shortcuts: boolean
   checkboxes: boolean
+  radios: boolean
   submenus: boolean
 }
 
@@ -20,9 +21,9 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
   id: 'dropdown-menu',
   name: 'Menu suspenso',
   term: 'Dropdown menu',
-  description: 'Botão que abre uma lista de ações, com ícones, atalhos, opções de marcar, submenus, títulos de grupo e ações destrutivas. Funciona todo pelo teclado, e digitar o começo de um nome leva direto ao item.',
+  description: 'Botão que abre uma lista de ações, com ícones, atalhos, opções de marcar, escolha única entre opções, submenus, títulos de grupo e ações destrutivas. Funciona todo pelo teclado, e digitar o começo de um nome leva direto ao item.',
   category: 'dropdowns',
-  tags: ['menu', 'ações', 'mais opções', 'teclado', 'submenu', 'busca por digitação', 'dropdown'],
+  tags: ['menu', 'ações', 'mais opções', 'teclado', 'submenu', 'escolha única', 'rádio', 'busca por digitação', 'dropdown'],
   addedAt: '2026-11-14T10:46:00Z',
   files: [
     { name: 'DropdownMenu.tsx', path: 'components/dropdown-menu/DropdownMenu.tsx' },
@@ -30,21 +31,24 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
     { name: 'Button.tsx', path: 'components/button/Button.tsx' },
   ],
   reference: { label: 'WAI-ARIA APG: botão de menu', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/' },
-  defaultProps: { side: 'bottom', align: 'start', shortcuts: true, checkboxes: true, submenus: true },
+  defaultProps: { side: 'bottom', align: 'start', shortcuts: true, checkboxes: true, radios: false, submenus: true },
   controls: {
     side: { type: 'segmented', label: 'Lado', options: options('top', 'bottom', 'left', 'right') },
     align: { type: 'segmented', label: 'Alinhamento', options: options('start', 'center', 'end') },
     shortcuts: { type: 'boolean', label: 'Mostrar atalhos' },
     checkboxes: { type: 'boolean', label: 'Itens de marcar' },
+    radios: { type: 'boolean', label: 'Escolha única', description: '“Ordenar por”: só uma opção fica marcada de cada vez' },
     submenus: { type: 'boolean', label: 'Submenus', description: '“Mover para” e “Compartilhar” abrem um segundo nível' },
   },
   variants: [
     { name: 'Ações', props: { checkboxes: false, submenus: false } },
     { name: 'Com opções', props: { checkboxes: true, submenus: false } },
     { name: 'Com submenus', props: { checkboxes: false, submenus: true } },
+    { name: 'Com escolha única', props: { checkboxes: false, radios: true, submenus: false } },
   ],
-  Preview: ({ side, align, shortcuts, checkboxes, submenus }) => {
+  Preview: ({ side, align, shortcuts, checkboxes, radios, submenus }) => {
     const [pinned, setPinned] = useSyncedState(true)
+    const [order, setOrder] = useSyncedState('recent')
     const [notify, setNotify] = useSyncedState(false)
     const [last, setLast] = useSyncedState<string | null>(null)
     const k = (s: string) => (shortcuts ? s : undefined)
@@ -85,6 +89,22 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
             { type: 'checkbox', label: 'Avisar ao publicar', checked: notify, onCheckedChange: setNotify },
           ] as MenuEntry[])
         : []),
+      ...(radios
+        ? ([
+            { type: 'separator' },
+            {
+              type: 'radio-group',
+              label: 'Ordenar por',
+              value: order,
+              onValueChange: setOrder,
+              options: [
+                { value: 'recent', label: 'Mais recentes' },
+                { value: 'name', label: 'Nome' },
+                { value: 'size', label: 'Tamanho' },
+              ],
+            },
+          ] as MenuEntry[])
+        : []),
       { type: 'separator' },
       { label: 'Arquivar', icon: <HugeiconsIcon icon={ArchiveIcon} aria-hidden />, disabled: true, onSelect: () => {} },
       { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, shortcut: k('⌫'), destructive: true, onSelect: () => setLast('Excluir') },
@@ -103,13 +123,18 @@ export const dropdownDefinition = defineComponent<MenuDemoProps>({
     )
   },
   usage: (p) =>
-    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\nimport { Button } from './Button'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n  { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: remove },\n]\n\n` +
+    `import { HugeiconsIcon } from '@hugeicons/react'\nimport { Delete02Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons'\nimport { DropdownMenu, type MenuEntry } from './DropdownMenu'\nimport { Button } from './Button'\n\nconst items: MenuEntry[] = [\n  { label: 'Renomear', icon: <HugeiconsIcon icon={PencilEdit01Icon} aria-hidden />, shortcut: 'R', onSelect: rename },\n  { type: 'separator' },\n` +
+    (p.radios
+      ? `  {\n    type: 'radio-group',\n    label: 'Ordenar por',\n    value: order,\n    onValueChange: setOrder,\n    options: [\n      { value: 'recent', label: 'Mais recentes' },\n      { value: 'name', label: 'Nome' },\n    ],\n  },\n  { type: 'separator' },\n`
+      : '') +
+    `  { label: 'Excluir', icon: <HugeiconsIcon icon={Delete02Icon} aria-hidden />, destructive: true, onSelect: remove },\n]\n\n` +
     jsx('DropdownMenu', { items: raw('items'), side: p.side, align: p.align }, { defaults: { side: 'bottom', align: 'start' }, children: '<Button>Ações</Button>' }),
   a11y: [
     '↑ ↓ Home End movem, Enter ou Espaço acionam e Esc fecha um nível, devolvendo o foco para onde você estava.',
     'Submenus: o item tem aria-haspopup e aria-expanded; → ou Enter abrem o submenu e põem o foco nele, ← ou Esc voltam. Com o mouse, eles abrem depois de um pequeno atraso e continuam abertos enquanto o ponteiro passa por outros itens.',
     'Busca por digitação: digite o começo do nome (“co” → Compartilhar) ou repita uma letra para passar pelos itens que começam com ela.',
     'Itens de marcar usam role="menuitemcheckbox", e o menu continua aberto ao marcar ou desmarcar.',
+    'Escolha única (radio-group): as opções usam role="menuitemradio" com aria-checked, dentro de um role="group" nomeado pelo título do grupo. Só uma fica marcada, e o menu continua aberto ao trocar.',
   ],
 })
 

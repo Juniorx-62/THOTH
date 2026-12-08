@@ -6,6 +6,7 @@ import { Page, PageHeader } from '~/components/app/PageHeader'
 import { LazyMount } from '~/components/preview/LazyMount'
 import { Badge } from '~/components/ui'
 import { Browse } from '~/features/browse/Browse'
+import { htmlAvailability, htmlFacet } from '~/features/browse/html-relation'
 import { parseBrowseParams, useBrowse, type BrowseConfig } from '~/features/browse/use-browse'
 import { FavoriteButton } from '~/features/favorites/FavoriteButton'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
@@ -13,7 +14,7 @@ import { useMediaMatch } from '~/lib/use-media-query'
 import { layoutsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/layouts/')({
-  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category']),
+  validateSearch: (s: Record<string, unknown>) => parseBrowseParams(s, ['category', 'html']),
   head: () => layoutsHead(),
   staticData: { crumb: 'Modelos de tela', trail: [{ label: 'Biblioteca' }] },
   component: LayoutGallery,
@@ -27,7 +28,10 @@ const config: BrowseConfig<LayoutDefinition> = {
   key: (l) => l.id,
   noun: { one: 'modelo de tela', many: 'modelos de tela' },
   favorites: 'layout',
-  facets: [{ param: 'category', label: 'Categoria', allLabel: 'Todos', select: 'single', options: layoutCategories, of: (l) => l.category }],
+  facets: [
+    { param: 'category', label: 'Categoria', allLabel: 'Todos', select: 'single', options: layoutCategories, of: (l) => l.category },
+    htmlFacet((l) => htmlAvailability('layout', l.id), layouts),
+  ],
   fields: (l) => [
     { value: l.name, weight: 4 },
     { value: l.tags, weight: 2.5 },

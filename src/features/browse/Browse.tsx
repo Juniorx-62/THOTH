@@ -275,7 +275,7 @@ function SingleFacet<T>({ facet, browse, hrefFor, loading, heading: H }: { facet
     const count = option ? (counts?.by.get(option.id) ?? 0) : (counts?.all ?? 0)
     return (
       <a
-        href={hrefFor({ [facet.param]: option?.id })}
+        href={hrefFor(browse.facetPatch(facet.param, option?.id))}
         onClick={onPlainClick(() => browse.select(facet.param, option?.id))}
         aria-current={current ? 'true' : undefined}
         className={cn(
@@ -367,7 +367,7 @@ function PrimaryChips<T>({ facet, browse, hrefFor, loading }: { facet: BrowseFac
     const count = option ? (counts?.by.get(option.id) ?? 0) : (counts?.all ?? 0)
     return (
       <a
-        href={hrefFor({ [facet.param]: option?.id })}
+        href={hrefFor(browse.facetPatch(facet.param, option?.id))}
         onClick={onPlainClick(() => browse.select(facet.param, option?.id))}
         aria-current={current ? 'true' : undefined}
         className={cn(
@@ -440,14 +440,14 @@ function Summary<T>({ browse, text, loading, onCleared }: { browse: BrowseState<
           Limpar filtros
         </button>
       )}
-      {!loading && <UnknownNote unknown={browse.unknown} />}
+      {!loading && <UnknownNote unknown={browse.unknown} ignored={browse.ignored} />}
     </div>
   )
 }
 
 /** A link that names an option the list does not have: say so, instead of an empty list. */
-function UnknownNote({ unknown }: { unknown: ReadonlyArray<{ id: string; facet: string }> }) {
-  if (unknown.length === 0) return null
+function UnknownNote({ unknown, ignored }: { unknown: ReadonlyArray<{ id: string; facet: string }>; ignored: readonly string[] }) {
+  if (unknown.length === 0 && ignored.length === 0) return null
   const byFacet = new Map<string, string[]>()
   for (const u of unknown) byFacet.set(u.facet, [...(byFacet.get(u.facet) ?? []), `“${u.id}”`])
   return (
@@ -457,6 +457,7 @@ function UnknownNote({ unknown }: { unknown: ReadonlyArray<{ id: string; facet: 
         const names = many ? `${ids.slice(0, -1).join(', ')} e ${ids[ids.length - 1]}` : ids[0]
         return `${names} não ${many ? 'existem' : 'existe'} em ${facet}: ${many ? 'esses filtros foram ignorados' : 'esse filtro foi ignorado'}. `
       })}
+      {ignored.map((m) => `${m} `)}
     </p>
   )
 }

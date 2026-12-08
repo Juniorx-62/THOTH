@@ -9,13 +9,14 @@ import { buttonClasses, Select } from '~/components/ui'
 import { kitGroups, kitItems, type KitItem } from '~/catalog/kit'
 import { Browse, EAGER_PREVIEWS } from '~/features/browse/Browse'
 import { parseBrowseParams, useBrowse, type BrowseConfig, type BrowseSort } from '~/features/browse/use-browse'
+import { htmlAvailability, htmlFacet } from '~/features/browse/html-relation'
 import { KitCard } from '~/features/kit/KitParts'
 import { ComponentCard } from '~/features/library/ComponentCard'
 import { componentsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/components/')({
   validateSearch: (s: Record<string, unknown>) => {
-    const p = parseBrowseParams(s, ['category', 'tech', 'group'])
+    const p = parseBrowseParams(s, ['category', 'tech', 'group', 'html'])
     // Links antigos (?category=…, ?group=…) já dizem a tecnologia.
     const tech = p.tech ?? (p.category ? 'react' : p.group ? 'html' : undefined)
     return tech ? { ...p, tech } : p
@@ -54,8 +55,27 @@ const sorts: BrowseSort<Entry>[] = [
   { id: 'name', label: 'Nome (A a Z)', compare: (a, b) => (a.tech === 'react' ? a.def.name : a.item.name).localeCompare(b.tech === 'react' ? b.def.name : b.item.name, 'pt-BR') },
 ]
 
-const techFacet = { param: 'tech', label: 'Tecnologia', allLabel: 'Todas', select: 'single' as const, options: techOptions, of: (e: Entry) => e.tech }
+const techFacet = {
+  param: 'tech',
+  label: 'Tecnologia',
+  allLabel: 'Todas',
+  select: 'single' as const,
+  options: techOptions,
+  of: (e: Entry) => e.tech,
+  // Categories belong to React and groups to HTML: changing the technology drops them (and, for HTML, the HTML filter).
+  resets: (id: string | undefined) => ['category', 'group', ...(id === 'html' ? ['html'] : [])],
+}
 const categoryFacet = { param: 'category', label: 'Categoria', allLabel: 'Todas', select: 'single' as const, options: componentCategories, of: (e: Entry) => (e.tech === 'react' ? e.def.category : []) }
+/** "HTML completo", "HTML estático" or "Só React": an Orthos UI item is HTML by birth. */
+const htmlAvailabilityFacet = htmlFacet<Entry>((e) => (e.tech === 'react' ? htmlAvailability('component', e.def.id) : htmlAvailability('kit', e.item.id)), entries)
+
+/** Filters of the other technology that a link may still carry: ignored, and said so. */
+const ignoredFor = (tech: string | undefined) => [
+  ...(tech !== 'react' ? [{ param: 'category', message: 'As categorias só valem para os componentes em React: o filtro de categoria foi ignorado.' }] : []),
+  ...(tech !== 'html' ? [{ param: 'group', message: 'Os grupos só valem para os componentes em HTML (Orthos UI): o filtro de grupo foi ignorado.' }] : []),
+  ...(tech === 'html' ? [{ param: 'html', message: 'Os componentes em HTML (Orthos UI) já são todos HTML completo: o filtro de versão em HTML foi ignorado.' }] : []),
+]
+
 const groupFacet = { param: 'group', label: 'Grupo', allLabel: 'Todos', select: 'single' as const, options: kitGroups, of: (e: Entry) => (e.tech === 'html' ? e.item.group : []) }
 
 /**
@@ -70,7 +90,8 @@ const configFor = (tech: string | undefined): BrowseConfig<Entry> => ({
   noun: { one: 'componente', many: 'componentes' },
   // Favoritos de React e de HTML moram na mesma lista; o prefixo evita confundir ids iguais.
   favorites: { component: 'react:', kit: 'html:' },
-  facets: [techFacet, ...(tech === 'react' ? [categoryFacet] : []), ...(tech === 'html' ? [groupFacet] : [])],
+  facets: [techFacet, ...(tech === 'react' ? [categoryFacet] : []), ...(tech === 'html' ? [groupFacet] : [htmlAvailabilityFacet])],
+  ignored: ignoredFor(tech),
   fields: (e) =>
     e.tech === 'react'
       ? [

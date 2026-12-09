@@ -46,6 +46,7 @@ Se a escolha mudar um contrato existente ou houver duas leituras razoáveis do p
 
   Na dúvida, use o lote mais recente que combine com a peça ou `registry.ts`. Os lotes guardam o próprio mapa para não importar `sandbox-apps.ts` (evita ciclo); `sandbox-apps.ts` junta todos em `sandboxApps`. Um lote novo exige registrar o array em `registry.ts` e o mapa em `sandbox-apps.ts`: só crie com motivo.
 - **Posição na prévia** (`layout`): `center` (padrão), `top` (alinha no topo, para peças que crescem para baixo, como `date-picker`, `tag-input` e `notification-center`) ou `fill` (largura total: tabelas, gráficos, faixas; a página empilha prévia, variações e código).
+- **Regra: a peça fica centrada na prévia.** Toda peça que não é `fill` aparece no centro horizontal da área de prévia (o palco já centraliza `center` e `top`); não encoste a demonstração à esquerda com `w-full` ou margens próprias, e dê à demo uma largura própria (`w-[min(340px,100%)]`, `max-w-sm`). Use `top` só se a peça abre algo para baixo que sairia do palco; o padrão é `center`. Confira no navegador, em 1440 e 390 px, que o centro da peça coincide com o centro da prévia (diferença de até 24 px).
 
 ## 3. Implemente o componente
 

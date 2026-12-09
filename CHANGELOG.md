@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Peças centradas, galerias mais limpas e código HTML organizado
+- **Peças no centro da prévia:** Campo de telefone e Barra de filtros apareciam encostados à esquerda. A posição "topo" da prévia passou a centralizar na horizontal, e as duas peças usam a posição padrão (centro). A regra entrou nas skills de criação e de auditoria: toda peça que não ocupa a largura toda fica no centro da prévia.
+- **Galerias:** sai o parágrafo que aparecia abaixo dos filtros escolhidos (a descrição da biblioteca e da categoria), nas três galerias.
+- **Código HTML:** o bloco de variáveis no topo do CSS vinha fora de ordem. Agora segue a ordem da marca, com um título por grupo (fundos e superfícies, bordas, texto, cores da marca, estados, foco do teclado, sombras, cantos, tipografia, movimento).
+
 ### Marca descrita como ela é hoje
 - O Sistema de design apresentava o conjunto THOTH como "Carbon, Papyrus, Egyptian Blue e Ochre", nomes da primeira identidade. Agora diz carvão, papel, limão e lavanda.
 - Nos tokens, o Principal era descrito como "Azul egípcio" (é limão) e a segunda cor dos gráficos como "ocre" (é lavanda). As descrições foram corrigidas, e `tokens.json` foi regenerado.

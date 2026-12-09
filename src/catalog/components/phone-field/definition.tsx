@@ -103,7 +103,7 @@ export const phoneFieldDefinition = defineComponent<PhoneDemoProps>({
     { name: 'Fixo', props: { value: '+551133224455', label: 'Telefone fixo' } },
     { name: 'Desativado', props: { disabled: true } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: (props) => <PhoneDemo key={`${props.country}|${props.validate}`} {...props} />,
   usage: (p) =>
     `import { useState } from 'react'\nimport { PhoneField } from './PhoneField'\n\n` +

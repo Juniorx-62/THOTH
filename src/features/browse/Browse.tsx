@@ -81,10 +81,6 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
   }, [browse.results])
 
   const scope = primary ? primary.options.find((o) => o.id === browse.selection[primary.param]?.[0]) : undefined
-  const described = config.facets
-    .filter((f) => f.select === 'single')
-    .map((f) => f.options.find((o) => o.id === browse.selection[f.param]?.[0])?.description)
-    .filter(Boolean)
   const activeCount = browse.active.length
   const total = config.items.length
   const shown = browse.results.length
@@ -184,7 +180,6 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
         </h2>
         {primary && <PrimaryChips facet={primary} browse={browse} hrefFor={hrefFor} loading={loading} />}
         <Summary browse={browse} text={loading ? 'Carregando…' : summary} loading={loading} onCleared={focusSearch} />
-        {described.length > 0 && <p className="-mt-1 mb-4 max-w-2xl text-sm text-fg-muted">{described.join(' ')}</p>}
 
         {loading ? (
           <div className="@container">{skeleton}</div>

@@ -175,7 +175,7 @@ export const filterBarDefinition = defineComponent<FilterBarDemoProps>({
     { name: 'Sem resultados', props: { start: 'empty' } },
     { name: 'Desativada', props: { disabled: true } },
   ],
-  layout: 'top',
+  layout: 'center',
   Preview: (props) => <FilterBarDemo {...props} />,
   usage: (p) =>
     `import { useState } from 'react'\nimport { FilterBar, type FilterFacet, type FilterValue } from './FilterBar'\n\n` +

@@ -11,6 +11,7 @@ import brandColors from '@brand/tokens/colors.css?raw'
 import brandType from '@brand/tokens/typography.css?raw'
 import brandTokens from '@brand/tokens/design-tokens.css?raw'
 import catalogCss from '~/styles/catalog.css?raw'
+import { colorTokenMeta } from '@brand/tokens/source'
 
 export const THEME_FILE = 'thoth-theme.css'
 
@@ -70,25 +71,59 @@ export function themeCss(): string {
  * so a CSS animation that says var(--color-primary) works without the theme.
  */
 export function tokenBlock(css: string): string {
-  const names = [...new Set([...css.matchAll(/var\(\s*(--(?:color|shadow|radius|ease|duration|font|text|spacing)-[\w-]+)/g)].map((m) => m[1]))]
-  if (!names.length) return ''
-  const pick = (block: string) =>
-    names
-      .map((n) => {
-        const m = new RegExp(`${n.replace(/[-]/g, '\\-')}:\\s*([^;]+);`).exec(block)
-        return m ? `  ${n}: ${m[1].trim()};` : ''
-      })
-      .filter(Boolean)
+  const found = [...new Set([...css.matchAll(/var\(\s*(--(?:color|shadow|radius|ease|duration|font|text|spacing)-[\w-]+)/g)].map((m) => m[1]))]
+  if (!found.length) return ''
   const lightStart = brandColors.indexOf("[data-theme='light']")
   const darkBlock = [brandColors.slice(0, lightStart), brandType, brandTokens].join('\n')
   const lightBlock = brandColors.slice(lightStart)
+  // Same order as the brand files (backgrounds, borders, text, brand, states…), so related values sit together.
+  const at = (n: string) => {
+    const i = darkBlock.indexOf(`${n}:`)
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i
+  }
+  const names = [...found].sort((x, y) => at(x) - at(y))
+  const pick = (block: string) => {
+    const lines: string[] = []
+    let last = ''
+    for (const n of names) {
+      const m = new RegExp(`${n.replace(/[-]/g, '\-')}:\s*([^;]+);`).exec(block)
+      if (!m) continue
+      const group = tokenGroup(n)
+      if (group !== last) lines.push(`${lines.length ? '\n' : ''}  /* ${group} */`)
+      last = group
+      lines.push(`  ${n}: ${m[1].trim()};`)
+    }
+    return lines
+  }
   const dark = pick(darkBlock)
   const light = pick(lightBlock)
   if (!dark.length) return ''
   return [
-    '/* Tokens do THOTH usados abaixo (troque pelos do seu projeto, se quiser). */',
+    '/* Variáveis do THOTH que esta peça usa, em grupos: tema escuro aqui e o claro logo abaixo. Troque os valores pelos do seu projeto, se quiser. */',
     `:root {\n${dark.join('\n')}\n}`,
     ...(light.length ? [`[data-theme='light'] {\n${light.join('\n')}\n}`] : []),
     '',
   ].join('\n')
+}
+
+const COLOR_GROUPS: Record<string, string> = {
+  Surfaces: 'Fundos e superfícies',
+  Borders: 'Bordas',
+  Text: 'Texto',
+  Brand: 'Cores da marca',
+  Feedback: 'Estados',
+  Data: 'Gráficos',
+}
+
+const OTHER_GROUPS: Record<string, string> = { shadow: 'Sombras', radius: 'Cantos', font: 'Tipografia', text: 'Tipografia', spacing: 'Espaçamento', ease: 'Movimento', duration: 'Movimento' }
+
+/** The heading a token goes under in the exported block. */
+export function tokenGroup(name: string): string {
+  const [, kind = '', rest = ''] = /^--([a-z]+)-(.+)$/.exec(name) ?? []
+  if (kind === 'color') {
+    if (rest === 'ring') return 'Foco do teclado'
+    const meta = (colorTokenMeta as Record<string, { group: string } | undefined>)[rest]
+    return (meta && COLOR_GROUPS[meta.group]) || 'Outras cores'
+  }
+  return OTHER_GROUPS[kind ?? ''] ?? 'Outras'
 }

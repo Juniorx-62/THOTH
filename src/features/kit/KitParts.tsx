@@ -63,11 +63,11 @@ export function KitHowTo() {
         </div>
         <KitDownloads />
       </div>
-      <details className="group mt-3">
+      <details className="group/details mt-3">
         <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-medium text-primary-emphasis outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-          <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5 transition-transform duration-200 group-open:rotate-90" />
-          <span className="group-open:hidden">Ver o passo a passo</span>
-          <span className="hidden group-open:inline">Esconder o passo a passo</span>
+          <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden className="size-3.5 transition-transform duration-200 group-open/details:rotate-90" />
+          <span className="group-open/details:hidden">Ver o passo a passo</span>
+          <span className="hidden group-open/details:inline">Esconder o passo a passo</span>
         </summary>
         <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <ol className="flex flex-col gap-2 text-sm text-fg-muted">
@@ -167,7 +167,7 @@ export const KitCard = memo(function KitCard({ item, hidden, tech }: { item: Kit
         clearTimeout(intent.current)
         if (e.pointerType === 'mouse') setHover(false)
       }}
-      className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+      className="group/card cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[var(--shadow-highlight),var(--shadow-xs)] transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
       {/* 16:9 like the thumbnails (scripts/kit-thumbs.mjs frames them at that ratio): a fixed
           height cropped the sides of wide demos once the card got narrower than 340 px

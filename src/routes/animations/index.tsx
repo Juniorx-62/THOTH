@@ -214,7 +214,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
       // The page scrolling under a resting mouse moves nothing on screen (movement 0); a hand on the mouse does.
       onPointerMove={(e) => e.pointerType === 'mouse' && (e.movementX !== 0 || e.movementY !== 0) && setMoved(true)}
       onPointerLeave={(e) => e.pointerType === 'mouse' && onLeave()}
-      className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+      className="group/card cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
     >
       {/* Demos that answer a gesture sit above the card link while the mouse is over them, so
           hovering, clicking and dragging reach the demo; keyboard and touch users go through the

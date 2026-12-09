@@ -27,7 +27,7 @@ function TileHead({ icon, title, count, unit, big }: { icon: IconSvgElement; tit
   return (
     <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <span className="flex items-center gap-2.5">
-        <HugeiconsIcon icon={icon} className="size-5 text-fg-muted transition-colors group-hover:text-fg" aria-hidden />
+        <HugeiconsIcon icon={icon} className="size-5 text-fg-muted transition-colors group-hover/card:text-fg" aria-hidden />
         <span className={cn('font-display text-fg', big ? 'text-3xl' : 'text-xl')}>{title}</span>
       </span>
       {count !== undefined &&
@@ -72,7 +72,7 @@ function AreaTile({
     <div className={className}>
       <article
         className={cn(
-          'group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring',
+          'group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring',
           big ? 'gap-4 p-5' : 'gap-3 p-5',
         )}
       >
@@ -221,7 +221,7 @@ export function Areas() {
               const c = counts[a.id]
               return (
                 <li key={a.id} className="bg-surface">
-                  <Link to={a.to} className="group flex h-full flex-col gap-2 p-5 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
+                  <Link to={a.to} className="group/card flex h-full flex-col gap-2 p-5 transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
                     <TileHead icon={a.icon} title={a.label} count={c?.count} unit={c?.unit} />
                     <span className="text-sm text-fg-muted">{a.description}</span>
                   </Link>

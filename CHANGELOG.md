@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Peças ao vivo não acendem mais junto com o cartão da galeria
+- **Causa:** os cartões das galerias (componentes, Orthos UI, animações, modelos de tela) e os da página inicial tinham a classe `group` sem nome. O `group-hover:` do Tailwind responde a qualquer `group` acima do elemento, então, com o mouse em qualquer ponto do cartão, as peças acendiam inteiras: os quatro brilhos do Holofote de uma vez, e também Bento mágico, Carrossel, Quadro Kanban, Equipe, Galeria de fotos e Cartões de perfil.
+- **Correção:** os cartões agora usam um grupo com nome (`group/card`), que o `group-hover:` das peças ignora; o Holofote também usa o seu próprio (`group/spotlight`). Conferido nas 12 peças do catálogo que usam `group-*`: com o mouse sobre o texto do cartão, a prévia não muda (antes, 7 mudavam), e o Holofote acende só o cartão sob o mouse.
+- **Para não voltar:** `src/features/library/preview-hosts.test.ts` falha se um cartão ou palco de prévia voltar a usar `group` sem nome.
+
 ### Código do estúdio de shaders termina na borda
 - Em telas largas, o código ficava cortado no meio de uma linha pela coluna fixa, sem a borda de baixo. Agora ele encolhe até a altura que sobra (mínimo de 12rem) e rola por dentro.
 

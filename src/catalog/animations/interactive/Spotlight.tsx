@@ -45,10 +45,10 @@ export function Spotlight({
     // Two columns when there is room (up to 21rem), one column on small phones, so no title is broken in the middle of a word.
     <div className={`grid w-full max-w-[21rem] grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] justify-items-center gap-3 ${className}`}>
       {items.map((title) => (
-        <div key={title} onPointerMove={track} style={style} className="group relative h-24 w-40 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated p-3">
+        <div key={title} onPointerMove={track} style={style} className="group/spotlight relative h-24 w-40 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated p-3">
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover/spotlight:opacity-100"
             style={{
               transitionDuration: `${reduce ? 0 : duration}ms`,
               background: 'radial-gradient(var(--size) circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%)',

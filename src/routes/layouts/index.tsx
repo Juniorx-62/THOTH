@@ -61,7 +61,7 @@ function LayoutGallery() {
         renderItem={(l, i, hidden) => (
           <article
             hidden={hidden}
-                        className="group cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
+                        className="group/card cv-auto relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring"
           >
             <div className="border-b border-border bg-construction p-4">
               {/* The screens render live: only the first cards (and the ones near the viewport) mount, so hydration does not pay for all 56. The box keeps the size of the frame. */}

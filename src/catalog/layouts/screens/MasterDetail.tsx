@@ -146,8 +146,9 @@ export default function MasterDetailLayout() {
   }
 
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="flex h-[640px]">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      {/* At least 640 px, and the whole screen when there is more (full screen): the list and the thread scroll inside. */}
+      <div className="flex h-0 min-h-[640px] flex-1">
         {/* List pane */}
         <section
           aria-label="Chamados"

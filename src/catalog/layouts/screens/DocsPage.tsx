@@ -131,7 +131,7 @@ export default function DocsPageLayout() {
   )
 
   return (
-    <div className="@container flex min-h-[34rem] w-full flex-col bg-background text-fg">
+    <div className="@container flex min-h-[max(34rem,100%)] w-full flex-col bg-background text-fg">
       <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <p className="text-sm font-semibold">Órbita · Documentação</p>
         <button

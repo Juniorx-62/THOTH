@@ -10,8 +10,8 @@ export default function AuthLayout() {
   const [sent, setSent] = useState(false)
   const valid = /\S+@\S+\.\S+/.test(email)
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="grid min-h-[560px] @3xl:grid-cols-2">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      <div className="grid min-h-[560px] flex-1 @3xl:grid-cols-2">
         <div className="relative hidden flex-col justify-between overflow-hidden border-r border-border bg-muted p-10 text-white @3xl:flex">
           {/* Decorative team photo (public/fotos/lugares); the dark veil keeps the logo and the quote readable in both themes. */}
           <img

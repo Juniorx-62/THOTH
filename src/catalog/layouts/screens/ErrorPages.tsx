@@ -98,7 +98,7 @@ export default function ErrorPagesLayout() {
   }[code]
 
   return (
-    <div className="@container flex min-h-[640px] flex-col bg-background text-fg">
+    <div className="@container flex min-h-[max(640px,100%)] flex-col bg-background text-fg">
       <div className="flex justify-center border-b border-border p-3">
         <SegmentedControl<Code>
           label="Página de erro"

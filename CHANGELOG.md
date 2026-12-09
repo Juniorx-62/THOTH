@@ -2,6 +2,27 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-09
+
+### Tela cheia que acompanha o tamanho da tela
+- **Telas de aplicativo:** em telas grandes, os modelos alargam (até cerca de 1600 px) e o conteúdo vai até o fim da tela. O Painel e o Relatório de análise têm gráficos que crescem com a altura disponível. A Ficha de cliente mostra a atividade recente ao lado do negócio. O Perfil ganha uma coluna Sobre (habilidades e projetos). As Configurações ganham um resumo da conta. As tabelas, o quadro de tarefas e as permissões esticam até embaixo, e o Histórico de pedidos mostra dois pedidos lado a lado.
+- **Formulários curtos** (checkout, formulário em etapas, cancelar assinatura, primeiros passos, agendamento): ficam no centro da tela, também na vertical, e um pouco mais largos em telas grandes.
+- **Seções** (heróis, rodapés, logos e as demais): em tela cheia, a seção fica no meio do espaço livre, em vez de presa no topo.
+
+### Correções em peças
+- **Gráfico de rosca:** com o mouse na borda de uma fatia, o destaque alternava sem parar entre duas fatias. A área que recebe o mouse agora fica parada enquanto a fatia destacada se desloca.
+- **Bordas:** o Sumário tinha o canto de cima quebrado pelo cabeçalho fixo. Na Área de rolagem, a lista aparecia por fora dos cantos arredondados. Na Navegação em cartões (Aurora), a barra fechada perdia a borda de baixo.
+- **Barra de salvar:** sai a rolagem interna; o formulário aparece inteiro.
+- **Movimento reduzido nas animações:** ligar a simulação podia congelar a peça num quadro invisível (Ampliar ficava vazia). Agora ela volta ao repouso, visível.
+- **Pasta:** o clique abre e fecha mesmo com o mouse em cima, e a pasta não passa mais das bordas do cartão.
+- **Mosaico:** ao passar o mouse, só a foto amplia dentro da moldura, e continua nítida.
+- **Holofote:** a luz começa a acender os cartões a até 64 px de distância da grade.
+- **Interruptor com mola:** tamanho de interface (28 × 48 px); na cena, o item principal não é mais um cartão dentro da lista.
+- **Indicador de carregamento:** a prévia mostra o indicador num cartão de carregamento, em vez de um ponto solto.
+
+### Melhorado
+- **Progresso da rolagem:** virou um leitor de artigo, com título, tempo de leitura, porcentagem, minutos restantes e texto de verdade. A versão HTML acompanha.
+
 ## 2026-12-08
 ### Peças centradas, galerias mais limpas e código HTML organizado
 - **Peças no centro da prévia:** Campo de telefone e Barra de filtros apareciam encostados à esquerda. A posição "topo" da prévia passou a centralizar na horizontal, e as duas peças usam a posição padrão (centro). A regra entrou nas skills de criação e de auditoria: toda peça que não ocupa a largura toda fica no centro da prévia.

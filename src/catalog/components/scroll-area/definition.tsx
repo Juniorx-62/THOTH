@@ -191,7 +191,7 @@ function ScrollAreaDemo({ orientation, scrollbar, edges, size, jumpToEnd }: Scro
   }
 
   return (
-    <section aria-labelledby={hid} className="w-[min(420px,100%)] rounded-xl border border-border bg-surface">
+    <section aria-labelledby={hid} className="w-[min(420px,100%)] overflow-hidden rounded-xl border border-border bg-surface">
       <header className="flex items-baseline justify-between gap-2 border-b border-border px-4 py-3">
         <h3 id={hid} className="text-sm font-semibold text-fg">
           Notificações

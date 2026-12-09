@@ -199,7 +199,7 @@ export default function LandingPageLayout() {
   return (
     <div className="@container min-h-full bg-background text-fg">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 @3xl:px-8">
+        <div className="mx-auto flex h-14 max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] items-center gap-3 px-4 @3xl:px-8">
           {brand}
           <nav aria-label="Seções da página" className="ml-6 hidden items-center gap-1 @3xl:flex">
             {navItems.map((n) => (
@@ -245,7 +245,7 @@ export default function LandingPageLayout() {
 
       <main>
         <section aria-labelledby={`${base}-title`} className="overflow-hidden border-b border-border">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-10 pb-14 @3xl:px-8 @3xl:pt-14 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @5xl:items-center @5xl:py-20">
+          <div className="mx-auto grid max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] gap-12 px-4 pt-10 pb-14 @3xl:px-8 @3xl:pt-14 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @5xl:items-center @5xl:py-20">
             <div className="flex flex-col items-start gap-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface py-1 pr-3 pl-1 text-xs text-fg-muted">
                 <span className="rounded-full bg-primary/14 px-2 py-0.5 text-2xs font-medium text-primary-emphasis">Novo</span>
@@ -279,7 +279,7 @@ export default function LandingPageLayout() {
         </section>
 
         <section id={sid('clientes')} aria-labelledby={`${base}-clientes-h`} className="border-b border-border bg-background-subtle">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 @3xl:px-8">
+          <div className="mx-auto flex max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] flex-col gap-6 px-4 py-10 @3xl:px-8">
             <h2 id={`${base}-clientes-h`} className="text-center text-sm text-fg-muted">
               Mais de 4.000 pequenas empresas já organizam o caixa com o Northwind
             </h2>
@@ -294,7 +294,7 @@ export default function LandingPageLayout() {
           </div>
         </section>
 
-        <section id={sid('recursos')} aria-labelledby={`${base}-recursos-h`} className="mx-auto max-w-6xl px-4 py-14 @3xl:px-8 @3xl:py-20">
+        <section id={sid('recursos')} aria-labelledby={`${base}-recursos-h`} className="mx-auto max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] px-4 py-14 @3xl:px-8 @3xl:py-20">
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
             <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Recursos</span>
             <h2 id={`${base}-recursos-h`} className="text-2xl font-semibold tracking-tight text-balance">
@@ -316,7 +316,7 @@ export default function LandingPageLayout() {
         </section>
 
         <section id={sid('como-funciona')} aria-labelledby={`${base}-passos-h`} className="border-y border-border bg-background-subtle">
-          <div className="mx-auto max-w-6xl px-4 py-14 @3xl:px-8 @3xl:py-20">
+          <div className="mx-auto max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] px-4 py-14 @3xl:px-8 @3xl:py-20">
             <div className="flex flex-col gap-3">
               <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Como funciona</span>
               <h2 id={`${base}-passos-h`} className="text-2xl font-semibold tracking-tight text-balance">
@@ -342,7 +342,7 @@ export default function LandingPageLayout() {
           </div>
         </section>
 
-        <section id={sid('comecar')} aria-labelledby={`${base}-cta-h`} className="mx-auto max-w-6xl px-4 py-14 @3xl:px-8 @3xl:py-20">
+        <section id={sid('comecar')} aria-labelledby={`${base}-cta-h`} className="mx-auto max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] px-4 py-14 @3xl:px-8 @3xl:py-20">
           <div className="flex flex-col gap-6 rounded-2xl border border-primary/30 bg-primary/8 p-6 @4xl:flex-row @4xl:items-center @4xl:justify-between @4xl:p-10">
             <div className="flex max-w-md flex-col gap-2">
               <h2 id={`${base}-cta-h`} className="text-xl font-semibold tracking-tight text-balance @3xl:text-2xl">
@@ -409,7 +409,7 @@ export default function LandingPageLayout() {
       </main>
 
       <footer className="border-t border-border bg-background-subtle">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] @3xl:px-8">
+        <div className="mx-auto grid max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] gap-8 px-4 py-10 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] @3xl:px-8">
           <div className="flex flex-col gap-2">
             {brand}
             <p className="max-w-xs text-sm text-fg-muted">O financeiro das pequenas empresas, do Pix à nota fiscal.</p>
@@ -437,7 +437,7 @@ export default function LandingPageLayout() {
             </ul>
           </div>
         </div>
-        <p className="mx-auto max-w-6xl border-t border-border px-4 py-4 text-xs text-fg-subtle @3xl:px-8">
+        <p className="mx-auto max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] border-t border-border px-4 py-4 text-xs text-fg-subtle @3xl:px-8">
           © 2026 Northwind. Página de exemplo, com empresas e números fictícios.
         </p>
       </footer>

@@ -388,7 +388,7 @@ export default function ProductPageLayout() {
   return (
     <div ref={root} className="@container relative min-h-full overflow-x-clip bg-background text-fg">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-        <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 @3xl:px-8">
+        <div className="relative mx-auto flex h-14 max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] items-center gap-3 px-4 @3xl:px-8">
           <span className="flex items-center gap-2 text-sm font-semibold">
             <span aria-hidden className="size-5 rounded-md bg-primary" />
             Northwind
@@ -457,7 +457,7 @@ export default function ProductPageLayout() {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-6 @3xl:px-8">
+      <main className="mx-auto flex max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] flex-col gap-12 px-4 py-6 @3xl:px-8">
         <div className="flex flex-col gap-4">
           <nav aria-label="Trilha" className="text-xs text-fg-subtle">
             <ol className="flex flex-wrap items-center gap-1.5">
@@ -928,7 +928,7 @@ export default function ProductPageLayout() {
       </main>
       {!buyVisible && (
         <div className="sticky bottom-0 z-20 border-t border-border bg-background/95 px-4 py-3 backdrop-blur @3xl:hidden">
-          <div className="mx-auto flex max-w-6xl items-center gap-3">
+          <div className="mx-auto flex max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] items-center gap-3">
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="text-base font-semibold tabular-nums">{money(PRICE)}</span>
               <span className="truncate text-xs text-fg-subtle">{size ? `${color.label}, ${size}` : `${color.label} · escolha o tamanho`}</span>

@@ -29,7 +29,14 @@ ${ITEMS.map((title) => `  <div class="spotlight__card">
   gap: 12px;
   width: 100%;
   max-width: 21rem;
+  position: relative;
   font-family: system-ui, sans-serif;
+}
+/* Área invisível de 64 px em volta da grade: a luz já começa a acender os cartões antes de o ponteiro chegar neles. */
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -64px;
 }
 .spotlight__card {
   position: relative;

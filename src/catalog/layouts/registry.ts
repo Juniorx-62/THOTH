@@ -90,7 +90,7 @@ export const layoutRegistry: LayoutDefinition[] = [
     category: 'Conta e configurações',
     tags: ['formulário', 'preferências', 'barra de salvar', 'seções', 'alterações não salvas'],
     addedAt: ADDED,
-    grid: 'Navegação de 192 px · coluna de rótulos de 200 px · campos fluidos',
+    grid: 'Navegação de 192 px · coluna de rótulos de 200 px · campos fluidos · resumo da conta à direita em telas largas',
     structure: [
       { name: 'Navegação por seções', detail: 'Lista vertical em telas largas e rolagem horizontal nas estreitas; um ponto marca as seções com alterações não salvas.' },
       { name: 'Grupos de configuração', detail: 'Linhas em duas colunas: descrição à esquerda, controles à direita.' },
@@ -207,7 +207,7 @@ export const layoutRegistry: LayoutDefinition[] = [
     category: 'Conta e configurações',
     tags: ['usuário', 'linha do tempo', 'capa', 'abas'],
     addedAt: ADDED,
-    grid: 'Faixa de capa · conteúdo de até 896 px · números em 3 colunas',
+    grid: 'Faixa de capa · números em 3 colunas · em telas largas, atividade e uma coluna Sobre lado a lado',
     structure: [
       { name: 'Capa e identidade', detail: 'O avatar fica por cima da capa; em telas largas, as ações se alinham à direita.' },
       { name: 'Faixa de números', detail: 'Três números principais em um cartão dividido.' },

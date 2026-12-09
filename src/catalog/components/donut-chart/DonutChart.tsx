@@ -253,13 +253,8 @@ export function DonutChart({
                       key={data[s.i].label}
                       d={s.path}
                       fill={`var(--color-${tones[s.i]})`}
-                      data-donut-item={legendFocusable ? undefined : s.i}
-                      tabIndex={legendFocusable ? undefined : 0}
-                      role={legendFocusable ? undefined : 'img'}
-                      aria-label={legendFocusable ? undefined : spoken(s.i)}
-                      onKeyDown={legendFocusable ? undefined : (e) => onItemKey(e, s.i)}
-                      {...itemEvents(s.i)}
-                      className="cursor-pointer outline-none transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none"
+                      aria-hidden
+                      className="pointer-events-none transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none"
                       style={{
                         opacity: dim ? 0.35 : 1,
                         transform: `translate(${(Math.cos(s.mid) * push).toFixed(2)}px, ${(Math.sin(s.mid) * push).toFixed(2)}px)`,
@@ -268,6 +263,22 @@ export function DonutChart({
                   )
                 })}
               </g>
+              {/* The pointer targets stay put while the highlighted slice moves out: with the slice itself as the
+                  target, a pointer near its edge fell off it as it moved, and the highlight flickered between two slices. */}
+              {segments.map((s) => (
+                <path
+                  key={data[s.i].label}
+                  d={s.path}
+                  fill="transparent"
+                  data-donut-item={legendFocusable ? undefined : s.i}
+                  tabIndex={legendFocusable ? undefined : 0}
+                  role={legendFocusable ? undefined : 'img'}
+                  aria-label={legendFocusable ? undefined : spoken(s.i)}
+                  onKeyDown={legendFocusable ? undefined : (e) => onItemKey(e, s.i)}
+                  {...itemEvents(s.i)}
+                  className="cursor-pointer outline-none"
+                />
+              ))}
               {/* Focus ring for keyboard users when the segments themselves take focus. */}
               {!legendFocusable && current !== null && (
                 <path

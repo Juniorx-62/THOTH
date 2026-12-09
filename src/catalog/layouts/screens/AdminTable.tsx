@@ -153,8 +153,8 @@ export default function AdminTableLayout() {
   }))
 
   return (
-    <div className="@container relative min-h-full bg-background p-4 text-fg @3xl:p-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4">
+    <div className="@container relative flex min-h-full flex-col bg-background p-4 text-fg @3xl:p-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem]">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Faturas</h1>
@@ -243,6 +243,7 @@ export default function AdminTableLayout() {
         </p>
 
         <DataTable
+          className="flex-1"
           caption="Faturas"
           columns={columns}
           rows={visible}

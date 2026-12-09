@@ -73,7 +73,10 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
     recordView('animation', def.id)
   }, [def])
   useEffect(() => {
-    if (reduced && !optedIn) setPlaying(false)
+    if (!reduced || optedIn) return
+    setPlaying(false)
+    // A new run, parked at rest: pausing the loop where it was could freeze the piece on an invisible frame.
+    setIteration((i) => i + 1)
   }, [reduced, optedIn])
 
   const timeline = def.trigger === 'timeline'

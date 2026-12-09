@@ -34,23 +34,30 @@ export function Folder({
   className = '',
 }: FolderProps) {
   const reduce = useReducedMotionConfig() ?? false
-  const [pinned, setPinned] = useState(false)
   const [over, setOver] = useState(false)
-  const isOpen = pinned || over
+  // A click decides, even with the pointer on it: it opens and pins, or closes until the pointer leaves.
+  const [clicked, setClicked] = useState<boolean | null>(null)
+  const isOpen = clicked ?? over
   const t = reduce ? 'none' : 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1)'
   const n = Math.max(1, Math.min(3, sheets))
   return (
     <button
       type="button"
-      aria-expanded={pinned}
+      aria-expanded={isOpen}
       aria-label={label}
-      onClick={() => setPinned((p) => !p)}
+      onClick={() => setClicked(!isOpen)}
       onPointerEnter={() => setOver(true)}
-      onPointerLeave={() => setOver(false)}
+      onPointerLeave={() => {
+        setOver(false)
+        setClicked((c) => (c === false ? null : c))
+      }}
       onFocus={() => setOver(true)}
-      onBlur={() => setOver(false)}
-      className={`group relative block h-52 w-64 max-w-full rounded-2xl outline-offset-8 ${className}`}
-      style={{ perspective: 800 }}
+      onBlur={() => {
+        setOver(false)
+        setClicked((c) => (c === false ? null : c))
+      }}
+      className={`group relative block h-48 w-60 max-w-full rounded-2xl outline-offset-8 ${className}`}
+      style={{ perspective: 1200 }}
     >
       {/* Shadow on the surface */}
       <span aria-hidden className="absolute inset-x-6 -bottom-3 h-5 rounded-full bg-black/45 blur-lg" />

@@ -48,7 +48,7 @@ export function SpringSwitch({
         onPointerDown={() => setPressed(true)}
         onPointerUp={() => setPressed(false)}
         onPointerLeave={() => setPressed(false)}
-        className="relative h-9 w-16 shrink-0 rounded-full outline-offset-2"
+        className="relative h-7 w-12 shrink-0 rounded-full outline-offset-2"
       >
         <span aria-hidden className="absolute inset-0 rounded-full bg-muted shadow-inner" />
         <motion.span
@@ -60,12 +60,12 @@ export function SpringSwitch({
         />
         <motion.span
           aria-hidden
-          className="absolute top-1 left-1 grid h-7 w-7 origin-left place-items-center rounded-full bg-white text-primary shadow-lg ring-1 ring-black/10"
+          className="absolute top-[3px] left-[3px] grid size-[22px] origin-left place-items-center rounded-full bg-white text-primary shadow-lg ring-1 ring-black/10"
           initial={false}
-          animate={{ x: on ? 28 : 0, scaleX: pressed ? 1.3 : 1 }}
+          animate={{ x: on ? 20 : 0, scaleX: pressed ? 1.3 : 1 }}
           transition={reduce ? { duration: 0 } : { type: 'spring', stiffness, damping }}
         >
-          <svg viewBox="0 0 16 16" className={`size-3.5 transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-0'}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 16 16" className={`size-3 transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-0'}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3.5 8.5l3 3 6-7" />
           </svg>
         </motion.span>

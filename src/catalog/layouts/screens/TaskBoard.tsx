@@ -150,8 +150,8 @@ export default function TaskBoardLayout() {
   }
 
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="flex flex-col gap-5 p-4 @3xl:p-6">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      <div className="flex flex-1 flex-col gap-5 p-4 @3xl:p-6">
         <header className="flex flex-col gap-4 @3xl:flex-row @3xl:items-end @3xl:justify-between">
           <div className="flex flex-col gap-1">
             <p className="text-xs text-fg-subtle">Projetos · Café Serra Azul</p>
@@ -192,8 +192,9 @@ export default function TaskBoardLayout() {
           {announcement}
         </p>
 
-        <div className="relative -mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-3 @3xl:-mx-6 @3xl:scroll-px-6 @3xl:px-6 @5xl:mx-0 @5xl:snap-none @5xl:overflow-visible @5xl:px-0 @5xl:pb-0">
-          <div ref={boardRef} className="flex w-max items-start gap-3 @5xl:grid @5xl:w-full @5xl:grid-cols-4">
+        <div className="relative -mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-3 @3xl:-mx-6 @3xl:scroll-px-6 @3xl:px-6 @5xl:mx-0 @5xl:flex @5xl:flex-1 @5xl:snap-none @5xl:flex-col @5xl:overflow-visible @5xl:px-0 @5xl:pb-0">
+          {/* Wide screens: the columns run to the bottom of the screen, so there is room to drop a card anywhere in them. */}
+          <div ref={boardRef} className="flex w-max items-start gap-3 @5xl:grid @5xl:w-full @5xl:flex-1 @5xl:grid-cols-4 @5xl:items-stretch">
             {columns.map((col, ci) => {
               const all = tasks.filter((t) => t.column === col.id)
               const shown = visible.filter((t) => t.column === col.id)

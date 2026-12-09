@@ -43,16 +43,16 @@ ${s.lines.map((w) => `    <span class="folder__line" style="width: ${w}%"></span
   --folder-move: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   display: block;
-  width: 256px;
+  width: 240px;
   max-width: 100%;
-  height: 208px;
+  height: 192px;
   padding: 0;
   border: 0;
   border-radius: 16px;
   background: none;
   font-family: system-ui, sans-serif;
   cursor: pointer;
-  perspective: 800px;
+  perspective: 1200px;
   outline-offset: 8px;
 }
 .folder:focus-visible {
@@ -162,13 +162,13 @@ ${s.lines.map((w) => `    <span class="folder__line" style="width: ${w}%"></span
   color: rgb(255 255 255 / 0.75);
 }
 /* Aberta: com o mouse em cima, com o foco ou fixada pelo clique (aria-expanded). */
-.folder:hover .folder__sheet,
-.folder:focus .folder__sheet,
+.folder:not([data-shut]):hover .folder__sheet,
+.folder:not([data-shut]):focus-visible .folder__sheet,
 .folder[aria-expanded='true'] .folder__sheet {
   transform: translate(calc(var(--o) * 12px), calc(-52px - var(--i) * 6px)) rotate(calc(var(--o) * 5deg));
 }
-.folder:hover .folder__front,
-.folder:focus .folder__front,
+.folder:not([data-shut]):hover .folder__front,
+.folder:not([data-shut]):focus-visible .folder__front,
 .folder[aria-expanded='true'] .folder__front {
   transform: rotateX(calc(var(--folder-open) * -0.42deg));
 }
@@ -184,9 +184,16 @@ const options = {
 
 document.querySelectorAll('[data-folder]').forEach((folder) => {
   folder.style.setProperty('--folder-open', String(options.open))
+  // O clique decide mesmo com o mouse em cima: abre e fixa, ou fecha até o mouse sair.
   folder.addEventListener('click', () => {
-    folder.setAttribute('aria-expanded', String(folder.getAttribute('aria-expanded') !== 'true'))
+    const open = folder.getAttribute('aria-expanded') !== 'true' && !folder.hasAttribute('data-shut') && (folder.matches(':hover') || folder.matches(':focus-visible'))
+    const next = folder.getAttribute('aria-expanded') === 'true' || open ? false : true
+    folder.setAttribute('aria-expanded', String(next))
+    folder.toggleAttribute('data-shut', !next)
   })
+  const reopen = () => folder.removeAttribute('data-shut')
+  folder.addEventListener('pointerleave', reopen)
+  folder.addEventListener('blur', reopen)
 })
 `,
   }

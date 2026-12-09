@@ -153,7 +153,7 @@ function SaveBarDemo({ delay, showCount, fail }: SaveBarDemoProps) {
 
   return (
     <div className="w-[min(520px,100%)] rounded-xl border border-border bg-surface">
-      <div className="flex max-h-80 flex-col overflow-y-auto">
+      <div className="flex flex-col">
         <div className="flex flex-col gap-4 p-5">
           <TextField label="Nome de exibição" value={values.name} onChange={(e) => set('name', e.target.value)} />
           <TextField label="E-mail" type="email" value={values.email} onChange={(e) => set('email', e.target.value)} />
@@ -176,7 +176,6 @@ function SaveBarDemo({ delay, showCount, fail }: SaveBarDemoProps) {
             {status}
           </p>
         </div>
-        {/* A direct child of the scroller, so `sticky` can pin it to the bottom edge. */}
         <SaveBar
           className="px-3"
           open={dirty}

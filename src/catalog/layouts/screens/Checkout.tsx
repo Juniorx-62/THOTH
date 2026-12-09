@@ -189,8 +189,9 @@ export default function CheckoutLayout() {
   }
 
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="mx-auto grid max-w-5xl gap-6 p-4 @3xl:grid-cols-[minmax(0,1fr)_340px] @3xl:gap-10 @3xl:p-8">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      {/* Full screen on a tall screen: the form sits in the middle, a little wider on big screens. */}
+      <div className="mx-auto my-auto grid w-full max-w-5xl gap-6 @[100rem]:max-w-6xl p-4 @3xl:grid-cols-[minmax(0,1fr)_340px] @3xl:gap-10 @3xl:p-8">
         {/* Narrow frames: the summary folds into a toggle above the form. */}
         <section aria-label="Resumo do pedido" className="rounded-xl border border-border bg-surface @3xl:order-2 @3xl:self-start">
           <button

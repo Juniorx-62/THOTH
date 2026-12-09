@@ -73,8 +73,8 @@ export default function PermissionsLayout() {
   const isDefault = (r: Role) => JSON.stringify(sorted(grants[r])) === JSON.stringify(sorted(defaults[r]))
 
   return (
-    <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-8">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4">
+    <div className="@container flex min-h-full flex-col bg-background p-4 text-fg @3xl:p-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem]">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Funções e permissões</h1>
@@ -93,7 +93,7 @@ export default function PermissionsLayout() {
         </header>
 
         {view === 'role' ? (
-          <div className="grid gap-4 @3xl:grid-cols-[220px_1fr]">
+          <div className="grid flex-1 content-start gap-4 @3xl:grid-cols-[220px_1fr] @3xl:content-stretch">
             {/* Role list with a live "N of M" summary */}
             <ul aria-label="Funções" className="flex gap-1 overflow-x-auto [scrollbar-width:none] @3xl:flex-col">
               {roles.map((r) => (
@@ -181,7 +181,7 @@ export default function PermissionsLayout() {
             </section>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+          <div className="flex-1 overflow-x-auto rounded-xl border border-border bg-surface">
             <table className="w-full min-w-[560px] text-sm">
               <caption className="sr-only">Permissões por função</caption>
               <thead>

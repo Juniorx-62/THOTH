@@ -136,7 +136,7 @@ function TocDemo({ variant, nested, offset, title, compact }: TocDemoProps) {
         >
           {offset > 0 && (
             <div
-              className="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-surface/95 px-5 text-xs text-fg-subtle backdrop-blur-sm @2xl:px-8"
+              className="sticky top-0 z-10 flex items-center gap-2 border-b border-border rounded-t-[calc(var(--radius-xl)-1px)] bg-surface px-5 text-xs text-fg-subtle @2xl:px-8"
               style={{ height: offset }}
             >
               <span className="truncate">Central de ajuda</span>

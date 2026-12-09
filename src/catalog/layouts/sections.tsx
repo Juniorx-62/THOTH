@@ -67,7 +67,8 @@ export function SectionVariants({ variants, label = 'Variação' }: { variants: 
           {current.description}
         </p>
       </div>
-      <div key={current.id} className="flex flex-1 flex-col">
+      {/* Taller than the section (full screen): the section sits in the middle of what is left, not stuck to the top. */}
+      <div key={current.id} className="flex flex-1 flex-col justify-center">
         <Current />
       </div>
     </div>

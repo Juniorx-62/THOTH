@@ -86,12 +86,13 @@ export function Spotlight({
 
   return (
     // Two columns when there is room (up to 21rem), one column on small phones, so no title is broken in the middle of a word.
+    // An invisible 64 px band around the grid (::before) takes the pointer too: the light starts reaching the cards before the pointer is on them.
     <div
       ref={grid}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={style}
-      className={`group/spotlight grid w-full max-w-[21rem] grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] justify-items-center gap-3 ${className}`}
+      className={`group/spotlight relative grid w-full max-w-[21rem] before:absolute before:-inset-16 before:content-[''] grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] justify-items-center gap-3 ${className}`}
     >
       {items.map((title) => (
         <div key={title} data-spotlight-card className="relative h-24 w-40 max-w-full rounded-xl border border-border-strong bg-surface-elevated p-3">

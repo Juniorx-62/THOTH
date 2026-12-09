@@ -15,8 +15,9 @@ export default function FormLayout() {
   const [plan, setPlan] = useState('pro')
   const [terms, setTerms] = useState(false)
   return (
-    <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-10">
-      <div className="mx-auto grid max-w-5xl gap-8 @4xl:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="@container flex min-h-full flex-col bg-background p-4 text-fg @3xl:p-10">
+      {/* Full screen on a tall screen: the form sits in the middle, a little wider on big screens. */}
+      <div className="mx-auto my-auto grid w-full max-w-5xl gap-8 @[100rem]:max-w-6xl @4xl:grid-cols-[minmax(0,1fr)_280px]">
         <div className="flex flex-col gap-6">
           <ol className="flex items-center gap-2">
             {steps.map((s, i) => (

@@ -162,7 +162,7 @@ export default function BentoGridLayout() {
 
   return (
     <div className="@container min-h-full bg-background text-fg">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 p-4 @3xl:p-10">
+      <div className="mx-auto flex max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] flex-col gap-8 p-4 @3xl:p-10">
         <header className="flex max-w-2xl flex-col gap-3">
           <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Recursos</span>
           <h1 className="text-2xl font-semibold tracking-tight text-balance @3xl:text-3xl">Uma plataforma, todo o financeiro</h1>

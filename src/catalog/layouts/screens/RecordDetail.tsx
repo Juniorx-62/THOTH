@@ -98,8 +98,8 @@ export default function RecordDetailLayout() {
     )
 
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-5 @3xl:px-8 @3xl:py-6">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] px-4 py-5 @3xl:px-8 @3xl:py-6">
         <Breadcrumbs items={[{ label: 'Clientes', href: '#' }, { label: 'Empresas', href: '#' }, { label: name }]} />
 
         {archived && (
@@ -179,8 +179,8 @@ export default function RecordDetailLayout() {
           {notice}
         </p>
 
-        <div className="grid gap-5 @4xl:grid-cols-[minmax(0,1fr)_300px]">
-          <main className="min-w-0">
+        <div className="grid flex-1 gap-5 @4xl:grid-cols-[minmax(0,1fr)_300px] @[100rem]:grid-cols-[minmax(0,1fr)_360px]">
+          <main className="flex min-w-0 flex-col">
             <Tabs
               aria-label="Seções do cliente"
               idBase={ids}
@@ -192,7 +192,7 @@ export default function RecordDetailLayout() {
                 { id: 'files', label: 'Arquivos', badge: FILES.length },
               ]}
             />
-            <div className="pt-4">
+            <div className="flex flex-1 flex-col pt-4">
               {phase === 'loading' ? (
                 <div role="status" aria-label="Carregando a ficha" className="flex flex-col gap-3">
                   {[80, 60, 72, 40].map((w) => (
@@ -202,7 +202,8 @@ export default function RecordDetailLayout() {
                 </div>
               ) : (
                 <>
-                  <TabPanel idBase={ids} tabId="overview" active={tab === 'overview'} className="flex flex-col gap-4">
+                  {/* Wide screens: the latest activity sits beside the deal and the contacts and reaches the bottom of the screen. */}
+                  <TabPanel idBase={ids} tabId="overview" active={tab === 'overview'} className="flex flex-1 flex-col gap-4 @[90rem]:grid @[90rem]:grid-cols-2 @[90rem]:grid-rows-[auto_1fr] @[90rem]:items-start">
                     <section aria-labelledby={`${ids}-deal`} className="rounded-xl border border-border bg-surface p-4">
                       <h2 id={`${ids}-deal`} className="mb-3 text-sm font-medium">
                         Negócio em andamento
@@ -232,6 +233,17 @@ export default function RecordDetailLayout() {
                           </li>
                         ))}
                       </ul>
+                    </section>
+                    <section aria-labelledby={`${ids}-recent`} className="hidden self-stretch rounded-xl border border-border bg-surface p-4 @[90rem]:col-start-2 @[90rem]:row-span-2 @[90rem]:row-start-1 @[90rem]:flex @[90rem]:flex-col @[90rem]:gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 id={`${ids}-recent`} className="text-sm font-medium">
+                          Atividade recente
+                        </h2>
+                        <Button size="sm" variant="ghost" onClick={() => setTab('activity')}>
+                          Ver tudo
+                        </Button>
+                      </div>
+                      <Timeline label="Atividade recente do cliente" events={events.slice(0, 5)} />
                     </section>
                   </TabPanel>
 

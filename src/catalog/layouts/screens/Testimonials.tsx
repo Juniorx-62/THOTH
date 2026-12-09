@@ -149,7 +149,7 @@ export default function TestimonialsLayout() {
 
   return (
     <div className="@container min-h-full bg-background text-fg">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 p-4 @3xl:p-10">
+      <div className="mx-auto flex max-w-6xl @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem] flex-col gap-10 p-4 @3xl:p-10">
         <header className="flex flex-col items-center gap-4 text-center">
           <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Depoimentos</span>
           <h1 className="max-w-xl text-2xl font-semibold tracking-tight text-balance @3xl:text-3xl">Quem usa no dia a dia recomenda</h1>

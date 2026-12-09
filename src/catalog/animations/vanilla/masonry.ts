@@ -60,14 +60,19 @@ ${TILES.map(
   transition: transform var(--masonry-duration, ${t.duration}ms) ${EASE_IN_OUT};
 }
 .masonry__tile:hover {
-  transform: translateY(-4px) scale(1.02);
+  transform: translateY(-4px);
 }
+/* Só a foto amplia, dentro da moldura: ampliar o bloco inteiro deixava a foto borrada. */
 .masonry__tile img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 500ms ease-out;
+}
+.masonry__tile:hover img {
+  transform: scale(1.06);
 }
 .masonry__tile span {
   position: relative;
@@ -83,8 +88,12 @@ ${TILES.map(
   .masonry__tile {
     transition: none;
   }
-  .masonry__tile:hover {
+  .masonry__tile:hover,
+  .masonry__tile:hover img {
     transform: none;
+  }
+  .masonry__tile img {
+    transition: none;
   }
 }`,
     js: `// Mosaico: os blocos entram um depois do outro (Web Animations API, sem biblioteca).

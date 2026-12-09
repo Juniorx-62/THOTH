@@ -205,8 +205,9 @@ export default function CancelSubscriptionLayout() {
   const inFlow = stepIndex[stage] !== undefined
 
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 p-4 @3xl:p-8">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      {/* Full screen on a tall screen: the form sits in the middle, a little wider on big screens. */}
+      <div className="mx-auto my-auto flex w-full max-w-5xl flex-col gap-6 p-4 @3xl:p-8 @[100rem]:max-w-6xl">
         <header className="flex flex-col gap-1">
           <p className="text-xs text-fg-subtle">Conta · Assinatura</p>
           <h1 className="text-xl font-semibold tracking-tight">Assinatura</h1>

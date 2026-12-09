@@ -64,7 +64,6 @@ ${g.links.map((l) => `            <li><a href="#">${l}<span aria-hidden="true">â
   top: 0;
   height: ${OPEN}px;
   box-sizing: border-box;
-  border: 1px solid #7a7a7a;
   border-radius: 20px;
   background: #2a2a2a;
   box-shadow: 0 28px 64px -12px rgb(0 0 0 / 0.75), 0 8px 16px -8px rgb(0 0 0 / 0.5);
@@ -74,6 +73,23 @@ ${g.links.map((l) => `            <li><a href="#">${l}<span aria-hidden="true">â
 }
 .card-nav--open .card-nav__surface {
   clip-path: inset(0px 0px 0px 0px round 20px);
+}
+/* A borda Ã© uma camada prÃ³pria, da altura do que aparece: na superfÃ­cie recortada, o recorte cortava a borda de baixo. */
+.card-nav__nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: ${BAR}px;
+  box-sizing: border-box;
+  border: 1px solid #7a7a7a;
+  border-radius: 20px;
+  pointer-events: none;
+  transition: height var(--card-nav-duration, 500ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-nav--open .card-nav__nav::after {
+  height: ${OPEN}px;
 }
 .card-nav__bar {
   display: flex;
@@ -179,6 +195,7 @@ ${g.links.map((l) => `            <li><a href="#">${l}<span aria-hidden="true">â
   outline-offset: 1px;
 }
 @media (prefers-reduced-motion: reduce) {
+  .card-nav__nav::after,
   .card-nav__surface,
   .card-nav__card,
   .card-nav--open .card-nav__card {

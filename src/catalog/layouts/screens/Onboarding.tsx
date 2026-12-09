@@ -16,8 +16,9 @@ export default function OnboardingLayout() {
   const [done, setDone] = useState<string[]>(['repo'])
   const pct = Math.round((done.length / tasks.length) * 100)
   return (
-    <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-10">
-      <div className="mx-auto flex max-w-2xl flex-col gap-6">
+    <div className="@container flex min-h-full flex-col bg-background p-4 text-fg @3xl:p-10">
+      {/* Full screen on a tall screen: the form sits in the middle, a little wider on big screens. */}
+      <div className="mx-auto my-auto flex w-full max-w-2xl flex-col gap-6 @[100rem]:max-w-3xl">
         <header className="flex flex-col gap-2">
           <span className="font-mono text-2xs tracking-inscription text-fg-subtle uppercase">Primeiros passos</span>
           <h1 className="text-2xl font-semibold tracking-tight">Boas-vindas à Northwind, Ana</h1>

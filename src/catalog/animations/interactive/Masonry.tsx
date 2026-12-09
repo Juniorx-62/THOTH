@@ -24,7 +24,7 @@ const TILES = [
 
 /**
  * A masonry grid: tiles of different heights packed into columns with no
- * holes, each rising in a moment after the last and lifting on hover. The
+ * holes, each rising in a moment after the last and lifting on hover, the photo zooming inside its frame (a CSS transition on the image, so the browser redraws it sharp; scaling the whole tile blurred it). The
  * packing is plain CSS columns, so it needs no measuring and keeps reading
  * order down each column. With reduced motion the tiles are simply there.
  */
@@ -45,12 +45,12 @@ export function Masonry({
           key={t.title}
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          whileHover={reduce ? undefined : { y: -4, scale: 1.02 }}
+          whileHover={reduce ? undefined : { y: -4 }}
           transition={{ duration: 0.4, delay: reduce ? 0 : i * stagger }}
-          className="relative mb-3 flex break-inside-avoid items-end overflow-hidden rounded-xl border border-border p-3"
+          className="group relative mb-3 flex break-inside-avoid items-end overflow-hidden rounded-xl border border-border p-3"
           style={{ height: t.h, marginBottom: gap }}
         >
-          <img src={t.src} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
+          <img src={t.src} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
           <span className="relative -m-3 mt-auto w-[calc(100%+1.5rem)] bg-linear-to-t from-black/70 to-transparent p-3 text-sm font-semibold text-white">{t.title}</span>
         </motion.li>
       ))}

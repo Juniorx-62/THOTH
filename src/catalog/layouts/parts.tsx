@@ -3,7 +3,7 @@
  * queries (@container / @md: / @3xl:) so they respond to the preview frame,
  * not the browser window.
  */
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Notification01Icon, Search01Icon } from '@hugeicons/core-free-icons'
 
@@ -49,8 +49,8 @@ export interface NavEntry {
 /** Sidebar + topbar application frame. Sidebar collapses to a top strip below @3xl. */
 export function AppFrame({ nav, title, actions, children }: { nav: NavEntry[]; title: string; actions?: ReactNode; children: ReactNode }) {
   return (
-    <div className="@container min-h-full bg-background text-fg">
-      <div className="flex min-h-[560px] flex-col @3xl:flex-row">
+    <div className="@container flex min-h-full flex-col bg-background text-fg">
+      <div className="flex min-h-[560px] flex-1 flex-col @3xl:flex-row">
         <aside className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-border bg-background-subtle px-3 py-2 @3xl:w-52 @3xl:flex-col @3xl:items-stretch @3xl:border-r @3xl:border-b-0 @3xl:px-3 @3xl:py-4">
           <div className="mr-2 flex items-center gap-2 px-2 pb-0 @3xl:mr-0 @3xl:pb-4">
             <span className="size-5 rounded-md bg-primary" />
@@ -81,24 +81,58 @@ export function AppFrame({ nav, title, actions, children }: { nav: NavEntry[]; t
             {actions}
             <Avatar name="Ana Souza" src="/fotos/pessoas/ana.webp" />
           </header>
-          <main className="min-w-0 flex-1 p-4 @3xl:p-6">{children}</main>
+          <main className="flex min-w-0 flex-1 flex-col p-4 @3xl:p-6">{children}</main>
         </div>
       </div>
     </div>
   )
 }
 
-export function Panel({ title, action, children, className }: { title?: string; action?: ReactNode; children: ReactNode; className?: string }) {
+export function Panel({ title, action, children, className, fill = false }: { title?: string; action?: ReactNode; children: ReactNode; className?: string; fill?: boolean }) {
   return (
-    <section className={cx('rounded-xl border border-border bg-surface', className)}>
+    <section className={cx('rounded-xl border border-border bg-surface', fill && 'flex flex-col', className)}>
       {title && (
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
           <h2 className="text-sm font-medium">{title}</h2>
           {action}
         </div>
       )}
-      <div className="p-4">{children}</div>
+      <div className={cx('p-4', fill && 'flex min-h-0 flex-1 flex-col')}>{children}</div>
     </section>
+  )
+}
+
+/**
+ * Gives a chart the height left in its box, so a panel that grows with a tall screen (full screen) shows a
+ * taller chart instead of empty space. `min` is the chart's height in a short box; anything the chart draws
+ * besides its plot (legend, axis labels below) is measured and kept out of the height it is given.
+ */
+export function FillHeight({ min = 200, children }: { min?: number; children: (height: number) => ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(min)
+  const [extra, setExtra] = useState(0)
+  useEffect(() => {
+    const b = box.current
+    const i = inner.current
+    if (!b || !i) return
+    const fit = () =>
+      setHeight((current) => {
+        const more = Math.max(0, i.offsetHeight - current)
+        setExtra(more)
+        return Math.max(min, Math.floor(b.clientHeight - more))
+      })
+    const ro = new ResizeObserver(fit)
+    ro.observe(b)
+    ro.observe(i)
+    return () => ro.disconnect()
+  }, [min])
+  return (
+    <div ref={box} className="relative min-h-0 flex-1" style={{ minHeight: min + extra }}>
+      <div ref={inner} className="absolute inset-x-0 top-0">
+        {children(height)}
+      </div>
+    </div>
   )
 }
 

@@ -25,7 +25,7 @@ export const extraLayouts: LayoutDefinition[] = [
     category: 'Estrutura de aplicativo',
     tags: ['ficha', 'crm', 'cliente', 'detalhe', 'registro', 'linha do tempo', 'propriedades', 'abas'],
     addedAt: '2026-12-07T06:00:00Z',
-    grid: 'Conteúdo de até 1152 px · conteúdo e propriedades em 2 colunas (1fr + 300 px) a partir de 896 px; empilhado abaixo',
+    grid: 'Conteúdo e propriedades em 2 colunas (1fr + 300 px) a partir de 896 px, empilhado abaixo; em telas largas, a atividade recente entra ao lado e tudo vai até o fim da tela',
     structure: [
       { name: 'Trilha de navegação', detail: 'Onde a ficha está (Clientes › Empresas › nome).' },
       { name: 'Cabeçalho', detail: 'Nome editável no próprio lugar, situação e segmento; ação principal com alternativas e o menu com arquivar e excluir. Abaixo de 1024 px, as ações descem para baixo do nome.' },

@@ -57,8 +57,8 @@ export const springSwitchPort: VanillaPort = (p) => ({
 .spring-switch__button {
   position: relative;
   flex-shrink: 0;
-  width: 64px;
-  height: 36px;
+  width: 48px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -90,22 +90,22 @@ export const springSwitchPort: VanillaPort = (p) => ({
 }
 .spring-switch__thumb {
   position: absolute;
-  top: 4px;
-  left: 4px;
+  top: 3px;
+  left: 3px;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #fff;
   color: #fff21a;
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.1);
-  transform: translateX(28px);
+  transform: translateX(20px);
   transform-origin: left center;
 }
 .spring-switch__thumb svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   transition: opacity 200ms;
 }
 .spring-switch__button[aria-checked='false'] .spring-switch__thumb svg {
@@ -131,9 +131,9 @@ function springSwitch(button, opts = options) {
   const hint = button.parentElement.querySelector('[aria-live]')
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
   // Posição e velocidade de x (px) e scaleX, com os alvos de cada um.
-  const now = { x: 28, sx: 1 }
+  const now = { x: 20, sx: 1 }
   const vel = { x: 0, sx: 0 }
-  const goal = { x: 28, sx: 1 }
+  const goal = { x: 20, sx: 1 }
   let frame = 0
   let last = 0
 
@@ -171,7 +171,7 @@ function springSwitch(button, opts = options) {
     const on = button.getAttribute('aria-checked') !== 'true'
     button.setAttribute('aria-checked', String(on))
     hint.textContent = HINTS[on]
-    goal.x = on ? 28 : 0
+    goal.x = on ? 20 : 0
     go()
   })
   const press = (down) => {

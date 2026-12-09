@@ -228,8 +228,9 @@ export const filesScene = scene('arquivos.balcao.app', ({ children }) => (
         </div>
         <Pill>Enviar arquivo</Pill>
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-[1.1fr_1fr] gap-4">
-        <div className="grid place-items-center rounded-xl border border-border bg-surface">{children}</div>
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4">
+        {/* Room around the folder: open, its front tips toward you and its papers rise, and they stay inside the card. */}
+        <div className="grid grid-cols-[minmax(0,1fr)] place-items-center rounded-xl border border-border bg-surface px-6 pt-10 pb-5">{children}</div>
         <ul className="flex flex-col gap-1.5">
           {[
             ['Contrato de aluguel.pdf', '218 KB'],
@@ -305,7 +306,8 @@ export const settingsScene = scene('balcao.app/conta/avisos', ({ children }) => 
         <span className="text-[12px] text-fg-muted">Escolha como o Balcão fala com você.</span>
       </div>
       <ul className="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
-        <li className="px-4 py-3">{children}</li>
+        {/* The switch being shown fills its row like the others: no card of its own inside the list. */}
+        <li className="px-4 py-3 [&>div]:w-full [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent [&>div]:p-0 [&>div]:shadow-none">{children}</li>
         {[
           ['Resumo diário por e-mail', 'Todo dia às 8h, com as vendas de ontem.', true],
           ['Estoque acabando', 'Quando um produto passar de 5 unidades.', true],
@@ -313,11 +315,11 @@ export const settingsScene = scene('balcao.app/conta/avisos', ({ children }) => 
         ].map(([t, d, on]) => (
           <li key={String(t)} className="flex items-center justify-between gap-4 px-4 py-3">
             <span className="flex flex-col">
-              <span className="text-[13px] font-medium">{t}</span>
-              <span className="text-[11px] text-fg-subtle">{d}</span>
+              <span className="text-sm font-semibold">{t}</span>
+              <span className="text-xs text-fg-muted">{d}</span>
             </span>
-            <span aria-hidden className={cn('flex h-6 w-11 shrink-0 items-center rounded-full p-0.5', on ? 'justify-end bg-primary' : 'justify-start bg-fg/15')}>
-              <span className="size-5 rounded-full bg-white shadow-sm" />
+            <span aria-hidden className={cn('flex h-7 w-12 shrink-0 items-center rounded-full p-[3px]', on ? 'justify-end bg-primary' : 'justify-start bg-fg/15')}>
+              <span className="size-[22px] rounded-full bg-white shadow-sm" />
             </span>
           </li>
         ))}

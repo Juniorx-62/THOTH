@@ -125,8 +125,8 @@ ${body}
   gap: 8px;
   padding: 0 20px;
   border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
-  backdrop-filter: blur(4px);
+  border-radius: 13px 13px 0 0;
+  background: var(--color-surface);
   color: var(--color-fg-subtle);
   font-size: 12px;
 }

@@ -67,8 +67,8 @@ export default function UsersLayout() {
     { key: 'joined', header: 'Entrou em', sortable: true, align: 'right', render: (r) => r.joined.split('-').reverse().join('/') },
   ]
   return (
-    <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4">
+    <div className="@container flex min-h-full flex-col bg-background p-4 text-fg @3xl:p-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem]">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Membros</h1>
@@ -106,7 +106,7 @@ export default function UsersLayout() {
             </button>
           </div>
         )}
-        <DataTable caption="Membros" columns={columns} rows={rows} selectable selected={selected} onSelectedChange={setSelected} emptyMessage="Nenhum membro encontrado com esses filtros." />
+        <DataTable className="flex-1" caption="Membros" columns={columns} rows={rows} selectable selected={selected} onSelectedChange={setSelected} emptyMessage="Nenhum membro encontrado com esses filtros." />
         <div className="flex items-center justify-between">
           <span className="text-xs text-fg-subtle">Mostrando {rows.length} de {people.length}</span>
           <Pagination page={page} pageCount={3} onPageChange={setPage} size="sm" />

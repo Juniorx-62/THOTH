@@ -40,7 +40,7 @@ export function CardNav({
           initial={false}
           animate={{ clipPath: open ? 'inset(0px 0px 0px 0px round 20px)' : `inset(0px 0px ${OPEN - BAR}px 0px round 20px)` }}
           transition={{ duration: reduce ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-x-0 top-0 border border-border-strong bg-surface-elevated shadow-xl"
+          className="absolute inset-x-0 top-0 bg-surface-elevated shadow-xl"
           style={{ height: OPEN, borderRadius: 20 }}
         >
           <div className="flex items-center justify-between px-4" style={{ height: BAR }}>
@@ -84,6 +84,14 @@ export function CardNav({
             ))}
           </div>
         </motion.div>
+        {/* The outline is its own layer, as tall as what shows: drawn on the clipped surface, the clip cut its bottom edge and corners away. */}
+        <motion.span
+          aria-hidden
+          initial={false}
+          animate={{ height: open ? OPEN : BAR }}
+          transition={{ duration: reduce ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute inset-x-0 top-0 rounded-[20px] border border-border-strong"
+        />
       </nav>
     </div>
   )

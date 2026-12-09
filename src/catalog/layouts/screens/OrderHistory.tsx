@@ -575,7 +575,7 @@ export default function OrderHistoryLayout() {
 
   return (
     <div className="@container min-h-full bg-background text-fg">
-      <div className="mx-auto flex max-w-4xl flex-col gap-6 p-4 @3xl:p-8">
+      <div className="mx-auto flex max-w-4xl flex-col gap-6 p-4 @3xl:p-8 @[90rem]:max-w-[80rem] @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem]">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-semibold tracking-tight">Meus pedidos</h1>
@@ -651,7 +651,8 @@ export default function OrderHistoryLayout() {
             </Button>
           </div>
         ) : (
-          <ol className="flex flex-col gap-4">
+          // Wide screens: two orders side by side, so a big screen shows twice as many without scrolling.
+          <ol className="grid gap-4 @[90rem]:grid-cols-2 @[90rem]:items-start">
             {visible.map((o, i) => (
               <li key={o.id}>
                 <OrderCard order={o} defaultOpen={i === 0 && o.status === 'shipped'} onBuyAgain={buyAgain} onCancel={cancel} />

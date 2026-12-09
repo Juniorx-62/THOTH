@@ -4,7 +4,7 @@ import { Calendar04Icon } from '@hugeicons/core-free-icons'
 import { BarChart } from '../../components/bar-chart/BarChart'
 import { LineChart } from '../../components/line-chart/LineChart'
 import { Tabs } from '../../components/tabs/Tabs'
-import { Panel } from '../parts'
+import { FillHeight, Panel } from '../parts'
 
 const ranges = {
   '7d': { labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], a: [820, 932, 901, 1134, 1290, 610, 540], b: [700, 820, 790, 950, 1010, 580, 500] },
@@ -44,8 +44,8 @@ export default function AnalyticsLayout() {
   const [range, setRange] = useState<keyof typeof ranges>('7d')
   const r = ranges[range]
   return (
-    <div className="@container min-h-full bg-background p-4 text-fg @3xl:p-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4">
+    <div className="@container flex min-h-full flex-col bg-background p-4 text-fg @3xl:p-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 @[100rem]:max-w-[88rem] @[115rem]:max-w-[100rem]">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Tráfego</h1>
@@ -71,21 +71,28 @@ export default function AnalyticsLayout() {
           <Kpi label="Conversão" value="3,84%" delta="+0,4 p.p." spark={[3, 4, 3.6, 4.1, 4.4, 4.2, 4.8]} />
           <Kpi label="Sessão média" value="4 min 12 s" delta="+22 s" spark={[3.1, 3.4, 3.2, 3.9, 4.0, 4.3, 4.2]} />
         </div>
-        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-          <Panel title="Visitantes">
-            <LineChart
-              key={range}
-              title="Visitantes, período atual e anterior (exemplo)"
-              labels={r.labels}
-              series={[
-                { name: 'Atual', values: r.a, tone: 'chart-1' },
-                { name: 'Anterior', values: r.b, tone: 'chart-5' },
-              ]}
-              height={220}
-            />
+        {/* Both charts take the height the screen has left (full screen). */}
+        <div className="grid flex-1 grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <Panel title="Visitantes" fill>
+            <FillHeight min={220}>
+              {(h) => (
+                <LineChart
+                  key={range}
+                  title="Visitantes, período atual e anterior (exemplo)"
+                  labels={r.labels}
+                  series={[
+                    { name: 'Atual', values: r.a, tone: 'chart-1' },
+                    { name: 'Anterior', values: r.b, tone: 'chart-5' },
+                  ]}
+                  height={h}
+                />
+              )}
+            </FillHeight>
           </Panel>
-          <Panel title="Principais origens">
-            <BarChart title="Visitantes por origem (exemplo)" data={sources} orientation="horizontal" height={220} showValues showGrid={false} tone="chart-2" />
+          <Panel title="Principais origens" fill>
+            <FillHeight min={220}>
+              {(h) => <BarChart title="Visitantes por origem (exemplo)" data={sources} orientation="horizontal" height={h} showValues showGrid={false} tone="chart-2" />}
+            </FillHeight>
           </Panel>
         </div>
       </div>

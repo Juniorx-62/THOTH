@@ -175,7 +175,7 @@ function LayoutDetail() {
             viewport={viewport ?? 'full'}
             vars={brandVars}
             bare={isFull && wholeWidth}
-            className={isFull ? 'min-h-dvh' : undefined}
+            className={isFull ? 'flex min-h-dvh flex-col [&>*]:flex-1' : undefined}
           />
         ) : viewport ? (
           <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} vars={brandVars} />

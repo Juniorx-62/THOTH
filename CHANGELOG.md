@@ -24,6 +24,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Peças pequenas nas prévias:** o Avatar aparece numa linha de perfil, o Anel de progresso num cartão de envio de fotos, o Controle de volume num player e o Cartão flutuante numa nota de revisão. Texto com eco e Texto em profundidade usam palavras maiores (até 72 px).
 
 ### Melhorado
+- **Bloco de código das peças:** mais limpo e com mais espaço para o código. A versão (React, HTML ou Prompt para IA) e o arquivo viraram dois menus numa barra só, lidos como um endereço ("React / Como usar"). Os três avisos de portabilidade viraram um rodapé de uma linha: o selo de validação, quantos pacotes a peça precisa e "Ver instalação", que abre o comando para copiar e as dependências. "Copiar tudo" fica na barra, o .zip no rodapé, e um botão novo abre o código numa janela larga.
 - **Filtros das galerias:** voltam ao formato de abas e botão "Filtros" em todas as larguras. A coluna lateral saiu, e a grade de peças usa a largura inteira. As abas trocam a escolha principal (biblioteca, categoria) e o botão abre todos os filtros.
 - **Progresso da rolagem:** virou um leitor de artigo, com título, tempo de leitura, porcentagem, minutos restantes e texto de verdade. A versão HTML acompanha.
 

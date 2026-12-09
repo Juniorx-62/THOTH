@@ -13,7 +13,7 @@ import {
   ZipIcon,
 } from '@hugeicons/core-free-icons'
 import { CodePanel, type CodeFile } from '~/components/code/CodePanel'
-import { Badge, Button, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
+import { Badge, Button, CopyButton, Popover, Select, Skeleton, Tabs, Tooltip, useToast } from '~/components/ui'
 import { cn, copyText, downloadFile } from '~/lib/utils'
 import { useSetting } from '~/data/stores/settings'
 import { useHotkeys } from '~/lib/hotkeys'
@@ -156,38 +156,14 @@ export function ExportPanel({
 }) {
   const { bundle, error, tech, view } = state
   const impl = bundle?.[tech]
-  const tab = view === 'markdown' ? 'markdown' : tech
-  const explain = useSetting('explanations')
+  const ownBar = !error && !!bundle && (view === 'markdown' || isAvailable(impl))
 
   return (
     <div id="codigo" className={cn('flex min-w-0 scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-background-subtle', className)}>
-      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/60 px-2 py-1.5">
-        <Tabs
-          aria-label="Formato do código"
-          variant="segmented"
-          size="sm"
-          value={tab}
-          onValueChange={(v) => {
-            if (v === 'markdown') state.setView('markdown')
-            else {
-              state.setView('code')
-              state.setTech(v as ExportFormat)
-            }
-          }}
-          items={[
-            { id: 'react', label: 'React', icon: <HugeiconsIcon icon={ReactIcon} aria-hidden /> },
-            { id: 'html', label: 'HTML', icon: <HugeiconsIcon icon={Html5Icon} aria-hidden /> },
-            { id: 'markdown', label: 'Prompt para IA', icon: <HugeiconsIcon icon={AiMagicIcon} aria-hidden /> },
-          ]}
-        />
-      </div>
-      {view === 'code' && isAvailable(impl) && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border px-3 py-1.5">
-          <span className="mr-auto min-w-0 truncate font-mono text-2xs text-fg-subtle">{impl.stack}</span>
-          {impl.relation !== 'native' && <RelationBadge value={impl.relation} />}
-          <PortabilityBadge value={impl.portability} />
-          <ValidationBadge state={state} href={detailsHref} />
-          {explain && <p className="w-full text-2xs text-pretty text-fg-subtle">{badgeExplanation(impl.portability, state)}</p>}
+      {/* The code and the prompt carry the version menu in their own bar; the other states get it alone. */}
+      {!ownBar && (
+        <div className="flex items-center gap-2 border-b border-border bg-surface/60 px-2 py-1.5">
+          <VersionSelect state={state} />
         </div>
       )}
 
@@ -206,7 +182,7 @@ export function ExportPanel({
       ) : view === 'markdown' ? (
         <MarkdownView state={state} maxHeight={maxHeight} />
       ) : isAvailable(impl) ? (
-        <CodeView state={state} impl={impl} maxHeight={maxHeight} actions={actions} />
+        <CodeView state={state} impl={impl} maxHeight={maxHeight} actions={actions} detailsHref={detailsHref} />
       ) : fallback?.[tech]?.length ? (
         <div className="flex min-h-0 flex-1 flex-col">
           <div className="flex items-start gap-2.5 border-b border-border px-3 py-3 text-sm">
@@ -246,7 +222,95 @@ export function ExportPanel({
   )
 }
 
-function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; impl: ExportImplementation; maxHeight: string; actions?: ReactNode }) {
+/**
+ * Which code is shown: React, HTML or the prompt for an AI. A menu, not tabs, so the bar has one
+ * row of tabs-like controls at most (the files are the other choice, in their own menu).
+ */
+function VersionSelect({ state }: { state: ExportState }) {
+  return (
+    <Select
+      size="sm"
+      aria-label="Versão do código"
+      className="w-auto! shrink-0"
+      value={state.view === 'markdown' ? 'markdown' : state.tech}
+      onValueChange={(v) => {
+        if (v === 'markdown') state.setView('markdown')
+        else {
+          state.setView('code')
+          state.setTech(v as ExportFormat)
+        }
+      }}
+      options={[
+        { value: 'react', label: 'React', icon: <HugeiconsIcon icon={ReactIcon} aria-hidden /> },
+        { value: 'html', label: 'HTML', icon: <HugeiconsIcon icon={Html5Icon} aria-hidden /> },
+        { value: 'markdown', label: 'Prompt para IA', description: 'Para pedir a uma IA que implemente a peça', icon: <HugeiconsIcon icon={AiMagicIcon} aria-hidden /> },
+      ]}
+    />
+  )
+}
+
+/** Packages to install before the code runs (fonts, files and tooling are explained in "Usar em outro projeto"). */
+const npmPackages = (impl: ExportImplementation) => impl.dependencies.filter((d) => d.kind === 'npm' && !d.optional)
+
+/**
+ * The footer's status: whether the code passed outside THOTH and what it needs. The details
+ * (stack, portability, install command, dependencies) open in a popover, so they are one line here.
+ */
+function CodeStatus({ state, impl, detailsHref }: { state: ExportState; impl: ExportImplementation; detailsHref: string }) {
+  const explain = useSetting('explanations')
+  const pkgs = npmPackages(impl)
+  return (
+    <>
+      <ValidationBadge state={state} href={detailsHref} />
+      {impl.relation !== 'native' && <RelationBadge value={impl.relation} />}
+      <span className="text-xs text-fg-subtle">{pkgs.length ? `precisa de ${pkgs.length === 1 ? '1 pacote' : `${pkgs.length} pacotes`}` : 'sem instalar nada'}</span>
+      <Popover
+        label="Instalação e detalhes"
+        side="top"
+        align="end"
+        className="w-[min(26rem,calc(100vw-2rem))]"
+        content={
+          <div className="flex flex-col gap-3 p-3 text-sm">
+            {impl.install ? (
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-medium text-fg">Instale antes</span>
+                <div className="flex items-center gap-1 rounded-md border border-border bg-background py-1 pr-1 pl-2.5">
+                  <code className="min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-fg-muted scrollbar-none">{impl.install}</code>
+                  <CopyButton size="sm" value={impl.install} label="Copiar o comando de instalação" />
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-fg-muted">Não precisa instalar pacotes: copie os arquivos e use.</p>
+            )}
+            {pkgs.length > 0 && (
+              <ul className="flex flex-col gap-1 text-xs text-fg-muted">
+                {pkgs.map((d) => (
+                  <li key={d.name}>
+                    <code className="font-mono text-fg">{d.name}</code> · {d.reason}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+              <span className="font-mono text-2xs text-fg-subtle">{impl.stack}</span>
+              <PortabilityBadge value={impl.portability} />
+            </div>
+            {explain && <p className="text-2xs text-pretty text-fg-subtle">{badgeExplanation(impl.portability, state)}</p>}
+            <a href={detailsHref} className="self-start text-xs font-medium text-primary-emphasis hover:underline">
+              Passo a passo completo
+            </a>
+          </div>
+        }
+      >
+        <button type="button" className="rounded text-xs font-medium text-primary-emphasis hover:underline focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:py-2">
+          {impl.install ? 'Ver instalação' : 'Detalhes'}
+        </button>
+      </Popover>
+    </>
+  )
+}
+
+function CodeView({ state, impl, maxHeight, actions, detailsHref }: { state: ExportState; impl: ExportImplementation; maxHeight: string; actions?: ReactNode; detailsHref: string }) {
   const { toast } = useToast()
   const [zipping, setZipping] = useState(false)
   const files = useMemo(() => toCodeFiles(visibleFiles(impl)), [impl])
@@ -303,19 +367,38 @@ function CodeView({ state, impl, maxHeight, actions }: { state: ExportState; imp
           </span>
         </p>
       )}
-      <div ref={bar} className="flex flex-wrap items-center justify-end gap-1.5 border-b border-border px-2 py-1.5">
-        <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele" shortcut="C">
-          <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
-            Copiar arquivos
-          </Button>
-        </Tooltip>
-        <Tooltip content="Projeto pronto para rodar, com os arquivos nas pastas certas">
-          <Button size="sm" variant="secondary" leftIcon={<HugeiconsIcon icon={ZipIcon} aria-hidden />} onClick={zip} loading={zipping}>
-            Baixar .zip
-          </Button>
-        </Tooltip>
+      <div ref={bar} className="contents">
+        <CodePanel
+          key={`${state.tech}-${impl.slug}`}
+          files={files}
+          maxHeight={maxHeight}
+          compact
+          expandable
+          leading={<VersionSelect state={state} />}
+          actions={
+            <>
+              {actions}
+              <Tooltip content="Copia todos os arquivos num texto só, cada um com o caminho dele" shortcut="C">
+                <Button size="sm" className="ml-1" leftIcon={<HugeiconsIcon icon={Copy01Icon} aria-hidden />} onClick={copyAll}>
+                  Copiar tudo
+                </Button>
+              </Tooltip>
+            </>
+          }
+          footer={
+            <>
+              <CodeStatus state={state} impl={impl} detailsHref={detailsHref} />
+              <Tooltip content="Projeto pronto para rodar, com os arquivos nas pastas certas">
+                <Button size="sm" variant="ghost" leftIcon={<HugeiconsIcon icon={ZipIcon} aria-hidden />} onClick={zip} loading={zipping}>
+                  .zip
+                </Button>
+              </Tooltip>
+            </>
+          }
+          ariaLabel={`Arquivos em ${TECH_LABEL[impl.format]}`}
+          className="min-h-0 flex-1 rounded-none border-0"
+        />
       </div>
-      <CodePanel key={`${state.tech}-${impl.slug}`} files={files} maxHeight={maxHeight} actions={actions} ariaLabel={`Arquivos em ${TECH_LABEL[impl.format]}`} className="min-h-0 flex-1 rounded-none border-0" />
     </>
   )
 }
@@ -346,17 +429,18 @@ function MarkdownView({ state, maxHeight }: { state: ExportState; maxHeight: str
     )
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
-        <span className="text-xs text-fg-muted">Para implementar em</span>
-        <Tabs
-          aria-label="Tecnologia de destino do Markdown"
-          variant="segmented"
+      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/60 px-2 py-1.5">
+        <VersionSelect state={state} />
+        <span className="text-xs text-fg-subtle">para</span>
+        <Select
           size="sm"
+          aria-label="Tecnologia de destino do prompt"
+          className="w-auto! shrink-0"
           value={tech}
           onValueChange={(v) => state.setTech(v as ExportFormat)}
-          items={[
-            { id: 'react', label: 'React' },
-            { id: 'html', label: 'HTML' },
+          options={[
+            { value: 'react', label: 'React' },
+            { value: 'html', label: 'HTML' },
           ]}
         />
         <Tabs

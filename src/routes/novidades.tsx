@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { News01Icon, RssIcon } from '@hugeicons/core-free-icons'
 import { Page, PageHeader } from '~/components/app/PageHeader'
-import { EmptyState, buttonClasses } from '~/components/ui'
+import { Badge, EmptyState, buttonClasses } from '~/components/ui'
 import { PiecePreview } from '~/features/ideas/PiecePreview'
 import { ideaPiece } from '~/features/ideas/pieces'
 import { NEWS_KIND_LABEL, newsItems, undatedNewsItems, type NewsItem, type NewsKind } from '~/features/seo/news'
@@ -24,11 +24,15 @@ const at = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`)
 const fullDate = (iso: string) => at(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
 const monthLabel = (iso: string) => at(iso).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
 const weekday = (iso: string) => at(iso).toLocaleDateString('pt-BR', { weekday: 'long' })
+/** The first sentence of a description: short enough to scan, and it never ends cut in "…". */
+const firstSentence = (text: string) => text.match(/^.+?[.!?](?=\s+\p{Lu}|$)/u)?.[0] ?? text
 const pecas = (n: number) => `${n} ${n === 1 ? 'peça' : 'peças'}`
 /** Anchors and sticky dates clear the sticky app header. */
 const BELOW_HEADER = 'scroll-mt-[calc(var(--layout-header)+1rem)]'
-/** A big batch shows this many rows before "Ver todas". */
-const ROWS = 12
+/** A batch shows this many cards (two rows of three) before "Mostrar mais". */
+const FIRST = 6
+const KIND_ONE: Record<NewsKind, string> = { component: 'componente', kit: 'peça do Orthos UI', animation: 'animação', layout: 'modelo de tela' }
+const KIND_MANY: Record<NewsKind, string> = { component: 'componentes', kit: 'peças do Orthos UI', animation: 'animações', layout: 'modelos de tela' }
 
 interface Day {
   day: string
@@ -115,12 +119,12 @@ function NewsPage() {
         <div className="grid gap-x-12 xl:grid-cols-[minmax(0,1fr)_11rem]">
           <div className="flex min-w-0 flex-col gap-14">
             {[...months].map(([month, days], m) => (
-              <section key={month} id={`mes-${month}`} aria-labelledby={`mes-${month}-titulo`} className={cn('flex flex-col gap-8', BELOW_HEADER)}>
+              <section key={month} id={`mes-${month}`} aria-labelledby={`mes-${month}-titulo`} className={cn('flex flex-col gap-10', BELOW_HEADER)}>
                 <h2 id={`mes-${month}-titulo`} className="border-b border-border pb-3 font-display text-2xl text-fg first-letter:uppercase">
                   {monthLabel(`${month}-01`)}
                 </h2>
                 {days.map((d, i) => (
-                  <DayBlock key={d.day} {...d} featured={m === 0 && i === 0} />
+                  <DayBlock key={d.day} {...d} latest={m === 0 && i === 0} showKind={!tipo} />
                 ))}
               </section>
             ))}
@@ -132,7 +136,7 @@ function NewsPage() {
                   </h2>
                   <p className="text-sm text-fg-subtle">{pecas(undated.length)} de antes de as datas serem registradas.</p>
                 </div>
-                <Rows items={undated} />
+                <PieceGrid items={undated} showKind={!tipo} />
               </section>
             )}
           </div>
@@ -168,84 +172,77 @@ function NewsPage() {
   )
 }
 
-/** One arrival day: the date in its own column (it stays in view while the batch scrolls), the pieces beside it. */
-function DayBlock({ day, items, featured }: Day & { featured: boolean }) {
+/** One arrival day: a header that stays under the app bar while its batch scrolls, then the pieces with their previews. */
+function DayBlock({ day, items, latest, showKind }: Day & { latest: boolean; showKind: boolean }) {
   const id = `dia-${day}`
+  const kinds = KINDS.map((k) => [k, items.filter((i) => i.kind === k).length] as const).filter(([, n]) => n > 0)
   return (
-    <section aria-labelledby={id} className="grid gap-x-8 gap-y-3 md:grid-cols-[8.5rem_minmax(0,1fr)]">
-      <div className="md:sticky md:top-[calc(var(--layout-header)+1.5rem)] md:self-start">
-        <h3 id={id} className="flex items-baseline gap-2 md:flex-col md:gap-0.5">
-          <time dateTime={day} className="text-base font-medium text-fg">
-            {fullDate(day).replace(/ de \d{4}$/, '')}
-          </time>
+    <section aria-labelledby={id} className="flex flex-col gap-5">
+      <div className="sticky top-(--layout-header) z-10 -mx-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 bg-background/90 px-2 py-2.5 backdrop-blur-md">
+        <h3 id={id} className="flex flex-wrap items-baseline gap-x-2 text-base font-medium text-fg">
+          <time dateTime={day}>{fullDate(day).replace(/ de \d{4}$/, '')}</time>
           <span className="sr-only">, </span>
           <span className="text-sm font-normal text-fg-subtle first-letter:uppercase">{weekday(day)}</span>
         </h3>
-        <p className="mt-0.5 text-xs text-fg-subtle">{pecas(items.length)}</p>
+        {latest && <Badge tone="primary">Mais recente</Badge>}
+        <p className="text-sm text-fg-subtle">
+          {showKind && kinds.length > 1 ? kinds.map(([k, n]) => `${n} ${n === 1 ? KIND_ONE[k] : KIND_MANY[k]}`).join(' · ') : pecas(items.length)}
+        </p>
       </div>
-      {featured ? <Featured items={items} /> : <Rows items={items} />}
+      <PieceGrid items={items} large={latest} showKind={showKind} />
     </section>
   )
 }
 
-/** The newest batch: with the preview of each piece, like a release note's picture. */
-function Featured({ items }: { items: NewsItem[] }) {
-  return (
-    <ul className="m-0 grid list-none gap-x-5 gap-y-6 p-0 sm:grid-cols-2 2xl:grid-cols-3">
-      {items.map((i, n) => (
-        <li key={`${i.kind}:${i.id}`}>
-          <article className="group relative flex h-full flex-col gap-3">
-            <PiecePreview
-              src={ideaPiece(i.kind, i.id).image}
-              eager={n < 3}
-              className="rounded-lg border border-border transition-colors group-hover:border-border-strong group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-ring"
-            />
-            <div className="flex flex-col gap-1">
-              <p className="text-xs text-fg-subtle">{NEWS_KIND_LABEL[i.kind]}</p>
-              <h4 className="text-base font-medium text-fg">
-                <Link to={i.path as never} className="outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
-                  {i.name}
-                </Link>
-              </h4>
-              <p className="line-clamp-2 text-sm text-fg-muted">{i.description}</p>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** Older batches: one line per piece, in two columns on wide screens; a big batch opens on request. */
-function Rows({ items }: { items: NewsItem[] }) {
+/**
+ * The pieces of a batch as preview cards, like a release note's pictures. A big batch opens on request; the
+ * focus then goes to the first card that appeared, so the keyboard picks up where the reading stopped.
+ */
+function PieceGrid({ items, large, showKind }: { items: NewsItem[]; large?: boolean; showKind: boolean }) {
   const [open, setOpen] = useState(false)
-  const shown = open ? items : items.slice(0, ROWS)
+  const first = useRef<HTMLAnchorElement>(null)
+  const limit = FIRST
+  const shown = open ? items : items.slice(0, limit)
+  const hidden = items.length - limit
   return (
-    <div className="flex flex-col items-start gap-2">
-      <ul className="m-0 grid w-full list-none gap-x-6 p-0 lg:grid-cols-2">
-        {shown.map((i) => (
-          <li key={`${i.kind}:${i.id}`} className="border-b border-border">
-            <Link
-              to={i.path as never}
-              className="group -mx-2 flex flex-col gap-0.5 rounded-md px-2 py-2.5 transition-colors hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              <span className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-sm font-medium text-fg group-hover:underline group-hover:underline-offset-4">{i.name}</span>
-                <span className="text-xs text-fg-subtle">{NEWS_KIND_LABEL[i.kind]}</span>
-              </span>
-              <span className="line-clamp-1 text-sm text-fg-muted">{i.description}</span>
-            </Link>
+    <div className="flex flex-col items-start gap-6">
+      <ul className={cn('m-0 grid w-full list-none gap-x-5 gap-y-8 p-0 sm:grid-cols-2', large ? '2xl:grid-cols-3' : 'lg:grid-cols-3')}>
+        {shown.map((i, n) => (
+          <li key={`${i.kind}:${i.id}`}>
+            <article className="group relative flex h-full flex-col gap-3">
+              <PiecePreview
+                src={ideaPiece(i.kind, i.id).image}
+                eager={large && n < 3}
+                className="rounded-lg border border-border transition-colors group-hover:border-border-strong group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-ring"
+              />
+              <div className="flex flex-col gap-1">
+                {showKind && <p className="text-xs text-fg-subtle">{NEWS_KIND_LABEL[i.kind]}</p>}
+                <h4 className={cn('font-medium text-fg', large ? 'text-lg' : 'text-base')}>
+                  <Link
+                    ref={n === limit ? first : undefined}
+                    to={i.path as never}
+                    className="outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+                  >
+                    {i.name}
+                  </Link>
+                </h4>
+                <p className="text-sm text-fg-muted text-pretty">{firstSentence(i.description)}</p>
+              </div>
+            </article>
           </li>
         ))}
       </ul>
-      {items.length > ROWS && (
+      {hidden > 0 && (
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className={cn(buttonClasses('ghost', 'sm'), 'mt-1 -ml-2')}
+          onClick={() => {
+            setOpen((o) => !o)
+            if (!open) requestAnimationFrame(() => first.current?.focus())
+          }}
+          className={buttonClasses('secondary', 'md')}
         >
-          {open ? 'Mostrar menos' : `Ver todas as ${items.length}`}
+          {open ? 'Mostrar menos' : `Mostrar mais ${hidden} ${hidden === 1 ? 'peça' : 'peças'}`}
         </button>
       )}
     </div>

@@ -3,6 +3,12 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Novidades fácil de percorrer
+- **Todos os dias com prévia:** os dias antigos deixam as duas colunas de texto e mostram cartões com a prévia de cada peça (`PiecePreview`), como a chegada mais recente, que ganha o selo "Mais recente".
+- **Cabeçalho do dia:** data, dia da semana e a contagem por tipo ficam numa linha que acompanha a rolagem sob a barra do app; sai a coluna fixa à esquerda, que deixava espaço vazio à direita.
+- **Menos repetição:** com um tipo filtrado, o rótulo do tipo some dos cartões. A descrição mostra só a primeira frase, sem cortes em "…".
+- **Lotes grandes:** seis cartões e um botão "Mostrar mais N peças"; ao abrir, o foco vai para o primeiro cartão novo.
+
 ### Peças ao vivo não acendem mais junto com o cartão da galeria
 - **Causa:** os cartões das galerias (componentes, Orthos UI, animações, modelos de tela) e os da página inicial tinham a classe `group` sem nome. O `group-hover:` do Tailwind responde a qualquer `group` acima do elemento, então, com o mouse em qualquer ponto do cartão, as peças acendiam inteiras: os quatro brilhos do Holofote de uma vez, e também Bento mágico, Carrossel, Quadro Kanban, Equipe, Galeria de fotos e Cartões de perfil.
 - **Correção:** os cartões agora usam um grupo com nome (`group/card`), que o `group-hover:` das peças ignora; o Holofote também usa o seu próprio (`group/spotlight`). Conferido nas 12 peças do catálogo que usam `group-*`: com o mouse sobre o texto do cartão, a prévia não muda (antes, 7 mudavam), e o Holofote acende só o cartão sob o mouse.

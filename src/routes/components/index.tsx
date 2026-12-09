@@ -9,14 +9,13 @@ import { buttonClasses, Select } from '~/components/ui'
 import { kitGroups, kitItems, type KitItem } from '~/catalog/kit'
 import { Browse, EAGER_PREVIEWS } from '~/features/browse/Browse'
 import { parseBrowseParams, useBrowse, type BrowseConfig, type BrowseSort } from '~/features/browse/use-browse'
-import { htmlAvailability, htmlFacet } from '~/features/browse/html-relation'
 import { KitCard } from '~/features/kit/KitParts'
 import { ComponentCard } from '~/features/library/ComponentCard'
 import { componentsHead } from '~/features/seo/page-heads'
 
 export const Route = createFileRoute('/components/')({
   validateSearch: (s: Record<string, unknown>) => {
-    const p = parseBrowseParams(s, ['category', 'tech', 'group', 'html'])
+    const p = parseBrowseParams(s, ['category', 'tech', 'group'])
     // Links antigos (?category=…, ?group=…) já dizem a tecnologia.
     const tech = p.tech ?? (p.category ? 'react' : p.group ? 'html' : undefined)
     return tech ? { ...p, tech } : p
@@ -38,8 +37,8 @@ const entries: Entry[] = [
 ]
 
 const techOptions = [
-  { id: 'react', name: 'React', description: 'Componentes em React com Tailwind CSS: instale os pacotes e copie os arquivos.' },
-  { id: 'html', name: 'HTML (Orthos UI)', description: 'Componentes em HTML, CSS e JavaScript puro, da biblioteca Orthos UI: não precisam de React nem de instalação.' },
+  { id: 'react', name: 'THOTH', description: 'Os componentes do THOTH: cada um sai em React com Tailwind CSS e também em HTML, CSS e JavaScript puro.' },
+  { id: 'html', name: 'Orthos UI', description: 'A biblioteca Orthos UI: componentes em HTML, CSS e JavaScript puro, sem React nem instalação.' },
 ]
 
 /** Quando a peça entrou na biblioteca (as do Orthos UI não guardam data: contam como as mais antigas). */
@@ -57,31 +56,27 @@ const sorts: BrowseSort<Entry>[] = [
 
 const techFacet = {
   param: 'tech',
-  label: 'Tecnologia',
+  label: 'Biblioteca',
   allLabel: 'Todas',
   select: 'single' as const,
   options: techOptions,
   of: (e: Entry) => e.tech,
-  // Categories belong to React and groups to HTML: changing the technology drops them (and, for HTML, the HTML filter).
-  resets: (id: string | undefined) => ['category', 'group', ...(id === 'html' ? ['html'] : [])],
+  // Each library has its own categories: changing the library drops them.
+  resets: () => ['category', 'group'],
 }
 const categoryFacet = { param: 'category', label: 'Categoria', allLabel: 'Todas', select: 'single' as const, options: componentCategories, of: (e: Entry) => (e.tech === 'react' ? e.def.category : []) }
-/** "HTML completo", "HTML estático" or "Só React": an Orthos UI item is HTML by birth. */
-const htmlAvailabilityFacet = htmlFacet<Entry>((e) => (e.tech === 'react' ? htmlAvailability('component', e.def.id) : htmlAvailability('kit', e.item.id)), entries)
 
 /** Filters of the other technology that a link may still carry: ignored, and said so. */
 const ignoredFor = (tech: string | undefined) => [
-  ...(tech !== 'react' ? [{ param: 'category', message: 'As categorias só valem para os componentes em React: o filtro de categoria foi ignorado.' }] : []),
-  ...(tech !== 'html' ? [{ param: 'group', message: 'Os grupos só valem para os componentes em HTML (Orthos UI): o filtro de grupo foi ignorado.' }] : []),
-  ...(tech === 'html' ? [{ param: 'html', message: 'Os componentes em HTML (Orthos UI) já são todos HTML completo: o filtro de versão em HTML foi ignorado.' }] : []),
+  ...(tech !== 'react' ? [{ param: 'category', message: 'Essa categoria é dos componentes do THOTH: escolha a biblioteca THOTH para usá-la. O filtro foi ignorado.' }] : []),
+  ...(tech !== 'html' ? [{ param: 'group', message: 'Essa categoria é do Orthos UI: escolha a biblioteca Orthos UI para usá-la. O filtro foi ignorado.' }] : []),
 ]
 
-const groupFacet = { param: 'group', label: 'Grupo', allLabel: 'Todos', select: 'single' as const, options: kitGroups, of: (e: Entry) => (e.tech === 'html' ? e.item.group : []) }
+const groupFacet = { param: 'group', label: 'Categoria', allLabel: 'Todas', select: 'single' as const, options: kitGroups, of: (e: Entry) => (e.tech === 'html' ? e.item.group : []) }
 
 /**
- * Os filtros seguem a tecnologia: "Tecnologia" vem primeiro; só depois de escolher React aparecem as categorias,
- * e só depois de escolher HTML aparecem os grupos do Orthos UI. Com "Todas" os dois conjuntos juntos só confundiam
- * (o "Todos" de cada um contava a lista inteira).
+ * Os filtros seguem a biblioteca: "Biblioteca" vem primeiro; escolhida THOTH aparecem as categorias dela,
+ * escolhida Orthos UI aparecem as do Orthos UI. Com "Todas" as duas listas juntas só confundiam.
  */
 const configFor = (tech: string | undefined): BrowseConfig<Entry> => ({
   sorts,
@@ -90,7 +85,7 @@ const configFor = (tech: string | undefined): BrowseConfig<Entry> => ({
   noun: { one: 'componente', many: 'componentes' },
   // Favoritos de React e de HTML moram na mesma lista; o prefixo evita confundir ids iguais.
   favorites: { component: 'react:', kit: 'html:' },
-  facets: [techFacet, ...(tech === 'react' ? [categoryFacet] : []), ...(tech === 'html' ? [groupFacet] : [htmlAvailabilityFacet])],
+  facets: [techFacet, ...(tech === 'react' ? [categoryFacet] : []), ...(tech === 'html' ? [groupFacet] : [])],
   ignored: ignoredFor(tech),
   fields: (e) =>
     e.tech === 'react'

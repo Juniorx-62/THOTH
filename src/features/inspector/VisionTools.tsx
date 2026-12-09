@@ -14,11 +14,11 @@ type Vision = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'achroma
 
 const VISIONS: Array<{ id: Vision; label: string; hint: string }> = [
   { id: 'normal', label: 'Visão normal', hint: '' },
-  { id: 'protanopia', label: 'Protanopia (sem vermelho)', hint: 'cerca de 1% dos homens' },
-  { id: 'deuteranopia', label: 'Deuteranopia (sem verde)', hint: 'a mais comum, cerca de 1% dos homens' },
+  { id: 'protanopia', label: 'Protanopia (sem vermelho)', hint: '1% dos homens' },
+  { id: 'deuteranopia', label: 'Deuteranopia (sem verde)', hint: 'a mais comum' },
   { id: 'tritanopia', label: 'Tritanopia (sem azul)', hint: 'rara' },
-  { id: 'achromatopsia', label: 'Sem cores (acromatopsia)', hint: 'confere se a informação depende só da cor' },
-  { id: 'blur', label: 'Visão borrada', hint: 'confere tamanho de texto e contraste' },
+  { id: 'achromatopsia', label: 'Sem cores (acromatopsia)', hint: 'a cor é a única pista?' },
+  { id: 'blur', label: 'Visão borrada', hint: 'tamanho e contraste' },
 ]
 
 const MATRIX: Partial<Record<Vision, string>> = {
@@ -149,7 +149,8 @@ export function VisionTools({ root }: { root: RefObject<HTMLElement | null> }) {
           ))}
         </defs>
       </svg>
-      <DropdownMenu items={items}>
+      {/* Never wider than the screen: on a phone the menu stays inside it. */}
+      <DropdownMenu items={items} className="max-w-[calc(100vw-1.5rem)]">
           <button
             type="button"
             title="Simular daltonismo e visão borrada, e numerar a ordem do Tab"

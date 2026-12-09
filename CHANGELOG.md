@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Filtros das galerias mais claros e tela cheia completa
+- **Filtros:** "Versão em HTML" saiu das galerias de componentes, animações e modelos de tela (toda peça já sai em React e em HTML). Nos componentes, "Tecnologia" virou **Biblioteca** (THOTH · Orthos UI) e "Grupo" virou **Categoria**, como nas outras galerias. A contagem da biblioteca não mostra mais 0 quando há uma categoria da outra escolhida. Nas animações, "Tecnologia" virou **Feita com** e "Gesto" virou **Interação** ("Automática" agora é "Toca sozinha"). Links antigos continuam abrindo.
+- **Tela cheia:** Chamados, Entrada, Páginas de erro e Documentação tinham altura fixa e paravam no meio da janela; agora vão até o fim. Os 27 modelos com moldura foram conferidos em 1920, 1366 e 1024 px.
+- **Menu Visão no celular:** não passa mais da borda da tela; as dicas de cada simulação ficaram curtas.
+
 ### Calendário do mês ocupa a tela inteira
 - **Semanas esticam:** a partir de 672 px de largura, a grade do mês divide entre as semanas a altura que sobra, então em tela cheia vai até o fim da janela (antes parava na metade). No celular as linhas mantêm a altura mínima. HTML estático recapturado.
 

@@ -155,7 +155,9 @@ function compute<T>(config: BrowseConfig<T>, s: FilterState) {
   // single, the other facets still apply; multiple, on top of what is chosen.
   const counts: Record<string, FacetCounts> = {}
   for (const f of facets) {
-    const pool = f.select === 'single' ? base.filter((item) => facets.every((g) => g === f || passes(g, item))) : results
+    // A facet that resets others (a library and its categories) counts without them: picking it drops them anyway.
+    const dropped = new Set(f.resets?.(undefined) ?? [])
+    const pool = f.select === 'single' ? base.filter((item) => facets.every((g) => g === f || dropped.has(g.param) || passes(g, item))) : results
     const by = new Map<string, number>()
     for (const item of pool) {
       const v = f.of(item)

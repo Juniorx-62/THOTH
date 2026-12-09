@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent } from 'react'
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
 import { useReducedMotionConfig } from 'motion/react'
 
 export interface SpotlightProps {
@@ -13,20 +13,15 @@ export interface SpotlightProps {
   className?: string
 }
 
-/** Pointer position inside the card, as CSS variables: no React render per frame. */
-function track(e: PointerEvent<HTMLDivElement>) {
-  const r = e.currentTarget.getBoundingClientRect()
-  // Divided by the scale: inside a scaled container (a reduced preview) the screen pixels are not the element's own.
-  const k = r.width / (e.currentTarget.offsetWidth || r.width) || 1
-  e.currentTarget.style.setProperty('--x', `${(e.clientX - r.left) / k}px`)
-  e.currentTarget.style.setProperty('--y', `${(e.clientY - r.top) / k}px`)
-}
+/** How much of the way to the pointer the light travels each frame: lower is smoother and slower. */
+const FOLLOW = 0.18
 
 /**
- * A grid of cards where a soft glow follows the pointer inside the card under
- * it. Pointer moves only update two CSS variables (--x and --y), so React does
- * not re-render while the mouse moves. The glow fades in and out; with
- * reduced motion it appears and disappears at once.
+ * A grid of cards lit by one light that follows the pointer over the whole grid: every card shows the part of
+ * the light that reaches it, so with the pointer between cards all of them glow, the nearest the most, and the
+ * borders catch the light first. Pointer moves only update CSS variables (--x and --y on each card), eased
+ * frame by frame, so React does not re-render while the mouse moves. The light fades in and out; with reduced
+ * motion it jumps to the pointer and appears at once.
  */
 export function Spotlight({
   items = ['Prévias automáticas', 'Funções na nuvem', 'Análises', 'Registro de auditoria'],
@@ -36,23 +31,81 @@ export function Spotlight({
   className = '',
 }: SpotlightProps) {
   const reduce = useReducedMotionConfig() ?? false
+  const grid = useRef<HTMLDivElement>(null)
+  const target = useRef<{ x: number; y: number } | null>(null)
+  const light = useRef<{ x: number; y: number } | null>(null)
+  const frame = useRef(0)
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+
+  /** Writes the light's position inside each card (in the card's own pixels, even inside a scaled preview). */
+  const paint = (x: number, y: number) => {
+    grid.current?.querySelectorAll<HTMLElement>('[data-spotlight-card]').forEach((card) => {
+      const r = card.getBoundingClientRect()
+      const k = r.width / (card.offsetWidth || r.width) || 1
+      card.style.setProperty('--x', `${(x - r.left) / k}px`)
+      card.style.setProperty('--y', `${(y - r.top) / k}px`)
+    })
+  }
+
+  const tick = () => {
+    const to = target.current
+    const at = light.current
+    if (!to || !at) return
+    at.x += (to.x - at.x) * FOLLOW
+    at.y += (to.y - at.y) * FOLLOW
+    paint(at.x, at.y)
+    frame.current = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) > 0.5 ? requestAnimationFrame(tick) : 0
+  }
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    target.current = { x: e.clientX, y: e.clientY }
+    // Entering, or with reduced motion: the light starts where the pointer is.
+    if (!light.current || reduce) {
+      light.current = { ...target.current }
+      paint(e.clientX, e.clientY)
+      return
+    }
+    if (!frame.current) frame.current = requestAnimationFrame(tick)
+  }
+
+  const onLeave = () => {
+    // The light fades where it is; the next entry starts from the pointer again.
+    target.current = null
+    light.current = null
+    cancelAnimationFrame(frame.current)
+    frame.current = 0
+  }
+
   const style = {
     '--size': `${size}px`,
     '--glow': `color-mix(in oklab, var(--color-primary) ${intensity}%, transparent)`,
+    '--edge': `color-mix(in oklab, var(--color-primary) ${Math.min(100, intensity * 2.5)}%, transparent)`,
   } as CSSProperties
+  const fade = { transitionDuration: `${reduce ? 0 : duration}ms` }
 
   return (
     // Two columns when there is room (up to 21rem), one column on small phones, so no title is broken in the middle of a word.
-    <div className={`grid w-full max-w-[21rem] grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] justify-items-center gap-3 ${className}`}>
+    <div
+      ref={grid}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      style={style}
+      className={`group/spotlight grid w-full max-w-[21rem] grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] justify-items-center gap-3 ${className}`}
+    >
       {items.map((title) => (
-        <div key={title} onPointerMove={track} style={style} className="group/spotlight relative h-24 w-40 max-w-full overflow-hidden rounded-xl border border-border-strong bg-surface-elevated p-3">
+        <div key={title} data-spotlight-card className="relative h-24 w-40 max-w-full rounded-xl border border-border-strong bg-surface-elevated p-3">
+          {/* The light on the card. */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover/spotlight:opacity-100"
-            style={{
-              transitionDuration: `${reduce ? 0 : duration}ms`,
-              background: 'radial-gradient(var(--size) circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%)',
-            }}
+            className="pointer-events-none absolute inset-0 rounded-[11px] opacity-0 transition-opacity ease-out group-hover/spotlight:opacity-100"
+            style={{ ...fade, background: 'radial-gradient(var(--size) circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 70%)' }}
+          />
+          {/* The same light on the border only (masked to a 1 px ring over the card's own border), brighter: the edges catch it first. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -inset-px rounded-[inherit] border border-transparent opacity-0 transition-opacity ease-out [mask-composite:exclude] [mask:linear-gradient(#000_0_0)_padding-box,linear-gradient(#000_0_0)] group-hover/spotlight:opacity-100"
+            style={{ ...fade, background: 'radial-gradient(calc(var(--size) * 1.2) circle at var(--x, 50%) var(--y, 50%), var(--edge), transparent 70%) border-box' }}
           />
           <span className="relative text-sm font-medium wrap-break-word text-fg">{title}</span>
         </div>

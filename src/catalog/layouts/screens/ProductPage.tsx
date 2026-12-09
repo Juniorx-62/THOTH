@@ -386,7 +386,7 @@ export default function ProductPageLayout() {
   const shownReviews = showAllReviews ? reviews : reviews.slice(0, 3)
 
   return (
-    <div ref={root} className="@container relative min-h-full bg-background text-fg">
+    <div ref={root} className="@container relative min-h-full overflow-x-clip bg-background text-fg">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 @3xl:px-8">
           <span className="flex items-center gap-2 text-sm font-semibold">

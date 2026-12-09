@@ -178,8 +178,9 @@ export default function AppShellLayout() {
   )
 
   return (
-    <div className="@container relative min-h-full bg-background text-fg">
-      <div className="flex h-[640px]">
+    <div className="@container relative flex min-h-full flex-col bg-background text-fg">
+      {/* At least 640 px, and the whole screen when there is more (full screen): the content scrolls inside. */}
+      <div className="flex h-0 min-h-[640px] flex-1">
         {/* Desktop sidebar: a fixed-width slot; the panel inside may overlay the content while peeking. */}
         <aside
           aria-label="Barra lateral"

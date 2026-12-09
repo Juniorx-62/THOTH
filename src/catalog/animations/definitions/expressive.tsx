@@ -256,7 +256,7 @@ export const spotlight = defineAnimation({
   id: 'spotlight',
   name: 'Holofote',
   term: 'Spotlight',
-  description: 'Um brilho suave segue o cursor dentro de cada cartão. Variáveis CSS são atualizadas no pointermove, sem renderizar o componente a cada quadro.',
+  description: 'Uma luz segue o cursor, suave, sobre a grade inteira: cada cartão brilha conforme a proximidade e a borda acende primeiro. Só variáveis CSS mudam no pointermove, sem renderizar o componente a cada quadro.',
   category: 'hover',
   tags: ['brilho', 'cursor', 'grade de cartões', 'variáveis css'],
   addedAt: ADDED,

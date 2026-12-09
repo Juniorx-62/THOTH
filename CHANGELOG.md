@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Holofote como foi proposto e tela cheia no celular
+- **Holofote:** uma luz só segue o mouse sobre a grade inteira, e cada cartão mostra a parte dela que o alcança: com o mouse entre os cartões, os quatro brilham, o mais perto mais forte, e as bordas pegam a luz primeiro. A luz acompanha o mouse com suavização quadro a quadro (antes saltava) e aparece e some com transição; com movimento reduzido, vai direto e aparece na hora. Mesmo comportamento na versão em HTML, CSS e JavaScript puro. Antes, só o cartão sob o mouse acendia.
+- **Tela cheia no celular:** quando a tela é só um pouco mais larga que o aparelho escolhido (um celular de 412 px mostrando o de 375 px), o modelo ocupa a largura toda, sem as margens finas com borda; vale para os modelos de tela e para as seções. A Estrutura de aplicativo tinha 640 px de altura fixa e parava no meio da tela; agora vai até o fim. A Página de produto rolava 8 px para o lado no celular (brilho atrás da foto); não rola mais.
+- Conferido nos 58 modelos em tela cheia em 412 × 915 e nos que falharam de novo, isolados.
+
 ### Novidades fácil de percorrer
 - **Todos os dias com prévia:** os dias antigos deixam as duas colunas de texto e mostram cartões com a prévia de cada peça (`PiecePreview`), como a chegada mais recente, que ganha o selo "Mais recente".
 - **Cabeçalho do dia:** data, dia da semana e a contagem por tipo ficam numa linha que acompanha a rolagem sob a barra do app; sai a coluna fixa à esquerda, que deixava espaço vazio à direita.

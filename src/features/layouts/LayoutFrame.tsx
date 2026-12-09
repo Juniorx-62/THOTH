@@ -56,7 +56,17 @@ export function LayoutFrame({
     if (fill) {
       screen.style.transform = 'translateX(-50%)'
       screen.style.visibility = 'visible'
-      return
+      // On a screen barely wider than the device picked (a 412 px phone showing the 375 px one), the thin
+      // margins only read as a broken edge: the screen takes the whole width.
+      const snug = (available: number) => {
+        const whole = viewport === 'full' || available < width + 160
+        screen.style.width = whole ? '100%' : `${width}px`
+        screen.dataset.edge = whole ? 'none' : 'ring'
+      }
+      snug(box.getBoundingClientRect().width)
+      const ro = new ResizeObserver(([entry]) => snug(entry.contentRect.width))
+      ro.observe(box)
+      return () => ro.disconnect()
     }
     const fit = (available: number) => {
       const scale = available ? Math.min(1, available / width) : 0
@@ -67,7 +77,7 @@ export function LayoutFrame({
     const ro = new ResizeObserver(([entry]) => fit(entry.contentRect.width))
     ro.observe(box)
     return () => ro.disconnect()
-  }, [width, fill])
+  }, [width, fill, viewport])
 
   // A página já tem o seu título principal: para o leitor de tela, o `h1` da tela de exemplo é nível 2.
   useEffect(() => {
@@ -97,7 +107,7 @@ export function LayoutFrame({
         inert={!interactive || undefined}
         className={cn(
           'absolute top-0 left-1/2 bg-background font-sans text-fg',
-          fill && viewport !== 'full' && 'ring-1 ring-border-strong',
+          fill && 'data-[edge=ring]:ring-1 data-[edge=ring]:ring-border-strong',
           interactive ? 'overflow-y-auto' : 'still-preview overflow-hidden',
         )}
         style={{

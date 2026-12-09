@@ -23,6 +23,7 @@ import { PieceActions } from '~/features/library/PieceActions'
 import { RelatedIdeas } from '~/features/ideas/RelatedIdeas'
 import { LayoutFrame } from '~/features/layouts/LayoutFrame'
 import { LayoutOnPage } from '~/features/layouts/LayoutOnPage'
+import { useMediaQuery } from '~/lib/use-media-query'
 import { componentsUsedBy } from '~/features/layouts/parts-used'
 import { useMediaMatch } from '~/lib/use-media-query'
 import { cn } from '~/lib/utils'
@@ -60,6 +61,11 @@ function LayoutDetail() {
   const stage = useRef<HTMLDivElement>(null)
   // In full screen the screen fills the whole display (no frame, padding or fixed 720 px height).
   const [isFull, setIsFull] = useState(false)
+  // Full screen on a screen barely wider than the device picked (a phone showing the 375 px one): the screen
+  // takes the whole width instead of leaving thin margins (the same rule as LayoutFrame's fill).
+  const narrowForPhone = useMediaQuery('(max-width: 534px)')
+  const narrowForTablet = useMediaQuery('(max-width: 927px)')
+  const wholeWidth = !viewport || viewport === 'full' || (viewport === 'mobile' && narrowForPhone) || (viewport === 'tablet' && narrowForTablet)
   useEffect(() => {
     const sync = () => setIsFull(document.fullscreenElement !== null && document.fullscreenElement === stage.current)
     document.addEventListener('fullscreenchange', sync)
@@ -168,7 +174,7 @@ function LayoutDetail() {
             theme={theme ?? appTheme}
             viewport={viewport ?? 'full'}
             vars={brandVars}
-            bare={isFull && (viewport === 'full' || !viewport)}
+            bare={isFull && wholeWidth}
             className={isFull ? 'min-h-dvh' : undefined}
           />
         ) : viewport ? (

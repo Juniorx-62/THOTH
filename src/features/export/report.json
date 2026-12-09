@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T02:10:15.054Z",
+ "generatedAt": "2026-12-09T02:45:00.174Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/158.0.8127.88",
@@ -16556,7 +16556,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "26 classes"
+      "detail": "32 classes"
      },
      "typecheck": {
       "ok": true,
@@ -16568,7 +16568,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "14 elementos visíveis"
+      "detail": "18 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -16588,8 +16588,8 @@
      }
     },
     "issues": [],
-    "hash": "08cf1937b0ae3a",
-    "validatedAt": "2026-12-09T02:10:15.054Z"
+    "hash": "07d274c1e91973",
+    "validatedAt": "2026-12-09T02:45:00.174Z"
    },
    "html": {
     "status": "pass",
@@ -16597,7 +16597,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "13 elementos visíveis"
+      "detail": "17 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -16620,8 +16620,8 @@
      }
     },
     "issues": [],
-    "hash": "1debb40f8c8797",
-    "validatedAt": "2026-12-08T20:34:18.112Z"
+    "hash": "19eae5717014e2",
+    "validatedAt": "2026-12-09T02:45:00.174Z"
    }
   },
   "animation:magnetic-button": {
@@ -25043,6 +25043,7 @@
   "layout:app-shell": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -25057,7 +25058,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "177 classes"
+      "detail": "178 classes"
      },
      "typecheck": {
       "ok": true,
@@ -25086,9 +25087,8 @@
      }
     },
     "issues": [],
-    "hash": "17290ff04c7ba6",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "01bfc4de7396a3",
+    "validatedAt": "2026-12-09T02:45:00.174Z"
    },
    "html": {
     "status": "pass-deps",
@@ -26723,6 +26723,7 @@
   "layout:product-page": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -26737,7 +26738,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "351 classes"
+      "detail": "352 classes"
      },
      "typecheck": {
       "ok": true,
@@ -26766,9 +26767,8 @@
      }
     },
     "issues": [],
-    "hash": "0897e9f1bce312",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "180ee2e966df33",
+    "validatedAt": "2026-12-09T02:45:00.174Z"
    },
    "html": {
     "status": "pass-deps",

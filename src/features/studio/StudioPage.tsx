@@ -317,7 +317,9 @@ export function StudioPage() {
               })}
               {(shader || glsl) && <span className="text-xs text-fg-subtle">Shaders saem só como componente React (WebGL).</span>}
             </div>
-            <CodeBlock files={files} maxHeight={420} />
+            {/* On wide screens the code shrinks to the height left in the sticky column and scrolls inside, so it ends
+                at its own border instead of being cut mid-line by the column (min 12rem, then the column scrolls). */}
+            <CodeBlock files={files} maxHeight={420} className="lg:min-h-48 lg:shrink!" />
           </div>
         </div>
 

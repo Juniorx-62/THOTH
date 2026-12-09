@@ -3,6 +3,9 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Código do estúdio de shaders termina na borda
+- Em telas largas, o código ficava cortado no meio de uma linha pela coluna fixa, sem a borda de baixo. Agora ele encolhe até a altura que sobra (mínimo de 12rem) e rola por dentro.
+
 ### Troca de biblioteca sem erro e prévias sem cache antigo
 - **Componentes:** clicar em THOTH ou Orthos UI com a galeria aberta derrubava a página ("Algo deu errado"): a lista ainda filtrava com as categorias da biblioteca anterior. Corrigido.
 - **Prévias:** as URLs das imagens de compartilhamento levam `?v=` (`src/features/seo/og-version.ts`), para o navegador não continuar mostrando as prévias antigas, com o brilho azul.

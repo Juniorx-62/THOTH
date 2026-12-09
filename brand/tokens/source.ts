@@ -5,12 +5,11 @@
  *   brand/tokens/colors.css, typography.css, design-tokens.css, tokens.json
  * The Design System Studio imports it directly as the default token set.
  *
- * Palette concept — "the scribe's palette":
- *   Carbon   — the black ink of the scribe (backgrounds, text in light mode)
- *   Papyrus  — the writing surface (text in dark mode, light backgrounds)
- *   Egyptian Blue — the first synthetic pigment in history (c. 2600 BCE):
- *                   a colour that was engineered, not found. Brand primary.
- *   Ochre    — the scribe's second ink, used for rubrics. Rare highlights.
+ * Palette concept — identidade O:
+ *   Carvão   — #171717, o fundo do tema escuro e o texto do tema claro
+ *   Papel    — #F6F6F0, o texto do tema escuro e o fundo do tema claro
+ *   Limão    — #FFF21A, a cor principal: ações principais e seleção
+ *   Lavanda  — #A668FF (escuro) / #7036D6 (claro), destaques pontuais
  */
 
 export type ThemeName = 'dark' | 'light'
@@ -71,7 +70,7 @@ export const colorTokenMeta: Record<ColorTokenName, ColorTokenMeta> = {
   'fg-muted': { label: 'Texto secundário', group: 'Text', description: 'Descrições e textos de apoio.' },
   'fg-subtle': { label: 'Texto terciário', group: 'Text', description: 'Detalhes, textos de exemplo nos campos, legendas.' },
   'fg-disabled': { label: 'Texto desativado', group: 'Text', description: 'Rótulos de itens desativados.' },
-  primary: { label: 'Principal', group: 'Brand', description: 'Azul egípcio: ações principais e seleção.' },
+  primary: { label: 'Principal', group: 'Brand', description: 'Limão: ações principais e seleção.' },
   'primary-hover': { label: 'Principal com o mouse em cima', group: 'Brand', description: 'Principal ao passar o mouse ou pressionar.' },
   'primary-fg': { label: 'Texto sobre o principal', group: 'Brand', description: 'Texto em cima de preenchimentos principais.' },
   'primary-emphasis': { label: 'Principal em destaque', group: 'Brand', description: 'Principal como texto: links e rótulos ativos.' },
@@ -86,7 +85,7 @@ export const colorTokenMeta: Record<ColorTokenName, ColorTokenMeta> = {
   info: { label: 'Informação', group: 'Feedback', description: 'Informações neutras e dicas.' },
   ring: { label: 'Anel de foco', group: 'Brand', description: 'Indicador do foco pelo teclado.' },
   'chart-1': { label: 'Gráfico 1', group: 'Data', description: 'Série principal: limão.' },
-  'chart-2': { label: 'Gráfico 2', group: 'Data', description: 'Segunda série: ocre.' },
+  'chart-2': { label: 'Gráfico 2', group: 'Data', description: 'Segunda série: lavanda.' },
   'chart-3': { label: 'Gráfico 3', group: 'Data', description: 'Terceira série: verde-sálvia.' },
   'chart-4': { label: 'Gráfico 4', group: 'Data', description: 'Quarta série: rosa.' },
   'chart-5': { label: 'Gráfico 5', group: 'Data', description: 'Restante ou série neutra.' },

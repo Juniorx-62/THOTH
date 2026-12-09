@@ -17,23 +17,23 @@ Todos em `brand/logo/`, gerados por `bun run brand`:
 | Arquivo | Uso |
 | --- | --- |
 | `favicon.svg` | Favicon com geometria reforçada; muda de cor com `prefers-color-scheme` |
-| `app-icon.svg` | Ícone de app (512, cantos de 112): tile Carbon, anel Papyrus, estilete Egyptian Blue |
+| `app-icon.svg` | Ícone de app (512, cantos de 112): fundo carvão `#171717`, crescente papel `#F6F6F0`, losango lavanda `#A668FF` |
 | `app-icon-maskable.svg` | Variante sangrada, com o símbolo dentro da zona segura de 80 % |
 | `public/*.png` | Fallbacks rasterizados: 32, 180 (Apple), 192, 512 e maskable 512 |
 
 ## Escolha da versão
 
 ```
-Fundo Carbon / escuro          → *-inverse   (anel Papyrus + estilete #5B7FF5)
-Fundo Papyrus / claro          → padrão      (anel tinta + estilete #2B4FD8)
-Fundo Egyptian Blue / colorido → *-on-color ou *-mono-light
+Fundo carvão / escuro          → *-inverse   (crescente #F6F6F0 + losango #A668FF)
+Fundo papel / claro            → padrão      (crescente #171717 + losango #7036D6)
+Fundo colorido                 → *-on-color ou *-mono-light
 Foto, vídeo, textura           → *-mono-light ou *-mono-dark (o que contrastar mais)
 Impressão em uma cor, gravação → *-mono-dark
 ```
 
 ## Área de proteção
 
-Reserve, em volta do símbolo, **9 dígitos** (2× a espessura do anel; cerca de 32 % da largura do símbolo). Nos lockups, a área conta a partir da caixa total.
+Reserve, em volta do símbolo, **9 dígitos** (cerca de 32 % da largura do símbolo). Nos lockups, a área conta a partir da caixa total.
 
 ## Tamanhos mínimos
 
@@ -50,16 +50,16 @@ Reserve, em volta do símbolo, **9 dígitos** (2× a espessura do anel; cerca de
 import { ThothLogo, ThothSymbol, ThothWordmark } from '~/components/brand/Logo'
 
 <ThothLogo size={20} />                 // lockup horizontal (sidebar)
-<ThothSymbol size={22} />               // bicolor, herda currentColor no anel
+<ThothSymbol size={22} />               // bicolor, herda currentColor no crescente
 <ThothSymbol size={16} tone="mono" />   // tudo em currentColor
 ```
 
-Os componentes usam tokens (`fill-current`, `fill-primary-emphasis`) e por isso acompanham o tema automaticamente.
+Os componentes usam tokens (`fill-current`, `fill-accent`) e por isso acompanham o tema automaticamente.
 
 ## Não faça
 
 - Não recrie o logo com uma fonte; o wordmark é vetor.
 - Não estique, rotacione, contorne ou aplique efeitos.
-- Não mude a ordem ou a posição do estilete, nem o deixe atravessar o anel.
-- Não use a versão bicolor sobre Egyptian Blue.
+- Não mude a posição do losango nem o encoste no crescente.
+- Não use a versão bicolor sobre lavanda.
 - Não coloque o símbolo dentro de outras formas além do tile oficial do ícone de app.

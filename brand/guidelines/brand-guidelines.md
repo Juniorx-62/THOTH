@@ -40,7 +40,7 @@ Dois elementos:
 1. **O crescente** — a lua de Thoth, medida do tempo. A curva longa ecoa o bico do íbis, sem desenhar a ave.
 2. **O losango** — a amostra do laboratório: a unidade de uma interface, um pixel virado sobre a ponta. Fica na concavidade do crescente, como se a lua o segurasse.
 
-Um elemento neutro e um colorido (ouro), duas formas simples: funciona em 16 px e em um único tom.
+Um elemento neutro (carvão ou papel) e um colorido (lavanda), duas formas simples: funciona em 16 px e em um único tom.
 
 ### Construção
 
@@ -48,11 +48,11 @@ Grade de **28 × 28**. Crescente: círculo de raio 12,5 em (14, 14) menos o cír
 
 Os dois elementos não se tocam: não há ordem de pintura a respeitar.
 
-Para 16–32 px existe uma geometria reforçada (`RING_PATH_SMALL`, `STYLUS_PATH_SMALL`), usada no favicon: anel e estilete mais grossos, para continuarem legíveis.
+Para 16–32 px existe uma geometria reforçada (`MARK_BODY_PATH_SMALL`, `MARK_ACCENT_PATH_SMALL`), usada no favicon: crescente mais grosso e losango maior, para continuarem legíveis.
 
 ### Direções exploradas
 
-Antes da proposta final foram desenhadas e renderizadas cinco direções (SVGs em `brand/logo/concepts/`, pranchas em `brand/guidelines/assets/`):
+Antes da identidade O, a primeira marca (anel e estilete, "Stylus Theta") saiu destas cinco direções; elas ficam só como histórico (SVGs em `brand/logo/concepts/`, pranchas em `brand/guidelines/assets/`):
 
 | # | Direção | Por que foi descartada |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Antes da proposta final foram desenhadas e renderizadas cinco direções (SVGs e
 O wordmark **THOTH** é desenhado como vetor (não depende de fonte), em capitulares geométricas:
 
 - **Altura de capitular:** 20 unidades. **Haste:** 3,2 (16 % da altura, peso médio-semibold).
-- **O** é um círculo verdadeiro, com 0,6 de *overshoot* acima e abaixo e traço de 3,35 (ligeiramente mais grosso, para compensar a perda óptica das curvas). Ele ecoa o anel do símbolo.
+- **O** é um círculo verdadeiro, com 0,6 de *overshoot* acima e abaixo e traço de 3,35 (ligeiramente mais grosso, para compensar a perda óptica das curvas). Ele ecoa a curva do crescente.
 - **Barras do H** centradas opticamente (3,1 de espessura).
 - **Kerning óptico:** T·H 3,8 · H·O 4,6 · O·T 3,4 · T·H 3,8. Os pares com T ficam mais justos, porque a barra do T já cria espaço.
 - Rastreamento amplo, no tom de inscrição gravada.
@@ -90,53 +90,44 @@ Horizontal: símbolo com 1,7× a altura das capitulares e espaço de 12 unidades
 
 ---
 
-## 4. Paleta cromática — “A paleta do escriba”
+## 4. Paleta cromática — identidade O · Limão e lavanda
 
-O escriba egípcio trabalhava com tinta de carbono sobre papiro; os pigmentos eram engenharia. A paleta do THOTH vem desses materiais.
+Em vigor desde 25/11/2026 (decisão `docs/DECISIONS/0017-identidade-o-limao-e-lavanda.md`). Substituiu a "paleta do escriba" (Carbon, Papyrus, Egyptian Blue e Ochre), que não é mais usada.
 
 | Cor | Hex | Papel |
 | --- | --- | --- |
-| **Carbon** | `#0B0C10` | Tinta preta: fundo escuro, texto no tema claro |
-| **Graphite** | `#232320` | Superfícies e controles secundários |
-| **Basalt** | `#86847C` | Texto terciário, detalhes quietos |
-| **Papyrus** | `#EDEBE5` / `#F6F7FB` | Texto no tema escuro; fundo do tema claro |
-| **Egyptian Blue** | `#3550D6` (claro) · `#5B7FF5` (escuro) | **Cor de destaque da marca** |
-| **Ochre** | `#D4AA5E` | Rubricas: favoritos e destaques raros |
+| **Carvão** | `#171717` | Fundo do tema escuro; texto do tema claro e texto sobre o limão (15:1) |
+| **Papel** | `#F6F6F0` (escuro) · `#F7F6F0` (claro) | Texto do tema escuro; fundo do tema claro |
+| **Limão** | `#FFF21A` | **Cor principal:** ação e foco. Como texto no tema claro vira mostarda `#6B5F00` |
+| **Lavanda elétrica** | `#A668FF` (escuro) · `#7036D6` (claro) | Seleção, localização, favoritos e o losango do símbolo |
 
-### Por que Egyptian Blue
-
-O *azul egípcio* (silicato de cálcio e cobre, c. 2600 a.C.) é considerado **o primeiro pigmento sintético da história**: uma cor que foi *engenheirada*, não encontrada. É exatamente a interseção que o THOTH representa. O dourado foi evitado de propósito, porque puxaria a marca para luxo e clichê egípcio.
-
-Os neutros têm um leve calor (matiz ~85°, croma mínimo), como basalto e papiro. Isso diferencia o THOTH dos cinzas frios típicos de ferramentas de desenvolvimento.
+O limão é a cor de ação; a lavanda, a de lugar. Os estados ficam longe das duas: aviso em laranja e erro em vermelho-rosado.
 
 ### Tokens semânticos
 
-Definidos para os dois temas em `brand/tokens/source.ts` (os valores abaixo são do tema escuro / claro):
+Definidos para os dois temas em `brand/tokens/source.ts` (escuro / claro):
 
-| Papel pedido | Token | Escuro | Claro |
+| Papel | Token | Escuro | Claro |
 | --- | --- | --- | --- |
-| Primary | `--color-primary` | `#5B7CFA` | `#3550D6` |
-| Secondary | `--color-secondary` | `#232320` | `#EEECE6` |
-| Accent | `--color-accent` | `#D4AA5E` | `#9A6B1E` |
-| Background | `--color-background` | `#0B0C10` | `#F6F7FB` |
-| Surface | `--color-surface` | `#131312` | `#FFFFFF` |
-| Surface Elevated | `--color-surface-elevated` | `#191917` | `#FFFFFF` + sombra |
-| Border | `--color-border` | `#262623` | `#E3E1DA` |
-| Text Primary | `--color-fg` | `#EDEBE5` | `#1A1916` |
-| Text Secondary | `--color-fg-muted` | `#A19F97` | `#5C5A54` |
-| Success | `--color-success` | `#45B97C` | `#186C42` |
-| Warning | `--color-warning` | `#F08A3E` | `#954908` |
-| Error | `--color-error` | `#F2555A` | `#AF272F` |
-| Info | `--color-info` | `#45B5D9` | `#0B6585` |
+| Principal | `--color-primary` | `#FFF21A` | `#FFF21A` |
+| Secundária | `--color-secondary` | `#2A2A2A` | `#E8E7DC` |
+| Destaque | `--color-accent` | `#A668FF` | `#7036D6` |
+| Fundo | `--color-background` | `#171717` | `#F7F6F0` |
+| Superfície | `--color-surface` | `#212121` | `#FFFFFF` |
+| Superfície elevada | `--color-surface-elevated` | `#2A2A2A` | `#FFFFFF` + sombra |
+| Borda | `--color-border` | `#3A3A3A` | `#D9D8CB` |
+| Texto principal | `--color-fg` | `#F6F6F0` | `#171717` |
+| Texto secundário | `--color-fg-muted` | `#BDBDB6` | `#4A4A44` |
+| Sucesso | `--color-success` | `#5CC48F` | `#186C42` |
+| Atenção | `--color-warning` | `#FF9A3D` | `#9A4A00` |
+| Erro | `--color-error` | `#FF5C7C` | `#C0113F` |
+| Informação | `--color-info` | `#6FB3E0` | `#0B6585` |
 
 Também há `primary-hover`, `primary-emphasis` (primário usado como texto), `surface-overlay`, `muted`, `border-strong`, `fg-subtle`, `fg-disabled`, `ring`, `chart-1…5` e a paleta de sintaxe `--syntax-*`.
 
-### Contraste (verificado no Design System Studio)
+### Contraste
 
-- Texto primário sobre o fundo: **18,5:1** (AAA)
-- Texto secundário sobre a superfície: **7,0:1** (AAA)
-- Texto terciário sobre a superfície: **≥ 4,5:1** (AA) nos dois temas
-- Rótulo de botão primário: **5,1:1** (AA)
+Conferido nos dois temas por `npm run check:contrast` (parte do `verify`): todo par de texto passa AA (4,5:1), as bordas fortes dos campos passam 3:1 e o texto carvão sobre o limão tem 15:1.
 
 ---
 
@@ -175,19 +166,19 @@ O rótulo `.inscription` (Geist Mono, 11 px, maiúsculas, tracking +0,12em) é a
 
 ### Correto
 
-- Usar o símbolo bicolor (anel em tinta, estilete em Egyptian Blue) sobre Carbon ou Papyrus.
+- Usar o símbolo bicolor (crescente em carvão ou papel, losango em lavanda) sobre os fundos da marca.
 - Usar as versões mono (`-mono-light` / `-mono-dark`) sobre fotos, impressão em uma cor ou fundos que não sejam da marca.
-- Usar `thoth-on-color.svg` sobre Egyptian Blue (marca toda branca).
-- Manter **área de proteção** igual à espessura do anel × 2 (9 dígitos) em volta do símbolo.
+- Usar `thoth-on-color.svg` sobre fundos coloridos.
+- Manter **área de proteção** de 9 dígitos (cerca de 32 % da largura do símbolo) em volta dele.
 - **Tamanho mínimo:** símbolo de 16 px (favicon); horizontal com 80 px de largura; vertical com 48 px.
 
 ### Incorreto
 
-- ✗ Recolorir o estilete com cores fora da paleta (vermelho, gradientes).
-- ✗ Fazer o estilete atravessar o anel. Isso vira o *roundel* que a marca evita.
+- ✗ Recolorir o losango com cores fora da paleta (vermelho, gradientes).
+- ✗ Encostar o losango no crescente ou tirá-lo da concavidade.
 - ✗ Rotacionar, distorcer, contornar ou aplicar sombra no símbolo.
 - ✗ Substituir o wordmark por texto digitado em outra fonte.
-- ✗ Colocar a versão bicolor sobre Egyptian Blue (o estilete desaparece); use a versão on-color.
+- ✗ Colocar a versão bicolor sobre lavanda (o losango desaparece); use a versão on-color.
 - ✗ Adicionar ornamentos egípcios (olho de Hórus, pirâmides, hieróglifos) ao redor da marca.
 
 ---
@@ -199,5 +190,5 @@ Resumo; o detalhamento está em [visual-language.md](./visual-language.md).
 - **Grade de construção:** fundo pontilhado de 16 px nos canvases de preview.
 - **Marcas de registro:** cantoneiras discretas nos quatro cantos dos canvases, como em pranchas técnicas.
 - **Motivo do disco:** anéis concêntricos + linha do horizonte nos estados vazios e no cabeçalho do dashboard.
-- **Estilete como indicador:** o item ativo da navegação é marcado por uma barra de 3 px em Egyptian Blue que desliza entre itens.
+- **Indicador da navegação:** o item ativo é marcado por uma barra de 3 px que desliza entre itens.
 - **Loader da marca:** o estilete sendo “escrito” sobre o disco (`Spinner variant="stylus"`).

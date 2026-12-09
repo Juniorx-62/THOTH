@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Marca descrita como ela é hoje
+- O Sistema de design apresentava o conjunto THOTH como "Carbon, Papyrus, Egyptian Blue e Ochre", nomes da primeira identidade. Agora diz carvão, papel, limão e lavanda.
+- Nos tokens, o Principal era descrito como "Azul egípcio" (é limão) e a segunda cor dos gráficos como "ocre" (é lavanda). As descrições foram corrigidas, e `tokens.json` foi regenerado.
+- Os guias da marca (`brand/guidelines`) foram atualizados para a identidade O: paleta, tabela de tokens com os valores reais, contraste, símbolo (crescente e losango), versões do logo e regras de uso.
+
 ### Texto da galeria de Componentes
 - O topo da galeria ainda dizia "Filtre pela tecnologia"; o filtro agora se chama Biblioteca. O texto passou a explicar as duas bibliotecas: THOTH (React e HTML) e Orthos UI (HTML puro).
 - Revisão responsiva no site publicado: 34 páginas principais em 375, 768, 1024 e 1440 px e as 369 peças em 375 px, sem rolagem lateral nem erro no console.

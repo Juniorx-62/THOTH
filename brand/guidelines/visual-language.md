@@ -5,7 +5,7 @@ A identidade está na **composição, tipografia e precisão**, não em decoraç
 ## Princípios
 
 1. **Medido, não ornamentado.** Todo detalhe gráfico tem função: indica estado, estrutura ou medida.
-2. **A tinta é rara.** Egyptian Blue aparece em ação, seleção e foco; Ochre só em favoritos e rubricas. O resto é carbono e papiro.
+2. **A tinta é rara.** O limão aparece em ação e foco; a lavanda em seleção, localização e favoritos. O resto é carvão e papel.
 3. **Superfícies com profundidade sutil.** Borda hairline + realce interno de 1 px no topo (`--shadow-highlight`), sombras só a partir do nível 2.
 4. **Densidade de ferramenta.** UI a 13 px, corpo a 14 px. Espaço respira entre seções, não dentro de controles.
 5. **Movimento como feedback.** Transições curtas (140–320 ms), curva *emphasized* na entrada e *exit* na saída. Tudo respeita `prefers-reduced-motion`.

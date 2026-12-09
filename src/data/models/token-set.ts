@@ -75,7 +75,7 @@ export function createBrandTokenSet(): TokenSet {
   return {
     id: BRAND_TOKEN_SET_ID,
     name: 'THOTH',
-    description: 'O sistema da marca: Carbon, Papyrus, Egyptian Blue e Ochre.',
+    description: 'O sistema da marca: carvão, papel, limão e lavanda.',
     builtIn: true,
     colors: { dark: { ...colors.dark }, light: { ...colors.light } },
     typography: {

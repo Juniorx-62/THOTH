@@ -3,510 +3,680 @@
     "x": 52,
     "y": 72,
     "width": 537,
-    "height": 302
+    "height": 302,
+    "pageW": 640,
+    "pageH": 400
   },
   "ai-editor": {
     "x": 32,
     "y": 51,
     "width": 576,
-    "height": 324
+    "height": 324,
+    "pageW": 640,
+    "pageH": 400
   },
   "alert": {
     "x": 4,
     "y": 37,
     "width": 631,
-    "height": 355
+    "height": 355,
+    "pageW": 640,
+    "pageH": 400
   },
   "aurora": {
     "x": 4,
     "y": 32,
     "width": 952,
-    "height": 536
+    "height": 536,
+    "pageW": 960,
+    "pageH": 600
   },
   "avatar": {
     "x": 130,
     "y": 107,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "badge": {
     "x": 105,
     "y": 93,
     "width": 429,
-    "height": 242
+    "height": 242,
+    "pageW": 640,
+    "pageH": 400
   },
   "banners": {
     "x": 4,
     "y": 32,
     "width": 952,
-    "height": 536
+    "height": 536,
+    "pageW": 960,
+    "pageH": 600
   },
   "breadcrumb": {
     "x": 130,
     "y": 99,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "button": {
     "x": 90,
     "y": 85,
     "width": 460,
-    "height": 259
+    "height": 259,
+    "pageW": 640,
+    "pageH": 400
   },
   "carousel": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "carousel-images": {
     "x": 0,
     "y": 38,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "charts": {
     "x": 0,
     "y": 34,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "chat": {
     "x": 0,
     "y": 8,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "choice": {
     "x": 78,
     "y": 96,
     "width": 420,
-    "height": 236
+    "height": 236,
+    "pageW": 640,
+    "pageH": 400
   },
   "choice-cards": {
     "x": 0,
     "y": 38,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "collapsible": {
     "x": 28,
     "y": 50,
     "width": 584,
-    "height": 329
+    "height": 329,
+    "pageW": 640,
+    "pageH": 400
   },
   "combobox": {
     "x": 108,
     "y": 235,
     "width": 1183,
-    "height": 666
+    "height": 666,
+    "pageW": 1400,
+    "pageH": 900
   },
   "command": {
     "x": 345,
     "y": 98,
     "width": 709,
-    "height": 399
+    "height": 399,
+    "pageW": 1400,
+    "pageH": 900
   },
   "confirm": {
     "x": 70,
     "y": 73,
     "width": 500,
-    "height": 281
+    "height": 281,
+    "pageW": 640,
+    "pageH": 400
   },
   "contextmenu": {
     "x": 455,
     "y": 312,
     "width": 491,
-    "height": 276
+    "height": 276,
+    "pageW": 1400,
+    "pageH": 900
   },
   "conversation": {
     "x": 55,
     "y": 65,
     "width": 530,
-    "height": 298
+    "height": 298,
+    "pageW": 640,
+    "pageH": 400
   },
   "copyfield": {
     "x": 0,
     "y": 34,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "coverflow": {
     "x": 79,
     "y": 81,
     "width": 801,
-    "height": 451
+    "height": 451,
+    "pageW": 960,
+    "pageH": 600
   },
   "datepicker": {
     "x": 334,
     "y": 392,
     "width": 773,
-    "height": 435
+    "height": 435,
+    "pageW": 1400,
+    "pageH": 900
   },
   "daterange": {
     "x": 516,
     "y": 392,
     "width": 828,
-    "height": 466
+    "height": 466,
+    "pageW": 1400,
+    "pageH": 900
   },
   "dialog": {
     "x": 445,
     "y": 307,
     "width": 510,
-    "height": 287
+    "height": 287,
+    "pageW": 1400,
+    "pageH": 900
   },
   "dirty": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "dropzone": {
     "x": 82,
     "y": 74,
     "width": 476,
-    "height": 268
+    "height": 268,
+    "pageW": 640,
+    "pageH": 400
   },
   "empty": {
     "x": 16,
     "y": 43,
     "width": 608,
-    "height": 342
+    "height": 342,
+    "pageW": 640,
+    "pageH": 400
   },
   "flip-card": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "flip-words": {
     "x": 0,
     "y": 33,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "form": {
     "x": 229,
     "y": 185,
     "width": 942,
-    "height": 530
+    "height": 530,
+    "pageW": 1400,
+    "pageH": 900
   },
   "gallery": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "halftone": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "hero": {
     "x": 4,
     "y": 32,
     "width": 952,
-    "height": 536
+    "height": 536,
+    "pageW": 960,
+    "pageH": 600
   },
   "input": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "logo-loader": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "magnetic": {
     "x": 130,
     "y": 107,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "marquee": {
     "x": 0,
     "y": 34,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "marquee3d": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "menu": {
     "x": 489,
     "y": 403,
     "width": 517,
-    "height": 291
+    "height": 291,
+    "pageW": 1400,
+    "pageH": 900
   },
   "money": {
     "x": 82,
     "y": 81,
     "width": 476,
-    "height": 268
+    "height": 268,
+    "pageW": 640,
+    "pageH": 400
   },
   "morph-icons": {
     "x": 98,
     "y": 89,
     "width": 444,
-    "height": 250
+    "height": 250,
+    "pageW": 640,
+    "pageH": 400
   },
   "number": {
     "x": 130,
     "y": 107,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "orbit": {
     "x": 32,
     "y": 52,
     "width": 576,
-    "height": 324
+    "height": 324,
+    "pageW": 640,
+    "pageH": 400
   },
   "otp": {
     "x": 78,
     "y": 70,
     "width": 484,
-    "height": 272
+    "height": 272,
+    "pageW": 640,
+    "pageH": 400
   },
   "palette": {
     "x": 48,
     "y": 53,
     "width": 544,
-    "height": 306
+    "height": 306,
+    "pageW": 640,
+    "pageH": 400
   },
   "password": {
     "x": 236,
     "y": 189,
     "width": 928,
-    "height": 522
+    "height": 522,
+    "pageW": 1400,
+    "pageH": 900
   },
   "people": {
     "x": 76,
     "y": 69,
     "width": 487,
-    "height": 274
+    "height": 274,
+    "pageW": 640,
+    "pageH": 400
   },
   "phone": {
     "x": 112,
     "y": 89,
     "width": 416,
-    "height": 234
+    "height": 234,
+    "pageW": 640,
+    "pageH": 400
   },
   "popover": {
     "x": 371,
     "y": 403,
     "width": 679,
-    "height": 382
+    "height": 382,
+    "pageW": 1400,
+    "pageH": 900
   },
   "progress": {
     "x": 82,
     "y": 80,
     "width": 476,
-    "height": 268
+    "height": 268,
+    "pageW": 640,
+    "pageH": 400
   },
   "result": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "retro-grid": {
     "x": 4,
     "y": 32,
     "width": 952,
-    "height": 536
+    "height": 536,
+    "pageW": 960,
+    "pageH": 600
   },
   "reveal": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "ring3d": {
     "x": 135,
     "y": 121,
     "width": 690,
-    "height": 388
+    "height": 388,
+    "pageW": 960,
+    "pageH": 600
   },
   "segmented": {
     "x": 130,
     "y": 107,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "select": {
     "x": 130,
     "y": 99,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "sheet": {
     "x": 0,
     "y": 56,
     "width": 1400,
-    "height": 788
+    "height": 788,
+    "pageW": 1400,
+    "pageH": 900
   },
   "sheet-mobile": {
     "x": 130,
     "y": 106,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "sidebar": {
     "x": 11,
     "y": 40,
     "width": 619,
-    "height": 348
+    "height": 348,
+    "pageW": 640,
+    "pageH": 400
   },
   "skeleton": {
     "x": 0,
     "y": 34,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "slider": {
     "x": 112,
     "y": 97,
     "width": 416,
-    "height": 234
+    "height": 234,
+    "pageW": 640,
+    "pageH": 400
   },
   "sphere": {
     "x": 0,
     "y": 42,
     "width": 637,
-    "height": 358
+    "height": 358,
+    "pageW": 640,
+    "pageH": 400
   },
   "stats": {
     "x": 4,
     "y": 32,
     "width": 952,
-    "height": 536
+    "height": 536,
+    "pageW": 960,
+    "pageH": 600
   },
   "stepper": {
-    "x": 432,
-    "y": 291,
-    "width": 576,
-    "height": 324
+    "x": 392,
+    "y": 277,
+    "width": 616,
+    "height": 347,
+    "pageW": 1400,
+    "pageH": 900
   },
   "sync": {
     "x": 62,
     "y": 69,
     "width": 516,
-    "height": 290
+    "height": 290,
+    "pageW": 640,
+    "pageH": 400
   },
   "table": {
     "x": 4,
     "y": 32,
     "width": 952,
-    "height": 536
+    "height": 536,
+    "pageW": 960,
+    "pageH": 600
   },
   "table-stack": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "tabs": {
     "x": 72,
     "y": 73,
     "width": 496,
-    "height": 279
+    "height": 279,
+    "pageW": 640,
+    "pageH": 400
   },
   "tabs-many": {
     "x": 0,
     "y": 33,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "text-effect": {
     "x": 170,
     "y": 81,
     "width": 470,
-    "height": 265
+    "height": 265,
+    "pageW": 640,
+    "pageH": 400
   },
   "text-shimmer": {
     "x": 130,
     "y": 105,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "tilt": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "timeline": {
     "x": 0,
     "y": 40,
     "width": 640,
-    "height": 360
+    "height": 360,
+    "pageW": 640,
+    "pageH": 400
   },
   "toast": {
     "x": 85,
     "y": 82,
     "width": 471,
-    "height": 265
+    "height": 265,
+    "pageW": 640,
+    "pageH": 400
   },
   "toggle": {
     "x": 130,
     "y": 107,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "tooltip": {
     "x": 130,
     "y": 107,
     "width": 380,
-    "height": 214
+    "height": 214,
+    "pageW": 640,
+    "pageH": 400
   },
   "tour": {
     "x": 32,
     "y": 52,
     "width": 576,
-    "height": 324
+    "height": 324,
+    "pageW": 640,
+    "pageH": 400
   },
   "tpl-checkout": {
     "x": 0,
     "y": 56,
     "width": 1400,
-    "height": 788
+    "height": 788,
+    "pageW": 1400,
+    "pageH": 900
   },
   "tpl-dashboard": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "tpl-login": {
     "x": 0,
     "y": 60,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "tpl-pricing": {
     "x": 0,
     "y": 79,
     "width": 1400,
-    "height": 788
+    "height": 788,
+    "pageW": 1400,
+    "pageH": 900
   },
   "video": {
     "x": 0,
     "y": 30,
     "width": 960,
-    "height": 540
+    "height": 540,
+    "pageW": 960,
+    "pageH": 600
   },
   "wait-long": {
     "x": 33,
     "y": 52,
     "width": 574,
-    "height": 323
+    "height": 323,
+    "pageW": 640,
+    "pageH": 400
   }
 }

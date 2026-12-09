@@ -107,6 +107,12 @@ function frame(pageW, pageH, aspect, minW, pad) {
       ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(cs[`border${side}Width`]) > 0) ||
       cs.boxShadow !== 'none'
     if (painted) add(rect)
+    // ::before / ::after are not in querySelectorAll (the stepper's numbered circles are ::before): count the host box when they paint.
+    else if (['::before', '::after'].some((pe) => {
+      const ps = getComputedStyle(el, pe)
+      return ps.content !== 'none' && ps.content !== 'normal' && ps.display !== 'none' &&
+        (!/^(transparent|rgba\(0, 0, 0, 0\))$/.test(ps.backgroundColor) || parseFloat(ps.borderTopWidth) > 0 || ps.content.replace(/["']/g, '').trim() !== '')
+    })) add(rect)
     for (const node of el.childNodes) {
       if (node.nodeType !== 3 || !node.textContent.trim()) continue
       range.selectNodeContents(node)
@@ -206,7 +212,8 @@ try {
       // The output is clip × deviceScaleFactor × scale: OUT_W wide for every clip.
       const { data } = await page.call('Page.captureScreenshot', { format: 'webp', quality: QUALITY, clip: { ...clip, scale: OUT_W / (clip.width * 2) } })
       writeFileSync(join(out, `${item.id}-${theme}.webp`), Buffer.from(data, 'base64'))
-      if (theme === 'dark') frames[item.id] = clip
+      // The page size goes with the frame: the live poster has to lay the demo out at the same width.
+      if (theme === 'dark') frames[item.id] = { ...clip, pageW: w, pageH: h }
       await page.close()
     }
     done++

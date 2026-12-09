@@ -213,6 +213,16 @@ export const KitCard = memo(function KitCard({ item, hidden, tech }: { item: Kit
 
 /** Size of the demo page the thumbnails are shot on (scripts/kit-thumbs.mjs). */
 const pageSize = (item: KitItem) => (item.wide ? { w: 960, h: 600 } : { w: 640, h: 400 })
+type Frame = { x: number; y: number; width: number; height: number; pageW?: number; pageH?: number }
+const framed = thumbFrames as Record<string, Frame>
+/**
+ * Page the live poster lays the demo out on: the size the thumbnail was shot at
+ * (some demos need a taller page). Another width would move the demo out of the framed area.
+ */
+const posterPage = (item: KitItem) => {
+  const f = framed[item.id]
+  return f?.pageW && f.pageH ? { w: f.pageW, h: f.pageH } : pageSize(item)
+}
 /** Card width the thumbnails' dot grid is drawn for (CARD_W in the script). */
 const THUMB_CARD_W = 340
 
@@ -254,15 +264,13 @@ export function LivePoster({ item, theme, replay, interactive }: { item: KitItem
 
   // Built once per demo; the theme of the moment is painted on load and on every switch.
   const doc = useMemo(
-    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: pageSize(item).h }) : ''),
+    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: posterPage(item).h }) : ''),
     [item, detail],
   )
 
-  const page = pageSize(item)
-  const area = useMemo(
-    () => (thumbFrames as Record<string, { x: number; y: number; width: number; height: number }>)[item.id] ?? { x: 0, y: 0, width: page.w, height: page.h },
-    [item.id, page.w, page.h],
-  )
+  const frame = framed[item.id]
+  const page = posterPage(item)
+  const area = useMemo(() => frame ?? { x: 0, y: 0, width: page.w, height: page.h }, [frame, page.w, page.h])
 
   useLayoutEffect(() => {
     const el = box.current

@@ -81,15 +81,14 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
 
   const timeline = def.trigger === 'timeline'
   const motionAllowed = !reduced || optedIn
-  const play = () => {
-    setOptedIn(true)
-    setPlaying(true)
-  }
   const restart = () => {
     setOptedIn(true)
     setPlaying(true)
     setIteration((i) => i + 1)
   }
+  // The first Play under reduced motion starts a new run: resuming the parked one, which began
+  // with motion off, left the piece invisible for its whole duration and then made it pop in.
+  const play = () => (motionAllowed ? setPlaying(true) : restart())
 
   useHotkeys({ ' ': () => (playing ? setPlaying(false) : play()), r: restart }, { enabled: timeline })
 

@@ -19,6 +19,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Holofote:** a luz começa a acender os cartões a até 64 px de distância da grade.
 - **Interruptor com mola:** tamanho de interface (28 × 48 px); na cena, o item principal não é mais um cartão dentro da lista.
 - **Indicador de carregamento:** a prévia mostra o indicador num cartão de carregamento, em vez de um ponto solto.
+- **Cartões do Orthos UI que se mexem:** a versão ao vivo era montada numa página menor que a da miniatura e saía deslocada; em Etapas, o primeiro passo ficava cortado. Agora usa o mesmo tamanho de página da miniatura, nas 16 peças que precisam de página maior.
+- **Reproduzir com movimento reduzido:** o primeiro clique deixava a peça invisível parada pelo tempo da animação e depois a fazia surgir de uma vez. Agora começa uma rodada nova, com o movimento inteiro.
 - **Peças pequenas nas prévias:** o Avatar aparece numa linha de perfil, o Anel de progresso num cartão de envio de fotos, o Controle de volume num player e o Cartão flutuante numa nota de revisão. Texto com eco e Texto em profundidade usam palavras maiores (até 72 px).
 
 ### Melhorado

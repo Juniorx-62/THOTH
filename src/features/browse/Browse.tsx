@@ -10,12 +10,13 @@ import type { BrowseFacet, BrowseNoun, BrowseOption, BrowseParams, BrowseState }
 /*
  * The filtering interface shared by the list pages. Same anatomy everywhere:
  *
- *   search · favourites · (page controls) ·· Filtros (phones)
- *   ┌ facets ┐  12 de 82 componentes · [Campos ×] · Limpar filtros
- *   │ …      │  ┌ result ┐ ┌ result ┐ ┌ result ┐
+ *   search · favourites · (page controls) ·· Filtros
+ *   Todas · THOTH · Orthos UI            (main facet as chips)
+ *   12 de 82 componentes · [Campos ×] · Limpar filtros
+ *   ┌ result ┐ ┌ result ┐ ┌ result ┐
  *
- * From xl up the facets sit in a column beside the results; below it, the
- * main facet is a row of chips and every facet lives in a sheet ("Filtros").
+ * At every width the main facet is a row of chips above the results and every
+ * facet lives in a sheet ("Filtros"), so the grid keeps the whole width.
  * Results that leave the list are kept, hidden: bringing them back costs
  * almost nothing, so filters can be switched back and forth without
  * rebuilding live previews.
@@ -89,13 +90,13 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
   const focusSearch = () => inputRef.current?.focus({ preventScroll: true })
 
   return (
-    <div className="grid grid-cols-1 gap-x-8 xl:grid-cols-[14rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-1">
       <BackToTop />
       {/* Toolbar first in reading order: the search is what most people reach for. */}
       <div
         ref={toolbarRef}
         data-stuck={stuck || undefined}
-        className="sticky top-(--layout-header) z-20 -mx-4 flex items-center gap-2 border-b border-transparent bg-background px-4 py-3 transition-[border-color] duration-200 data-stuck:border-border sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 xl:col-start-2 xl:row-start-1 xl:mx-0 xl:px-0"
+        className="sticky top-(--layout-header) z-20 -mx-4 flex items-center gap-2 border-b border-transparent bg-background px-4 py-3 transition-[border-color] duration-200 data-stuck:border-border sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
       >
         <Input
           ref={inputRef}
@@ -149,7 +150,6 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
         {toolbarEnd && <div className="hidden items-center gap-2 sm:flex">{toolbarEnd}</div>}
         <Button
           variant="secondary"
-          className="xl:hidden"
           aria-haspopup="dialog"
           aria-expanded={sheetOpen}
           onClick={() => setSheetOpen(true)}
@@ -165,16 +165,7 @@ export function Browse<T>({ browse, renderItem, layout = 'grid', searchLabel, lo
         </Button>
       </div>
 
-      {/* Scrolls on its own when taller than the window, with no bar: the edge that still has
-          options past it fades out. At either end the wheel goes on to the page. */}
-      <aside
-        aria-label="Filtros"
-        className="hidden xl:sticky xl:top-[calc(var(--layout-header)+0.75rem)] xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:-mx-1 xl:block xl:max-h-[calc(100dvh-var(--layout-header)-1.5rem)] xl:self-start xl:overflow-y-auto xl:px-1 xl:pt-3 xl:pb-4 xl:scrollbar-none xl:scroll-fade-y"
-      >
-        <FacetPanel browse={browse} hrefFor={hrefFor} loading={loading} heading="h2" />
-      </aside>
-
-      <section ref={resultsRef} aria-labelledby={headingId} className="min-w-0 xl:col-start-2 xl:row-start-2">
+      <section ref={resultsRef} aria-labelledby={headingId} className="min-w-0">
         <h2 id={headingId} className="sr-only">
           Resultados
         </h2>
@@ -312,10 +303,10 @@ function MultipleFacet<T>({ facet, browse, heading: H }: { facet: BrowseFacet<T>
   if (offered.length === 0) return null
   return (
     <section aria-labelledby={id}>
-      <H id={id} className="inscription mb-2 px-2.5 text-fg-subtle xl:px-1">
+      <H id={id} className="inscription mb-2 px-2.5 text-fg-subtle">
         {facet.label}
       </H>
-      <div className="flex flex-wrap gap-1.5 px-1 xl:px-0">
+      <div className="flex flex-wrap gap-1.5 px-1">
         {visible.map((o) => {
           const on = chosen.includes(o.id)
           return (
@@ -378,7 +369,7 @@ function PrimaryChips<T>({ facet, browse, hrefFor, loading }: { facet: BrowseFac
     )
   }
   return (
-    <nav ref={navRef} aria-label={facet.label} className="-mx-4 mb-3 overflow-x-auto scrollbar-none scroll-fade-x sm:-mx-6 lg:-mx-8 xl:hidden">
+    <nav ref={navRef} aria-label={facet.label} className="-mx-4 mb-3 overflow-x-auto scrollbar-none scroll-fade-x sm:-mx-6 lg:-mx-8">
       {/* The visible edge that still has chips past it fades out; the end padding keeps the last chip clear of the fade. */}
       <ul className="flex w-max gap-1 px-4 pr-10 sm:px-6 sm:pr-12 lg:px-8 lg:pr-14">
         <li>{chip(null)}</li>

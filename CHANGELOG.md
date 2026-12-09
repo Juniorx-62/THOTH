@@ -21,6 +21,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Indicador de carregamento:** a prévia mostra o indicador num cartão de carregamento, em vez de um ponto solto.
 
 ### Melhorado
+- **Filtros das galerias:** voltam ao formato de abas e botão "Filtros" em todas as larguras. A coluna lateral saiu, e a grade de peças usa a largura inteira. As abas trocam a escolha principal (biblioteca, categoria) e o botão abre todos os filtros.
 - **Progresso da rolagem:** virou um leitor de artigo, com título, tempo de leitura, porcentagem, minutos restantes e texto de verdade. A versão HTML acompanha.
 
 ## 2026-12-08

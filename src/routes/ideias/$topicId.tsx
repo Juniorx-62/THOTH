@@ -4,7 +4,8 @@ import { Alert02Icon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons'
 import { getIdeaTopic, ideaTopics } from '~/catalog/ideas'
 import { ItemPager } from '~/components/app/ItemPager'
 import { Page, PageHeader, SectionHeader } from '~/components/app/PageHeader'
-import { Badge } from '~/components/ui'
+import { ChoiceGuide } from '~/features/ideas/ChoiceGuide'
+import { PiecePreview } from '~/features/ideas/PiecePreview'
 import { ideaPiece, KIND_LABEL } from '~/features/ideas/pieces'
 import { ideaTopicHead } from '~/features/seo/page-heads'
 
@@ -28,40 +29,40 @@ function IdeaTopicPage() {
   return (
     <Page>
       <PageHeader title={`Ideias para ${topic.title}`} description={topic.question} />
-      <p className="mb-8 max-w-3xl rounded-xl border border-primary/30 bg-primary/8 px-4 py-3 text-sm text-fg">
-        <strong className="font-medium">Como escolher: </strong>
-        {topic.criterion}
-      </p>
+      <ChoiceGuide criterion={topic.criterion} />
 
-      <section aria-labelledby="ideias-variacoes" className="mb-10">
-        <SectionHeader id="ideias-variacoes" title="Jeitos de resolver" />
-        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3">
-          {topic.variations.map((v) => {
+      <section aria-labelledby="ideias-variacoes" className="mb-12">
+        <div className="mb-5 flex flex-col gap-1">
+          <h2 id="ideias-variacoes" className="font-display text-xl text-fg">
+            {topic.variations.length} jeitos de resolver
+          </h2>
+          <p className="text-sm text-fg-muted">Cada um diz quando é a escolha certa. Abra para ver ao vivo e copiar o código.</p>
+        </div>
+        <ul className="m-0 grid list-none gap-x-5 gap-y-8 p-0 sm:grid-cols-2 xl:grid-cols-3">
+          {topic.variations.map((v, i) => {
             const p = ideaPiece(v.kind, v.id)
             return (
               <li key={`${v.kind}:${v.id}`}>
-                <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-ring">
-                  {p.image ? (
-                    <img src={p.image} alt="" width={1200} height={630} loading="lazy" decoding="async" className="aspect-[1200/630] w-full border-b border-border object-cover" />
-                  ) : (
-                    <div aria-hidden className="aspect-[1200/630] w-full border-b border-border bg-construction" />
-                  )}
-                  <div className="flex flex-1 flex-col gap-2 p-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-medium text-fg">
-                        <Link to={p.href as never} className="outline-none after:absolute after:inset-0">
-                          {p.name}
-                        </Link>
-                      </h3>
-                      <Badge tone="outline">{KIND_LABEL[v.kind]}</Badge>
-                    </div>
-                    <p className="text-sm text-fg-muted">
-                      <span className="font-medium text-fg">Use quando: </span>
+                <article className="group relative flex h-full flex-col gap-3">
+                  <PiecePreview
+                    src={p.image}
+                    eager={i < 3}
+                    className="rounded-lg border border-border transition-colors group-hover:border-border-strong group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-ring"
+                  />
+                  <div className="flex flex-col gap-1.5">
+                    <p className="text-xs text-fg-subtle">{KIND_LABEL[v.kind]}</p>
+                    <h3 className="text-base font-medium text-fg">
+                      <Link to={p.href as never} className="outline-none after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
+                        {p.name}
+                      </Link>
+                    </h3>
+                    <p className="text-sm text-fg-muted text-pretty">
+                      <span className="sr-only">Use quando: </span>
                       {v.when}
                     </p>
                     {v.avoid && (
-                      <p className="text-sm text-fg-muted">
-                        <span className="font-medium text-fg">Evite quando: </span>
+                      <p className="mt-1 border-t border-border pt-2 text-sm text-fg-subtle text-pretty">
+                        <span className="font-medium text-fg-muted">Evite: </span>
                         {v.avoid}
                       </p>
                     )}

@@ -134,24 +134,34 @@ writeFileSync(join(root, 'src/features/seo/og-images.json'), `${JSON.stringify(m
 if (missing.length) console.log(`\nSem imagem (a prévia não montou ou não tem miniatura): ${missing.join(', ')}`)
 console.log(`\nPronto. Lista em src/features/seo/og-images.json`)
 
-/** A página que recebe cada peça por `window.fill`: carrega a fonte e o logo uma vez só. */
+/**
+ * A página que recebe cada peça por `window.fill`: carrega a fonte e o logo uma vez só.
+ *
+ * Duas colunas fixas: o texto (0 a 560 px) e o palco da prévia (560 a 1200 px). A prévia fica
+ * sempre dentro da caixa de 560 × 420 no centro do palco (x 600 a 1160, y 105 a 525), para que
+ * a tela de Ideias possa recortar só o palco, em 4:3 (x 560 a 1200, y 75 a 555), sem repetir
+ * o nome que já está no cartão (STAGE em src/features/ideas/PiecePreview.tsx).
+ * Só cores da identidade: carvão, limão no tipo da peça e o losango lavanda do logo.
+ */
 function SHELL() {
+  const c = colors.dark
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
 @font-face { font-family: Geist; src: url(${file('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { font-family: Geist, system-ui, sans-serif; color: ${colors.dark.fg}; background: ${colors.dark.background};
-  background-image: radial-gradient(rgb(237 235 229 / .07) 1px, transparent 1.5px), radial-gradient(60% 70% at 85% 10%, rgb(91 127 245 / .2), transparent 70%);
-  background-size: 24px 24px, 100% 100%; display: grid; grid-template-columns: 470px 1fr; gap: 40px; padding: 60px 56px 60px 64px; }
-.text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-.logo svg { height: 38px; width: auto; display: block; }
-.kind { font-size: 22px; font-weight: 520; color: #8F9CF5; letter-spacing: .01em; }
-h1 { margin-top: 14px; font-size: 58px; line-height: 1.04; font-weight: 640; letter-spacing: -0.035em; text-wrap: balance;
+body { font-family: Geist, system-ui, sans-serif; color: ${c.fg}; background: ${c.background}; display: grid; grid-template-columns: 560px 640px; }
+.text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 60px 48px 58px 64px; }
+.logo svg { height: 36px; width: auto; display: block; }
+.kind { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 560; color: ${c.primary}; letter-spacing: .01em; }
+.kind::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: ${c.primary}; }
+h1 { margin-top: 18px; font-size: 60px; line-height: 1.02; font-weight: 660; letter-spacing: -0.04em; text-wrap: balance;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.term { margin-top: 16px; font-size: 26px; color: #A9A69D; }
-.url { font-size: 19px; color: #A9A69D; letter-spacing: .01em; overflow-wrap: anywhere; }
-.shot { align-self: center; width: 100%; max-height: 470px; border-radius: 18px; overflow: hidden; background: #17171A;
-  border: 1px solid rgb(237 235 229 / .14); box-shadow: 0 22px 48px rgb(0 0 0 / .5); }
+.term { margin-top: 16px; font-size: 25px; color: ${c['fg-subtle']}; }
+.url { font-size: 18px; color: ${c['fg-subtle']}; letter-spacing: .01em; overflow-wrap: anywhere; }
+.stage { position: relative; background-color: ${c.surface}; border-left: 1px solid ${c.border};
+  background-image: radial-gradient(rgb(246 246 240 / .07) 1px, transparent 1.5px); background-size: 20px 20px; background-position: 10px 10px; }
+.box { position: absolute; left: 40px; top: 105px; width: 560px; height: 420px; display: flex; align-items: center; justify-content: center; }
+.shot { border-radius: 14px; overflow: hidden; background: ${c.background}; border: 1px solid rgb(246 246 240 / .16); box-shadow: 0 24px 48px rgb(0 0 0 / .45); }
 .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style></head><body>
 <div class="text">
@@ -159,7 +169,7 @@ h1 { margin-top: 14px; font-size: 58px; line-height: 1.04; font-weight: 640; let
   <div><div class="kind"></div><h1></h1><div class="term" lang="en"></div></div>
   <div class="url"></div>
 </div>
-<div class="shot"><img alt=""></div>
+<div class="stage"><div class="box"><div class="shot"><img alt=""></div></div></div>
 <script>
 window.fill = async (d) => {
   document.querySelector('.kind').textContent = d.label
@@ -170,9 +180,12 @@ window.fill = async (d) => {
   img.style.objectPosition = d.fit === 'top' ? 'top center' : 'center'
   img.src = d.img
   await img.decode().catch(() => {})
-  // A moldura segue a proporção da prévia (entre 1:1 e 2:1): nada é cortado nas laterais.
+  // A moldura segue a proporção da prévia (entre 1:1 e 2:1) e cabe inteira na caixa de 560 × 420.
   const ratio = Math.min(2, Math.max(1, img.naturalWidth / img.naturalHeight || 1.5))
-  document.querySelector('.shot').style.aspectRatio = String(ratio)
+  const shot = document.querySelector('.shot')
+  const w = ratio >= 560 / 420 ? 560 : Math.round(420 * ratio)
+  shot.style.width = w + 'px'
+  shot.style.height = Math.round(w / ratio) + 'px'
   await document.fonts.ready
   return true
 }

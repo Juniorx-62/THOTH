@@ -8,6 +8,11 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Tela cheia:** Chamados, Entrada, Páginas de erro e Documentação tinham altura fixa e paravam no meio da janela; agora vão até o fim. Os 27 modelos com moldura foram conferidos em 1920, 1366 e 1024 px.
 - **Menu Visão no celular:** não passa mais da borda da tela; as dicas de cada simulação ficaram curtas.
 
+### Novidades, Ideias para… e prévias das peças redesenhadas
+- **Novidades:** linha do tempo por mês e por dia, com a data numa coluna que acompanha a rolagem; a chegada mais recente aparece com a prévia de cada peça e as anteriores, uma linha por peça (em duas colunas nas telas largas; lotes grandes abrem com "Ver todas"). Filtro por tipo com contagem (`/novidades?tipo=component`, também sem JavaScript), total do catálogo e data da última chegada no topo, e índice de meses ao lado em telas largas.
+- **Ideias para…:** o índice mostra, em cada tópico, um mosaico com três peças que o resolvem. Na página do tópico, "Como escolher" deixa a caixa amarelada e vira uma regra por linha, marcada por um traço fino; os cartões perdem a moldura e o fundo, a prévia recorta só a peça (sem repetir o nome do cartão) e "Evite" fica separado e mais discreto.
+- **Prévias das peças (`npm run og:pieces`):** o brilho azul no canto superior direito era `rgb(91 127 245)`, o azul egípcio da primeira identidade, copiado de `og-image.mjs` e nunca migrado por não vir dos tokens. O template novo tem duas colunas fixas (texto e palco da prévia em carvão com grade de pontos), o tipo da peça em limão e o losango lavanda do logo; nada de azul nem degradê. As 369 imagens e a imagem geral do site (`og-image.mjs`) foram regeneradas. `PiecePreview` recorta o palco em 4:3 nas Ideias e nas Novidades.
+
 ### Calendário do mês ocupa a tela inteira
 - **Semanas esticam:** a partir de 672 px de largura, a grade do mês divide entre as semanas a altura que sobra, então em tela cheia vai até o fim da janela (antes parava na metade). No celular as linhas mantêm a altura mínima. HTML estático recapturado.
 

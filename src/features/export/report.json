@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T20:01:01.092Z",
+ "generatedAt": "2026-12-09T21:05:23.234Z",
  "environment": {
   "node": "v24.16.0",
   "chrome": "Chrome/157.0.8103.81",
@@ -3495,8 +3495,8 @@
      }
     },
     "issues": [],
-    "hash": "1980de7f112144",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "080a30b1840032",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -3531,6 +3531,7 @@
   "component:dialog": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -3545,7 +3546,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "147 classes"
+      "detail": "148 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3574,9 +3575,8 @@
      }
     },
     "issues": [],
-    "hash": "0e8154cc191776",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "05c3ba9408e14f",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -3611,6 +3611,7 @@
   "component:confirm": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -3625,7 +3626,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "158 classes"
+      "detail": "159 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3654,9 +3655,8 @@
      }
     },
     "issues": [],
-    "hash": "1906b0fe11ad32",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1dee1ccba21db9",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -3691,6 +3691,7 @@
   "component:drawer": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -3705,7 +3706,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "94 classes"
+      "detail": "95 classes"
      },
      "typecheck": {
       "ok": true,
@@ -3734,9 +3735,8 @@
      }
     },
     "issues": [],
-    "hash": "1050e129e75be1",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1ddc27d82850e0",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -3851,6 +3851,7 @@
   "component:popover": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -3894,9 +3895,8 @@
      }
     },
     "issues": [],
-    "hash": "0768548fe8c2c0",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "01ed2a9c35549f",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -4171,6 +4171,7 @@
   "component:command-palette": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -4214,9 +4215,8 @@
      }
     },
     "issues": [],
-    "hash": "0c609ca309af7c",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1a590b328198c2",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -7866,7 +7866,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "263 classes"
+      "detail": "264 classes"
      },
      "typecheck": {
       "ok": true,
@@ -7895,8 +7895,8 @@
      }
     },
     "issues": [],
-    "hash": "059d8edd4b1d15",
-    "validatedAt": "2026-12-08T16:36:48.263Z"
+    "hash": "0e8f8f7a4aa7e9",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -25887,8 +25887,8 @@
      }
     },
     "issues": [],
-    "hash": "169abc45e38540",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "005ea1550b190d",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -26687,8 +26687,8 @@
      }
     },
     "issues": [],
-    "hash": "0b0aed3f06a4b1",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "0da1b88bb91024",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -28287,8 +28287,8 @@
      }
     },
     "issues": [],
-    "hash": "0ae6852434c764",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "1b91e42c1e8642",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -28527,8 +28527,8 @@
      }
     },
     "issues": [],
-    "hash": "0d78f3da4ded7a",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "1b94af70c6e92e",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -28927,8 +28927,8 @@
      }
     },
     "issues": [],
-    "hash": "05fdacb8b32d42",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "0f3144899153a1",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29327,8 +29327,8 @@
      }
     },
     "issues": [],
-    "hash": "15c3c1dcbb0d35",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "162599df32dd4c",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29407,8 +29407,8 @@
      }
     },
     "issues": [],
-    "hash": "03a82873860cb2",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "083ba5a5a4e39d",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29647,8 +29647,8 @@
      }
     },
     "issues": [],
-    "hash": "1556da46eb439c",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "003d8737ef3e8c",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29727,8 +29727,8 @@
      }
     },
     "issues": [],
-    "hash": "0cd70ee754ef70",
-    "validatedAt": "2026-12-08T17:13:14.481Z"
+    "hash": "17442399616c9f",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",
@@ -29807,8 +29807,8 @@
      }
     },
     "issues": [],
-    "hash": "18987a5c10618b",
-    "validatedAt": "2026-12-08T17:13:14.481Z"
+    "hash": "17b9a6709a0042",
+    "validatedAt": "2026-12-09T21:05:23.234Z"
    },
    "html": {
     "status": "pass",

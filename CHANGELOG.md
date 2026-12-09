@@ -4,6 +4,9 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ## 2026-12-09
 
+### Corrigido
+- **Página rolando atrás das janelas:** com uma janela modal aberta (o código expandido, a Janela, a Gaveta modal, a Paleta de comandos), a roda do mouse que chegava ao fim do conteúdo rolava a página de trás. Agora a página fica parada enquanto houver uma janela modal aberta, sem mudar de largura, e volta ao normal quando ela fecha ou some.
+
 ### Tela cheia que acompanha o tamanho da tela
 - **Telas de aplicativo:** em telas grandes, os modelos alargam (até cerca de 1600 px) e o conteúdo vai até o fim da tela. O Painel e o Relatório de análise têm gráficos que crescem com a altura disponível. A Ficha de cliente mostra a atividade recente ao lado do negócio. O Perfil ganha uma coluna Sobre (habilidades e projetos). As Configurações ganham um resumo da conta. As tabelas, o quadro de tarefas e as permissões esticam até embaixo, e o Histórico de pedidos mostra dois pedidos lado a lado.
 - **Formulários curtos** (checkout, formulário em etapas, cancelar assinatura, primeiros passos, agendamento): ficam no centro da tela, também na vertical, e um pouco mais largos em telas grandes.

@@ -62,5 +62,38 @@ export function openDialog(dialog: HTMLDialogElement, show: () => void) {
   } finally {
     for (const el of fields) el.inert = false
   }
+  if (dialog.matches(':modal')) lockPageScroll()
   target.focus({ preventScroll: true })
+}
+
+let saved: { overflow: string; paddingRight: string } | null = null
+let watcher: MutationObserver | null = null
+
+/**
+ * A modal <dialog> makes the page inert but does not stop it scrolling: a wheel or swipe that reaches
+ * the end of the dialog's content would carry on to the page behind it. While any modal is open the
+ * page stays put, and the scrollbar's width becomes padding so the layout does not shift. The lock goes
+ * when no modal is left: it closed (lost `open`) or was removed from the page while open.
+ */
+function lockPageScroll() {
+  const root = document.documentElement
+  if (!saved) {
+    saved = { overflow: root.style.overflow, paddingRight: root.style.paddingRight }
+    const bar = window.innerWidth - root.clientWidth
+    root.style.overflow = 'hidden'
+    if (bar > 0) root.style.paddingRight = `${bar}px`
+  }
+  const release = () => {
+    if (!saved || document.querySelector('dialog:modal')) return
+    root.style.overflow = saved.overflow
+    root.style.paddingRight = saved.paddingRight
+    saved = null
+    watcher?.disconnect()
+    watcher = null
+  }
+  // Watches the page rather than the close event, which the browser may hold back while the tab is hidden.
+  if (!watcher) {
+    watcher = new MutationObserver(release)
+    watcher.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] })
+  }
 }

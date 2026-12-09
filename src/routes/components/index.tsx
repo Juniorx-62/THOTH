@@ -133,7 +133,7 @@ function LibraryPage() {
     <Page>
       <PageHeader
         title="Componentes"
-        description="Botões, campos, tabelas e janelas, em React ou em HTML puro (Orthos UI). Filtre pela tecnologia, abra uma peça e leve o código."
+        description="Botões, campos, tabelas e janelas, do THOTH (React e HTML) e do Orthos UI (HTML puro). Escolha a biblioteca, abra uma peça e leve o código."
         actions={
           <Link to="/playground/$componentId" params={{ componentId: first }} className={buttonClasses('secondary', 'md')}>
             Abrir a Área de testes

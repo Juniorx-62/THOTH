@@ -138,7 +138,9 @@ function compute<T>(config: BrowseConfig<T>, s: FilterState) {
       if (v > 0) score.set(key(item), v)
     }
   }
-  const passes = (f: BrowseFacet<T>, item: T) => s.selection[f.param].every((id) => has(f.of(item), id))
+  // The deferred state may still carry the previous facets (picking a library adds its categories): a facet
+  // it has not seen yet selects nothing.
+  const passes = (f: BrowseFacet<T>, item: T) => (s.selection[f.param] ?? []).every((id) => has(f.of(item), id))
   const matchesQuery = (item: T) => !score || score.has(key(item))
 
   // What the search and the favourites leave; the facets narrow it down.

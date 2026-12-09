@@ -10,6 +10,7 @@ import { catalogIndex, findAnimationMeta, findComponentMeta, findLayoutMeta } fr
 import { getGuide, guides } from '~/catalog/guides'
 import { getIdeaTopic, ideaTopics } from '~/catalog/ideas'
 import { getKitItem, kitItems } from '~/catalog/kit'
+import { OG_VERSION } from './og-version'
 import { breadcrumbLd, clip, collectionLd, pageHead, webAppLd, websiteLd, type Crumb, type PageSeo } from '~/lib/seo'
 import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from '~/lib/site'
 import ogImages from './og-images.json'
@@ -58,7 +59,7 @@ const ogSets = Object.fromEntries(Object.entries(ogImages).map(([kind, ids]) => 
 
 export function pieceImage(kind: PieceKind, id: string, name: string): PageSeo['image'] {
   if (!ogSets[kind].has(id)) return undefined
-  return { url: absoluteUrl(`/og/${kind}/${id}.jpg`), width: 1200, height: 630, alt: `Prévia de ${name}, ${OG_LABEL[kind]}, no ${SITE_NAME}` }
+  return { url: absoluteUrl(`/og/${kind}/${id}.jpg?v=${OG_VERSION}`), width: 1200, height: 630, alt: `Prévia de ${name}, ${OG_LABEL[kind]}, no ${SITE_NAME}` }
 }
 
 function itemHead(section: Crumb, item: Crumb, title: string, description: string, image?: PageSeo['image']) {

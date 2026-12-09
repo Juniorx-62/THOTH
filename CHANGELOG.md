@@ -3,6 +3,11 @@
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
 ## 2026-12-08
+### Troca de biblioteca sem erro e prévias sem cache antigo
+- **Componentes:** clicar em THOTH ou Orthos UI com a galeria aberta derrubava a página ("Algo deu errado"): a lista ainda filtrava com as categorias da biblioteca anterior. Corrigido.
+- **Prévias:** as URLs das imagens de compartilhamento levam `?v=` (`src/features/seo/og-version.ts`), para o navegador não continuar mostrando as prévias antigas, com o brilho azul.
+- **Página inicial:** sai a linha "Primeira vez? / Precisa de referência?" abaixo do botão.
+
 ### Filtros das galerias mais claros e tela cheia completa
 - **Filtros:** "Versão em HTML" saiu das galerias de componentes, animações e modelos de tela (toda peça já sai em React e em HTML). Nos componentes, "Tecnologia" virou **Biblioteca** (THOTH · Orthos UI) e "Grupo" virou **Categoria**, como nas outras galerias. A contagem da biblioteca não mostra mais 0 quando há uma categoria da outra escolhida. Nas animações, "Tecnologia" virou **Feita com** e "Gesto" virou **Interação** ("Automática" agora é "Toca sozinha"). Links antigos continuam abrindo.
 - **Tela cheia:** Chamados, Entrada, Páginas de erro e Documentação tinham altura fixa e paravam no meio da janela; agora vão até o fim. Os 27 modelos com moldura foram conferidos em 1920, 1366 e 1024 px.

@@ -15,9 +15,6 @@ import { Badge, Button, buttonClasses, Kbd, Progress, Switch, useToast } from '~
  * Opening of the home page: what THOTH is, where to start, how much there is, and one working piece built
  * from the library. No badge pill, rotating words, word-by-word title or counting numbers (they read as a generated landing page).
  */
-const quietLink =
-  'inline-flex min-h-6 items-center text-fg-muted underline decoration-border underline-offset-4 transition-colors hover:text-fg hover:decoration-fg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11'
-
 export function HomeHero() {
   const { setPaletteOpen } = useShell()
   // Atalhos para onde as pessoas mais vão: categorias de componentes e o HTML puro.
@@ -50,21 +47,6 @@ export function HomeHero() {
             <Kbd keys="mod+k" className="pointer-coarse:hidden" />
           </button>
         </div>
-        {/* Two quiet ways in, on one line: the first-time path of the guide and the "Ideias para…" section. Muted on purpose: the hero's call to action stays the button above. */}
-        <p className="-mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-subtle">
-          <span>
-            Primeira vez?{' '}
-            <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} hash="g-start" className={quietLink}>
-              Comece pelo guia
-            </Link>
-          </span>
-          <span>
-            Precisa de referência?{' '}
-            <Link to="/ideias" className={quietLink}>
-              Veja ideias para cada tela
-            </Link>
-          </span>
-        </p>
         <nav aria-label="Atalhos por categoria" className="flex flex-col gap-2 pt-2">
           <span className="text-xs text-fg-subtle">Vá direto para</span>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">

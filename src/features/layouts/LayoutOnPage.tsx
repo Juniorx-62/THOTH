@@ -21,6 +21,7 @@ export function LayoutOnPage({
   viewport = 'full',
   theme,
   vars,
+  bare = false,
   className,
 }: {
   Component: ComponentType
@@ -29,6 +30,8 @@ export function LayoutOnPage({
   theme?: PreviewTheme
   /** Tokens de uma marca (cor, fonte, cantos) aplicados só a esta tela. */
   vars?: CSSProperties
+  /** Full screen on the whole width: no edge, corners or shadow. */
+  bare?: boolean
   className?: string
 }) {
   // Same element on every render: React skips the whole screen when only the frame updates.
@@ -39,12 +42,14 @@ export function LayoutOnPage({
       translate="no"
       style={vars}
       className={cn(
-        'mx-auto w-full overflow-clip rounded-lg bg-background font-sans text-fg shadow-lg ring-1 ring-border-strong ring-inset transition-[max-width] duration-300 ease-emphasized',
-        maxWidth[viewport],
+        'relative mx-auto w-full overflow-clip bg-background font-sans text-fg transition-[max-width] duration-300 ease-emphasized',
+        bare ? 'max-w-none' : `rounded-lg shadow-lg ${maxWidth[viewport]}`,
         className,
       )}
     >
       <ScreenTitleLevel value="h2">{screen}</ScreenTitleLevel>
+      {/* The edge sits above the screen: drawn on the box itself (an inset ring), the screen's own background painted over it and only the corners showed. */}
+      {!bare && <span aria-hidden className="pointer-events-none absolute inset-0 z-50 rounded-[inherit] ring-1 ring-border-strong ring-inset" />}
     </div>
   )
 }

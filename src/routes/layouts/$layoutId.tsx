@@ -168,7 +168,8 @@ function LayoutDetail() {
             theme={theme ?? appTheme}
             viewport={viewport ?? 'full'}
             vars={brandVars}
-            className={isFull ? (viewport === 'full' || !viewport ? 'max-w-none min-h-dvh rounded-none ring-0 shadow-none' : 'min-h-dvh') : undefined}
+            bare={isFull && (viewport === 'full' || !viewport)}
+            className={isFull ? 'min-h-dvh' : undefined}
           />
         ) : viewport ? (
           <LayoutFrame Component={def.Component} theme={theme ?? appTheme} viewport={viewport} height={720} vars={brandVars} />

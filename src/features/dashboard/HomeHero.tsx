@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, HtmlFile01Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
+import { HtmlFile01Icon, Search01Icon, SentIcon } from '@hugeicons/core-free-icons'
 import { componentsInCategory } from '~/catalog/components-catalog'
 import { kitItems } from '~/catalog/kit'
 import { findComponentCategory } from '~/catalog/categories'
@@ -15,6 +15,9 @@ import { Badge, Button, buttonClasses, Kbd, Progress, Switch, useToast } from '~
  * Opening of the home page: what THOTH is, where to start, how much there is, and one working piece built
  * from the library. No badge pill, rotating words, word-by-word title or counting numbers (they read as a generated landing page).
  */
+const quietLink =
+  'inline-flex min-h-6 items-center text-fg-muted underline decoration-border underline-offset-4 transition-colors hover:text-fg hover:decoration-fg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11'
+
 export function HomeHero() {
   const { setPaletteOpen } = useShell()
   // Atalhos para onde as pessoas mais vão: categorias de componentes e o HTML puro.
@@ -47,31 +50,20 @@ export function HomeHero() {
             <Kbd keys="mod+k" className="pointer-coarse:hidden" />
           </button>
         </div>
-        {/* Para quem nunca levou uma peça para um projeto (ou monta com uma IA): o caminho de primeira vez do guia. */}
-        <p className="-mt-2 text-sm text-fg-muted">
-          Primeira vez?{' '}
-          <Link
-            to="/guides/$guideId"
-            params={{ guideId: 'use-in-project' }}
-            hash="g-start"
-            className="inline-flex min-h-6 items-center gap-1 font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
-          >
-            Comece aqui
-            <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
-          </Link>
-          <span className="text-fg-subtle"> Do zero, com uma IA ou num projeto que já existe.</span>
-        </p>
-        {/* For whoever has to change a screen and has no reference: the ways to solve it, with the pieces. */}
-        <p className="-mt-4 text-sm text-fg-muted">
-          Sem ideia de como mudar uma tela?{' '}
-          <Link
-            to="/ideias"
-            className="inline-flex min-h-6 items-center gap-1 font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
-          >
-            Ideias para…
-            <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" aria-hidden />
-          </Link>
-          <span className="text-fg-subtle"> Tabela, formulário, avisos, painel e mais.</span>
+        {/* Two quiet ways in, on one line: the first-time path of the guide and the "Ideias para…" section. Muted on purpose: the hero's call to action stays the button above. */}
+        <p className="-mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-subtle">
+          <span>
+            Primeira vez?{' '}
+            <Link to="/guides/$guideId" params={{ guideId: 'use-in-project' }} hash="g-start" className={quietLink}>
+              Comece pelo guia
+            </Link>
+          </span>
+          <span>
+            Precisa de referência?{' '}
+            <Link to="/ideias" className={quietLink}>
+              Veja ideias para cada tela
+            </Link>
+          </span>
         </p>
         <nav aria-label="Atalhos por categoria" className="flex flex-col gap-2 pt-2">
           <span className="text-xs text-fg-subtle">Vá direto para</span>

@@ -86,8 +86,9 @@ export function LayoutFrame({
   return (
     <div
       ref={host}
-      className={cn('relative w-full overflow-hidden', fill && 'h-full', className)}
-      style={fill ? undefined : { aspectRatio: `${width} / ${height}`, maxHeight: height }}
+      className={cn('relative w-full overflow-hidden', fill ? 'h-full' : 'mx-auto rounded-lg shadow-lg', className)}
+      // Never wider than the screen it holds, so the edge drawn below always hugs the screen.
+      style={fill ? undefined : { aspectRatio: `${width} / ${height}`, maxHeight: height, maxWidth: width }}
     >
       <div
         ref={frame}
@@ -96,7 +97,7 @@ export function LayoutFrame({
         inert={!interactive || undefined}
         className={cn(
           'absolute top-0 left-1/2 bg-background font-sans text-fg',
-          fill ? (viewport === 'full' ? '' : 'ring-1 ring-border-strong') : 'rounded-lg shadow-lg ring-1 ring-border-strong ring-inset',
+          fill && viewport !== 'full' && 'ring-1 ring-border-strong',
           interactive ? 'overflow-y-auto' : 'still-preview overflow-hidden',
         )}
         style={{
@@ -109,6 +110,8 @@ export function LayoutFrame({
       >
         {screen}
       </div>
+      {/* The edge sits above the screen: drawn on the screen itself (an inset ring), its own background painted over it and only the corners showed. */}
+      {!fill && <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-lg ring-1 ring-border-strong ring-inset" />}
     </div>
   )
 }

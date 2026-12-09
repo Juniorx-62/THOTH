@@ -263,7 +263,7 @@ function CodeStatus({ state, impl, detailsHref }: { state: ExportState; impl: Ex
     <>
       <ValidationBadge state={state} href={detailsHref} />
       {impl.relation !== 'native' && <RelationBadge value={impl.relation} />}
-      <span className="text-xs text-fg-subtle">{pkgs.length ? `precisa de ${pkgs.length === 1 ? '1 pacote' : `${pkgs.length} pacotes`}` : 'sem instalar nada'}</span>
+      <span className="text-xs text-fg-subtle">{pkgs.length ? `precisa de ${pkgs.length === 1 ? '1 pacote' : `${pkgs.length} pacotes`}` : 'nenhum pacote para instalar'}</span>
       <Popover
         label="Instalação e detalhes"
         side="top"
@@ -271,6 +271,12 @@ function CodeStatus({ state, impl, detailsHref }: { state: ExportState; impl: Ex
         className="w-[min(26rem,calc(100vw-2rem))]"
         content={
           <div className="flex flex-col gap-3 p-3 text-sm">
+            {impl.relation !== 'native' && (
+              <p className="text-xs text-pretty text-fg-muted">
+                <strong className="font-medium text-fg">{RELATION_LABEL[impl.relation]}. </strong>
+                {impl.equivalence ?? RELATION_HELP[impl.relation]}
+              </p>
+            )}
             {impl.install ? (
               <div className="flex flex-col gap-1.5">
                 <span className="text-xs font-medium text-fg">Instale antes</span>
@@ -336,9 +342,10 @@ function CodeView({ state, impl, maxHeight, actions, detailsHref }: { state: Exp
   return (
     <>
       {impl.relation !== 'native' && (
-        <p className="flex items-start gap-2 border-b border-border px-3 py-2 text-xs text-fg-muted">
+        // One line: the whole text is in "Detalhes", in the footer.
+        <p className="flex items-start gap-2 border-b border-border px-3 py-1.5 text-xs text-fg-muted">
           <HugeiconsIcon icon={InformationCircleIcon} className="mt-px size-3.5 shrink-0 text-fg-subtle" aria-hidden />
-          <span>
+          <span className="line-clamp-1">
             <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : impl.relation === 'generated' ? 'Gerado. ' : impl.relation === 'static' ? 'Só estrutura e visual. ' : 'Mesmo componente, montado pelo React. '}</strong>
             {impl.relation === 'generated' || impl.relation === 'static' ? (
               <>{impl.equivalence ?? RELATION_HELP[impl.relation]}</>

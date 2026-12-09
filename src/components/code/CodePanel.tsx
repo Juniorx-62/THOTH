@@ -36,6 +36,12 @@ interface CodePanelProps {
   expandable?: boolean
 }
 
+/**
+ * A file's name in the compact menu: its label ("Como usar"), unless the label only says the
+ * language ("HTML", "CSS"), which next to the version menu read as "HTML / HTML".
+ */
+const menuName = (f: CodeFile) => (f.label && !/^(html|css|javascript|js|typescript|tsx|react)$/i.test(f.label) ? f.label : f.name)
+
 /** Tabbed code viewer with copy, download and wrap toggle. Long lines wrap by default. */
 export function CodePanel(props: CodePanelProps) {
   const { files, expandable, ariaLabel = 'Arquivos de código' } = props
@@ -107,14 +113,14 @@ function PanelBody({
                   className="w-auto! max-w-full shrink-0"
                   value={file.name}
                   onValueChange={setActive}
-                  options={files.map((f) => ({ value: f.name, label: f.label ?? f.name, description: f.path && f.path !== f.name ? f.path : undefined, icon: <HugeiconsIcon icon={FileCodeIcon} aria-hidden /> }))}
+                  options={files.map((f) => ({ value: f.name, label: menuName(f), description: f.path && f.path !== f.name ? f.path : undefined, icon: <HugeiconsIcon icon={FileCodeIcon} aria-hidden /> }))}
                 />
                 <span className="shrink-0 text-xs text-fg-subtle @max-xl:sr-only">{files.length} arquivos</span>
               </>
             ) : (
               <span className="flex min-w-0 items-center gap-1.5 font-mono text-xs text-fg-muted">
                 <HugeiconsIcon icon={FileCodeIcon} className="size-3.5 shrink-0" aria-hidden />
-                <span className="truncate">{file.label ?? file.name}</span>
+                <span className="truncate">{menuName(file)}</span>
               </span>
             )}
           </div>

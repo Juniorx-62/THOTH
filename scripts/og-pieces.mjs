@@ -137,10 +137,12 @@ console.log(`\nPronto. Lista em src/features/seo/og-images.json`)
 /**
  * A página que recebe cada peça por `window.fill`: carrega a fonte e o logo uma vez só.
  *
- * Duas colunas fixas: o texto (0 a 560 px) e o palco da prévia (560 a 1200 px). A prévia fica
- * sempre dentro da caixa de 560 × 420 no centro do palco (x 600 a 1160, y 105 a 525), para que
- * a tela de Ideias possa recortar só o palco, em 4:3 (x 560 a 1200, y 75 a 555), sem repetir
- * o nome que já está no cartão (STAGE em src/features/ideas/PiecePreview.tsx).
+ * Duas colunas fixas: o texto (0 a 560 px) e o palco da prévia (560 a 1200 px). O que importa fica
+ * longe das bordas, entre x 136 e 1070: o WhatsApp e outros apps mostram a imagem recortada dos
+ * lados (numa proporção perto de 3:2) e cortavam a primeira letra do nome. A prévia fica sempre
+ * dentro da caixa de 480 × 360 (x 590 a 1070, y 135 a 495), para que a tela de Ideias possa
+ * recortar só a prévia, em 4:3 (x 570 a 1090, y 120 a 510), sem repetir o nome que já está no
+ * cartão (STAGE em src/features/ideas/PiecePreview.tsx).
  * Só cores da identidade: carvão, limão no tipo da peça e o losango lavanda do logo.
  */
 function SHELL() {
@@ -150,7 +152,7 @@ function SHELL() {
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
 body { font-family: Geist, system-ui, sans-serif; color: ${c.fg}; background: ${c.background}; display: grid; grid-template-columns: 560px 640px; }
-.text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 60px 48px 58px 64px; }
+.text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 60px 40px 58px 136px; }
 .logo svg { height: 36px; width: auto; display: block; }
 .kind { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 560; color: ${c.primary}; letter-spacing: .01em; }
 .kind::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: ${c.primary}; }
@@ -160,7 +162,7 @@ h1 { margin-top: 18px; font-size: 60px; line-height: 1.02; font-weight: 660; let
 .url { font-size: 18px; color: ${c['fg-subtle']}; letter-spacing: .01em; overflow-wrap: anywhere; }
 .stage { position: relative; background-color: ${c.surface}; border-left: 1px solid ${c.border};
   background-image: radial-gradient(rgb(246 246 240 / .07) 1px, transparent 1.5px); background-size: 20px 20px; background-position: 10px 10px; }
-.box { position: absolute; left: 40px; top: 105px; width: 560px; height: 420px; display: flex; align-items: center; justify-content: center; }
+.box { position: absolute; left: 30px; top: 135px; width: 480px; height: 360px; display: flex; align-items: center; justify-content: center; }
 .shot { border-radius: 14px; overflow: hidden; background: ${c.background}; border: 1px solid rgb(246 246 240 / .16); box-shadow: 0 24px 48px rgb(0 0 0 / .45); }
 .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style></head><body>
@@ -180,10 +182,10 @@ window.fill = async (d) => {
   img.style.objectPosition = d.fit === 'top' ? 'top center' : 'center'
   img.src = d.img
   await img.decode().catch(() => {})
-  // A moldura segue a proporção da prévia (entre 1:1 e 2:1) e cabe inteira na caixa de 560 × 420.
+  // A moldura segue a proporção da prévia (entre 1:1 e 2:1) e cabe inteira na caixa de 480 × 360.
   const ratio = Math.min(2, Math.max(1, img.naturalWidth / img.naturalHeight || 1.5))
   const shot = document.querySelector('.shot')
-  const w = ratio >= 560 / 420 ? 560 : Math.round(420 * ratio)
+  const w = ratio >= 480 / 360 ? 480 : Math.round(360 * ratio)
   shot.style.width = w + 'px'
   shot.style.height = Math.round(w / ratio) + 'px'
   await document.fonts.ready

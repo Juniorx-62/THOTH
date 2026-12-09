@@ -5,7 +5,7 @@ import { cn } from '~/lib/utils'
  * y 75 to 555. scripts/og-pieces.mjs always places the preview inside that area, so a card shows the piece
  * and not the name it already prints beside it. Change both together.
  */
-const STAGE = { x: 560, y: 75, width: 640, height: 480, imageWidth: 1200 }
+const STAGE = { x: 570, y: 120, width: 520, height: 390, imageWidth: 1200 }
 
 export function PiecePreview({ src, className, eager }: { src?: string; className?: string; eager?: boolean }) {
   return (

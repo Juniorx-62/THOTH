@@ -43,7 +43,7 @@ export function DepthText({
 
   return (
     <div ref={box} onPointerMove={move} onPointerLeave={leave} className={`grid place-items-center px-8 py-10 [perspective:900px] ${className}`}>
-      <motion.p style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative m-0 text-4xl font-semibold tracking-tight">
+      <motion.p style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative m-0 text-5xl font-semibold sm:text-7xl tracking-tight">
         {Array.from({ length: layers }, (_, i) => (
           <span
             key={i}

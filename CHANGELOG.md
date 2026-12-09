@@ -19,6 +19,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Holofote:** a luz começa a acender os cartões a até 64 px de distância da grade.
 - **Interruptor com mola:** tamanho de interface (28 × 48 px); na cena, o item principal não é mais um cartão dentro da lista.
 - **Indicador de carregamento:** a prévia mostra o indicador num cartão de carregamento, em vez de um ponto solto.
+- **Peças pequenas nas prévias:** o Avatar aparece numa linha de perfil, o Anel de progresso num cartão de envio de fotos, o Controle de volume num player e o Cartão flutuante numa nota de revisão. Texto com eco e Texto em profundidade usam palavras maiores (até 72 px).
 
 ### Melhorado
 - **Filtros das galerias:** voltam ao formato de abas e botão "Filtros" em todas as larguras. A coluna lateral saiu, e a grade de peças usa a largura inteira. As abas trocam a escolha principal (biblioteca, categoria) e o botão abre todos os filtros.

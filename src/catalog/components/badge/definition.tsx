@@ -156,7 +156,16 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
       )
     }
     const src = image === 'photo' ? photoFor(name) : image === 'broken' ? '/does-not-exist.png' : undefined
-    return <Avatar name={name || 'Sem nome'} src={src} size={size} shape={shape} status={status === 'none' ? undefined : status} />
+    // In a profile row, so the avatar is seen at the size it has in a real screen.
+    return (
+      <div className="flex w-full max-w-xs items-center gap-3 rounded-xl border border-border bg-surface p-4">
+        <Avatar name={name || 'Sem nome'} src={src} size={size} shape={shape} status={status === 'none' ? undefined : status} />
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate text-sm font-semibold text-fg">{name || 'Sem nome'}</span>
+          <span className="truncate text-xs text-fg-subtle">Engenheira de design · Recife</span>
+        </div>
+      </div>
+    )
   },
   usage: (p) =>
     p.stack

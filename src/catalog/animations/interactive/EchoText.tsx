@@ -74,7 +74,7 @@ export function EchoText({
             ref={(el) => {
               refs.current[i] = el
             }}
-            className="absolute text-4xl font-semibold tracking-tight text-primary-emphasis"
+            className="absolute text-5xl font-semibold sm:text-7xl tracking-tight text-primary-emphasis"
             style={{ opacity: 0.6 * Math.pow(0.75, i - 1) }}
           >
             {text}
@@ -85,7 +85,7 @@ export function EchoText({
         ref={(el) => {
           refs.current[0] = el
         }}
-        className="relative text-4xl font-semibold tracking-tight text-fg"
+        className="relative text-5xl font-semibold sm:text-7xl tracking-tight text-fg"
       >
         {text}
       </span>

@@ -26,7 +26,7 @@ ${copies.join('\n')}
   place-items: center;
   max-width: 100%;
   padding: 40px 48px;
-  font: 600 36px/40px system-ui, sans-serif;
+  font: 600 clamp(48px, 9vw, 72px)/1 system-ui, sans-serif;
   letter-spacing: -0.025em;
   user-select: none;
 }

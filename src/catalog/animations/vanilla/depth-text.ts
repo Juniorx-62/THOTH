@@ -31,8 +31,8 @@ ${Array.from({ length: layers }, (_, i) => `    <span class="depth-text__layer" 
 .depth-text__block {
   position: relative;
   margin: 0;
-  font-size: 36px;
-  line-height: 40px;
+  font-size: clamp(48px, 9vw, 72px);
+  line-height: 1;
   font-weight: 600;
   letter-spacing: -0.025em;
   transform: rotateX(10deg) rotateY(-14deg);

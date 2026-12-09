@@ -95,7 +95,10 @@ export const hoverCardDefinition = defineComponent<{ side: 'bottom' | 'top' | 'r
     { name: 'Imediato', props: { delay: 0 } },
   ],
   Preview: ({ side, delay }) => (
-    <p className="max-w-sm text-sm text-fg-muted">
+    // A review note, so the link sits in the kind of text it lives in.
+    <div className="flex w-full max-w-sm flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+      <span className="text-sm font-semibold text-fg">Pagamento com Pix no checkout</span>
+      <p className="text-sm text-fg-muted">
       Revisado por{' '}
       <HoverCard
         side={side}
@@ -119,7 +122,8 @@ export const hoverCardDefinition = defineComponent<{ side: 'bottom' | 'top' | 'r
         </a>
       </HoverCard>{' '}
       antes de a nova versão ir ao ar.
-    </p>
+      </p>
+    </div>
   ),
   usage: (p) =>
     `import { HoverCard } from './HoverCard'\n\n` +

@@ -9,6 +9,7 @@
 import { collectModules } from './graph'
 import { cyrb53 } from './fingerprint'
 import { assembleCss } from './static-css'
+import { formatHtml } from './format-html'
 import type { ExportAsset, ExportImplementation, ResourceKind } from './types'
 
 /** O que scripts/export-static.mjs grava para cada peça. */
@@ -93,7 +94,8 @@ export function staticPage({ title, css, body, fill = false }: { title: string; 
 /** Exportação HTML de uma peça a partir do JSON estático. `currentHash` vem de staticSourceHash. */
 export function staticHtml(snap: StaticSnapshot, currentHash: string | undefined): ExportImplementation {
   const slug = `${snap.kind}-${snap.id}`
-  const markup = relativeMedia(snap.html)
+  // Indentada para ler e copiar: a captura vem numa linha só (format-html.ts).
+  const markup = formatHtml(relativeMedia(snap.html))
   const css = relativeMedia(snap.css)
   const urls = [...new Set([...snap.html.matchAll(MEDIA), ...snap.css.matchAll(MEDIA)].map((m) => m[0]))]
   const assets: ExportAsset[] = urls.map((url) => ({ path: url.slice(1), url }))

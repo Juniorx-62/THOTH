@@ -263,7 +263,7 @@ function CodeStatus({ state, impl, detailsHref }: { state: ExportState; impl: Ex
     <>
       <ValidationBadge state={state} href={detailsHref} />
       {impl.relation !== 'native' && <RelationBadge value={impl.relation} />}
-      <span className="text-xs text-fg-subtle">{pkgs.length ? `precisa de ${pkgs.length === 1 ? '1 pacote' : `${pkgs.length} pacotes`}` : 'nenhum pacote para instalar'}</span>
+      <span className="text-xs text-fg-subtle @max-2xl:hidden">{pkgs.length ? `precisa de ${pkgs.length === 1 ? '1 pacote' : `${pkgs.length} pacotes`}` : 'nenhum pacote para instalar'}</span>
       <Popover
         label="Instalação e detalhes"
         side="top"
@@ -341,15 +341,13 @@ function CodeView({ state, impl, maxHeight, actions, detailsHref }: { state: Exp
   }
   return (
     <>
-      {impl.relation !== 'native' && (
-        // One line: the whole text is in "Detalhes", in the footer.
+      {(impl.relation === 'counterpart' || impl.relation === 'wrapper') && (
+        // One line: the whole text is in "Detalhes", in the footer. Static and generated code say it with the badge there.
         <p className="flex items-start gap-2 border-b border-border px-3 py-1.5 text-xs text-fg-muted">
           <HugeiconsIcon icon={InformationCircleIcon} className="mt-px size-3.5 shrink-0 text-fg-subtle" aria-hidden />
           <span className="line-clamp-1">
-            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : impl.relation === 'generated' ? 'Gerado. ' : impl.relation === 'static' ? 'Só estrutura e visual. ' : 'Mesmo componente, montado pelo React. '}</strong>
-            {impl.relation === 'generated' || impl.relation === 'static' ? (
-              <>{impl.equivalence ?? RELATION_HELP[impl.relation]}</>
-            ) : impl.relation === 'counterpart' && impl.counterpart ? (
+            <strong className="font-medium text-fg">{impl.relation === 'counterpart' ? 'Equivalente, não idêntico. ' : 'Mesmo componente, montado pelo React. '}</strong>
+            {impl.relation === 'counterpart' && impl.counterpart ? (
               <>
                 Esta é a implementação do Orthos UI “{impl.counterpart.name}”: mesmo padrão e comportamento, com o visual do Orthos UI.{' '}
                 <Link to={impl.counterpart.href} className="text-primary-emphasis hover:underline">

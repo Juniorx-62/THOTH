@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-09T16:43:56.832Z",
+ "generatedAt": "2026-12-09T20:01:01.092Z",
  "environment": {
-  "node": "v24.22.3",
-  "chrome": "Chrome/158.0.8127.88",
+  "node": "v24.16.0",
+  "chrome": "Chrome/157.0.8103.81",
   "vite": "8.3.8",
   "typescript": "5.9.3",
   "tailwindcss": "4.3.5"
@@ -164,8 +164,8 @@
      }
     },
     "issues": [],
-    "hash": "06d780455a6e44",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "10380dd98e53ac",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:copy-button": {
@@ -5364,8 +5364,8 @@
      }
     },
     "issues": [],
-    "hash": "054fadde5765cf",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "08190a662b9ae8",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:news-stack": {
@@ -5444,8 +5444,8 @@
      }
     },
     "issues": [],
-    "hash": "0c65ea7eda8f5d",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "15b5748bb5bef9",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:task-stack": {
@@ -5844,8 +5844,8 @@
      }
     },
     "issues": [],
-    "hash": "16c776fb34d9cf",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "0e3c3a0c3af83f",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:code-block": {
@@ -5924,8 +5924,8 @@
      }
     },
     "issues": [],
-    "hash": "18ce62b50dca4c",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "0eeb39da215be8",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:tree-view": {
@@ -6404,8 +6404,8 @@
      }
     },
     "issues": [],
-    "hash": "0b8bab69703260",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "0d00118f54361b",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:pull-to-refresh": {
@@ -6564,8 +6564,8 @@
      }
     },
     "issues": [],
-    "hash": "1e7f50f31f994f",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "0ff8844f29b624",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:status-badge": {
@@ -7444,8 +7444,8 @@
      }
     },
     "issues": [],
-    "hash": "0303a99e01f61e",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "0ec6affad5b5cb",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:radar-chart": {
@@ -7524,8 +7524,8 @@
      }
     },
     "issues": [],
-    "hash": "17f8714d2fc462",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "1334441e479906",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:activity-heatmap": {
@@ -7604,8 +7604,8 @@
      }
     },
     "issues": [],
-    "hash": "0549f66d031741",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "0db61f3e6ff427",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:globe": {
@@ -8004,8 +8004,8 @@
      }
     },
     "issues": [],
-    "hash": "18039b735aa95b",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "07b6c2bb7c1491",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:time-scrubber": {
@@ -8244,8 +8244,8 @@
      }
     },
     "issues": [],
-    "hash": "13742b9f5b3f76",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "1b28e96eb03b71",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:chat-bubble": {
@@ -8324,8 +8324,8 @@
      }
     },
     "issues": [],
-    "hash": "1392c134fdaec5",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "13d3646e7dece0",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:prompt-input": {
@@ -8884,8 +8884,8 @@
      }
     },
     "issues": [],
-    "hash": "10b270ed3c2af8",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "02600974b75327",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:aspect-frame": {
@@ -8964,8 +8964,8 @@
      }
     },
     "issues": [],
-    "hash": "06393aedb27a89",
-    "validatedAt": "2026-12-08T00:39:23.012Z"
+    "hash": "154de9b35fea81",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "kit:button": {
@@ -25116,8 +25116,8 @@
      }
     },
     "issues": [],
-    "hash": "0ecb4b36777989",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "142ac893a71578",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:master-detail": {
@@ -25196,8 +25196,8 @@
      }
     },
     "issues": [],
-    "hash": "05629e2f569c8d",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1183b35f8b854a",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:helpdesk-inbox": {
@@ -25276,8 +25276,8 @@
      }
     },
     "issues": [],
-    "hash": "08108dbe8f21e7",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "04c718bcc17547",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:docs-page": {
@@ -25356,8 +25356,8 @@
      }
     },
     "issues": [],
-    "hash": "15b588eae806e2",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1c8b089749307a",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:dashboard-overview": {
@@ -25516,8 +25516,8 @@
      }
     },
     "issues": [],
-    "hash": "099acaffed5c53",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "17701327c36b81",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:auth-split": {
@@ -25676,8 +25676,8 @@
      }
     },
     "issues": [],
-    "hash": "084a93eea02000",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0d94108e5bcd01",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:settings": {
@@ -25756,8 +25756,8 @@
      }
     },
     "issues": [],
-    "hash": "07fa481707e711",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0eb63cf3954e50",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:profile": {
@@ -25836,8 +25836,8 @@
      }
     },
     "issues": [],
-    "hash": "06fd0f801f6f14",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "142a7e206c74fa",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:profile-cards": {
@@ -25916,8 +25916,8 @@
      }
     },
     "issues": [],
-    "hash": "148e406a5972ba",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "13de1ffb7054d1",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:cancel-subscription": {
@@ -25996,8 +25996,8 @@
      }
     },
     "issues": [],
-    "hash": "11b5431d59f1db",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "063cd5b9312fc8",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:user-management": {
@@ -26076,8 +26076,8 @@
      }
     },
     "issues": [],
-    "hash": "05df9ff53bf0d9",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1e1bfdfea55b04",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:permissions-matrix": {
@@ -26156,8 +26156,8 @@
      }
     },
     "issues": [],
-    "hash": "127fc734d3850b",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0722d712c4ada2",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:admin-table": {
@@ -26236,8 +26236,8 @@
      }
     },
     "issues": [],
-    "hash": "076796b0ba120b",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "11fb818225ad22",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:multi-step-form": {
@@ -26316,8 +26316,8 @@
      }
     },
     "issues": [],
-    "hash": "0a1921cbe8fc24",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0e636290b40c31",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:onboarding-checklist": {
@@ -26396,8 +26396,8 @@
      }
     },
     "issues": [],
-    "hash": "00ac7661f0a202",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0689644b6fdead",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:task-board": {
@@ -26476,8 +26476,8 @@
      }
     },
     "issues": [],
-    "hash": "1a5693f48d3e3e",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "077f8a0b2361a7",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:month-calendar": {
@@ -26556,8 +26556,8 @@
      }
     },
     "issues": [],
-    "hash": "0f89a47c794746",
-    "validatedAt": "2026-12-08T20:34:18.112Z"
+    "hash": "1d7ff9c5491dc7",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:booking": {
@@ -26636,8 +26636,8 @@
      }
     },
     "issues": [],
-    "hash": "13642b2f83ffbd",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1a4f81ad30e57c",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:storefront-sections": {
@@ -26716,8 +26716,8 @@
      }
     },
     "issues": [],
-    "hash": "0d70b20d13eef3",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1c9a6677232750",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:product-page": {
@@ -26796,8 +26796,8 @@
      }
     },
     "issues": [],
-    "hash": "0fe6185b39c116",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "18999ece78decd",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:checkout": {
@@ -26956,8 +26956,8 @@
      }
     },
     "issues": [],
-    "hash": "0377c7fa3b5be7",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "12a8a707bb0e2f",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:pricing": {
@@ -27116,8 +27116,8 @@
      }
     },
     "issues": [],
-    "hash": "1688bb60d35367",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0f2d0cc3216529",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:landing-page": {
@@ -27196,8 +27196,8 @@
      }
     },
     "issues": [],
-    "hash": "1c66ca18ed8ce7",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0662d1593dcc58",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:hero-sections": {
@@ -27276,8 +27276,8 @@
      }
     },
     "issues": [],
-    "hash": "1cb92868105b62",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "192193ce67fe55",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:logo-sections": {
@@ -27356,8 +27356,8 @@
      }
     },
     "issues": [],
-    "hash": "0bc29c98c32bad",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "00ab09da442107",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:feature-sections": {
@@ -27436,8 +27436,8 @@
      }
     },
     "issues": [],
-    "hash": "1e2f85ed79d131",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "11e75a17337b73",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:how-it-works-sections": {
@@ -27516,8 +27516,8 @@
      }
     },
     "issues": [],
-    "hash": "0587e8dd825900",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0cee9348d9cafd",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:bento-grid": {
@@ -27596,8 +27596,8 @@
      }
     },
     "issues": [],
-    "hash": "03766626e06e81",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "13647f46d4d17a",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:bento-tiles": {
@@ -27676,8 +27676,8 @@
      }
     },
     "issues": [],
-    "hash": "0797bad6fb9e3f",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "12d2a20e3de3a3",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:integrations-directory": {
@@ -27756,8 +27756,8 @@
      }
     },
     "issues": [],
-    "hash": "1777e636eb9465",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "14c691f9b5d7cd",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:social-proof-sections": {
@@ -27836,8 +27836,8 @@
      }
     },
     "issues": [],
-    "hash": "112e77b5183e1e",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "113f86ee295749",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:testimonials": {
@@ -27916,8 +27916,8 @@
      }
     },
     "issues": [],
-    "hash": "0a64efe1d7237c",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "162fbefb37b6e6",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:stats-sections": {
@@ -27996,8 +27996,8 @@
      }
     },
     "issues": [],
-    "hash": "1e6d9c2376aff8",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "16d917db2940ea",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:comparison-sections": {
@@ -28076,8 +28076,8 @@
      }
     },
     "issues": [],
-    "hash": "1c00bcb01aabb0",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1da36c2797a23a",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:faq-sections": {
@@ -28156,8 +28156,8 @@
      }
     },
     "issues": [],
-    "hash": "14f18767bc403e",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "03feb1f581e57c",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:cta-sections": {
@@ -28236,8 +28236,8 @@
      }
     },
     "issues": [],
-    "hash": "1e851a82c19807",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0638c3ccee265c",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:navigation-bars": {
@@ -28316,8 +28316,8 @@
      }
     },
     "issues": [],
-    "hash": "1344aa5850f1f8",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "03bdabb4686862",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:announcement-banners": {
@@ -28396,8 +28396,8 @@
      }
     },
     "issues": [],
-    "hash": "15e38aef247591",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0b399046e6613b",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:footer-sections": {
@@ -28476,8 +28476,8 @@
      }
     },
     "issues": [],
-    "hash": "0c79d8b88e8ea6",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "108db0cabb7edc",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:newsletter-signup": {
@@ -28556,8 +28556,8 @@
      }
     },
     "issues": [],
-    "hash": "1041a453ec7d72",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "05a84f38b7482f",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:waitlist-signup": {
@@ -28636,8 +28636,8 @@
      }
     },
     "issues": [],
-    "hash": "0cfe658382c776",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "14000d7e351429",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:download-sections": {
@@ -28716,8 +28716,8 @@
      }
     },
     "issues": [],
-    "hash": "1dfec8d5d3353b",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0c9428dce467ea",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:about-sections": {
@@ -28776,7 +28776,7 @@
     "checks": {
      "render": {
       "ok": true,
-      "detail": "194 elementos visíveis"
+      "detail": "197 elementos visíveis"
      },
      "isolation": {
       "ok": true
@@ -28796,8 +28796,8 @@
      }
     },
     "issues": [],
-    "hash": "0f4c0946588992",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0a63a29ab7dd1b",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:team-sections": {
@@ -28876,8 +28876,8 @@
      }
     },
     "issues": [],
-    "hash": "16277e71fce0c9",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0820280b908acf",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:careers-sections": {
@@ -28956,8 +28956,8 @@
      }
     },
     "issues": [],
-    "hash": "15b59faaea1c01",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "04407cd596d323",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:timeline-sections": {
@@ -29036,8 +29036,8 @@
      }
     },
     "issues": [],
-    "hash": "137a48c3874a0a",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0cbd0652fb2347",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:contact-sections": {
@@ -29116,8 +29116,8 @@
      }
     },
     "issues": [],
-    "hash": "0964e5f701c9fb",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1394bd4848febd",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:blog-sections": {
@@ -29196,8 +29196,8 @@
      }
     },
     "issues": [],
-    "hash": "1959841b0b6de0",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "124631ee87dfd9",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:changelog-sections": {
@@ -29276,8 +29276,8 @@
      }
     },
     "issues": [],
-    "hash": "1e75d8b4d9068c",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "0626452f0a7af2",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:showcase-sections": {
@@ -29356,8 +29356,8 @@
      }
     },
     "issues": [],
-    "hash": "009dbdad108e77",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "14609af9d4b1cd",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:photo-gallery": {
@@ -29436,8 +29436,8 @@
      }
     },
     "issues": [],
-    "hash": "053c7a6ebe4409",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "092031a9393b14",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:error-pages": {
@@ -29596,8 +29596,8 @@
      }
     },
     "issues": [],
-    "hash": "1ec419dba5af7d",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "1b96e547c8b770",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "layout:record-detail": {
@@ -29676,8 +29676,8 @@
      }
     },
     "issues": [],
-    "hash": "1fce33a900be9d",
-    "validatedAt": "2026-12-08T20:00:16.689Z"
+    "hash": "04a96c17b76778",
+    "validatedAt": "2026-12-09T20:01:01.092Z"
    }
   },
   "component:phone-field": {

@@ -197,14 +197,17 @@ function PanelBody({
       )}
       <CodeBlock code={file.code} language={languageFromFilename(file.name)} wrap={codeWrap} maxHeight={maxHeight} label={`Código de ${file.name}`} className="min-h-0 flex-1" />
       {compact && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border px-3 py-1.5">
-          <span className="flex min-w-0 items-center gap-1.5 font-mono text-2xs text-fg-subtle" title="Caminho no projeto">
-            <HugeiconsIcon icon={FolderCodeIcon} className="size-3 shrink-0" aria-hidden />
-            <span className="sr-only">Caminho no projeto: </span>
-            <span className="truncate">{file.path ?? file.name}</span>
-          </span>
-          <span className="-ml-2">{copyFile}</span>
-          {footer && <div className="ml-auto flex flex-wrap items-center gap-x-2 gap-y-1">{footer}</div>}
+        // One row: the path (only when it says more than the file menu), copy this file, then the status.
+        <div className="flex items-center gap-x-2 gap-y-1.5 border-t border-border px-3 py-1.5">
+          {(file.path ?? file.name) !== menuName(file) && (
+            <span className="flex min-w-0 items-center gap-1.5 font-mono text-2xs text-fg-subtle @max-sm:hidden" title="Caminho no projeto">
+              <HugeiconsIcon icon={FolderCodeIcon} className="size-3 shrink-0" aria-hidden />
+              <span className="sr-only">Caminho no projeto: </span>
+              <span className="truncate">{file.path ?? file.name}</span>
+            </span>
+          )}
+          <span className="-ml-1 shrink-0">{copyFile}</span>
+          {footer && <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-1 @sm:shrink-0 @sm:flex-nowrap">{footer}</div>}
         </div>
       )}
     </div>

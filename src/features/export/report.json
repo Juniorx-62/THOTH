@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T20:34:18.112Z",
+ "generatedAt": "2026-12-09T01:12:37.226Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/158.0.8127.88",
@@ -25123,6 +25123,7 @@
   "layout:master-detail": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -25137,7 +25138,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "241 classes"
+      "detail": "242 classes"
      },
      "typecheck": {
       "ok": true,
@@ -25166,9 +25167,8 @@
      }
     },
     "issues": [],
-    "hash": "128043be71613d",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "0d1dbc8632f15b",
+    "validatedAt": "2026-12-09T01:12:37.226Z"
    },
    "html": {
     "status": "pass-deps",
@@ -25283,6 +25283,7 @@
   "layout:docs-page": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -25326,9 +25327,8 @@
      }
     },
     "issues": [],
-    "hash": "01b00f2814f4b2",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "07d23b877fed78",
+    "validatedAt": "2026-12-09T01:12:37.226Z"
    },
    "html": {
     "status": "pass-deps",
@@ -25523,6 +25523,7 @@
   "layout:auth-split": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -25566,9 +25567,8 @@
      }
     },
     "issues": [],
-    "hash": "0ab7c5dc134182",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1bda29bc58ee2e",
+    "validatedAt": "2026-12-09T01:12:37.226Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29443,6 +29443,7 @@
   "layout:error-pages": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -29486,9 +29487,8 @@
      }
     },
     "issues": [],
-    "hash": "0c21bb375f38ea",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "1d952cfdf16144",
+    "validatedAt": "2026-12-09T01:12:37.226Z"
    },
    "html": {
     "status": "pass",

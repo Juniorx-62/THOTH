@@ -21,14 +21,14 @@ function IdeasIndex() {
       <ul className="m-0 grid list-none gap-x-5 gap-y-10 p-0 sm:grid-cols-2 xl:grid-cols-3">
         {ideaTopics.map((t, i) => {
           // Three pieces of the topic, as a glimpse of how different the answers are.
-          const shots = t.variations.map((v) => ideaPiece(v.kind, v.id).image).filter(Boolean).slice(0, 3)
+          const shots = t.variations.map((v) => ideaPiece(v.kind, v.id)).filter((p) => p.image).slice(0, 3)
           return (
             <li key={t.id}>
               <article className="group relative flex h-full flex-col gap-3">
                 <div className="grid grid-cols-[2fr_1fr] grid-rows-2 gap-px overflow-hidden rounded-lg border border-border bg-border transition-colors group-hover:border-border-strong group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-ring">
-                  <PiecePreview src={shots[0]} eager={i < 3} className="row-span-2 aspect-auto h-full" />
-                  <PiecePreview src={shots[1]} eager={i < 3} />
-                  <PiecePreview src={shots[2]} eager={i < 3} />
+                  <PiecePreview src={shots[0]?.image} stage={shots[0]?.stage} eager={i < 3} className="row-span-2 aspect-auto h-full" />
+                  <PiecePreview src={shots[1]?.image} stage={shots[1]?.stage} eager={i < 3} />
+                  <PiecePreview src={shots[2]?.image} stage={shots[2]?.stage} eager={i < 3} />
                 </div>
                 <div className="flex flex-1 flex-col gap-1">
                   <h2 className="text-base font-medium text-fg">

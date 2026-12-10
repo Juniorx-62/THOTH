@@ -13,6 +13,12 @@
  *   cartão das listas /components e /layouts, com movimento reduzido. Por isso o
  *   script precisa do servidor de desenvolvimento (ou de um build servido) em THOTH_URL.
  *
+ * As peças citadas em "Ideias para…" (src/catalog/ideas.ts) ganham também o palco da prévia em
+ * densidade 2x (public/og/<tipo>/<id>-palco.webp, 1040 × 780): o cartão de Ideias mostra esse
+ * recorte grande, e o recorte do JPEG de 1200 × 630 saía borrado, esticado quase ao dobro.
+ * A lista deles fica em src/features/ideas/stages.json. Com --palcos, grava só esses palcos
+ * (sem refazer os JPEG).
+ *
  * Sem ids, gera todas. No fim grava src/features/seo/og-images.json com as peças que
  * têm imagem; as que não têm (peça nova, prévia que não montou) seguem com a imagem
  * geral do site. JPEG com qualidade 80: as prévias são quase fotos e um PNG ficaria
@@ -26,11 +32,20 @@ import { colors } from '../brand/tokens/source.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const base = (process.env.THOTH_URL ?? 'http://localhost:3000').replace(/\/$/, '')
-const only = new Set(process.argv.slice(2))
+const args = process.argv.slice(2)
+const stagesOnly = args.includes('--palcos')
+const only = new Set(args.filter((a) => !a.startsWith('--')))
 const want = (id) => !only.size || only.has(id)
 const file = (p) => pathToFileURL(join(root, p)).href
 const QUALITY = 80
 
+/** Where the preview stage sits on the card: the same numbers as STAGE in src/features/ideas/PiecePreview.tsx. */
+const STAGE = { x: 570, y: 120, width: 520, height: 390 }
+/** Pieces cited by "Ideias para…", as "<pasta>/<id>". */
+const IDEA_FOLDER = { component: 'components', kit: 'kit', animation: 'animations', layout: 'layouts' }
+const ideaPieces = new Set(
+  [...readFileSync(join(root, 'src/catalog/ideas.ts'), 'utf8').matchAll(/kind: '(component|kit|animation|layout)', id: '([\w-]+)'/g)].map((m) => `${IDEA_FOLDER[m[1]]}/${m[2]}`),
+)
 const index = JSON.parse(readFileSync(join(root, 'src/catalog/catalog-index.json'), 'utf8'))
 const kit = JSON.parse(readFileSync(join(root, 'src/catalog/kit/items.json'), 'utf8'))
 const logo = readFileSync(join(root, 'brand/logo/thoth-horizontal-inverse.svg'), 'utf8').replace(/<title>[\s\S]*?<\/title>/, '')
@@ -50,10 +65,11 @@ const missing = []
 try {
   /* --------------------------------------------- 1. fotografa as prévias que faltam */
   const page = await chrome.newPage({ width: 1280, height: 900 })
-  await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 2, mobile: false })
+  // Density 3: the photo also feeds the 2x stage crops of "Ideias para…", shown larger than on the share card.
+  await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 3, mobile: false })
   await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   for (const kind of ['components', 'layouts']) {
-    const todo = kinds[kind].items.filter((it) => want(it.id))
+    const todo = kinds[kind].items.filter((it) => want(it.id) && (!stagesOnly || ideaPieces.has(`${kind}/${it.id}`)))
     if (!todo.length) continue
     await page.goto(`${base}/${kind}`, { waitMs: 2500 })
     // O botão de tema do próprio app, até a página hidratar e trocar (como em animation-thumbs.mjs).
@@ -105,23 +121,35 @@ try {
   const shell = join(root, 'node_modules/.cache/og-piece.html')
   writeFileSync(shell, SHELL())
   await card.goto(pathToFileURL(shell).href, { waitMs: 500 })
+  // The same card at density 2, for the stage crops of "Ideias para…".
+  const sharp = await chrome.newPage({ width: 1200, height: 630 })
+  await sharp.call('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 2, mobile: false })
+  await sharp.goto(pathToFileURL(shell).href, { waitMs: 500 })
   let done = 0
   for (const [kind, { label, items }] of Object.entries(kinds)) {
     mkdirSync(join(root, 'public/og', kind), { recursive: true })
     for (const it of items) {
-      if (!want(it.id)) continue
+      if (!want(it.id) || (stagesOnly && !ideaPieces.has(`${kind}/${it.id}`))) continue
       if (!it.thumb || !existsSync(join(root, it.thumb))) {
         if (!missing.includes(`${kind}/${it.id}`)) missing.push(`${kind}/${it.id}`)
         continue
       }
       const data = { label, name: it.name, term: it.term ?? '', path: `thoth-lab.vercel.app/${kind}/${it.id}`, img: file(it.thumb), fit: kind === 'layouts' ? 'top' : 'center' }
-      await card.eval(`window.fill(${JSON.stringify(data)})`)
-      const { data: jpg } = await card.call('Page.captureScreenshot', { format: 'jpeg', quality: QUALITY })
-      writeFileSync(join(root, 'public/og', kind, `${it.id}.jpg`), Buffer.from(jpg, 'base64'))
+      if (!stagesOnly) {
+        await card.eval(`window.fill(${JSON.stringify(data)})`)
+        const { data: jpg } = await card.call('Page.captureScreenshot', { format: 'jpeg', quality: QUALITY })
+        writeFileSync(join(root, 'public/og', kind, `${it.id}.jpg`), Buffer.from(jpg, 'base64'))
+      }
+      if (ideaPieces.has(`${kind}/${it.id}`)) {
+        await sharp.eval(`window.fill(${JSON.stringify(data)})`)
+        const { data: webp } = await sharp.call('Page.captureScreenshot', { format: 'webp', quality: 86, clip: { ...STAGE, scale: 1 } })
+        writeFileSync(join(root, 'public/og', kind, `${it.id}-palco.webp`), Buffer.from(webp, 'base64'))
+      }
       process.stdout.write(`\r${++done} imagens`)
     }
   }
   await card.close()
+  await sharp.close()
 } finally {
   await chrome.close()
 }
@@ -131,6 +159,8 @@ const manifest = Object.fromEntries(
   Object.entries(kinds).map(([kind, { items }]) => [kind, items.map((it) => it.id).filter((id) => existsSync(join(root, 'public/og', kind, `${id}.jpg`))).sort()]),
 )
 writeFileSync(join(root, 'src/features/seo/og-images.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+const stages = [...ideaPieces].filter((p) => existsSync(join(root, 'public/og', `${p}-palco.webp`))).sort()
+writeFileSync(join(root, 'src/features/ideas/stages.json'), `${JSON.stringify(stages, null, 2)}\n`)
 if (missing.length) console.log(`\nSem imagem (a prévia não montou ou não tem miniatura): ${missing.join(', ')}`)
 console.log(`\nPronto. Lista em src/features/seo/og-images.json`)
 

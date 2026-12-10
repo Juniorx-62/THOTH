@@ -46,6 +46,7 @@ function IdeaTopicPage() {
                 <article className="group relative flex h-full flex-col gap-3">
                   <PiecePreview
                     src={p.image}
+                    stage={p.stage}
                     eager={i < 3}
                     className="rounded-lg border border-border transition-colors group-hover:border-border-strong group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-offset-2 group-has-[a:focus-visible]:outline-ring"
                   />

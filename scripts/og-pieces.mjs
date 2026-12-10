@@ -13,9 +13,10 @@
  *   cartão das listas /components e /layouts, com movimento reduzido. Por isso o
  *   script precisa do servidor de desenvolvimento (ou de um build servido) em THOTH_URL.
  *
- * As peças citadas em "Ideias para…" (src/catalog/ideas.ts) ganham também o palco da prévia em
- * densidade 2x (public/og/<tipo>/<id>-palco.webp, 1040 × 780): o cartão de Ideias mostra esse
- * recorte grande, e o recorte do JPEG de 1200 × 630 saía borrado, esticado quase ao dobro.
+ * As peças citadas em "Ideias para…" (src/catalog/ideas.ts) ganham também a foto da prévia sozinha,
+ * sem a moldura da arte (public/og/<tipo>/<id>-palco.webp, a mesma miniatura usada na arte): o
+ * cartão de Ideias mostra essa foto grande. O recorte do JPEG de 1200 × 630 saía borrado, esticado
+ * quase ao dobro, e trazia a borda da moldura para dentro do cartão.
  * A lista deles fica em src/features/ideas/stages.json. Com --palcos, grava só esses palcos
  * (sem refazer os JPEG).
  *
@@ -24,7 +25,7 @@
  * geral do site. JPEG com qualidade 80: as prévias são quase fotos e um PNG ficaria
  * várias vezes maior.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { launch } from './lib/chrome.mjs'
@@ -39,8 +40,6 @@ const want = (id) => !only.size || only.has(id)
 const file = (p) => pathToFileURL(join(root, p)).href
 const QUALITY = 80
 
-/** Where the preview stage sits on the card: the same numbers as STAGE in src/features/ideas/PiecePreview.tsx. */
-const STAGE = { x: 570, y: 120, width: 520, height: 390 }
 /** Pieces cited by "Ideias para…", as "<pasta>/<id>". */
 const IDEA_FOLDER = { component: 'components', kit: 'kit', animation: 'animations', layout: 'layouts' }
 const ideaPieces = new Set(
@@ -65,7 +64,7 @@ const missing = []
 try {
   /* --------------------------------------------- 1. fotografa as prévias que faltam */
   const page = await chrome.newPage({ width: 1280, height: 900 })
-  // Density 3: the photo also feeds the 2x stage crops of "Ideias para…", shown larger than on the share card.
+  // Density 3: the photo is also the preview of "Ideias para…", shown larger than on the share card.
   await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 3, mobile: false })
   await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   for (const kind of ['components', 'layouts']) {
@@ -121,10 +120,6 @@ try {
   const shell = join(root, 'node_modules/.cache/og-piece.html')
   writeFileSync(shell, SHELL())
   await card.goto(pathToFileURL(shell).href, { waitMs: 500 })
-  // The same card at density 2, for the stage crops of "Ideias para…".
-  const sharp = await chrome.newPage({ width: 1200, height: 630 })
-  await sharp.call('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 2, mobile: false })
-  await sharp.goto(pathToFileURL(shell).href, { waitMs: 500 })
   let done = 0
   for (const [kind, { label, items }] of Object.entries(kinds)) {
     mkdirSync(join(root, 'public/og', kind), { recursive: true })
@@ -141,15 +136,12 @@ try {
         writeFileSync(join(root, 'public/og', kind, `${it.id}.jpg`), Buffer.from(jpg, 'base64'))
       }
       if (ideaPieces.has(`${kind}/${it.id}`)) {
-        await sharp.eval(`window.fill(${JSON.stringify(data)})`)
-        const { data: webp } = await sharp.call('Page.captureScreenshot', { format: 'webp', quality: 86, clip: { ...STAGE, scale: 1 } })
-        writeFileSync(join(root, 'public/og', kind, `${it.id}-palco.webp`), Buffer.from(webp, 'base64'))
+        copyFileSync(join(root, it.thumb), join(root, 'public/og', kind, `${it.id}-palco.webp`))
       }
       process.stdout.write(`\r${++done} imagens`)
     }
   }
   await card.close()
-  await sharp.close()
 } finally {
   await chrome.close()
 }

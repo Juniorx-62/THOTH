@@ -17,7 +17,7 @@ export function ideaPiece(kind: IdeaKind, id: string) {
     description: meta?.description ?? '',
     href: `/${folder}/${id}`,
     image: (ogImages[folder] as string[]).includes(id) ? `/og/${folder}/${id}.jpg?v=${OG_VERSION}` : undefined,
-    /** The preview stage alone at density 2 (npm run og:pieces), sharp at the size the Ideias card shows it. */
+    /** The piece's preview photo alone, with no frame (npm run og:pieces): sharp at the size the Ideias card shows it. */
     stage: (stages as string[]).includes(`${folder}/${id}`) ? `/og/${folder}/${id}-palco.webp?v=${OG_VERSION}` : undefined,
   }
 }

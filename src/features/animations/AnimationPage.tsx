@@ -176,12 +176,15 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
         />
       </header>
 
-      {reduced && (
+      {/* Only for animations that play by themselves: one that answers the mouse or a click never
+          starts on its own, with or without reduced motion, so the notice said nothing there. */}
+      {reduced && timeline && (
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/8 px-3 py-2.5 text-sm">
           <HugeiconsIcon icon={Alert02Icon} className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
           <p className="text-fg-muted">
-            {systemReduced ? (motionPreference === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema') : 'A simulação desta prévia'} pede movimento reduzido, por isso esta demonstração não começa sozinha.
-            {timeline ? ' Clique em Reproduzir quando quiser ver o efeito.' : ' Interaja com a prévia para ver o efeito.'}
+            {systemReduced
+              ? `${motionPreference === 'reduce' ? 'Sua configuração no THOTH' : 'Seu sistema'} pede movimento reduzido: a animação não toca sozinha. Clique em Reproduzir para ver o efeito.`
+              : 'Movimento reduzido ligado nesta prévia: é assim que fica para quem pede menos movimento, sem tocar sozinha. Clique em Reproduzir para ver o efeito.'}
           </p>
         </div>
       )}
@@ -202,7 +205,8 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
             }}
           >
               <div className="ml-auto flex items-center gap-1.5">
-                {!systemReduced && (
+                {/* Interactive demos always answer the gesture (MotionConfig 'never' below): the switch changed nothing for them. */}
+                {!systemReduced && timeline && (
                   <Tooltip content="Ver como esta animação fica para quem pede movimento reduzido (só nesta prévia)">
                     <Button
                       size="sm"

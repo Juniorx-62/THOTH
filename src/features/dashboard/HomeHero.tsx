@@ -222,7 +222,12 @@ function Composition() {
           {ACCENTS.map((a) => (
             <label key={a.id} className="relative grid size-7 cursor-pointer place-items-center rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring pointer-coarse:size-10">
               <input type="radio" name="home-accent" value={a.id} checked={a.id === accentId} onChange={() => setAccentId(a.id)} className="sr-only" />
-              <span aria-hidden className={cn('size-5 rounded-full ring-1 ring-fg/20 ring-inset transition-shadow', a.id === accentId && 'ring-2 ring-fg ring-offset-2 ring-offset-background')} style={{ backgroundColor: a.color }} />
+              {/* The selection ring sits on a 28 px circle around the 20 px swatch, so the gap between them is
+                  see-through on any background. Before, the swatch's own ring-inset stayed on and the
+                  selection ring was drawn inside it, with the offset in the page colour. */}
+              <span aria-hidden className={cn('grid size-7 place-items-center rounded-full ring-fg transition-shadow', a.id === accentId && 'ring-2')}>
+                <span className="size-5 rounded-full ring-1 ring-fg/20 ring-inset" style={{ backgroundColor: a.color }} />
+              </span>
               <span className="sr-only">{a.label}</span>
             </label>
           ))}

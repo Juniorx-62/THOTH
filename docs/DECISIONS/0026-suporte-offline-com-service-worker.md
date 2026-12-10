@@ -8,7 +8,8 @@ O `manifest.webmanifest` declara `display: standalone` (o app se oferece como in
 ## Decisão
 `public/sw.js`, registrado só em produção por `__root.tsx`:
 - **Páginas:** rede primeiro; sem rede, a última cópia aberta daquela página, ou a página inicial.
-- **Arquivos** (scripts com hash, estilos, fontes, imagens): cópia guardada, atualizada em segundo plano.
+- **Arquivos com hash no nome** (`/assets/`: scripts, estilos, fontes do build): cópia guardada, atualizada em segundo plano.
+- **Demais arquivos** (miniaturas, fotos, imagens de compartilhamento em `public/`): rede primeiro, cópia guardada só sem rede. Eles trocam de conteúdo sem trocar de nome; com a cópia guardada primeiro, uma miniatura refeita aparecia velha na visita seguinte (2026-12-09, `thoth-v2`).
 - Só guarda o que a pessoa já abriu; ignora outras origens, requisições que não são GET e o servidor de desenvolvimento.
 
 ## Consequências

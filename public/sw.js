@@ -1,10 +1,13 @@
 /*
  * Suporte offline do THOTH (ADR 0026).
  * - Páginas: rede primeiro; sem rede, a última cópia vista (ou a página inicial).
- * - Arquivos (scripts, estilos, fontes, imagens): usa a cópia guardada e atualiza em segundo plano.
+ * - Arquivos com hash no nome (/assets/, gerados pelo build): usa a cópia guardada e atualiza em segundo plano.
+ * - Os demais (miniaturas, fotos, imagens de compartilhamento…) trocam de conteúdo sem trocar de nome: rede
+ *   primeiro, com a cópia guardada só sem rede. Antes, uma miniatura refeita aparecia velha na primeira visita
+ *   (Etapas cortado no celular) e a prévia ao vivo, já no tamanho novo, entrava por cima dela.
  * Só guarda o que a pessoa já abriu. Os dados dela moram no navegador (localStorage/IndexedDB) e nunca passam por aqui.
  */
-const VERSION = 'thoth-v1'
+const VERSION = 'thoth-v2'
 
 self.addEventListener('install', () => self.skipWaiting())
 
@@ -44,6 +47,21 @@ self.addEventListener('fetch', (event) => {
           if (url.pathname !== '/' && (await caches.match('/'))) return Response.redirect('/', 302)
           return new Response('Sem conexão e esta página ainda não foi aberta neste aparelho.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } })
         }),
+    )
+    return
+  }
+
+  if (!url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.status === 200) {
+            const copy = res.clone()
+            caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {})
+          }
+          return res
+        })
+        .catch(async () => (await caches.match(req)) || Response.error()),
     )
     return
   }

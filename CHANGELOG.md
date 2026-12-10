@@ -5,6 +5,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 ## 2026-12-09
 
 ### Corrigido
+- **Prévias que mudavam de tamanho ao carregar ou ao voltar para a galeria:** o service worker entregava primeiro a cópia guardada de cada imagem e só buscava a nova em segundo plano. Uma miniatura refeita aparecia velha na visita seguinte (Etapas cortado no celular), e a prévia ao vivo, já no tamanho novo, entrava por cima dela. Agora miniaturas, fotos e imagens de compartilhamento vêm da rede primeiro (a cópia guardada fica para quando não há conexão), e as cópias antigas são apagadas.
+- **Miniaturas do Orthos UI em telas pequenas:** o Painel lateral saía miúdo (uma faixa estreita numa página larga); o Carrossel e a Imagem em pontos perdiam a parte de baixo. As três foram fotografadas de novo numa página sob medida.
 - **Página rolando atrás das janelas:** com uma janela modal aberta (o código expandido, a Janela, a Gaveta modal, a Paleta de comandos), a roda do mouse que chegava ao fim do conteúdo rolava a página de trás. Agora a página fica parada enquanto houver uma janela modal aberta, sem mudar de largura, e volta ao normal quando ela fecha ou some.
 
 ### Tela cheia que acompanha o tamanho da tela

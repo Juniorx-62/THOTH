@@ -73,11 +73,11 @@
   },
   "carousel": {
     "x": 0,
-    "y": 40,
-    "width": 640,
-    "height": 360,
-    "pageW": 640,
-    "pageH": 400
+    "y": 160,
+    "width": 960,
+    "height": 540,
+    "pageW": 960,
+    "pageH": 860
   },
   "carousel-images": {
     "x": 0,
@@ -264,12 +264,12 @@
     "pageH": 600
   },
   "halftone": {
-    "x": 0,
-    "y": 40,
-    "width": 640,
-    "height": 360,
-    "pageW": 640,
-    "pageH": 400
+    "x": 126,
+    "y": 76,
+    "width": 868,
+    "height": 488,
+    "pageW": 1120,
+    "pageH": 640
   },
   "hero": {
     "x": 4,
@@ -465,11 +465,11 @@
   },
   "sheet": {
     "x": 0,
-    "y": 56,
-    "width": 1400,
-    "height": 788,
-    "pageW": 1400,
-    "pageH": 900
+    "y": 0,
+    "width": 960,
+    "height": 540,
+    "pageW": 960,
+    "pageH": 540
   },
   "sheet-mobile": {
     "x": 130,

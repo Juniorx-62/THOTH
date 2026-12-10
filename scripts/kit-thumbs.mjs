@@ -174,6 +174,12 @@ const OPEN = {
 
 /** Demos cuja área aberta passa de 400 px: página de captura mais alta para não cortar. */
 const TALL = new Set(['daterange', 'form', 'stepper', 'password', 'context-menu', 'command', 'menubar', 'tpl-checkout', 'tpl-pricing', 'datepicker', 'menu', 'popover', 'combobox', 'dialog', 'sheet', 'contextmenu'])
+/**
+ * Página sob medida para demos que, no tamanho padrão, saíam miúdas ou cortadas na miniatura: o painel
+ * lateral numa página de 1400 px virava uma faixa estreita; o carrossel e a imagem em pontos passavam da
+ * altura da página e perdiam a parte de baixo. Vale antes de TALL.
+ */
+const PAGE = { sheet: [960, 540], carousel: [960, 860], halftone: [1120, 640] }
 /** Demos que mostram o mês atual: com a data fixa, a miniatura não muda a cada mês. */
 const FIXED_DATE = new Set(['datepicker', 'daterange'])
 const FIXED_DATE_JS = `(() => { const R = Date, T = new R(2026, 5, 15, 12).getTime(); const F = function (...a) { return a.length ? new R(...a) : new R(T) }; F.prototype = R.prototype; F.now = () => T; F.parse = R.parse; F.UTC = R.UTC; globalThis.Date = F })()`
@@ -184,7 +190,7 @@ try {
   for (const item of items) {
     if (only.length && !only.includes(item.id)) continue
     const raw = JSON.parse(readFileSync(join(root, `src/catalog/kit/data/${item.id}.json`), 'utf8'))
-    const [w, h] = TALL.has(item.id) ? [1400, 900] : item.wide ? [960, 600] : [640, 400]
+    const [w, h] = PAGE[item.id] ?? (TALL.has(item.id) ? [1400, 900] : item.wide ? [960, 600] : [640, 400])
     for (const theme of ['dark', 'light']) {
       const page = await chrome.newPage({ width: w, height: h })
       // Retina rendering: text, SVG and canvases are drawn with twice the pixels.

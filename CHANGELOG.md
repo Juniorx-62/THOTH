@@ -5,6 +5,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 ## 2026-12-09
 
 ### Corrigido
+- **Prévia "encolhendo" ao sair de uma peça:** a troca de página usava um fade cruzado do navegador (view transition), em que a página da peça e a galeria apareciam juntas por um instante, uma sumindo por cima da outra. A prévia grande da peça se desfazia sobre a prévia pequena do cartão e parecia encolher. Sem o fade cruzado, a página nova entra sozinha, com a entrada suave que já tinha.
 - **Prévia das animações encolhendo no celular ao voltar para a galeria:** o cartão mostrava primeiro a foto da prévia, tirada com 192 px de altura, num cartão de 160 px no celular; a foto era cortada e ampliada e, quando a prévia ao vivo entrava, ela "diminuía". O cartão tem 192 px em todas as larguras, e a foto e a prévia ficam do mesmo tamanho.
 - **Confete maior no cartão da galeria:** a demo guarda 224 px para o voo do confete, e o botão saía pela metade do tamanho. Agora o cartão enquadra o botão, no tamanho real (opção `cardFit` das animações, só na galeria).
 - **Texto animado por palavra (Orthos UI) centralizado no cartão:** o texto escondido para leitores de tela entrava na conta da área fotografada e puxava a miniatura para a direita. O mesmo acontecia com a Troca de palavras. O script das miniaturas passou a ignorar texto invisível, e as miniaturas do Orthos UI foram geradas de novo (as duas ficaram centradas e maiores).

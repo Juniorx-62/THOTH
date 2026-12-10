@@ -264,7 +264,7 @@ export function LivePoster({ item, theme, replay, interactive }: { item: KitItem
 
   // Built once per demo; the theme of the moment is painted on load and on every switch.
   const doc = useMemo(
-    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: posterPage(item).h }) : ''),
+    () => (detail ? buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight: posterPage(item).h, fitted: true }) : ''),
     [item, detail],
   )
 

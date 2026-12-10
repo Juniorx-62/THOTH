@@ -11,6 +11,8 @@ interface DocOptions {
   /** Where orthos.css, orthos.js and the demo photos live. */
   base: string
   minHeight: number
+  /** Inside a THOTH frame (the piece page, which grows to the demo, or a card): no scroll of its own. */
+  fitted?: boolean
 }
 
 /**
@@ -35,7 +37,7 @@ html, body { background: var(--thoth-bg); }
  * parser resolves srcdoc URLs against the parent page and ignores <base>,
  * so plain relative paths would request /orthos.css and log 404s.
  */
-export function buildKitDocument(item: KitItem, d: KitDetail, { theme, base, minHeight }: DocOptions) {
+export function buildKitDocument(item: KitItem, d: KitDetail, { theme, base, minHeight, fitted = false }: DocOptions) {
   return `<!doctype html>
 <html lang="pt-BR" data-theme="${theme}">
 <head>
@@ -49,7 +51,11 @@ export function buildKitDocument(item: KitItem, d: KitDetail, { theme, base, min
 html:not([data-ready]) body { visibility: hidden; }
 ${d.frameCss}
 html, body { height: auto; }
-/* The demo sits inside a THOTH page: a scroll area in the flow (the chat log) hands the
+${fitted ? `/* The frame grows to the demo's height, so the page never scrolls inside it: while the frame was
+   still catching up with the demo (on load, or as it grew), a scroll bar flashed in and pushed the
+   demo sideways. Scrolling stays with the THOTH page. */
+html { overflow: hidden; }
+` : ''}/* The demo sits inside a THOTH page: a scroll area in the flow (the chat log) hands the
    wheel back to that page at its ends instead of trapping it. Dialogs keep their own. */
 #demo :not(dialog, dialog *) { overscroll-behavior-y: auto; }
 .canvas { border: 0; border-radius: 0; min-height: ${minHeight}px; }
@@ -100,7 +106,7 @@ export function KitFrame({ item, detail, theme, reloadKey, minHeight: min, class
 
   // Built once per demo: theme changes are applied live, without reloading.
   const srcDoc = useMemo(
-    () => buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight }),
+    () => buildKitDocument(item, detail, { theme: themeRef.current, base: '/kit/', minHeight, fitted: true }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [item, detail, reloadKey],
   )

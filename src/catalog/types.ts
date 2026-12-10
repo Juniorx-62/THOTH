@@ -160,6 +160,13 @@ export interface AnimationDefinition {
   /** The demo stages the piece in a scene that the page can switch off ("Só o efeito"). */
   hasScene?: boolean
   /**
+   * How the gallery card fits the demo (FitStage), only there. Default: the demo's layout box, never
+   * enlarged. `visible` measures what is painted at rest; `focus` (a CSS selector) frames one element, for
+   * demos that keep a big empty room for their effect (the confetti's flight), which otherwise made the
+   * piece tiny in the card.
+   */
+  cardFit?: { measure?: 'box' | 'visible'; focus?: string; maxScale?: number }
+  /**
    * The declarative source of a fromSpec animation (Motion values on one element). The HTML export
    * generates CSS from it (decisão 0027, relation 'generated'), so both formats come from the same values.
    */

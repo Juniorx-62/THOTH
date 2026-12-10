@@ -308,6 +308,8 @@ export const confettiBurst = defineAnimation({
   engine: 'motion',
   trigger: 'press',
   defaults: { duration: 1600, delay: 0, easing: 'linear', count: 56, spread: 90, height: 110 },
+  // In the card, the button at its real size: the demo keeps 224 px of room for the flight, which shrank it to half.
+  cardFit: { focus: 'button', maxScale: 1 },
   controls: {
     count: { type: 'number', label: 'Quantidade de peças', min: 10, max: 150, step: 2 },
     spread: { type: 'number', label: 'Abertura do leque', min: 10, max: 180, step: 5, unit: '°' },

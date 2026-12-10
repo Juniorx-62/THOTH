@@ -222,7 +222,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
       <div
         inert={!live}
         aria-hidden
-        className={cn('still-preview relative flex h-40 items-center justify-center overflow-hidden border-b border-border bg-construction sm:h-48', live && 'z-10')}
+        className={cn('still-preview relative flex h-48 items-center justify-center overflow-hidden border-b border-border bg-construction', live && 'z-10')}
       >
         <LazyMount
           eager={eager}
@@ -240,7 +240,7 @@ const AnimationCard = memo(function AnimationCard({ def, reduced, eager, hidden 
             />
           }
         >
-          <FitStage measure="box" maxScale={1} minScale={0.5} className="absolute inset-0" innerClassName={cn(!live && 'pointer-events-none')}>
+          <FitStage measure={def.cardFit?.measure ?? 'box'} focus={def.cardFit?.focus} maxScale={def.cardFit?.maxScale ?? 1} minScale={0.5} className="absolute inset-0" innerClassName={cn(!live && 'pointer-events-none')}>
             {demo}
           </FitStage>
         </LazyMount>

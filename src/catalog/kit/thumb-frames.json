@@ -240,10 +240,10 @@
     "pageH": 400
   },
   "flip-words": {
-    "x": 0,
-    "y": 33,
-    "width": 640,
-    "height": 360,
+    "x": 105,
+    "y": 92,
+    "width": 430,
+    "height": 242,
     "pageW": 640,
     "pageH": 400
   },
@@ -568,10 +568,10 @@
     "pageH": 400
   },
   "text-effect": {
-    "x": 170,
-    "y": 81,
-    "width": 470,
-    "height": 265,
+    "x": 130,
+    "y": 107,
+    "width": 380,
+    "height": 214,
     "pageW": 640,
     "pageH": 400
   },

@@ -113,6 +113,9 @@ function frame(pageW, pageH, aspect, minW, pad) {
       return ps.content !== 'none' && ps.content !== 'normal' && ps.display !== 'none' &&
         (!/^(transparent|rgba\(0, 0, 0, 0\))$/.test(ps.backgroundColor) || parseFloat(ps.borderTopWidth) > 0 || ps.content.replace(/["']/g, '').trim() !== '')
     })) add(rect)
+    // Screen-reader-only text (a 1 px box that clips it): its range still spans the whole line, and
+    // pulled the frame off the visible text (Texto animado por palavra and Troca de palavras came out off-center).
+    if (rect.width <= 2 || rect.height <= 2 || el.closest('.ac-sr, .sr-only')) continue
     for (const node of el.childNodes) {
       if (node.nodeType !== 3 || !node.textContent.trim()) continue
       range.selectNodeContents(node)

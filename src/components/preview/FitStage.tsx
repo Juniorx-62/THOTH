@@ -42,6 +42,11 @@ function visibleBox(root: HTMLElement) {
       if (!(node instanceof Element)) continue
       const cs = getComputedStyle(node)
       if (cs.display === 'none' || cs.visibility === 'hidden') continue
+      // A `display: contents` wrapper has no box (0 × 0): what it holds is what counts.
+      if (cs.display === 'contents') {
+        walk(node)
+        continue
+      }
       const rect = node.getBoundingClientRect()
       // Screen-reader-only text: 1 px boxes that clip their content.
       if (rect.width <= 2 && rect.height <= 2) continue
@@ -92,6 +97,15 @@ function layoutBox(root: HTMLElement) {
   return Number.isFinite(l) ? { x: l, y: t, w: r - l, h: b - t } : null
 }
 
+/** Box of `target` in the piece's own (unscaled) pixels. */
+function focusBox(root: HTMLElement, target: Element) {
+  const origin = root.getBoundingClientRect()
+  const scale = root.offsetWidth ? origin.width / root.offsetWidth : 1
+  const r = target.getBoundingClientRect()
+  if (!r.width || !r.height) return null
+  return { x: (r.left - origin.left) / scale, y: (r.top - origin.top) / scale, w: r.width / scale, h: r.height / scale }
+}
+
 interface FitStageProps {
   children: ReactNode
   /**
@@ -115,6 +129,11 @@ interface FitStageProps {
    * for animations, whose painted area changes from frame to frame.
    */
   measure?: 'visible' | 'box'
+  /**
+   * CSS selector of the element to frame, inside the piece, instead of measuring the whole piece:
+   * for demos that keep a big empty room around their subject (the confetti button and its flight).
+   */
+  focus?: string
   /** Classes for the stage (height, background, border). */
   className?: string
   /** Classes for the scaled piece (e.g. pointer-events). */
@@ -134,7 +153,7 @@ interface FitStageProps {
  * - the stage is hidden until the first measurement, instead of flashing at
  *   scale 1 and overflowing.
  */
-export function FitStage({ children, mode = 'center', measure = 'visible', maxScale = 1.2, minScale: min, className, innerClassName }: FitStageProps) {
+export function FitStage({ children, mode = 'center', measure = 'visible', focus, maxScale = 1.2, minScale: min, className, innerClassName }: FitStageProps) {
   const minScale = min ?? (mode === 'fill' ? 0.45 : 0.55)
   const stage = useRef<HTMLDivElement>(null)
   const clip = useRef<HTMLDivElement>(null)
@@ -185,7 +204,9 @@ export function FitStage({ children, mode = 'center', measure = 'visible', maxSc
         // What you actually see, not the box: demos reserve room under them for menus
         // that open on click, and that empty room must not make the piece tiny.
         let c: ReturnType<typeof layoutBox>
-        if (measure === 'box') c = layoutBox(piece)
+        const target = focus ? piece.querySelector(focus) : null
+        if (target) c = focusBox(piece, target)
+        else if (measure === 'box') c = layoutBox(piece)
         else {
           const w = piece.offsetWidth
           const h = piece.offsetHeight
@@ -212,7 +233,7 @@ export function FitStage({ children, mode = 'center', measure = 'visible', maxSc
     ro.observe(box)
     ro.observe(piece)
     return () => ro.disconnect()
-  }, [mode, measure, maxScale, minScale])
+  }, [mode, measure, focus, maxScale, minScale])
 
   return (
     <div ref={stage} className={cn(!className?.includes('absolute') && 'relative', 'overflow-hidden', className)}>

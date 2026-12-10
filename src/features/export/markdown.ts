@@ -142,6 +142,7 @@ export const MARKDOWN_FIELDS = {
     example: 'ignorado',
     // Only the demo's staging in the lab (a scene around the piece): never in the code.
     hasScene: 'ignorado',
+    cardFit: 'ignorado',
     // The same values the code prints (keyframes, transition): the Markdown already has them.
     spec: 'ignorado',
     // A port to plain JavaScript: the HTML export ships it; the Markdown points to the reference code.

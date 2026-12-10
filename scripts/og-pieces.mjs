@@ -67,8 +67,10 @@ try {
   // Density 3: the photo is also the preview of "Ideias para…", shown larger than on the share card.
   await page.call('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 3, mobile: false })
   await page.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
-  for (const kind of ['components', 'layouts']) {
-    const todo = kinds[kind].items.filter((it) => want(it.id) && (!stagesOnly || ideaPieces.has(`${kind}/${it.id}`)))
+  // Animations already have thumbnails (density 2); the ones cited by "Ideias para…" are shot again at
+  // density 3, because that card shows them larger, up to a phone at 3x.
+  for (const kind of ['components', 'layouts', 'animations']) {
+    const todo = kinds[kind].items.filter((it) => want(it.id) && (!stagesOnly || ideaPieces.has(`${kind}/${it.id}`)) && (kind !== 'animations' || ideaPieces.has(`${kind}/${it.id}`)))
     if (!todo.length) continue
     await page.goto(`${base}/${kind}`, { waitMs: 2500 })
     // O botão de tema do próprio app, até a página hidratar e trocar (como em animation-thumbs.mjs).
@@ -83,14 +85,22 @@ try {
     for (const it of todo) {
       const rect = await page.eval(`(async () => {
         const card = [...document.querySelectorAll('article')].find((a) => a.querySelector('a[href="/${kind}/${it.id}"]'))
-        const box = ${kind === 'components' ? `card?.querySelector('.still-preview')` : `card?.querySelector('.bg-construction')`}
+        const box = ${kind === 'layouts' ? `card?.querySelector('.bg-construction')` : `card?.querySelector('.still-preview')`}
         if (!box) return null
+        // Without the gallery card's border and rounded corners: the photo is shown edge to edge in other
+        // frames (the Ideias card), where the corner arcs of this card looked like a broken border.
+        for (let el = box; el && el !== card.parentElement; el = el.parentElement) {
+          el.style.setProperty('border-radius', '0', 'important')
+          el.style.setProperty('border-color', 'transparent', 'important')
+          el.style.setProperty('box-shadow', 'none', 'important')
+          el.style.setProperty('outline', 'none', 'important')
+        }
         box.scrollIntoView({ block: 'center' })
         let ready = false
         for (let i = 0; i < 100 && !ready; i++) {
           await new Promise((r) => setTimeout(r, 60))
           ${
-            kind === 'components'
+            kind !== 'layouts'
               ? `ready = box.childElementCount > 0 && box.querySelector('*')?.getBoundingClientRect().height > 0`
               : `const frame = box.querySelector('.still-preview'); ready = !!frame && frame.style.visibility !== 'hidden'`
           }

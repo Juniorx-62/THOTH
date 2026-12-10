@@ -8,13 +8,13 @@ import type { VanillaPort } from '../../types'
  * metade direita.
  */
 export const maskRevealPort: VanillaPort = (p) => {
-  const radius = Number(p.radius ?? 90)
+  const radius = Number(p.radius ?? 65)
   return {
     html: `<div class="mask-reveal">
   <div class="mask-reveal__box" data-mask-reveal>
     <img src="/fotos/premium/lago-alpino.webp" alt="Lago de montanha ao entardecer, com o céu rosado refletido na água" draggable="false">
     <img class="mask-reveal__top" src="/fotos/premium/lago-alpino-noite.webp" alt="" draggable="false">
-    <span class="mask-reveal__ring" aria-hidden="true" style="width: ${radius * 2}px; height: ${radius * 2}px"></span>
+    <span class="mask-reveal__ring" aria-hidden="true"></span>
     <span class="mask-reveal__chip mask-reveal__chip--left"><span aria-hidden="true" style="background: #fcd34d"></span> Entardecer</span>
     <span class="mask-reveal__chip mask-reveal__chip--right">Passe o mouse para ver a noite <span aria-hidden="true" style="background: #a5b4fc"></span></span>
     <div class="mask-reveal__caption">
@@ -55,6 +55,8 @@ export const maskRevealPort: VanillaPort = (p) => {
   position: absolute;
   top: 0;
   left: 0;
+  width: 0;
+  height: 0;
   border: 1px solid rgb(255 255 255 / 0.8);
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 8px 30px rgb(0 0 0 / 0.35);
@@ -135,7 +137,9 @@ function maskReveal(box, opts = options) {
     s.r += (s.tr - s.r) * 0.16
     const r = Math.max(0, s.r)
     top.style.clipPath = 'circle(' + r.toFixed(1) + 'px at ' + s.x.toFixed(1) + 'px ' + s.y.toFixed(1) + 'px)'
-    ring.style.transform = 'translate(' + (s.x - opts.radius).toFixed(1) + 'px, ' + (s.y - opts.radius).toFixed(1) + 'px) scale(' + (r / opts.radius).toFixed(3) + ')'
+    // O anel sai do mesmo raio e centro da janela, no mesmo quadro: os dois ficam sempre juntos.
+    ring.style.width = ring.style.height = (r * 2).toFixed(1) + 'px'
+    ring.style.transform = 'translate(' + (s.x - r).toFixed(1) + 'px, ' + (s.y - r).toFixed(1) + 'px)'
     ring.style.opacity = s.r > 2 ? '1' : '0'
     const moving = Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(s.tr - s.r) > 0.4
     s.frame = moving ? requestAnimationFrame(run) : 0

@@ -19,14 +19,14 @@ export interface MaskRevealProps {
  * line up) shows only inside a round window
  * that trails the pointer with a soft lag and swells when the pointer arrives,
  * with a thin ring marking its edge. The window is a clip-path on the top
- * photo and the ring a transform, both written straight to the DOM in a frame
- * loop that runs only while they move; nothing is stored in React state and no
- * layout property changes. The first photo has its alt text and the card its
+ * photo and the ring a small absolute circle sized from the same radius, both
+ * written straight to the DOM in a frame loop that runs only while they move;
+ * nothing is stored in React state. The first photo has its alt text and the card its
  * caption; the reveal is decoration. Without a mouse, or with reduced motion,
  * the second photo shows as a still on the right half.
  */
 export function MaskReveal({
-  radius = 90,
+  radius = 65,
   follow = 0.14,
   base = '/fotos/premium/lago-alpino.webp',
   reveal = '/fotos/premium/lago-alpino-noite.webp',
@@ -37,15 +37,23 @@ export function MaskReveal({
   const top = useRef<HTMLImageElement>(null)
   const ring = useRef<HTMLSpanElement>(null)
   const s = useRef({ x: 0, y: 0, tx: 0, ty: 0, r: 0, tr: 0, frame: 0 })
+  // Read by the frame loop each frame: a loop started before a change of size or follow would
+  // otherwise keep the old values, and the ring drifted off the round window.
+  const opts = useRef({ radius, follow })
+  opts.current = { radius, follow }
 
   const run = () => {
     const v = s.current
-    v.x += (v.tx - v.x) * follow
-    v.y += (v.ty - v.y) * follow
+    const { follow: f } = opts.current
+    v.x += (v.tx - v.x) * f
+    v.y += (v.ty - v.y) * f
     v.r += (v.tr - v.r) * 0.16
-    if (top.current) top.current.style.clipPath = `circle(${Math.max(0, v.r).toFixed(1)}px at ${v.x.toFixed(1)}px ${v.y.toFixed(1)}px)`
+    const r = Math.max(0, v.r)
+    if (top.current) top.current.style.clipPath = `circle(${r.toFixed(1)}px at ${v.x.toFixed(1)}px ${v.y.toFixed(1)}px)`
     if (ring.current) {
-      ring.current.style.transform = `translate(${(v.x - radius).toFixed(1)}px, ${(v.y - radius).toFixed(1)}px) scale(${(Math.max(0, v.r) / radius).toFixed(3)})`
+      // The ring is drawn from the same radius and center as the window, in the same frame, so the two always match.
+      ring.current.style.width = ring.current.style.height = `${(r * 2).toFixed(1)}px`
+      ring.current.style.transform = `translate(${(v.x - r).toFixed(1)}px, ${(v.y - r).toFixed(1)}px)`
       ring.current.style.opacity = v.r > 2 ? '1' : '0'
     }
     const moving = Math.abs(v.tx - v.x) + Math.abs(v.ty - v.y) + Math.abs(v.tr - v.r) > 0.4
@@ -70,7 +78,7 @@ export function MaskReveal({
             v.x = v.tx
             v.y = v.ty
           }
-          v.tr = radius
+          v.tr = opts.current.radius
           kick()
         }}
         onPointerLeave={() => {
@@ -91,8 +99,7 @@ export function MaskReveal({
         <span
           ref={ring}
           aria-hidden
-          className="pointer-events-none absolute top-0 left-0 rounded-full border border-white/80 opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_8px_30px_rgb(0_0_0/0.35)] will-change-transform"
-          style={{ width: radius * 2, height: radius * 2 }}
+          className="pointer-events-none absolute top-0 left-0 size-0 rounded-full border border-white/80 opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_8px_30px_rgb(0_0_0/0.35)] will-change-transform"
         />
         <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-white ring-1 ring-white/20">
           <span aria-hidden className="size-1.5 rounded-full bg-amber-300" /> Entardecer

@@ -31,7 +31,7 @@ export const maskReveal = defineAnimation({
   addedAt: ADDED,
   engine: 'motion',
   trigger: 'hover',
-  defaults: { duration: 0, delay: 0, easing: 'standard', radius: 90, follow: 0.14 },
+  defaults: { duration: 0, delay: 0, easing: 'standard', radius: 65, follow: 0.14 },
   settings: [],
   controls: {
     radius: { type: 'number', label: 'Tamanho da lente', min: 40, max: 160, step: 5, unit: 'px' },

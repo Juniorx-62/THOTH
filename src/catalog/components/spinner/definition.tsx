@@ -44,8 +44,6 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
     { name: 'Marca', props: { variant: 'stylus', size: 'lg' } },
     { name: 'Com atraso (250 ms)', props: { delay: 250 } },
   ],
-  // In the gallery card, the largest size: the default 24 px was a dot lost in the middle of the card.
-  card: { props: { size: 'lg' } },
   // The piece by itself: the preview shows the component, not a scene around it.
   Preview: ({ variant, size, tone, label, delay, showLabel }) => <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} showLabel={showLabel} />,
   usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label, delay: p.delay, showLabel: p.showLabel }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0, showLabel: false } }),

@@ -4,5 +4,4 @@ As divergências encontradas em 17/11/2026 foram corrigidas em 18/11/2026: `docs
 
 | Documento | O que diz | O que o código faz | Prova |
 | --- | --- | --- | --- |
-| `src/catalog/categories.ts`, `layoutCategories` | parece a lista que controla as categorias de telas | nenhum código a consome: a página agrupa pelo texto `category` de cada tela | `rg layoutCategories src` |
 | README, contagens de peças | números fixos | os números mudam a cada lote | `npm run check:catalog` imprime as contagens atuais |

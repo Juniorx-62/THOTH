@@ -14,7 +14,7 @@ const tones: Record<SpinnerTone, string> = {
   error: 'text-error',
 }
 
-const sizes = { sm: 20, md: 32, lg: 48 }
+const sizes = { sm: 24, md: 40, lg: 56 }
 
 export interface SpinnerProps {
   variant?: SpinnerVariant

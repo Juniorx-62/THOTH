@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-10T03:07:20.299Z",
+ "generatedAt": "2026-12-11T03:02:20.299Z",
  "environment": {
-  "node": "v24.16.0",
-  "chrome": "Chrome/157.0.8103.81",
+  "node": "v24.22.3",
+  "chrome": "Chrome/158.0.8127.88",
   "vite": "8.3.8",
   "typescript": "5.9.3",
   "tailwindcss": "4.3.5"
@@ -6811,6 +6811,7 @@
   "component:spinner": {
    "react": {
     "status": "pass-deps",
+    "relation": "native",
     "checks": {
      "imports": {
       "ok": true
@@ -6825,7 +6826,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "27 classes"
+      "detail": "32 classes"
      },
      "typecheck": {
       "ok": true,
@@ -6837,7 +6838,7 @@
      },
      "render": {
       "ok": true,
-      "detail": "21 elementos visíveis"
+      "detail": "25 elementos visíveis"
      },
      "a11y": {
       "ok": true
@@ -6854,9 +6855,8 @@
      }
     },
     "issues": [],
-    "hash": "1b60ac91df1cd5",
-    "validatedAt": "2026-12-02T00:36:35.056Z",
-    "relation": "native"
+    "hash": "191dd875da928f",
+    "validatedAt": "2026-12-11T03:02:20.299Z"
    },
    "html": {
     "status": "pass",
@@ -8106,7 +8106,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "49 classes"
+      "detail": "52 classes"
      },
      "typecheck": {
       "ok": true,
@@ -8135,8 +8135,8 @@
      }
     },
     "issues": [],
-    "hash": "0c8fcb71674691",
-    "validatedAt": "2026-12-08T01:52:56.813Z"
+    "hash": "1680dd135c1e80",
+    "validatedAt": "2026-12-11T03:02:20.299Z"
    },
    "html": {
     "status": "pass",
@@ -28098,7 +28098,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "325 classes"
+      "detail": "326 classes"
      },
      "typecheck": {
       "ok": true,
@@ -28127,8 +28127,8 @@
      }
     },
     "issues": [],
-    "hash": "159c0f90928ad4",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "083bf7f47af306",
+    "validatedAt": "2026-12-11T03:02:20.299Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29058,7 +29058,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "373 classes"
+      "detail": "374 classes"
      },
      "typecheck": {
       "ok": true,
@@ -29087,8 +29087,8 @@
      }
     },
     "issues": [],
-    "hash": "0f6301930b8ab1",
-    "validatedAt": "2026-12-09T16:15:20.238Z"
+    "hash": "0a5ab96771947e",
+    "validatedAt": "2026-12-11T03:02:20.299Z"
    },
    "html": {
     "status": "pass-deps",

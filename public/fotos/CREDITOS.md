@@ -80,7 +80,6 @@ Escolhidas em 23/11/2026 para as cenas das animações e dos componentes (fundos
 | premium/lago-alpino | Lago alpino com céu rosado no entardecer | `1603979649806-5299879db16b` | 1600 px |
 | premium/claraboia-oval | Janela oval com treliça num edifício moderno | `1773637779219-175fee2ddd46` | 1600 px |
 | premium/relogio-escuro | Relógio de aço sobre fundo escuro | `1772638904164-eed7c6b1e57e` | 1600 px |
-| premium/relogio-pulso | Relógio escuro no pulso | `1542816340-4d3de5047cfd` | 1600 px |
 | premium/fone-escuro | Fone de ouvido prateado sobre fundo preto | `1487215078519-e21cc028cb29` | 1600 px |
 | premium/fone-amarelo | Fone de ouvido preto sobre fundo amarelo | `1505740420928-5e560c06d30e` | 1600 px |
 | premium/retrato-ana | Retrato de mulher de cabelo cacheado | `1535579710123-3c0f261c474e` | 800 × 1000 |

@@ -12,6 +12,7 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ### Removido
 - **`docs/proposals/`:** capturas de tela, cópias "antes" e o patch de propostas antigas (41 imagens) saíram do repositório; ficam no histórico do Git. Propostas e antes/depois vão para um artefato, e o `.gitignore` agora recusa imagens em `docs/`.
+- **Foto sem uso:** `public/fotos/premium/relogio-pulso.webp` (nenhuma peça a usava) e a linha dela em `public/fotos/CREDITOS.md`.
 
 ## 2026-12-09
 

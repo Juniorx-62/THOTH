@@ -18,7 +18,8 @@ import { cn } from '~/lib/utils'
  * first ones, so the first paint is complete): a list of 80 live previews pays
  * for the ones you can reach. It stays still on hover: zooming live content
  * makes the browser re-rasterize its text, which reads as a flicker. Off
- * screen, the card skips rendering work (cv-auto). Memoized, and the preview
+ * screen, the card skips rendering work (cv-auto, once the page has laid out every card
+ * at its real height). Memoized, and the preview
  * too: filtering the list (`hidden`) never re-renders a preview.
  */
 export const ComponentCard = memo(function ComponentCard({

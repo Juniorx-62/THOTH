@@ -2,6 +2,12 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-11
+
+### Corrigido
+- **Posição da tela ao voltar para uma galeria:** ao sair de uma peça e voltar para Componentes, Animações, Modelos de tela, Orthos UI ou Inspirações, a rolagem voltava ao mesmo número, mas os cartões chegavam deslocados (de 20 a 200 px no computador e até 780 px no celular). Os cartões fora da tela pulam o desenho (`content-visibility`) e, numa página recém-montada, ocupavam uma altura estimada de 340 px em vez da real. Agora a página desenha todos os cartões uma vez no tamanho real e só então liga essa economia (`data-cards-settled`, posto pelo roteador depois de cada navegação), que passa a lembrar a altura certa de cada cartão. A posição volta exata nas quatro galerias medidas, no celular e no computador, e a troca de tema continua pagando só pelos cartões visíveis.
+- **Indicador de carregamento maior:** os tamanhos passaram de 16, 24 e 36 px para 20, 32 e 48 px (pequeno, médio e grande). Vale também para os usos dentro do THOTH: o "digitando…" dos modelos de tela e o carregamento de página e do editor.
+
 ## 2026-12-10
 
 ### Corrigido

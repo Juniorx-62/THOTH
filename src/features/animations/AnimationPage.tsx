@@ -265,7 +265,9 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
                 allowMotion={motionAllowed || !timeline}
                 label={`Demonstração: ${def.name}`}
               >
-                <SceneModeContext.Provider value={sceneMode}>
+                {/* Only pieces with a scene have "Só o efeito": the phone's default 'effect' used to reach pieces
+                    without one too, and stripped the props that stage their demo (Letreiro em curva came up empty). */}
+                <SceneModeContext.Provider value={def.hasScene ? sceneMode : 'scene'}>
                   <div className={isTextAnimation(def.category) ? 'flex w-full justify-center text-center select-none' : 'contents select-none'}>
                       <Demo params={params} playing={timeline ? playing : true} iteration={iteration} loop={loop && motionAllowed} setParam={set} />
                     </div>

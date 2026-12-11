@@ -19,15 +19,7 @@ function Keyed({ label, start, startMuted, step, disabled }: VolumeControlDemoPr
   const [value, setValue] = useState(start)
   const [muted, setMuted] = useState(startMuted)
   return (
-    // In a small player, so the control is seen where it lives in a real screen.
-    <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-border bg-surface p-5">
-      <div className="flex items-center gap-3">
-        <img src="/fotos/lugares/recife-mar.webp" alt="" className="size-12 rounded-lg object-cover" />
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-semibold text-fg">Maré baixa</span>
-          <span className="truncate text-xs text-fg-subtle">Podcast Café com Código · episódio 42</span>
-        </div>
-      </div>
+    <div className="w-full max-w-sm">
       <VolumeControl label={label} value={value} onValueChange={setValue} muted={muted} onMutedChange={setMuted} step={step} disabled={disabled} />
     </div>
   )

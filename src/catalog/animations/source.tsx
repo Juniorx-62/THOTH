@@ -201,8 +201,11 @@ export interface FileSource<P> {
 export function fromFile<P>({ source, Component, props, stage, Frame, paused, loop, example, vanilla }: FileSource<P>): AnimationSource {
   function FileDemo({ params, playing, iteration, loop: repeat }: AnimationDemoProps) {
     const lab = { ...(paused ? { [paused]: !playing } : {}), ...(loop ? { [loop]: repeat } : {}) }
-    // "Só o efeito": no scene and none of the staging props that fit the piece to it.
-    const bare = useSceneMode() === 'effect'
+    // "Só o efeito": no scene and none of the staging props that fit the piece to it. Only a piece with a
+    // scene (Frame) has that mode: for the others, the staging props are the demo itself (the curve and
+    // photos of Letreiro em curva), and dropping them left an empty stage.
+    const mode = useSceneMode()
+    const bare = !!Frame && mode === 'effect'
     const el = <Component key={iteration} {...(props(params) as P)} {...(bare ? {} : (stage?.(params) as P))} {...lab} />
     return Frame && !bare ? <Frame params={params}>{el}</Frame> : el
   }

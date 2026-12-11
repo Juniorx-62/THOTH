@@ -11,3 +11,10 @@ dist
 .env.*
 !.env.example
 .qa-visual/
+
+# Capturas e propostas em imagem não entram no repositório (vão para um artefato ou para a pasta temporária).
+docs/**/*.png
+docs/**/*.jpg
+docs/**/*.jpeg
+docs/**/*.webp
+docs/**/*.gif

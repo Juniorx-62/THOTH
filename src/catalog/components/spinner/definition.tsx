@@ -42,14 +42,8 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
     { name: 'Marca', props: { variant: 'stylus', size: 'lg' } },
     { name: 'Com atraso (250 ms)', props: { delay: 250 } },
   ],
-  // In a loading card, as it is used: on its own, a 24 px spinner was a dot lost in the middle of the preview.
-  Preview: ({ variant, size, tone, label, delay }) => (
-    <div className="flex w-[min(320px,100%)] flex-col items-center gap-3 rounded-2xl border border-border bg-surface px-6 py-10 text-center">
-      <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} />
-      <p className="mt-1 text-sm font-medium text-fg">Carregando seus pedidos</p>
-      <p className="text-xs text-fg-subtle">Isso leva só alguns segundos.</p>
-    </div>
-  ),
+  // The piece by itself: the preview shows the component, not a scene around it.
+  Preview: ({ variant, size, tone, label, delay }) => <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} />,
   usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label, delay: p.delay }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0 } }),
   a11y: [
     'Usa role="status" com aria-label, para o leitor de tela anunciar o carregamento; o desenho é decorativo e fica oculto.',

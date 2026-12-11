@@ -14,6 +14,6 @@ O THOTH oferece paletas para trocar em quatro lugares: as marcas por segmento da
 - **Hexadecimal:** as paletas continuam em hexadecimal, porque o projeto inteiro (tokens da marca, `check-contrast`, Estúdio) usa hexadecimal. O oklch serviu para escolher os tons, não para gravá-los.
 
 ## Consequências
-- São só dados em arrays: nada vai para `archive/`. A lista do que saiu está no CHANGELOG e no relatório (`docs/proposals/paletas-2026-12/`).
+- São só dados em arrays: nada vai para `archive/`. A lista do que saiu está no CHANGELOG (o relatório com capturas saiu do repositório; fica no histórico do Git).
 - Uma paleta nova que não passe em AA quebra `npm test`, e com ele o `verify`.
 - Quem tinha escolhido "Oceano" ou "Floresta" no Seletor de tema volta à primeira opção: a escolha não é salva, só existe na demonstração.

@@ -2,6 +2,15 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-10
+
+### Corrigido
+- **Letreiro em curva vazio no celular:** no celular, a página da animação abre em "Só o efeito", e esse modo tirava da demo as propriedades que montam a cena. No Letreiro, elas são a própria demo (a curva e as fotos), e a prévia ficava vazia. "Só o efeito" agora só vale para as animações que têm cena; as outras mostram a demo inteira em qualquer tela.
+- **Indicador de carregamento, Anel de progresso e Controle de volume:** a prévia volta a mostrar só o componente, sem os cenários montados em volta (o cartão "Carregando seus pedidos", o álbum de fotos e o player de podcast), que deixavam a peça pequena dentro de outra coisa. As imagens de compartilhamento das três foram refeitas.
+
+### Removido
+- **`docs/proposals/`:** capturas de tela, cópias "antes" e o patch de propostas antigas (41 imagens) saíram do repositório; ficam no histórico do Git. Propostas e antes/depois vão para um artefato, e o `.gitignore` agora recusa imagens em `docs/`.
+
 ## 2026-12-09
 
 ### Corrigido
@@ -115,7 +124,6 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 
 ## 2026-12-07
 ### Paletas alternáveis revisadas (ADR 0028)
-Relatório com antes e depois, referências e capturas: `docs/proposals/paletas-2026-12/README.md`.
 - **Marcas da prévia (modelos de tela):** Café e Viagens ajustados (o texto do botão do Café claro estava em 4,34:1; Viagens trocou o ciano e o fundo azul-gelo por verde-mar suave sobre areia). Esporte perdeu o verde elétrico e ficou com grafite e um só acento laranja-sinal. Novas: Ateliê, Bem-estar e Produto digital. Todas definem texto, destaque e foco próprios e passam em AA nos dois temas, incluindo a borda de campo (antes abaixo de 3:1 nas três).
 - **Seletor de tema:** saem Oceano e Floresta; entram Grafite, Sálvia e Névoa; Areia fica com o texto discreto em AA (era 3,28:1). Os esquemas moram em `theme-picker/schemes.ts`.
 - **Seletor de cor:** saem Ciano, Verde, Laranja, Vermelho e Roxo; entram Índigo, Ardósia, Sálvia, Ocre e Terracota.
@@ -194,7 +202,7 @@ Relatório com antes e depois, referências e capturas: `docs/proposals/paletas-
 - **Texto cortado:** título da tarefa, nó de ação e avisos do menu lateral quebram em até 2 linhas; as demais reticências ganharam `title`. Alvos de toque maiores em Fila de notícias e na tira de abas; `Folder` sem fonte de 8 px.
 - **Componentes:** ordenar por "Mais recentes" ou nome, selo "novo" nas 8 últimas peças. **Modelos de tela:** botão "Tela cheia". **Página de produto:** barra de compra fixa no celular, "Não sabe o seu tamanho?" (altura e peso), brilho com a cor escolhida e troca de foto com transição.
 - **Início:** o cartão da Ana Souza (primeira peça da tela inicial) ganhou o **Cursor Glow**: brilho sob o mouse e anel de luz na borda, também na vizinhança (até 140 px ao redor). Desligado com movimento reduzido e em telas de toque.
-- **Proposta da tela inicial** (A a E, em `docs/proposals/`, com antes, depois e como desfazer): histórico no topo para quem já usa, atalhos por categoria no lugar dos números, painel como sexta peça, cor e cantos no cartão da Ana e mascote inteiro. Só vale se for aprovada.
+- **Proposta da tela inicial** (A a E; as capturas e cópias da proposta saíram do repositório em 11/12 e ficam só no histórico do Git): histórico no topo para quem já usa, atalhos por categoria no lugar dos números, painel como sexta peça, cor e cantos no cartão da Ana e mascote inteiro. Só vale se for aprovada.
 - **Mais melhorias:** foto do produto amplia com clique (o mouse ou o dedo escolhe a parte em foco); ao adicionar, a miniatura voa até a sacola e o ícone dá um salto (sem movimento reduzido); o botão "Movimento reduzido" na prévia da animação mostra como ela fica para quem pede menos movimento; o controle segmentado esmaece a borda por onde rola, com a mesma regra das abas (`_shared/scroll-fade.ts`).
 - Novo `scripts/scan-mobile.mjs` (varredura do celular, em `docs/DEVELOPMENT.md`).
 ### Ajustes de organização e acabamento (revisão do uso)

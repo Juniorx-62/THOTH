@@ -104,20 +104,13 @@ export const progressRingDefinition = defineComponent<RingDemoProps>({
       )
     }
     const files = Math.round(((current ?? 0) / 100) * 20)
-    // In an upload card, so the ring is seen at the size it has in a real screen.
     return (
-      <div className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-border bg-surface p-5">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-sm font-semibold text-fg">Álbum “Férias em Porto de Galinhas”</span>
-          <span className="text-xs text-fg-subtle">20 fotos · 48 MB</span>
-        </div>
-        <ProgressRing
-          {...common}
-          value={current}
-          label={indeterminate ? 'Preparando o envio' : (current ?? 0) >= 100 ? 'Fotos enviadas' : 'Enviando fotos'}
-          description={indeterminate ? 'Calculando o tempo restante' : `${files} de 20 arquivos`}
-        />
-      </div>
+      <ProgressRing
+        {...common}
+        value={current}
+        label={indeterminate ? 'Preparando o envio' : (current ?? 0) >= 100 ? 'Fotos enviadas' : 'Enviando fotos'}
+        description={indeterminate ? 'Calculando o tempo restante' : `${files} de 20 arquivos`}
+      />
     )
   },
   usage: (p) =>

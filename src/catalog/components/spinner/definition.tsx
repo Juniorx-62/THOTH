@@ -15,6 +15,7 @@ interface SpinnerDemoProps {
   tone: SpinnerTone
   label: string
   delay: number
+  showLabel: boolean
 }
 
 export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
@@ -27,12 +28,13 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
   addedAt: '2026-11-14T10:50:00Z',
   files: [{ name: 'Spinner.tsx', path: 'components/spinner/Spinner.tsx' }],
   reference: { label: 'MDN: papel ARIA status', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/status_role' },
-  defaultProps: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0 },
+  defaultProps: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0, showLabel: false },
   controls: {
     variant: { type: 'segmented', label: 'Estilo', options: options('ring', 'dots', 'bars', 'stylus') },
     size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md', 'lg') },
     tone: { type: 'color', label: 'Cor', options: toneOptions('primary', 'success', 'warning', 'error') },
-    label: { type: 'text', label: 'Texto para leitores de tela' },
+    label: { type: 'text', label: 'Texto', description: 'Anunciado pelo leitor de tela e escrito ao lado com "Mostrar o texto"' },
+    showLabel: { type: 'boolean', label: 'Mostrar o texto' },
     delay: { type: 'number', label: 'Aparecer depois de', min: 0, max: 1000, step: 50, unit: 'ms', description: 'Assim, respostas rápidas nem chegam a mostrar o indicador' },
   },
   variants: [
@@ -42,12 +44,14 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
     { name: 'Marca', props: { variant: 'stylus', size: 'lg' } },
     { name: 'Com atraso (250 ms)', props: { delay: 250 } },
   ],
+  // In the gallery card, the largest size: the default 24 px was a dot lost in the middle of the card.
+  card: { props: { size: 'lg' } },
   // The piece by itself: the preview shows the component, not a scene around it.
-  Preview: ({ variant, size, tone, label, delay }) => <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} />,
-  usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label, delay: p.delay }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0 } }),
+  Preview: ({ variant, size, tone, label, delay, showLabel }) => <Spinner key={delay} variant={variant} size={size} tone={tone} label={label} delay={delay} showLabel={showLabel} />,
+  usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label, delay: p.delay, showLabel: p.showLabel }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0, showLabel: false } }),
   a11y: [
-    'Usa role="status" com aria-label, para o leitor de tela anunciar o carregamento; o desenho é decorativo e fica oculto.',
-    'Com movimento reduzido (prefers-reduced-motion), a animação para, mas o indicador continua visível.',
+    'Usa role="status" com aria-label, para o leitor de tela anunciar o carregamento; o desenho é decorativo e fica oculto. Com "Mostrar o texto", o próprio texto escrito é o que se anuncia.',
+    'Com movimento reduzido (prefers-reduced-motion), a animação para, mas o indicador continua visível, também no código copiado (motion-reduce:animate-none).',
   ],
 })
 

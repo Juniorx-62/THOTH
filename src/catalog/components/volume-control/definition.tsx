@@ -58,7 +58,7 @@ export const volumeControlDefinition = defineComponent<VolumeControlDemoProps>({
     jsx('VolumeControl', { label: p.label, value: raw('volume'), onValueChange: raw('setVolume'), muted: raw('mudo'), onMutedChange: raw('setMudo'), step: p.step, disabled: p.disabled }, { defaults: { step: 5, disabled: false } }),
   a11y: [
     'O botão de silenciar é um botão de alternância ("pressionado" quando está mudo) com nome que muda: "Silenciar" ou "Ativar o som". A barra é um controle de intervalo nativo: setas, Home, End e PageUp/PageDown.',
-    'O leitor de tela anuncia "Mudo" ou a porcentagem. Mexer na barra com o som desligado liga o som de novo.',
-    'Não há animação própria, então nada muda com movimento reduzido.',
+    'O leitor de tela anuncia "Mudo" ou a porcentagem. Mexer na barra com o som desligado liga o som de novo, e "Ativar o som" com a barra em 0 volta ao último volume ouvido.',
+    'A única animação é a bolinha crescer um pouco sob o mouse, desligada com movimento reduzido.',
   ],
 })

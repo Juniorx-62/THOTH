@@ -71,10 +71,12 @@ export function Spinner({ variant = 'ring', size = 'md', tone = 'primary', label
         )}
         {variant === 'bars' && (
           <span className="flex items-end" style={{ gap: px / 10, height: px }} aria-hidden>
+            {/* With reduced motion the bars stop at one height and fade out in steps: stopped at
+                different heights they read as a chart, not as loading. */}
             {[0, 1, 2, 3].map((i) => (
               <span
                 key={i}
-                className="animate-pulse rounded-sm bg-current motion-reduce:animate-none"
+                className={cx('animate-pulse rounded-sm bg-current motion-reduce:!h-3/5 motion-reduce:animate-none', ['', 'motion-reduce:opacity-75', 'motion-reduce:opacity-50', 'motion-reduce:opacity-25'][i])}
                 style={{ width: px / 7, height: `${40 + ((i * 23) % 60)}%`, animationDelay: `${i * 0.15}s`, animationDuration: '0.8s' }}
               />
             ))}

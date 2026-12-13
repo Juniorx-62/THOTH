@@ -49,7 +49,7 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
   usage: (p) => `import { Spinner } from './Spinner'\n\n` + jsx('Spinner', { variant: p.variant, size: p.size, tone: p.tone, label: p.label, delay: p.delay, showLabel: p.showLabel }, { defaults: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0, showLabel: false } }),
   a11y: [
     'Usa role="status" com aria-label, para o leitor de tela anunciar o carregamento; o desenho é decorativo e fica oculto. Com "Mostrar o texto", o próprio texto escrito é o que se anuncia.',
-    'Com movimento reduzido (prefers-reduced-motion), a animação para, mas o indicador continua visível, também no código copiado (motion-reduce:animate-none).',
+    'Com movimento reduzido (prefers-reduced-motion), a animação para, mas o indicador continua visível, também no código copiado (motion-reduce:animate-none). As barras param na mesma altura, cada uma mais clara, para não parecerem um gráfico.',
   ],
 })
 

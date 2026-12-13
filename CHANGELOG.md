@@ -2,6 +2,13 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-12
+
+### Corrigido
+- **Indicador de carregamento, estilo Barras, com movimento reduzido:** as barras paravam em alturas diferentes e pareciam um gráfico. Agora param na mesma altura, cada uma mais clara que a anterior.
+- **Busca (Ctrl+K):** as sugestões de quando nada é encontrado tinham maiúsculas misturadas ("tabelas, botão, Tooltip"); agora estão todas em minúsculas.
+- **Inspirações:** conferida a posição ao voltar, depois da correção de 11/12 nos cartões das galerias. Ela volta exata ao fechar uma referência e ao voltar de outra página, no celular e no computador.
+
 ## 2026-12-11
 
 ### Corrigido

@@ -196,7 +196,7 @@ export function CommandPalette() {
               {/* Three tries that always find something: a category, a Portuguese name, an English one. */}
               <div className="mt-2 flex flex-wrap justify-center gap-1.5">
                 <span className="text-xs text-fg-subtle">Tente</span>
-                {['tabelas', 'botão', 'Tooltip'].map((t) => (
+                {['tabelas', 'botão', 'tooltip'].map((t) => (
                   <button
                     key={t}
                     type="button"

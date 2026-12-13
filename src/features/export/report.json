@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T04:05:30.556Z",
+ "generatedAt": "2026-12-13T00:26:33.710Z",
  "environment": {
   "node": "v24.22.3",
   "chrome": "Chrome/158.0.8127.88",
@@ -6826,7 +6826,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "32 classes"
+      "detail": "36 classes"
      },
      "typecheck": {
       "ok": true,
@@ -6855,8 +6855,8 @@
      }
     },
     "issues": [],
-    "hash": "1d6c9954740c4d",
-    "validatedAt": "2026-12-11T04:05:30.556Z"
+    "hash": "10b68f84305938",
+    "validatedAt": "2026-12-13T00:26:33.710Z"
    },
    "html": {
     "status": "pass",
@@ -28098,7 +28098,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "326 classes"
+      "detail": "330 classes"
      },
      "typecheck": {
       "ok": true,
@@ -28127,8 +28127,8 @@
      }
     },
     "issues": [],
-    "hash": "159b0e864cc99b",
-    "validatedAt": "2026-12-11T04:05:30.556Z"
+    "hash": "02a1618836078c",
+    "validatedAt": "2026-12-13T00:26:33.710Z"
    },
    "html": {
     "status": "pass-deps",
@@ -29058,7 +29058,7 @@
      },
      "classes": {
       "ok": true,
-      "detail": "374 classes"
+      "detail": "378 classes"
      },
      "typecheck": {
       "ok": true,
@@ -29087,8 +29087,8 @@
      }
     },
     "issues": [],
-    "hash": "1e08f10b13f649",
-    "validatedAt": "2026-12-11T04:05:30.556Z"
+    "hash": "1e2b1982048ec9",
+    "validatedAt": "2026-12-13T00:26:33.710Z"
    },
    "html": {
     "status": "pass-deps",

@@ -2,6 +2,7 @@ import { defineAnimation } from '../../define'
 import { fromFile } from '../source'
 import { lazySource } from './code-defaults'
 import { DomeGallery } from '../interactive/DomeGallery'
+import { domeGalleryPort } from '../vanilla/dome-gallery'
 
 /*
  * Fourth batch of interface effects inspired by the free React Bits
@@ -31,7 +32,12 @@ export const domeGallery = defineAnimation({
     radius: { type: 'number', label: 'Raio do globo', min: 110, max: 260, step: 5, unit: 'px' },
     autoRotate: { type: 'boolean', label: 'Girar sozinho' },
   },
-  ...fromFile({ source: domeGallerySource, Component: DomeGallery, props: (p) => ({ count: Number(p.count), radius: Number(p.radius), autoRotate: Boolean(p.autoRotate) }) }),
+  ...fromFile({
+    source: domeGallerySource,
+    Component: DomeGallery,
+    props: (p) => ({ count: Number(p.count), radius: Number(p.radius), autoRotate: Boolean(p.autoRotate) }),
+    vanilla: domeGalleryPort,
+  }),
   reference: { label: 'React Bits: Dome Gallery', url: 'https://reactbits.dev/components/dome-gallery' },
 })
 

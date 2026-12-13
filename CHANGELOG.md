@@ -2,6 +2,12 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-13
+
+### Adicionado
+- **Versão em HTML puro de 7 animações que só tinham React:** Texto ASCII, Texto de partículas, Cubo 3D, Carrossel em anel, Esfera de etiquetas, Galeria em cúpula e Grade de cubos (`src/catalog/animations/vanilla/`). São portes à mão, em HTML, CSS e JavaScript sem biblioteca, com os ajustes da página como opções no topo do `.js` e o mesmo teclado, textos e leitura por leitor de tela da versão React. Com movimento reduzido, nada se move sozinho. No Cubo e no Carrossel, a curva da página é lida pelo próprio navegador (`vanilla/tween.ts`); a velocidade do arraste entra no ponto onde ele para, mas não empurra a mola como no React.
+- **Mascote 3D continua só em React, com o motivo na definição:** é um personagem com dezenas de camadas em CSS 3D e uma pose calculada a cada quadro (olhar, órbita, cristais, cochilo). Uma versão à mão seria outra peça (decisão 0027, a exceção).
+
 ## 2026-12-12
 
 ### Corrigido

@@ -5,6 +5,7 @@ import { lazySource } from './code-defaults'
 import { CubeGrid } from '../interactive/CubeGrid'
 import { OrbitImages } from '../interactive/OrbitImages'
 import { PixelTransition } from '../interactive/PixelTransition'
+import { cubeGridPort } from '../vanilla/cube-grid'
 import { orbitImagesPort } from '../vanilla/orbit-images'
 import { pixelTransitionPort } from '../vanilla/pixel-transition'
 
@@ -169,6 +170,7 @@ export const cubeGrid = defineAnimation({
     source: cubeGridSource,
     Component: CubeGrid,
     props: (p) => ({ grid: Number(p.grid), tilt: Number(p.tilt), reach: Number(p.reach) }),
+    vanilla: cubeGridPort,
   }),
   reference: { label: 'React Bits: Cubes', url: 'https://reactbits.dev/animations/cubes' },
 })

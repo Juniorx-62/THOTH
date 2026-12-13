@@ -17,6 +17,9 @@ import { TagSphere } from '../interactive/TagSphere'
 import { holoCardPort } from '../vanilla/holo-card'
 import { depthParallaxPort } from '../vanilla/depth-parallax'
 import { pageTurnPort } from '../vanilla/page-turn'
+import { cube3dPort } from '../vanilla/cube-3d'
+import { ringCarouselPort } from '../vanilla/ring-carousel'
+import { tagSpherePort } from '../vanilla/tag-sphere'
 
 // Source text for the code panel, downloaded only when the effect's page opens.
 const buttonSource = lazySource(() => import('../interactive/Button3D.tsx?raw'))
@@ -123,6 +126,7 @@ export const ringCarousel = defineAnimation({
       transition: transitionOf(p),
     }),
     stage: () => ({ className: '@3xl:w-[540px]' }),
+    vanilla: ringCarouselPort,
   }),
   reference: { label: 'MDN: transform-style', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/transform-style' },
 })
@@ -157,6 +161,7 @@ export const photoCube = defineAnimation({
       inertia: Boolean(p.inertia),
       transition: transitionOf(p),
     }),
+    vanilla: cube3dPort,
   }),
   reference: { label: 'MDN: backface-visibility', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/backface-visibility' },
 })
@@ -242,6 +247,7 @@ export const tagSphere = defineAnimation({
     source: sphereSource,
     Component: TagSphere,
     props: (p) => ({ count: Number(p.count), radius: Number(p.radius), speed: Number(p.speed) }),
+    vanilla: tagSpherePort,
   }),
   reference: { label: 'MDN: requestAnimationFrame', url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/Window/requestAnimationFrame' },
 })

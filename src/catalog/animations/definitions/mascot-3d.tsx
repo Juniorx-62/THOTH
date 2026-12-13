@@ -34,6 +34,8 @@ export const thothMascot = defineAnimation({
     sleepAfter: { type: 'number', label: 'Tempo até cochilar', min: 3, max: 60, unit: 's', description: 'Quantos segundos sem mexer o mouse até ele fechar os olhos.' },
     speed: { type: 'number', label: 'Velocidade da órbita', min: 0.2, max: 3, step: 0.1 },
   },
+  // Sem porte HTML: personagem em CSS 3D com dezenas de camadas, pose calculada quadro a quadro, olhar, órbita,
+  // reunião dos cristais e cochilo; um porte à mão seria outra peça. Fica só em React (decisão 0027, a exceção).
   ...fromFile({
     source: mascotSource,
     Component: ThothMascot,

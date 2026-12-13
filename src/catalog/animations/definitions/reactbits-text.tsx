@@ -5,6 +5,8 @@ import { motionTransition } from './entrance-exit'
 import { cssEasing } from '../runtime'
 import { lazySource } from './code-defaults'
 import { CircularText } from '../interactive/CircularText'
+import { asciiTextPort } from '../vanilla/ascii-text'
+import { particleTextPort } from '../vanilla/particle-text'
 import { circularTextPort } from '../vanilla/circular-text'
 import { FallingWords } from '../interactive/FallingWords'
 import { fallingWordsPort } from '../vanilla/falling-words'
@@ -582,6 +584,7 @@ export const particleText = defineAnimation({
     Component: ParticleText,
     props: (p) => ({ text: String(p.text), density: Number(p.density), repel: Number(p.repel) }),
     paused: 'paused',
+    vanilla: particleTextPort,
   }),
   reference: { label: 'React Bits: Particle Text', url: 'https://reactbits.dev/text-animations/particle-text' },
 })
@@ -734,6 +737,7 @@ export const asciiText = defineAnimation({
     Component: AsciiText,
     props: (p) => ({ text: String(p.text), cell: Number(p.cell), wave: Number(p.wave) }),
     paused: 'paused',
+    vanilla: asciiTextPort,
   }),
   reference: { label: 'React Bits: ASCII Text', url: 'https://reactbits.dev/text-animations/ascii-text' },
 })

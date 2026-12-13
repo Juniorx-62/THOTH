@@ -3,7 +3,10 @@
  * celular, e aponta erros no console, falhas de carregamento e conteúdo que
  * passa da largura da tela.
  *
- *   node scripts/check-pages.mjs [origem=http://localhost:3000] [--only=/kit,/components] [--shots=pasta]
+ *   node scripts/check-pages.mjs [origem=http://localhost:3000] [--only=/kit,/components] [--shots=pasta] [--force]
+ *
+ * No servidor de desenvolvimento, sem --only, para logo: a varredura completa esgota a
+ * memória dele. Rode no build de produção (npm run build e npm run start).
  *
  * Sem --only, verifica todas as rotas do catálogo (componentes, Kit HTML,
  * animações, modelos de tela e guias) e as páginas principais.
@@ -19,6 +22,18 @@ const shots = args.find((a) => a.startsWith('--shots='))?.slice(8)
 /** Pages that no index links to: --extra=/a,/b */
 const extra = args.find((a) => a.startsWith('--extra='))?.slice(8).split(',')
 if (shots) mkdirSync(shots, { recursive: true })
+
+// The full sweep on the dev server runs it out of memory halfway (it crashed with code 134 on
+// 11/12/2026): stop early and point to the production build. --only, or --force, goes ahead.
+if (!only && !args.includes('--force')) {
+  const html = await fetch(origin, { headers: { connection: 'close' } }).then((r) => r.text()).catch(() => '')
+  if (/@vite\/client|\/@id\/virtual:/.test(html)) {
+    console.error(`${origin} é o servidor de desenvolvimento: a varredura completa esgota a memória dele.\nRode no build de produção (npm run build e npm run start), use --only=/kit,/components para poucas páginas, ou --force para insistir.`)
+    // Exiting while the fetch socket still closes trips a libuv assertion on Windows.
+    await new Promise((r) => setTimeout(r, 100))
+    process.exit(2)
+  }
+}
 
 const viewports = [
   { name: 'desktop', width: 1366, height: 900, mobile: false },

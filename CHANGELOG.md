@@ -9,6 +9,10 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Busca (Ctrl+K):** as sugestões de quando nada é encontrado tinham maiúsculas misturadas ("tabelas, botão, Tooltip"); agora estão todas em minúsculas.
 - **Inspirações:** conferida a posição ao voltar, depois da correção de 11/12 nos cartões das galerias. Ela volta exata ao fechar uma referência e ao voltar de outra página, no celular e no computador.
 
+### Ferramentas
+- **`check:exports`:** o cache de pacotes dos projetos de teste fica na pasta temporária, que o sistema pode limpar. Com arquivos faltando (o Vite sem `dist/client`), toda validação quebrava; agora ele confere os arquivos-chave e reinstala do zero.
+- **`check:pages`:** apontada para o servidor de desenvolvimento sem `--only`, a varredura completa esgotava a memória dele no meio do caminho. Agora para logo, com um aviso para rodar no build de produção (`--force` insiste).
+
 ## 2026-12-11
 
 ### Corrigido

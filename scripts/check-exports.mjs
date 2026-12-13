@@ -270,8 +270,16 @@ if (reactImpls.length) {
   }
   // Installed once and reused: a run that needs nothing new (a partial run, --only) keeps what is there.
   const stamp = join(reactDir, 'node_modules', '.thoth-installed.json')
-  const installed = existsSync(stamp) ? JSON.parse(readFileSync(stamp, 'utf8')) : {}
   const wanted = { ...deps, ...devDeps }
+  // The cache lives in the temp folder, which the system may prune: a stamp whose packages lost
+  // files (seen: vite without dist/client) would make every later run crash. Reinstall from scratch.
+  const sentinels = ['vite/dist/client/client.mjs', 'vite/dist/node/index.js', 'typescript/lib/tsc.js', ...Object.keys(wanted).map((n) => `${n}/package.json`)]
+  const broken = existsSync(stamp) && sentinels.some((f) => !existsSync(join(reactDir, 'node_modules', f)))
+  if (broken) {
+    log('cache de node_modules incompleto (arquivos apagados da pasta temporária): reinstalando…')
+    rmSync(join(reactDir, 'node_modules'), { recursive: true, force: true })
+  }
+  const installed = existsSync(stamp) ? JSON.parse(readFileSync(stamp, 'utf8')) : {}
   const missingDeps = Object.entries(wanted).filter(([name, version]) => installed[name] !== version)
   if (missingDeps.length) {
     const all = { ...installed, ...wanted }

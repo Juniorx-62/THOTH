@@ -17,6 +17,10 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
     - no toque, cada bolinha tem 44 px.
 - **"Voltar ao padrão" (Ajustes dos componentes e das animações):** o botão some quando não há mais nada alterado, e o foco do teclado caía no começo da página. Agora fica no próprio painel.
 - **Painel de Ajustes das animações:** mostra quantos ajustes foram mudados ("2 alterados"), como o dos componentes.
+- **Painel da Área de testes:**
+  - **Faixa vazia:** sumiu a faixa vazia de 48 px embaixo das abas quando nada foi alterado. Ela só aparece com "Voltar ao padrão", e o espaço que sobrava à direita (do X do painel flutuante, que aqui não existe) saiu.
+  - **Abas ligadas ao conteúdo:** "Ajustes", "Elemento" e "Código gerado" agora apontam para o conteúdo que abrem, como o leitor de tela espera de abas.
+  - **Foco visível:** "Abrir a página do componente" e "Mudar a posição do código" passaram a mostrar o anel de foco no teclado.
 
 ## 2026-12-13
 

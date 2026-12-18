@@ -187,7 +187,15 @@ export function PropsPanel({
   return (
     // tabIndex -1: "Voltar ao padrão" goes away with the changes, so the focus moves here instead of falling to the page.
     <div ref={root} tabIndex={-1} className={cn('flex flex-col outline-none', className)}>
-      <div className="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border py-2 pr-12 pl-4">
+      {/* The right padding leaves room for the floating panel's close button; the Área de testes has none. */}
+      {/* With the title hidden and nothing to undo, the bar would be an empty strip: only the heading stays, for screen readers. */}
+      <div
+        className={
+          hideTitle && changedCount === 0
+            ? 'sr-only'
+            : cn('flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border py-2 pl-4', hideTitle ? 'pr-4' : 'pr-12')
+        }
+      >
         <h2 className={cn('text-sm font-medium text-fg', hideTitle && 'sr-only')}>Propriedades</h2>
         {/* Só aparece quando há o que desfazer: um botão apagado o tempo todo era ruído. */}
         {changedCount > 0 && (

@@ -1,11 +1,11 @@
 import { createFileRoute, Link, notFound, useNavigate } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File02Icon, Link02Icon, PanelBottomIcon, PanelRightIcon, SourceCodeIcon } from '@hugeicons/core-free-icons'
 import { getComponent } from '~/catalog/components-catalog'
 import { catalogIndex, findComponentMeta } from '~/catalog/catalog-index'
 import { componentCategories } from '~/catalog/categories'
-import { Select, Tabs, Tooltip, useToast } from '~/components/ui'
+import { Select, TabPanel, Tabs, Tooltip, useToast } from '~/components/ui'
 import { recordView } from '~/data/stores/history'
 import { useSnippets } from '~/data/stores/snippets'
 import { sameProps, TestAreaModes } from '~/features/code-playground/TestAreaModes'
@@ -122,6 +122,8 @@ function Playground() {
   const elementTab = inspecting && twoColumns
   const codeBelow = codeDock === 'bottom' && twoColumns
   const panel = side === 'element' && elementTab ? 'element' : side === 'code' && !codeBelow ? 'code' : 'props'
+  // The tab bar hides when Ajustes is the only tab left (code below, not inspecting): no tab, no tab panel.
+  const tabsShown = !(codeDock === 'bottom' && !elementTab && twoColumns)
 
   const copyLink = async () => {
     try {
@@ -168,7 +170,7 @@ function Playground() {
               to="/components/$componentId"
               params={{ componentId: def.id }}
               aria-label="Abrir a página do componente"
-              className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg"
+              className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
             >
               <HugeiconsIcon icon={File02Icon} className="size-4" aria-hidden />
             </Link>
@@ -178,7 +180,7 @@ function Playground() {
               type="button"
               onClick={() => setCodeDock((d) => (d === 'bottom' ? 'side' : 'bottom'))}
               aria-label="Mudar a posição do código"
-              className="hidden size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg @4xl:grid"
+              className="hidden size-7 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring @4xl:grid"
             >
               {codeDock === 'bottom' ? <HugeiconsIcon icon={PanelRightIcon} className="size-4" aria-hidden /> : <HugeiconsIcon icon={PanelBottomIcon} className="size-4" aria-hidden />}
             </button>
@@ -220,6 +222,7 @@ function Playground() {
           <div className={cn('border-b border-border px-3 py-2', codeDock === 'bottom' && !elementTab && '@4xl:hidden')}>
             <Tabs
               aria-label="Painel"
+              idBase="painel-testes"
               variant="segmented"
               size="sm"
               fullWidth
@@ -233,6 +236,7 @@ function Playground() {
             />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">
+            <PanelBody tabbed={tabsShown} tab={panel}>
             {panel === 'element' ? (
               <InspectorPanel controller={inspector} componentName={def.name} />
             ) : panel === 'props' ? (
@@ -252,11 +256,23 @@ function Playground() {
                 <ExportPanel state={exp} maxHeight="none" detailsHref={`/components/${def.id}#usar-fora`} />
               </div>
             )}
+            </PanelBody>
           </div>
         </aside>
       </div>
       {/* Narrow screens: the Elemento panel is a bottom sheet over the page. */}
       {!twoColumns && <InspectorSheet controller={inspector} componentName={def.name} />}
     </div>
+  )
+}
+
+/** The side panel's content: a tab panel tied to its tab while the tab bar shows, plain otherwise. */
+function PanelBody({ tabbed, tab, children }: { tabbed: boolean; tab: string; children: ReactNode }) {
+  return tabbed ? (
+    <TabPanel idBase="painel-testes" tabId={tab} active className="focus-visible:-outline-offset-2">
+      {children}
+    </TabPanel>
+  ) : (
+    <>{children}</>
   )
 }

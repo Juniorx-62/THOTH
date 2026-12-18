@@ -2,6 +2,20 @@
 
 Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `git log`.
 
+## 2026-12-17
+
+### Corrigido
+- **Painel de Ajustes dos componentes:**
+  - **Clique fora:** fecha ao clicar fora dele, menos na prévia, para continuar testando a peça com o painel aberto.
+  - **Foco:** fechar no X ou com Esc devolve o foco ao botão "Ajustes", em vez de jogá-lo para o começo da página.
+  - **Celular:** o painel pode ficar mais alto que a prévia e mostra mais controles, e o X tem área de toque de 44 px.
+- **Controles de escolha (Ajustes, Área de testes, Animações, Estúdio):**
+  - **Estilo, Tamanho e afins:** os botões lado a lado eram anunciados como abas ("aba 1 de 4"), mas não abrem painel nenhum. Agora são um grupo de opções (`SegmentedControl`).
+  - **Cores:**
+    - viraram um grupo de opções de verdade: uma parada de Tab, e as setas escolhem;
+    - a cor escolhida ganhou um anel nítido, separado do anel amarelo do foco, que antes se confundia com uma segunda escolha;
+    - no toque, cada bolinha tem 44 px.
+
 ## 2026-12-13
 
 ### Adicionado

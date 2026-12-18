@@ -1,6 +1,6 @@
 import { cn } from '~/lib/utils'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { use, useEffect, useState } from 'react'
+import { use, useEffect, useRef, useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight01Icon, ArrowRight02Icon, Cancel01Icon, CommandLineIcon, SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
 import type { ComponentDefinition } from '~/catalog/types'
@@ -53,6 +53,26 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
   const siblings = catalogIndex.components.filter((c) => c.category === def.category)
   const categoryName = (id: string) => findComponentCategory(id)?.name
   const [tuning, setTuning] = useState(false)
+  const tuningButton = useRef<HTMLButtonElement>(null)
+  /** Closing from inside the panel (X, Esc) hands the focus back to "Ajustes", or it would fall to the page. */
+  const closeTuning = () => {
+    setTuning(false)
+    tuningButton.current?.focus()
+  }
+  const stageArea = useRef<HTMLDivElement>(null)
+  // A click elsewhere on the page closes the panel. Not on the preview: the panel is there to tune while
+  // watching, and some pieces answer the pointer (hover, click, drag) right under it.
+  useEffect(() => {
+    if (!tuning) return
+    const away = (e: PointerEvent) => {
+      const target = e.target as Element
+      // A list opened from the panel (Select) is drawn outside it, at the end of the page: still part of the panel.
+      if (stageArea.current?.contains(target) || target.closest?.('[role="listbox"]')) return
+      setTuning(false)
+    }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [tuning])
   const hasControls = Object.values(def.controls).some(Boolean)
   const exp = useExportState({ kind: 'component', id: def.id }, { props: state.props, defaultTech: 'react' })
 
@@ -119,7 +139,7 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
       {/* Section heading for screen readers: the demo's own headings (h3) come right after it. */}
       <h2 className="sr-only">Demonstração e código</h2>
       <div className={cn('grid min-w-0 gap-x-6 gap-y-4', !wide && 'xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]')}>
-        <div className="relative order-1 min-w-0">
+        <div ref={stageArea} className="relative order-1 min-w-0">
           <ComponentStage
             def={def}
             props={state.props}
@@ -127,6 +147,7 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
             extraTools={
               hasControls ? (
                 <button
+                  ref={tuningButton}
                   type="button"
                   aria-pressed={tuning}
                   aria-controls="ajustes-ao-vivo"
@@ -146,14 +167,14 @@ function ComponentDetailBody({ def }: { def: ComponentDefinition<any> }) {
             <section
               id="ajustes-ao-vivo"
               aria-label={`Ajustes ao vivo de ${def.name}`}
-              onKeyDown={(e) => e.key === 'Escape' && setTuning(false)}
-              className="page-enter absolute top-12 right-2 z-20 flex max-h-[min(28rem,70%)] w-[min(20rem,calc(100%-1rem))] flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-lg"
+              onKeyDown={(e) => e.key === 'Escape' && closeTuning()}
+              className="page-enter absolute top-12 right-2 z-20 flex max-h-[min(28rem,70%)] w-[min(20rem,calc(100%-1rem))] max-sm:max-h-[min(26rem,60dvh)] flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-lg"
             >
               <button
                 type="button"
-                onClick={() => setTuning(false)}
+                onClick={closeTuning}
                 aria-label="Fechar ajustes"
-                className="absolute top-2.5 right-2 z-10 grid size-6 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
+                className="absolute top-2.5 right-2 z-10 grid size-6 pointer-coarse:top-0.5 pointer-coarse:right-0.5 pointer-coarse:size-11 place-items-center rounded-md text-fg-subtle hover:bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
               </button>

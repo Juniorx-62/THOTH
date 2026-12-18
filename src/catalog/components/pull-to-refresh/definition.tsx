@@ -40,7 +40,7 @@ export const pullToRefreshDefinition = defineComponent<PullToRefreshDemoProps>({
   tags: ['puxar', 'atualizar', 'recarregar', 'gesto', 'pull to refresh', 'refresh', 'lista'],
   addedAt: '2026-11-26T14:00:00Z',
   files: [{ name: 'PullToRefresh.tsx', path: 'components/pull-to-refresh/PullToRefresh.tsx' }],
-  reference: { label: 'WCAG 2.2: alternativa a gestos', url: 'https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html' },
+  reference: { label: 'WCAG 2.2: alternativa a arrastar (2.5.7)', url: 'https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html' },
   defaultProps: { threshold: 64, height: 280, delay: 1200, showButton: true },
   controls: {
     threshold: { type: 'number', label: 'Distância para atualizar', min: 40, max: 120, step: 4, unit: 'px' },

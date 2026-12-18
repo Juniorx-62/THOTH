@@ -37,6 +37,10 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
   - **Quebrados:** seis páginas do MDN em português que deixaram de existir viraram as páginas atuais em inglês (`perspective`, `clip-path`, `background-position`, `aspect-ratio`, `prefers-reduced-motion` e fontes variáveis). A página Infinite Scroll, que saiu do React Bits, aponta para a cópia arquivada no Web Archive.
   - **Redirecionados:** 19 links que só funcionavam por redirecionamento (MDN, Carbon, Ark UI) agora usam o endereço final.
   - **Referência errada:** o Botão de segurar apontava para a página inicial do React Bits; agora aponta para o critério de cancelamento do ponteiro da WCAG 2.2, que é o que ele cumpre (soltar antes do fim cancela).
+  - **Melhor referência para três componentes** (conferido no código de cada um dos 114):
+    - **Balão:** citava a API Popover, que o componente não usa; agora cita o papel `dialog` (diálogo não modal), que é o que ele implementa.
+    - **Reprodutor de etapas:** citava o tutorial de formulários em várias etapas; agora cita o critério 2.2.2 da WCAG (pausar, parar, esconder), que o botão Pausar atende.
+    - **Puxar para atualizar:** citava o critério de gestos com vários dedos ou trajetos (2.5.1); agora cita o de arrastar (2.5.7), que o botão Atualizar atende.
 
 ## 2026-12-13
 

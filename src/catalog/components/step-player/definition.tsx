@@ -40,7 +40,7 @@ export const stepPlayerDefinition = defineComponent<StepPlayerDemoProps>({
   tags: ['passos', 'tutorial', 'onboarding', 'reproduzir', 'stepper', 'player', 'guia'],
   addedAt: '2026-11-26T12:30:00Z',
   files: [{ name: 'StepPlayer.tsx', path: 'components/step-player/StepPlayer.tsx' }],
-  reference: { label: 'WAI: passos de um fluxo', url: 'https://www.w3.org/WAI/tutorials/forms/multi-page/' },
+  reference: { label: 'WCAG 2.2: pausar, parar, esconder (2.2.2)', url: 'https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html' },
   defaultProps: { start: 0, autoplay: false, interval: 2500, showPlay: true },
   controls: {
     start: { type: 'number', label: 'Passo inicial', min: 0, max: 3 },

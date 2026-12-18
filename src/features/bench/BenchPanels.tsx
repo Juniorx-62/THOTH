@@ -57,9 +57,12 @@ export function LayersPanel({ rows, selected, onSelect, onRename, onToggleLock, 
     setDraft(row.name)
     setEditing(row.uid)
   }
-  const finishEdit = (save: boolean) => {
-    if (editing && save) onRename(editing, draft)
+  /** `refocus` (Enter or Escape) puts the keyboard back on the row's name; a blur leaves focus where it went. */
+  const finishEdit = (save: boolean, refocus = false) => {
+    const uid = editing
+    if (uid && save) onRename(uid, draft)
     setEditing(null)
+    if (uid && refocus) requestAnimationFrame(() => list.current?.querySelector<HTMLElement>(`[data-name-for="${CSS.escape(uid)}"]`)?.focus())
   }
 
   const indexAt = (clientY: number) => {
@@ -130,10 +133,10 @@ export function LayersPanel({ rows, selected, onSelect, onRename, onToggleLock, 
                   onFocus={(e) => e.currentTarget.select()}
                   onBlur={() => finishEdit(true)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') finishEdit(true)
+                    if (e.key === 'Enter') finishEdit(true, true)
                     else if (e.key === 'Escape') {
                       e.preventDefault()
-                      finishEdit(false)
+                      finishEdit(false, true)
                     }
                   }}
                   className="h-7 min-w-0 flex-1 rounded-md border border-primary bg-surface px-2 text-sm text-fg outline-none"
@@ -141,6 +144,7 @@ export function LayersPanel({ rows, selected, onSelect, onRename, onToggleLock, 
               ) : (
                 <button
                   type="button"
+                  data-name-for={row.uid}
                   aria-current={isSel ? 'true' : undefined}
                   title="Clique para selecionar. Duplo clique ou F2 renomeia."
                   onClick={(e) => onSelect(row.uid, e.shiftKey || e.ctrlKey || e.metaKey)}

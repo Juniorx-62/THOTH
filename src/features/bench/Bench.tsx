@@ -481,7 +481,10 @@ export function Bench() {
     for (const p of selPieces) if (!p.locked && positions[p.uid]) patches[p.uid] = positions[p.uid]!
     patchPieces(patches)
   }
-  const orderSelection = (move: OrderMove) => orderPieces(selRef.current, move)
+  const orderSelection = (move: OrderMove) => {
+    orderPieces(selRef.current, move)
+    announce({ front: 'Trazido para a frente.', forward: 'Avançou uma camada.', backward: 'Recuou uma camada.', back: 'Enviado para trás.' }[move])
+  }
   const toggleLockSelection = () => {
     const lock = !selPieces.some((p) => p.locked)
     patchPieces(Object.fromEntries(selPieces.map((p) => [p.uid, { locked: lock }])))
@@ -845,7 +848,11 @@ export function Bench() {
             onRename={(uid, name) => renameOne(uid, name)}
             onToggleLock={toggleBenchLock}
             onToggleHidden={toggleHiddenOne}
-            onReorder={reorderPiece}
+            onReorder={(uid, to) => {
+              reorderPiece(uid, to)
+              const row = rows.find((r) => r.uid === uid)
+              announce(`${row?.name ?? 'Peça'}: camada ${to + 1} de ${rows.length}, contando de cima.`)
+            }}
             onRemove={(uid) => {
               setSelection([uid])
               removeSelection(false)

@@ -3,7 +3,7 @@
  * copy the code. Everything lives in one state object (./model) with undo and
  * redo (./history); the preview and the code panel are two views of it.
  */
-import { Suspense, lazy, useDeferredValue, useEffect, useMemo, useReducer, useRef, useState, type PointerEvent } from 'react'
+import { Suspense, lazy, useDeferredValue, useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Delete02Icon, Download01Icon, FullScreenIcon, LinkSquare02Icon, MoreHorizontalIcon, PlusSignIcon, RedoIcon, ShuffleIcon, UndoIcon, Upload01Icon, ViewIcon, ViewOffIcon } from '@hugeicons/core-free-icons'
 import { CodeBlock } from '~/catalog/components/code-block/CodeBlock'
@@ -43,6 +43,25 @@ const TEXTS: Array<{ value: TextTone; label: string }> = [
   { value: 'dark', label: 'Escuro' },
 ]
 const GROUPS = ['Degradês', 'Malhas', 'Shaders', 'Código'] as const
+
+/**
+ * Keyboard of a tab list (WAI-ARIA tabs): the arrows, Home and End move to the next enabled tab and open it,
+ * so the list is one Tab stop instead of one per tab.
+ */
+function tabKeys<T extends string>(e: ReactKeyboardEvent<HTMLElement>, ids: readonly T[], current: T, open: (id: T) => void, enabled: (id: T) => boolean = () => true) {
+  const on = ids.filter(enabled)
+  const at = on.indexOf(current)
+  const to =
+    e.key === 'ArrowRight' ? on[(at + 1) % on.length]
+    : e.key === 'ArrowLeft' ? on[(at - 1 + on.length) % on.length]
+    : e.key === 'Home' ? on[0]
+    : e.key === 'End' ? on[on.length - 1]
+    : undefined
+  if (to === undefined) return
+  e.preventDefault()
+  open(to)
+  e.currentTarget.querySelector<HTMLElement>(`[data-tab="${CSS.escape(to)}"]`)?.focus()
+}
 
 const Panel = ({ title, children, aside }: { title: string; children: React.ReactNode; aside?: React.ReactNode }) => (
   <section className="rounded-xl border border-border bg-background-subtle">
@@ -306,20 +325,42 @@ export function StudioPage() {
               </Panel>
             )}
 
-            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Formato do código">
+            <div className="flex flex-wrap items-center gap-1.5">
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="tablist"
+              aria-label="Formato do código"
+              onKeyDown={(e) => tabKeys(e, FORMATS.map((f) => f.id), activeFormat, setFormat, (id) => formats.includes(id))}
+            >
               {FORMATS.map((f) => {
                 const ok = formats.includes(f.id)
+                const selected = activeFormat === f.id
                 return (
-                  <button key={f.id} type="button" role="tab" aria-selected={activeFormat === f.id} disabled={!ok} title={ok ? undefined : 'Este tipo de fundo não existe neste formato'} onClick={() => setFormat(f.id)} className={cn('h-8 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-35', activeFormat === f.id ? 'border-fg bg-fg text-background' : 'border-border text-fg-muted hover:text-fg')}>
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    id={`formato-${f.id}`}
+                    data-tab={f.id}
+                    aria-selected={selected}
+                    aria-controls={selected ? 'formato-codigo' : undefined}
+                    tabIndex={selected ? 0 : -1}
+                    disabled={!ok}
+                    title={ok ? undefined : 'Este tipo de fundo não existe neste formato'}
+                    onClick={() => setFormat(f.id)}
+                    className={cn('h-8 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-35', activeFormat === f.id ? 'border-fg bg-fg text-background' : 'border-border text-fg-muted hover:text-fg')}>
                     {f.label}
                   </button>
                 )
               })}
+            </div>
               {(shader || glsl) && <span className="text-xs text-fg-subtle">Shaders saem só como componente React (WebGL).</span>}
             </div>
             {/* On wide screens the code shrinks to the height left in the sticky column and scrolls inside, so it ends
                 at its own border instead of being cut mid-line by the column (min 12rem, then the column scrolls). */}
-            <CodeBlock files={files} maxHeight={420} className="lg:min-h-48 lg:shrink!" />
+            <div role="tabpanel" id="formato-codigo" aria-labelledby={`formato-${activeFormat}`} className="flex flex-col lg:min-h-48 lg:shrink!">
+              <CodeBlock files={files} maxHeight={420} className="lg:min-h-0 lg:shrink!" />
+            </div>
           </div>
         </div>
 
@@ -327,14 +368,29 @@ export function StudioPage() {
           <Panel title="Ponto de partida">
             <div className="flex flex-col gap-3">
               {/* Um grupo de cada vez: eram mais de vinte botões de uma vez. */}
-              <div role="tablist" aria-label="Tipo de ponto de partida" className="inline-flex w-fit flex-wrap rounded-lg border border-border bg-surface p-0.5">
-                {GROUPS.map((g) => (
-                  <button key={g} type="button" role="tab" aria-selected={startGroup === g} onClick={() => setStartGroup(g)} className={cn('rounded-md px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-ring', startGroup === g ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
+              <div
+                role="tablist"
+                aria-label="Tipo de ponto de partida"
+                onKeyDown={(e) => tabKeys(e, GROUPS, startGroup, setStartGroup)}
+                className="inline-flex w-fit flex-wrap rounded-lg border border-border bg-surface p-0.5"
+              >
+                {GROUPS.map((g, i) => (
+                  <button
+                    key={g}
+                    type="button"
+                    role="tab"
+                    id={`partida-${i}`}
+                    data-tab={g}
+                    aria-selected={startGroup === g}
+                    aria-controls={startGroup === g ? 'partida-opcoes' : undefined}
+                    tabIndex={startGroup === g ? 0 : -1}
+                    onClick={() => setStartGroup(g)}
+                    className={cn('rounded-md px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-ring', startGroup === g ? 'bg-fg text-background' : 'text-fg-muted hover:text-fg')}>
                     {g}
                   </button>
                 ))}
               </div>
-              <div role="tabpanel" className="flex flex-wrap gap-1.5">
+              <div role="tabpanel" id="partida-opcoes" aria-labelledby={`partida-${GROUPS.indexOf(startGroup)}`} className="flex flex-wrap gap-1.5">
                 {PRESETS.filter((p) => p.group === startGroup).map((p) => (
                   <button key={p.name} type="button" onClick={() => update((s) => ({ ...DEFAULT_STATE, site: s.site, ...p.state }))} className="rounded-full border border-border px-3 py-1 text-sm text-fg-muted hover:border-border-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
                     {p.name}

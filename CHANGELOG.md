@@ -21,6 +21,11 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
   - **Faixa vazia:** sumiu a faixa vazia de 48 px embaixo das abas quando nada foi alterado. Ela só aparece com "Voltar ao padrão", e o espaço que sobrava à direita (do X do painel flutuante, que aqui não existe) saiu.
   - **Abas ligadas ao conteúdo:** "Ajustes", "Elemento" e "Código gerado" agora apontam para o conteúdo que abrem, como o leitor de tela espera de abas.
   - **Foco visível:** "Abrir a página do componente" e "Mudar a posição do código" passaram a mostrar o anel de foco no teclado.
+- **Estúdio de shaders, abas "Formato do código" (React, CSS, Tailwind, SVG) e "Ponto de partida" (Degradês, Malhas, Shaders, Código):**
+  - **Uma parada de Tab:** cada aba era uma parada separada; agora o grupo todo é uma só, e as setas, Home e End trocam de aba (pulando os formatos indisponíveis).
+  - **Ligadas ao conteúdo:** as abas apontam para o conteúdo que mostram (o código e as opções de partida).
+  - **Aviso fora das abas:** o aviso "Shaders saem só como componente React" saiu de dentro da lista de abas.
+  - **Tamanho do código:** o código continua do mesmo tamanho, terminando junto com a coluna.
 
 ## 2026-12-13
 

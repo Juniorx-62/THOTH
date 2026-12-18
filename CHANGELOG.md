@@ -26,6 +26,10 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
   - **Ligadas ao conteúdo:** as abas apontam para o conteúdo que mostram (o código e as opções de partida).
   - **Aviso fora das abas:** o aviso "Shaders saem só como componente React" saiu de dentro da lista de abas.
   - **Tamanho do código:** o código continua do mesmo tamanho, terminando junto com a coluna.
+- **Editor de código (Área de testes):**
+  - **Abas de arquivo:** o leitor de tela agora sabe qual arquivo está aberto; o foco no teclado mostra o anel em vez de só sublinhar; a área de toque ocupa a altura toda da barra.
+  - **Remover arquivo no celular:** o X ficava invisível em telas de toque (só aparecia ao passar o mouse); agora aparece sempre, com área de toque maior.
+  - **Console e Dependências:** as abas apontam para o conteúdo que mostram, e a lista de dependências deixou de ser anunciada como mensagens do console.
 
 ## 2026-12-13
 

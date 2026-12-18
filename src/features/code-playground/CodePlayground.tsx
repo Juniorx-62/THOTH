@@ -26,7 +26,7 @@ import { blankExample, exampleRegistry } from '~/catalog/examples/registry'
 import { sandboxApps } from '~/catalog/components/sandbox-apps'
 import { appFromUsage } from '~/features/export/app-from-usage'
 import { useResolvedTheme } from '~/components/app/preferences'
-import { Badge, Button, DropdownMenu, EmptyState, Kbd, Popover, Spinner, Switch, Tabs, Tooltip, useToast } from '~/components/ui'
+import { Badge, Button, DropdownMenu, EmptyState, Kbd, Popover, Spinner, Switch, TabPanel, Tabs, Tooltip, useToast } from '~/components/ui'
 import { updateSettings, useSetting } from '~/data/stores/settings'
 import { deleteSnippet, saveDraft, saveSnippet, snippetsStore, useSnippets, type PlaygroundDraft } from '~/data/stores/snippets'
 import type { SnippetFile } from '~/data/types'
@@ -563,11 +563,12 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                     f.name === file.name ? 'border-primary-emphasis text-fg' : 'border-transparent text-fg-muted hover:text-fg',
                   )}
                 >
-                  <button onClick={() => setActiveFile(f.name)} className="font-mono outline-none focus-visible:underline">
+                  {/* aria-current tells a screen reader which file is open (the border alone only shows it); the ring is the global focus outline. */}
+                  <button onClick={() => setActiveFile(f.name)} aria-current={f.name === file.name ? 'true' : undefined} className="self-stretch rounded-sm font-mono">
                     {f.name}
                   </button>
                   {!isEntry && (
-                    <button aria-label={`Remover ${f.name}`} onClick={() => removeFile(f.name)} className="grid size-4 place-items-center rounded text-fg-subtle opacity-0 group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100">
+                    <button aria-label={`Remover ${f.name}`} onClick={() => removeFile(f.name)} className="grid size-4 place-items-center rounded text-fg-subtle opacity-0 group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100 pointer-coarse:size-8 pointer-coarse:opacity-100">
                       <HugeiconsIcon icon={Cancel01Icon} aria-hidden className="size-3" />
                     </button>
                   )}
@@ -781,6 +782,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
             <div className="min-w-0 flex-1 overflow-x-auto scrollbar-none">
               <Tabs
                 aria-label="Console e dependências"
+                idBase="console-deps"
                 size="sm"
                 variant="pills"
                 className="py-1"
@@ -808,9 +810,10 @@ export function CodePlayground({ search }: { search: { component?: string; examp
               </button>
             </Tooltip>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto font-mono text-xs" role="log" aria-label="Mensagens do console">
+          <TabPanel idBase="console-deps" tabId={bottomTab} active className="min-h-0 flex-1 overflow-y-auto font-mono text-xs focus-visible:-outline-offset-2">
             {bottomTab === 'console' ? (
-              logs.length === 0 ? (
+              <div role="log" aria-label="Mensagens do console">
+              {logs.length === 0 ? (
                 <p className="px-3 py-3 text-fg-subtle">As mensagens do código (console.log e erros) aparecem aqui.</p>
               ) : (
                 logs.map((l) => (
@@ -829,7 +832,8 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                     <span className="min-w-0 break-words">{l.text}</span>
                   </div>
                 ))
-              )
+              )}
+              </div>
             ) : deps.length === 0 ? (
               <p className="px-3 py-3 text-fg-subtle">Este código não usa pacotes externos. Projetos HTML funcionam sem internet.</p>
             ) : (
@@ -843,7 +847,7 @@ export function CodePlayground({ search }: { search: { component?: string; examp
                 ))}
               </ul>
             )}
-          </div>
+          </TabPanel>
         </section>
       </div>
     </div>

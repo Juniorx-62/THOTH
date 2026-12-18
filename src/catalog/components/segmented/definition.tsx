@@ -134,7 +134,7 @@ export const stepperDefinition = defineComponent<StepperDemoProps>({
   tags: ['assistente', 'passo a passo', 'progresso', 'primeiros passos', 'finalizar compra', 'stepper', 'wizard'],
   addedAt: '2026-11-15T09:20:00Z',
   files: [{ name: 'Stepper.tsx', path: 'components/stepper/Stepper.tsx' }],
-  reference: { label: 'MDN: aria-current="step"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current' },
+  reference: { label: 'MDN: aria-current="step"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current' },
   defaultProps: { orientation: 'horizontal', current: 1, descriptions: true, error: false, clickable: true },
   controls: {
     orientation: { type: 'segmented', label: 'Orientação', options: options('horizontal', 'vertical') },

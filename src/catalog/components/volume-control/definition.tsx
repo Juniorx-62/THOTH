@@ -34,7 +34,7 @@ export const volumeControlDefinition = defineComponent<VolumeControlDemoProps>({
   tags: ['volume', 'som', 'mudo', 'áudio', 'player', 'controle deslizante', 'sound'],
   addedAt: '2026-11-26T17:00:00Z',
   files: [{ name: 'VolumeControl.tsx', path: 'components/volume-control/VolumeControl.tsx' }],
-  reference: { label: 'MDN: input de intervalo', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/input/range' },
+  reference: { label: 'MDN: input de intervalo', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/input/range' },
   defaultProps: { label: 'Volume do player', start: 60, startMuted: false, step: 5, disabled: false },
   controls: {
     label: { type: 'text', label: 'Nome para leitores de tela' },

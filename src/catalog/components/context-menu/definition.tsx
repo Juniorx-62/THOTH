@@ -235,7 +235,7 @@ export const timelineDefinition = defineComponent<{ kind: 'progress' | 'failed' 
   tags: ['atividade', 'feed', 'histórico', 'status', 'processo', 'etapas', 'timeline'],
   addedAt: ADDED,
   files: [{ name: 'Timeline.tsx', path: 'components/timeline/Timeline.tsx' }],
-  reference: { label: 'MDN: <ol> (lista ordenada)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol' },
+  reference: { label: 'MDN: <ol> (lista ordenada)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol' },
   defaultProps: { kind: 'progress' },
   controls: { kind: { type: 'segmented', label: 'Conteúdo', options: [{ value: 'progress', label: 'Em andamento' }, { value: 'failed', label: 'Com falha' }, { value: 'activity', label: 'Atividades' }] } },
   variants: [

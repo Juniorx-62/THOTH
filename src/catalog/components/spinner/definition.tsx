@@ -27,7 +27,7 @@ export const spinnerDefinition = defineComponent<SpinnerDemoProps>({
   tags: ['carregando', 'aguarde', 'indeterminado', 'marca', 'spinner'],
   addedAt: '2026-11-14T10:50:00Z',
   files: [{ name: 'Spinner.tsx', path: 'components/spinner/Spinner.tsx' }],
-  reference: { label: 'MDN: papel ARIA status', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/status_role' },
+  reference: { label: 'MDN: papel ARIA status', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role' },
   defaultProps: { variant: 'ring', size: 'md', tone: 'primary', label: 'Carregando', delay: 0, showLabel: false },
   controls: {
     variant: { type: 'segmented', label: 'Estilo', options: options('ring', 'dots', 'bars', 'stylus') },
@@ -73,7 +73,7 @@ export const progressDefinition = defineComponent<ProgressDemoProps>({
   tags: ['envio', 'porcentagem', 'medidor', 'upload', 'progressbar'],
   addedAt: '2026-11-14T10:52:00Z',
   files: [{ name: 'Progress.tsx', path: 'components/progress/Progress.tsx' }],
-  reference: { label: 'MDN: papel ARIA progressbar', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role' },
+  reference: { label: 'MDN: papel ARIA progressbar', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role' },
   defaultProps: { value: 64, indeterminate: false, size: 'md', tone: 'primary', showValue: true, simulate: false, delay: 0, kind: 'progress' },
   controls: {
     kind: { type: 'segmented', label: 'Tipo', options: options('progress', 'meter'), description: 'Progresso: uma tarefa sendo concluída. Medidor: uma quantidade dentro de um limite' },

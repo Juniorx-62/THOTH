@@ -69,7 +69,7 @@ export const dataListDefinition = defineComponent<DataListDemoProps>({
   tags: ['detalhes', 'rótulo e valor', 'ficha', 'copiar', 'status', 'descrição', 'description list', 'key value'],
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'DataList.tsx', path: 'components/data-list/DataList.tsx' }],
-  reference: { label: 'MDN: elemento <dl> (lista de descrição)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl' },
+  reference: { label: 'MDN: elemento <dl> (lista de descrição)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl' },
   defaultProps: { data: 'customer', orientation: 'horizontal', columns: '1', copyable: true, badges: true, dividers: true, empty: true, size: 'md' },
   controls: {
     data: { type: 'segmented', label: 'Exemplo', options: [{ value: 'customer', label: 'Cliente' }, { value: 'order', label: 'Pedido' }] },

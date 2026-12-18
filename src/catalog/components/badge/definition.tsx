@@ -118,7 +118,7 @@ export const avatarDefinition = defineComponent<AvatarDemoProps>({
   tags: ['usuário', 'perfil', 'foto', 'iniciais', 'presença', 'grupo'],
   addedAt: '2026-11-15T09:05:00Z',
   files: [{ name: 'Avatar.tsx', path: 'components/avatar/Avatar.tsx' }],
-  reference: { label: 'MDN: role="img"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/img_role' },
+  reference: { label: 'MDN: role="img"', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/img_role' },
   defaultProps: { name: 'Ana Souza', size: 'lg', shape: 'circle', status: 'online', image: 'photo', stack: false, max: 4 },
   controls: {
     name: { type: 'text', label: 'Nome' },

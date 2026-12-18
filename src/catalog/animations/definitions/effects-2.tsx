@@ -106,7 +106,7 @@ export const highlighterDraw = defineAnimation({
     paused: 'paused',
     vanilla: highlighterDrawPort,
   }), (p) => p.delay + p.duration + Number(p.stagger) * Math.max(0, markCount(String(p.text)) - 1), 900),
-  reference: { label: 'MDN: box-decoration-break', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/box-decoration-break' },
+  reference: { label: 'MDN: box-decoration-break', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-decoration-break' },
 })
 
 /* ------------------------------------------------------ Scroll-lit text */

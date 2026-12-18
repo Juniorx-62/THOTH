@@ -137,7 +137,7 @@ export const filterBarDefinition = defineComponent<FilterBarDemoProps>({
     { name: 'floating.ts', path: 'components/_shared/floating.ts' },
     { name: 'focus.ts', path: 'components/_shared/focus.ts' },
   ],
-  reference: { label: 'Carbon Design System: padrão de filtros', url: 'https://carbondesignsystem.com/patterns/filtering/' },
+  reference: { label: 'Carbon Design System: padrão de filtros', url: 'https://www.carbondesignsystem.com/building-blocks/core/patterns/filtering' },
   defaultProps: { size: 'md', start: 'applied', paymentMode: 'multiple', showSearch: true, showChips: true, showCount: true, disabled: false },
   controls: {
     size: { type: 'segmented', label: 'Tamanho', options: options('sm', 'md') },

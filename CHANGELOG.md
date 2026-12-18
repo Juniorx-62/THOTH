@@ -33,6 +33,10 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
 - **Bancada:**
   - **Renomear uma camada:** depois de Enter ou Esc, o foco volta ao nome da peça (antes se perdia no começo da página).
   - **Mudar a ordem:** reordenar pelas setas na lista de Camadas anuncia a nova posição ("camada 2 de 3, contando de cima"), e os botões de ordem do painel Propriedades anunciam o que fizeram.
+- **Referências das peças:** conferidos os 158 links de referência dos componentes (114) e das animações (72); os modelos de tela não têm referência.
+  - **Quebrados:** seis páginas do MDN em português que deixaram de existir viraram as páginas atuais em inglês (`perspective`, `clip-path`, `background-position`, `aspect-ratio`, `prefers-reduced-motion` e fontes variáveis). A página Infinite Scroll, que saiu do React Bits, aponta para a cópia arquivada no Web Archive.
+  - **Redirecionados:** 19 links que só funcionavam por redirecionamento (MDN, Carbon, Ark UI) agora usam o endereço final.
+  - **Referência errada:** o Botão de segurar apontava para a página inicial do React Bits; agora aponta para o critério de cancelamento do ponteiro da WCAG 2.2, que é o que ele cumpre (soltar antes do fim cancela).
 
 ## 2026-12-13
 

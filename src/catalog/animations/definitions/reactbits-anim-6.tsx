@@ -114,7 +114,7 @@ export const infiniteScroll = defineAnimation({
     props: (p) => ({ duration: Number(p.duration) / 1000, direction: p.direction === 'down' ? ('down' as const) : ('up' as const), slowOnHover: Boolean(p.slowOnHover) }),
     paused: 'paused',
   }),
-  reference: { label: 'React Bits: Infinite Scroll', url: 'https://reactbits.dev/components/infinite-scroll' },
+  reference: { label: 'React Bits: Infinite Scroll (cópia arquivada; a página saiu do site)', url: 'https://web.archive.org/web/20251022185518/https://reactbits.dev/components/infinite-scroll' },
 })
 
 export const interfaceEffects3 = [staggeredMenu, cardNav, infiniteScroll]

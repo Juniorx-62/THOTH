@@ -47,7 +47,7 @@ export const timeScrubberDefinition = defineComponent<TimeScrubberDemoProps>({
   tags: ['tempo', 'posição', 'áudio', 'vídeo', 'player', 'scrubber', 'seek', 'progresso'],
   addedAt: '2026-11-26T12:10:00Z',
   files: [{ name: 'TimeScrubber.tsx', path: 'components/time-scrubber/TimeScrubber.tsx' }],
-  reference: { label: 'MDN: input de intervalo', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/input/range' },
+  reference: { label: 'MDN: input de intervalo', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/input/range' },
   defaultProps: { label: 'Posição do áudio', start: 75, duration: 214, step: 5, showRemaining: false, disabled: false },
   controls: {
     label: { type: 'text', label: 'Nome para leitores de tela' },

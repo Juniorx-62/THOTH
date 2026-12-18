@@ -92,7 +92,7 @@ export const sliderDefinition = defineComponent<SliderDemoProps>({
   tags: ['faixa', 'volume', 'limite', 'nativo', 'slider', 'range'],
   addedAt: ADDED,
   files: [{ name: 'Slider.tsx', path: 'components/slider/Slider.tsx' }],
-  reference: { label: 'MDN: <input type="range">', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range' },
+  reference: { label: 'MDN: <input type="range">', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range' },
   defaultProps: { value: 60, min: 0, max: 100, step: 5, unit: '%', marks: true },
   controls: {
     value: { type: 'number', label: 'Valor', min: 0, max: 100 },

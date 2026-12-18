@@ -72,7 +72,7 @@ export const toastDefinition = defineComponent<ToastDemoProps>({
   tags: ['notificação', 'aviso', 'desfazer', 'retorno', 'arrastar', 'toast', 'snackbar'],
   addedAt: '2026-11-14T10:38:00Z',
   files: [{ name: 'Toast.tsx', path: 'components/toast/Toast.tsx' }],
-  reference: { label: 'Carbon Design System: como usar notificações', url: 'https://carbondesignsystem.com/components/notification/usage/' },
+  reference: { label: 'Carbon Design System: como usar notificações', url: 'https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines' },
   defaultProps: {
     kind: 'simple',
     outcome: 'success',

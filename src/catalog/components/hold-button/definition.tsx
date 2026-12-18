@@ -18,7 +18,7 @@ export const holdButtonDefinition = defineComponent<HoldDemoProps>({
   tags: ['segurar', 'confirmar', 'excluir', 'destrutivo', 'pressionar e segurar', 'hold', 'press and hold'],
   addedAt: '2026-11-24T22:00:00Z',
   files: [{ name: 'HoldButton.tsx', path: 'components/hold-button/HoldButton.tsx' }],
-  reference: { label: 'Padrão de segurar para confirmar (Material, iOS e várias bibliotecas)', url: 'https://reactbits.dev/' },
+  reference: { label: 'WCAG 2.2: cancelamento do ponteiro (soltar antes do fim cancela)', url: 'https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html' },
   defaultProps: { tone: 'danger', duration: 1200, label: 'Segure para excluir', holdingLabel: 'Segure…' },
   controls: {
     tone: { type: 'color', label: 'Cor', options: toneOptions('danger', 'primary') },

@@ -171,7 +171,7 @@ export const borderBeam = defineAnimation({
   .beam::after { animation: none; }
 }`,
   }),
-  reference: { label: 'MDN: offset-path', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/offset-path' },
+  reference: { label: 'MDN: offset-path', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path' },
 })
 
 /* ------------------------------------------------------------------- Dock */
@@ -261,7 +261,7 @@ export const progressiveBlur = defineAnimation({
       easing: cssEasing(p.easing),
     }),
   }),
-  reference: { label: 'MDN: backdrop-filter', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter' },
+  reference: { label: 'MDN: backdrop-filter', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter' },
 })
 
 /* --------------------------------------------------------------- Sparkles */

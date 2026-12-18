@@ -46,7 +46,7 @@ export const voiceNoteDefinition = defineComponent<VoiceNoteDemoProps>({
   tags: ['voz', 'áudio', 'mensagem', 'onda sonora', 'player', 'voice', 'waveform'],
   addedAt: '2026-11-26T13:30:00Z',
   files: [{ name: 'VoiceNote.tsx', path: 'components/voice-note/VoiceNote.tsx' }],
-  reference: { label: 'MDN: elemento audio', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/audio' },
+  reference: { label: 'MDN: elemento audio', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/audio' },
   defaultProps: { label: 'mensagem de voz de Ana', duration: 24, bars: 40, autoplay: false },
   controls: {
     label: { type: 'text', label: 'Nome da mensagem' },

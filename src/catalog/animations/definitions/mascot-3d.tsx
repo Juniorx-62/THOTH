@@ -47,5 +47,5 @@ export const thothMascot = defineAnimation({
     }),
     paused: 'paused',
   }),
-  reference: { label: 'MDN: transform-style', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/transform-style' },
+  reference: { label: 'MDN: transform-style', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/transform-style' },
 })

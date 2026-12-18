@@ -81,7 +81,7 @@ export const stickyCursor = defineAnimation({
     props: (p) => ({ size: Number(p.size), padding: Number(p.padding), magnet: Number(p.magnet), stiffness: Number(p.stiffness) }),
     vanilla: stickyCursorPort,
   }),
-  reference: { label: 'MDN: clip-path', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/clip-path' },
+  reference: { label: 'MDN: clip-path', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path' },
 })
 
 /* ------------------------------------------------------ Reactive letters */
@@ -118,7 +118,7 @@ export const reactiveLetters = defineAnimation({
     props: (p) => ({ text: String(p.text), radius: Number(p.radius), lift: Number(p.lift), weight: Boolean(p.weight), effect: p.effect === 'grow' ? ('grow' as const) : ('lift' as const) }),
     vanilla: reactiveLettersPort,
   }),
-  reference: { label: 'MDN: fontes variáveis', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_fonts/Variable_fonts_guide' },
+  reference: { label: 'MDN: fontes variáveis', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts' },
 })
 
 /* ------------------------------------------------------------ Magnifier */
@@ -147,5 +147,5 @@ export const magnifierLens = defineAnimation({
     props: (p) => ({ zoom: Number(p.zoom), size: Number(p.size), shape: p.shape === 'square' ? ('square' as const) : ('circle' as const) }),
     stage: () => ({ className: '@3xl:w-[420px]' }),
   }),
-  reference: { label: 'MDN: background-position', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/background-position' },
+  reference: { label: 'MDN: background-position', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-position' },
 })

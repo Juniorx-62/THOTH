@@ -18,7 +18,7 @@ export const aspectFrameDefinition = defineComponent<AspectFrameDemoProps>({
   tags: ['proporção', 'aspect ratio', 'imagem', 'moldura', 'vídeo', '16:9', 'quadrado'],
   addedAt: '2026-11-26T13:10:00Z',
   files: [{ name: 'AspectFrame.tsx', path: 'components/aspect-frame/AspectFrame.tsx' }],
-  reference: { label: 'MDN: aspect-ratio', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/aspect-ratio' },
+  reference: { label: 'MDN: aspect-ratio', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio' },
   defaultProps: { ratio: '16:9', fit: 'cover', rounded: 'xl', showCaption: true },
   controls: {
     ratio: { type: 'select', label: 'Proporção', options: ['1:1', '4:3', '3:2', '16:9', '21:9', '3:4', '9:16'].map((v) => ({ value: v, label: v })) },

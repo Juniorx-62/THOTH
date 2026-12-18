@@ -59,7 +59,7 @@ export const editableDefinition = defineComponent<EditableDemoProps>({
   tags: ['edição no lugar', 'renomear', 'título', 'descrição', 'validação', 'inline edit', 'editable'],
   addedAt: '2026-11-15T20:00:00Z',
   files: [{ name: 'Editable.tsx', path: 'components/editable/Editable.tsx' }],
-  reference: { label: 'Ark UI: Editable', url: 'https://ark-ui.com/react/docs/components/editable' },
+  reference: { label: 'Ark UI: Editable', url: 'https://ark-ui.com/docs/components/editable' },
   defaultProps: { multiline: false, size: 'lg', validate: true, submitOnBlur: true, showActions: false, empty: false, showLabel: false, disabled: false },
   controls: {
     multiline: { type: 'boolean', label: 'Várias linhas', description: 'Enter quebra a linha; Ctrl+Enter salva' },

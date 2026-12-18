@@ -20,7 +20,7 @@ export const meshGradientDefinition = defineComponent<MeshGradientDemoProps>({
   tags: ['gradiente', 'malha', 'mesh', 'fundo', 'aurora', 'degradê', 'background'],
   addedAt: '2026-11-26T15:00:00Z',
   files: [{ name: 'MeshGradient.tsx', path: 'components/mesh-gradient/MeshGradient.tsx' }],
-  reference: { label: 'MDN: prefers-reduced-motion', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/@media/prefers-reduced-motion' },
+  reference: { label: 'MDN: prefers-reduced-motion', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion' },
   defaultProps: { palette: 'brand', animated: true, speed: 18, blur: 60, rounded: 'xl', height: 240 },
   controls: {
     palette: {

@@ -90,7 +90,7 @@ export const holoCard = defineAnimation({
     }),
     stage: () => ({ className: '@3xl:w-52' }),
   }),
-  reference: { label: 'MDN: mix-blend-mode', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/mix-blend-mode' },
+  reference: { label: 'MDN: mix-blend-mode', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/mix-blend-mode' },
 })
 
 /* ------------------------------------------------------- Ring carousel */
@@ -128,7 +128,7 @@ export const ringCarousel = defineAnimation({
     stage: () => ({ className: '@3xl:w-[540px]' }),
     vanilla: ringCarouselPort,
   }),
-  reference: { label: 'MDN: transform-style', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/transform-style' },
+  reference: { label: 'MDN: transform-style', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/transform-style' },
 })
 
 /* --------------------------------------------------------------- Cube */
@@ -163,7 +163,7 @@ export const photoCube = defineAnimation({
     }),
     vanilla: cube3dPort,
   }),
-  reference: { label: 'MDN: backface-visibility', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/backface-visibility' },
+  reference: { label: 'MDN: backface-visibility', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/backface-visibility' },
 })
 
 /* ------------------------------------------------------ Depth parallax */
@@ -221,7 +221,7 @@ export const pageTurn = defineAnimation({
     stage: () => ({ className: '@3xl:w-[400px]' }),
     vanilla: pageTurnPort,
   }),
-  reference: { label: 'MDN: perspective', url: 'https://developer.mozilla.org/pt-BR/docs/Web/CSS/perspective' },
+  reference: { label: 'MDN: perspective', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective' },
 })
 
 /* ----------------------------------------------------------- Tag sphere */

@@ -55,7 +55,7 @@ export const assetSwapDefinition = defineComponent<AssetSwapDemoProps>({
   tags: ['trocar', 'inverter', 'moeda', 'origem', 'destino', 'swap', 'conversor', 'trajeto'],
   addedAt: '2026-11-26T17:20:00Z',
   files: [{ name: 'AssetSwap.tsx', path: 'components/asset-swap/AssetSwap.tsx' }],
-  reference: { label: 'MDN: elemento select', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Element/select' },
+  reference: { label: 'MDN: elemento select', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/select' },
   defaultProps: { kind: 'money', fromLabel: 'De', toLabel: 'Para', disabled: false },
   controls: {
     kind: {

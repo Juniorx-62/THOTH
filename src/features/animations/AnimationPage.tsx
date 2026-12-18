@@ -109,7 +109,8 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
     panel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
     panel.focus({ preventScroll: true })
   }
-  const changed = JSON.stringify(params) !== JSON.stringify(def.defaults)
+  const changedCount = Object.keys(def.defaults).filter((k) => JSON.stringify(params[k]) !== JSON.stringify(def.defaults[k])).length
+  const changed = changedCount > 0
   const category = findAnimationCategory(def.category)
   // O índice leve tem a mesma ordem do catálogo: os vizinhos e os irmãos não precisam das peças.
   const siblings = catalogIndex.animations.filter((a) => a.category === def.category)
@@ -315,6 +316,7 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
             <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-4 py-2">
               <h2 className="text-sm font-medium text-fg">Ajustes</h2>
               {/* Só aparece quando algo foi alterado: um botão apagado o tempo todo era ruído. */}
+              {changed && <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterado' : 'alterados'}</Badge>}
               {changed && (
                 <Button
                   variant="link"
@@ -323,6 +325,8 @@ function AnimationPageBody({ def }: { def: AnimationDefinition }) {
                   onClick={() => {
                     setParams(def.defaults)
                     setIteration((i) => i + 1)
+                    // The button goes away with the changes: the focus stays in the panel instead of falling to the page.
+                    document.getElementById('ajustes')?.focus({ preventScroll: true })
                   }}
                 >
                   Voltar ao padrão

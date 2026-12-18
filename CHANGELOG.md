@@ -15,6 +15,8 @@ Formato: o que mudou, por categoria. Histórico anterior a 25/11/2026 está no `
     - viraram um grupo de opções de verdade: uma parada de Tab, e as setas escolhem;
     - a cor escolhida ganhou um anel nítido, separado do anel amarelo do foco, que antes se confundia com uma segunda escolha;
     - no toque, cada bolinha tem 44 px.
+- **"Voltar ao padrão" (Ajustes dos componentes e das animações):** o botão some quando não há mais nada alterado, e o foco do teclado caía no começo da página. Agora fica no próprio painel.
+- **Painel de Ajustes das animações:** mostra quantos ajustes foram mudados ("2 alterados"), como o dos componentes.
 
 ## 2026-12-13
 

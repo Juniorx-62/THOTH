@@ -183,15 +183,22 @@ export function PropsPanel({
   /** A tab above already names the panel (Área de testes): the heading stays for screen readers only. */
   hideTitle?: boolean
 }) {
+  const root = useRef<HTMLDivElement>(null)
   return (
-    <div className={cn('flex flex-col', className)}>
+    // tabIndex -1: "Voltar ao padrão" goes away with the changes, so the focus moves here instead of falling to the page.
+    <div ref={root} tabIndex={-1} className={cn('flex flex-col outline-none', className)}>
       <div className="flex min-h-12 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border py-2 pr-12 pl-4">
         <h2 className={cn('text-sm font-medium text-fg', hideTitle && 'sr-only')}>Propriedades</h2>
         {/* Só aparece quando há o que desfazer: um botão apagado o tempo todo era ruído. */}
         {changedCount > 0 && (
           <>
             <Badge tone="primary">{changedCount} {changedCount === 1 ? 'alterada' : 'alteradas'}</Badge>
-            <Button variant="link" size="sm" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />} onClick={onReset}>
+            <Button variant="link" size="sm" leftIcon={<HugeiconsIcon icon={UndoIcon} aria-hidden />}
+              onClick={() => {
+                onReset()
+                root.current?.focus({ preventScroll: true })
+              }}
+            >
               Voltar ao padrão
             </Button>
           </>
